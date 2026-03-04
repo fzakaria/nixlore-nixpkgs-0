@@ -1,54 +1,62 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.llama-cloud-services: 0.6.77 -> 0.6.94
-Date: Wed, 04 Mar 2026 18:46:59 +0000
-Message-ID: <496641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.llama-cloud-services: fix broken bulk update, configure auto-update
+Date: Wed, 04 Mar 2026 18:47:00 +0000
+Message-ID: <496641.patch.eca01a5231a2@nixpkgs.nixlore.dev>
+In-Reply-To: <496641@nixpkgs.nixlore.dev>
+References: <496641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/eca01a5231a277d4e81cf16b19a3165ab339fff8
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Version bump https://github.com/run-llama/llama_cloud_services/releases/tag/llama-cloud-services-py%400.6.94
-2. `update.nix` updates the version incorrectly. Configured `gitUpdater` to handle future updates.
-3. Migrated to finalAttrs.
-4. `python3Packages.llama-cloud-parse` was misreading the version of `python3Packages.llama-cloud-services` during the dependency check and failing. Relaxed   the dependency requirement.
-5. `python3Packages.llama-index-indices-managed-llama-cloud` was failing due to expecting a specific version of `python3Packages.outdated`.
-
-Heads-up that `llama-cloud-parse` and its ecosystem are deprecated and reach EOL in May.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496641
-base-commit: 3b8090e214fd4fcd37e1721ea4a87542101bd15c
+ .../llama-cloud-services/default.nix               | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/llama-cloud-services/default.nix b/pkgs/development/python-modules/llama-cloud-services/default.nix
+index fcc8509ca390..95aba689c682 100644
+--- a/pkgs/development/python-modules/llama-cloud-services/default.nix
++++ b/pkgs/development/python-modules/llama-cloud-services/default.nix
+@@ -2,22 +2,20 @@
+   lib,
+   buildPythonPackage,
+   click,
+-  deepdiff,
+   eval-type-backport,
+   fetchFromGitHub,
++  gitUpdater,
+   llama-cloud,
+   llama-index-core,
+   platformdirs,
+   hatchling,
+   pydantic,
+-  pytest-asyncio,
+-  pytestCheckHook,
+   python-dotenv,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "llama-cloud-services";
+-  version = "0.6.79";
++  version = "0.6.94";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -48,6 +46,14 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "llama_cloud_services" ];
+ 
++  # update script sets wrong version
++  passthru = {
++    skipBulkUpdate = true;
++    updateScript = gitUpdater {
++      rev-prefix = "llama-cloud-services-py@";
++    };
++  };
++
+   meta = {
+     description = "Knowledge Agents and Management in the Cloud";
+     homepage = "https://github.com/run-llama/llama_cloud_services";
