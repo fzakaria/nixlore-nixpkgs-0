@@ -1,15 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp-light: 2026.02.21 -> 2026.03.03
-Date: Wed, 04 Mar 2026 08:04:57 +0000
-Message-ID: <496343.closed.1772611497@nixpkgs.nixlore.dev>
-In-Reply-To: <496343@nixpkgs.nixlore.dev>
-References: <496343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.54.0 -> 0.54.1
+Date: Wed, 04 Mar 2026 08:05:36 +0000
+Message-ID: <496364.c3995925138@nixpkgs.nixlore.dev>
+In-Reply-To: <496364@nixpkgs.nixlore.dev>
+References: <496364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496343
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496364#issuecomment-3995925138
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can we update the plugins as well?
