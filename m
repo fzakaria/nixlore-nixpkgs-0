@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode,opencode-desktop: 1.2.13 -> 1.2.17
-Date: Wed, 04 Mar 2026 21:36:59 +0000
-Message-ID: <496203.r3892184570@nixpkgs.nixlore.dev>
-In-Reply-To: <496203@nixpkgs.nixlore.dev>
-References: <496203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensearch-dashboards: init at 3.8.0
+Date: Wed, 04 Mar 2026 21:38:42 +0000
+Message-ID: <496303.rc2886270298@nixpkgs.nixlore.dev>
+In-Reply-To: <496303.patch.805b3b4e03dd@nixpkgs.nixlore.dev>
+References: <496303@nixpkgs.nixlore.dev> <496303.patch.805b3b4e03dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496203#pullrequestreview-3892184570
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496303#discussion_r2886270298
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/search/opensearch-dashboards.nix b/nixos/modules/services/search/opensearch-dashboards.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +        {
+> +          ExecStartPre = pkgs.writeShellScript "dashboards-exec-pre" ''
+> +            set -euo pipefail
+> +            umask u=r,g=,o=
+> +            ${utils.genJqSecretsReplacementSnippet cfg.settings configPath}
+> +          '';
+> +          ExecStart =
+> +            "${cfg.package}/bin/opensearch-dashboards" + " --config ${configPath}" + " --path.data ${stateDir}";
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+any reason to split the line instead of just `"${cfg.package}/bin/opensearch-dashboards --config ${configPath} --path.data ${stateDir}";`
