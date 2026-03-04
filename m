@@ -1,57 +1,55 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/89] bvibratr: init at 1.0.0
-Date: Wed, 04 Mar 2026 22:28:35 +0000
-Message-ID: <496714.patch.0d48700f260f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/89] bangr: init at 1.6.2
+Date: Wed, 04 Mar 2026 22:28:36 +0000
+Message-ID: <496714.patch.13b59e144f21@nixpkgs.nixlore.dev>
 In-Reply-To: <496714@nixpkgs.nixlore.dev>
 References: <496714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/0d48700f260f9276f6f08fffcbdbe425a23c3d6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/13b59e144f212b0090806b4f559d50e68c734c88
 X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bv/bvibratr/package.nix | 43 ++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/bv/bvibratr/package.nix
+ pkgs/by-name/ba/bangr/package.nix | 41 +++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bangr/package.nix
 
-diff --git a/pkgs/by-name/bv/bvibratr/package.nix b/pkgs/by-name/bv/bvibratr/package.nix
+diff --git a/pkgs/by-name/ba/bangr/package.nix b/pkgs/by-name/ba/bangr/package.nix
 new file mode 100644
-index 000000000000..03f52f51fcd1
+index 000000000000..1b04bfae18e5
 --- /dev/null
-+++ b/pkgs/by-name/bv/bvibratr/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ba/bangr/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
 +  libx11,
 +  cairo,
-+  cpio,
 +  lv2,
 +  libsndfile,
 +  pkg-config,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "bvibratr";
-+  version = "1.0.0";
++  pname = "bangr";
++  version = "1.6.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "sjaehn";
-+    repo = "BVibratr";
-+    tag = "v${finalAttrs.version}";
++    repo = "BAngr";
++    tag = finalAttrs.version;
 +    fetchSubmodules = true;
-+    sha256 = "sha256-bm4RKyLPR5WL52wXJ8w4YUZ1t9WoqYAw5ApMASVmiAQ=";
++    sha256 = "sha256-tit0lF/LqHu3eAtkJj4lo3FfvArOy56JqjtxrzCLJdo=";
 +  };
 +
 +  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [
 +    libx11
 +    cairo
-+    cpio
 +    lv2
 +    libsndfile
 +  ];
@@ -59,8 +57,8 @@ index 000000000000..03f52f51fcd1
 +  installFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = {
-+    homepage = "https://github.com/sjaehn/BVibratr";
-+    description = "Flavoured vibrato as an instrument LV2 plugin";
++    homepage = "https://github.com/sjaehn/BAngr";
++    description = "Multi-dimensional dynamically distorted staggered multi-bandpass LV2 plugin";
 +    maintainers = [ lib.maintainers.magnetophon ];
 +    platforms = lib.platforms.linux;
 +    license = lib.licenses.gpl3Plus;
