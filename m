@@ -1,50 +1,46 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cooper: use installFonts
-Date: Wed, 04 Mar 2026 00:38:12 +0000
-Message-ID: <496406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cooper: use installFonts
+Date: Wed, 04 Mar 2026 00:38:13 +0000
+Message-ID: <496406.patch.14db2a7f0b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <496406@nixpkgs.nixlore.dev>
+References: <496406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496406/commits/14db2a7f0b4dfee237ffbe5c24b248736956200a
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #495640
-
-https://github.com/user-attachments/assets/e3da5520-8398-4985-bfe3-fae8268f36e8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496406
-base-commit: 3e8ec8c8e6969bb1651c49bc91758781263dc036
+ pkgs/by-name/co/cooper/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/co/cooper/package.nix b/pkgs/by-name/co/cooper/package.nix
+index f608413168f7..612072f08f83 100644
+--- a/pkgs/by-name/co/cooper/package.nix
++++ b/pkgs/by-name/co/cooper/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
+ stdenvNoCC.mkDerivation {
+   pname = "cooper";
+@@ -14,14 +15,7 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-4WaRFvAn32IfeCCDszOsmDxFuKnnADOXj/vj8SZB2mU=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/truetype
+-    cp fonts/*/*.otf $out/share/fonts/truetype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://indestructibletype.com/Cooper/index.html";
