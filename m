@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.mkPackageVariants: init; openssl: migrate to mkPackageVariants
-Date: Wed, 04 Mar 2026 17:39:53 +0000
-Message-ID: <496617.c3999102388@nixpkgs.nixlore.dev>
-In-Reply-To: <496617@nixpkgs.nixlore.dev>
-References: <496617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sort: 2.0.2 -> 2.1.0
+Date: Wed, 04 Mar 2026 17:42:06 +0000
+Message-ID: <496609.c3999114032@nixpkgs.nixlore.dev>
+In-Reply-To: <496609@nixpkgs.nixlore.dev>
+References: <496609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496617#issuecomment-3999102388
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496609#issuecomment-3999114032
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 496617`
-Commit: `6653d83ae8968aaa3a4dd937d6944d7d73ec47cf`
+Command: `nixpkgs-review pr 496609`
+Commit: `38203d9481ddace16734f3139f473d9dfdf9dd97`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 4 packages built:
-
-- extra-container
-- nixos-container
-- nixpkgs-manual
-- tests.lib-tests
+- cargo-sort
