@@ -1,49 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/53] python314Packages.devolo-plc-api: fix Python 3.14 compat
-Date: Wed, 04 Mar 2026 01:57:13 +0000
-Message-ID: <496442.patch.e59de77d7732@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/53] python3Packages.pysmarlaapi: 0.13.0 -> 1.0.1
+Date: Wed, 04 Mar 2026 01:57:14 +0000
+Message-ID: <496442.patch.62d841e8b954@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/e59de77d77325bcbc6f4715e750ef47f054bb6bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/62d841e8b954b51aa3ae8779af853380e648827b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 85bd5b968c87465e69c07d453765fe93cefecb75)
 ---
- .../python-modules/devolo-plc-api/default.nix       | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/python-modules/pysmarlaapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/devolo-plc-api/default.nix b/pkgs/development/python-modules/devolo-plc-api/default.nix
-index 792c285986d7..0df39e24a88e 100644
---- a/pkgs/development/python-modules/devolo-plc-api/default.nix
-+++ b/pkgs/development/python-modules/devolo-plc-api/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   httpx,
-   protobuf,
-   pytest-asyncio_0,
-@@ -27,6 +28,18 @@ buildPythonPackage rec {
-     hash = "sha256-bmZcjvqZwVJzDsdtSbQvJpry2QSSuB6/jOTWG1+jyV4=";
+diff --git a/pkgs/development/python-modules/pysmarlaapi/default.nix b/pkgs/development/python-modules/pysmarlaapi/default.nix
+index cf871d82db2f..72ba440eebe1 100644
+--- a/pkgs/development/python-modules/pysmarlaapi/default.nix
++++ b/pkgs/development/python-modules/pysmarlaapi/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysmarlaapi";
+-  version = "0.13.0";
++  version = "1.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Explicatis-GmbH";
+     repo = "pysmarlaapi";
+     tag = version;
+-    hash = "sha256-paOBRcTpVMLHB3HCP8JolvebC+xD19x1wieFjZCw4Ko=";
++    hash = "sha256-mDcBIRs2tJ5BWNQY/G4qN/nBrnKqz9PsW+teNYut9Pc=";
    };
  
-+  patches = [
-+    # Add Python 3.14 support
-+    (fetchpatch {
-+      url = "https://github.com/2Fake/devolo_plc_api/commit/3b1c167e2df5909910e97bf1626de88b17fb94d1.patch";
-+      hash = "sha256-oaLYMvRl2Zcum9XkFQ1Dm1/F/BhURLGKrwh6FguVL9Y=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/2Fake/devolo_plc_api/pull/224.patch";
-+      hash = "sha256-fDGYhjA/tMFKQnEtix1no8Wf+cp9Ph7keXRq1+sH6YA=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "protobuf>=4.22.0" "protobuf"
+   build-system = [ flit-core ];
