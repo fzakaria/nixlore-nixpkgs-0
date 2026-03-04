@@ -1,59 +1,27 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.59 -> 2.1.66
-Date: Wed, 04 Mar 2026 07:25:28 +0000
-Message-ID: <496506.c3995781778@nixpkgs.nixlore.dev>
-In-Reply-To: <496506@nixpkgs.nixlore.dev>
-References: <496506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cashews: 7.4.4 -> 7.5.0
+Date: Wed, 04 Mar 2026 07:25:32 +0000
+Message-ID: <496474.c3995782000@nixpkgs.nixlore.dev>
+In-Reply-To: <496474@nixpkgs.nixlore.dev>
+References: <496474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496506#issuecomment-3995781778
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496474#issuecomment-3995782000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 496506`
-Commit: [`983bd0ab7e58067425f046c4e7166a6e7a4cfa68`](https://github.com/NixOS/nixpkgs/commit/983bd0ab7e58067425f046c4e7166a6e7a4cfa68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/983bd0ab7e58067425f046c4e7166a6e7a4cfa68..pull/496506/head))
-Merge: [`20ae523e21ffee618cdd18845d6d5383a9e66f85`](https://github.com/NixOS/nixpkgs/commit/20ae523e21ffee618cdd18845d6d5383a9e66f85)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/22659207276
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+:x: Pull Request could not be merged (#305350)
