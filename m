@@ -1,32 +1,28 @@
-From: "Si Yu How" <howseeu@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission_4: unpin fmt
-Date: Wed, 04 Mar 2026 23:54:39 +0000
-Message-ID: <496726.patch.d0f7d8da4781@nixpkgs.nixlore.dev>
-In-Reply-To: <496726@nixpkgs.nixlore.dev>
-References: <496726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cruise: 1.1.0 -> 2.2.2
+Date: Wed, 04 Mar 2026 23:56:24 +0000
+Message-ID: <496724.c4001056815@nixpkgs.nixlore.dev>
+In-Reply-To: <496724@nixpkgs.nixlore.dev>
+References: <496724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496726/commits/d0f7d8da47819dfbefd9d97f67e6c0ad27379ab7
-X-GitHub-Login: howsiyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496724#issuecomment-4001056815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Transmission has been updated to use fmt-12.1.0.
-https://github.com/transmission/transmission/releases/tag/4.1.0-beta.4
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+@GreatNateDev wants to merge this PR.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d57ac640cf35..de70e6f68661 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10719,7 +10719,6 @@ with pkgs;
-   trustedqsl = tqsl; # Alias added 2019-02-10
- 
-   transmission_4 = callPackage ../applications/networking/p2p/transmission/4.nix {
--    fmt = fmt_9;
-     libutp = libutp_3_4;
-   };
-   libtransmission_4 = transmission_4.override {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :x: GreatNateDev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: GreatNateDev is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
