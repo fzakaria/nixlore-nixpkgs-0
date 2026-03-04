@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-02-12 -> 2026-03-04
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.10.0 -> 4.10.2
 Date: Wed, 04 Mar 2026 15:45:06 +0000
-Message-ID: <496573.r3890257292@nixpkgs.nixlore.dev>
-In-Reply-To: <496573@nixpkgs.nixlore.dev>
-References: <496573@nixpkgs.nixlore.dev>
+Message-ID: <496590.merged.1772639106@nixpkgs.nixlore.dev>
+In-Reply-To: <496590@nixpkgs.nixlore.dev>
+References: <496590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496573#pullrequestreview-3890257292
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496590
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Merged into master as 9b91b0810a0fc78c2b9179390fd3a0295ec7107d.
