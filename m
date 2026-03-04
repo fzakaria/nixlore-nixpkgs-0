@@ -1,33 +1,56 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/zen-browser: init
+Subject: [PATCH 1/1] en-croissant: 0.14.1 -> 0.14.2
 Date: Wed, 04 Mar 2026 19:03:52 +0000
-Message-ID: <496647.patch.4864b72919f6@nixpkgs.nixlore.dev>
-In-Reply-To: <496647@nixpkgs.nixlore.dev>
-References: <496647@nixpkgs.nixlore.dev>
+Message-ID: <496648.patch.a648964c9195@nixpkgs.nixlore.dev>
+In-Reply-To: <496648@nixpkgs.nixlore.dev>
+References: <496648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496647/commits/4864b72919f6baa43781e44cd92b009a349b2f37
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496648/commits/a648964c919544af5521d49952d21aec20e07b2e
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/en/en-croissant/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 763441391abb..cad9a998e6d1 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1780,6 +1780,10 @@ in
-   yggdrasil = runTest ./yggdrasil.nix;
-   your_spotify = runTest ./your_spotify.nix;
-   zammad = runTest ./zammad.nix;
-+  zen-browser = runTest {
-+    imports = [ ./firefox.nix ];
-+    _module.args.firefoxPackage = pkgs.zen-browser;
-+  };
-   zenohd = runTest ./zenohd.nix;
-   zeronet-conservancy = runTest ./zeronet-conservancy.nix;
-   zfs = handleTest ./zfs.nix { };
+diff --git a/pkgs/by-name/en/en-croissant/package.nix b/pkgs/by-name/en/en-croissant/package.nix
+index 8be5a1f18fea..e50cb07a5c75 100644
+--- a/pkgs/by-name/en/en-croissant/package.nix
++++ b/pkgs/by-name/en/en-croissant/package.nix
+@@ -27,13 +27,13 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "en-croissant";
+-  version = "0.14.1";
++  version = "0.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "franciscoBSalgueiro";
+     repo = "en-croissant";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-S1ObsGpLxNzr0+bFEuPAe3PCHQc1k0QavgKD6YDffIc=";
++    hash = "sha256-iihAanR0kYkniO3NeWleYz3QyszeJKiJoFLHH+712d8=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-hkI1TQeOHKQdsnq1pYIeeU+GYFMIxbyNoZY5Wuxj4UU=";
++    hash = "sha256-Y452U+Y0deicZjOyoDiJqEICdFrWsg4LF8p4jSmPa84=";
+   };
+ 
+   postPatch = ''
+@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoRoot = "src-tauri";
+ 
+-  cargoHash = "sha256-trQzf5x/sIxkEYQOQKAq1y2GrT3VoQ/ZWCFncb2dNvs=";
++  cargoHash = "sha256-5TDG5HT0zxu4UuGqfFGhw1HUkuu3gbBtiKKgU92TM8k=";
+ 
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
