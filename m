@@ -1,17 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: out-of-cycle minor releases
-Date: Wed, 04 Mar 2026 12:18:44 +0000
-Message-ID: <496297.c3997200332@nixpkgs.nixlore.dev>
-In-Reply-To: <496297@nixpkgs.nixlore.dev>
-References: <496297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 3.3.5 -> 3.3.6
+Date: Wed, 04 Mar 2026 12:20:14 +0000
+Message-ID: <496485.c3997208313@nixpkgs.nixlore.dev>
+In-Reply-To: <496485@nixpkgs.nixlore.dev>
+References: <496485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496297#issuecomment-3997200332
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496485#issuecomment-3997208313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport done as well.
+@linyinfeng wants to merge this PR.
 
-Note: I did not bother with updating `libpq`, because these regressions are server-only, so it doesn't matter for libpq. We can bump that on the next regular update.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: linyinfeng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: linyinfeng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
