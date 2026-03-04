@@ -1,12 +1,12 @@
 From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Wed, 04 Mar 2026 14:16:49 +0000
-Message-ID: <494785.rc2884045938@nixpkgs.nixlore.dev>
-In-Reply-To: <494785.rc2881305621@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev> <494785.rc2881305621@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 14:17:03 +0000
+Message-ID: <494785.rc2884047046@nixpkgs.nixlore.dev>
+In-Reply-To: <494785.rc2881307792@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev> <494785.rc2881307792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2884045938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2884047046
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
 > @@ -2,48 +2,66 @@
 > [...]
-> +      --replace-fail 'if (config.isPackage)' \
-> +                     'if (process.env.BUILD_ROUTES_MODE) {
-> +        modules = directoryImport({
-> +            targetDirectoryPath: path.join(__dirname, "./routes"),
-> +            importPattern: /\.tsx?$/,
-> +        }) as typeof modules;
-> +    } else if (config.isPackage)'
-> +  '';
+> +      GIT_HASH = finalAttrs.src.rev;
+>      })
+> -    ./0002-fix-network-call.patch
+>    ];
+>  
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs) pname version src;
+> -    pnpm = pnpm_9;
 
-updated, thanks
+updated to pnpm_10, thanks
