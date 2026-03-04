@@ -1,17 +1,19 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Update/octave packages
-Date: Wed, 04 Mar 2026 15:13:58 +0000
-Message-ID: <495985.c3998183086@nixpkgs.nixlore.dev>
-In-Reply-To: <495985@nixpkgs.nixlore.dev>
-References: <495985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: add type signature to some of the functions and normalize existing ones
+Date: Wed, 04 Mar 2026 15:18:32 +0000
+Message-ID: <495873.r3890093478@nixpkgs.nixlore.dev>
+In-Reply-To: <495873@nixpkgs.nixlore.dev>
+References: <495873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985#issuecomment-3998183086
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495873#pullrequestreview-3890093478
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar, that `libgsl.so` thing is because the gsl package now requires libgsl.so at runtime too (runtime being when octave is loading in the gsl package at the `withPackages` step). Previously, it looks like gsl only required `libgsl.so` at compilation time.
+Approved.
 
-I have #496585 ready to go that fixes this.
+Looking good. Thanks for all the hard work 👍
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
