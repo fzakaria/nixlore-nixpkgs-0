@@ -1,22 +1,27 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] minimal-bootstrap: Minor improvements
-Date: Wed, 04 Mar 2026 17:08:01 +0000
-Message-ID: <496543.rc2885007608@nixpkgs.nixlore.dev>
-In-Reply-To: <496543.rc2884995939@nixpkgs.nixlore.dev>
-References: <496543@nixpkgs.nixlore.dev> <496543.rc2884995939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
+Date: Wed, 04 Mar 2026 17:08:54 +0000
+Message-ID: <496253.rc2885011858@nixpkgs.nixlore.dev>
+In-Reply-To: <496253.rc2884378835@nixpkgs.nixlore.dev>
+References: <496253@nixpkgs.nixlore.dev> <496253.rc2884378835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496543#discussion_r2885007608
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2885011858
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
-> @@ -60,4 +62,5 @@ bash.runCommand "${pname}-${version}"
->  
->      # Install
->      make install -j $NIX_BUILD_CORES PREFIX=$out
-> +    find $out/{bin,lib} -type f -exec strip --strip-debug {} + || true
+> diff --git a/pkgs/by-name/he/helix-unwrapped/package.nix b/pkgs/by-name/he/helix-unwrapped/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +      installShellFiles
+> +      mdbook
+> +    ];
+> +
+> +    env = {
+> +      # disable fetching and building of tree-sitter grammars in the helix-term build.rs
+> +      HELIX_DISABLE_AUTO_GRAMMAR_BUILD = "1";
+> +      HELIX_DEFAULT_RUNTIME = "${runtimeDir}";
 
-Yes, that is correct. I will add a comment.
+Yes. I prefer smaller closure size
