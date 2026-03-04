@@ -1,28 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oklch-color-picker: add darwin build support
-Date: Wed, 04 Mar 2026 09:02:06 +0000
-Message-ID: <495900.c3996180908@nixpkgs.nixlore.dev>
-In-Reply-To: <495900@nixpkgs.nixlore.dev>
-References: <495900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] various: use installFonts hook
+Date: Wed, 04 Mar 2026 09:03:14 +0000
+Message-ID: <495715.rc2882612708@nixpkgs.nixlore.dev>
+In-Reply-To: <495715.rc2877974253@nixpkgs.nixlore.dev>
+References: <495715@nixpkgs.nixlore.dev> <495715.rc2877974253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495900#issuecomment-3996180908
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2882612708
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Videl wants to merge this PR.
+> diff --git a/pkgs/by-name/vo/vollkorn/package.nix b/pkgs/by-name/vo/vollkorn/package.nix
+> @@ -16,13 +17,13 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+>      runHook preInstall
+>  
+>      mkdir -pv $out/share/{doc/${pname}-${version},fonts/{opentype,truetype,WOFF,WOFF2}}
+>      cp -v {Fontlog,OFL-FAQ,OFL}.txt $out/share/doc/${pname}-${version}/
+> -    cp -v PS-OTF/*.otf $out/share/fonts/opentype
+> -    cp -v TTF/*.ttf $out/share/fonts/truetype
+>      cp -v WOFF/*.woff $out/share/fonts/WOFF
+>      cp -v WOFF2/*.woff2 $out/share/fonts/WOFF2
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Videl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Videl is a maintainer of all touched packages.
+> > Have you added `"webfont"` to `outputs`?
+> 
+> Yes, the `WOFF` and `WOFF2` directory are created but with nothing in them.
 
-:x: Pull Request could not be merged (#305350)
+The `WOFF{,2}` folders are created here (not by the `installFonts` hook):
+
+https://github.com/NixOS/nixpkgs/blob/ce88078950617a756cd7068e2fb9de75735b30e8/pkgs/by-name/vo/vollkorn/package.nix#L25
+
+Also, I expect to find woff{,2} files under `result-webfont` instead of `result`, if `webfont` has been added to `outputs`.
