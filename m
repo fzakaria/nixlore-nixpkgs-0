@@ -1,27 +1,19 @@
 From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: copy config instead of symlinking to nix store
-Date: Wed, 04 Mar 2026 14:00:43 +0000
-Message-ID: <482534.c3997739399@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 14:02:17 +0000
+Message-ID: <482534.r3889626202@nixpkgs.nixlore.dev>
 In-Reply-To: <482534@nixpkgs.nixlore.dev>
 References: <482534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482534#issuecomment-3997739399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482534#pullrequestreview-3889626202
 X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for the time you took to create the PR and process all the feedback. Tests run, looks ready to merge for me!
 
-Command: `nixpkgs-review pr 482534 --package nixosTests.qbittorrent`
-Commit: `cfd371b383d465f87e2f62e81363f52696fea85e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.qbittorrent
+Reviewed-by: undefined-landmark <undefined-landmark@users.noreply.github.com>
