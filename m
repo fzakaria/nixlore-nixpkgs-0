@@ -1,43 +1,51 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-continuwuity: 0.5.5 -> 0.5.6
-Date: Wed, 04 Mar 2026 05:29:59 +0000
-Message-ID: <496484.patch.db21201d6640@nixpkgs.nixlore.dev>
-In-Reply-To: <496484@nixpkgs.nixlore.dev>
-References: <496484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qview: gate kimagesformats dependency to supported platforms
+Date: Wed, 04 Mar 2026 05:30:39 +0000
+Message-ID: <496482.c3995407236@nixpkgs.nixlore.dev>
+In-Reply-To: <496482@nixpkgs.nixlore.dev>
+References: <496482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496484/commits/db21201d66409dbdc240dc063d2498f2cb32e412
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496482#issuecomment-3995407236
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index 2f4802e8ecc7..0808db452bdb 100644
---- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
-+++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -72,17 +72,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "0.5.5";
-+  version = "0.5.6";
- 
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mEdhnyzuW2fTP/dBpJE6EnvTH2fbQXOOwZgjJ1trQmU=";
-+    hash = "sha256-p6dL1wL9n+1ivUItdlZuLxTneDBjCHEdNr0ukau2rHI=";
-   };
- 
--  cargoHash = "sha256-giG4SZNh7uV7PIeHv0npfkgYi6lWn55YktKHOF7HGyM=";
-+  cargoHash = "sha256-lLbnFA2WS96er84G2e9bGrYhhqe2zL3Npn1SXB3De2w=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496482`
+Commit: [`3935f99ce7bcdbaa10ba2d4dcddb426773a81132`](https://github.com/NixOS/nixpkgs/commit/3935f99ce7bcdbaa10ba2d4dcddb426773a81132) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3935f99ce7bcdbaa10ba2d4dcddb426773a81132..pull/496482/head))
+Merge: [`a85fb7aa7b1760b592e44c82620cd9fb4eff1d6e`](https://github.com/NixOS/nixpkgs/commit/a85fb7aa7b1760b592e44c82620cd9fb4eff1d6e)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/22656317886
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qview
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qview
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qview
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qview
