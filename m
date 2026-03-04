@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.starlette-context: 0.4.0 -> 0.5.1
-Date: Wed, 04 Mar 2026 20:46:11 +0000
-Message-ID: <496689.c4000182313@nixpkgs.nixlore.dev>
-In-Reply-To: <496689@nixpkgs.nixlore.dev>
-References: <496689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.15 -> 0.3.16
+Date: Wed, 04 Mar 2026 20:46:44 +0000
+Message-ID: <496685.c4000185101@nixpkgs.nixlore.dev>
+In-Reply-To: <496685@nixpkgs.nixlore.dev>
+References: <496685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496689#issuecomment-4000182313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496685#issuecomment-4000185101
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 496689`
-Commit: `6cd81a1e69b7abfdec250b910db5888fcf132b78`
+Command: `nixpkgs-review pr 496685`
+Commit: `28e68a05225e0afcd84faada0bc0657343fe6415`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 4 packages built:
 
-- frigate
-- python313Packages.starlette-context
-- python313Packages.starlette-context.dist
-- python314Packages.starlette-context
-- python314Packages.starlette-context.dist
+- python313Packages.pyexploitdb
+- python313Packages.pyexploitdb.dist
+- python314Packages.pyexploitdb
+- python314Packages.pyexploitdb.dist
