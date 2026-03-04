@@ -1,83 +1,80 @@
-From: "TheOddler" <TheOddler@users.noreply.github.com>
+From: "mytagssma" <mytagssma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dvdplusrwtools: growisofs not working (missing mkisofs)
-Date: Wed, 04 Mar 2026 10:13:52 +0000
-Message-ID: <496529@nixpkgs.nixlore.dev>
+Subject: scrcpy: 7-year-old SDL_RENDERER_SOFTWARE fallback patch causes invisible window on Wayland (niri)
+Date: Wed, 04 Mar 2026 10:14:41 +0000
+Message-ID: <496530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496529
-X-GitHub-Login: TheOddler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496530
+X-GitHub-Login: mytagssma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> ⚠️ Note: This issue was researched and written with AI assistance (Claude), 
+> but the bug, reproduction steps, and fix have been personally verified on my system.
 
-- Stable (25.11)
+## Summary
 
-### Describe the bug
+A ~7-8 year old nixpkgs patch that forces SDL software renderer fallback in 
+scrcpy causes an **invisible window on strict Wayland compositors like niri**. 
+Removing the patch fixes the issue — modern NixOS Mesa auto-detects OpenGL 
+correctly without it.
 
-The `dvdplusrwtools` package provides the app `growisofs` but when running it will fail saying `mkisofs` is missing.
+## Describe the bug
 
-A simple fix is to also add the package `cdrtools` which provides the `mkisofs` tool, and then everything works.
+The nixpkgs scrcpy package includes a `postPatch` that modifies `display.c` to 
+allow `SDL_RENDERER_SOFTWARE` as a fallback when `SDL_RENDERER_ACCELERATED` 
+is unavailable. While this prevented crashes in some environments 7-8 years ago 
+when it was introduced, it now causes scrcpy to silently use the software 
+renderer on systems where OpenGL libraries exist and work correctly.
 
-### Steps to reproduce
+The software renderer creates a window via `wl_shm` shared memory buffers, 
+which strict Wayland compositors like **niri** do not present correctly — 
+resulting in an invisible window that nonetheless receives video, audio, 
+and input events correctly (confirmed via `scrcpy -V verbose`).
 
-* Add `dvdplusrwtools` to your `systemPackages`
-* Make sure you do not have `cdrtools`, nor `cdrkit` in your `systemPackages`
-* Run `growisofs`: something like `growisofs -M /dev/sr0 -J -R /home/name/folder/path`
-* It will complain `mkisofs` is not available
+## Steps to reproduce
 
-### Expected behaviour
+1. NixOS with niri as Wayland compositor
+2. Run `scrcpy` — window never appears
+3. Run `scrcpy -V verbose` — confirms full connectivity:
+```
+   INFO: Renderer: software
+   INFO: Texture: 360x800
+   VERBOSE: input: touch [id=mouse] hover-move ...
+   VERBOSE: [Audio] Buffering: ...
+```
+4. Run `scrcpy --render-driver=opengl` — works perfectly
 
-`dvdplusrwtools` should include all needed dependencies correctly
+## Root cause
 
-### Screenshots
+The `postPatch` forces SDL software renderer fallback. On modern NixOS with 
+Mesa, OpenGL/EGL is fully functional — `/run/opengl-driver/lib/` contains all 
+necessary libraries (`libEGL_mesa.so`, `libGLX_mesa.so`, etc.).
 
-_No response_
+Removing the patch entirely causes scrcpy to correctly auto-detect and use 
+hardware acceleration with no issues.
 
-### Relevant log output
+## Proposed fix
 
-```console
+Simply remove the `postPatch` — it is no longer needed. Modern NixOS Mesa 
+drivers handle OpenGL correctly and scrcpy auto-detects hardware acceleration 
+without it.
 
+## Workaround ( corrected )
+```bash
+scrcpy  --render-driver=opengl
 ```
 
-### Additional context
 
-I see that `dvdplusrwtools` has `cdrtools` as build inputs, but that doesn't seem enough to actually run.
+## System info
 
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.68, NixOS, 25.11 (Xantusia), 25.11.20260203.e576e3c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-25.11, nixos-unstable"`
- - channels(pablo): `""`
- - nixpkgs: `/nix/store/kgp2lkqawayipws2p64flyp06sgzzf0r-source`
-
-
-### Notify maintainers
-
-@wegank
+- system: `x86_64-linux`
+- host os: `Linux 6.12.69, NixOS, 25.11 (Xantusia), 25.11.20260211.6c5e707`
+- nix version: `2.31.2`
+- scrcpy: `3.3.4`
+- compositor: niri
+- device: Realme RMX3868 (Android 16)
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/496529
+GitHub: https://github.com/NixOS/nixpkgs/issues/496530
