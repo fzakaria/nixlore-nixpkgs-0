@@ -1,63 +1,53 @@
-From: "Henrik VT" <commits@henrikvt.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stax: init at v0.25.1
-Date: Wed, 04 Mar 2026 18:17:46 +0000
-Message-ID: <496630.patch.3c89e4efb877@nixpkgs.nixlore.dev>
-In-Reply-To: <496630@nixpkgs.nixlore.dev>
-References: <496630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.225.13 -> 0.226.4
+Date: Wed, 04 Mar 2026 18:21:49 +0000
+Message-ID: <496618.c3999324559@nixpkgs.nixlore.dev>
+In-Reply-To: <496618@nixpkgs.nixlore.dev>
+References: <496618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496630/commits/3c89e4efb877645afa755e39c3ad1954caa71786
-X-GitHub-Login: henrikvtcodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496618#issuecomment-3999324559
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stax/package.nix | 38 ++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/st/stax/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stax/package.nix b/pkgs/by-name/st/stax/package.nix
-new file mode 100644
-index 000000000000..b77bd71e3590
---- /dev/null
-+++ b/pkgs/by-name/st/stax/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  perl,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "stax";
-+  version = "0.25.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "cesarferreira";
-+    repo = "stax";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HHunRVDoijBOcIzj0xknj2O+m+A1nmkkxu97XZcvmJw=";
-+  };
-+
-+  nativeBuildInputs = [ perl ];
-+
-+  cargoHash = "sha256-cJmK5uX3HCz4own2UtXFkHdGFETjina2/UW18f/g/bA=";
-+
-+  doInstallCheck = true;
-+  doCheck = false;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  meta = {
-+    description = "Stacked-branch workflow for Git with an interactive TUI, smart PRs, and safe undo";
-+    homepage = "https://github.com/cesarferreira/stax";
-+    license = lib.licenses.mit;
-+    mainProgram = "stax";
-+    maintainers = with lib.maintainers; [
-+      henrikvtcodes
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496618`
+Commit: `7b92684728135a0890745f35ed20fa16d80feb08`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+
+Error logs: `aarch64-darwin`
+
+zed-editor
+<pre>^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a deprecated license identifier was used
+2026-03-04 18:19:46.859474 +00:00:00 [ERROR] failed to parse license &#x27;GPL-2.0-with-GCC-exception&#x27; into a valid expression: GPL-2.0-with-GCC-exception
+^^^^^^^^^^^^^^^^^^^^^^^^^^ a deprecated license identifier was used
+2026-03-04 18:19:46.866138 +00:00:00 [ERROR] failed to parse license &#x27;GPL-2.0-with-bison-exception&#x27; into a valid expression: GPL-2.0-with-bison-exception
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a deprecated license identifier was used
+2026-03-04 18:19:46.887689 +00:00:00 [ERROR] failed to parse license &#x27;GPL-3.0-with-autoconf-exception&#x27; into a valid expression: GPL-3.0-with-autoconf-exception
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a deprecated license identifier was used
+2026-03-04 18:19:54.983396 +00:00:00 [ERROR] failed to parse license &#x27;GPL-2.0&#x27; into a valid expression: GPL-2.0
+^^^^^^^ a deprecated license identifier was used
++ set +x
+generate-licenses completed. See /nix/var/nix/b/0cnraswp36jvv9qlgv2dfzi4il/source/assets/licenses.md
+cargoBuildHook flags: -j 12 --target aarch64-apple-darwin --offline --profile release --features=gpui/runtime_shaders --package=zed --package=cli --package=remote_server
+error: failed to select a version for `gpui`.
+    ... required by package `remote_server v0.1.0 (/nix/var/nix/b/0cnraswp36jvv9qlgv2dfzi4il/source/crates/remote_server)`
+versions that meet the requirements `*` (locked to 0.2.2) are: 0.2.2
+
+package `remote_server` depends on `gpui` with feature `runtime_shaders` but `gpui` does not have that feature.
+
+failed to select a version for `gpui` which could resolve this conflict</pre>
