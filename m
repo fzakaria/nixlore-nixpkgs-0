@@ -1,18 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modular services: offer semantic interfaces to handle NixOS-specific parts
-Date: Wed, 04 Mar 2026 09:38:31 +0000
-Message-ID: <490813.c3996360513@nixpkgs.nixlore.dev>
-In-Reply-To: <490813@nixpkgs.nixlore.dev>
-References: <490813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Wed, 04 Mar 2026 10:36:12 +0000
+Message-ID: <490985.rc2883041421@nixpkgs.nixlore.dev>
+In-Reply-To: <490985.rc2859060886@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev> <490985.rc2859060886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490813#issuecomment-3996360513
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2883041421
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related:
+> diff --git a/nixos/tests/traefik.nix b/nixos/tests/traefik.nix
+> @@ -53,21 +56,16 @@
+> [...]
+> +          static.settings = {
+>              global = {
+>                checkNewVersion = false;
+>                sendAnonymousUsage = false;
+>              };
+>  
+> -            entryPoints.web.address = ":\${HTTP_PORT}";
+> +            entryPoints.web.address = ":\80";
 
-- [info used by kubernetes](https://github.com/NixOS/nixpkgs/issues/26067#issuecomment-303847103)
-- health check endpoints for use in e.g. [nomad](https://developer.hashicorp.com/nomad/docs/job-specification/check#type)
+Right, I forgor. Marking this as resolved, as we absolutely do not need the complexity of `envSubst`.
