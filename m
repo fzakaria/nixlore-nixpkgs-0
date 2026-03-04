@@ -1,18 +1,48 @@
-From: "mvdan" <mvdan@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cue: ldflags version injection is now a no-op
-Date: Wed, 04 Mar 2026 09:50:30 +0000
-Message-ID: <496528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 2.33.0 -> 2.41.1
+Date: Wed, 04 Mar 2026 09:53:03 +0000
+Message-ID: <496478.c3996437875@nixpkgs.nixlore.dev>
+In-Reply-To: <496478@nixpkgs.nixlore.dev>
+References: <496478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496528
-X-GitHub-Login: mvdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496478#issuecomment-3996437875
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have been stamping versions into `cue` binaries from VCS since v0.15.0; see https://github.com/Homebrew/homebrew-core/pull/270529 for example.
+## `nixpkgs-review` result
 
-It seems like you already build from a git tag, so `cue version` should already work correctly. You can remove the `-ldflags` version injection, as it no longer does anything.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496478`
+Commit: `fc027adc658e27496e3741dafcadc0343ebfcf02`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496528
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
