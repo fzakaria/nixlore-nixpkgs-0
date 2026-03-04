@@ -1,15 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tracerite: enable tests, fix license
-Date: Wed, 04 Mar 2026 10:50:54 +0000
-Message-ID: <493785.merged.1772621454@nixpkgs.nixlore.dev>
-In-Reply-To: <493785@nixpkgs.nixlore.dev>
-References: <493785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helvum: drop
+Date: Wed, 04 Mar 2026 11:30:25 +0000
+Message-ID: <493796.rc2883281870@nixpkgs.nixlore.dev>
+In-Reply-To: <493796.rc2861765123@nixpkgs.nixlore.dev>
+References: <493796@nixpkgs.nixlore.dev> <493796.rc2861765123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493785
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493796#discussion_r2883281870
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c7778e48c7a37044c1fe50dccaecb3743d30be1.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -885,6 +885,7 @@ mapAliases {
+>    hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
+>    harmony-music = throw "harmony-music is unmaintained and has been removed"; # Added 2025-08-26
+>    helix-gpt = throw "helix-gpt was deprecated in January 2026 and has been since removed"; # Added 2026-02-05
+> +  helvum = throw "'helvum' has been removed as it was unmaintained upstream and relied on a vulnerable dependency"; # Added 2026-02-24
+
+It's available now
