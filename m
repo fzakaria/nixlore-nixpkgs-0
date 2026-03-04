@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Tue, 03 Mar 2026 16:14:53 +0000
-Message-ID: <432957.c3992090475@nixpkgs.nixlore.dev>
-In-Reply-To: <432957@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 15:39:31 +0000
+Message-ID: <432957.rc2884508379@nixpkgs.nixlore.dev>
+In-Reply-To: <432957.rc2878916309@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev> <432957.rc2878916309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3992090475
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2884508379
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm tided up with my research and thesis. Sorry for leaving halfway. Many thanks to @philiptaron for pushing this PR.
+> diff --git a/pkgs/development/python-modules/pybamboohr/default.nix b/pkgs/development/python-modules/pybamboohr/default.nix
+
+Yeah, this is my mistake… I am occasionally a noob with git worktrees, and this is me reusing one that I shouldn't have.
