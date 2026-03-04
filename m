@@ -1,17 +1,28 @@
-From: "Go08er" <Go08er@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_zen: 6.19.5 introduces severe AMD IOMMU boot regression
-Date: Wed, 04 Mar 2026 20:19:27 +0000
-Message-ID: <496329.c4000039692@nixpkgs.nixlore.dev>
-In-Reply-To: <496329@nixpkgs.nixlore.dev>
-References: <496329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.4.1 -> 4.4.2
+Date: Wed, 04 Mar 2026 20:21:47 +0000
+Message-ID: <496497.c4000052252@nixpkgs.nixlore.dev>
+In-Reply-To: <496497@nixpkgs.nixlore.dev>
+References: <496497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496329#issuecomment-4000039692
-X-GitHub-Login: Go08er
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496497#issuecomment-4000052252
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada, sorry to bother you, but https://github.com/zen-kernel/zen-kernel/releases/tag/v6.19.6-zen1 is out. So far, there are no reports of a severe regression on the vanilla 6.19.6 release, so 🤞🤞🤞 it might be stable. Highly recommend manually testing the 6.19.x-zen releases for now, since upstream vanilla was seeing an unusually high number of regressions.
+@Zebradil wants to merge this PR.
 
-**TL;DR**: 6.19.6 seems stable now, but we still probably shouldn't _YOLO_ it into unstable given the absolute history of 6.19.0 - 6.19.5.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Zebradil is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
