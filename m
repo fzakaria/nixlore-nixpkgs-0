@@ -1,41 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tigerbeetle: 0.16.74 -> 0.16.75
-Date: Wed, 04 Mar 2026 18:11:34 +0000
-Message-ID: <496627.patch.d5da91e07583@nixpkgs.nixlore.dev>
-In-Reply-To: <496627@nixpkgs.nixlore.dev>
-References: <496627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.225.13 -> 0.226.4
+Date: Wed, 04 Mar 2026 18:11:59 +0000
+Message-ID: <496618.c3999269656@nixpkgs.nixlore.dev>
+In-Reply-To: <496618@nixpkgs.nixlore.dev>
+References: <496618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496627/commits/d5da91e075830670a604cb7786b0fee9269f58f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496618#issuecomment-3999269656
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tigerbeetle/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-index d2a4c7581d82..7818dd74ba4c 100644
---- a/pkgs/by-name/ti/tigerbeetle/package.nix
-+++ b/pkgs/by-name/ti/tigerbeetle/package.nix
-@@ -10,14 +10,14 @@ let
-   platform =
-     if stdenvNoCC.hostPlatform.isDarwin then "universal-macos" else stdenvNoCC.hostPlatform.system;
-   hash = builtins.getAttr platform {
--    "universal-macos" = "sha256-93ELKDCjdEPnQO71CiwoeiVfNNVPbMAyXxeOG+1DY1E=";
--    "x86_64-linux" = "sha256-+5Ldd6APomJQZdahEywOGthmUyb89wpQrWrQ8pSU1yk=";
--    "aarch64-linux" = "sha256-VfJ8VthOi038zZSu7MwbOOP8FdTZnoYSU65TLZYyUSs=";
-+    "universal-macos" = "sha256-zunGCwesR0Twx83q0/2xj1z0ejVJ/7wseR65udTe9Jg=";
-+    "x86_64-linux" = "sha256-31RabUcONzxt4E3FkHXHjuq9cCYYjlYt/8C7ElWO8zo=";
-+    "aarch64-linux" = "sha256-rAgXpuWHcQL3bUcqKKfmCC+Zq4XoegDUyYn0TrVBgk4=";
-   };
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tigerbeetle";
--  version = "0.16.74";
-+  version = "0.16.75";
- 
-   src = fetchzip {
-     url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/${finalAttrs.version}/tigerbeetle-${platform}.zip";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496618`
+Commit: `7b92684728135a0890745f35ed20fa16d80feb08`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
