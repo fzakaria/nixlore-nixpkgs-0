@@ -1,12 +1,12 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] evilwm: use https for sources
-Date: Wed, 04 Mar 2026 13:14:56 +0000
-Message-ID: <496560.patch.cec98ab09de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] exonerate: use https for sources
+Date: Wed, 04 Mar 2026 13:14:57 +0000
+Message-ID: <496560.patch.2f000f3fd465@nixpkgs.nixlore.dev>
 In-Reply-To: <496560@nixpkgs.nixlore.dev>
 References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/cec98ab09de5e3952fd10c4d005a4d7614f3b792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/2f000f3fd4659cbe25ca855a9e6f33cf3e5151a6
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- pkgs/applications/window-managers/evilwm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ex/exonerate/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/evilwm/default.nix b/pkgs/applications/window-managers/evilwm/default.nix
-index 29ed99b732cf..832f7306bb6e 100644
---- a/pkgs/applications/window-managers/evilwm/default.nix
-+++ b/pkgs/applications/window-managers/evilwm/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   version = "1.4.3";
+diff --git a/pkgs/by-name/ex/exonerate/package.nix b/pkgs/by-name/ex/exonerate/package.nix
+index 0c629edf12d9..3c8668e26574 100644
+--- a/pkgs/by-name/ex/exonerate/package.nix
++++ b/pkgs/by-name/ex/exonerate/package.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "exonerate";
  
    src = fetchurl {
--    url = "http://www.6809.org.uk/evilwm/evilwm-${version}.tar.gz";
-+    url = "https://www.6809.org.uk/evilwm/evilwm-${version}.tar.gz";
-     sha256 = "sha256-1ZRbILEskdskEvrA29o/ucPsjeu44bEJg4mSsrG75dQ=";
+-    url = "http://ftp.ebi.ac.uk/pub/software/vertebrategenomics/exonerate/exonerate-${finalAttrs.version}.tar.gz";
++    url = "https://ftp.ebi.ac.uk/pub/software/vertebrategenomics/exonerate/exonerate-${finalAttrs.version}.tar.gz";
+     sha256 = "0hj0m9xygiqsdxvbg79wq579kbrx1mdrabi2bzqz2zn9qwfjcjgq";
    };
  
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     license = {
-       shortName = "evilwm";
-       fullName = "Custom, inherited from aewm and 9wm";
--      url = "http://www.6809.org.uk/evilwm/";
-+      url = "https://www.6809.org.uk/evilwm/";
-       free = true;
-     }; # like BSD/MIT, but Share-Alike'y; See README.
-     maintainers = [ ];
