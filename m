@@ -1,33 +1,48 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.llama-parse: relax dependency on llama-cloud-services
-Date: Wed, 04 Mar 2026 18:47:02 +0000
-Message-ID: <496641.patch.ff9e8ac7513e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.llama-index-indices-managed-llama-cloud: relax dependency on deprecated
+Date: Wed, 04 Mar 2026 18:47:03 +0000
+Message-ID: <496641.patch.7bcf3c5baeb9@nixpkgs.nixlore.dev>
 In-Reply-To: <496641@nixpkgs.nixlore.dev>
 References: <496641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/ff9e8ac7513ea2088ab3b44d2c2774949d68bb4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/7bcf3c5baeb94ebef8fff5485fc8f130441cbeb4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This misreads llama-cloud-service's dependency incorrectly in the dependency check.
+Deprecated package, ironically depends on a specific version of python3Packages.deprecated.
 ---
- pkgs/development/python-modules/llama-parse/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../llama-index-indices-managed-llama-cloud/default.nix    | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
-index 12e22cde1bb0..365d60aafbe9 100644
---- a/pkgs/development/python-modules/llama-parse/default.nix
-+++ b/pkgs/development/python-modules/llama-parse/default.nix
-@@ -21,6 +21,9 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
+index db455d4a5b8f..10d11c058b89 100644
+--- a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
++++ b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  deprecated,
+   hatchling,
+   llama-cloud,
+   llama-index-core,
+@@ -18,11 +19,15 @@ buildPythonPackage rec {
+     hash = "sha256-teAHUqswVkq/GcV1laIQf1aXw7A7CFgXtPyoSjjrvVk=";
+   };
  
-   dependencies = [ llama-cloud-services ];
+-  pythonRelaxDeps = [ "llama-cloud" ];
++  pythonRelaxDeps = [
++    "deprecated"
++    "llama-cloud"
++  ];
  
-+  # llama-cloud-services fails to read
-+  pythonRelaxDeps = [ "llama-cloud-services" ];
-+
-   pythonImportsCheck = [ "llama_parse" ];
+   build-system = [ hatchling ];
  
-   meta = {
+   dependencies = [
++    deprecated
+     llama-cloud
+     llama-index-core
+   ];
