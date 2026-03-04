@@ -1,17 +1,18 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "mvdan" <mvdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonearm: 1.2.0 -> 1.4.0
-Date: Wed, 04 Mar 2026 09:50:04 +0000
-Message-ID: <496523.r3888318414@nixpkgs.nixlore.dev>
-In-Reply-To: <496523@nixpkgs.nixlore.dev>
-References: <496523@nixpkgs.nixlore.dev>
+Subject: cue: ldflags version injection is now a no-op
+Date: Wed, 04 Mar 2026 09:50:30 +0000
+Message-ID: <496528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496523#pullrequestreview-3888318414
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496528
+X-GitHub-Login: mvdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We have been stamping versions into `cue` binaries from VCS since v0.15.0; see https://github.com/Homebrew/homebrew-core/pull/270529 for example.
 
-Reviewed-by: nilathedragon <nilathedragon@users.noreply.github.com>
+It seems like you already build from a git tag, so `cue version` should already work correctly. You can remove the `-ldflags` version injection, as it no longer does anything.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/496528
