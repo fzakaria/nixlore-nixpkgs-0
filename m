@@ -1,56 +1,33 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.llama-cloud-services: migrate to finalAttrs
-Date: Wed, 04 Mar 2026 18:47:01 +0000
-Message-ID: <496641.patch.a8acb510eff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.llama-parse: relax dependency on llama-cloud-services
+Date: Wed, 04 Mar 2026 18:47:02 +0000
+Message-ID: <496641.patch.ff9e8ac7513e@nixpkgs.nixlore.dev>
 In-Reply-To: <496641@nixpkgs.nixlore.dev>
 References: <496641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/a8acb510eff484313f0889f9b22b37a936bedbd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/ff9e8ac7513ea2088ab3b44d2c2774949d68bb4c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This misreads llama-cloud-service's dependency incorrectly in the dependency check.
 ---
- .../python-modules/llama-cloud-services/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/llama-parse/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/llama-cloud-services/default.nix b/pkgs/development/python-modules/llama-cloud-services/default.nix
-index 95aba689c682..016731daf7f1 100644
---- a/pkgs/development/python-modules/llama-cloud-services/default.nix
-+++ b/pkgs/development/python-modules/llama-cloud-services/default.nix
-@@ -13,7 +13,7 @@
-   python-dotenv,
- }:
+diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
+index 12e22cde1bb0..365d60aafbe9 100644
+--- a/pkgs/development/python-modules/llama-parse/default.nix
++++ b/pkgs/development/python-modules/llama-parse/default.nix
+@@ -21,6 +21,9 @@ buildPythonPackage rec {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "llama-cloud-services";
-   version = "0.6.94";
-   pyproject = true;
-@@ -21,11 +21,11 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "run-llama";
-     repo = "llama_cloud_services";
--    tag = "llama-cloud-services-py%40${version}";
-+    tag = "llama-cloud-services-py%40${finalAttrs.version}";
-     hash = "sha256-BjwXdv7ekehYGGnKk0ElVlxmGkmtam9RLECgxfM7lYc=";
-   };
+   dependencies = [ llama-cloud-services ];
  
--  sourceRoot = "${src.name}/py";
-+  sourceRoot = "${finalAttrs.src.name}/py";
++  # llama-cloud-services fails to read
++  pythonRelaxDeps = [ "llama-cloud-services" ];
++
+   pythonImportsCheck = [ "llama_parse" ];
  
-   pythonRelaxDeps = [ "llama-cloud" ];
- 
-@@ -57,8 +57,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Knowledge Agents and Management in the Cloud";
-     homepage = "https://github.com/run-llama/llama_cloud_services";
--    changelog = "https://github.com/run-llama/llama_cloud_services/releases/tag/${src.tag}";
-+    changelog = "https://github.com/run-llama/llama_cloud_services/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
