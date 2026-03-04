@@ -1,58 +1,68 @@
-From: "Jan Philipp Tebernum" <jan.tebernum@pm.me>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/89] rust-rpxy: init at 0.10.4
-Date: Wed, 04 Mar 2026 22:28:34 +0000
-Message-ID: <496714.patch.dc0f0a898d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/89] bvibratr: init at 1.0.0
+Date: Wed, 04 Mar 2026 22:28:35 +0000
+Message-ID: <496714.patch.0d48700f260f@nixpkgs.nixlore.dev>
 In-Reply-To: <496714@nixpkgs.nixlore.dev>
 References: <496714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/dc0f0a898d703941b974148df7fc48de59a3f87c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/0d48700f260f9276f6f08fffcbdbe425a23c3d6a
 X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rust-rpxy/package.nix | 33 +++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ru/rust-rpxy/package.nix
+ pkgs/by-name/bv/bvibratr/package.nix | 43 ++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/bv/bvibratr/package.nix
 
-diff --git a/pkgs/by-name/ru/rust-rpxy/package.nix b/pkgs/by-name/ru/rust-rpxy/package.nix
+diff --git a/pkgs/by-name/bv/bvibratr/package.nix b/pkgs/by-name/bv/bvibratr/package.nix
 new file mode 100644
-index 000000000000..af160c550f52
+index 000000000000..03f52f51fcd1
 --- /dev/null
-+++ b/pkgs/by-name/ru/rust-rpxy/package.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/by-name/bv/bvibratr/package.nix
+@@ -0,0 +1,43 @@
 +{
++  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  rustPlatform,
++  libx11,
++  cairo,
++  cpio,
++  lv2,
++  libsndfile,
++  pkg-config,
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rust-rpxy";
-+  version = "0.10.4";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bvibratr";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "junkurihara";
-+    repo = "rust-rpxy";
-+    tag = finalAttrs.version;
-+    hash = "sha256-KGg+OtQj1PIp/zbViPTyAUvm6bRzWB1l6ktpDEOIDYM=";
++    owner = "sjaehn";
++    repo = "BVibratr";
++    tag = "v${finalAttrs.version}";
 +    fetchSubmodules = true;
++    sha256 = "sha256-bm4RKyLPR5WL52wXJ8w4YUZ1t9WoqYAw5ApMASVmiAQ=";
 +  };
 +
-+  cargoHash = "sha256-Fe/64ytHYBf1/VvWVGWrXiqHwAcoUh76zgHJ8FbTbzE=";
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    libx11
++    cairo
++    cpio
++    lv2
++    libsndfile
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = {
-+    description = "Http reverse proxy serving multiple domain names and terminating TLS for http/1.1, 2 and 3, written in Rust";
-+    homepage = "https://github.com/junkurihara/rust-rpxy";
-+    changelog = "https://github.com/junkurihara/rust-rpxy/releases/tag/${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [
-+      jpteb
-+    ];
-+    mainProgram = "rpxy";
-+    platforms = lib.platforms.all;
++    homepage = "https://github.com/sjaehn/BVibratr";
++    description = "Flavoured vibrato as an instrument LV2 plugin";
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl3Plus;
 +  };
 +})
