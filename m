@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.242.0 -> 2.246.0
-Date: Wed, 04 Mar 2026 07:34:51 +0000
-Message-ID: <496350.merged.1772609691@nixpkgs.nixlore.dev>
-In-Reply-To: <496350@nixpkgs.nixlore.dev>
-References: <496350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: remove icon in not spec-compliant location
+Date: Wed, 04 Mar 2026 07:35:46 +0000
+Message-ID: <496376.c3995818044@nixpkgs.nixlore.dev>
+In-Reply-To: <496376@nixpkgs.nixlore.dev>
+References: <496376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496350
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496376#issuecomment-3995818044
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d85430e9d0890135bbe76374a3e0c931fd888672.
+I think this should be fine, considering we put it in both places to begin with
