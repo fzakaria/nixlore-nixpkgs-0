@@ -1,15 +1,22 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: move icon to spec-compliant location
-Date: Wed, 04 Mar 2026 00:11:31 +0000
-Message-ID: <495956.merged.1772583091@nixpkgs.nixlore.dev>
-In-Reply-To: <495956@nixpkgs.nixlore.dev>
-References: <495956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-geoip, sing-geosite: stop packaging .db files
+Date: Wed, 04 Mar 2026 00:12:15 +0000
+Message-ID: <495720.c3994357602@nixpkgs.nixlore.dev>
+In-Reply-To: <495720@nixpkgs.nixlore.dev>
+References: <495720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495956
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495720#issuecomment-3994357602
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 009a695bc1062c47d504278b96fde21c4db21826.
+> > > Please simply remove the geodb packages as Alpine's packagers did. Keeping these packages seems to recommend a dependency approach to our users that is not actually recommended (relying on a slow-updating package manager package instead of actually online HTTPS files that are updated on demand via ETAG).
+> > 
+> > 
+> > Some users may not like the idea of downloading random stuffs from the internet, even if they are data files.
+> 
+> Both sing-geoip and sing-geosite files are published on GitHub. If GitHub is untrusted, what about nixpkgs?
+
+I'm not saying not trusted, just that you have to download stuff from the internet, e.g. what if you are in an air-gaped environment (probably not a good example, but you get the idea).
