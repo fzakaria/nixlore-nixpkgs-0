@@ -1,17 +1,44 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] various: use installFonts hook
-Date: Wed, 04 Mar 2026 11:00:38 +0000
-Message-ID: <495715.c3996792650@nixpkgs.nixlore.dev>
-In-Reply-To: <495715@nixpkgs.nixlore.dev>
-References: <495715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Update/octave packages
+Date: Wed, 04 Mar 2026 11:00:51 +0000
+Message-ID: <495985.c3996793784@nixpkgs.nixlore.dev>
+In-Reply-To: <495985@nixpkgs.nixlore.dev>
+References: <495985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#issuecomment-3996792650
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985#issuecomment-3996793784
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The aporetic-bin package fails to build with this PR
+## `nixpkgs-review` result
 
-Looks like it's a naming collision of the font files.  I'm not sure if it's a good idea to use `installFonts` for it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495985`
+Commit: `d3176b9fac9e0aa63a1c23a715421f2e2ec1b6be`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- octavePackages.arduino
+- octavePackages.communications
+- octavePackages.dicom
+- octavePackages.general
+- octavePackages.geometry
+- octavePackages.image-acquisition
+- octavePackages.instrument-control
+- octavePackages.mapping
+- octavePackages.miscellaneous
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.ocl
+- octavePackages.octproj
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.zeromq
