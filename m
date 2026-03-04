@@ -1,34 +1,118 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Theo" <theo.johanson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] linux_6_1: 6.1.164 -> 6.1.165
-Date: Wed, 04 Mar 2026 15:07:01 +0000
-Message-ID: <496584.patch.6830eef70bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <496584@nixpkgs.nixlore.dev>
-References: <496584@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/40] freeipa: Add support for subUIDs and subGIDs (#492892)
+Date: Wed, 04 Mar 2026 15:07:02 +0000
+Message-ID: <496583.patch.a542077c1217@nixpkgs.nixlore.dev>
+In-Reply-To: <496583@nixpkgs.nixlore.dev>
+References: <496583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496584/commits/6830eef70bfb56709b232ee83915cce47dc013cb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496583/commits/a542077c1217524857d3a425d6d3e08fc50d30b9
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 12f7af3b6f65bef503dd038014502f30b9e103d5)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/nsswitch.nix    | 29 ++++++++++++++++++++++++++++
+ nixos/modules/security/ipa.nix       |  1 +
+ nixos/modules/services/misc/sssd.nix | 14 ++++++++++++++
+ 3 files changed, 44 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index b50ee40cfa2d..7ecb2de27d6b 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.164",
--        "hash": "sha256:074xlcrx5lvbkbwgahfvjlvak0j1nig9azfxfdl64zxzgdzhigrk",
-+        "version": "6.1.165",
-+        "hash": "sha256:1x1fsaax7yd5p3vwcgp04hbcafmwfqiw1bz0qxsip45yy62730as",
-         "lts": true
-     },
-     "5.15": {
+diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+index 354c506e0ae8..797d2422e27c 100644
+--- a/nixos/modules/config/nsswitch.nix
++++ b/nixos/modules/config/nsswitch.nix
+@@ -97,6 +97,30 @@
+         '';
+         default = [ ];
+       };
++
++      subuid = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        description = ''
++          List of subuid entries to configure in {file}`/etc/nsswitch.conf`.
++
++          Note that "files" is always prepended.
++
++          This option only takes effect if nscd is enabled.
++        '';
++        default = [ ];
++      };
++
++      subgid = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        description = ''
++          List of subgid entries to configure in {file}`/etc/nsswitch.conf`.
++
++          Note that "files" is always prepended.
++
++          This option only takes effect if nscd is enabled.
++        '';
++        default = [ ];
++      };
+     };
+   };
+ 
+@@ -133,6 +157,9 @@
+       services:  ${lib.concatStringsSep " " config.system.nssDatabases.services}
+       protocols: files
+       rpc:       files
++
++      subuid:    ${lib.concatStringsSep " " config.system.nssDatabases.subuid}
++      subgid:    ${lib.concatStringsSep " " config.system.nssDatabases.subgid}
+     '';
+ 
+     system.nssDatabases = {
+@@ -145,6 +172,8 @@
+         (lib.mkOrder 1499 [ "dns" ])
+       ];
+       services = lib.mkBefore [ "files" ];
++      subuid = lib.mkBefore [ "files" ];
++      subgid = lib.mkBefore [ "files" ];
+     };
+   };
+ }
+diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
+index b9ed5ff36bf7..0951cc0d262d 100644
+--- a/nixos/modules/security/ipa.nix
++++ b/nixos/modules/security/ipa.nix
+@@ -307,6 +307,7 @@ in
+           allowed_uids = lib.concatStringsSep ", " cfg.ifpAllowedUids;
+         };
+       };
++      subIDsIntegration = true;
+     };
+ 
+     networking.timeServers = lib.optional cfg.useAsTimeserver cfg.server;
+diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+index 05351a040916..5a4c3a3f45ca 100644
+--- a/nixos/modules/services/misc/sssd.nix
++++ b/nixos/modules/services/misc/sssd.nix
+@@ -93,6 +93,15 @@ in
+           Kerberos will be configured to cache credentials in SSS.
+         '';
+       };
++
++      subIDsIntegration = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Whether to use SSS as a source for subuid and subgid.
++        '';
++      };
++
+       environmentFile = lib.mkOption {
+         type = lib.types.nullOr lib.types.path;
+         default = null;
+@@ -246,6 +255,11 @@ in
+       services.openssh.authorizedKeysCommand = "/etc/ssh/authorized_keys_command";
+       services.openssh.authorizedKeysCommandUser = "nobody";
+     })
++
++    (lib.mkIf cfg.subIDsIntegration {
++      system.nssDatabases.subuid = [ "sss" ];
++      system.nssDatabases.subgid = [ "sss" ];
++    })
+   ];
+ 
+   meta.maintainers = with lib.maintainers; [ bbigras ];
