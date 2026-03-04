@@ -1,17 +1,15 @@
-From: "Diffumist" <Diffumist@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.420 -> 0.0.421
-Date: Wed, 04 Mar 2026 11:36:23 +0000
-Message-ID: <496535.r3888881667@nixpkgs.nixlore.dev>
-In-Reply-To: <496535@nixpkgs.nixlore.dev>
-References: <496535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: move icon to spec-compliant location
+Date: Wed, 04 Mar 2026 11:36:37 +0000
+Message-ID: <496460.merged.1772624197@nixpkgs.nixlore.dev>
+In-Reply-To: <496460@nixpkgs.nixlore.dev>
+References: <496460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496535#pullrequestreview-3888881667
-X-GitHub-Login: Diffumist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496460
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Diffumist <Diffumist@users.noreply.github.com>
+Merged into master as 3922d8b84e84cb3ca296c1fdd218a7596398d710.
