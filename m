@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mynk8" <mynk8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] fleet: 4.76.2 -> 4.81.0
-Date: Wed, 04 Mar 2026 11:30:38 +0000
-Message-ID: <495561.merged.1772623838@nixpkgs.nixlore.dev>
-In-Reply-To: <495561@nixpkgs.nixlore.dev>
-References: <495561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calendar-cli: 1.0.1 -> 0.15.0
+Date: Wed, 04 Mar 2026 11:51:39 +0000
+Message-ID: <495668.c3997054739@nixpkgs.nixlore.dev>
+In-Reply-To: <495668@nixpkgs.nixlore.dev>
+References: <495668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495561
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495668#issuecomment-3997054739
+X-GitHub-Login: mynk8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d39eb65d40561f4176279e826e3274e790b646a7.
+tested on x86_64-linux
+The build succeeds and the upstream tag change looks correct.
+The CLI runs successfully.
+
+`calendar-cli --version` reports the version `calendar_cli 1.0.2` which differs from the upstream tag version `0.15.0`
