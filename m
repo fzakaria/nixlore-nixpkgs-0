@@ -1,78 +1,265 @@
-From: "Yury Shvedov" <yury.shvedov@kaspersky.com>
+From: "Maxim Moskalets" <Maxim.Moskalets@kaspersky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] proxydetox: init at 0.13.0
-Date: Wed, 04 Mar 2026 14:13:18 +0000
-Message-ID: <496572.patch.47d7772cf170@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/proxydetox: init module
+Date: Wed, 04 Mar 2026 14:13:19 +0000
+Message-ID: <496572.patch.dfa1ce512d59@nixpkgs.nixlore.dev>
 In-Reply-To: <496572@nixpkgs.nixlore.dev>
 References: <496572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496572/commits/47d7772cf17053a9624ac12474b2d4172e41fe40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496572/commits/dfa1ce512d5991e87d6c9a2bfaaf0c8b0f22a42a
 X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A http proxy which can evaluate PAC files and forward to the correct
-parent proxy with authentication
+This is module which fully configures system service of proxydetox
+according to its options from help.
 
-Change-Id: If04bf68d0bdcf9827a376a5c96d48ec99284e108
+Change-Id: I242b0addbd7473fcc9c7160a2a248f3988cfd801
 ---
- pkgs/by-name/pr/proxydetox/package.nix | 49 ++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/pr/proxydetox/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/proxydetox.nix        | 223 ++++++++++++++++++
+ 2 files changed, 224 insertions(+)
+ create mode 100644 nixos/modules/services/networking/proxydetox.nix
 
-diff --git a/pkgs/by-name/pr/proxydetox/package.nix b/pkgs/by-name/pr/proxydetox/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9a474422d923..e79aa5433577 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1343,6 +1343,7 @@
+   ./services/networking/pptpd.nix
+   ./services/networking/privoxy.nix
+   ./services/networking/prosody.nix
++  ./services/networking/proxydetox.nix
+   ./services/networking/pyload.nix
+   ./services/networking/quassel.nix
+   ./services/networking/quicktun.nix
+diff --git a/nixos/modules/services/networking/proxydetox.nix b/nixos/modules/services/networking/proxydetox.nix
 new file mode 100644
-index 000000000000..49a5d1abb4d7
+index 000000000000..0fa421f8e2be
 --- /dev/null
-+++ b/pkgs/by-name/pr/proxydetox/package.nix
-@@ -0,0 +1,49 @@
++++ b/nixos/modules/services/networking/proxydetox.nix
+@@ -0,0 +1,223 @@
 +{
++  config,
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+
-+  krb5,
-+
-+  with-negotiate ? true,
++  pkgs,
++  ...
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "proxydetox";
-+  version = "0.13.0";
++let
++  inherit (lib)
++    attrNames
++    escapeShellArgs
++    flatten
++    getExe
++    isBool
++    isList
++    map
++    mkEnableOption
++    mkIf
++    mkOption
++    optional
++    removeAttrs
++    types
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "kiron1";
-+    repo = "proxydetox";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-czc91fIIgMfOY0kjj/gbc1zUD9xjpWMhFDfeWfa7BW4=";
++  cfg = config.services.proxydetox;
++
++  mkTcpKeepAliveField =
++    name: side:
++    mkOption {
++      type = with types; nullOr ints.positive;
++      default = null;
++      description = ''
++        TCP keep alive ${name} for ${side} sockets
++      '';
++    };
++
++  mkTcpKeepAlive = side: {
++    time = mkTcpKeepAliveField "time (in seconds)" side;
++    interval = mkTcpKeepAliveField "interval (in seconds)" side;
++    retries = mkTcpKeepAliveField "retries" side;
 +  };
-+  cargoHash = "sha256-nr9+DAa5B35UnkJM3fLnEVGlmhaZSLwP0qjAKP654lY=";
 +
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+  ];
++  mkArg =
++    cfg: cname: aname:
++    let
++      val = (cfg."${cname}".enable or cfg."${cname}");
++    in
++    optional (val != null) (
++      if isBool val then
++        optional val "--${aname}"
++      else if isList val then
++        map (val: [
++          "--${aname}"
++          (toString val)
++        ]) val
++      else
++        [
++          "--${aname}"
++          (toString val)
++        ]
++    );
 +
-+  buildInputs = [
-+    krb5
-+  ];
++  mkArgsFrom = cfg: names: flatten (map (name: mkArg cfg name name) names);
 +
-+  buildFeatures = lib.optional with-negotiate "negotiate";
++  mkArgsIgnore = cfg: blackList: mkArgsFrom cfg (attrNames (removeAttrs cfg blackList));
 +
-+  # To build libgssapi-sys
-+  env.LD_LIBRARY_PATH = lib.makeLibraryPath finalAttrs.buildInputs;
++  mkTcpKeepAliveArgs =
++    cfg: side:
++    flatten (
++      map (name: mkArg cfg."${side}-tcp-keepalive" name "${side}-tcp-keepalive-${name}") (
++        attrNames cfg."${side}-tcp-keepalive"
++      )
++    );
++in
++{
++  options.services.proxydetox = {
 +
-+  meta = {
-+    description = "Http proxy with atomatic configuration and authentication";
-+    longDescription = ''
-+      A http proxy which can evaluate PAC files and forward to the correct
-+      parent proxy with authentication.
++    enable = mkEnableOption ''
++      proxydetox service, which can evaluate PAC files and
++      forward to the correct parent proxy with authentication
 +    '';
-+    homepage = "https://proxydetox.colorto.cc/";
-+    downloadPage = "https://github.com/kiron1/proxydetox/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/kiron1/proxydetox/commits/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux; # TODO: This could be used under darwin
-+    maintainers = with lib.maintainers; [ maxmosk ];
-+    mainProgram = "proxydetox";
++
++    negotiate = mkOption {
++      type = with types; either bool str;
++      default = false;
++      description = "Enables Negotiate (SPNEGO) authentication";
++    };
++
++    listen = mkOption {
++      type = with types; listOf str;
++      default = [ "127.0.0.1:3128" ];
++      description = "Listening interface";
++    };
++
++    pac-file = mkOption {
++      type = with types; nullOr str;
++      default = null;
++      description = ''
++        PAC file to be used to decide which upstream proxy to forward the
++        request (local file path, http://, or https:// URI are accepted)
++      '';
++    };
++
++    my-ip-address = mkOption {
++      type = with types; nullOr str;
++      default = null;
++      description = ''
++        Custom IP address to be returned by the myIpAddress PAC function
++      '';
++    };
++
++    netrc-file = mkOption {
++      type = with types; nullOr str;
++      default = null;
++      description = ''
++        Custom IP address to be returned by the myIpAddress PAC function
++      '';
++    };
++
++    proxytunnel.enable = mkEnableOption ''
++      always use CONNECT method even for http resources
++    '';
++
++    direct-fallback.enable = mkEnableOption ''
++      falling back to direct connection when connecting via proxies fails
++    '';
++
++    connect-timeout = mkOption {
++      type = types.ints.positive;
++      default = 10;
++      description = ''
++        Timeout to establish a connection in fraction seconds
++      '';
++    };
++
++    race-connect.enable = mkEnableOption ''
++      race multiple connections at the same time
++    '';
++
++    parallel-connect = mkOption {
++      type = types.ints.positive;
++      default = 1;
++      description = ''
++        Number of connect attempts to perform in parallel
++      '';
++    };
++
++    client-tcp-keepalive = mkTcpKeepAlive "client";
++
++    server-tcp-keepalive = mkTcpKeepAlive "server";
++
++    extraArgs = mkOption {
++      type = with types; listOf str;
++      default = [ ];
++      description = "Extra arguments to proxydetox";
++    };
++
++    user = mkOption {
++      type = types.str;
++      default = "proxydetox";
++      description = "User account under which proxydetox runs.";
++    };
++
++    group = mkOption {
++      type = types.str;
++      default = "proxydetox";
++      description = "Group under which proxydetox runs.";
++    };
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.proxydetox;
++      defaultText = "pkgs.proxydetox";
++      description = "The proxydetox derivation to use";
++    };
 +  };
-+})
++
++  config = mkIf cfg.enable {
++    systemd.services.proxydetox = {
++      description = "A http proxy with PAC files and authentication support";
++      after = [ "network.target" ];
++      wantedBy = [ "default.target" ];
++      serviceConfig = {
++        Type = "simple";
++        User = cfg.user;
++        Group = cfg.group;
++        Restart = "on-failure";
++        ExecStart =
++          let
++            genericArgs = mkArgsIgnore cfg [
++              "enable"
++              "client-tcp-keepalive"
++              "server-tcp-keepalive"
++              "extraArgs"
++              "user"
++              "group"
++              "package"
++            ];
++            client-tcp-keepalive-args = mkTcpKeepAliveArgs cfg "client";
++            server-tcp-keepalive-args = mkTcpKeepAliveArgs cfg "server";
++            allArgs = genericArgs ++ client-tcp-keepalive-args ++ server-tcp-keepalive-args ++ cfg.extraArgs;
++          in
++          ''
++            ${getExe cfg.package} ${escapeShellArgs allArgs}
++          '';
++      };
++    };
++
++    users.users = mkIf (cfg.user == "proxydetox") {
++      proxydetox = {
++        inherit (cfg) group;
++        isSystemUser = true;
++      };
++    };
++
++    users.groups = mkIf (cfg.group == "proxydetox") {
++      proxydetox = { };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [
++    shved
++  ];
++}
