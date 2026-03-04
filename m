@@ -1,15 +1,16 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pihole-ftl
-Date: Wed, 04 Mar 2026 19:06:52 +0000
-Message-ID: <495341.closed.1772651212@nixpkgs.nixlore.dev>
-In-Reply-To: <495341@nixpkgs.nixlore.dev>
-References: <495341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pihole-ftl: fix build
+Date: Wed, 04 Mar 2026 19:07:30 +0000
+Message-ID: <495363.c3999591355@nixpkgs.nixlore.dev>
+In-Reply-To: <495363@nixpkgs.nixlore.dev>
+References: <495363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495341
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495363#issuecomment-3999591355
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.11`:
+- #496654
