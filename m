@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile-websocket: 0.2.1 -> 0.3.0
-Date: Wed, 04 Mar 2026 13:32:13 +0000
-Message-ID: <496563.patch.1407bb499ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <496563@nixpkgs.nixlore.dev>
-References: <496563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Bulk replace `http://` with `https://`
+Date: Wed, 04 Mar 2026 13:34:23 +0000
+Message-ID: <496560.c3997592709@nixpkgs.nixlore.dev>
+In-Reply-To: <496560@nixpkgs.nixlore.dev>
+References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496563/commits/1407bb499ce77348bf52e27bdf2fb72a9fc328b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560#issuecomment-3997592709
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/guile-websocket/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gu/guile-websocket/package.nix b/pkgs/by-name/gu/guile-websocket/package.nix
-index 14a04a1845f6..b5a4c04aebf9 100644
---- a/pkgs/by-name/gu/guile-websocket/package.nix
-+++ b/pkgs/by-name/gu/guile-websocket/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "guile-websocket";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   src = fetchurl {
-     url = "https://files.dthompson.us/releases/guile-websocket/guile-websocket-${finalAttrs.version}.tar.gz";
--    hash = "sha256-MurFAPXYjp1oq9gNCIH2e8xLmVsMUH0OdCpTVxhffVU=";
-+    hash = "sha256-G6bA0dF19KaLWM4AMldHfjkx/qDXBZOIGqcXfLmUg/w=";
-   };
- 
-   strictDeps = true;
+I have done a manual review of all changes, and dropped some patches that didn't make sense / were too opportunistic.
