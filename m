@@ -1,43 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/53] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.316 -> 0.13.317
-Date: Wed, 04 Mar 2026 01:57:45 +0000
-Message-ID: <496442.patch.200315e1f175@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/53] python3Packages.aiohomematic: 2026.3.0 -> 2026.3.4
+Date: Wed, 04 Mar 2026 01:57:46 +0000
+Message-ID: <496442.patch.a2bf5ce172b7@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/200315e1f1755a72fb05dc2e639754ddc172ab87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/a2bf5ce172b7eb675beda2903e9eee90c24729a4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/0.13.316...0.13.317
+Diff: https://github.com/SukramJ/aiohomematic/compare/2026.3.0...2026.3.4
 
-Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.317/CHANGELOG.md
+Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.3.4/changelog.md
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiohomematic/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 914ff97a29f3..07ed2d404e2d 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
+index 62b2933ef8f4..689014659341 100644
+--- a/pkgs/development/python-modules/aiohomematic/default.nix
++++ b/pkgs/development/python-modules/aiohomematic/default.nix
+@@ -12,19 +12,22 @@
+   pytest-xdist,
+   pytestCheckHook,
+   python-slugify,
++  pythonOlder,
+   setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.316";
-+  version = "0.13.317";
+   pname = "aiohomematic";
+-  version = "2026.3.0";
++  version = "2026.3.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
++  disabled = pythonOlder "3.14";
++
+   src = fetchFromGitHub {
+     owner = "SukramJ";
+     repo = "aiohomematic";
      tag = version;
--    hash = "sha256-wsL/85klBl6tHOZ0fq/AaUskIsqvKIJQ8fEtnQDZnF0=";
-+    hash = "sha256-hn6gy4DWeO/E5I/F7F/CJXNO/O8BIhDnN+8RRmdQ+oU=";
+-    hash = "sha256-7CN1/yB4vkY/B7k3kq6Qevlnff4pqr106pBu2t1j7tM=";
++    hash = "sha256-WN2Blfzt2sAYqSBqT3v3/bu2FOtfZtoAddl2H0efqvM=";
    };
  
    build-system = [ setuptools ];
