@@ -1,24 +1,15 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mihomo: add an option for processes info
-Date: Wed, 04 Mar 2026 01:44:20 +0000
-Message-ID: <436367.rc2881363085@nixpkgs.nixlore.dev>
-In-Reply-To: <436367.rc2875903164@nixpkgs.nixlore.dev>
-References: <436367@nixpkgs.nixlore.dev> <436367.rc2875903164@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 01:44:28 +0000
+Message-ID: <436367.c3994707418@nixpkgs.nixlore.dev>
+In-Reply-To: <436367@nixpkgs.nixlore.dev>
+References: <436367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436367#discussion_r2881363085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436367#issuecomment-3994707418
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mihomo.nix b/nixos/modules/services/networking/mihomo.nix
-> @@ -52,6 +60,10 @@ in
->  
->        Keep in mind, that you still need to enable TUN mode manually in Mihomo's configuration
->      '';
-> +
-> +    processesInfo = lib.mkEnableOption ''
-> +      necessary permission for Mihomo's systemd service for rules with processes info such as process-name.
-
-Yeah that'd be nice.
+You'd want to remove `.` at the end because of how `mkEnableOption` is defined.
