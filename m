@@ -1,33 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vibe-audio-visualizer: init at 3.0.0
-Date: Wed, 04 Mar 2026 00:09:03 +0000
-Message-ID: <495129.rc2881119103@nixpkgs.nixlore.dev>
-In-Reply-To: <495129.patch.d1a622bdf06f@nixpkgs.nixlore.dev>
-References: <495129@nixpkgs.nixlore.dev> <495129.patch.d1a622bdf06f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tdarr: init module
+Date: Wed, 04 Mar 2026 00:13:55 +0000
+Message-ID: <495417.rc2881131760@nixpkgs.nixlore.dev>
+In-Reply-To: <495417.patch.e2f3c268656a@nixpkgs.nixlore.dev>
+References: <495417@nixpkgs.nixlore.dev> <495417.patch.e2f3c268656a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495129#discussion_r2881119103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495417#discussion_r2881131760
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vibe-audio-visualizer/package.nix b/pkgs/by-name/vi/vibe-audio-visualizer/package.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/nixos/modules/services/misc/tdarr/node.nix b/nixos/modules/services/misc/tdarr/node.nix
+> @@ -0,0 +1,237 @@
 > [...]
-> +  alsa-lib,
+> +                Node priority for job assignment.
 > +
-> +  libGL,
-> +  libxkbcommon,
-> +  wayland,
+> +                `-1` means no priority. `0` is the highest priority, `1` is next, and so on.
+> +              '';
+> +            };
 > +
-> +  libgbm,
-> +
+> +            pollInterval = lib.mkOption {
+> +              type = lib.types.int;
 
 ```suggestion
-  alsa-lib,
-  libGL,
-  libxkbcommon,
-  wayland,
-  libgbm,
+              type = lib.types.ints.unsigned;
 ```
