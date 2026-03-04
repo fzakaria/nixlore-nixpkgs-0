@@ -1,112 +1,65 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] dupeguru: 4.3.1 -> 4.3.1-unstable-2026-01-06
-Date: Wed, 04 Mar 2026 03:23:21 +0000
-Message-ID: <496465.patch.16c7b8cd98c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] dupeguru: modernise
+Date: Wed, 04 Mar 2026 03:23:22 +0000
+Message-ID: <496465.patch.1b67fe9e5a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <496465@nixpkgs.nixlore.dev>
 References: <496465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496465/commits/16c7b8cd98c8548a5233d2116c09077c0afec8be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496465/commits/1b67fe9e5a4bd201e5a5bf7c198cf812495f4e85
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dupeguru/package.nix          | 20 +++++---------
- .../dupeguru/remove-setuptools-sandbox.patch  | 27 -------------------
- 2 files changed, 7 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/by-name/du/dupeguru/remove-setuptools-sandbox.patch
+ pkgs/by-name/du/dupeguru/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/du/dupeguru/package.nix b/pkgs/by-name/du/dupeguru/package.nix
-index 6de1948fb9af..d8d12c1c4a17 100644
+index d8d12c1c4a17..f90498dc5e61 100644
 --- a/pkgs/by-name/du/dupeguru/package.nix
 +++ b/pkgs/by-name/du/dupeguru/package.nix
-@@ -1,47 +1,41 @@
- {
-   stdenv,
-   lib,
--  python311Packages,
-+  python3Packages,
+@@ -4,9 +4,10 @@
+   python3Packages,
    gettext,
    qt5,
++  writableTmpDirAsHomeHook,
    fetchFromGitHub,
  }:
--let
--  python3Packages = python311Packages;
--in
- python3Packages.buildPythonApplication rec {
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
    pname = "dupeguru";
--  version = "4.3.1";
-+  version = "4.3.1-unstable-2026-01-06";
+   version = "4.3.1-unstable-2026-01-06";
  
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "arsenetar";
-     repo = "dupeguru";
--    rev = version;
--    hash = "sha256-/jkZiCapmCLMp7WfgUmpsR8aNCfb3gBELlMYaC4e7zI=";
-+    rev = "16aa6c21ffc2c33d44ff4a47bfa1a623c16ed626";
-+    hash = "sha256-0x2ZpjaxpWVhm9vimDA06y1BOvpoU6KZYz5MPAoWAts=";
-   };
- 
--  patches = [
--    ./remove-setuptools-sandbox.patch
--  ];
--
-   nativeBuildInputs = [
-     gettext
-     python3Packages.pyqt5
+@@ -25,6 +26,7 @@ python3Packages.buildPythonApplication rec {
      python3Packages.setuptools
-+    python3Packages.sphinx
+     python3Packages.sphinx
      qt5.wrapQtAppsHook
++    writableTmpDirAsHomeHook
    ];
  
    propagatedBuildInputs = with python3Packages; [
--    hsaudiotag3k
-+    distro
-     mutagen
-     polib
-     pyqt5
-     pyqt5-sip
-     semantic-version
-     send2trash
--    sphinx
-+    xxhash
+@@ -47,10 +49,6 @@ python3Packages.buildPythonApplication rec {
+     pytestCheckHook
    ];
  
-   makeFlags = [
-diff --git a/pkgs/by-name/du/dupeguru/remove-setuptools-sandbox.patch b/pkgs/by-name/du/dupeguru/remove-setuptools-sandbox.patch
-deleted file mode 100644
-index 983ea4dd7efc..000000000000
---- a/pkgs/by-name/du/dupeguru/remove-setuptools-sandbox.patch
-+++ /dev/null
-@@ -1,27 +0,0 @@
--diff --git a/build.py b/build.py
--index 06905a11..56d54a17 100644
----- a/build.py
--+++ b/build.py
--@@ -10,7 +10,7 @@ from optparse import OptionParser
-- import shutil
-- from multiprocessing import Pool
-- 
---from setuptools import sandbox
--+import subprocess
-- from hscommon import sphinxgen
-- from hscommon.build import (
--     add_to_pythonpath,
--@@ -118,7 +118,12 @@ def build_normpo():
-- def build_pe_modules():
--     print("Building PE Modules")
--     # Leverage setup.py to build modules
---    sandbox.run_setup("setup.py", ["build_ext", "--inplace"])
--+    result = subprocess.run(
--+        [sys.executable, "setup.py", "build_ext", "--inplace"],
--+        check=True,
--+    )
--+    if result.returncode != 0:
--+        sys.exit("Error building PE modules. Please check the output above.")
-- 
-- 
-- def build_normal():
+-  preCheck = ''
+-    export HOME="$(mktemp -d)"
+-  '';
+-
+   # Avoid double wrapping Python programs.
+   dontWrapQtApps = true;
+ 
+@@ -70,9 +68,10 @@ python3Packages.buildPythonApplication rec {
+     broken = stdenv.hostPlatform.isDarwin;
+     description = "GUI tool to find duplicate files in a system";
+     homepage = "https://github.com/arsenetar/dupeguru";
++    changelog = "https://github.com/arsenetar/dupeguru/releases/tag/${builtins.head (lib.strings.splitString "-" finalAttrs.version)}";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ novoxd ];
+     mainProgram = "dupeguru";
+   };
+-}
++})
