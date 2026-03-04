@@ -1,31 +1,45 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages.ggpol: remark as broken
-Date: Wed, 04 Mar 2026 20:07:55 +0000
-Message-ID: <496673.patch.2af097fa5d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <496673@nixpkgs.nixlore.dev>
-References: <496673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.28 -> 0.1.39
+Date: Wed, 04 Mar 2026 20:08:05 +0000
+Message-ID: <496668.r3891724400@nixpkgs.nixlore.dev>
+In-Reply-To: <496668@nixpkgs.nixlore.dev>
+References: <496668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496673/commits/2af097fa5d9cf5410522e16db200eeaf7b672b15
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496668#pullrequestreview-3891724400
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index c1f411130d5f..335b57f7018d 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -157220,7 +157220,7 @@
-       "version": "0.0.7",
-       "sha256": "11xr26kwmkjjb51wm44ydv0vcinc6k6faqwx4s2faj4iwidlys1m",
-       "depends": ["dplyr", "ggplot2", "glue", "gtable", "plyr", "rlang", "tibble"],
--      "broken": false
-+      "broken": true
-     },
-     "ggseas": {
-       "name": "ggseas",
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496668`
+Commit: `135518a91de297fcee2b8f8bc7f4ff4c5b91d3e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
