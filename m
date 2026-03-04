@@ -1,50 +1,52 @@
-From: "shellhazard" <shellhazard@users.noreply.github.com>
+From: "shellhazard" <shellhazard@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] changedetection-io: revert 0.54.2 -> 0.53.6
-Date: Wed, 04 Mar 2026 21:10:55 +0000
-Message-ID: <496698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] changedetection-io: 0.54.2 -> 0.53.6
+Date: Wed, 04 Mar 2026 21:10:56 +0000
+Message-ID: <496698.patch.202e4740d04b@nixpkgs.nixlore.dev>
+In-Reply-To: <496698@nixpkgs.nixlore.dev>
+References: <496698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496698/commits/202e4740d04b15150772623864de6b343bf54567
 X-GitHub-Login: shellhazard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting to an older version of this package that was skipped as the previous packaged version, the current packaged version and upstream are all currently broken at runtime.
-
-Resolves #496696.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496698
-base-commit: 183feaed4fc5eed537ebf1eb6ca8b5645ec3c4bf
+ pkgs/by-name/ch/changedetection-io/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
+index 62db8cd39712..5ea42955ee64 100644
+--- a/pkgs/by-name/ch/changedetection-io/package.nix
++++ b/pkgs/by-name/ch/changedetection-io/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "changedetection-io";
+-  version = "0.54.2";
++  version = "0.53.6";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+     tag = version;
+-    hash = "sha256-EOvZdPMfGfllM57hbc/HMHw1rh9n9uwlA4VSkoY0MWY=";
++    hash = "sha256-j7Dw6PLGt955wfQNriRHGtsJzCd50xpHJK0fqVvzIY4=";
+   };
+ 
+   pythonRelaxDeps = true;
+@@ -29,10 +29,12 @@ python3.pkgs.buildPythonApplication rec {
+       brotli
+       chardet
+       cryptography
++      diff-match-patch
+       elementpath
+       extruct
+       feedgen
+       flask
++      flask-babel
+       flask-compress
+       flask-cors
+       flask-expects-json
