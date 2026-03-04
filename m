@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202603031 -> 0.1.202603041
-Date: Wed, 04 Mar 2026 20:13:30 +0000
-Message-ID: <496514.merged.1772655210@nixpkgs.nixlore.dev>
-In-Reply-To: <496514@nixpkgs.nixlore.dev>
-References: <496514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.4.1 -> 4.4.2
+Date: Wed, 04 Mar 2026 20:17:18 +0000
+Message-ID: <496497.c4000027340@nixpkgs.nixlore.dev>
+In-Reply-To: <496497@nixpkgs.nixlore.dev>
+References: <496497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496497#issuecomment-4000027340
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2f72b4a4ddd399befb62d05bce78a64d465826e.
+@NixOS/nixpkgs-merge-bot merge
