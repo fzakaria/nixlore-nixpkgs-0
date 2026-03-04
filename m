@@ -1,17 +1,15 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.41.90 -> 0.43.45
-Date: Mon, 02 Mar 2026 18:27:01 +0000
-Message-ID: <470394.c3986115021@nixpkgs.nixlore.dev>
-In-Reply-To: <470394@nixpkgs.nixlore.dev>
-References: <470394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sssd: fix sssd-kcm wrong command-line options
+Date: Wed, 04 Mar 2026 01:45:09 +0000
+Message-ID: <470331.merged.1772588709@nixpkgs.nixlore.dev>
+In-Reply-To: <470331@nixpkgs.nixlore.dev>
+References: <470331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470394#issuecomment-3986115021
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470331
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MisileLab Sorry for not looking into this earlier. I reviewed PR https://github.com/NixOS/nixpkgs/pull/495030 as i thought was this one, but it was just a similar change. ~~I think the update script in your version is safer since it keeps the filters for prerelease and drafts, could you update the package version on your branch?~~
-
-Edit: strikethrough
+Merged into master as 9bdfd7a7158f76df981bdd50a963d10f538eb101.
