@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "palfrey" <palfrey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goofcord: 1.7.1 -> 2.2.0
-Date: Wed, 04 Mar 2026 10:59:53 +0000
-Message-ID: <487177.c3996788960@nixpkgs.nixlore.dev>
-In-Reply-To: <487177@nixpkgs.nixlore.dev>
-References: <487177@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvm_22
+Date: Wed, 04 Mar 2026 12:46:12 +0000
+Message-ID: <487193.c3997335048@nixpkgs.nixlore.dev>
+In-Reply-To: <487193@nixpkgs.nixlore.dev>
+References: <487193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487177#issuecomment-3996788960
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487193#issuecomment-3997335048
+X-GitHub-Login: palfrey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the implementation. I will open a follow-up PR after Goofcord releases a new version (including these changes). As of today, the commit is not tagged in Git yet.
-
-TL;DR: This PR is ready to merge; a follow-up PR will be opened.
+https://github.com/NixOS/nixpkgs/pull/487407 should fix this once it hits master
