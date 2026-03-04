@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] python312Packages.django_4: 4.2.28 -> 4.2.29
-Date: Wed, 04 Mar 2026 18:43:14 +0000
-Message-ID: <496639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.django_4: 4.2.28 -> 4.2.29
+Date: Wed, 04 Mar 2026 18:43:15 +0000
+Message-ID: <496639.patch.2211f0277c09@nixpkgs.nixlore.dev>
+In-Reply-To: <496639@nixpkgs.nixlore.dev>
+References: <496639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496639/commits/2211f0277c09eb412490356b1391bb3b2b26326a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #496374.
+https://docs.djangoproject.com/en/4.2/releases/4.2.29/
+https://www.djangoproject.com/weblog/2026/mar/03/security-releases/
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-25673, CVE-2026-25674
+(cherry picked from commit 68f65c4875a33470a9223332fc55700358c1c6ca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496639
-base-commit: b1505fd59cedf6e23009007623fe33f20daa232d
+ pkgs/development/python-modules/django/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
+index 0688f35b9855..598dfcfb7056 100644
+--- a/pkgs/development/python-modules/django/4.nix
++++ b/pkgs/development/python-modules/django/4.nix
+@@ -45,7 +45,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "4.2.28";
++  version = "4.2.29";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     tag = version;
+-    hash = "sha256-dxlTonT8zFIFGFrrOW4GFKOy5b0chcESxt9i9xHO8h4=";
++    hash = "sha256-30OcLxtACSxLJ1jT+k7fmM8CyMyleXSPc+l7/3JZKzI=";
+   };
+ 
+   patches = [
