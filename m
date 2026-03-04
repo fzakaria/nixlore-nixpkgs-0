@@ -1,109 +1,64 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python313Packages.ssh2-python
-Date: Wed, 04 Mar 2026 17:16:33 +0000
-Message-ID: <496616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lib.mkPackageVariants: init; openssl: migrate to mkPackageVariants
+Date: Wed, 04 Mar 2026 17:17:06 +0000
+Message-ID: <496617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496616
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496617
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Disclaimer: Co-authored by claude code
 
-- Unstable (26.05)
+Adds `lib.mkPackageVariants` to standardize multi-version package management in nixpkgs. Currently, packages like openssl, perl, etc. each reinvent their own variant handling — this provides a shared abstraction for it. Extensive tests added to lib/test/customisation.nix
 
-### Steps to reproduce
+Inspired by corepkgs' [`mkManyVariants`](https://github.com/ekala-project/corepkgs/blob/master/pkgs/mkManyVariants/default.nix), but adapted for nixpkgs:
 
-With a package that depends on `ssh2-python`:
-- `nix flake update`
-- `nixos-rebuild switch --flake .`
+| | corepkgs `mkManyVariants` | nixpkgs `mkPackageVariants` |
+|---|---|---|
+| `callPackage` | Uses internal `callFromScope` | Caller-provided `callPackage`, pre-bound via `splice.nix` (same pattern as `callPackage` itself) |
+| `allowAliases` | Reads from `config` directly | Explicit parameter, defaults to `config.allowAliases` in the splice binding |
+| Return value | `defaultPackage.override` | `defaultPackage` directly (override is already available via `callPackage`/`makeOverridable`) |
+| Feature variants | Not supported | Per-variant `overrideArgs` allows feature variants (e.g., `oqs`, `legacy`) that share version metadata but change build arguments |
+| File detection | Explicit paths required | Auto-detects `variants.nix` and `generic.nix` in caller's directory via `unsafeGetAttrPos` |
 
-### Can Hydra reproduce this build failure?
+The generic builder follows a curried pattern — first receives variant-specific args (version, hash, patches, plus helpers like `packageOlder`/`packageAtLeast`), then package args resolved by `callPackage`. All variants are accessible via passthru (e.g., `openssl.v1_1`, `openssl.v3_6`, `openssl.oqs`), and `pkg.override { ... }` flows through to the generic builder without per-package boilerplate.
 
-No, Hydra cannot reproduce this build failure.
+I migrated openssl as a proof-of-concept to verify everything works end-to-end, including by-name compatibility. The old monolithic `default.nix` is split into `generic.nix` (curried builder), `variants.nix` (version metadata), and a thin `package.nix` wrapper. `openssl_oqs` and `openssl_legacy` are also migrated from inline `.override` calls to proper variants. All backward-compat aliases are preserved.
 
-### Link to Hydra build job
+## Things done
 
-_No response_
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Relevant log output
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```console
-$ nix log /nix/store/n9xvszw296crkfcrxbdqjgi281jqh454-python3.13-ssh-2.0.6.drv
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing wheel setup hook
-Using wheelUnpackPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for ssh-2.0.6-py3-none-any.whl
-  - oras==0.1.30 not satisfied by version 0.2.41
-  - oras==0.1.30 not satisfied by version 0.2.41
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.12, NixOS, 26.05 (Yarara), 26.05.20260217.0182a36`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/dx2qikyb4dyb6hbdfywbmsyla0z5a1h3-source`
-```
-
-### Notify maintainers
-
-@Infinidoge 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/496616
+GitHub: https://github.com/NixOS/nixpkgs/pull/496617
+base-commit: 8169375de2943ec4239c3bb2aff8ae273f15ff0c
