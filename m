@@ -1,33 +1,35 @@
-From: "joshgodsiff" <joshgodsiff@users.noreply.github.com>
+From: "Josh Godsiff" <josh.godsiff@corro.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smithy-cli: init at version 1.68.0
-Date: Wed, 04 Mar 2026 00:25:45 +0000
-Message-ID: <496404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add joshgodsiff
+Date: Wed, 04 Mar 2026 00:25:46 +0000
+Message-ID: <496404.patch.935c6ef52081@nixpkgs.nixlore.dev>
+In-Reply-To: <496404@nixpkgs.nixlore.dev>
+References: <496404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404/commits/935c6ef5208127b5d4de06a5f8e837f4e29d48d5
 X-GitHub-Login: joshgodsiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Init smithy-cli at version 1.68.0
-
-Homepage: https://smithy.io/index.html
-Docs: https://smithy.io/2.0/quickstart.html
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496404
-base-commit: bd495905fe0e72dc042464e85eb5739ea067de14
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 385f9323c3a0..d26571cb129d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12925,6 +12925,12 @@
+     github = "joshainglis";
+     githubId = 1281131;
+   };
++  joshgodsiff = {
++    name = "Josh Godsiff";
++    email = "josh.godsiff@gmail.com";
++    github = "joshgodsiff";
++    githubId = 145132;
++  };
+   joshheinrichs-shopify = {
+     name = "Josh Heinrichs";
+     email = "josh.heinrichs@shopify.com";
