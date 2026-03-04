@@ -1,50 +1,40 @@
-From: "bentenjamin" <bentenjamin@users.noreply.github.com>
+From: "bentenjamin" <git@benten.8shield.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazarus: 4.4-0 -> 4.6-0
-Date: Wed, 04 Mar 2026 17:29:03 +0000
-Message-ID: <496619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazarus: 4.4-0 -> 4.6-0
+Date: Wed, 04 Mar 2026 17:29:04 +0000
+Message-ID: <496619.patch.ae572364e31c@nixpkgs.nixlore.dev>
+In-Reply-To: <496619@nixpkgs.nixlore.dev>
+References: <496619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496619/commits/ae572364e31c159ce16f7e036bc96fd343528886
 X-GitHub-Login: bentenjamin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Lazarus to 4.6-0
-[Release announcement](https://forum.lazarus.freepascal.org/index.php/topic,73549.0.html)
-[Commits since 4.4](https://gitlab.com/freepascal.org/lazarus/lazarus/-/compare/lazarus_4_4...lazarus_4_6?from_project_id=28419588)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496619
-base-commit: 400de68cd101e8cfebffea121397683caf7f5a34
+ pkgs/development/compilers/fpc/lazarus.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
+index 96e8b93a0951..81a887e2f228 100644
+--- a/pkgs/development/compilers/fpc/lazarus.nix
++++ b/pkgs/development/compilers/fpc/lazarus.nix
+@@ -27,7 +27,7 @@
+ #  1. the build date is embedded in the binary through `$I %DATE%` - we should dump that
+ 
+ let
+-  version = "4.4-0";
++  version = "4.6-0";
+ 
+   # as of 2.0.10 a suffix is being added. That may or may not disappear and then
+   # come back, so just leave this here.
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/lazarus/Lazarus%20Zip%20_%20GZip/Lazarus%20${majorMinorPatch version}/lazarus-${version}.tar.gz";
+-    hash = "sha256-GQ7ce3p7GEMFAslkpF399UGP8Wu8rVwEQjszoJ0izAY=";
++    hash = "sha256-MHGuGA/6PCYhaaY7by1X2qbx/r48hK6Nn5A8CGwaAlo=";
+   };
+ 
+   postPatch = ''
