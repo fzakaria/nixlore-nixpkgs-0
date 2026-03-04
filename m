@@ -1,38 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.aioresponses: fix DeprecationWarning
-Date: Wed, 04 Mar 2026 06:04:40 +0000
-Message-ID: <496488.patch.16a3ce8d1b40@nixpkgs.nixlore.dev>
-In-Reply-To: <496488@nixpkgs.nixlore.dev>
-References: <496488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devenv: 1.11.2 -> 2.0
+Date: Wed, 04 Mar 2026 06:04:51 +0000
+Message-ID: <496385.rc2882007958@nixpkgs.nixlore.dev>
+In-Reply-To: <496385.rc2881103933@nixpkgs.nixlore.dev>
+References: <496385@nixpkgs.nixlore.dev> <496385.rc2881103933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496488/commits/16a3ce8d1b40b3b873d071fa052da4009cf729d2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496385#discussion_r2882007958
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests of e.g. aiohasupervisor previously failed with
+> diff --git a/pkgs/tools/package-management/nix/modular/packaging/components.nix b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+> @@ -368,6 +368,8 @@ in
+>    nix-main-c = callPackage ../src/libmain-c/package.nix { };
+>  
+>    nix-cmd = callPackage ../src/libcmd/package.nix { };
+> +  # used by devenv, needs upstreaming
+> +  ${whenAtLeast "2.32pre" "nix-cmd-c"} = callPackage ../src/libcmd-c/package.nix { };
 
-    DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
----
- pkgs/development/python-modules/aioresponses/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Unfortunately this breaks linter:
 
-diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
-index 73c1e562bf23..e3ec08c122ce 100644
---- a/pkgs/development/python-modules/aioresponses/default.nix
-+++ b/pkgs/development/python-modules/aioresponses/default.nix
-@@ -25,6 +25,12 @@ buildPythonPackage rec {
-     hash = "sha256-uGHN/l3FjzuK+sewppc9XXsstgjdD2JT0WuO6Or23xE=";
-   };
- 
-+  postPatch = ''
-+    # https://github.com/pnuckowski/aioresponses/pull/278
-+    substituteInPlace aioresponses/core.py \
-+      --replace-fail asyncio.iscoroutinefunction inspect.iscoroutinefunction
-+  '';
-+
-   nativeBuildInputs = [
-     pbr
-     setuptools
+```
+> - pkgs/by-name/de/devenv: File package.nix at line 43 contains the path expression "../../../tools/package-management/nix/modular/src/libcmd-c/package.nix" which may point outside the directory of that package.
+       >   This is undesirable because it creates dependencies between internal paths, making it harder to reorganise Nixpkgs in the future.
+       >   Alternatives include:
+       >   - If you are creating a new version of a package with a common file between versions, consider following the recommendation in https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions.
+       >   - If the path being referenced could be considered a stable interface with multiple uses, consider exposing it via a `pkgs` attribute, then taking it as a attribute argument in package.nix.
+       >   - If the path being referenced is internal and has multiple uses, consider passing the file as an explicit `callPackage` argument in `pkgs/top-level/all-packages.nix`.
+       >   - If the path being referenced is internal and will need to be modified independently of the original, consider copying it into the pkgs/by-name/de/devenv directory.
+       >
+```
+
+I'll leave it as it is and try to upstream changes in the following days.
