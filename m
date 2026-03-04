@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyprland: 2.6.2 -> 3.1.0
-Date: Wed, 04 Mar 2026 15:13:44 +0000
-Message-ID: <495228.merged.1772637224@nixpkgs.nixlore.dev>
-In-Reply-To: <495228@nixpkgs.nixlore.dev>
-References: <495228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atinout: move LANG into env for structuredAttrs
+Date: Wed, 04 Mar 2026 15:31:50 +0000
+Message-ID: <495185.rc2884465752@nixpkgs.nixlore.dev>
+In-Reply-To: <495185.rc2883773068@nixpkgs.nixlore.dev>
+References: <495185@nixpkgs.nixlore.dev> <495185.rc2883773068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495228
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495185#discussion_r2884465752
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a7ca5b3fca9ad3a5b17c2aef5c1720150e3a5ef.
+> diff --git a/pkgs/by-name/at/atinout/package.nix b/pkgs/by-name/at/atinout/package.nix
+> @@ -10,8 +10,13 @@ stdenv.mkDerivation {
+> [...]
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.cc.isClang) "-Werror=implicit-fallthrough=0";
+> -  LANG = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+> +  env = {
+> +    LANG = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+> +  }
+> +  // lib.optionalAttrs (!stdenv.cc.isClang) {
+> +    NIX_CFLAGS_COMPILE = "-Werror=implicit-fallthrough=0";
+> +  };
+
+I can understand the change to `-Wno-xxx` (I didn't know that was equivalent to `=0`), but why go back to `optionalString`?
