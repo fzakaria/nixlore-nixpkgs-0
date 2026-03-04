@@ -1,49 +1,33 @@
-From: "jungnoh" <jungnoh@users.noreply.github.com>
+From: "joshgodsiff" <joshgodsiff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xrdp: Expose xorgxrdp build options
+Subject: [PATCH 0/2] smithy-cli: init at version 1.68.0
 Date: Wed, 04 Mar 2026 00:25:45 +0000
-Message-ID: <496403@nixpkgs.nixlore.dev>
+Message-ID: <496404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496403
-X-GitHub-Login: jungnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404
+X-GitHub-Login: joshgodsiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to enable glamor for xorgxrdp by adding some dependencies and setting [--enable-glamor to build options](https://github.com/neutrinolabs/xorgxrdp/blob/49746f360ed161b3970002ea789cfa1f95baf6b1/configure.ac#L130).
-However [xorgxrdp's derivation](https://github.com/NixOS/nixpkgs/blob/cd14ccce9796eb072263ec557d7809a9c996d0b2/pkgs/by-name/xr/xrdp/package.nix#L34) isn't exposed to nixpkgs, so I had to write an overlay that adds these.
+## Things done
 
-```nix
-(final: prev: {
-  xrdp = prev.xrdp.overrideAttrs (
-    old:
-    let
-      xorgxrdp = prev.xrdp.xorgxrdp.overrideAttrs (xorgOld: {
-        buildInputs = xorgOld.buildInputs ++ [
-          final.mesa
-          final.libgbm
-          final.libepoxy
-        ];
-        configureFlags = (xorgOld.configureFlags or [ ]) ++ [ "--enable-glamor" ];
-      });
-    in
-    {
-      postInstall = builtins.replaceStrings [ "${prev.xrdp.xorgxrdp}" ] [ "${xorgxrdp}" ] old.postInstall;
-      passthru = old.passthru // {
-        inherit xorgxrdp;
-      };
-    }
-  );
-})
-```
+Init smithy-cli at version 1.68.0
 
-It would be better if we could configure build options for xorgxrdp without adding an overlay. I see two possible ways to improve this:
- 
-1. Move xorgxrdp into a separate package so that options can be overridden with `overrideAttrs`.
-2. Without moving xorgxrdp into a separate package, add options to xrdp that can be passed into xorgxrdp's derivation.
+Homepage: https://smithy.io/index.html
+Docs: https://smithy.io/2.0/quickstart.html
 
-I'm willing to open a PR but would like input from maintainers on which option to take.
-Option 1 seems like the trivial way to fix this, but making xorgxrdp into a separate package might not be a good idea since xorgxrdp without xrdp is pretty useless.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496403
+GitHub: https://github.com/NixOS/nixpkgs/pull/496404
+base-commit: bd495905fe0e72dc042464e85eb5739ea067de14
