@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp-light: 2026.02.21 -> 2026.03.03
-Date: Wed, 04 Mar 2026 13:26:43 +0000
-Message-ID: <496343.c3997547663@nixpkgs.nixlore.dev>
-In-Reply-To: <496343@nixpkgs.nixlore.dev>
-References: <496343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.aioresponses: fix DeprecationWarning
+Date: Wed, 04 Mar 2026 13:32:13 +0000
+Message-ID: <496488.merged.1772631133@nixpkgs.nixlore.dev>
+In-Reply-To: <496488@nixpkgs.nixlore.dev>
+References: <496488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496343#issuecomment-3997547663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496488
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/nix-community/nixpkgs-update/pull/524
+Merged into staging as cfa722dd27e01ee03e5e2a64f2c59278b3c88290.
