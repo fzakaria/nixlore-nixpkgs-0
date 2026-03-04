@@ -1,28 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpl: 1.18 -> 1.18.1
-Date: Wed, 04 Mar 2026 15:15:39 +0000
-Message-ID: <496280.c3998194344@nixpkgs.nixlore.dev>
-In-Reply-To: <496280@nixpkgs.nixlore.dev>
-References: <496280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
+Date: Wed, 04 Mar 2026 15:16:35 +0000
+Message-ID: <496253.rc2884378835@nixpkgs.nixlore.dev>
+In-Reply-To: <496253.patch.1193a3579f9d@nixpkgs.nixlore.dev>
+References: <496253@nixpkgs.nixlore.dev> <496253.patch.1193a3579f9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496280#issuecomment-3998194344
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2884378835
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avdv wants to merge this PR.
+> diff --git a/pkgs/by-name/he/helix-unwrapped/package.nix b/pkgs/by-name/he/helix-unwrapped/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +      installShellFiles
+> +      mdbook
+> +    ];
+> +
+> +    env = {
+> +      # disable fetching and building of tree-sitter grammars in the helix-term build.rs
+> +      HELIX_DISABLE_AUTO_GRAMMAR_BUILD = "1";
+> +      HELIX_DEFAULT_RUNTIME = "${runtimeDir}";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: avdv is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: avdv is a maintainer of all touched packages.
+```suggestion
+      HELIX_DEFAULT_RUNTIME = "${finalAttrs.src}/runtime";
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+
+Dropping your `runtimeDir` definition and using this should be equivalent.
+Moreover in `runtime/` there is a `queries` directory you probably want to drop.
+
+Even if actually using `runtimeDir = runCommand ...` (i.e. copying the runtime files in a separate store path) makes sense if your goal is to keep the closure as small as possible, otherwise doing as I suggest above would put the entire helix's source in the helix's runtime closure. We are talking about ~7MB so it's up to you if you want to simplify the code and lose 7MB, I don't have strong opinions.
