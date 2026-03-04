@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfd: 12.3.1 -> 12.3.2
+Subject: Re: [PATCH 0/1] eksctl: 0.223.0 -> 0.224.0
 Date: Wed, 04 Mar 2026 09:23:54 +0000
-Message-ID: <496493.c3996286429@nixpkgs.nixlore.dev>
-In-Reply-To: <496493@nixpkgs.nixlore.dev>
-References: <496493@nixpkgs.nixlore.dev>
+Message-ID: <496498.c3996286509@nixpkgs.nixlore.dev>
+In-Reply-To: <496498@nixpkgs.nixlore.dev>
+References: <496498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496493#issuecomment-3996286429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496498#issuecomment-3996286509
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chewblacka wants to merge this PR.
+@xrelkd wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chewblacka is a maintainer of all touched packages.
+- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xrelkd is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
