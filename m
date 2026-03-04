@@ -1,56 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/53] python3Packages.aioamazondevices: 12.0.1 -> 13.0.0
-Date: Wed, 04 Mar 2026 01:56:59 +0000
-Message-ID: <496442.patch.260df68cc5e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/53] python3Packages.bumble: 0.0.223 -> 0.0.226
+Date: Wed, 04 Mar 2026 01:57:00 +0000
+Message-ID: <496442.patch.829bea066501@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/260df68cc5e2f318dd94db6ec19bde011d51b4b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/829bea06650151cb9e41385e676daca6ccb58e68
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chemelli74/aioamazondevices/compare/v12.0.1...v13.0.0
+Diff: https://github.com/google/bumble/compare/v0.0.223...v0.0.226
 
-Changelog: https://github.com/chemelli74/aioamazondevices/blob/v13.0.0/CHANGELOG.md
+Changelog: https://github.com/google/bumble/releases/tag/v0.0.226
 ---
- .../development/python-modules/aioamazondevices/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bumble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
-index c6eaae348f7a..ad693fed53f7 100644
---- a/pkgs/development/python-modules/aioamazondevices/default.nix
-+++ b/pkgs/development/python-modules/aioamazondevices/default.nix
-@@ -1,5 +1,6 @@
- {
-   aiohttp,
-+  anyio,
-   beautifulsoup4,
-   buildPythonPackage,
-   colorlog,
-@@ -15,20 +16,21 @@
+diff --git a/pkgs/development/python-modules/bumble/default.nix b/pkgs/development/python-modules/bumble/default.nix
+index 8235e54a6541..ebcdfdfe7de7 100644
+--- a/pkgs/development/python-modules/bumble/default.nix
++++ b/pkgs/development/python-modules/bumble/default.nix
+@@ -28,14 +28,14 @@
  
  buildPythonPackage rec {
-   pname = "aioamazondevices";
--  version = "12.0.1";
-+  version = "13.0.0";
+   pname = "bumble";
+-  version = "0.0.223";
++  version = "0.0.226";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aioamazondevices";
+     owner = "google";
+     repo = "bumble";
      tag = "v${version}";
--    hash = "sha256-QLIn5pI6Mol+dPDGZpAnCfG3dMoxzKLJ6d77uyn8Cvk=";
-+    hash = "sha256-ZqGRUxEKaqTO5V5KP75mT9BeOZVir9618Mi+1/GxHEM=";
+-    hash = "sha256-Iei2RBk7Tpb8yeTKdtftJfbG3DwuGjvBZuhhs+nMKcU=";
++    hash = "sha256-sZFP/Vdk8L7oL6+AbsyqmEar3K4oR9rp78mDBxIVdeY=";
    };
  
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-     aiohttp
-+    anyio
-     beautifulsoup4
-     colorlog
-     langcodes
+   build-system = [
