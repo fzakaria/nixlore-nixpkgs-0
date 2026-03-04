@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screenly-cli: 1.1.0 -> 1.1.1
-Date: Wed, 04 Mar 2026 07:23:37 +0000
-Message-ID: <496508.patch.b9a175d51ccf@nixpkgs.nixlore.dev>
-In-Reply-To: <496508@nixpkgs.nixlore.dev>
-References: <496508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release: remove transmission_4-gtk from darwin channel blockers
+Date: Wed, 04 Mar 2026 07:24:58 +0000
+Message-ID: <496445.c3995779971@nixpkgs.nixlore.dev>
+In-Reply-To: <496445@nixpkgs.nixlore.dev>
+References: <496445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496508/commits/b9a175d51ccffc056487c32b38c4f8d35d74d6bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496445#issuecomment-3995779971
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/screenly-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
-index 324affbf886d..f266522a8b02 100644
---- a/pkgs/by-name/sc/screenly-cli/package.nix
-+++ b/pkgs/by-name/sc/screenly-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "screenly-cli";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "screenly";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Icx0Nkn0ScbNTmXllkUj6DPhGqzh8HnIQPpej4ABJac=";
-+    hash = "sha256-g8qVlZVsHA0FiAK58AWH/LDyCopBBFPO4ocbz4rCivk=";
-   };
- 
--  cargoHash = "sha256-XYXWbwuoPqL93R8Bre26kBPxkiXpJ0Dg06cBOyDK8ok=";
-+  cargoHash = "sha256-yM7ueeYvJANBOaV/j7tlp+vVke/C2FepZ5Sd1IIqYX8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I _think_ the original intention wasn't to block on transmission in particular but to pull packages frequently used in GUI apps.  (I'm not a darwin person myself, so I'd say these decisions are up to you.)
