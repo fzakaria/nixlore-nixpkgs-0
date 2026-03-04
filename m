@@ -1,28 +1,35 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "CherryKitten" <CherryKitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Wed, 04 Mar 2026 01:40:06 +0000
-Message-ID: <494785.rc2881353432@nixpkgs.nixlore.dev>
-In-Reply-To: <494785.rc2881307792@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev> <494785.rc2881307792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: build web assets from source
+Date: Wed, 04 Mar 2026 09:21:52 +0000
+Message-ID: <495006.c3996276313@nixpkgs.nixlore.dev>
+In-Reply-To: <495006@nixpkgs.nixlore.dev>
+References: <495006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2881353432
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495006#issuecomment-3996276313
+X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-> @@ -2,48 +2,66 @@
-> [...]
-> +      GIT_HASH = finalAttrs.src.rev;
->      })
-> -    ./0002-fix-network-call.patch
->    ];
->  
->    pnpmDeps = fetchPnpmDeps {
->      inherit (finalAttrs) pname version src;
-> -    pnpm = pnpm_9;
 
-Because upstream development is highly active and keeping track of updates. Additionally, the current pnpm is the latest version. 
-I think unpinned version is simpler for maintanence.
+I built it locally and it looks good, not seeing any differences in the final result, other than the one License file which is basically a source file and not needed in the final output.
+
+@blakesmith do you have any concerns about this change that i might not be thinking about? If not, i think this can be merged.
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495006`
+Commit: `6322568b7d1b91ab14c9520fd94410ba4826cd29`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gotosocial
+- nixpkgs-manual
