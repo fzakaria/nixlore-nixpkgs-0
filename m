@@ -1,19 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "THS-on" <THS-on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] commet-chat: init at 0.4.2+hotfix.2
-Date: Wed, 04 Mar 2026 04:41:55 +0000
-Message-ID: <491888.r3886653532@nixpkgs.nixlore.dev>
-In-Reply-To: <491888@nixpkgs.nixlore.dev>
-References: <491888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvbandwidth: add package
+Date: Wed, 04 Mar 2026 08:03:47 +0000
+Message-ID: <491662.c3995918280@nixpkgs.nixlore.dev>
+In-Reply-To: <491662@nixpkgs.nixlore.dev>
+References: <491662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491888#pullrequestreview-3886653532
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491662#issuecomment-3995918280
+X-GitHub-Login: THS-on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+@ConnorBaker @Mic92 can one of you have a look?
