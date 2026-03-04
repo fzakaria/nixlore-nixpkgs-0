@@ -1,46 +1,31 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "rczb" <rc-zb@foxmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] racket{,-minimal}: fix update script, 9.0 -> 9.1, remove obsolete patch
-Date: Wed, 04 Mar 2026 08:20:28 +0000
-Message-ID: <496512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] racket{,-minimal}: fix updater
+Date: Wed, 04 Mar 2026 08:20:29 +0000
+Message-ID: <496512.patch.92db35e4275c@nixpkgs.nixlore.dev>
+In-Reply-To: <496512@nixpkgs.nixlore.dev>
+References: <496512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496512/commits/92db35e4275c2d565161ecb9c4ff5470ce4d0ef0
 X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496512
-base-commit: 9687731fb44387256d16668be8ed0c08a8a495a4
+ pkgs/by-name/ra/racket/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ra/racket/update.py b/pkgs/by-name/ra/racket/update.py
+index 284c77bce1d6..5990cc96e9f8 100755
+--- a/pkgs/by-name/ra/racket/update.py
++++ b/pkgs/by-name/ra/racket/update.py
+@@ -49,7 +49,7 @@ down_page_path = homepage.find(
+ down_page = BeautifulSoup(requests.get(SITE + "/" + down_page_path).text, "html.parser")
+ down_table = down_page.find(class_="download-table")
+ 
+-full = find_info(down_table, "Racket", "Unix")
++full = find_info(down_table, "Racket", "All Platforms")
+ minimal = find_info(down_table, "Minimal Racket", "All Platforms")
+ 
+ with open(MANIFEST_FILENAME, "w", encoding="utf-8") as f:
