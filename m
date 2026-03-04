@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fenics-dolfinx: fix build on darwin
-Date: Tue, 03 Mar 2026 23:59:17 +0000
-Message-ID: <477092.merged.1772582357@nixpkgs.nixlore.dev>
-In-Reply-To: <477092@nixpkgs.nixlore.dev>
-References: <477092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
+Date: Wed, 04 Mar 2026 00:44:43 +0000
+Message-ID: <477199.c3994486681@nixpkgs.nixlore.dev>
+In-Reply-To: <477199@nixpkgs.nixlore.dev>
+References: <477199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477092
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199#issuecomment-3994486681
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a9af261292880f98f047ffb3417ab583d1291ce.
+Please rebase in a few minutes when the other PR is merged.
