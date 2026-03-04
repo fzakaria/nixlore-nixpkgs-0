@@ -1,42 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/89] python3Packages.iamdata: 0.1.202603031 -> 0.1.202603041
-Date: Wed, 04 Mar 2026 22:28:49 +0000
-Message-ID: <496714.patch.bf17b6d8d767@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/89] python3Packages.mypy-boto3-logs: 1.42.10 -> 1.42.60
+Date: Wed, 04 Mar 2026 22:28:50 +0000
+Message-ID: <496714.patch.24866ab2abd5@nixpkgs.nixlore.dev>
 In-Reply-To: <496714@nixpkgs.nixlore.dev>
 References: <496714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/bf17b6d8d76782d652c7549f209cdfc833920e5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/24866ab2abd5774b05a3d1e248a04e7e0f064876
 X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202603031...v0.1.202603041
-
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202603041
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index c25d79753eef..d66c4572a393 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 95ac1a6a3eaf..2e21d3ab7720 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -806,8 +806,8 @@ in
+       "sha256-VGQzgnrUynTDjfYpEk+FR+PrljbULl0UpbeqbaPKqSc=";
  
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202603031";
-+  version = "0.1.202603041";
-   pyproject = true;
+   mypy-boto3-logs =
+-    buildMypyBoto3Package "logs" "1.42.10"
+-      "sha256-Or5B12+lM/6CJUtOAIEjcv2PJA3/18Dd1L40UD0feD8=";
++    buildMypyBoto3Package "logs" "1.42.60"
++      "sha256-CBENMtkzLXqgjCy6D1w4E+0b63TGgudAdRn+Tz0bK/8=";
  
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/kSoNHtnhdczU9gos+FY46ILx9OcjhBHTNDVv7T8LDY=";
-+    hash = "sha256-LsBAC6EAHl/vrGmiOy/fJoUhq5a73Qs07M7Fh7bF6mY=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+   mypy-boto3-lookoutequipment =
+     buildMypyBoto3Package "lookoutequipment" "1.42.3"
