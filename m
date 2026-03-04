@@ -2,14 +2,14 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.certbot: 5.2.2 -> 5.3.1
 Date: Wed, 04 Mar 2026 02:00:43 +0000
-Message-ID: <496436.c3994754620@nixpkgs.nixlore.dev>
+Message-ID: <496436.closed.1772589643@nixpkgs.nixlore.dev>
 In-Reply-To: <496436@nixpkgs.nixlore.dev>
 References: <496436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496436#issuecomment-3994754620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496436
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in #496442
+Closed without merging.
