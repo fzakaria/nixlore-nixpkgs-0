@@ -1,17 +1,30 @@
 From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
-Date: Wed, 04 Mar 2026 17:20:06 +0000
-Message-ID: <496253.rc2885068027@nixpkgs.nixlore.dev>
-In-Reply-To: <496253.rc2884609115@nixpkgs.nixlore.dev>
-References: <496253@nixpkgs.nixlore.dev> <496253.rc2884609115@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 17:21:16 +0000
+Message-ID: <496253.rc2885073295@nixpkgs.nixlore.dev>
+In-Reply-To: <496253.rc2884644052@nixpkgs.nixlore.dev>
+References: <496253@nixpkgs.nixlore.dev> <496253.rc2884644052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2885068027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2885073295
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> diff --git a/pkgs/by-name/ev/evil-helix/package.nix b/pkgs/by-name/ev/evil-helix/package.nix
+> @@ -5,44 +5,59 @@
+> [...]
+> +    postInstall = ''
+> +      installShellCompletion contrib/completion/hx.{bash,fish,zsh}
+> +      mkdir -p $out/share/{applications,icons/hicolor/256x256/apps}
+> +      cp contrib/Helix.desktop $out/share/applications
+> +      cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
+> +
+> +      mv $out/bin/hx $out/bin/hx-unwrapped
+> +      makeWrapper $out/bin/hx-unwrapped $out/bin/hx --set HELIX_RUNTIME ${helix.runtime}
 
-Ok you convinced me, but at this point let's use `runCommand` as `yazi` did, ok?
+Mmm it was `wrapProgram` then, something like:
+```
+wrapProgram $out/bin/hx --set HELIX_RUNTIME ${helix.runtime}
+```
