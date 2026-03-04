@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tdarr: init module
-Date: Wed, 04 Mar 2026 00:26:58 +0000
-Message-ID: <495417.rc2881166209@nixpkgs.nixlore.dev>
-In-Reply-To: <495417.patch.e2f3c268656a@nixpkgs.nixlore.dev>
-References: <495417@nixpkgs.nixlore.dev> <495417.patch.e2f3c268656a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.110.0 -> 0.111.0
+Date: Wed, 04 Mar 2026 00:32:19 +0000
+Message-ID: <495526.merged.1772584339@nixpkgs.nixlore.dev>
+In-Reply-To: <495526@nixpkgs.nixlore.dev>
+References: <495526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495417#discussion_r2881166209
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495526
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/tdarr.nix b/nixos/tests/tdarr.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +
-> +    with subtest("systemd hardening applied"):
-> +        machine.succeed(
-> +            "systemctl show tdarr-server.service --property=NoNewPrivileges | grep -q yes"
-> +        )
-> +        machine.succeed(
-> +            "systemctl show tdarr-node-main.service --property=NoNewPrivileges | grep -q yes"
-> +        )
-
-We are testing the systemd module here, not tdarr.
+Merged into master as 3e8ec8c8e6969bb1651c49bc91758781263dc036.
