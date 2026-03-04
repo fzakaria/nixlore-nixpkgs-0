@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wxwidgets_3_3: 3.3.1 -> 3.3.2
-Date: Wed, 04 Mar 2026 21:59:36 +0000
-Message-ID: <496298.merged.1772661576@nixpkgs.nixlore.dev>
-In-Reply-To: <496298@nixpkgs.nixlore.dev>
-References: <496298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: document write permissions
+Date: Wed, 04 Mar 2026 22:00:39 +0000
+Message-ID: <496418.c4000570923@nixpkgs.nixlore.dev>
+In-Reply-To: <496418@nixpkgs.nixlore.dev>
+References: <496418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496298
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496418#issuecomment-4000570923
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4f0fc1726719c29f5ae0e08d217222e0d20b175.
+> If this is something we want to enforce, it'd be great to add that to our treefmt config:
+
+Yeah, that would be my goal. I just wanted to address each class of issue first, so we can start with a clean slate from zizmor. This PR is the first of a handful I plan to create.
