@@ -1,48 +1,17 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "KoalaV2" <KoalaV2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.llama-index-indices-managed-llama-cloud: relax dependency on deprecated
-Date: Wed, 04 Mar 2026 18:47:03 +0000
-Message-ID: <496641.patch.7bcf3c5baeb9@nixpkgs.nixlore.dev>
-In-Reply-To: <496641@nixpkgs.nixlore.dev>
-References: <496641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] freeipa: Add support for subUIDs and subGIDs (#492892)
+Date: Wed, 04 Mar 2026 18:49:15 +0000
+Message-ID: <496597.c3999477800@nixpkgs.nixlore.dev>
+In-Reply-To: <496597@nixpkgs.nixlore.dev>
+References: <496597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/7bcf3c5baeb94ebef8fff5485fc8f130441cbeb4
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496597#issuecomment-3999477800
+X-GitHub-Login: KoalaV2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deprecated package, ironically depends on a specific version of python3Packages.deprecated.
----
- .../llama-index-indices-managed-llama-cloud/default.nix    | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Fair enough! 
 
-diff --git a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
-index db455d4a5b8f..10d11c058b89 100644
---- a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
-+++ b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  deprecated,
-   hatchling,
-   llama-cloud,
-   llama-index-core,
-@@ -18,11 +19,15 @@ buildPythonPackage rec {
-     hash = "sha256-teAHUqswVkq/GcV1laIQf1aXw7A7CFgXtPyoSjjrvVk=";
-   };
- 
--  pythonRelaxDeps = [ "llama-cloud" ];
-+  pythonRelaxDeps = [
-+    "deprecated"
-+    "llama-cloud"
-+  ];
- 
-   build-system = [ hatchling ];
- 
-   dependencies = [
-+    deprecated
-     llama-cloud
-     llama-index-core
-   ];
+What's the next step? Do we have to "force merge" it like we did with the last PR?
