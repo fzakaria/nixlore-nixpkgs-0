@@ -1,48 +1,60 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feishu-cli: init at 1.7.0
-Date: Wed, 04 Mar 2026 02:28:06 +0000
-Message-ID: <496453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feishu-cli: init at 1.7.0
+Date: Wed, 04 Mar 2026 02:28:07 +0000
+Message-ID: <496453.patch.8c3c75c8888b@nixpkgs.nixlore.dev>
+In-Reply-To: <496453@nixpkgs.nixlore.dev>
+References: <496453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496453/commits/8c3c75c8888b0ba9173618c1273116e363cb076a
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [feishu-cli](https://github.com/riba2534/feishu-cli)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496453
-base-commit: 079fda761ac518f7b8ec4fb19e3c2b5f24744c2f
+ pkgs/by-name/fe/feishu-cli/package.nix | 35 ++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/fe/feishu-cli/package.nix
+
+diff --git a/pkgs/by-name/fe/feishu-cli/package.nix b/pkgs/by-name/fe/feishu-cli/package.nix
+new file mode 100644
+index 000000000000..74029ceb7087
+--- /dev/null
++++ b/pkgs/by-name/fe/feishu-cli/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "feishu-cli";
++  version = "1.7.0";
++
++  src = fetchFromGitHub {
++    owner = "riba2534";
++    repo = "feishu-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MO9RpMEJcWIrOoJ+O4IpF7wmnhYNNYpLJC/2IhkrQeg=";
++  };
++
++  vendorHash = "sha256-j2X9sPUYLqOdHzXJCXP2s4uL6rerjZboEwKHofIE1sE=";
++
++  subPackages = [ "." ];
++
++  ldflags = [ "-X main.Version=${finalAttrs.src.tag}" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI for Feishu (Lark) Open Platform";
++    homepage = "https://github.com/riba2534/feishu-cli";
++    changelog = "https://github.com/riba2534/feishu-cli/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ chillcicada ];
++    mainProgram = "feishu-cli";
++  };
++})
