@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/89] cloudflare-dynamic-dns: 4.4.1 -> 4.4.2
-Date: Wed, 04 Mar 2026 22:28:48 +0000
-Message-ID: <496714.patch.a5bd8837c9ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/89] python3Packages.iamdata: 0.1.202603031 -> 0.1.202603041
+Date: Wed, 04 Mar 2026 22:28:49 +0000
+Message-ID: <496714.patch.bf17b6d8d767@nixpkgs.nixlore.dev>
 In-Reply-To: <496714@nixpkgs.nixlore.dev>
 References: <496714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/a5bd8837c9caabc940bbef30096c499284947503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/bf17b6d8d76782d652c7549f209cdfc833920e5e
 X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202603031...v0.1.202603041
 
-diff --git a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-index 0ea25a070f4d..a760fb5028f2 100644
---- a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "cloudflare-dynamic-dns";
--  version = "4.4.1";
-+  version = "4.4.2";
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202603041
+---
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index c25d79753eef..d66c4572a393 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202603031";
++  version = "0.1.202603041";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "zebradil";
-     repo = "cloudflare-dynamic-dns";
-     tag = finalAttrs.version;
--    hash = "sha256-G3msehvCZPm5WZTVCN0NnVEApZBQtqxJKCt0SFWb6xk=";
-+    hash = "sha256-Ko69QXKQczt/H9Stl9Q0lUlhjfJ1SxoF1MGA2tO3UMg=";
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/kSoNHtnhdczU9gos+FY46ILx9OcjhBHTNDVv7T8LDY=";
++    hash = "sha256-LsBAC6EAHl/vrGmiOy/fJoUhq5a73Qs07M7Fh7bF6mY=";
    };
  
--  vendorHash = "sha256-Zdr6XTcblCi+YGhAgo0VqyN25jTGC5yA6YpQJXBCPGc=";
-+  vendorHash = "sha256-rqp+K5pnslgfwpVxK/Ul3g1MGRKsWl8lpeMsS5Qqk10=";
- 
-   subPackages = ".";
- 
+   __darwinAllowLocalNetworking = true;
