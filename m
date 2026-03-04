@@ -1,55 +1,67 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/53] python313Packages.securetar: 2025.2.1 -> 2026.2.0
-Date: Wed, 04 Mar 2026 01:57:07 +0000
-Message-ID: <496442.patch.f9a1423309d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/53] python314Packages.pyuptimerobot: 23.1.0 -> 24.0.1
+Date: Wed, 04 Mar 2026 01:57:08 +0000
+Message-ID: <496442.patch.aa802eaa2d5f@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/f9a1423309d921f61e873aa338b1f1ce70030951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/aa802eaa2d5f514176b055385f0bb335eaac0904
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/securetar/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Diff: https://github.com/ludeeus/pyuptimerobot/compare/23.1.0...24.0.1
 
-diff --git a/pkgs/development/python-modules/securetar/default.nix b/pkgs/development/python-modules/securetar/default.nix
-index 657b3855c416..5648a10ac554 100644
---- a/pkgs/development/python-modules/securetar/default.nix
-+++ b/pkgs/development/python-modules/securetar/default.nix
-@@ -3,25 +3,29 @@
+Changelog: https://github.com/ludeeus/pyuptimerobot/releases/tag/24.0.1
+---
+ .../python-modules/pyuptimerobot/default.nix   | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyuptimerobot/default.nix b/pkgs/development/python-modules/pyuptimerobot/default.nix
+index 7e3adb8cfc04..f3aba78079d3 100644
+--- a/pkgs/development/python-modules/pyuptimerobot/default.nix
++++ b/pkgs/development/python-modules/pyuptimerobot/default.nix
+@@ -4,29 +4,35 @@
+   aresponses,
    buildPythonPackage,
-   cryptography,
    fetchFromGitHub,
-+  pynacl,
++  hatchling,
    pytestCheckHook,
-   setuptools,
+   pytest-asyncio,
++  pythonOlder,
  }:
  
  buildPythonPackage rec {
-   pname = "securetar";
--  version = "2025.2.1";
-+  version = "2026.2.0";
-   pyproject = true;
+   pname = "pyuptimerobot";
+-  version = "23.1.0";
+-  format = "setuptools";
++  version = "24.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.14";
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "securetar";
+     owner = "ludeeus";
+     repo = "pyuptimerobot";
      tag = version;
--    hash = "sha256-uVzyVgS8bWxS7jhwVyv7wTNF8REW+dJIhkRaS/8/FmY=";
-+    hash = "sha256-76JZN0Y9uW0+HUX+j1aCIz9qOjogZ0KXOXXK8rR8Z/4=";
+-    hash = "sha256-hy/hmXxxEb44X8JUszoA1YF/41y7GkQqC4uS+Pax6WA=";
++    hash = "sha256-vlEXUwGCmscasdWyCxF1bFjA3weR74Zf3RCk5W5ljFg=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+     # Upstream doesn't set version in the repo
+-    substituteInPlace setup.py \
+-      --replace 'version="main",' 'version="${version}",'
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0"' 'version = "${version}"'
+   '';
  
--  dependencies = [ cryptography ];
-+  dependencies = [
-+    cryptography
-+    pynacl
-+  ];
+-  propagatedBuildInputs = [ aiohttp ];
++  build-system = [ hatchling ];
++
++  dependencies = [ aiohttp ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+   nativeCheckInputs = [
+     aresponses
