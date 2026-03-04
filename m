@@ -1,15 +1,17 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2026.02.21 -> 2026.03.03
-Date: Wed, 04 Mar 2026 08:03:34 +0000
-Message-ID: <496299.closed.1772611414@nixpkgs.nixlore.dev>
-In-Reply-To: <496299@nixpkgs.nixlore.dev>
-References: <496299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] postgresql: out-of-cycle minor releases
+Date: Wed, 04 Mar 2026 08:03:48 +0000
+Message-ID: <496511.r3887794355@nixpkgs.nixlore.dev>
+In-Reply-To: <496511@nixpkgs.nixlore.dev>
+References: <496511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496299
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496511#pullrequestreview-3887794355
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `release-25.11`, but this PR causes 1038 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
