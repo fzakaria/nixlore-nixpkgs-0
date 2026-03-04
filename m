@@ -1,17 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] mdbook-linkcheck2: init at 0.12.0
-Date: Wed, 04 Mar 2026 10:34:14 +0000
-Message-ID: <491741.c3996659164@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 10:36:51 +0000
+Message-ID: <491741.r3888574327@nixpkgs.nixlore.dev>
 In-Reply-To: <491741@nixpkgs.nixlore.dev>
 References: <491741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491741#issuecomment-3996659164
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491741#pullrequestreview-3888574327
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out, lix did as well: https://git.lix.systems/lix-project/lix/commit/54df89f601b3b4502a5c99173c9563495265d7e7. At least for now.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-So I think it's safe to drop all of them and took the liberty to push to your branch @Scandiravian  (you allowed maintainers to edit your PR, so i assumed thats okay?)
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
