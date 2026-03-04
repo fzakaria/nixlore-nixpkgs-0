@@ -1,15 +1,27 @@
-From: "bstanderline" <bstanderline@users.noreply.github.com>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] netbox_4_5: init at 4.5.5
-Date: Wed, 04 Mar 2026 12:02:39 +0000
-Message-ID: <485109.c3997117184@nixpkgs.nixlore.dev>
-In-Reply-To: <485109@nixpkgs.nixlore.dev>
-References: <485109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
+Date: Wed, 04 Mar 2026 12:53:29 +0000
+Message-ID: <485134.rc2883638347@nixpkgs.nixlore.dev>
+In-Reply-To: <485134.rc2761113472@nixpkgs.nixlore.dev>
+References: <485134@nixpkgs.nixlore.dev> <485134.rc2761113472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485109#issuecomment-3997117184
-X-GitHub-Login: bstanderline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2883638347
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like 4.5.4 requires strawberry-django >= 0.75.1
+> diff --git a/nixos/modules/services/web-apps/papra.nix b/nixos/modules/services/web-apps/papra.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.services.papra = {
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Restart = "on-failure";
+> +        ExecStartPre = "${lib.getExe pkgs.tsx} ${cfg.package}/lib/src/scripts/migrate-up.script.ts";
+> +        ExecStart = "${cfg.package}/bin/papra";
+> +        DynamicUser = true;
+
+User and groups are now no longer Dynamic and configurable
