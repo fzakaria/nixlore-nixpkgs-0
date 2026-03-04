@@ -1,47 +1,63 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.chromadb: 1.5.0 -> 1.5.2
-Date: Wed, 04 Mar 2026 21:49:42 +0000
-Message-ID: <496709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.chromadb: 1.5.0 -> 1.5.2
+Date: Wed, 04 Mar 2026 21:49:43 +0000
+Message-ID: <496709.patch.36fd95301e5d@nixpkgs.nixlore.dev>
+In-Reply-To: <496709@nixpkgs.nixlore.dev>
+References: <496709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496709/commits/36fd95301e5d9ec3cfed00af452798a45615ded1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496709
-base-commit: 75dcca1d26000fdfab2e6d835229c6f93e7efd6c
+ .../python-modules/chromadb/default.nix            | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+index 01c547d503a9..f986458855bb 100644
+--- a/pkgs/development/python-modules/chromadb/default.nix
++++ b/pkgs/development/python-modules/chromadb/default.nix
+@@ -68,22 +68,23 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "chromadb";
+-  version = "1.5.0";
++  version = "1.5.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "chroma-core";
+     repo = "chroma";
+     tag = finalAttrs.version;
+-    hash = "sha256-cjSWgXE5FiTIHzTjkpnaikKCgzLazG1wZYh2J0JbJ2Y=";
++    hash = "sha256-fIlev0B1PapZAO9PgrFIfIh429lcmh/dQ9aGHSNJSLw=";
+   };
+ 
+   # https://github.com/chroma-core/chroma/issues/5996
++  # https://github.com/chroma-core/chroma/issues/6546
+   disabled = pythonAtLeast "3.14";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-oS+fT+mGz0b0O8s5hff85d26Czu+nI7sPjY3qwtTkM4=";
++    hash = "sha256-zoyn2IBeM5FlDpA0blYU5tpu8KFXHLG/KzvQN6Hsf2I=";
+   };
+ 
+   # Can't use fetchFromGitHub as the build expects a zipfile
+@@ -221,6 +222,13 @@ buildPythonPackage (finalAttrs: {
+ 
+     # https://github.com/chroma-core/chroma/issues/6029
+     "test_embedding_function_config_roundtrip"
++
++    # Requires network access
++    "test_persistent_client_close"
++    "test_persistent_client_context_manager"
++    "test_ephemeral_client_close"
++    "test_ephemeral_client_context_manager"
++    "test_client_close_idempotent"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Fails in nixpkgs-review on Darwin due to concurrent copies running and the lack of network namespaces.
