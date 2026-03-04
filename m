@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] railway: 4.30.4 -> 4.30.5
-Date: Wed, 04 Mar 2026 21:56:45 +0000
-Message-ID: <496710.patch.200039e8e2c5@nixpkgs.nixlore.dev>
-In-Reply-To: <496710@nixpkgs.nixlore.dev>
-References: <496710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgloader: Downgrade sbcl to 2.4.6 to fix build
+Date: Wed, 04 Mar 2026 21:57:45 +0000
+Message-ID: <496575.r3892276685@nixpkgs.nixlore.dev>
+In-Reply-To: <496575@nixpkgs.nixlore.dev>
+References: <496575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496710/commits/200039e8e2c5074fa4d59dd71e98b7129a095a1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496575#pullrequestreview-3892276685
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/railway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/railway/package.nix b/pkgs/by-name/ra/railway/package.nix
-index bcaf95a3d282..5dee8a0d0c9a 100644
---- a/pkgs/by-name/ra/railway/package.nix
-+++ b/pkgs/by-name/ra/railway/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "railway";
--  version = "4.30.4";
-+  version = "4.30.5";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XzCgfjjpm79wpRGzVmXwd8cX1R9KqtjMac7EhfIpqh0=";
-+    hash = "sha256-0krjgyJfQQ53ihe6FKxEGpTasCibGXe0DCxOD5IJDOI=";
-   };
- 
--  cargoHash = "sha256-I+fz459knRi0MNPxNpRMhYSVbe7oTRI8j9AHyTJ9Tlk=";
-+  cargoHash = "sha256-dPWTtJPw71MYUeemS/DLL2Tu4V1F59LLmcpRAtjivOE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+LGTM. Let's see how we continue with this regarding more modern sbcl versions.
+I can try to fix it when I find time, although I haven't used `pgloader` in along time (while still being a maintainer 🥴).
+
+Reviewed-by: mguentner <mguentner@users.noreply.github.com>
