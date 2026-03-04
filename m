@@ -1,37 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "IdrisTheDragon" <IdrisTheDragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: document write permissions
-Date: Wed, 04 Mar 2026 10:36:34 +0000
-Message-ID: <496418.rc2883043058@nixpkgs.nixlore.dev>
-In-Reply-To: <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
-References: <496418@nixpkgs.nixlore.dev> <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensearch-dashboards: init at 3.8.0
+Date: Wed, 04 Mar 2026 10:37:04 +0000
+Message-ID: <496303.c3996674623@nixpkgs.nixlore.dev>
+In-Reply-To: <496303@nixpkgs.nixlore.dev>
+References: <496303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496418#discussion_r2883043058
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496303#issuecomment-3996674623
+X-GitHub-Login: IdrisTheDragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -248,8 +248,8 @@ jobs:
->      needs: [eval]
->      if: ${{ !cancelled() && !failure() }}
->      permissions:
-> -      pull-requests: write
-> -      statuses: write
-> +      pull-requests: write # posting comparison results as PR comments
+Note: On restart the service fails with `line 12: /var/lib/opensearch-dashboards/opensearch_dashboards.yml: Permission denied`
 
-Do we actually do that? I think this is more relevant for https://github.com/NixOS/nixpkgs/blob/93cea36995d3b5b6282147e72e61b13def726d9b/.github/workflows/eval.yml#L338-L338
+requiring a `sudo rm /var/lib/opensearch-dashboards/opensearch_dashboards.yml` every time the service restarts as it tries to create the file every time.
 
-
-i.e. submitting a 'request changes' review when targetting the wrong base branch:
-
-
-```suggestion
-      pull-requests: write # submitting PR reviews
-```
-
-or to align with the other example in `pull-request-target: prepare`:
-```suggestion
-      pull-requests: write # submitting 'wrong branch' reviews
-```
+This is likely due to the `DynamicUser` setting in the service file? https://github.com/NixOS/nixpkgs/pull/496303/changes#diff-ca0cf9e8d21b4f7e0038291c6de27112d6654d893fd6829e4574f7275d51fee6R94
