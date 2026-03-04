@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit: 3.13.3 -> 3.13.4
-Date: Wed, 04 Mar 2026 09:11:03 +0000
-Message-ID: <496337.merged.1772615463@nixpkgs.nixlore.dev>
-In-Reply-To: <496337@nixpkgs.nixlore.dev>
-References: <496337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gerrit: 3.13.3 -> 3.13.4
+Date: Wed, 04 Mar 2026 09:11:49 +0000
+Message-ID: <496522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496337
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c39f3b5a9a234421d4ad43ab9c7cf64840172d0.
+Bot-based backport to `release-25.11`, triggered by a label in #496337.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496522
+base-commit: 628622ce371755645bc53402d748b646ec3ab2d1
