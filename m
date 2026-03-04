@@ -1,43 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veryl: 0.18.0 -> 0.19.0
-Date: Wed, 04 Mar 2026 14:43:29 +0000
-Message-ID: <496578.patch.314a14fba91e@nixpkgs.nixlore.dev>
-In-Reply-To: <496578@nixpkgs.nixlore.dev>
-References: <496578@nixpkgs.nixlore.dev>
+Subject: Re: sabnzbd: configuration options get written twice, or not at all
+Date: Wed, 04 Mar 2026 14:46:50 +0000
+Message-ID: <496574.c3998012774@nixpkgs.nixlore.dev>
+In-Reply-To: <496574@nixpkgs.nixlore.dev>
+References: <496574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496578/commits/314a14fba91ea485f1c51b9b9c2beb423ade403b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496574#issuecomment-3998012774
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veryl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Personally I maintain my configuration through sabnzbd and not through the nixos options, so I'm not sure how reliable the settings are. I'd be happy to review a PR, but won't be looking into this myself.
 
-diff --git a/pkgs/by-name/ve/veryl/package.nix b/pkgs/by-name/ve/veryl/package.nix
-index 65fb91447c76..83452d135519 100644
---- a/pkgs/by-name/ve/veryl/package.nix
-+++ b/pkgs/by-name/ve/veryl/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "veryl";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "veryl-lang";
-     repo = "veryl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dqVEl/sClzhLiX5ung4au6dXUkeMbKPdoSDRV0evT3w=";
-+    hash = "sha256-uplW62XoWhMtsMt658BlnHm9bEHJUzZqtJRTUBCjOrs=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-0RFzZwaF8hVVBBBC7l9Ql9mN99cxI2tiWlo7eNX/Tho=";
-+  cargoHash = "sha256-h9ECFtIfFjIheRMFUyCUDYIp1RLQ9ZH4mIlaCH1g9Lo=";
- 
-   nativeBuildInputs = [
-     pkg-config
+My use of the module is:
+```nix
+services.sabnzbd = {
+  enable = true;
+};
+```
