@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.110.0 -> 0.111.0
-Date: Wed, 04 Mar 2026 00:22:23 +0000
-Message-ID: <495526.c3994394092@nixpkgs.nixlore.dev>
-In-Reply-To: <495526@nixpkgs.nixlore.dev>
-References: <495526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tdarr: init module
+Date: Wed, 04 Mar 2026 00:23:07 +0000
+Message-ID: <495417.rc2881155131@nixpkgs.nixlore.dev>
+In-Reply-To: <495417.patch.e2f3c268656a@nixpkgs.nixlore.dev>
+References: <495417@nixpkgs.nixlore.dev> <495417.patch.e2f3c268656a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495526#issuecomment-3994394092
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495417#discussion_r2881155131
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good, a small PR with a nixpkgs review, always happy to help on the rust Eco system, thanks for helping contributors !
+> diff --git a/nixos/modules/services/misc/tdarr/server.nix b/nixos/modules/services/misc/tdarr/server.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +
+> +        When enabled, the server binds to `::` if IPv6 is available, accepting both
+> +        IPv4 and IPv6 connections. Useful in Kubernetes and other modern networking setups.
+> +      '';
+> +    };
+> +
+> +    maxLogSizeMB = lib.mkOption {
+> +      type = lib.types.int;
+
+same as above
