@@ -1,46 +1,113 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Kajus Naujokaitis" <kajusn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/40] staging-nixos merge for 2026-03-04
-Date: Wed, 04 Mar 2026 15:06:34 +0000
-Message-ID: <496583@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/40] nixos/power-management: fix powerDownCommands to also run before shutdown
+Date: Wed, 04 Mar 2026 15:06:35 +0000
+Message-ID: <496583.patch.ffff2a5f11dc@nixpkgs.nixlore.dev>
+In-Reply-To: <496583@nixpkgs.nixlore.dev>
+References: <496583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496583/commits/ffff2a5f11dc084db60555359500cb3f74921896
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496583
-base-commit: 1fcabd43ab9a024fa96ef2057faf342d8a1947a5
+ nixos/modules/config/power-management.nix | 81 ++++++++++++++---------
+ 1 file changed, 48 insertions(+), 33 deletions(-)
+
+diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
+index b5ae488697a2..8fc4e5329591 100644
+--- a/nixos/modules/config/power-management.nix
++++ b/nixos/modules/config/power-management.nix
+@@ -83,42 +83,57 @@ in
+       unitConfig.StopWhenUnneeded = true;
+     };
+ 
+-    # Service executed before suspending/hibernating.
+-    systemd.services.pre-sleep = {
+-      description = "Pre-Sleep Actions";
+-      wantedBy = [ "sleep.target" ];
+-      before = [ "sleep.target" ];
+-      script = ''
+-        ${cfg.powerDownCommands}
+-      '';
+-      serviceConfig.Type = "oneshot";
+-    };
++    systemd.services = {
++      # Service executed before suspending/hibernating.
++      pre-sleep = {
++        description = "Pre-Sleep Actions";
++        wantedBy = [ "sleep.target" ];
++        before = [ "sleep.target" ];
++        script = cfg.powerDownCommands;
++        serviceConfig.Type = "oneshot";
++      };
+ 
+-    systemd.services.post-boot = {
+-      description = "Post-boot Actions";
+-      # It's not well defined at what point in the bootup sequence this should run
+-      # we should eventually just remove this.
+-      wantedBy = [ "multi-user.target" ];
+-      restartIfChanged = false;
+-      serviceConfig = {
+-        Type = "oneshot";
+-        RemainAfterExit = true;
++      # Service executed after resuming from suspend/hibernate
++      post-resume = {
++        description = "Post-Resume Actions";
++        # Pulled in by post-resume.service above
++        after = [ "sleep.target" ];
++        script = ''
++          /run/current-system/systemd/bin/systemctl try-restart --no-block post-resume.target
++          ${cfg.resumeCommands}
++          ${cfg.powerUpCommands}
++        '';
++        serviceConfig.Type = "oneshot";
+       };
+-      script = ''
+-        ${cfg.powerUpCommands}
+-      '';
+-    };
+ 
+-    systemd.services.post-resume = {
+-      description = "Post-Resume Actions";
+-      # Pulled in by post-resume.service above
+-      after = [ "sleep.target" ];
+-      script = ''
+-        /run/current-system/systemd/bin/systemctl try-restart --no-block post-resume.target
+-        ${cfg.resumeCommands}
+-        ${cfg.powerUpCommands}
+-      '';
+-      serviceConfig.Type = "oneshot";
++      # Service executed before shutdown
++      pre-shutdown = {
++        description = "Pre-Shutdown Actions";
++        wantedBy = [
++          "shutdown.target"
++        ];
++        before = [
++          "shutdown.target"
++        ];
++        script = cfg.powerDownCommands;
++        serviceConfig.Type = "oneshot";
++        unitConfig.DefaultDependencies = false;
++      };
++
++      post-boot = {
++        description = "Post-boot Actions";
++        # It's not well defined at what point in the bootup sequence this should run
++        # we should eventually just remove this.
++        wantedBy = [ "multi-user.target" ];
++        restartIfChanged = false;
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++        };
++        script = ''
++          ${cfg.powerUpCommands}
++        '';
++      };
+     };
+ 
+   };
