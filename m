@@ -1,42 +1,46 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jujutsu: 0.38.0 -> 0.39.0
-Date: Wed, 04 Mar 2026 18:34:22 +0000
-Message-ID: <496634.patch.fa34ae673427@nixpkgs.nixlore.dev>
-In-Reply-To: <496634@nixpkgs.nixlore.dev>
-References: <496634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.5.26 -> 2.6.11
+Date: Wed, 04 Mar 2026 18:35:25 +0000
+Message-ID: <496629.c3999400284@nixpkgs.nixlore.dev>
+In-Reply-To: <496629@nixpkgs.nixlore.dev>
+References: <496629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496634/commits/fa34ae67342730e3005ba29c4ef650fe770d916c
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496629#issuecomment-3999400284
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/jujutsu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
-index 0bbbedbb38c4..3d13707f59e9 100644
---- a/pkgs/by-name/ju/jujutsu/package.nix
-+++ b/pkgs/by-name/ju/jujutsu/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jujutsu";
--  version = "0.38.0";
-+  version = "0.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "jj-vcs";
-     repo = "jj";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FXbQyKmh/CG/TsRi9yq9L8bVbQ39u6PRLZIet3d/bjA=";
-+    hash = "sha256-rcmiBDDQaJYpESJt/gWkcitWtcvQosDY9pUbX5YpFjA=";
-   };
- 
--  cargoHash = "sha256-VvgGnAPCvcBmbP2Aw7tdJcjfo+011u4Pqx1pKiiWISA=";
-+  cargoHash = "sha256-WqM9NJQIrbu+ynhh1pq9nXjoL30A56vIE2lHi7ZUQoc=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496629`
+Commit: [`54ad71b1418c048cdb0c490d116f5b7f8e72f460`](https://github.com/NixOS/nixpkgs/commit/54ad71b1418c048cdb0c490d116f5b7f8e72f460) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54ad71b1418c048cdb0c490d116f5b7f8e72f460..pull/496629/head))
+Merge: [`b45a563df76ed5b13f5e160cc412c061573e4a53`](https://github.com/NixOS/nixpkgs/commit/b45a563df76ed5b13f5e160cc412c061573e4a53)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22683389326
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
