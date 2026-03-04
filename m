@@ -1,15 +1,17 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autopsy: fails to install on 25.11
-Date: Wed, 04 Mar 2026 11:00:27 +0000
-Message-ID: <492008.c3996791711@nixpkgs.nixlore.dev>
-In-Reply-To: <492008@nixpkgs.nixlore.dev>
-References: <492008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: make it possible to use `impureEnvVars` for username and token
+Date: Wed, 04 Mar 2026 11:22:47 +0000
+Message-ID: <491792.c3996900625@nixpkgs.nixlore.dev>
+In-Reply-To: <491792@nixpkgs.nixlore.dev>
+References: <491792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492008#issuecomment-3996791711
-X-GitHub-Login: zebreus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491792#issuecomment-3996900625
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that the sleuthkit version on 25.11 is not compatible with the autopsy version. Once the backport PR is merged it should work on 25.11
+I tried it on my flake and it seems to not catch the envvars.
+
+I tried both with and without the --impure flag.
