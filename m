@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/89] python3Packages.mitogen: 0.3.42 -> 0.3.43
-Date: Wed, 04 Mar 2026 22:28:58 +0000
-Message-ID: <496714.patch.bf651a6a60f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/89] gh-token: 2.0.7 -> 2.0.8
+Date: Wed, 04 Mar 2026 22:28:59 +0000
+Message-ID: <496714.patch.603d767cc909@nixpkgs.nixlore.dev>
 In-Reply-To: <496714@nixpkgs.nixlore.dev>
 References: <496714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/bf651a6a60f8570ebd39f61ac5c3365e339ba046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/603d767cc90995827b4608ee0e4a2ca968d8a93d
 X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mitogen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gh/gh-token/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index aa3bc25c0155..250021d4a845 100644
---- a/pkgs/development/python-modules/mitogen/default.nix
-+++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/gh/gh-token/package.nix b/pkgs/by-name/gh/gh-token/package.nix
+index b87049a4951f..0b44f3a3572a 100644
+--- a/pkgs/by-name/gh/gh-token/package.nix
++++ b/pkgs/by-name/gh/gh-token/package.nix
+@@ -6,16 +6,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "mitogen";
--  version = "0.3.42";
-+  version = "0.3.43";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "gh-token";
+-  version = "2.0.7";
++  version = "2.0.8";
  
    src = fetchFromGitHub {
-     owner = "mitogen-hq";
-     repo = "mitogen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gDcOzAy8e2/rLHET4wOidKOTMWFD3LDq+ubRrxm3+ao=";
-+    hash = "sha256-x7ENU1uopE4sf/W52ILBfArhDc83ScePBolTN03dmYg=";
+     owner = "Link-";
+     repo = "gh-token";
+     rev = "v${version}";
+-    hash = "sha256-ufpQQgXaL28lPPLotZZneJPWWAy80Jd6hNeKX81aa98=";
++    hash = "sha256-aoi5w2iryz8bbzt6ZQ9t7nR0Kh7mXdYbZBjpyoivEYw=";
    };
  
-   build-system = [ setuptools ];
+-  vendorHash = "sha256-gUPNHSeI8B5hwnIo7gwGo5aP4j7rzgveZIksyNe65jM=";
++  vendorHash = "sha256-brAFqWdvaJwURdWb9m8x21nhuXeRxIJX6FsUfGiFIWQ=";
+ 
+   ldflags = [
+     "-s"
