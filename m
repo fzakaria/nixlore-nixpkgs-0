@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop tbenst
-Date: Wed, 04 Mar 2026 11:39:28 +0000
-Message-ID: <493479.merged.1772624368@nixpkgs.nixlore.dev>
-In-Reply-To: <493479@nixpkgs.nixlore.dev>
-References: <493479@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Wed, 04 Mar 2026 16:01:24 +0000
+Message-ID: <493446.c3998487476@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493479
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3998487476
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 235bc24c3be381896f02ee1e3b23b5d8fbfbd286.
+how do you get fcc unlock for fibocom?
