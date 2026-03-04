@@ -1,17 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zotero: facilitate using mainProgram on darwin
-Date: Wed, 04 Mar 2026 01:48:13 +0000
-Message-ID: <491451.c3994718709@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 03:33:30 +0000
+Message-ID: <491451.c3995030191@nixpkgs.nixlore.dev>
 In-Reply-To: <491451@nixpkgs.nixlore.dev>
 References: <491451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451#issuecomment-3994718709
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451#issuecomment-3995030191
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 
+No, but it may worth mentioning that it's the first launch on the machine.
 
-Oh interesting! I'll look further -- it launched fine for me. Did you do anything special that seemed to cause the error?
+After quitting the app, relaunching neither $out/bin/zotero nor the $out/Applications/Zotero.app would show any errors.
