@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab: 18.8.4 -> 18.9.1
-Date: Wed, 04 Mar 2026 08:46:29 +0000
-Message-ID: <494006.merged.1772613989@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 08:47:13 +0000
+Message-ID: <494006.c3996110774@nixpkgs.nixlore.dev>
 In-Reply-To: <494006@nixpkgs.nixlore.dev>
 References: <494006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494006
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494006#issuecomment-3996110774
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac13b267ee5f03fb101e952bb19542a611aec683.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-494006-to-release-25.11 origin/release-25.11
+cd .worktree/backport-494006-to-release-25.11
+git switch --create backport-494006-to-release-25.11
+git cherry-pick -x ad0eb45e151740031a58fd67a9b851fbd756079e
+```
