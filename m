@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perses: 0.52.0 -> 0.53.0
-Date: Wed, 04 Mar 2026 10:49:13 +0000
-Message-ID: <496487.merged.1772621353@nixpkgs.nixlore.dev>
-In-Reply-To: <496487@nixpkgs.nixlore.dev>
-References: <496487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: document write permissions
+Date: Wed, 04 Mar 2026 10:51:11 +0000
+Message-ID: <496418.r3888557751@nixpkgs.nixlore.dev>
+In-Reply-To: <496418@nixpkgs.nixlore.dev>
+References: <496418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496418#pullrequestreview-3888557751
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0b5b2100e79df1108b5616432e022552e1a2ecf.
+Thanks, this will help a lot. I've gone through the wording and have a few minor suggestions, but overall LGTM.
