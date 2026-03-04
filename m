@@ -1,31 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat-matrix-rs: init at 0-unstable-2025-10-09
-Date: Wed, 04 Mar 2026 00:51:16 +0000
-Message-ID: <491595.rc2881231481@nixpkgs.nixlore.dev>
-In-Reply-To: <491595.patch.e2607465548e@nixpkgs.nixlore.dev>
-References: <491595@nixpkgs.nixlore.dev> <491595.patch.e2607465548e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] commet-chat: init at 0.4.2+hotfix.2
+Date: Wed, 04 Mar 2026 04:41:53 +0000
+Message-ID: <491888.c3995231583@nixpkgs.nixlore.dev>
+In-Reply-To: <491888@nixpkgs.nixlore.dev>
+References: <491888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491595#discussion_r2881231481
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491888#issuecomment-3995231583
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weechat-matrix-rs/package.nix b/pkgs/by-name/we/weechat-matrix-rs/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    weechat
-> +    openssl
-> +    sqlite
-> +  ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/lib/weechat/plugins
-> +    mv $out/lib/libmatrix.so $out/lib/weechat/plugins/matrix.so
+## `nixpkgs-review` result
 
-If we support unix, we need to use the shared object variable here.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```suggestion
-    mv $out/lib/libmatrix${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/weechat/plugins/matrix${stdenv.hostPlatform.extensions.sharedLibrary}
-```
+Command: `nixpkgs-review pr 491888`
+Commit: [`f43cfe8a660c2de7465fb7c805a7701daa49f25a`](https://github.com/NixOS/nixpkgs/commit/f43cfe8a660c2de7465fb7c805a7701daa49f25a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f43cfe8a660c2de7465fb7c805a7701daa49f25a..pull/491888/head))
+Merge: [`6ca2c6070685fcfef9e55a8bb0f0f27527481063`](https://github.com/NixOS/nixpkgs/commit/6ca2c6070685fcfef9e55a8bb0f0f27527481063)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/22654916172
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- commet-chat
+- commet-chat.debug
+- commet-chat.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- commet-chat
+- commet-chat.debug
+- commet-chat.pubcache
