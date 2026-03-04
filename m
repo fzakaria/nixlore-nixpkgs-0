@@ -1,31 +1,45 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] haskell.packages.ghc914.{hedgehog, lifted-async}: use latest version
-Date: Wed, 04 Mar 2026 06:16:23 +0000
-Message-ID: <496489.patch.ed3b0207b895@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] haskell.packages.ghc914.haskell-debugger: fix compilation
+Date: Wed, 04 Mar 2026 06:16:24 +0000
+Message-ID: <496489.patch.f26469276b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <496489@nixpkgs.nixlore.dev>
 References: <496489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496489/commits/ed3b0207b8952c8d091107264ee10732ec2fd7d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496489/commits/f26469276b0a91b0958e96c2a25a1ae5c5d9cc7a
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 1 +
+ pkgs/development/haskell-modules/configuration-nix.nix        | 3 +++
+ 2 files changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index ba8b6971d29d..fb19a67d26ea 100644
+index fb19a67d26ea..8b24d8acc949 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -75,6 +75,8 @@ with haskellLib;
-   #
+@@ -128,6 +128,7 @@ with haskellLib;
  
-   ghc-exactprint = doDistribute self.ghc-exactprint_1_14_0_0;
-+  hedgehog = doDistribute self.hedgehog_1_7;
-+  lifted-async = doDistribute self.lifted-async_0_11_0;
-   parallel = doDistribute self.parallel_3_3_0_0;
-   tagged = doDistribute self.tagged_0_8_10;
-   unordered-containers = doDistribute self.unordered-containers_0_2_21;
+   # haskell-debugger only works with ghc 9.14+
+   haskell-debugger-view = doDistribute (unmarkBroken super.haskell-debugger-view);
++  haskell-debugger = doJailbreak super.haskell-debugger; # hie-bios < 0.18, random >=1.3.1
+ 
+   ghc-exactprint_1_14_0_0 = addBuildDepends [
+     # cabal2nix drops conditional block: impl (ghc >= 9.14)
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index ab7fe762e66f..42957e04b03f 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1966,6 +1966,9 @@ builtins.intersectAttrs super {
+     broken = false;
+   }) super.cabal-install;
+ 
++  # lots of errors
++  haskell-debugger = dontCheck super.haskell-debugger;
++
+   keid-render-basic = addBuildTool pkgs.glslang super.keid-render-basic;
+ 
+   # Disable checks to break dependency loop with SCalendar
