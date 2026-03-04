@@ -1,15 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipa: Add support for subUIDs and subGIDs
-Date: Tue, 03 Mar 2026 22:31:19 +0000
-Message-ID: <492892.merged.1772577079@nixpkgs.nixlore.dev>
-In-Reply-To: <492892@nixpkgs.nixlore.dev>
-References: <492892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.38.0 -> 1.38.2
+Date: Wed, 04 Mar 2026 04:00:45 +0000
+Message-ID: <492559.r3886560648@nixpkgs.nixlore.dev>
+In-Reply-To: <492559@nixpkgs.nixlore.dev>
+References: <492559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492892
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492559#pullrequestreview-3886560648
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as a542077c1217524857d3a425d6d3e08fc50d30b9.
+Approved.
+
+Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>
