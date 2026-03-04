@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "nixos/qemu-vm: replace postBootCommands by a systemd service"
-Date: Wed, 04 Mar 2026 17:55:06 +0000
-Message-ID: <496623.r3891035901@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 17:55:38 +0000
+Message-ID: <496623.merged.1772646938@nixpkgs.nixlore.dev>
 In-Reply-To: <496623@nixpkgs.nixlore.dev>
 References: <496623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496623#pullrequestreview-3891035901
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496623
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as c5818663c08d7f1d0b8897d0ebddd8a53355bc3f.
