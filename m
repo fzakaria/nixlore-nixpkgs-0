@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "night-kat" <night-kat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgloader: Downgrade sbcl to 2.4.6 to fix build
-Date: Wed, 04 Mar 2026 14:58:20 +0000
-Message-ID: <496575.c3998086908@nixpkgs.nixlore.dev>
-In-Reply-To: <496575@nixpkgs.nixlore.dev>
-References: <496575@nixpkgs.nixlore.dev>
+Subject: Re: sabnzbd: configuration options get written twice, or not at all
+Date: Wed, 04 Mar 2026 14:58:26 +0000
+Message-ID: <496574.c3998087574@nixpkgs.nixlore.dev>
+In-Reply-To: <496574@nixpkgs.nixlore.dev>
+References: <496574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496575#issuecomment-3998086908
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496574#issuecomment-3998087574
+X-GitHub-Login: night-kat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not quite sure what happened with the x86_64 build there, the output looks to me like the compiler ran out of heap space? That might be because I'm emulating x86_64 via rosetta on my Mac, so not sure this is really broken.
+I am not good enough (yet) at nix to figure out how to create packages but i do plan on one day being able to do that and i am constantly learning. I am still stuck at configuring the system to my liking but I will keep this in mind. thank you for your reply
