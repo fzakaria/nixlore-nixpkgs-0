@@ -1,26 +1,61 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
-Date: Wed, 04 Mar 2026 15:51:05 +0000
-Message-ID: <496253.rc2884579163@nixpkgs.nixlore.dev>
-In-Reply-To: <496253.patch.1193a3579f9d@nixpkgs.nixlore.dev>
-References: <496253@nixpkgs.nixlore.dev> <496253.patch.1193a3579f9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 145.0.7632.116 -> 145.0.7632.159
+Date: Wed, 04 Mar 2026 15:51:55 +0000
+Message-ID: <496432.r3890310477@nixpkgs.nixlore.dev>
+In-Reply-To: <496432@nixpkgs.nixlore.dev>
+References: <496432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2884579163
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496432#pullrequestreview-3890310477
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-> @@ -43,7 +41,14 @@ rustPlatform.buildRustPackage (
->        ) prev;
->  
->      tree-sitter-grammars =
-> -      lib.filterAttrs (drvName: _: lib.hasAttr (lib.removePrefix "tree-sitter-" drvName) lockedGrammars)
-> +      lib.filterAttrs
-> +        (
-> +          drvName: _:
-> +          if grammers == [ ] then
+Approved.
 
-If use `null` as written above then here you need to change to `isNull`
+~~~shellSession
+$ nix-build -A nixosTests.chromium
+/nix/store/7b5dcyaljhll3lm2bcx137n57amv2wvv-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496432`
+Commit: `d741f1573c6f59dc7edab54199d349cf86fc8575`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- gotenberg.hyphen
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
