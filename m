@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndrewBastin" <AndrewBastin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.24.4 -> 3.24.5
-Date: Wed, 04 Mar 2026 04:26:00 +0000
-Message-ID: <495570.merged.1772598360@nixpkgs.nixlore.dev>
-In-Reply-To: <495570@nixpkgs.nixlore.dev>
-References: <495570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-02-13 -> 0-unstable-2026-02-27
+Date: Wed, 04 Mar 2026 04:33:28 +0000
+Message-ID: <496028.r3886632214@nixpkgs.nixlore.dev>
+In-Reply-To: <496028@nixpkgs.nixlore.dev>
+References: <496028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495570
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496028#pullrequestreview-3886632214
+X-GitHub-Login: AndrewBastin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d02b146ce9518af2064b7a4664e10e333f1b8e05.
+Approved.
+
+Reviewed-by: AndrewBastin <AndrewBastin@users.noreply.github.com>
