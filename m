@@ -1,12 +1,12 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] ergoscf: use https for sources
-Date: Wed, 04 Mar 2026 13:14:55 +0000
-Message-ID: <496560.patch.c805361fa5f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] evilwm: use https for sources
+Date: Wed, 04 Mar 2026 13:14:56 +0000
+Message-ID: <496560.patch.cec98ab09de5@nixpkgs.nixlore.dev>
 In-Reply-To: <496560@nixpkgs.nixlore.dev>
 References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/c805361fa5f78e854375373ec1482f80cce3eb4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/cec98ab09de5e3952fd10c4d005a4d7614f3b792
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- pkgs/by-name/er/ergoscf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/window-managers/evilwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/er/ergoscf/package.nix b/pkgs/by-name/er/ergoscf/package.nix
-index de4d74093589..9514bb89f1e4 100644
---- a/pkgs/by-name/er/ergoscf/package.nix
-+++ b/pkgs/by-name/er/ergoscf/package.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "3.8.2";
+diff --git a/pkgs/applications/window-managers/evilwm/default.nix b/pkgs/applications/window-managers/evilwm/default.nix
+index 29ed99b732cf..832f7306bb6e 100644
+--- a/pkgs/applications/window-managers/evilwm/default.nix
++++ b/pkgs/applications/window-managers/evilwm/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   version = "1.4.3";
  
    src = fetchurl {
--    url = "http://www.ergoscf.org/source/tarfiles/ergo-${finalAttrs.version}.tar.gz";
-+    url = "https://www.ergoscf.org/source/tarfiles/ergo-${finalAttrs.version}.tar.gz";
-     sha256 = "sha256-U0NVREEZ8HI0Q0ZcbwvZsYA76PWMh7bqgDG1uaUc01c=";
+-    url = "http://www.6809.org.uk/evilwm/evilwm-${version}.tar.gz";
++    url = "https://www.6809.org.uk/evilwm/evilwm-${version}.tar.gz";
+     sha256 = "sha256-1ZRbILEskdskEvrA29o/ucPsjeu44bEJg4mSsrG75dQ=";
    };
  
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     license = {
+       shortName = "evilwm";
+       fullName = "Custom, inherited from aewm and 9wm";
+-      url = "http://www.6809.org.uk/evilwm/";
++      url = "https://www.6809.org.uk/evilwm/";
+       free = true;
+     }; # like BSD/MIT, but Share-Alike'y; See README.
+     maintainers = [ ];
