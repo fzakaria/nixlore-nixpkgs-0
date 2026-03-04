@@ -1,19 +1,31 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyprland: split withSystemd into withSystemd & withUWSM
-Date: Wed, 04 Mar 2026 20:40:56 +0000
-Message-ID: <496640.c4000153561@nixpkgs.nixlore.dev>
-In-Reply-To: <496640@nixpkgs.nixlore.dev>
-References: <496640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.starlette-context: 0.4.0 -> 0.5.1
+Date: Wed, 04 Mar 2026 20:46:11 +0000
+Message-ID: <496689.c4000182313@nixpkgs.nixlore.dev>
+In-Reply-To: <496689@nixpkgs.nixlore.dev>
+References: <496689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496640#issuecomment-4000153561
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496689#issuecomment-4000182313
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd leave the package as is and provide a wrapper to optionally remove the uwsm session file. Fiddling with flags means recompiling the entire package just to remove a file.
+## `nixpkgs-review` result
 
-I've tried to see whether overriding with `overrideAttrs(_: _: { passthru.providedSessions = ["hyprland"]; })` did anything, but it seems the displayManager code that builds the `desktops` package only uses that to check the existence of the sessions listed, while linking the entire `*sessions` dir.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/8c809a146a140c5c8806f13399592dbcb1bb5dc4/nixos/modules/services/display-managers/default.nix#L31-L36
+Command: `nixpkgs-review pr 496689`
+Commit: `6cd81a1e69b7abfdec250b910db5888fcf132b78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- frigate
+- python313Packages.starlette-context
+- python313Packages.starlette-context.dist
+- python314Packages.starlette-context
+- python314Packages.starlette-context.dist
