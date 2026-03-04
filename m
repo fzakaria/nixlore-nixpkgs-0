@@ -1,52 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/53] python313Packages.aranet4: migrate to finalAttrs
-Date: Wed, 04 Mar 2026 01:57:34 +0000
-Message-ID: <496442.patch.408d6ab20564@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/53] python3Packages.aiomealie: 1.2.0 -> 1.2.1
+Date: Wed, 04 Mar 2026 01:57:35 +0000
+Message-ID: <496442.patch.786ecb6f4eed@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/408d6ab2056428095099f0032d3c9ebbad8b4aa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/786ecb6f4eed67127645ba62757db74024e73135
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aranet4/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/aiomealie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aranet4/default.nix b/pkgs/development/python-modules/aranet4/default.nix
-index 87c862c8fa76..82889cf4bef9 100644
---- a/pkgs/development/python-modules/aranet4/default.nix
-+++ b/pkgs/development/python-modules/aranet4/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
+index b892f151da65..77cd080a7e08 100644
+--- a/pkgs/development/python-modules/aiomealie/default.nix
++++ b/pkgs/development/python-modules/aiomealie/default.nix
+@@ -17,14 +17,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aranet4";
-   version = "2.6.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "aiomealie";
+-  version = "1.2.0";
++  version = "1.2.1";
    pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "Anrijs";
-     repo = "Aranet4-Python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-9dVa2RCsA+cs0fA8rLaOnikedEDz6fSfQ1tfAV0A7Eo=";
+     owner = "joostlek";
+     repo = "python-mealie";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Q+8EZHZqbv5IEqhwCKhRPgr1Cfs/zVhLiwFgCZnNcW4=";
++    hash = "sha256-TwzE5GAP4DNxj3DZdu83eSobcYYbrOn9tPb+8904a/8=";
    };
  
-@@ -39,9 +39,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to interact with Aranet4 devices";
-     homepage = "https://github.com/Anrijs/Aranet4-Python";
--    changelog = "https://github.com/Anrijs/Aranet4-Python/releases/tag/v${version}";
-+    changelog = "https://github.com/Anrijs/Aranet4-Python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "aranetctl";
-   };
--}
-+})
+   build-system = [ poetry-core ];
