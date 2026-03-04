@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsof: 4.99.5 -> 4.99.6
-Date: Wed, 04 Mar 2026 10:33:48 +0000
-Message-ID: <496534.patch.077df6b93493@nixpkgs.nixlore.dev>
-In-Reply-To: <496534@nixpkgs.nixlore.dev>
-References: <496534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: document write permissions
+Date: Wed, 04 Mar 2026 10:33:53 +0000
+Message-ID: <496418.rc2883030764@nixpkgs.nixlore.dev>
+In-Reply-To: <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
+References: <496418@nixpkgs.nixlore.dev> <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496534/commits/077df6b93493abaf8dfb2a6c9e39cd483d27cd3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496418#discussion_r2883030764
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lsof/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+> @@ -31,7 +31,7 @@ jobs:
+>    commits:
+>      if: inputs.baseBranch && inputs.headBranch
+>      permissions:
+> -      pull-requests: write
+> +      pull-requests: write # cherry-pick review comments
 
-diff --git a/pkgs/by-name/ls/lsof/package.nix b/pkgs/by-name/ls/lsof/package.nix
-index 5b9b5f0af6d4..e471fa9ae830 100644
---- a/pkgs/by-name/ls/lsof/package.nix
-+++ b/pkgs/by-name/ls/lsof/package.nix
-@@ -17,13 +17,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "lsof";
--  version = "4.99.5";
-+  version = "4.99.6";
- 
-   src = fetchFromGitHub {
-     owner = "lsof-org";
-     repo = "lsof";
-     rev = version;
--    hash = "sha256-zn09cwFFz5ZNJu8GwGGSSGNx5jvXbKLT6/+Lcmn1wK8=";
-+    hash = "sha256-M/2xcii8ibGAI/6f34AE7aEb9fmn+iSWqWqnyDhg4CI=";
-   };
- 
-   postPatch = ''
+Should this be more general? e.g.
+```suggestion
+      pull-requests: write # submitting PR reviews
+```
