@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcompare: migrate to by-name, hardcode pname
-Date: Wed, 04 Mar 2026 02:43:56 +0000
-Message-ID: <496234.merged.1772592236@nixpkgs.nixlore.dev>
-In-Reply-To: <496234@nixpkgs.nixlore.dev>
-References: <496234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smithy-cli: init at version 1.68.0
+Date: Wed, 04 Mar 2026 02:44:28 +0000
+Message-ID: <496404.r3886398189@nixpkgs.nixlore.dev>
+In-Reply-To: <496404@nixpkgs.nixlore.dev>
+References: <496404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496234
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404#pullrequestreview-3886398189
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 107512e837b0123aa0956d6b5bbdce5293c6ccab.
+Approved.
+
+Reviewed-by: commiterate <commiterate@users.noreply.github.com>
