@@ -1,55 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] qt5.qtwebkit: use lib.optionals for consistency and better readability
-Date: Wed, 04 Mar 2026 16:43:25 +0000
-Message-ID: <496613.patch.fc47535731bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] qt5.qtmultimedia: move NIX_LDFLAGS into env
+Date: Wed, 04 Mar 2026 16:43:26 +0000
+Message-ID: <496613.patch.ce272c05ac5a@nixpkgs.nixlore.dev>
 In-Reply-To: <496613@nixpkgs.nixlore.dev>
 References: <496613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496613/commits/fc47535731bf138762257f043bda1b894c6eb6b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496613/commits/ce272c05ac5a49d7423a6fcdf3bf8e65ad42c804
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-5/modules/qtwebkit.nix        | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/qt-5/modules/qtmultimedia.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-index bf4282fffef0..775d0aa78156 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-@@ -51,7 +51,9 @@ qtModule {
-     qtsensors
-     qtwebchannel
-   ]
--  ++ lib.optional stdenv.hostPlatform.isDarwin qtmultimedia;
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    qtmultimedia
-+  ];
-   buildInputs = [
-     fontconfig
-     libwebp
-@@ -90,12 +92,16 @@ qtModule {
-       "-Wno-expansion-to-defined"
-     ]
-     # with gcc8, -Wclass-memaccess became part of -Wall and this too exceeds the logging limit
--    ++ lib.optional stdenv.cc.isGNU "-Wno-class-memaccess"
-+    ++ lib.optionals stdenv.cc.isGNU [
-+      "-Wno-class-memaccess"
-+    ]
-     # with clang this warning blows the log over Hydra's limit
--    ++ lib.optional stdenv.hostPlatform.isDarwin "-Wno-inconsistent-missing-override"
--    ++ lib.optional (
--      !stdenv.hostPlatform.isDarwin
--    ) ''-DNIXPKGS_LIBUDEV="${lib.getLib systemd}/lib/libudev"''
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      "-Wno-inconsistent-missing-override"
-+    ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      ''-DNIXPKGS_LIBUDEV="${lib.getLib systemd}/lib/libudev"''
-+    ]
-   );
- 
-   doCheck = false; # fails 13 out of 13 tests (ctest)
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+index b4ff43033bc2..f10ef301ebef 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+@@ -36,5 +36,7 @@ qtModule {
+     "out"
+   ];
+   qmakeFlags = [ "GST_VERSION=1.0" ];
+-  NIX_LDFLAGS = lib.optionalString (stdenv.hostPlatform.isDarwin) "-lobjc";
++  env = lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
++    NIX_LDFLAGS = "-lobjc";
++  };
+ }
