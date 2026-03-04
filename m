@@ -1,332 +1,94 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffado,ffado-mixer: migrate to by-name
+Subject: [PATCH 1/1] chromium,chromedriver: 145.0.7632.116 -> 145.0.7632.159
 Date: Wed, 04 Mar 2026 01:35:22 +0000
-Message-ID: <496431.patch.b7910c114700@nixpkgs.nixlore.dev>
-In-Reply-To: <496431@nixpkgs.nixlore.dev>
-References: <496431@nixpkgs.nixlore.dev>
+Message-ID: <496432.patch.d741f1573c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <496432@nixpkgs.nixlore.dev>
+References: <496432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496431/commits/b7910c114700deeda0b2a3438bc4f056d03f0d0a
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496432/commits/d741f1573c6f59dc7edab54199d349cf86fc8575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop.html
+(cherry picked from commit 4a1084b593eaabd4b48dc6387f70cc8348cc0263)
 ---
- pkgs/by-name/ff/ffado-mixer/package.nix  |   7 ++
- pkgs/by-name/ff/ffado/package.nix        | 135 +++++++++++++++++++++++
- pkgs/os-specific/linux/ffado/default.nix | 135 -----------------------
- pkgs/top-level/all-packages.nix          |   2 -
- 4 files changed, 142 insertions(+), 137 deletions(-)
- create mode 100644 pkgs/by-name/ff/ffado-mixer/package.nix
- create mode 100644 pkgs/by-name/ff/ffado/package.nix
- delete mode 100644 pkgs/os-specific/linux/ffado/default.nix
+ .../networking/browsers/chromium/info.json    | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/ff/ffado-mixer/package.nix b/pkgs/by-name/ff/ffado-mixer/package.nix
-new file mode 100644
-index 000000000000..40314ba49aac
---- /dev/null
-+++ b/pkgs/by-name/ff/ffado-mixer/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  ffado,
-+}:
-+
-+ffado.override {
-+  withMixer = true;
-+}
-diff --git a/pkgs/by-name/ff/ffado/package.nix b/pkgs/by-name/ff/ffado/package.nix
-new file mode 100644
-index 000000000000..9a9a8b6dd7d3
---- /dev/null
-+++ b/pkgs/by-name/ff/ffado/package.nix
-@@ -0,0 +1,135 @@
-+{
-+  lib,
-+  stdenv,
-+  argp-standalone,
-+  dbus,
-+  dbus_cplusplus,
-+  fetchurl,
-+  glibmm,
-+  libavc1394,
-+  libconfig,
-+  libiec61883,
-+  libraw1394,
-+  libxmlxx3,
-+  pkg-config,
-+  python3,
-+  scons,
-+  which,
-+  withMixer ? false,
-+  qt5,
-+  udevCheckHook,
-+}:
-+
-+let
-+  python = python3.withPackages (
-+    pkgs:
-+    with pkgs;
-+    (
-+      [
-+        distutils
-+      ]
-+      ++ lib.optionals withMixer [
-+        pyqt5
-+        dbus-python
-+      ]
-+    )
-+  );
-+in
-+stdenv.mkDerivation rec {
-+  pname = "ffado";
-+  version = "2.4.9";
-+
-+  outputs = [
-+    "out"
-+    "bin"
-+    "dev"
-+  ];
-+
-+  src = fetchurl {
-+    url = "http://www.ffado.org/files/libffado-${version}.tgz";
-+    hash = "sha256-xELFL60Ryv1VE7tOhGyFHxAchIT4karFRe0ZDo/U0Q8=";
-+  };
-+
-+  prePatch = ''
-+    substituteInPlace ./support/tools/ffado-diag.in \
-+      --replace /lib/modules/ "/run/booted-system/kernel-modules/lib/modules/"
-+
-+    # prevent build tools from leaking into closure
-+    substituteInPlace support/tools/SConscript --replace-fail \
-+      'support/tools/ffado-diag --static' \
-+      "echo '"'See `nix-store --query --tree ${placeholder "out"}`.'"'"
-+  ''
-+  + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    # skip the CC sanity check, since that requires invoking cross-compiled binaries during build
-+    substituteInPlace SConstruct \
-+      --replace-fail 'conf.CompilerCheck()' 'True' \
-+      --replace-fail "pkg-config" "$PKG_CONFIG"
-+    substituteInPlace admin/pkgconfig.py \
-+      --replace-fail "pkg-config" "$PKG_CONFIG"
-+  '';
-+
-+  nativeBuildInputs = [
-+    scons
-+    pkg-config
-+    which
-+    udevCheckHook
-+  ]
-+  ++ lib.optionals withMixer [
-+    python
-+    python.pkgs.pyqt5
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  prefixKey = "PREFIX=";
-+  sconsFlags = [
-+    "CUSTOM_ENV=True" # tell SConstruct to use nixpkgs' CC/CXX/CFLAGS
-+    "DETECT_USERSPACE_ENV=False"
-+    "DEBUG=False"
-+    "ENABLE_ALL=True"
-+    "BUILD_TESTS=True"
-+    "BUILD_MIXER=${if withMixer then "True" else "False"}"
-+    "UDEVDIR=${placeholder "out"}/lib/udev/rules.d"
-+    "PYPKGDIR=${placeholder "out"}/${python.sitePackages}"
-+    "BINDIR=${placeholder "bin"}/bin"
-+    "INCLUDEDIR=${placeholder "dev"}/include"
-+    "PYTHON_INTERPRETER=${python.interpreter}"
-+  ];
-+
-+  buildInputs = [
-+    dbus
-+    dbus_cplusplus
-+    glibmm
-+    libavc1394
-+    libconfig
-+    libiec61883
-+    libraw1394
-+    libxmlxx3
-+    python
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isGnu) [
-+    argp-standalone
-+  ];
-+
-+  env = lib.optionalAttrs (!stdenv.hostPlatform.isGnu) {
-+    NIX_LDFLAGS = "-largp";
-+  };
-+
-+  enableParallelBuilding = true;
-+  dontWrapQtApps = true;
-+  strictDeps = true;
-+  doInstallCheck = true;
-+
-+  preFixup = lib.optionalString withMixer ''
-+    wrapQtApp "$bin/bin/ffado-mixer"
-+  '';
-+
-+  meta = {
-+    homepage = "http://www.ffado.org";
-+    description = "FireWire audio drivers";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [
-+      michojel
-+    ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
-deleted file mode 100644
-index 9a9a8b6dd7d3..000000000000
---- a/pkgs/os-specific/linux/ffado/default.nix
-+++ /dev/null
-@@ -1,135 +0,0 @@
--{
--  lib,
--  stdenv,
--  argp-standalone,
--  dbus,
--  dbus_cplusplus,
--  fetchurl,
--  glibmm,
--  libavc1394,
--  libconfig,
--  libiec61883,
--  libraw1394,
--  libxmlxx3,
--  pkg-config,
--  python3,
--  scons,
--  which,
--  withMixer ? false,
--  qt5,
--  udevCheckHook,
--}:
--
--let
--  python = python3.withPackages (
--    pkgs:
--    with pkgs;
--    (
--      [
--        distutils
--      ]
--      ++ lib.optionals withMixer [
--        pyqt5
--        dbus-python
--      ]
--    )
--  );
--in
--stdenv.mkDerivation rec {
--  pname = "ffado";
--  version = "2.4.9";
--
--  outputs = [
--    "out"
--    "bin"
--    "dev"
--  ];
--
--  src = fetchurl {
--    url = "http://www.ffado.org/files/libffado-${version}.tgz";
--    hash = "sha256-xELFL60Ryv1VE7tOhGyFHxAchIT4karFRe0ZDo/U0Q8=";
--  };
--
--  prePatch = ''
--    substituteInPlace ./support/tools/ffado-diag.in \
--      --replace /lib/modules/ "/run/booted-system/kernel-modules/lib/modules/"
--
--    # prevent build tools from leaking into closure
--    substituteInPlace support/tools/SConscript --replace-fail \
--      'support/tools/ffado-diag --static' \
--      "echo '"'See `nix-store --query --tree ${placeholder "out"}`.'"'"
--  ''
--  + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    # skip the CC sanity check, since that requires invoking cross-compiled binaries during build
--    substituteInPlace SConstruct \
--      --replace-fail 'conf.CompilerCheck()' 'True' \
--      --replace-fail "pkg-config" "$PKG_CONFIG"
--    substituteInPlace admin/pkgconfig.py \
--      --replace-fail "pkg-config" "$PKG_CONFIG"
--  '';
--
--  nativeBuildInputs = [
--    scons
--    pkg-config
--    which
--    udevCheckHook
--  ]
--  ++ lib.optionals withMixer [
--    python
--    python.pkgs.pyqt5
--    qt5.wrapQtAppsHook
--  ];
--
--  prefixKey = "PREFIX=";
--  sconsFlags = [
--    "CUSTOM_ENV=True" # tell SConstruct to use nixpkgs' CC/CXX/CFLAGS
--    "DETECT_USERSPACE_ENV=False"
--    "DEBUG=False"
--    "ENABLE_ALL=True"
--    "BUILD_TESTS=True"
--    "BUILD_MIXER=${if withMixer then "True" else "False"}"
--    "UDEVDIR=${placeholder "out"}/lib/udev/rules.d"
--    "PYPKGDIR=${placeholder "out"}/${python.sitePackages}"
--    "BINDIR=${placeholder "bin"}/bin"
--    "INCLUDEDIR=${placeholder "dev"}/include"
--    "PYTHON_INTERPRETER=${python.interpreter}"
--  ];
--
--  buildInputs = [
--    dbus
--    dbus_cplusplus
--    glibmm
--    libavc1394
--    libconfig
--    libiec61883
--    libraw1394
--    libxmlxx3
--    python
--  ]
--  ++ lib.optionals (!stdenv.hostPlatform.isGnu) [
--    argp-standalone
--  ];
--
--  env = lib.optionalAttrs (!stdenv.hostPlatform.isGnu) {
--    NIX_LDFLAGS = "-largp";
--  };
--
--  enableParallelBuilding = true;
--  dontWrapQtApps = true;
--  strictDeps = true;
--  doInstallCheck = true;
--
--  preFixup = lib.optionalString withMixer ''
--    wrapQtApp "$bin/bin/ffado-mixer"
--  '';
--
--  meta = {
--    homepage = "http://www.ffado.org";
--    description = "FireWire audio drivers";
--    license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [
--      michojel
--    ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 788e8b7fd30f..4b138b42dcc6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8602,8 +8602,6 @@ with pkgs;
- 
-   error-inject = recurseIntoAttrs (callPackages ../os-specific/linux/error-inject { });
- 
--  ffado = callPackage ../os-specific/linux/ffado { };
--  ffado-mixer = callPackage ../os-specific/linux/ffado { withMixer = true; };
-   libffado = ffado;
- 
-   freefall = callPackage ../os-specific/linux/freefall {
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index c62a1fa2ba25..31b25767f7f8 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -1,10 +1,10 @@
+ {
+   "chromium": {
+-    "version": "145.0.7632.116",
++    "version": "145.0.7632.159",
+     "chromedriver": {
+-      "version": "145.0.7632.110",
+-      "hash_darwin": "sha256-wa8s3PwS5G1TopGYheyLD7wlxxTZWPYwU90TLFpBMZw=",
+-      "hash_darwin_aarch64": "sha256-/J4A4DrERlHdlI0Pv9hHCnBGoeUIB6G43fS0Y8taLFs="
++      "version": "145.0.7632.160",
++      "hash_darwin": "sha256-JQpTpNyI50HuUFtM70JUqm/JVCZeXxojp54kJqjrrYg=",
++      "hash_darwin_aarch64": "sha256-eXip9I36nZw8PvzrA3+0/yMt+XmX5TNvVgQ2XaSlYzY="
+     },
+     "deps": {
+       "depot_tools": {
+@@ -21,8 +21,8 @@
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "7d28075c6a9ba147e6df449209001258bb82a122",
+-        "hash": "sha256-ljqK297kBByDGHKwH+yz6XcLO7l0+GDIrR0Hznh6X8c=",
++        "rev": "838c69b2e5b8cd00a916e35097249bc20eb25a0a",
++        "hash": "sha256-lWw909vzUiAo0yzx3sZqEEWf9fpZkIxArP6G7+6ImXM=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -92,8 +92,8 @@
+       },
+       "src/third_party/angle": {
+         "url": "https://chromium.googlesource.com/angle/angle.git",
+-        "rev": "4c0ae3917d4feab6ae1c99d7b750a69cdf3cc96c",
+-        "hash": "sha256-Gq2hzttb5x6DyzeU6bXxEZ9QpZgfGODhiUFCivqSjZ4="
++        "rev": "2d051d9cef02bca69a97749a995b138e3dec0e1f",
++        "hash": "sha256-m/9vp7BAhRvVVOyRT6jCoNKP5PbiAZlCpqUHvFu1byA="
+       },
+       "src/third_party/angle/third_party/glmark2/src": {
+         "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
+@@ -257,8 +257,8 @@
+       },
+       "src/third_party/devtools-frontend/src": {
+         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
+-        "rev": "8eb35b80efbc72ffb3aff36c3c1106fe9269df88",
+-        "hash": "sha256-fzcXSU0kaIZVTQx1L5A0Xmn3HEzUE35mzfsU0YEaxw0="
++        "rev": "b1eec47965f0f0bed968133496c5c097fb41cc0e",
++        "hash": "sha256-Ol7VWhAxk95jQE8umtvZxhJNtYIQDNj9DHSoEWs765I="
+       },
+       "src/third_party/dom_distiller_js/dist": {
+         "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
+@@ -652,8 +652,8 @@
+       },
+       "src/third_party/skia": {
+         "url": "https://skia.googlesource.com/skia.git",
+-        "rev": "2ab8add5be2c46eb6238f4c217f6d6dbc9bccd23",
+-        "hash": "sha256-pxFlBc6nGkfWsvSYgy5WuNjTEA/BomYHCvT+1yC2bQg="
++        "rev": "fba326b8829e469ac02e5a68a0d36982ef1975bc",
++        "hash": "sha256-nh7zr1piXYNMyVcqswRqhepF89TF0rKASYM0QuJIof0="
+       },
+       "src/third_party/smhasher/src": {
+         "url": "https://chromium.googlesource.com/external/smhasher.git",
+@@ -817,8 +817,8 @@
+       },
+       "src/v8": {
+         "url": "https://chromium.googlesource.com/v8/v8.git",
+-        "rev": "ce21eb288e9b86bf6a294968a5113a2646d7b8dd",
+-        "hash": "sha256-ayAzZOrJYOLqGunDs9t/x6HBUy32y+0ISjaGkEUK+hk="
++        "rev": "1e1e0c88c55414e3ab7f98629a0233d3dc77fca0",
++        "hash": "sha256-iIrMXGer1CBX4MxOi56fKdzohiyv4bGKKnKOE3GZC1Y="
+       }
+     }
+   },
