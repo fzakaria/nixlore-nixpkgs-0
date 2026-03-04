@@ -1,57 +1,92 @@
-From: "jonhoo" <jonhoo@users.noreply.github.com>
+From: "leon-thomm" <leon-thomm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: prefetch-npm-deps: `fixup_lockfile` panics when `resolved` URLs contain explicit default port
-Date: Wed, 04 Mar 2026 20:30:29 +0000
-Message-ID: <496687@nixpkgs.nixlore.dev>
+Subject: protonmail-desktop: Fails to launch
+Date: Wed, 04 Mar 2026 20:30:43 +0000
+Message-ID: <496688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496687
-X-GitHub-Login: jonhoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496688
+X-GitHub-Login: leon-thomm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (26.05)
 - Stable (25.11)
 
 ### Describe the bug
 
-`prefetch-npm-deps --fixup-lockfile` panics with `dependency should have a hash` when the `package-lock.json` contains `resolved` URLs with an explicit default port (e.g., `https://registry.example.com:443/...`).
-
-The root cause is a URL normalization mismatch between `map_cache` and `fixup_lockfile`:
-
-1. [`map_cache()`](https://github.com/NixOS/nixpkgs/blob/d6626a78fc181e41f0e82b2a9b7487b680b927d2/pkgs/build-support/node/prefetch-npm-deps/src/main.rs#L323) returns `HashMap<Url, String>`. The `Url` type [normalizes default ports](https://github.com/servo/rust-url/issues/706), so when serialized to JSON via `serde_json::to_string`, an explicitly-given but default port (`:443` for HTTPS, `:80` for HTTP) is stripped.
-2. The serialized map is later deserialized as `HashMap<String, String>` in the [`--fixup-lockfile` path](https://github.com/NixOS/nixpkgs/blob/0af10d91b021634d76e5dce0593725d18f7179c2/pkgs/build-support/node/prefetch-npm-deps/src/main.rs#L384), which thus ends up using the *normalized* URL strings as keys.
-3. `fixup_lockfile` then [looks up the *raw* `resolved` string from the lockfile in this map](https://github.com/NixOS/nixpkgs/blob/0af10d91b021634d76e5dce0593725d18f7179c2/pkgs/build-support/node/prefetch-npm-deps/src/main.rs#L252)). The raw string still has `:443`, the cache key doesn't, so the lookup fails and [`.expect()` panics](https://github.com/NixOS/nixpkgs/blob/0af10d91b021634d76e5dce0593725d18f7179c2/pkgs/build-support/node/prefetch-npm-deps/src/main.rs#L253) (currently with an [unhelpful error message](https://github.com/NixOS/nixpkgs/pull/496663)).
-
-This happens in practice when upstream's `package-lock.json` was generated against an npm registry that includes the port in its URLs (e.g., an Artifactory proxy: `https://artifactory.example.com:443/api/npm/npm-all/...`).
+The `proton-mail` command from the `protonmail-desktop` packages fails with `Missing proton-mail.desktop file`.
 
 ### Steps to reproduce
 
-Any `package-lock.json` with `:443` in its resolved URLs will trigger this. Minimal example:
-```json
-{
-  "lockfileVersion": 3,
-  "packages": {
-    "": {},
-    "node_modules/foo": {
-      "resolved": "https://registry.npmjs.org:443/foo/-/foo-1.0.0.tgz",
-      "integrity": "sha512-abc"
-    }
-  }
-}
 ```
+➜  ~ nix-shell -p protonmail-desktop 
+
+[nix-shell:~]$ proton-mail 
+21:28:12.623 (main)         › App start is mac: false is windows: false islinux: true version: 1.9.1 params [
+  '/nix/store/wzvbll6v8b8g6nrk20gs70mxxywr93xi-electron-unwrapped-38.7.1/libexec/electron/electron',
+  '/nix/store/ck9wx0ansih1wmkh9k328wgjlwhzd8dl-protonmail-desktop-1.9.1/share/proton-mail/app.asar'
+]
+21:28:12.628 (main)         › Build info: {"idaTag":"ida-359","buildTag":"ida-359","appVersion":"1.9.1"}
+21:28:12.628 (main)         › Desktop features: inapppayments:true, themeselection:true, earlyaccess:true, multiaccount:true, latestversioncheck:true, installsource:true, mailtotelemetry:false, mailtoupdate:true, esuserchoice:true, fulltheme:true, storeversion:true, heartbeatmetrics:true, statstelemetry:true, restrictedthemeselection:true, clearappmodal:true
+21:28:16.107 (protocol)     › Checking default mailto
+21:28:16.109 (protocol)     › Missing proton-mail.desktop file
+Segmentation fault         (core dumped) proton-mail
+```
+
 ### Expected behaviour
 
-fixup_lockfile should handle URL-equivalent resolved values (with or without default port) without panicking. Either:
+No failure.
 
-- Use String keys in map_cache instead of Url (avoiding normalization entirely), or
-- Parse the resolved string as a Url before the cache lookup in fixup_lockfile (so both sides are normalized)
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+[nix-shell:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.0, NixOS, 25.11 (Xantusia), 25.11.1335.09eb77e94fa2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11, nixos-24.11-24.11, unstable"`
+ - nixpkgs: `/nix/store/j4hbw1ws742nmsfhbd9r22k1qgivk7hc-nixos-25.11/nixos`
+```
 
 ### Notify maintainers
 
-@winterqt
+@rsniezek @SebTM @matteo-pacini 
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496687
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/496688
