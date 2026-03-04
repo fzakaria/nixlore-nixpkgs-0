@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] avdl: init 0.1.7+1.12.1
-Date: Wed, 04 Mar 2026 22:32:14 +0000
-Message-ID: <496713.closed.1772663534@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 22:32:15 +0000
+Message-ID: <496713.reopened.1772663535@nixpkgs.nixlore.dev>
 In-Reply-To: <496713@nixpkgs.nixlore.dev>
 References: <496713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
