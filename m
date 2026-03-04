@@ -1,19 +1,28 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] immich-public-proxy: 1.15.1 -> 1.15.3
-Date: Wed, 04 Mar 2026 03:44:18 +0000
-Message-ID: <492184.r3886528443@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 04:20:26 +0000
+Message-ID: <492184.c3995167993@nixpkgs.nixlore.dev>
 In-Reply-To: <492184@nixpkgs.nixlore.dev>
 References: <492184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492184#pullrequestreview-3886528443
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492184#issuecomment-3995167993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Jaculabilis wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Jaculabilis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Jaculabilis is a maintainer of all touched packages.
 
-Reviewed-by: Jaculabilis <Jaculabilis@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
