@@ -1,30 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: document write permissions
-Date: Wed, 04 Mar 2026 10:43:18 +0000
-Message-ID: <496418.rc2883072561@nixpkgs.nixlore.dev>
-In-Reply-To: <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
-References: <496418@nixpkgs.nixlore.dev> <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perses: 0.52.0 -> 0.53.0
+Date: Wed, 04 Mar 2026 10:43:44 +0000
+Message-ID: <496487.c3996708229@nixpkgs.nixlore.dev>
+In-Reply-To: <496487@nixpkgs.nixlore.dev>
+References: <496487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496418#discussion_r2883072561
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496487#issuecomment-3996708229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-> @@ -65,8 +65,7 @@ jobs:
->      needs: [prepare]
->      uses: ./.github/workflows/check.yml
->      permissions:
-> -      # cherry-picks; formality right now, but unused
-> -      pull-requests: write
-> +      pull-requests: write # cherry-picks; formality right now, but unused
+@fooker wants to merge this PR.
 
-Slightly off-topic/out-of-scope: we could align the wording with the `eval` job's comments:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: fooker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fooker is a maintainer of all touched packages.
 
-```suggestion
-      pull-requests: write # cherry-picks: unused in merge queue but required for check workflow
-```
-
-?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
