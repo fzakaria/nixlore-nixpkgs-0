@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/sssd: remove unnecessary capabilities
-Date: Wed, 04 Mar 2026 01:45:44 +0000
-Message-ID: <496438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sssd: remove unnecessary capabilities
+Date: Wed, 04 Mar 2026 01:45:45 +0000
+Message-ID: <496438.patch.fd28b5839f55@nixpkgs.nixlore.dev>
+In-Reply-To: <496438@nixpkgs.nixlore.dev>
+References: <496438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496438/commits/fd28b5839f552d6ce6b45f69fd51f629f4654801
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #479292.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bcadb5d44f2369a6dffa20a30750583c320512f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496438
-base-commit: 121e07da6ec0a1c3f72cd71c3bb61235cfed3636
+ nixos/modules/services/misc/sssd.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+index 05351a040916..5e00bbc20d97 100644
+--- a/nixos/modules/services/misc/sssd.nix
++++ b/nixos/modules/services/misc/sssd.nix
+@@ -158,18 +158,9 @@ in
+           NotifyAccess = "main";
+           PIDFile = "/run/sssd.pid";
+           CapabilityBoundingSet = [
+-            "CAP_IPC_LOCK"
+-            "CAP_CHOWN"
+             "CAP_DAC_READ_SEARCH"
+-            "CAP_KILL"
+-            "CAP_NET_ADMIN"
+-            "CAP_SYS_NICE"
+-            "CAP_FOWNER"
+             "CAP_SETGID"
+             "CAP_SETUID"
+-            "CAP_SYS_ADMIN"
+-            "CAP_SYS_RESOURCE"
+-            "CAP_BLOCK_SUSPEND"
+           ];
+           Restart = "on-abnormal";
+           StateDirectory = baseNameOf dataDir;
