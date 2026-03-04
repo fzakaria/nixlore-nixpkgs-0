@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] edhm-ui: init at 3.0.63
-Date: Wed, 04 Mar 2026 01:05:08 +0000
-Message-ID: <482955.closed.1772586308@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 01:05:13 +0000
+Message-ID: <482955.reopened.1772586313@nixpkgs.nixlore.dev>
 In-Reply-To: <482955@nixpkgs.nixlore.dev>
 References: <482955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
