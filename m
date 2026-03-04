@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postcss: 8.5.6 -> 8.5.8
-Date: Wed, 04 Mar 2026 08:37:20 +0000
-Message-ID: <496517.patch.1e01d6d1fb33@nixpkgs.nixlore.dev>
-In-Reply-To: <496517@nixpkgs.nixlore.dev>
-References: <496517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 0.93 -> 0.94
+Date: Wed, 04 Mar 2026 08:37:42 +0000
+Message-ID: <496176.c3996068547@nixpkgs.nixlore.dev>
+In-Reply-To: <496176@nixpkgs.nixlore.dev>
+References: <496176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496517/commits/1e01d6d1fb339ecc3bbe614382107f14ab6ac8fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496176#issuecomment-3996068547
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postcss/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/postcss/package.nix b/pkgs/by-name/po/postcss/package.nix
-index 6e55d512b3c5..600b7200f9d8 100644
---- a/pkgs/by-name/po/postcss/package.nix
-+++ b/pkgs/by-name/po/postcss/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "postcss";
--  version = "8.5.6";
-+  version = "8.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "postcss";
-     repo = "postcss";
-     tag = finalAttrs.version;
--    hash = "sha256-7oGCDqKwJG49DXDiyEZaO8EhxZS/Up5PO3/uqqOa+Bo=";
-+    hash = "sha256-28IUSx5R1KbyM8OV0U7FrhU+qL2zaJShMVvSQMChcA4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 3;
--    hash = "sha256-WJTQjlOkzCSqPHkNuT/Dn1BOFyL+3lDSl7RW0S9fakU=";
-+    hash = "sha256-SwTVjgS4Hkl1SgXqSdjjbyKqUW2TfD1ruLu2Jcl51gg=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496176`
+Commit: `eb87c2067e1654459f8af910ce90b17c1e28f36e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rectangle
