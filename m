@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sssd: remove unnecessary capabilities
-Date: Wed, 04 Mar 2026 01:10:19 +0000
-Message-ID: <479292.closed.1772586619@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 01:10:40 +0000
+Message-ID: <479292.reopened.1772586640@nixpkgs.nixlore.dev>
 In-Reply-To: <479292@nixpkgs.nixlore.dev>
 References: <479292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
