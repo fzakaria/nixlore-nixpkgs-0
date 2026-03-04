@@ -1,107 +1,15 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] worktrunk: init at 0.29.0
-Date: Wed, 04 Mar 2026 16:28:43 +0000
-Message-ID: <496607.patch.1cf2ec386732@nixpkgs.nixlore.dev>
-In-Reply-To: <496607@nixpkgs.nixlore.dev>
-References: <496607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conventional-changelog-cli: 7.1.1 -> 7.2.0
+Date: Wed, 04 Mar 2026 16:28:56 +0000
+Message-ID: <496601.merged.1772641736@nixpkgs.nixlore.dev>
+In-Reply-To: <496601@nixpkgs.nixlore.dev>
+References: <496601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496607/commits/1cf2ec386732b4f3e48ac123b713be39325e3bd8
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496601
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-Co-authored-by: jan Lemata <91879372+DuskyElf@users.noreply.github.com>
-Co-authored-by: Thierry Delafontaine <50531499+delafthi@users.noreply.github.com>
----
- pkgs/by-name/wo/worktrunk/package.nix | 79 +++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/wo/worktrunk/package.nix
-
-diff --git a/pkgs/by-name/wo/worktrunk/package.nix b/pkgs/by-name/wo/worktrunk/package.nix
-new file mode 100644
-index 000000000000..9d88685ed032
---- /dev/null
-+++ b/pkgs/by-name/wo/worktrunk/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  gitMinimal,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "worktrunk";
-+  version = "0.29.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "max-sixty";
-+    repo = "worktrunk";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JawxnNoEv8ZDLaZmOlMrvsa/cEzmOFYv7oHWmPeOIbc=";
-+  };
-+
-+  cargoHash = "sha256-aEUnR3Dk3LFo3vJf+k550YiP3pSN6a7175d91yEned0=";
-+
-+  cargoBuildFlags = [ "--package=worktrunk" ];
-+
-+  # vergen-gitcl calls `git describe` at build time; VERGEN_IDEMPOTENT makes it
-+  # fall back gracefully when no git history is available (Nix sandbox).
-+  env.VERGEN_IDEMPOTENT = "1";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    # wt reads config from $HOME; provide a throwaway dir so it doesn't fail.
-+    export HOME="$(mktemp -d)"
-+
-+    installShellCompletion --cmd wt \
-+      --bash <($out/bin/wt config shell completions bash) \
-+      --fish <($out/bin/wt config shell completions fish) \
-+      --zsh  <($out/bin/wt config shell completions zsh)
-+  '';
-+
-+  nativeCheckInputs = [ gitMinimal ];
-+
-+  checkFlags = [
-+    # Expects to run inside a git repository
-+    "--skip=git::recover::tests::test_current_or_recover_returns_repo_when_cwd_exists"
-+    # Insta snapshot mismatch across git versions
-+    "--skip=git::recover::tests::test_hint_for_repo_suggests_switch"
-+    # Expects `which` on PATH
-+    "--skip=output::commit_generation::tests::test_command_exists_known_command"
-+    # Integration tests use insta snapshots with environment-specific paths
-+    "--skip=integration_tests::"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Git worktree manager for parallel AI agent workflows";
-+    longDescription = ''
-+      worktrunk wraps git worktree with a simpler interface and integrates with
-+      AI coding tools like Claude Code, Cursor, and Aider.
-+    '';
-+    homepage = "https://worktrunk.dev/";
-+    changelog = "https://github.com/max-sixty/worktrunk/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "wt";
-+    maintainers = with lib.maintainers; [ siriobalmelli ];
-+  };
-+})
+Merged into master as 16fe302dbbe623329e96b2f0b33dc4d557803aaa.
