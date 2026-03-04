@@ -1,15 +1,15 @@
-From: "haenoe" <haenoe@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpf-linker: 0.9.15 -> 0.10.3
-Date: Wed, 04 Mar 2026 06:24:18 +0000
-Message-ID: <495824.c3995577756@nixpkgs.nixlore.dev>
-In-Reply-To: <495824@nixpkgs.nixlore.dev>
-References: <495824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cm_unicode: use installFonts
+Date: Wed, 04 Mar 2026 07:14:49 +0000
+Message-ID: <496050.merged.1772608489@nixpkgs.nixlore.dev>
+In-Reply-To: <496050@nixpkgs.nixlore.dev>
+References: <496050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495824#issuecomment-3995577756
-X-GitHub-Login: haenoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496050
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your help and for reading through my wall of text x)
+Merged into master as d43563469488efcbbbfb93d7acd2ee00e7929b74.
