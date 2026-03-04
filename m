@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kekonn" <kekonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] srt-xtransmit: init at 0.2.0
-Date: Wed, 04 Mar 2026 00:58:22 +0000
-Message-ID: <473609.merged.1772585902@nixpkgs.nixlore.dev>
-In-Reply-To: <473609@nixpkgs.nixlore.dev>
-References: <473609@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.90.9_=E2=86=92_1.92.4?=
+Date: Wed, 04 Mar 2026 14:47:43 +0000
+Message-ID: <474050.c3998018362@nixpkgs.nixlore.dev>
+In-Reply-To: <474050@nixpkgs.nixlore.dev>
+References: <474050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474050#issuecomment-3998018362
+X-GitHub-Login: kekonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff8738465bcaeae47018bb1ba68c4228ca48421c.
+Commenting with the hope to get this reopened and get the latest version backported to 25.11
