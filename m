@@ -1,18 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xla: 0-unstable-2025-01-21 -> 0-unstable-2026-02-21
-Date: Wed, 04 Mar 2026 19:35:00 +0000
-Message-ID: <495323.c3999782037@nixpkgs.nixlore.dev>
-In-Reply-To: <495323@nixpkgs.nixlore.dev>
-References: <495323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.8.2 -> 8.9.0
+Date: Wed, 04 Mar 2026 20:42:48 +0000
+Message-ID: <495352.merged.1772656968@nixpkgs.nixlore.dev>
+In-Reply-To: <495352@nixpkgs.nixlore.dev>
+References: <495352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495323#issuecomment-3999782037
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495352
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage ok I tracked down the hash mismatch to /nix/store paths in the deps tarballs
-
-Aren't FODs disallowed to reference store paths? Well, in a way that's clearly visible to Nix that is.
-How did they sneak in?
+Merged into master as b7f3965889aa647b54e0c701fd19cd1c7bf0f40f.
