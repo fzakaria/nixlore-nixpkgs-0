@@ -1,46 +1,53 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/qemu-vm: replace postBootCommands by a systemd service"
-Date: Wed, 04 Mar 2026 17:49:39 +0000
-Message-ID: <496623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/qemu-vm: replace postBootCommands by a systemd service"
+Date: Wed, 04 Mar 2026 17:49:40 +0000
+Message-ID: <496623.patch.122fe8c72748@nixpkgs.nixlore.dev>
+In-Reply-To: <496623@nixpkgs.nixlore.dev>
+References: <496623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496623/commits/122fe8c72748d3e06a6b10afee45664ac4b1c4c7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496623
-base-commit: 400de68cd101e8cfebffea121397683caf7f5a34
+ nixos/modules/virtualisation/qemu-vm.nix | 24 +++++-------------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 94e56a900c8a..5f001e05aa47 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -1236,25 +1236,11 @@ in
+     # allow `system.build.toplevel' to be included.  (If we had a direct
+     # reference to ${regInfo} here, then we would get a cyclic
+     # dependency.)
+-    systemd.services.register-nix-paths = lib.mkIf config.nix.enable {
+-      wantedBy = [
+-        "multi-user.target"
+-      ];
+-      after = [
+-        "nix-daemon.service"
+-        "nix-daemon.socket"
+-      ];
+-      restartIfChanged = false;
+-      serviceConfig = {
+-        Type = "oneshot";
+-        RemainAfterExit = true;
+-      };
+-      script = ''
+-        if [[ "$(cat /proc/cmdline)" =~ regInfo=([^ ]*) ]]; then
+-          ${config.nix.package.out}/bin/nix-store --load-db < "''${BASH_REMATCH[1]}"
+-        fi
+-      '';
+-    };
++    boot.postBootCommands = lib.mkIf config.nix.enable ''
++      if [[ "$(cat /proc/cmdline)" =~ regInfo=([^ ]*) ]]; then
++        ${config.nix.package.out}/bin/nix-store --load-db < ''${BASH_REMATCH[1]}
++      fi
++    '';
+ 
+     boot.initrd.availableKernelModules =
+       optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx" ++ optional (cfg.tpm.enable) "tpm_tis";
