@@ -1,25 +1,15 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-unwrapped: fix cross compile
-Date: Wed, 04 Mar 2026 14:23:59 +0000
-Message-ID: <496178.rc2884083567@nixpkgs.nixlore.dev>
-In-Reply-To: <496178.patch.ed3af005ba04@nixpkgs.nixlore.dev>
-References: <496178@nixpkgs.nixlore.dev> <496178.patch.ed3af005ba04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xla: build for aarch64-linux too
+Date: Wed, 04 Mar 2026 14:24:16 +0000
+Message-ID: <496140.c3997874071@nixpkgs.nixlore.dev>
+In-Reply-To: <496140@nixpkgs.nixlore.dev>
+References: <496140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496178#discussion_r2884083567
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496140#issuecomment-3997874071
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-> @@ -29,18 +29,11 @@ buildNpmPackage rec {
->  
->    npmDepsHash = "sha256-2Lrd0jAwAH6HkwLHyivqwaEhcpFAIALuno+MchSIfxo=";
->  
-> -  nativeBuildInputs = [
-> -    python3
-> -    pkg-config
-> +  # Skip rebuilding native modules during cross-compilation since they're not needed for the web app
-
-The comment might no longer be necessary.
+Heads up that as maintainer I do not use/need aarch64-darwin so keeping that build green will be the onus of others. Unfortunately I cannot afford to maintain every target. I am even planning on removing the aarch64-darwin target that I previously added now that I have realized it's incompatible with a version upgrade in https://github.com/NixOS/nixpkgs/pull/495323#event-23231535523.
