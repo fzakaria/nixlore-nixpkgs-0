@@ -1,13 +1,13 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aw-watcher-media-player: init at 1.1.1
-Date: Mon, 02 Mar 2026 12:33:37 +0000
-Message-ID: <456584.rc2872199707@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 00:34:57 +0000
+Message-ID: <456584.rc2881190462@nixpkgs.nixlore.dev>
 In-Reply-To: <456584.patch.de4cbac5939b@nixpkgs.nixlore.dev>
 References: <456584@nixpkgs.nixlore.dev> <456584.patch.de4cbac5939b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456584#discussion_r2872199707
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456584#discussion_r2881190462
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,59 @@
 > [...]
 > +
-> +  meta = {
-> +    description = "Watcher of system's currently playing media for ActivityWatch";
-> +    homepage = "https://github.com/2e3s/aw-watcher-media-player";
-> +    license = lib.licenses.unlicense;
-> +    maintainers = [ lib.maintainers.giggio ];
-> +    mainProgram = "aw-watcher-media-player";
-> +    platforms = lib.platforms.linux;
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "aw-watcher-media-player";
+> +  version = "1.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "2e3s";
+> +    repo = pname;
 
-Upstream seems to support darwin/macOS as well?
+```suggestion
+    repo = "aw-watcher-media-player";
+```
