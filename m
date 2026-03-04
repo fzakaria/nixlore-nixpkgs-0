@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KoalaV2" <KoalaV2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.38.0 -> 1.38.2
-Date: Wed, 04 Mar 2026 04:26:00 +0000
-Message-ID: <492559.merged.1772598360@nixpkgs.nixlore.dev>
-In-Reply-To: <492559@nixpkgs.nixlore.dev>
-References: <492559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipa: Add support for subUIDs and subGIDs
+Date: Wed, 04 Mar 2026 06:49:20 +0000
+Message-ID: <492892.c3995658228@nixpkgs.nixlore.dev>
+In-Reply-To: <492892@nixpkgs.nixlore.dev>
+References: <492892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492559
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492892#issuecomment-3995658228
+X-GitHub-Login: KoalaV2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c96ec3974cab7254214eed8c66cd9b5dd692bc8.
+Neat, thank you! Sorry for the late answer. Now I suppose all that's needed to do is wait for it to get merged into main and then create a backport?
