@@ -1,27 +1,27 @@
 From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Wed, 04 Mar 2026 14:13:39 +0000
-Message-ID: <494785.c3997812125@nixpkgs.nixlore.dev>
-In-Reply-To: <494785@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 14:16:49 +0000
+Message-ID: <494785.rc2884045938@nixpkgs.nixlore.dev>
+In-Reply-To: <494785.rc2881305621@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev> <494785.rc2881305621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#issuecomment-3997812125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2884045938
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
+> @@ -2,48 +2,66 @@
+> [...]
+> +      --replace-fail 'if (config.isPackage)' \
+> +                     'if (process.env.BUILD_ROUTES_MODE) {
+> +        modules = directoryImport({
+> +            targetDirectoryPath: path.join(__dirname, "./routes"),
+> +            importPattern: /\.tsx?$/,
+> +        }) as typeof modules;
+> +    } else if (config.isPackage)'
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494785`
-Commit: `638e4f4caae51fec55a470664d66a98306a52490`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rsshub
+updated, thanks
