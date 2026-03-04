@@ -1,39 +1,26 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_18: 18.2 -> 18.3
-Date: Wed, 04 Mar 2026 07:59:45 +0000
-Message-ID: <496511.patch.50bfb89002e2@nixpkgs.nixlore.dev>
-In-Reply-To: <496511@nixpkgs.nixlore.dev>
-References: <496511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odamex: move icons from not spec-compliant location
+Date: Wed, 04 Mar 2026 08:02:30 +0000
+Message-ID: <496421.rc2882366685@nixpkgs.nixlore.dev>
+In-Reply-To: <496421.rc2882335209@nixpkgs.nixlore.dev>
+References: <496421@nixpkgs.nixlore.dev> <496421.rc2882335209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496511/commits/50bfb89002e2afc87d55f8a6ccb0823c36be0b93
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496421#discussion_r2882366685
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out-of-cycle release to fix regressions in the last set of releases.
+> diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
+> @@ -133,9 +133,6 @@ stdenv.mkDerivation (finalAttrs: {
+>                install -Dm644 ../media/icon_"$name"_"$size".png \
+>                  $out/share/icons/hicolor/"$size"x"$size"/"$name".png
+>              done
+> -
+> -            install -Dm644 ../media/icon_"$name"_128.png \
+> -              $out/share/pixmaps/"$name".png
 
-Release Notes:
-https://www.postgresql.org/about/news/out-of-cycle-release-scheduled-for-february-26-2026-3241/
+oh 🤦 I see why. If you look at the hicolor section next to what I removed, it's missing the apps folder part of it, apparently my eyes glazed over it cause it was almost right
 
-(cherry picked from commit 38e3bfd71b104d00dbc7159340294a20534cd624)
----
- pkgs/servers/sql/postgresql/18.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/18.nix b/pkgs/servers/sql/postgresql/18.nix
-index 22b652ca1c07..babdf3866792 100644
---- a/pkgs/servers/sql/postgresql/18.nix
-+++ b/pkgs/servers/sql/postgresql/18.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  version = "18.2";
--  rev = "refs/tags/REL_18_2";
--  hash = "sha256-cvBXxA7/kEwDGxFv/YoZCIh17jzUujrCtfKAmtSxKTw=";
-+  version = "18.3";
-+  rev = "refs/tags/REL_18_3";
-+  hash = "sha256-3cu3oyPJ5q6ewv7RFY7Nys5l+10dsQv5f1HNIoYtrO8=";
-   muslPatches = {
-     dont-use-locale-a = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql17/dont-use-locale-a-on-musl.patch?id=d69ead2c87230118ae7f72cef7d761e761e1f37e";
+I'll fix it tomorrow!
