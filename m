@@ -1,46 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/53] python314Packages.aiohttp-cors: fix tests
-Date: Wed, 04 Mar 2026 01:57:03 +0000
-Message-ID: <496442.patch.de17467f58f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/53] python3Packages.home-assistant-chip-wheels: fix version metadata
+Date: Wed, 04 Mar 2026 01:57:04 +0000
+Message-ID: <496442.patch.4c701c5b8741@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/de17467f58f47b3a7f58e641a0fc025bd871d3cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/4c701c5b87418f0881189581384ce36836041e78
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiohttp-cors/default.nix            | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/home-assistant-chip-wheels/default.nix      | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-cors/default.nix b/pkgs/development/python-modules/aiohttp-cors/default.nix
-index 083b1a513063..f2f17e78a805 100644
---- a/pkgs/development/python-modules/aiohttp-cors/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-cors/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   aiohttp,
-   pytestCheckHook,
-   pytest-aiohttp,
-@@ -20,6 +21,15 @@ buildPythonPackage rec {
-     hash = "sha256-AbMuUeCNM8+oZj/hutG3zxHOwYN8uZlLFBeYTlu1fh4=";
-   };
- 
-+  patches = [
-+    # https://github.com/aio-libs/aiohttp-cors/pull/563
-+    (fetchpatch {
-+      name = "replace-deprecated-asyncio.iscoroutinefunction-with-its-counterpart-from-inspect.patch";
-+      url = "https://github.com/aio-libs/aiohttp-cors/commit/efafc0f780a494377910f2328057f83e95f8bf74.patch";
-+      hash = "sha256-BvE5qqAx83+084khkHt4zjXgR7Bu/ceqMOOh/6fe5TA=";
-+    })
-+  ];
+diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+index 9fe4467205ff..8ccc67b828a0 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+@@ -65,6 +65,7 @@
+ stdenv.mkDerivation rec {
+   pname = "home-assistant-chip-wheels";
+   version = "2025.7.0";
 +
-   build-system = [ setuptools ];
- 
-   dependencies = [ aiohttp ];
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "chip-wheels";
+@@ -262,7 +263,7 @@ stdenv.mkDerivation rec {
+     "chip_config_memory_debug_dmalloc=false"
+     ''chip_mdns="minimal"''
+     ''chip_minmdns_default_policy="libnl"''
+-    ''chip_python_version="${lib.versions.majorMinor python.version}"''
++    ''chip_python_version="${version}"''
+     ''chip_python_platform_tag="any"''
+     ''chip_python_package_prefix="home-assistant-chip"''
+     ''custom_toolchain="custom"''
