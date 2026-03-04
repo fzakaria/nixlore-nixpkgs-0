@@ -1,42 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reolink-aio: 0.19.0 -> 0.19.1
-Date: Wed, 04 Mar 2026 19:35:54 +0000
-Message-ID: <496667.patch.810c07b6d74f@nixpkgs.nixlore.dev>
-In-Reply-To: <496667@nixpkgs.nixlore.dev>
-References: <496667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2025.0.0 -> 2025.1.0
+Date: Wed, 04 Mar 2026 19:39:36 +0000
+Message-ID: <496645.c3999817120@nixpkgs.nixlore.dev>
+In-Reply-To: <496645@nixpkgs.nixlore.dev>
+References: <496645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496667/commits/810c07b6d74f2640666a43116cd09fae8d547924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496645#issuecomment-3999817120
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/0.19.0...0.19.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.19.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496645`
+Commit: `d8240e40eee1eb72ec65d8fa0f432ad36f33a7d3`
+
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index fa4a152c7276..d5c01611f5a8 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "reolink-aio";
--  version = "0.19.0";
-+  version = "0.19.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = finalAttrs.version;
--    hash = "sha256-ZYtqvfXVCPRQSHR74ZL9uT3C/p9R9OZom/zMj5onE+0=";
-+    hash = "sha256-sHQ6lReLg2QnnTwjcPUulvVPsJDEzjoMFnBz6Ubdlq8=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist
+- tests.home-assistant-component-tests.litterrobot
