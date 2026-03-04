@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sigtools: disable failing test
-Date: Wed, 04 Mar 2026 22:18:48 +0000
-Message-ID: <496247.merged.1772662728@nixpkgs.nixlore.dev>
-In-Reply-To: <496247@nixpkgs.nixlore.dev>
-References: <496247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minimal-bootstrap: Minor improvements
+Date: Wed, 04 Mar 2026 22:48:57 +0000
+Message-ID: <496543.rc2886547536@nixpkgs.nixlore.dev>
+In-Reply-To: <496543.rc2884974602@nixpkgs.nixlore.dev>
+References: <496543@nixpkgs.nixlore.dev> <496543.rc2884974602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496247
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496543#discussion_r2886547536
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9543bca7d96828f103de1a52480ec683bebcb8d.
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
+> @@ -105,10 +100,9 @@ bash.runCommand "${pname}-${version}"
+> [...]
+>  
+> -    # binutils 2.42 has a broken check for TLS storage class, which results
+> -    # in the TLS macro begin undefined.
+> -    # Let's help it along. We won't need TLS anyway.
+> -    export ac_cv_tls=" "
+> +    # elf.c with mmap() seems unstable for some reason,
+> +    # thankfully only when compiled with tinycc.
+> +    export ac_cv_func_mmap_fixed_mapped=no
+
+https://lists.nongnu.org/archive/html/tinycc-devel/2026-03/msg00000.html
