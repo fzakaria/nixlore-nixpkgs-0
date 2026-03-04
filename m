@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: fix debug logging as per #486164
-Date: Wed, 04 Mar 2026 02:17:12 +0000
-Message-ID: <492300.rc2881435857@nixpkgs.nixlore.dev>
-In-Reply-To: <492300.patch.2385bb1e2bc4@nixpkgs.nixlore.dev>
-References: <492300@nixpkgs.nixlore.dev> <492300.patch.2385bb1e2bc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blocky: allow socket db connection
+Date: Wed, 04 Mar 2026 02:23:05 +0000
+Message-ID: <492411.rc2881449334@nixpkgs.nixlore.dev>
+In-Reply-To: <492411.patch.a142420c52fe@nixpkgs.nixlore.dev>
+References: <492411@nixpkgs.nixlore.dev> <492411.patch.a142420c52fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492300#discussion_r2881435857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492411#discussion_r2881449334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-> @@ -48,7 +48,8 @@ appimageTools.wrapAppImage {
->      . ${makeWrapper}/nix-support/setup-hook
->      wrapProgram $out/bin/beeper \
->        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update" \
-> -      --set APPIMAGE beeper
-> +      --set APPIMAGE beeper \
-> +      --run 'exec >/dev/null' # as recommended in #486164
+> diff --git a/nixos/modules/services/networking/blocky.nix b/nixos/modules/services/networking/blocky.nix
+> @@ -64,10 +64,19 @@ in
+> [...]
+> +            "mysql"
+> +            "postgresql"
+> +            "timescale"
+> +          ]) "AF_UNIX")
+> +          ++ [
+> +            "AF_INET"
+> +            "AF_INET6"
+> +          ];
 
-```suggestion
-      --run 'exec >/dev/null' # void noise stdout, logs are written to a file anyway
-```
+IMO we could just remove the logic but now we have it.
