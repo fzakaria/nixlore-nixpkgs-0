@@ -1,231 +1,81 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] minimal-bootstrap.*-static: strip outputs
-Date: Wed, 04 Mar 2026 11:51:52 +0000
-Message-ID: <496543.patch.c5bfaab64269@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] minimal-bootstrap.binutils: 2.42 -> 2.46.0
+Date: Wed, 04 Mar 2026 11:51:53 +0000
+Message-ID: <496543.patch.3cd60b6a1b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <496543@nixpkgs.nixlore.dev>
 References: <496543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496543/commits/c5bfaab64269cb709e7885c11c8e5617d2b27c14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496543/commits/3cd60b6a1b2be2e4ce51b1ae3e58e0946be42368
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix  | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix   | 6 ++++++
- .../linux/minimal-bootstrap/coreutils/static.nix            | 2 +-
- .../linux/minimal-bootstrap/diffutils/static.nix            | 2 +-
- .../linux/minimal-bootstrap/findutils/static.nix            | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix    | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix | 2 +-
- .../os-specific/linux/minimal-bootstrap/gnupatch/static.nix | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/gnused/static.nix  | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix  | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix    | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix    | 6 ++++++
- pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix      | 3 ++-
- 14 files changed, 25 insertions(+), 12 deletions(-)
+ .../linux/minimal-bootstrap/binutils/default.nix | 16 ++++------------
+ .../binutils/fix-tinycc-attribute.patch          | 13 +++++++++++++
+ 2 files changed, 17 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/binutils/fix-tinycc-attribute.patch
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix
-index a2ea6fb5cf81..80b488a800dd 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix
-@@ -77,5 +77,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
+index 3b2a772797bf..dd69efc0c641 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
+@@ -20,21 +20,18 @@ let
+   # Based on https://github.com/ZilchOS/bootstrap-from-tcc/blob/2e0c68c36b3437386f786d619bc9a16177f2e149/using-nix/2a1-static-binutils.nix
+   inherit (import ./common.nix { inherit lib; }) meta;
+   pname = "binutils";
+-
+-  # Unfortunately, this is the latest version (as of 2.45.1) that works for
+-  # - tinycc that compiles gcc 4.6.4 (ar in 2.45.* produce incompatible archives for tcc linker)
+-  # - gcc 4.6.4 that compiles musl 1.2.5 (ld crashes in 2.43 and 2.44)
+-  # This might need some further investigation.
+-  version = "2.42";
++  version = "2.46.0";
  
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
-index a597724c871a..fcdb8131957e 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
-@@ -5,6 +5,7 @@
-   gcc,
-   musl,
-   binutils,
-+  findutils,
-   gnumake,
-   gnutar,
-   gzip,
-@@ -26,6 +27,7 @@ bash.runCommand "${pname}-${version}"
-       gcc
-       musl
-       binutils
-+      findutils
-       gnumake
-       gnutar
-       gzip
-@@ -60,4 +62,8 @@ bash.runCommand "${pname}-${version}"
+   src = fetchurl {
+     url = "mirror://gnu/binutils/binutils-${version}.tar.xz";
+-    hash = "sha256-9uTUH9X8d4sGt4kUV7NiDaXs6hAGxqSkGumYEJ+FqAA=";
++    hash = "sha256-11qU9Nc+ekCG91E+Z+Q56Pzcu3Jv/mP0ZhdE5iVrLPI=";
+   };
  
-     # Install
-     make install -j $NIX_BUILD_CORES PREFIX=$out
-+
-+    # Strip
-+    # Ignore failures, because strip may fail on non-elf files.
-+    find $out/{bin,lib} -type f -exec strip --strip-debug {} + || true
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
-index a9884b3fb5e8..680d954cc337 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
-@@ -76,5 +76,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
+   patches = [
+     # Make binutils output deterministic by default.
+     ./deterministic.patch
++    # Fix __attribute__, to fix mmap-related assertion failures.
++    ./fix-tinycc-attribute.patch
+   ];
  
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix
-index 625819146a74..063d1f0a4100 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix
-@@ -77,5 +77,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
+   configureFlags = [
+@@ -105,11 +102,6 @@ bash.runCommand "${pname}-${version}"
+     export AR="tcc -ar"
+     export lt_cv_sys_max_cmd_len=32768
  
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
-index 1b15ab1f1b58..aa68c36eb73b 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
-@@ -76,6 +76,6 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
+-    # binutils 2.42 has a broken check for TLS storage class, which results
+-    # in the TLS macro begin undefined.
+-    # Let's help it along. We won't need TLS anyway.
+-    export ac_cv_tls=" "
+-
+     export CFLAGS="-D__LITTLE_ENDIAN__=1"
+     bash ./configure ${lib.concatStringsSep " " configureFlags}
  
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-     rm $out/bin/updatedb
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
-index e6b20ad4d5e6..2abe73c2aa0c 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
-@@ -69,6 +69,6 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
- 
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-     rm $out/bin/gawkbug
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
-index cfdd01efed61..69f8dadd22ab 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
-@@ -77,6 +77,6 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
- 
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-     rm $out/bin/{egrep,fgrep}
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
-index a1f762aa2e24..1a7da3f1aff3 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
-@@ -86,5 +86,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
- 
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix
-index 7326f3189b05..7cf5c0d1e786 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix
-@@ -77,5 +77,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
- 
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnused/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnused/static.nix
-index d8d84c355590..f086c21747ff 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnused/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnused/static.nix
-@@ -69,5 +69,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
- 
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix
-index 7e2655e8032a..3add87dc6f3a 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix
-@@ -69,5 +69,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES
- 
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-index 82e161329f40..5697ce229934 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-@@ -76,5 +76,5 @@ bash.runCommand "${pname}-${version}"
-     make -j $NIX_BUILD_CORES bin_SCRIPTS=
- 
-     # Install
--    make -j $NIX_BUILD_CORES bin_SCRIPTS= install
-+    make -j $NIX_BUILD_CORES bin_SCRIPTS= install-strip
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-index 452a4256f483..2376db89984e 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-@@ -6,6 +6,7 @@
-   bash,
-   gcc,
-   binutils,
-+  findutils,
-   gnumake,
-   gnugrep,
-   gnused,
-@@ -29,6 +30,7 @@ bash.runCommand "${pname}-${version}"
-     nativeBuildInputs = [
-       gcc
-       binutils
-+      findutils
-       gnumake
-       gnused
-       gnugrep
-@@ -90,4 +92,8 @@ bash.runCommand "${pname}-${version}"
-     sed -i 's|/bin/sh|${lib.getExe bash}|' $out/bin/*
-     ln -s ../lib/libc.so $out/bin/ldd
-     ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
-+
-+    # Strip
-+    # Ignore failures, because strip may fail on non-elf files.
-+    find $out/{bin,lib} -type f -exec strip --strip-debug {} + || true
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-index 459722161829..d1655151722e 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-@@ -77,11 +77,12 @@ bash.runCommand "${pname}-${version}"
-       --disable-silent-rules \
-       --disable-nls \
-       --disable-shared \
-+      --disable-scripts \
-       --disable-assembler
- 
-     # Build
-     make -j $NIX_BUILD_CORES
- 
-     # Install
--    make -j $NIX_BUILD_CORES install
-+    make -j $NIX_BUILD_CORES install-strip
-   ''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/fix-tinycc-attribute.patch b/pkgs/os-specific/linux/minimal-bootstrap/binutils/fix-tinycc-attribute.patch
+new file mode 100644
+index 000000000000..ec5371c71e8d
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/fix-tinycc-attribute.patch
+@@ -0,0 +1,13 @@
++diff --git a/include/ansidecl.h b/include/ansidecl.h
++index 0ae6a986..214a41f9 100644
++--- a/include/ansidecl.h
+++++ b/include/ansidecl.h
++@@ -68,7 +68,7 @@ So instead we use the macro below and test it against specific values.  */
++    macros freely, and know that they will come into play for the
++    version of gcc in which they are supported.  */
++ 
++-#if (GCC_VERSION < 2007)
+++#if (GCC_VERSION < 2007) && !defined(__TINYC__)
++ # define __attribute__(x)
++ #endif
++ 
