@@ -1,37 +1,17 @@
-From: "Karl Hallsby" <karl@hallsby.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] octavePackages.windows: Remove broken, add meta.platforms
-Date: Wed, 04 Mar 2026 16:37:19 +0000
-Message-ID: <496611.patch.eaf48a1fdec6@nixpkgs.nixlore.dev>
-In-Reply-To: <496611@nixpkgs.nixlore.dev>
-References: <496611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] freeipa: Add support for subUIDs and subGIDs (#492892)
+Date: Wed, 04 Mar 2026 16:38:09 +0000
+Message-ID: <496597.r3890603922@nixpkgs.nixlore.dev>
+In-Reply-To: <496597@nixpkgs.nixlore.dev>
+References: <496597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496611/commits/eaf48a1fdec606acb5d44bb084d09dce9ef90817
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496597#pullrequestreview-3890603922
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is not broken on Linux/Darwin, those platforms don't have
-COM interfaces. During Octave's "pkg install", it checks for this fact
-and will error if they are not available, see below.
+Approved.
 
-```
-error: __COM__: Your system doesn't support the COM interface
-```
----
- pkgs/development/octave-modules/windows/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/octave-modules/windows/default.nix b/pkgs/development/octave-modules/windows/default.nix
-index 19febc53dee6..b28373831a63 100644
---- a/pkgs/development/octave-modules/windows/default.nix
-+++ b/pkgs/development/octave-modules/windows/default.nix
-@@ -43,6 +43,6 @@ buildOctavePackage rec {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ KarlJoad ];
-     description = "Provides COM interface and additional functionality on Windows";
--    broken = true;
-+    platforms = lib.platforms.windows;
-   };
- }
+Reviewed-by: benley <benley@users.noreply.github.com>
