@@ -1,21 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rollo-printer: init at 1.8.4
-Date: Tue, 03 Mar 2026 15:49:38 +0000
-Message-ID: <464258.c3991938990@nixpkgs.nixlore.dev>
-In-Reply-To: <464258@nixpkgs.nixlore.dev>
-References: <464258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper, libswell: fix directory opening
+Date: Wed, 04 Mar 2026 17:13:30 +0000
+Message-ID: <464248.c3998939089@nixpkgs.nixlore.dev>
+In-Reply-To: <464248@nixpkgs.nixlore.dev>
+References: <464248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464258#issuecomment-3991938990
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464248#issuecomment-3998939089
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I wouldn't say its necessary to use GHA for this PR to be merged, surely? It seems like an artificial limitation to require GHA for it to work, although I note the CI checks for this PR seem to pass...
+it's been almost 18 months since the original issue that started all of this, the original issue was opened September 13 2024, with my rough draft of the patched libswell (back when we needed that) coming the next day.
 
-ignore that part, they should produce the same output as building it via a remote builder locally, just the sandbox may be more secure per default which is usually only a problem when doing local networking.
+my fix with patched libswell could've been in 2 entire stable releases now, to say that I'm exhausted trying to push this forward is the biggest understatement. I'm going to take the relevant parts of this PR and create my own. 
 
-> With regards to macOS, I think its - for some reason - trying to compile the binary for x86_64, which `ld` is refusing because of the arm64 runner. I wonder what we can do to mitigate this.
-
-I do not know, hence I suggested to just mark it broken for darwin and then I merge the PR. We know that it doesn't work, so we do not need to retry it on hydra over and over again.
+After that, I give up. I've been trying to get this solved for SO LONG, and there's incredibly little I can do as an individual contributor without other people looking at this.
