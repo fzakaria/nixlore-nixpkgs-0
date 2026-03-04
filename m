@@ -1,31 +1,48 @@
-From: "Krit Dass" <dasskrit@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cosmic-ext-applet-clipboard-manager: enable structured attributes
-Date: Wed, 04 Mar 2026 21:33:34 +0000
-Message-ID: <496706.patch.d56008996ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <496706@nixpkgs.nixlore.dev>
-References: <496706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.unclash-nvim: init at 0-unstable-2026-01-28
+Date: Wed, 04 Mar 2026 21:36:02 +0000
+Message-ID: <496582.c4000449351@nixpkgs.nixlore.dev>
+In-Reply-To: <496582@nixpkgs.nixlore.dev>
+References: <496582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496706/commits/d56008996ae1f7383cbef498007ff78989122af4
-X-GitHub-Login: kritdass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496582#issuecomment-4000449351
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-ext-applet-clipboard-manager/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-ext-applet-clipboard-manager/package.nix b/pkgs/by-name/co/cosmic-ext-applet-clipboard-manager/package.nix
-index 2e2c561f6678..1935843d60a0 100644
---- a/pkgs/by-name/co/cosmic-ext-applet-clipboard-manager/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-applet-clipboard-manager/package.nix
-@@ -15,6 +15,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-ext-applet-clipboard-manager";
-   version = "0-unstable-2026-03-04";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "cosmic-utils";
-     repo = "clipboard-manager";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496582 --package vimPlugins.unclash-nvim`
+Commit: `f47ab61ffe72b54f91b741d46478b3e68e649aa5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.unclash-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.unclash-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.unclash-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.unclash-nvim
