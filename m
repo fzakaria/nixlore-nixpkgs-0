@@ -1,43 +1,34 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/53] python314Packages.bx-py-utils: disable failing tests
-Date: Wed, 04 Mar 2026 01:57:22 +0000
-Message-ID: <496442.patch.822e66f4d135@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/53] python314Packages.universal-silabs-flasher: disable timing sensitive test
+Date: Wed, 04 Mar 2026 01:57:23 +0000
+Message-ID: <496442.patch.2ec864a0012d@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/822e66f4d13586a11069b42db957e1d6e2a97526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/2ec864a0012dad20ab4fbf14f29a680ca189e4b3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bx-py-utils/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/universal-silabs-flasher/default.nix      | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
-index 9eb7bd90ac64..9e4e626fa337 100644
---- a/pkgs/development/python-modules/bx-py-utils/default.nix
-+++ b/pkgs/development/python-modules/bx-py-utils/default.nix
-@@ -76,15 +76,18 @@ buildPythonPackage rec {
-     "test_happy_path"
-     # cli_base module not found
-     "test_doctests"
-+    # leaks unix timestamp of 1980 into test fixtures
-+    "test_xlsx2dict_complex"
-+    "test_xlsx2dict_simple"
+diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+index 27c60f8db34e..c415b0d11680 100644
+--- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
++++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+@@ -62,6 +62,11 @@ buildPythonPackage rec {
+     pytest-timeout
    ];
  
-   disabledTestPaths = [
-     # depends on cli-base-utilities, which depends on bx-py-utils
-     "bx_py_utils_tests/tests/test_project_setup.py"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # processify() doesn't work under darwin
-     # https://github.com/boxine/bx_py_utils/issues/80
-+    # Also not working under Linux anymore
-+    # _pickle.PicklingError: Can't pickle local object <function processify.<locals>.process_func at 0x7ffff36deda0>
-     "bx_py_utils_tests/tests/test_processify.py"
-   ];
++  disabledTests = [
++    # timing sensitive
++    "test_xmodem_happy_path"
++  ];
++
+   pythonImportsCheck = [ "universal_silabs_flasher" ];
  
+   meta = {
