@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chatlas: fix broken build
-Date: Wed, 04 Mar 2026 22:18:48 +0000
-Message-ID: <496684.merged.1772662728@nixpkgs.nixlore.dev>
-In-Reply-To: <496684@nixpkgs.nixlore.dev>
-References: <496684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: pin psutil to 7.1.2
+Date: Wed, 04 Mar 2026 22:20:56 +0000
+Message-ID: <496693.closed.1772662856@nixpkgs.nixlore.dev>
+In-Reply-To: <496693@nixpkgs.nixlore.dev>
+References: <496693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496684
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496693
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 328383898e9d9e178a5b930d713af6055e56c006.
+Closed without merging.
