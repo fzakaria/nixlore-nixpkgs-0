@@ -1,48 +1,38 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plugdata: move icon to spec-compliant location
-Date: Wed, 04 Mar 2026 01:57:29 +0000
-Message-ID: <496443@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/53] python3Packages.mozart-api: 5.3.1.108.1 -> 5.3.1.108.2
+Date: Wed, 04 Mar 2026 01:57:30 +0000
+Message-ID: <496442.patch.9a301f974a25@nixpkgs.nixlore.dev>
+In-Reply-To: <496442@nixpkgs.nixlore.dev>
+References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496443
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/9a301f974a256d65548812271d37d9eff92256f1
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496443
-base-commit: 5f4ff3b0be7289f151c703b29d41ca0e0907bde2
+ pkgs/development/python-modules/mozart-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mozart-api/default.nix b/pkgs/development/python-modules/mozart-api/default.nix
+index 7c6c36702e9a..495bbab10507 100644
+--- a/pkgs/development/python-modules/mozart-api/default.nix
++++ b/pkgs/development/python-modules/mozart-api/default.nix
+@@ -18,13 +18,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "mozart-api";
+-  version = "5.3.1.108.1";
++  version = "5.3.1.108.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "mozart_api";
+     inherit version;
+-    hash = "sha256-e4tlcwYC1AQA29uPg+UgFcy2ahIZuIaNlhicJiemVgo=";
++    hash = "sha256-ilUSGgc4m6iMBUuSI7qt7c4DAE8cOPTzLGeQ4JQAB8U=";
+   };
+ 
+   build-system = [ poetry-core ];
