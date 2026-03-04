@@ -1,23 +1,48 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bulk replace `http://` with `https://`
-Date: Wed, 04 Mar 2026 23:10:55 +0000
-Message-ID: <496560.rc2886617999@nixpkgs.nixlore.dev>
-In-Reply-To: <496560.rc2886526298@nixpkgs.nixlore.dev>
-References: <496560@nixpkgs.nixlore.dev> <496560.rc2886526298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkosi: only provide libs from nix if path exists
+Date: Wed, 04 Mar 2026 23:12:21 +0000
+Message-ID: <496723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560#discussion_r2886617999
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496723
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pd-plugins/timbreid/default.nix b/pkgs/applications/audio/pd-plugins/timbreid/default.nix
-> @@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
->    pname = "timbreid";
->  
->    src = fetchurl {
-> -    url = "http://williambrent.conflations.com/pd/timbreID-${finalAttrs.version}-src.zip";
-> +    url = "https://williambrent.conflations.com/pd/timbreID-${finalAttrs.version}-src.zip";
+When using a tools tree, we may not be able to access this location and actually want the normal lookup to happen.
 
-I think this might be a bug in my script. I think the logic of `nix build --rebuild || nix build --option substitute false` is wrong, because the first build might pull the substitute to the store, and even if it fails the second one will succeed because the substitute is already in the store. I'll fix that and regenerate the PR overnight.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496723
+base-commit: fe8f4fb22b2f90f135d25e0b0a0a3f31adcbd2da
