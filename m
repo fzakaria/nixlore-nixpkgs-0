@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] snipe-it: 8.3.7 -> 8.4.0
-Date: Wed, 04 Mar 2026 10:46:18 +0000
-Message-ID: <496536.c3996721438@nixpkgs.nixlore.dev>
-In-Reply-To: <496536@nixpkgs.nixlore.dev>
-References: <496536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubioath-flutter: 7.3.1 -> 7.3.2
+Date: Wed, 04 Mar 2026 10:46:26 +0000
+Message-ID: <496531.r3888625164@nixpkgs.nixlore.dev>
+In-Reply-To: <496531@nixpkgs.nixlore.dev>
+References: <496531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496536#issuecomment-3996721438
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496531#pullrequestreview-3888625164
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS test failed for x86_64-linux, moving to draft.
+Approved.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
