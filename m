@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libzip: enable bzip/lzma/zstd compression by default
-Date: Wed, 04 Mar 2026 06:39:42 +0000
-Message-ID: <496496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libzip: enable bzip/lzma/zstd compression by default
+Date: Wed, 04 Mar 2026 06:39:43 +0000
+Message-ID: <496496.patch.aeddad8ac181@nixpkgs.nixlore.dev>
+In-Reply-To: <496496@nixpkgs.nixlore.dev>
+References: <496496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496496/commits/aeddad8ac18170a81c6c07b9bdb0b42120a4f44a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +18,28 @@ And don't increase closure size much in practice:
   https://github.com/NixOS/nixpkgs/issues/496396#issuecomment-3995616523
 
 Closes: https://github.com/NixOS/nixpkgs/issues/496396
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496496
-base-commit: 69fda8289bc53b32494105489c7cf89d530b7002
+ pkgs/by-name/li/libzip/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libzip/package.nix b/pkgs/by-name/li/libzip/package.nix
+index b54663c94cc4..daaa09933718 100644
+--- a/pkgs/by-name/li/libzip/package.nix
++++ b/pkgs/by-name/li/libzip/package.nix
+@@ -6,13 +6,13 @@
+   perl,
+   zlib,
+   groff,
+-  withBzip2 ? false,
++  withBzip2 ? true,
+   bzip2,
+-  withLZMA ? false,
++  withLZMA ? true,
+   xz,
+   withOpenssl ? false,
+   openssl,
+-  withZstd ? false,
++  withZstd ? true,
+   zstd,
+   testers,
+ }:
