@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] kdlfmt: 0.1.5 -> 0.1.6
-Date: Wed, 04 Mar 2026 08:47:33 +0000
-Message-ID: <496515.merged.1772614053@nixpkgs.nixlore.dev>
-In-Reply-To: <496515@nixpkgs.nixlore.dev>
-References: <496515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-clipman: move icon to spec-compliant location
+Date: Wed, 04 Mar 2026 08:48:34 +0000
+Message-ID: <496398.r3887989090@nixpkgs.nixlore.dev>
+In-Reply-To: <496398@nixpkgs.nixlore.dev>
+References: <496398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496515
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496398#pullrequestreview-3887989090
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as cee5dbb896665a090765ebdd19787766a9b77a6a.
+Approved.
+
+Reviewed-by: AveryanAlex <AveryanAlex@users.noreply.github.com>
