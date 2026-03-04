@@ -1,51 +1,67 @@
-From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkosi: only provide libs from nix if path exists
-Date: Wed, 04 Mar 2026 23:12:22 +0000
-Message-ID: <496723.patch.3dfece086cef@nixpkgs.nixlore.dev>
-In-Reply-To: <496723@nixpkgs.nixlore.dev>
-References: <496723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.5.0 -> 1.5.2
+Date: Wed, 04 Mar 2026 23:12:29 +0000
+Message-ID: <496709.c4000891669@nixpkgs.nixlore.dev>
+In-Reply-To: <496709@nixpkgs.nixlore.dev>
+References: <496709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496723/commits/3dfece086cefc9f49ab9b36b559c8eac85340830
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496709#issuecomment-4000891669
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using a tools tree, we may not be able to access this location and
-actually want the normal lookup to happen.
----
- pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch b/pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch
-index 3901d44c8039..31b58b8c011d 100644
---- a/pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch
-+++ b/pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch
-@@ -11,7 +11,7 @@ Signed-off-by: Moritz Sanft <58110325+msanft@users.noreply.github.com>
-  1 file changed, 2 insertions(+), 2 deletions(-)
- 
- diff --git a/mkosi/sandbox.py b/mkosi/sandbox.py
--index 4a41f333a764bc41abbd36302bd9fe86baa45a3f..1ce102597f1935deadcec475ec873eab9ca03c22 100755
-+index 4a41f333a764bc41abbd36302bd9fe86baa45a3f..1f7f133912c022a9fb3258437f4ed09872d79dd4 100755
- --- a/mkosi/sandbox.py
- +++ b/mkosi/sandbox.py
- @@ -124,7 +124,7 @@ class cap_user_data_t(ctypes.Structure):
-@@ -19,7 +19,7 @@ index 4a41f333a764bc41abbd36302bd9fe86baa45a3f..1ce102597f1935deadcec475ec873eab
-  
-  
- -libc = ctypes.CDLL(None, use_errno=True)
--+libc = ctypes.CDLL("@LIBC@", use_errno=True)
-++libc = ctypes.CDLL("@LIBC@" if os.path.exists("@LIBC@") else None, use_errno=True)
-  
-  libc.syscall.restype = ctypes.c_long
-  libc.unshare.argtypes = (ctypes.c_int,)
-@@ -28,7 +28,7 @@ index 4a41f333a764bc41abbd36302bd9fe86baa45a3f..1ce102597f1935deadcec475ec873eab
-          return
-  
- -    libseccomp = ctypes.CDLL("libseccomp.so.2")
--+    libseccomp = ctypes.CDLL("@LIBSECCOMP@")
-++    libseccomp = ctypes.CDLL("@LIBSECCOMP@" if os.path.exists("@LIBSECCOMP@") else "libseccomp.so.2")
-      if libseccomp is None:
-          raise FileNotFoundError("libseccomp.so.2")
-  
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496709`
+Commit: `36fd95301e5d9ec3cfed00af452798a45615ded1`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- seagoat
+- seagoat.dist
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+seagoat
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built seagoat-1.1.0-py3-none-any.whl
+Finished creating a wheel...
+/nix/var/nix/b/08srjw7k74mil9kqg0f40jkn6i/source/dist /nix/var/nix/b/08srjw7k74mil9kqg0f40jkn6i/source
+Unpacking to: unpacked/seagoat-1.1.0...OK
+Repacking wheel as ./seagoat-1.1.0-py3-none-any.whl...OK
+/nix/var/nix/b/08srjw7k74mil9kqg0f40jkn6i/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for seagoat-1.1.0-py3-none-any.whl
+  - stop-words&lt;2019.0.0,&gt;=2018.7.23 not satisfied by version 2025.11.4</pre>
