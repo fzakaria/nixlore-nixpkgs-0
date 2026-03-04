@@ -1,41 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/53] home-assistant-custom-components.homematicip_local: 2.3.2 -> 2.4.0
-Date: Wed, 04 Mar 2026 01:57:48 +0000
-Message-ID: <496442.patch.5dd7873de902@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/53] python3Packages.homeassistant-stubs: 2026.2.3 -> 2026.3.1
+Date: Wed, 04 Mar 2026 01:57:49 +0000
+Message-ID: <496442.patch.727555b7584c@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/5dd7873de902dc3674d2ce931e6a0dbe7f9af88c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/727555b7584c147504ce4391fce512dcc820d49b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/2.3.2...2.4.0
+Diff: https://github.com/KapJI/homeassistant-stubs/compare/2026.2.3...2026.3.1
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.4.0/changelog.md
+Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2026.3.1
 ---
- .../custom-components/homematicip_local/package.nix           | 4 ++--
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index a3594e4d3b92..8d78de4f0083 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -14,13 +14,13 @@
- buildHomeAssistantComponent rec {
-   owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "2.3.2";
-+  version = "2.4.0";
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index a14d16faaf9d..4013b2e2d616 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
-   src = fetchFromGitHub {
-     owner = "SukramJ";
-     repo = "custom_homematic";
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2026.2.3";
++  version = "2026.3.1";
+   pyproject = true;
+ 
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
      tag = version;
--    hash = "sha256-MQ3jzAq8GNy22/qovLpmUZSyyATnejweFWxue2xsZ+s=";
-+    hash = "sha256-jc2Y6COt6xwoaCuuvx/LGtS/Av86Zeb3ujIPyFvTCec=";
+-    hash = "sha256-WImlT+rtIXwdVpph4T1VIksNPQ9U4nn0Bl23LRBaP/k=";
++    hash = "sha256-l9ECa6hcJWtZDGTpQVuvZDiGaAn2nlywqVFy1Eg1p3E=";
    };
  
-   postPatch = ''
+   build-system = [
