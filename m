@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] togo: init at 1.1.0
-Date: Sun, 01 Mar 2026 02:29:24 +0000
-Message-ID: <433911.r3871128821@nixpkgs.nixlore.dev>
-In-Reply-To: <433911@nixpkgs.nixlore.dev>
-References: <433911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnuradioMinimal.pkgs.osmosdr: make it possible to disable features
+Date: Wed, 04 Mar 2026 13:08:46 +0000
+Message-ID: <433777.merged.1772629726@nixpkgs.nixlore.dev>
+In-Reply-To: <433777@nixpkgs.nixlore.dev>
+References: <433777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433911#pullrequestreview-3871128821
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433777
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 8802d67160518b251b89d915c52ff02700416d99.
