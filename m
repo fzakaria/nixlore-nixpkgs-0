@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: re-init at 1.26.2
-Date: Wed, 04 Mar 2026 01:32:47 +0000
-Message-ID: <485640.rc2881336674@nixpkgs.nixlore.dev>
-In-Reply-To: <485640.patch.6df884224bb7@nixpkgs.nixlore.dev>
-References: <485640@nixpkgs.nixlore.dev> <485640.patch.6df884224bb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: backport LaTeXML 0.9 fix for Unicode 16.0 change
+Date: Wed, 04 Mar 2026 02:05:37 +0000
+Message-ID: <485587.merged.1772589937@nixpkgs.nixlore.dev>
+In-Reply-To: <485587@nixpkgs.nixlore.dev>
+References: <485587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485640#discussion_r2881336674
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485587
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
-
-Set `fetcherVersion = 3` and update the hash.  There's no reason to keep using older versions for new packages.
+Merged into master as 4d8bef6e3aab61e873801bdce1878f8368fae0ce.
