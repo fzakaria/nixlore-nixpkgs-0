@@ -1,19 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.14 -> 0.11.15
-Date: Wed, 04 Mar 2026 07:00:04 +0000
-Message-ID: <496241.r3887542194@nixpkgs.nixlore.dev>
-In-Reply-To: <496241@nixpkgs.nixlore.dev>
-References: <496241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.8.7 -> 0.8.8
+Date: Wed, 04 Mar 2026 07:02:21 +0000
+Message-ID: <496494.merged.1772607741@nixpkgs.nixlore.dev>
+In-Reply-To: <496494@nixpkgs.nixlore.dev>
+References: <496494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496241#pullrequestreview-3887542194
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
+Merged into master as 358822e453ecb2bf19c0455dddb9a0dbf09e9926.
