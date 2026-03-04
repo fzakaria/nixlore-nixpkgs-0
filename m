@@ -1,62 +1,56 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.llama-cloud-services: fix broken bulk update, configure auto-update
-Date: Wed, 04 Mar 2026 18:47:00 +0000
-Message-ID: <496641.patch.eca01a5231a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.llama-cloud-services: migrate to finalAttrs
+Date: Wed, 04 Mar 2026 18:47:01 +0000
+Message-ID: <496641.patch.a8acb510eff4@nixpkgs.nixlore.dev>
 In-Reply-To: <496641@nixpkgs.nixlore.dev>
 References: <496641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/eca01a5231a277d4e81cf16b19a3165ab339fff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496641/commits/a8acb510eff484313f0889f9b22b37a936bedbd2
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-cloud-services/default.nix               | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../python-modules/llama-cloud-services/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-cloud-services/default.nix b/pkgs/development/python-modules/llama-cloud-services/default.nix
-index fcc8509ca390..95aba689c682 100644
+index 95aba689c682..016731daf7f1 100644
 --- a/pkgs/development/python-modules/llama-cloud-services/default.nix
 +++ b/pkgs/development/python-modules/llama-cloud-services/default.nix
-@@ -2,22 +2,20 @@
-   lib,
-   buildPythonPackage,
-   click,
--  deepdiff,
-   eval-type-backport,
-   fetchFromGitHub,
-+  gitUpdater,
-   llama-cloud,
-   llama-index-core,
-   platformdirs,
-   hatchling,
-   pydantic,
--  pytest-asyncio,
--  pytestCheckHook,
+@@ -13,7 +13,7 @@
    python-dotenv,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "llama-cloud-services";
--  version = "0.6.79";
-+  version = "0.6.94";
+   version = "0.6.94";
    pyproject = true;
- 
+@@ -21,11 +21,11 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-@@ -48,6 +46,14 @@ buildPythonPackage rec {
+     owner = "run-llama";
+     repo = "llama_cloud_services";
+-    tag = "llama-cloud-services-py%40${version}";
++    tag = "llama-cloud-services-py%40${finalAttrs.version}";
+     hash = "sha256-BjwXdv7ekehYGGnKk0ElVlxmGkmtam9RLECgxfM7lYc=";
+   };
  
-   pythonImportsCheck = [ "llama_cloud_services" ];
+-  sourceRoot = "${src.name}/py";
++  sourceRoot = "${finalAttrs.src.name}/py";
  
-+  # update script sets wrong version
-+  passthru = {
-+    skipBulkUpdate = true;
-+    updateScript = gitUpdater {
-+      rev-prefix = "llama-cloud-services-py@";
-+    };
-+  };
-+
+   pythonRelaxDeps = [ "llama-cloud" ];
+ 
+@@ -57,8 +57,8 @@ buildPythonPackage rec {
    meta = {
      description = "Knowledge Agents and Management in the Cloud";
      homepage = "https://github.com/run-llama/llama_cloud_services";
+-    changelog = "https://github.com/run-llama/llama_cloud_services/releases/tag/${src.tag}";
++    changelog = "https://github.com/run-llama/llama_cloud_services/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
