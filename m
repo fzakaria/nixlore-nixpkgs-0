@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdlfmt: 0.1.5 -> 0.1.6
-Date: Wed, 04 Mar 2026 08:23:49 +0000
-Message-ID: <496515.patch.5889b3e82972@nixpkgs.nixlore.dev>
-In-Reply-To: <496515@nixpkgs.nixlore.dev>
-References: <496515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 14.7 -> 14.8
+Date: Wed, 04 Mar 2026 08:23:57 +0000
+Message-ID: <496169.c3996008542@nixpkgs.nixlore.dev>
+In-Reply-To: <496169@nixpkgs.nixlore.dev>
+References: <496169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496515/commits/5889b3e8297263026652a5bc30773880734bf81d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496169#issuecomment-3996008542
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34e09ba22af602cb9621df508f6b681db85e0e6c)
----
- pkgs/by-name/kd/kdlfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kd/kdlfmt/package.nix b/pkgs/by-name/kd/kdlfmt/package.nix
-index fb6753d555bb..cae9a3ff470e 100644
---- a/pkgs/by-name/kd/kdlfmt/package.nix
-+++ b/pkgs/by-name/kd/kdlfmt/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kdlfmt";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "hougesen";
-     repo = "kdlfmt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IiR7luc474uL0B2lCGEl6taTM2VXRQCjo88TuWOh7ic=";
-+    hash = "sha256-W4a+pPdQv6/XOS3ps1CBCLuspcSAn7FJuvkA5hesvww=";
-   };
- 
--  cargoHash = "sha256-ZlBsEPvATh9i3+davxTkJQeH2eeSJzoyweAhZhNkBgk=";
-+  cargoHash = "sha256-VXg7CVsTuAvXrQNAtzlcJvd24BtS/bQYTGselh4Dzyk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496169`
+Commit: `7fc385f92facb84eb5113b8c5fac56be83628dd7`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freefilesync
