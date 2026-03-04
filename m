@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Wed, 04 Mar 2026 10:36:12 +0000
-Message-ID: <490985.rc2883041421@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 10:38:30 +0000
+Message-ID: <490985.rc2883051741@nixpkgs.nixlore.dev>
 In-Reply-To: <490985.rc2859060886@nixpkgs.nixlore.dev>
 References: <490985@nixpkgs.nixlore.dev> <490985.rc2859060886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2883041421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2883051741
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            entryPoints.web.address = ":\${HTTP_PORT}";
 > +            entryPoints.web.address = ":\80";
 
-Right, I forgor. Marking this as resolved, as we absolutely do not need the complexity of `envSubst`.
+Please also add to the release notes that envSubst is no longer used in this module, as it is a breaking change.
