@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mdbook-linkcheck2: init at 0.12.0
-Date: Wed, 04 Mar 2026 13:22:41 +0000
-Message-ID: <491741.reopened.1772630561@nixpkgs.nixlore.dev>
-In-Reply-To: <491741@nixpkgs.nixlore.dev>
-References: <491741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] commet-chat: init at 0.4.2+hotfix.2
+Date: Wed, 04 Mar 2026 13:22:51 +0000
+Message-ID: <491888.rc2883773734@nixpkgs.nixlore.dev>
+In-Reply-To: <491888.patch.697246d75721@nixpkgs.nixlore.dev>
+References: <491888@nixpkgs.nixlore.dev> <491888.patch.697246d75721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491741
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491888#discussion_r2883773734
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/co/commet-chat/package.nix b/pkgs/by-name/co/commet-chat/package.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +    sha256 = "sha256-lRfymTSfoNUtR5tSUiAptAvrrTwbB8p+SaYQeOevMzA=";
+> +  };
+> +in
+> +flutter341.buildFlutterApplication rec {
+> +  pname = "commet-chat";
+> +  version = "0.4.0";
+> +  # Needed because of the build flag
+> +  rev = "c8ea124";
+
+Is it possible to record this in the src attribute so that the src attribute can use a tag?
