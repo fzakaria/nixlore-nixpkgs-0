@@ -1,48 +1,58 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitlab: move env variable(s) into env for structuredAttrs
-Date: Wed, 04 Mar 2026 09:36:34 +0000
-Message-ID: <496525.patch.e2b7c58f6236@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitlab: 18.8.5 -> 18.9.1
+Date: Wed, 04 Mar 2026 09:36:35 +0000
+Message-ID: <496525.patch.4c81fa1f7c88@nixpkgs.nixlore.dev>
 In-Reply-To: <496525@nixpkgs.nixlore.dev>
 References: <496525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496525/commits/e2b7c58f6236cbb8c9c4c4176048a5f2fff5eb5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496525/commits/4c81fa1f7c884e43ecbbe7a9abee90cab4b41bca
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62c398ef5b6af518f3f616505d9a8909a0f414e5)
+https://about.gitlab.com/releases/2026/02/19/gitlab-18-9-released/
+(cherry picked from commit ad0eb45e151740031a58fd67a9b851fbd756079e)
 ---
- pkgs/by-name/gi/gitlab/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ .../gi/gitaly/dont-clone-git-repo.patch       |   14 +-
+ pkgs/by-name/gi/gitaly/git-data.json          |    6 +-
+ pkgs/by-name/gi/gitaly/git.nix                |    8 +
+ pkgs/by-name/gi/gitaly/package.nix            |    6 +-
+ .../code-parser.nix                           |    6 +-
+ .../gitlab-elasticsearch-indexer/package.nix  |    6 +-
+ pkgs/by-name/gi/gitlab-pages/package.nix      |    4 +-
+ pkgs/by-name/gi/gitlab-shell/package.nix      |    6 +-
+ .../remove-hardcoded-locations.patch          |   20 +-
+ pkgs/by-name/gi/gitlab/data.json              |   22 +-
+ .../gi/gitlab/ee-frontend-islands-yarn.lock   | 5427 -----------------
+ .../gi/gitlab/gitlab-workhorse/default.nix    |    4 +-
+ pkgs/by-name/gi/gitlab/package.nix            |   61 +-
+ pkgs/by-name/gi/gitlab/rubyEnv/Gemfile        |   50 +-
+ pkgs/by-name/gi/gitlab/rubyEnv/Gemfile.lock   |  159 +-
+ pkgs/by-name/gi/gitlab/rubyEnv/gemset.nix     |  197 +-
+ .../ruby-modules/gem-config/default.nix       |   51 -
+ 17 files changed, 301 insertions(+), 5746 deletions(-)
+ delete mode 100644 pkgs/by-name/gi/gitlab/ee-frontend-islands-yarn.lock
 
+[nixlore: this patch is 329777 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/gi/gitaly/dont-clone-git-repo.patch b/pkgs/by-name/gi/gitaly/dont-clone-git-repo.patch
+diff --git a/pkgs/by-name/gi/gitaly/git-data.json b/pkgs/by-name/gi/gitaly/git-data.json
+diff --git a/pkgs/by-name/gi/gitaly/git.nix b/pkgs/by-name/gi/gitaly/git.nix
+diff --git a/pkgs/by-name/gi/gitaly/package.nix b/pkgs/by-name/gi/gitaly/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-elasticsearch-indexer/code-parser.nix b/pkgs/by-name/gi/gitlab-elasticsearch-indexer/code-parser.nix
+diff --git a/pkgs/by-name/gi/gitlab-elasticsearch-indexer/package.nix b/pkgs/by-name/gi/gitlab-elasticsearch-indexer/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-pages/package.nix b/pkgs/by-name/gi/gitlab-pages/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-shell/package.nix b/pkgs/by-name/gi/gitlab-shell/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-shell/remove-hardcoded-locations.patch b/pkgs/by-name/gi/gitlab-shell/remove-hardcoded-locations.patch
+diff --git a/pkgs/by-name/gi/gitlab/data.json b/pkgs/by-name/gi/gitlab/data.json
+diff --git a/pkgs/by-name/gi/gitlab/ee-frontend-islands-yarn.lock b/pkgs/by-name/gi/gitlab/ee-frontend-islands-yarn.lock
+diff --git a/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix b/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
 diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
-index e494b2199e28..5346dd90aef7 100644
---- a/pkgs/by-name/gi/gitlab/package.nix
-+++ b/pkgs/by-name/gi/gitlab/package.nix
-@@ -228,14 +228,16 @@ let
-       chmod 777 ee/frontend_islands/yarn.lock
-     '';
- 
--    # One of the patches uses this variable - if it's unset, execution
--    # of rake tasks fails.
--    GITLAB_LOG_PATH = "log";
--    FOSS_ONLY = !gitlabEnterprise;
--    SKIP_FRONTEND_ISLANDS_BUILD = lib.optionalString (!gitlabEnterprise) "true";
--
--    SKIP_YARN_INSTALL = 1;
--    NODE_OPTIONS = "--max-old-space-size=8192";
-+    env = {
-+      # One of the patches uses this variable - if it's unset, execution
-+      # of rake tasks fails.
-+      GITLAB_LOG_PATH = "log";
-+      FOSS_ONLY = !gitlabEnterprise;
-+      SKIP_FRONTEND_ISLANDS_BUILD = lib.optionalString (!gitlabEnterprise) "true";
-+
-+      SKIP_YARN_INSTALL = 1;
-+      NODE_OPTIONS = "--max-old-space-size=8192";
-+    };
- 
-     postConfigure = ''
-       # Some rake tasks try to run yarn automatically, which won't work
+diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile b/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile
+diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile.lock b/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile.lock
+diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/gemset.nix b/pkgs/by-name/gi/gitlab/rubyEnv/gemset.nix
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/4c81fa1f7c884e43ecbbe7a9abee90cab4b41bca.patch
