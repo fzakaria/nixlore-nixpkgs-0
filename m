@@ -1,28 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.12.0 -> 11.13.0
-Date: Wed, 04 Mar 2026 22:42:11 +0000
-Message-ID: <496633.c4000759264@nixpkgs.nixlore.dev>
-In-Reply-To: <496633@nixpkgs.nixlore.dev>
-References: <496633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Bulk replace `http://` with `https://`
+Date: Wed, 04 Mar 2026 22:42:36 +0000
+Message-ID: <496560.rc2886526298@nixpkgs.nixlore.dev>
+In-Reply-To: <496560@nixpkgs.nixlore.dev>
+References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496633#issuecomment-4000759264
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560#discussion_r2886526298
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdombroski wants to merge this PR.
+> diff --git a/pkgs/applications/audio/pd-plugins/timbreid/default.nix b/pkgs/applications/audio/pd-plugins/timbreid/default.nix
+> @@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    pname = "timbreid";
+>  
+>    src = fetchurl {
+> -    url = "http://williambrent.conflations.com/pd/timbreID-${finalAttrs.version}-src.zip";
+> +    url = "https://williambrent.conflations.com/pd/timbreID-${finalAttrs.version}-src.zip";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cdombroski is a maintainer of all touched packages.
+https://williambrent.conflations.com/pd/timbreID-0.7.0-src.zip
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/user-attachments/assets/5f736560-032f-4a3e-a96a-add9ab548ea4
