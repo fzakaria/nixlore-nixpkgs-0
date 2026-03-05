@@ -1,87 +1,74 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.monarchmoneycommunity: init at 1.3.0
-Date: Thu, 05 Mar 2026 05:38:41 +0000
-Message-ID: <496789.patch.9daf8a312b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.typedmonarchmoney: 0.4.4 -> 0.5.0
+Date: Thu, 05 Mar 2026 05:38:42 +0000
+Message-ID: <496789.patch.55284d966cba@nixpkgs.nixlore.dev>
 In-Reply-To: <496789@nixpkgs.nixlore.dev>
 References: <496789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496789/commits/9daf8a312b8451515ff3b175b48e8dabed356689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496789/commits/55284d966cbaa0a64154a1471c4e95af91f87b2d
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Community fork of monarchmoney. The upstream monarchmoney package is no
-longer maintained. This fork fixes issues including the Monarch Money
-domain change to api.monarch.com, auth persistence, and GraphQL queries.
+Switched build system from poetry-core to hatchling and dependency from
+monarchmoney to monarchmoneycommunity, following upstream changes.
 
-https://github.com/bradleyseanf/monarchmoneycommunity/releases/tag/v1.3.0
+https://github.com/jeeftor/monarchmoney-typed/releases/tag/v0.5.0
 ---
- .../monarchmoneycommunity/default.nix         | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/monarchmoneycommunity/default.nix
+ .../typedmonarchmoney/default.nix             | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/monarchmoneycommunity/default.nix b/pkgs/development/python-modules/monarchmoneycommunity/default.nix
-new file mode 100644
-index 000000000000..a24baf51897f
---- /dev/null
-+++ b/pkgs/development/python-modules/monarchmoneycommunity/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  aiohttp,
-+  gql,
-+  oathtool,
-+  pytestCheckHook,
-+}:
-+
+diff --git a/pkgs/development/python-modules/typedmonarchmoney/default.nix b/pkgs/development/python-modules/typedmonarchmoney/default.nix
+index ebde8735c40e..6035806e06f9 100644
+--- a/pkgs/development/python-modules/typedmonarchmoney/default.nix
++++ b/pkgs/development/python-modules/typedmonarchmoney/default.nix
+@@ -2,28 +2,28 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
+-  monarchmoney,
++  hatchling,
++  monarchmoneycommunity,
+   rich,
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "monarchmoneycommunity";
-+  version = "1.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bradleyseanf";
-+    repo = "monarchmoneycommunity";
+   pname = "typedmonarchmoney";
+-  version = "0.4.4";
++  version = "0.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jeeftor";
+     repo = "monarchmoney-typed";
+-    tag = "v${version}";
+-    hash = "sha256-AM6d7oecKf5aG8zO3I6BGY3/rgtrdzNabCwX8AOlEs4=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xJKsA6YCcwWeqGiNYuMUjrPnj1kYtR6odB/JU1vZ/3c=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+    gql
-+    oathtool
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "monarchmoney" ];
-+
-+  meta = {
-+    description = "Monarch Money API for Python";
-+    homepage = "https://github.com/bradleyseanf/monarchmoneycommunity";
-+    changelog = "https://github.com/bradleyseanf/monarchmoneycommunity/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
++    hash = "sha256-pe/j6UnW9N3x/TYp4VyyVTwk2hTGHLTlnEYL6MNziuw=";
+   };
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+-    monarchmoney
++    monarchmoneycommunity
+     rich
+   ];
+ 
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Typed wrapper around the Monarch Money API";
+     homepage = "https://github.com/jeeftor/monarchmoney-typed";
+-    changelog = "https://github.com/jeeftor/monarchmoney-typed/releases/tag/v${version}";
++    changelog = "https://github.com/jeeftor/monarchmoney-typed/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.jamiemagee ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c607fec6cde6..56f15afcf949 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10092,6 +10092,8 @@ self: super: with self; {
- 
-   monarchmoney = callPackage ../development/python-modules/monarchmoney { };
- 
-+  monarchmoneycommunity = callPackage ../development/python-modules/monarchmoneycommunity { };
-+
-   monero = callPackage ../development/python-modules/monero { };
- 
-   mongodict = callPackage ../development/python-modules/mongodict { };
