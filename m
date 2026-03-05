@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.baidubce_baiducloud: 1.22.19 -> 1.22.20
-Date: Thu, 05 Mar 2026 04:46:49 +0000
-Message-ID: <496783.patch.2e587eace02c@nixpkgs.nixlore.dev>
-In-Reply-To: <496783@nixpkgs.nixlore.dev>
-References: <496783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasm: 1.73.74 -> 1.73.75
+Date: Thu, 05 Mar 2026 04:49:50 +0000
+Message-ID: <496782.c4002172868@nixpkgs.nixlore.dev>
+In-Reply-To: <496782@nixpkgs.nixlore.dev>
+References: <496782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496783/commits/2e587eace02c113715cc5ccd9547acac4c874f33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496782#issuecomment-4002172868
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b5015e29fd76..fead5d0e4b99 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -101,11 +101,11 @@
-     "vendorHash": "sha256-quoFrJbB1vjz+MdV+jnr7FPACHuUe5Gx9POLubD2IaM="
-   },
-   "baidubce_baiducloud": {
--    "hash": "sha256-UDcyYXo4K7tlr5appmzgZh1V+wX3WuaC6YEWXx5Pk8Y=",
-+    "hash": "sha256-zCv7K1+lGPVhroEySEV9gKSHTIqIsYHtfYlrv6LBH3c=",
-     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
-     "owner": "baidubce",
-     "repo": "terraform-provider-baiducloud",
--    "rev": "v1.22.19",
-+    "rev": "v1.22.20",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496782`
+Commit: [`59cc4d3be46bd8cf917159a2dbf624b508eff00d`](https://github.com/NixOS/nixpkgs/commit/59cc4d3be46bd8cf917159a2dbf624b508eff00d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/59cc4d3be46bd8cf917159a2dbf624b508eff00d..pull/496782/head))
+Merge: [`36d732ae2e25ebe938e11b0e0ce72a0e0ee05f73`](https://github.com/NixOS/nixpkgs/commit/36d732ae2e25ebe938e11b0e0ce72a0e0ee05f73)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/22702706616
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- fasm
+- fasm-bin
+- fasm.doc
+- patcher9x
