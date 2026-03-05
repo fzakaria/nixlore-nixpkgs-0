@@ -1,32 +1,43 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/25] csv2svg: use finalAttrs
-Date: Thu, 05 Mar 2026 17:55:53 +0000
-Message-ID: <496952.patch.b5af2d7264ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/25] csv2svg: add nix-update-script
+Date: Thu, 05 Mar 2026 17:55:54 +0000
+Message-ID: <496952.patch.2bbeb69b1332@nixpkgs.nixlore.dev>
 In-Reply-To: <496952@nixpkgs.nixlore.dev>
 References: <496952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496952/commits/b5af2d7264ed975094108260e496fbd1016e91fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496952/commits/2bbeb69b133284ec3d1fb129f88c92d1594bb6c0
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cs/csv2svg/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/cs/csv2svg/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/cs/csv2svg/package.nix b/pkgs/by-name/cs/csv2svg/package.nix
-index b6bf31761b29..54d6906844b9 100644
+index 54d6906844b9..35d6363a6378 100644
 --- a/pkgs/by-name/cs/csv2svg/package.nix
 +++ b/pkgs/by-name/cs/csv2svg/package.nix
-@@ -9,7 +9,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   version = "0.1.9";
+@@ -2,6 +2,8 @@
+   lib,
+   rustPlatform,
+   fetchCrate,
++  versionCheckHook,
++  nix-update-script,
+ }:
  
-   src = fetchCrate {
--    inherit (finalAttrs) pname version;
-+    pname = "csv2svg";
-+    inherit (finalAttrs) version;
-     hash = "sha256-3VebLFkeJLK97jqoPXt4Wt6QTR0Zyu+eQV9oaLBSeHE=";
-   };
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -16,6 +18,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
+   cargoHash = "sha256-RwpRxSD/oRAYD1udrHt3fy/SrrNUTVdGf+CdzQnJZ2U=";
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Take a csv as input and outputs svg";
+     homepage = "https://github.com/Canop/csv2svg";
