@@ -1,106 +1,140 @@
 From: "miruku" <miruku@miruku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.pyxdia: init at 0.1.0
-Date: Thu, 05 Mar 2026 12:05:47 +0000
-Message-ID: <496866.patch.4f7c4814060f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.pyvex: 9.2.154 -> 9.2.204
+Date: Thu, 05 Mar 2026 12:05:48 +0000
+Message-ID: <496866.patch.1c887459d696@nixpkgs.nixlore.dev>
 In-Reply-To: <496866@nixpkgs.nixlore.dev>
 References: <496866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/4f7c4814060f42b2d4b7d6678a6411f9e003f2be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/1c887459d696a84dde7b96dcafd1af30e9ffa09b
 X-GitHub-Login: misaka18931
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyxdia/default.nix         | 67 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyxdia/default.nix
+ .../python-modules/pyvex/default.nix          | 79 ++++++++++++-------
+ 1 file changed, 50 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyxdia/default.nix b/pkgs/development/python-modules/pyxdia/default.nix
-new file mode 100644
-index 000000000000..db9335723d10
---- /dev/null
-+++ b/pkgs/development/python-modules/pyxdia/default.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index e707085be503..1af2a27c4a64 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -1,57 +1,76 @@
+ {
+   lib,
+   stdenv,
+-  bitstring,
+   buildPythonPackage,
+-  buildPackages,
 +  fetchFromGitHub,
-+  fetchzip,
-+  pythonOlder,
-+  setuptools,
-+  blink,
++  cmake,
++  ninja,
+   cffi,
+-  fetchPypi,
+-  pycparser,
+-  setuptools,
++  scikit-build-core,
++  bitstring,
 +  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyxdia";
-+  version = "0.1.0";
-+
-+  disabled = pythonOlder "3.10";
++  pytest-xdist,
++  sphinxHook,
++  furo,
++  myst-parser,
++  sphinx-autodoc-typehints,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyvex";
+-  version = "9.2.154";
++  version = "9.2.204";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-a3ei2w66v18QKAofpPvDUoM42zHRHPrNQic+FE+rLKY=";
++  outputs = [
++    "out"
++    "doc"
++    "man"
++  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "mborgerson";
-+    repo = "xdia";
++    owner = "angr";
++    repo = pname;
 +    tag = "v${version}";
-+    hash = "sha256-VfA4xaszdd8ZhPdbEsawDzzl2F4tM4vk8uQIuDpULE0=";
-+  };
-+
-+  xdia = fetchzip {
-+    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdia.zip";
-+    stripRoot = false;
-+    hash = "sha256-/r60NLacyL92drPpligmom5Eb3wNfzTJ0M0cieu7Ouw=";
-+  };
-+
-+  xdialdr = fetchzip {
-+    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdialdr.tar.xz";
-+    stripRoot = false;
-+    hash = "sha256-rt2CF/p1jjWME9OPNyi+qmXPFmWxz4IS434n+Hb/8B4=";
-+  };
-+
-+  pyproject = true;
-+  sourceRoot = "${src.name}/pyxdia";
-+
-+  postPatch = ''
-+    mkdir pyxdia/bin
-+    cp $xdia/* pyxdia/bin
-+    cp $xdialdr/* pyxdia/bin
-+  ''
-+  + lib.optionalString (with stdenv.hostPlatform; !isLinux || !isx86_64) ''
-+    ln -s ${lib.getExe blink} pyxdia/bin
-+  ''
-+  + ''
-+    rm pyxdia/bin/*.txt
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  PDB_TEST_FILES = "${src}/tests";
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "pyxdia" ];
-+
-+  meta = {
-+    description = "Extract useful program information from PDB files";
-+    homepage = "https://github.com/mborgerson/xdia";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ misaka18931 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 63dce2bd4b6d..4f996358290f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16148,6 +16148,8 @@ self: super: with self; {
++    fetchSubmodules = true;
++    hash = "sha256-FzvJrAWPqKb0nrk6Y2iAu8TMRx81/BbUlrjf86gvySo=";
+   };
  
-   pyxdg = callPackage ../development/python-modules/pyxdg { };
+-  build-system = [ setuptools ];
++  build-system = [
++    cmake
++    ninja
++    scikit-build-core
++    cffi
++  ];
  
-+  pyxdia = callPackage ../development/python-modules/pyxdia { };
+   dependencies = [
+     bitstring
+     cffi
+-    pycparser
+   ];
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  dontUseCmakeConfigure = true;
+ 
+-  nativeBuildInputs = [ cffi ];
++  nativeBuildInputs = [
++    sphinxHook
++    furo
++    myst-parser
++    sphinx-autodoc-typehints
++  ];
 +
-   pyxeoma = callPackage ../development/python-modules/pyxeoma { };
++  sphinxBuilders = [
++    "html"
++    "man"
++  ];
  
-   pyxiaomigateway = callPackage ../development/python-modules/pyxiaomigateway { };
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace vex/Makefile-gcc \
+       --replace-fail '/usr/bin/ar' 'ar'
+   '';
+ 
+-  setupPyBuildFlags = lib.optionals stdenv.hostPlatform.isLinux [
+-    "--plat-name"
+-    "linux"
++  nativeCheckInputs = [
++    pytest-xdist
++    pytestCheckHook
+   ];
+ 
+-  preBuild = ''
+-    export CC=${stdenv.cc.targetPrefix}cc
+-    substituteInPlace pyvex_c/Makefile \
+-      --replace-fail 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
+-  '';
+-
+-  # No tests are available on PyPI, GitHub release has tests
+-  # Switch to GitHub release after all angr parts are present
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "pyvex" ];
+ 
+   meta = {
+@@ -59,9 +78,11 @@ buildPythonPackage rec {
+     homepage = "https://github.com/angr/pyvex";
+     license = with lib.licenses; [
+       bsd2
+-      gpl3Plus
+-      lgpl3Plus
++      gpl2Only
++    ];
++    maintainers = with lib.maintainers; [
++      fab
++      misaka18931
+     ];
+-    maintainers = with lib.maintainers; [ fab ];
+   };
+ }
