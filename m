@@ -1,46 +1,31 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "Philip White" <philip@0xfff.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustic: build for all platforms
-Date: Thu, 05 Mar 2026 05:44:26 +0000
-Message-ID: <496790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustic: build for all platforms
+Date: Thu, 05 Mar 2026 05:44:27 +0000
+Message-ID: <496790.patch.eadbd1515e33@nixpkgs.nixlore.dev>
+In-Reply-To: <496790@nixpkgs.nixlore.dev>
+References: <496790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496790/commits/eadbd1515e330e31d7e64380df62bc08ac3f4d10
 X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496790
-base-commit: 5ba73e27226f8509ac6f3e15b65c5bd5384f21c9
+ pkgs/by-name/ru/rustic/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
+index f2c76c47c080..77c83b0e52b5 100644
+--- a/pkgs/by-name/ru/rustic/package.nix
++++ b/pkgs/by-name/ru/rustic/package.nix
+@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://github.com/rustic-rs/rustic/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     description = "Fast, encrypted, deduplicated backups powered by pure Rust";
+     mainProgram = "rustic";
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = lib.platforms.all;
+     license = [
+       lib.licenses.mit
+       lib.licenses.asl20
