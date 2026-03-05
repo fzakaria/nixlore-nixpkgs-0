@@ -1,71 +1,65 @@
-From: "Leni Aniva" <a@leni.sh>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/openbao: allow unix socket to be optionally accessed by others
-Date: Thu, 05 Mar 2026 08:38:26 +0000
-Message-ID: <496820.patch.b3b2449b855e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/openbao: test Unix Socket listener customization
+Date: Thu, 05 Mar 2026 08:38:27 +0000
+Message-ID: <496820.patch.6746f1a41f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <496820@nixpkgs.nixlore.dev>
 References: <496820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820/commits/b3b2449b855ef4982df4699e76471d873cc44120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820/commits/6746f1a41f3e8e5257e9cc8453b75726bb8b46c8
 X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When OpenBao is placed behind a reverse proxy like nginx, it's
-preferable to have OpenBao listen on a Unix Socket instead of TCP/IP.
-
-OpenBao supports this, we just need to relax our sandboxing for this
-ever so slightly.
-
-The default effective socket_mode is left untouched. Meaning even with
-RuntimeDirectoryMode=0755, other services can't just access OpenBao's
-Unix Socket because of its Umask=0077. One needs to explicitly configure
-socket_mode, socket_user and socket_group in OpenBao's [unix listener
-config] to make use of this.
-
-Additionally, setting User=openbao and Group=openbao allows other
-services to make use of SupplementaryGroups=openbao or OpenBao to use
-e.g. Postgres peer authentication.
-
-[unix listener config]: https://openbao.org/docs/configuration/listener/unix/
-
-Co-authored-by emilylange <git@emilylange.de>
+https://openbao.org/docs/configuration/listener/unix/
 ---
- nixos/modules/services/security/openbao.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ nixos/tests/openbao.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
-index 9d75ffbebcb7..edb4796ac127 100644
---- a/nixos/modules/services/security/openbao.nix
-+++ b/nixos/modules/services/security/openbao.nix
-@@ -121,15 +121,18 @@ in
-         StateDirectory = "openbao";
-         StateDirectoryMode = "0700";
-         RuntimeDirectory = "openbao";
--        RuntimeDirectoryMode = "0700";
-+        RuntimeDirectoryMode = "0755";
- 
--        CapabilityBoundingSet = "";
-         DynamicUser = true;
-+        User = "openbao";
-+        Group = "openbao";
+diff --git a/nixos/tests/openbao.nix b/nixos/tests/openbao.nix
+index 94e1f0af7ec4..e5510f5bf2c1 100644
+--- a/nixos/tests/openbao.nix
++++ b/nixos/tests/openbao.nix
+@@ -33,6 +33,14 @@ in
+             unix = {
+               type = "unix";
+             };
 +
-+        CapabilityBoundingSet = "";
-         LimitCORE = 0;
-         LockPersonality = true;
-         MemorySwapMax = 0;
-         MemoryZSwapMax = 0;
--        PrivateUsers = true;
-+        PrivateUsers = "identity";
-         ProcSubset = "pid";
-         ProtectClock = true;
-         ProtectControlGroups = true;
-@@ -152,6 +155,7 @@ in
-           "@system-service"
-           "@resources"
-           "~@privileged"
-+          "@chown"
-         ];
-         UMask = "0077";
-       };
++            unix-custom = {
++              type = "unix";
++              address = "/run/openbao/world-accessible.sock";
++              socket_mode = "0222";
++              socket_user = "openbao";
++              socket_group = "openbao";
++            };
+           };
+ 
+           cluster_addr = "https://127.0.0.1:8201";
+@@ -50,6 +58,9 @@ in
+ 
+   testScript =
+     { nodes, ... }:
++    let
++      inherit (nodes.machine.services.openbao.settings) listener;
++    in
+     ''
+       import json
+ 
+@@ -58,7 +69,15 @@ in
+       with subtest("Wait for OpenBao to start up"):
+         machine.wait_for_unit("openbao.service")
+         machine.wait_for_open_port(8200)
+-        machine.wait_for_open_unix_socket("${nodes.machine.services.openbao.settings.listener.unix.address}")
++        machine.wait_for_open_unix_socket("${listener.unix.address}")
++        machine.wait_for_open_unix_socket("${listener.unix-custom.address}")
++
++      with subtest("Check Unix Socket listeners"):
++        t.assertEqual("srwx------ openbao:openbao", machine.succeed("stat --printf '%A %U:%G' ${listener.unix.address}"))
++        machine.fail("su -l nobody -s /bin/sh -c 'curl --fail --silent --unix-socket ${listener.unix.address} localhost'")
++
++        t.assertEqual("s-w--w--w- openbao:openbao", machine.succeed("stat --printf '%A %U:%G' ${listener.unix-custom.address}"))
++        machine.succeed("su -l nobody -s /bin/sh -c 'curl --fail --silent --unix-socket ${listener.unix-custom.address} localhost'")
+ 
+       with subtest("Check that the web UI is being served"):
+         machine.succeed("curl -L --fail --show-error --silent $BAO_ADDR | grep '<title>OpenBao</title>'")
