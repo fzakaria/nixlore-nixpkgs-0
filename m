@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_clickhouse:_26.1.3.52-stable_=E2=86=92_26.2.3.2?= =?utf-8?q?-stable,_clickhouse-lts:_25.8.15.35-lts_=E2=86=92_25.8.18.1-lts?=
-Date: Thu, 05 Mar 2026 11:53:53 +0000
-Message-ID: <496435.c4004526650@nixpkgs.nixlore.dev>
-In-Reply-To: <496435@nixpkgs.nixlore.dev>
-References: <496435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.ssh: relax deps to fix build
+Date: Thu, 05 Mar 2026 12:07:47 +0000
+Message-ID: <496546.merged.1772712467@nixpkgs.nixlore.dev>
+In-Reply-To: <496546@nixpkgs.nixlore.dev>
+References: <496546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496435#issuecomment-4004526650
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496546
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu Added a wait condition that fixes this.
+Merged into master as d24777934d98bff85a7acf71ff50def7b65471bf.
