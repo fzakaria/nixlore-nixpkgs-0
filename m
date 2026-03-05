@@ -1,15 +1,56 @@
-From: "misaka18931" <misaka18931@users.noreply.github.com>
+From: "hanabel1" <hanabel1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] update angr and related packages to 9.2.204
-Date: Thu, 05 Mar 2026 16:36:17 +0000
-Message-ID: <496866.c4006336055@nixpkgs.nixlore.dev>
-In-Reply-To: <496866@nixpkgs.nixlore.dev>
-References: <496866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] chunk-cli: new package
+Date: Thu, 05 Mar 2026 16:48:26 +0000
+Message-ID: <496937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866#issuecomment-4006336055
-X-GitHub-Login: misaka18931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496937
+X-GitHub-Login: hanabel1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.angr
+## Summary
+
+- **chunk-cli: new package (init at 0.6.1)**
+  Adds the [Chunk CLI](https://github.com/CircleCI-Public/chunk-cli) by CircleCI: a CLI that uses PR review comments (via GitHub + Anthropic) to generate AI coding guidance (e.g. markdown prompts for tools like Cursor).
+  Packaged as pre-built binaries from the [GitHub releases](https://github.com/CircleCI-Public/chunk-cli/releases) for Linux (x86_64, aarch64) and Darwin (x86_64, aarch64).
+  Unpack step is customized because the release tarballs have no top-level directory.
+
+- **maintainers: add hanabelmengistu**
+  Add myself as maintainer for the new package.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496937
+base-commit: 1bda871606bed7dbe34d7a1b4e333a1c1e056087
