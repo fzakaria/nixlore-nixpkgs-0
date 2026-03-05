@@ -1,17 +1,35 @@
-From: "adeci" <adeci@users.noreply.github.com>
+From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.66 -> 2.1.69
+Subject: [PATCH 3/6] nim-unwrapped: switch to actually bootstrapped compiler
 Date: Thu, 05 Mar 2026 18:24:30 +0000
-Message-ID: <496883.r3898736034@nixpkgs.nixlore.dev>
-In-Reply-To: <496883@nixpkgs.nixlore.dev>
-References: <496883@nixpkgs.nixlore.dev>
+Message-ID: <496960.patch.eec3e392d186@nixpkgs.nixlore.dev>
+In-Reply-To: <496960@nixpkgs.nixlore.dev>
+References: <496960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496883#pullrequestreview-3898736034
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960/commits/eec3e392d1862d49969beb75dd07a729002b6800
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This makes nim use a boostrappped compiler.
+---
+ pkgs/by-name/ni/nim-unwrapped/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Reviewed-by: adeci <adeci@users.noreply.github.com>
+diff --git a/pkgs/by-name/ni/nim-unwrapped/package.nix b/pkgs/by-name/ni/nim-unwrapped/package.nix
+index 08389b6d9a7c..d22fa8a7e090 100644
+--- a/pkgs/by-name/ni/nim-unwrapped/package.nix
++++ b/pkgs/by-name/ni/nim-unwrapped/package.nix
+@@ -49,6 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
+         pname = "nim-bootstrap";
+         inherit (finalAttrs) version src preBuild;
+         enableParallelBuilding = true;
++        buildPhase = ''
++          runHook preBuild
++          ./build.sh
++          runHook postBuild
++        '';
+         installPhase = ''
+           runHook preInstall
+           install -Dt $out/bin bin/nim
