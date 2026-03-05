@@ -1,19 +1,48 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "Elec3137" <Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/environment.pointerCursor: init module
-Date: Thu, 05 Mar 2026 17:28:03 +0000
-Message-ID: <496672.c4006545688@nixpkgs.nixlore.dev>
-In-Reply-To: <496672@nixpkgs.nixlore.dev>
-References: <496672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foot: 1.25.0 -> 1.26.0
+Date: Thu, 05 Mar 2026 17:36:03 +0000
+Message-ID: <496946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496672#issuecomment-4006545688
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496946
+X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Particularly, I am worried that this will break the default cursor expectations of desktop environments.
+Changelog: https://codeberg.org/dnkl/foot/releases/tag/1.26.0
 
-Can you elaborate? This module is disabled by default, so the default user experience of all desktop environments or greeters remains unchanged.
+## Things done
 
-I'd assume users who goes out of their way to enable this *wants* a unified cursor theme everywhere, so no expectations should be broken there.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496946
+base-commit: 9f430b2e6f7606d6c9a98bccf09eae6ac90b1885
