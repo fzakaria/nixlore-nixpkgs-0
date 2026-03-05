@@ -1,33 +1,24 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatgpt: 1.2025.203 -> 1.2026.048
-Date: Thu, 05 Mar 2026 17:51:33 +0000
-Message-ID: <496949.patch.b55645d6bd13@nixpkgs.nixlore.dev>
-In-Reply-To: <496949@nixpkgs.nixlore.dev>
-References: <496949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] zabbix: Multiple Versions
+Date: Thu, 05 Mar 2026 17:52:21 +0000
+Message-ID: <496950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496949/commits/b55645d6bd13d8a266e40b3a12d764dc79a06f23
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatgpt/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #489460.
 
-diff --git a/pkgs/by-name/ch/chatgpt/source.nix b/pkgs/by-name/ch/chatgpt/source.nix
-index ee7a715de7fc..30fe580a11f0 100644
---- a/pkgs/by-name/ch/chatgpt/source.nix
-+++ b/pkgs/by-name/ch/chatgpt/source.nix
-@@ -1,7 +1,7 @@
- {
--  version = "1.2025.203";
-+  version = "1.2026.048";
-   src = {
--    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2025.203_1753492939.dmg";
--    hash = "sha256-m+KvDXcNz4M6MhgOGwsTGytXzAuC6WKd/Dr+3PESQtg=";
-+    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2026.048_1771630681.dmg";
-+    hash = "sha256-6V3H0sA9dlLa/FygZrOO9FqjSVsVgkdH1ZAYLdbET9U=";
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496950
+base-commit: 672f1607d328dc0a911afbeaded1518399c0c34a
