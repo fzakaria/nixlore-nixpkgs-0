@@ -1,22 +1,100 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.typedmonarchmoney: 0.4.4 -> 0.5.0
-Date: Thu, 05 Mar 2026 21:26:39 +0000
-Message-ID: <496789.rc2892415046@nixpkgs.nixlore.dev>
-In-Reply-To: <496789.patch.f93d1c636f8e@nixpkgs.nixlore.dev>
-References: <496789@nixpkgs.nixlore.dev> <496789.patch.f93d1c636f8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.5.0 -> 1.5.2
+Date: Thu, 05 Mar 2026 21:30:56 +0000
+Message-ID: <496709.c4007923002@nixpkgs.nixlore.dev>
+In-Reply-To: <496709@nixpkgs.nixlore.dev>
+References: <496709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496789#discussion_r2892415046
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496709#issuecomment-4007923002
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10090,7 +10090,7 @@ self: super: with self; {
->  
->    monai-deploy = callPackage ../development/python-modules/monai-deploy { };
->  
-> -  monarchmoney = callPackage ../development/python-modules/monarchmoney { };
+## `nixpkgs-review` result
 
-We should add an alias to `python-aliases.nix`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496709`
+Commit: `36fd95301e5d9ec3cfed00af452798a45615ded1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- open-webui
+- open-webui.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- seagoat
+- seagoat.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- open-webui
+- open-webui.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- seagoat
+- seagoat.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- seagoat
+- seagoat.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- seagoat
+- seagoat.dist
