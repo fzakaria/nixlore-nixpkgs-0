@@ -1,39 +1,34 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.elpi: 3.4.5 -> 3.6.1
-Date: Thu, 05 Mar 2026 11:27:39 +0000
-Message-ID: <496861.patch.44e8baad9f36@nixpkgs.nixlore.dev>
-In-Reply-To: <496861@nixpkgs.nixlore.dev>
-References: <496861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cm-unicode: fix install phase
+Date: Thu, 05 Mar 2026 11:28:32 +0000
+Message-ID: <496829.r3895830167@nixpkgs.nixlore.dev>
+In-Reply-To: <496829@nixpkgs.nixlore.dev>
+References: <496829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496861/commits/44e8baad9f365f5fb855d7a76cba1c0a5e338e81
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496829#pullrequestreview-3895830167
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/elpi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-index 0a6729d8ad34..085a5c2fdf0a 100644
---- a/pkgs/development/ocaml-modules/elpi/default.nix
-+++ b/pkgs/development/ocaml-modules/elpi/default.nix
-@@ -18,7 +18,7 @@
-   coqPackages,
-   version ?
-     if lib.versionAtLeast ocaml.version "4.13" then
--      "3.4.5"
-+      "3.6.1"
-     else if lib.versionAtLeast ocaml.version "4.08" then
-       "1.20.0"
-     else
-@@ -34,6 +34,7 @@ in
- 
- let
-   fetched = coqPackages.metaFetch {
-+    release."3.6.1".sha256 = "sha256-zoVgRqNAXeCgk3zGntVkkZxIiQrCU5+ONeI97BiT674=";
-     release."3.4.5".sha256 = "sha256-cck6XqC98Z9lb3CYS8K/aB1WOckjAyXzZ14vX41nJvI=";
-     release."3.4.4".sha256 = "sha256-SvNNAyBYIkSMv3rhx0wVu2JjHdGYUOqaFzZKGBMMebs=";
-     release."3.4.3".sha256 = "sha256-2bzUzUO/Ps1uxHHIzQx0pULme9upYxBBggenxaQrd+I=";
+Oh wow, thanks for noticing my terrible vim keybinding skills, i dont even know how i did that 👀
+The `$` is a remain of the `${pname}`, but since it was building (because it skipped the phase entirely), i haven't noticed it :<
+```
+result
+└── share
+    ├── doc
+    │   └── cm-unicode-0.7.0
+    │       ├── FontLog.txt
+    │       └── README
+    └── fonts
+        └── opentype
+            ├── cmunbbx.otf
+            ├── cmunbi.otf
+            ├── cmunbl.otf
+            ...
+```
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
