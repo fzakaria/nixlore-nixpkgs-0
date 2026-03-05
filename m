@@ -1,48 +1,17 @@
-From: "neelamber" <24je0663@iitism.ac.in>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] shuffledns: added massdns as a runtime dependency
-Date: Thu, 05 Mar 2026 21:42:12 +0000
-Message-ID: <496996.patch.cc1e146ba1e9@nixpkgs.nixlore.dev>
-In-Reply-To: <496996@nixpkgs.nixlore.dev>
-References: <496996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Bulk replace `http://` with `https://`
+Date: Thu, 05 Mar 2026 21:44:43 +0000
+Message-ID: <496560.c4007998062@nixpkgs.nixlore.dev>
+In-Reply-To: <496560@nixpkgs.nixlore.dev>
+References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496996/commits/cc1e146ba1e9fe327f17bb3e67c60829868ddaa1
-X-GitHub-Login: neelamber-mishra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560#issuecomment-4007998062
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shuffledns/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+https://github.com/user-attachments/assets/5598c352-b26f-45df-8de2-2c7095e6ddfe
 
-diff --git a/pkgs/by-name/sh/shuffledns/package.nix b/pkgs/by-name/sh/shuffledns/package.nix
-index d2193128730d..99f59860b41b 100644
---- a/pkgs/by-name/sh/shuffledns/package.nix
-+++ b/pkgs/by-name/sh/shuffledns/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
-+  makeWrapper,  
-   massdns,
- }:
- 
-@@ -21,9 +22,15 @@ buildGoModule (finalAttrs: {
- 
-   subPackages = [ "cmd/shuffledns" ];
- 
--  propagatedBuildInputs = [ massdns ];
-+   nativeBuildInputs = [
-+    makeWrapper
-+    versionCheckHook
-+  ];
- 
--  nativeInstallCheckInputs = [ versionCheckHook ];
-+  postInstall = ''
-+    wrapProgram $out/bin/shuffledns \
-+      --prefix PATH : ${lib.makeBinPath [ massdns ]}
-+  '';
- 
-   ldflags = [
-     "-s"
+rebuilding all the packages with an empty store to do another sanity check
