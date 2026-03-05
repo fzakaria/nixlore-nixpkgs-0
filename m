@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yarl: fix hash after tag has been moved
-Date: Thu, 05 Mar 2026 15:36:18 +0000
-Message-ID: <496162.merged.1772724978@nixpkgs.nixlore.dev>
-In-Reply-To: <496162@nixpkgs.nixlore.dev>
-References: <496162@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_clickhouse:_26.1.3.52-stable_=E2=86=92_26.2.3.2?= =?utf-8?q?-stable,_clickhouse-lts:_25.8.15.35-lts_=E2=86=92_25.8.18.1-lts?=
+Date: Thu, 05 Mar 2026 16:03:16 +0000
+Message-ID: <496435.c4006120912@nixpkgs.nixlore.dev>
+In-Reply-To: <496435@nixpkgs.nixlore.dev>
+References: <496435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496162
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496435#issuecomment-4006120912
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e11e8e53108d694cdbca6ea0c30ce32f8d36bad7.
+Strange that that didn't trip up on my two runs of the tests. Validated the new fix across both LTS and stable.
