@@ -1,34 +1,36 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] linux_6_19: 6.19.3 -> 6.19.5
-Date: Thu, 05 Mar 2026 23:38:19 +0000
-Message-ID: <497020.patch.68379fcb59a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] linux_6_18: 6.18.13 -> 6.18.15
+Date: Thu, 05 Mar 2026 23:38:20 +0000
+Message-ID: <497020.patch.62240f12d252@nixpkgs.nixlore.dev>
 In-Reply-To: <497020@nixpkgs.nixlore.dev>
 References: <497020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/68379fcb59a7ab5f38092b43a7f8ce53bd629c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/62240f12d252e126322cf3b12150122415aabe14
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 71acfeef752cb443caef4e270b4f55370de5a126)
+(cherry picked from commit 828b53a26cef3e183299364d6fce095e34ebdd43)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 0dd8cc79f635..70af74bcbef0 100644
+index 70af74bcbef0..4a577d78ffed 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
-         "lts": false
+@@ -30,9 +30,9 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.13",
+-        "hash": "sha256:0zv8qml075jpk2i58cxp61hm3yb74mpkbkjg15n87riqzmakqb7d",
+-        "lts": false
++        "version": "6.18.15",
++        "hash": "sha256:0w7iy9mx1b42q4qz6y9rvny7nmvpwq0mf6b9vv84w4y4qcb64wbw",
++        "lts": true
      },
      "6.19": {
--        "version": "6.19.3",
--        "hash": "sha256:1glf369wfr66lmv9wmijin6idlfgijfsh0gx2qly7gpwmml4jiqf",
-+        "version": "6.19.5",
-+        "hash": "sha256:1yig0i2q7vn7p8g4lmkviddxi62mzhp0fv2hx3057qq9qz40bblm",
-         "lts": false
-     }
- }
+         "version": "6.19.5",
