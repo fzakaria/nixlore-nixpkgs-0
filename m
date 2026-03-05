@@ -1,15 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yarl: fix hash after tag has been moved
-Date: Thu, 05 Mar 2026 10:05:15 +0000
-Message-ID: <496162.c4003892424@nixpkgs.nixlore.dev>
-In-Reply-To: <496162@nixpkgs.nixlore.dev>
-References: <496162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
+Date: Thu, 05 Mar 2026 10:08:27 +0000
+Message-ID: <496253.rc2888997546@nixpkgs.nixlore.dev>
+In-Reply-To: <496253.rc2888588411@nixpkgs.nixlore.dev>
+References: <496253@nixpkgs.nixlore.dev> <496253.rc2888588411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496162#issuecomment-4003892424
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2888997546
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it was some sort of automation failure and not a regular thing https://github.com/aio-libs/yarl/issues/1635#issuecomment-3980470178 .
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -22,133 +19,87 @@
+> [...]
+> -  in
+> +    ''
+> +    + lib.optionalString (grammars != null) ''
+> +      if [ "$count" -ne ${toString (lib.length grammars)} ]; then
+> +        echo "Expected ${toString (lib.length grammars)} custom grammars, found $count"
+> +        exit 1
+> +      fi
+> +    ''
+
+refactored
