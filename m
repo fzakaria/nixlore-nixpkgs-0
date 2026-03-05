@@ -1,54 +1,51 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vicinae: 0.20.2 -> 0.20.3
-Date: Thu, 05 Mar 2026 19:34:17 +0000
-Message-ID: <496975.patch.db2d5cec4c39@nixpkgs.nixlore.dev>
-In-Reply-To: <496975@nixpkgs.nixlore.dev>
-References: <496975@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nanomq:_0.24.5_=E2=86=92_0.24.10?=
+Date: Thu, 05 Mar 2026 19:36:33 +0000
+Message-ID: <496947.c4007276416@nixpkgs.nixlore.dev>
+In-Reply-To: <496947@nixpkgs.nixlore.dev>
+References: <496947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496975/commits/db2d5cec4c39ab575a3818d87895c3ee6f19da17
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496947#issuecomment-4007276416
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://github.com/vicinaehq/vicinae/releases/tag/v0.20.3
-Diff: https://github.com/vicinaehq/vicinae/compare/v0.20.2...v0.20.3
----
- pkgs/by-name/vi/vicinae/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
-index 9e5e9f22a94e..a333943060ac 100644
---- a/pkgs/by-name/vi/vicinae/package.nix
-+++ b/pkgs/by-name/vi/vicinae/package.nix
-@@ -19,16 +19,17 @@
-   stdenv,
-   wayland,
-   libxml2,
-+  udevCheckHook,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vicinae";
--  version = "0.20.2";
-+  version = "0.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "vicinaehq";
-     repo = "vicinae";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mUHV5wFbtNt00XnghklltvJ/LRi+17fluGuFebQ0HEw=";
-+    hash = "sha256-9xE2izQakApB+cgibErwyY3KAlc6F26UhgCw/Tak43c=";
-   };
- 
-   apiDeps = fetchNpmDeps {
-@@ -104,6 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "ExecStart=vicinae" "ExecStart=$out/bin/vicinae"
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ udevCheckHook ];
-+
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496947`
+Commit: [`67fbbc44a67b62f8504fdbfeeda41e658d2cca00`](https://github.com/NixOS/nixpkgs/commit/67fbbc44a67b62f8504fdbfeeda41e658d2cca00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67fbbc44a67b62f8504fdbfeeda41e658d2cca00..pull/496947/head))
+Merge: [`64925dc7faa7636cc4b415fef45561bd5bb1327b`](https://github.com/NixOS/nixpkgs/commit/64925dc7faa7636cc4b415fef45561bd5bb1327b)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22733193538
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nanomq
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nanomq
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nanomq
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nanomq
