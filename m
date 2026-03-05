@@ -1,15 +1,15 @@
-From: "StayBlue" <StayBlue@users.noreply.github.com>
+From: "misaka18931" <misaka18931@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argon: 2.0.27 -> 2.0.28
-Date: Thu, 05 Mar 2026 16:35:38 +0000
-Message-ID: <496898.c4006333714@nixpkgs.nixlore.dev>
-In-Reply-To: <496898@nixpkgs.nixlore.dev>
-References: <496898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] update angr and related packages to 9.2.204
+Date: Thu, 05 Mar 2026 16:36:17 +0000
+Message-ID: <496866.c4006336055@nixpkgs.nixlore.dev>
+In-Reply-To: <496866@nixpkgs.nixlore.dev>
+References: <496866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496898#issuecomment-4006333714
-X-GitHub-Login: StayBlue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866#issuecomment-4006336055
+X-GitHub-Login: misaka18931
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@ofborg build python3Packages.angr
