@@ -1,15 +1,17 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] home-assistant: support prowl component
-Date: Thu, 05 Mar 2026 15:21:11 +0000
-Message-ID: <496911.c4005840149@nixpkgs.nixlore.dev>
-In-Reply-To: <496911@nixpkgs.nixlore.dev>
-References: <496911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.43.2 -> 0.47.0
+Date: Thu, 05 Mar 2026 15:24:09 +0000
+Message-ID: <496766.c4005859439@nixpkgs.nixlore.dev>
+In-Reply-To: <496766@nixpkgs.nixlore.dev>
+References: <496766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496911#issuecomment-4005840149
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496766#issuecomment-4005859439
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m a little bit confused. Why was this pull request closed?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2839
