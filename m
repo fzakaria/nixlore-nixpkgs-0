@@ -1,15 +1,15 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "llehouerou" <llehouerou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bulk replace `http://` with `https://`
-Date: Thu, 05 Mar 2026 19:28:06 +0000
-Message-ID: <496560.c4007219708@nixpkgs.nixlore.dev>
-In-Reply-To: <496560@nixpkgs.nixlore.dev>
-References: <496560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waves: 0.1.41 -> 0.1.42
+Date: Thu, 05 Mar 2026 19:29:21 +0000
+Message-ID: <496973.c4007228173@nixpkgs.nixlore.dev>
+In-Reply-To: <496973@nixpkgs.nixlore.dev>
+References: <496973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560#issuecomment-4007219708
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496973#issuecomment-4007228173
+X-GitHub-Login: llehouerou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I manually analyzed the packages the hash yanking cycle identified as possible false positives, and dropped the ones with actually broken links. I think this should be good to go now!
+@NixOS/nixpkgs-merge-bot merge
