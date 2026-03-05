@@ -1,39 +1,48 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release: remove transmission_4-gtk from darwin channel blockers
-Date: Thu, 05 Mar 2026 18:44:13 +0000
-Message-ID: <496966.patch.09329d02f7b3@nixpkgs.nixlore.dev>
-In-Reply-To: <496966@nixpkgs.nixlore.dev>
-References: <496966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixVersions.git: 2.34pre20260217 -> 2.35pre20260305
+Date: Thu, 05 Mar 2026 18:44:38 +0000
+Message-ID: <496967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496966/commits/09329d02f7b30a84e585465207b049ae7b286c3c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496967
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8608c7d404f2299d01f4768dd6d2b09c0f929c3f)
----
- pkgs/top-level/release.nix | 2 --
- 1 file changed, 2 deletions(-)
+Hello from PlanetNix!
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 37c6923a597b..3293eed2fc7f 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -154,7 +154,6 @@ let
-             jobs.gimp2.x86_64-darwin # FIXME replace with gimp once https://github.com/NixOS/nixpkgs/issues/411189 is resoved
-             jobs.emacs.x86_64-darwin
-             jobs.wireshark.x86_64-darwin
--            jobs.transmission_4-gtk.x86_64-darwin
- 
-             # Tests
-             /*
-@@ -197,7 +196,6 @@ let
-             jobs.gimp2.aarch64-darwin # FIXME replace with gimp once https://github.com/NixOS/nixpkgs/issues/411189 is resoved
-             jobs.emacs.aarch64-darwin
-             jobs.wireshark.aarch64-darwin
--            jobs.transmission_4-gtk.aarch64-darwin
- 
-             # Tests
-             /*
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496967
+base-commit: 442fa7f768e3d36cf1b8dad456562ba47eb0cde7
