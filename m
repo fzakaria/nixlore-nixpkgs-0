@@ -1,51 +1,62 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "Guillaume Fournier" <me@guif.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixoscope: init at 0-unstable-2026-03-05
-Date: Thu, 05 Mar 2026 08:28:20 +0000
-Message-ID: <496817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixoscope: init at 0-unstable-2026-03-05
+Date: Thu, 05 Mar 2026 08:28:21 +0000
+Message-ID: <496817.patch.fbc748b72ae4@nixpkgs.nixlore.dev>
+In-Reply-To: <496817@nixpkgs.nixlore.dev>
+References: <496817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496817/commits/fbc748b72ae47a14d314f918d86caf5152ac7f8f
 X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [NixoScope](https://github.com/giomf/NixoScope) to nixpkgs.
-NixoScope visualizes dependencies between nixos modules.
-
-I am the maintainer of NixoScope and plan to maintain it in the long run.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496817
-base-commit: e0239fe70302d92d01626672ff0c0d889548e25d
+ pkgs/by-name/ni/nixoscope/package.nix | 37 +++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixoscope/package.nix
+
+diff --git a/pkgs/by-name/ni/nixoscope/package.nix b/pkgs/by-name/ni/nixoscope/package.nix
+new file mode 100644
+index 000000000000..4280080b4540
+--- /dev/null
++++ b/pkgs/by-name/ni/nixoscope/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++}:
++python3Packages.buildPythonPackage {
++  pname = "nixoscope";
++  version = "0-unstable-2026-03-05";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "giomf";
++    repo = "nixoscope";
++    rev = "71de2ff0b4c9376db759a05ad58ace87d2b52ccb";
++    hash = "sha256-5yNGtEWlSAfJcy4X8C3dHQ+4Xaawi6aX20C82bfZxG4=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    graphviz
++  ];
++
++  meta = {
++    description = "Visualize dependencies between NixOS modules";
++    homepage = "https://github.com/giomf/NixoScope";
++    license = with lib.licenses; [
++      mit
++    ];
++    maintainers = with lib.maintainers; [
++      giomf
++    ];
++    mainProgram = "nixoscope";
++  };
++}
