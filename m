@@ -1,50 +1,56 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "hensoko" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.tibber_local: init at 2026.2.2
-Date: Thu, 05 Mar 2026 22:59:55 +0000
-Message-ID: <497013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.tibber_local: init at 2026.2.2
+Date: Thu, 05 Mar 2026 22:59:56 +0000
+Message-ID: <497013.patch.7f971a96e415@nixpkgs.nixlore.dev>
+In-Reply-To: <497013@nixpkgs.nixlore.dev>
+References: <497013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497013/commits/7f971a96e415843bc7640b77b7742943ab8abfde
 X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-home-assistant-custom-components.tibber_local: init at 2026.2.2
-
-this PR packages https://github.com/marq24/ha-tibber-pulse-local to be used with home assistant.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497013
-base-commit: 2e790cd6865efa7c6561c477b91d05e134ad737c
+ .../tibber_local/package.nix                  | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
+new file mode 100644
+index 000000000000..e79c5272f0e0
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  smllib,
++}:
++
++buildHomeAssistantComponent rec {
++  owner = "marq24";
++  domain = "tibber_local";
++  version = "2026.2.2";
++
++  src = fetchFromGitHub {
++    inherit owner;
++    repo = "ha-tibber-pulse-local";
++    tag = version;
++    sha256 = "sha256-YHvhVAGOMkPwaxdQVv1cO6H8LitoG2PChOV1b8Z/4KU=";
++  };
++
++  dependencies = [
++    smllib
++  ];
++
++  meta = {
++    changelog = "https://github.com/marq24/ha-tibber-pulse-local/releases/tag/${version}";
++    description = "Home Assistant integration framework for (garbage collection) schedules";
++    homepage = "https://github.com/marq24/ha-tibber-pulse-local";
++    maintainers = with lib.maintainers; [ hensoko ];
++    license = lib.licenses.asl20;
++  };
++}
