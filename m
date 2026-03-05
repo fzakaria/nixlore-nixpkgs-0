@@ -1,31 +1,53 @@
-From: "Philip White" <philip@0xfff.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustic: build for all platforms
-Date: Thu, 05 Mar 2026 05:44:27 +0000
-Message-ID: <496790.patch.eadbd1515e33@nixpkgs.nixlore.dev>
-In-Reply-To: <496790@nixpkgs.nixlore.dev>
-References: <496790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.typedmonarchmoney: 0.4.4 -> 0.5.0
+Date: Thu, 05 Mar 2026 05:44:55 +0000
+Message-ID: <496789.c4002388103@nixpkgs.nixlore.dev>
+In-Reply-To: <496789@nixpkgs.nixlore.dev>
+References: <496789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496790/commits/eadbd1515e330e31d7e64380df62bc08ac3f4d10
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496789#issuecomment-4002388103
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustic/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
-index f2c76c47c080..77c83b0e52b5 100644
---- a/pkgs/by-name/ru/rustic/package.nix
-+++ b/pkgs/by-name/ru/rustic/package.nix
-@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/rustic-rs/rustic/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     description = "Fast, encrypted, deduplicated backups powered by pure Rust";
-     mainProgram = "rustic";
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = lib.platforms.all;
-     license = [
-       lib.licenses.mit
-       lib.licenses.asl20
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496789`
+Commit: [`44975fdf42f3dec559f0fb9392aba88f0c232ebd`](https://github.com/NixOS/nixpkgs/commit/44975fdf42f3dec559f0fb9392aba88f0c232ebd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44975fdf42f3dec559f0fb9392aba88f0c232ebd..pull/496789/head))
+Merge: [`daa9f2b89124511bcf6c8bc104d257b20ff8c65c`](https://github.com/NixOS/nixpkgs/commit/daa9f2b89124511bcf6c8bc104d257b20ff8c65c)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/22704069246
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.monarchmoneycommunity
+- python313Packages.monarchmoneycommunity.dist
+- python313Packages.typedmonarchmoney
+- python313Packages.typedmonarchmoney.dist
+- python314Packages.monarchmoneycommunity
+- python314Packages.monarchmoneycommunity.dist
+- python314Packages.typedmonarchmoney
+- python314Packages.typedmonarchmoney.dist
+- tests.home-assistant-component-tests.monarch_money
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.monarchmoneycommunity
+- python313Packages.monarchmoneycommunity.dist
+- python313Packages.typedmonarchmoney
+- python313Packages.typedmonarchmoney.dist
+- python314Packages.monarchmoneycommunity
+- python314Packages.monarchmoneycommunity.dist
+- python314Packages.typedmonarchmoney
+- python314Packages.typedmonarchmoney.dist
+- tests.home-assistant-component-tests.monarch_money
