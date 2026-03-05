@@ -1,48 +1,37 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teams/security-review: init and add as maintainer
-Date: Thu, 05 Mar 2026 14:24:50 +0000
-Message-ID: <496902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teams/security-review: init
+Date: Thu, 05 Mar 2026 14:24:51 +0000
+Message-ID: <496902.patch.c7c5c0b2cf3e@nixpkgs.nixlore.dev>
+In-Reply-To: <496902@nixpkgs.nixlore.dev>
+References: <496902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496902/commits/c7c5c0b2cf3ef2a670f635f81f093d6c7691202d
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the @NixOS/security-review team to the team list, and adds it as a maintainer to the list of packages we [determined to be important](https://github.com/NixOS/nixpkgs/issues/494349#issuecomment-4005099033).
+The Security Review team reviews changes to core packages for Nixpkgs
+security vulnerabilities.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See also: https://github.com/nixOS/nixpkgs/issues/494349
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496902
-base-commit: 4dd60c3da3e8f65cc395ab621fef58e045cb49cd
+ maintainers/team-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index bad67fd029fe..37503bf6abe6 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -719,6 +719,10 @@ with lib.maintainers;
+     enableFeatureFreezePing = true;
+   };
+ 
++  security-review = {
++    github = "security-review";
++  };
++
+   stdenv = {
+     enableFeatureFreezePing = true;
+     github = "stdenv";
