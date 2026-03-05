@@ -1,68 +1,29 @@
-From: "Alexander Foremny" <aforemny@posteo.de>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenvAdapters: add `overrideMkDerivationArgs`
-Date: Thu, 05 Mar 2026 11:36:35 +0000
-Message-ID: <496862.patch.3c4cf6301aef@nixpkgs.nixlore.dev>
-In-Reply-To: <496862@nixpkgs.nixlore.dev>
-References: <496862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.org-publish-rss: init at 0-unstable-2026-01-09
+Date: Thu, 05 Mar 2026 11:38:10 +0000
+Message-ID: <496860.rc2889444854@nixpkgs.nixlore.dev>
+In-Reply-To: <496860.patch.b1d35b36263f@nixpkgs.nixlore.dev>
+References: <496860@nixpkgs.nixlore.dev> <496860.patch.b1d35b36263f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496862/commits/3c4cf6301aefd74bfd79510b8e5c141af4f975c4
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496860#discussion_r2889444854
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to the use-case mentioned inside the function's
-documentation comment, I am motivated to add this function for two
-reasons:
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/org-publish-rss/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/org-publish-rss/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "92aa98cb41635f7dd577295223a64ae44b80c99d";
+> +    hash = "sha256-OPAyTLcYSKYqCcO6DP0yfoNYsIZzOwhZ0u9YcE4+TFU=";
+> +  };
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = with lib; {
+> +    description = " Automatically generate RSS feeds for org-publish projects";
 
-- My actual use-case is adding a guaranteed phase to every
-  `stdenv.mkDerivation` via a nixpkgs overlay. Exposing this generic
-  function allows me to do that, without having to replicate
-  `defaultMkDerivationFromStdenv`. This relieves that maintainence
-  burden for that overlay implementation, since that function has to be
-  kept in sync with `stdenv/generic`.
-
-- I see value in adding this generic function over a specialized
-  function. At first, I had a different implementation in mind, and
-  tried to make due with the specialized functions that were already
-  exposed. Having access to this generic function allowed me to
-  experiment, and settle on a better implementation.
-
-This commit is based off of @SomeoneSerge's PR [1].
-
-[1] https://github.com/NixOS/nixpkgs/pull/350350
-
-Co-authored-by: SomeoneSerge <else+aalto@someonex.net>
----
- pkgs/stdenv/adapters.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index d2efb4be73ef..9c3546237de6 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -215,6 +215,23 @@ rec {
-       mkDerivationFromStdenv = extendMkDerivationArgs old (_: extraAttrs);
-     });
- 
-+  /*
-+    Modify a stdenv so as to extend `mkDerivation`'s arguments.
-+    A stronger version of `addAttrsToDerivation`.
-+
-+    Example:
-+      requireCcache =
-+        overrideMkDerivationArgs
-+           (oldAttrs: {
-+             requiredSystemFeatures = oldAttrs.requiredSystemFeatures or [ ] ++ [ "ccache" ];
-+           });
-+  */
-+  overrideMkDerivationArgs =
-+    extension: stdenv:
-+    stdenv.override (old: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs old extension;
-+    });
-+
-   /*
-     Use the trace output to report all processed derivations with their
-     license name.
+```suggestion
+    description = "Automatically generate RSS feeds for org-publish projects";
+```
