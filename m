@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] freeipa: Add support for subUIDs and subGIDs (#492892)
-Date: Thu, 05 Mar 2026 16:24:52 +0000
-Message-ID: <496597.merged.1772727892@nixpkgs.nixlore.dev>
-In-Reply-To: <496597@nixpkgs.nixlore.dev>
-References: <496597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outlay: init at v1.0
+Date: Thu, 05 Mar 2026 16:28:52 +0000
+Message-ID: <496936.c4006305271@nixpkgs.nixlore.dev>
+In-Reply-To: <496936@nixpkgs.nixlore.dev>
+References: <496936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496597
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496936#issuecomment-4006305271
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 9df29625ee55dba0303194cec2681d8b47497bb4.
+The gitea fetcher doesn't work here unfortunately even with a custom domain, there is no archive where the fetcher expects it, so I used fetchzip
