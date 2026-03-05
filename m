@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "shgew" <shgew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rustc-wrapper: use explicit substitution instead of substituteAll
-Date: Thu, 05 Mar 2026 11:08:55 +0000
-Message-ID: <485294.c4004275554@nixpkgs.nixlore.dev>
-In-Reply-To: <485294@nixpkgs.nixlore.dev>
-References: <485294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] net-news-wire: 6.2 -> 7.0.5
+Date: Thu, 05 Mar 2026 12:43:22 +0000
+Message-ID: <485395.c4004796099@nixpkgs.nixlore.dev>
+In-Reply-To: <485395@nixpkgs.nixlore.dev>
+References: <485395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485294#issuecomment-4004275554
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#issuecomment-4004796099
+X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to content addressed Nix this was a quick rebuild since the hooks are the same after substitution.
+@niklaskorz thank you for the heads up! It just got released. I have updated the PR accordingly and removed the breaking changes note from nixpkgs release notes.
+
+cc: @DimitarNestorov
