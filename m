@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnote: 49.2 -> 50.1
-Date: Thu, 05 Mar 2026 18:55:26 +0000
-Message-ID: <496969.patch.8145d4011f68@nixpkgs.nixlore.dev>
-In-Reply-To: <496969@nixpkgs.nixlore.dev>
-References: <496969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-04
+Date: Thu, 05 Mar 2026 18:58:30 +0000
+Message-ID: <496925.r3898916841@nixpkgs.nixlore.dev>
+In-Reply-To: <496925@nixpkgs.nixlore.dev>
+References: <496925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496969/commits/8145d4011f68804baaad89a2fda335e6289243c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496925#pullrequestreview-3898916841
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gn/gnote/package.nix b/pkgs/by-name/gn/gnote/package.nix
-index 46148bfc4831..186d68a42163 100644
---- a/pkgs/by-name/gn/gnote/package.nix
-+++ b/pkgs/by-name/gn/gnote/package.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnote";
--  version = "49.2";
-+  version = "50.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnote/${lib.versions.major version}/gnote-${version}.tar.xz";
--    hash = "sha256-lC8CsXIFff4HbdBNDwNlLqafNjg3Lsbrn8p3CBYEp7U=";
-+    hash = "sha256-vtc0VUrPMXuSK3RiNprlLbzNzV9NInFMJnxeMFW9mLI=";
-   };
- 
-   buildInputs = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496925 --package linux_xanmod_latest --package linux_xanmod`
+Commit: `b73472d05369372e8d3e355638d2b418a1d3f283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
+- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
+- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
