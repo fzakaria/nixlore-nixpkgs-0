@@ -1,111 +1,103 @@
-From: "KiyoNetcat" <KiyoNetcat@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neochat: Only opens from a terminal
-Date: Mon, 09 Feb 2026 21:42:06 +0000
-Message-ID: <452789.c3874018056@nixpkgs.nixlore.dev>
-In-Reply-To: <452789@nixpkgs.nixlore.dev>
-References: <452789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.scalameta.metals: 1.55.0 -> 1.65.0
+Date: Thu, 05 Mar 2026 06:28:27 +0000
+Message-ID: <452775.c4002581843@nixpkgs.nixlore.dev>
+In-Reply-To: <452775@nixpkgs.nixlore.dev>
+References: <452775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452789#issuecomment-3874018056
-X-GitHub-Login: KiyoNetcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452775#issuecomment-4002581843
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, Neochat is crashing after it attempts to load into my account, no matter if I launch it from the terminal or the app launcher; this is what Neochat outputted when I attempted to run it:
-```
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.neochat'")
-quotient.jobs: Won't proceed with the abandoned request: "GET https://c/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://cr/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://cra/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craf/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: No valid HTTP headers from GET https://craf/.well-known/matrix/client
-quotient.jobs: "GetWellknownJob" status NetworkError: Host craf not found
-quotient.jobs: "GetWellknownJob": retry #1 in 2 s
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craft/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://crafti/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftin/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://crafting/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: No valid HTTP headers from GET https://crafting/.well-known/matrix/client
-quotient.jobs: "GetWellknownJob" status NetworkError: Host crafting not found
-quotient.jobs: "GetWellknownJob": retry #1 in 2 s
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingc/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingco/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcom/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: No valid HTTP headers from GET https://craftingcom/.well-known/matrix/client
-quotient.jobs: "GetWellknownJob" status NetworkError: Host craftingcom not found
-quotient.jobs: "GetWellknownJob": retry #1 in 2 s
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomr/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomra/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomrad/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomrade/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomrades/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomrades.n/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomrades.ne/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.jobs: "GetWellknownJob" stopped without ready network reply
-quotient.jobs: Won't proceed with the abandoned request: "GET https://craftingcomrades.net/.well-known/matrix/client"
-quotient.jobs: "GetWellknownJob" stopped with empty network reply
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-QHttpNetworkConnectionPrivate::_q_hostLookupFinished could not de-queue request, failed to report HostNotFoundError
-quotient.main: .well-known URL for "craftingcomrades.net" is "https://matrix.craftingcomrades.net"
-quotient.main: Keychain request: app "neochat" id "@kiyo:craftingcomrades.net-Pickle"
-quotient.e2ee: The pickling key loaded from "@kiyo:craftingcomrades.net-Pickle" has length 0 but the library expected 128
-quotient.e2ee: Could not setup E2EE for "@kiyo:craftingcomrades.net/J5r15o1Vjx"
-quotient.main: CS API versions: r0.0.1 r0.1.0 r0.2.0 r0.3.0 r0.4.0 r0.5.0 r0.6.0 r0.6.1 v1.1 v1.2 v1.3 v1.4 v1.5 v1.8 v1.11 v1.12 v1.13 v1.14
-quotient.main: Room versions: "11" is default, full list: QList("6"/"stable", "7"/"stable", "8"/"stable", "9"/"stable", "10"/"stable", "11"/"stable", "12"/"stable", "3"/"unstable", "4"/"unstable", "5"/"unstable")
-qrc:/qt/qml/org/kde/neochat/login/WelcomePage.qml:214: TypeError: Property 'closeDialog' of object WelcomePage_QMLTYPE_199(0x55ba0333e5a0) is not a function
-qrc:/qt/qml/org/kde/neochat/qml/Main.qml:234:9: QML RoomListPage: Created graphical object was not placed in the graphics scene.
-KCrash: Application '.neochat-wrapped' crashing... crashRecursionCounter = 2
-zsh: segmentation fault (core dumped)  neochat
-```
+Automatic update generated by [nixpkgs-update](https://github.com/nix-community/nixpkgs-update) tools. This update was made based on information from passthru.updateScript.
 
-EDIT: I'm also seeing this with the Flatpak version, which leads me to believe this might be an upstream issue...
+###### Updates performed
+- Ran passthru.UpdateScript
 
-EDIT 2: Deleted the Neochat entries in KDE Wallet, and now it works again; I guess something strange happened there which caused Neochat to crash???
+###### To inspect upstream changes
+
+###### Impact
+
+**Checks done**
+
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 1.64.0 with grep in /nix/store/h7crmyrvr4p5sw0n71bda93qfcj0ls6g-vscode-extension-scalameta-metals-1.64.0
+- found 1.64.0 in filename of file in /nix/store/h7crmyrvr4p5sw0n71bda93qfcj0ls6g-vscode-extension-scalameta-metals-1.64.0
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+2 total rebuild path(s)
+
+2 package rebuild(s)
+
+First fifty rebuilds by attrpath
+
+vscode-extensions.scalameta.metals
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from the cache**:
+```
+nix-store -r /nix/store/h7crmyrvr4p5sw0n71bda93qfcj0ls6g-vscode-extension-scalameta-metals-1.64.0 \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
+  --option trusted-public-keys '
+  nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The nixpkgs-update cache is only trusted for this store-path realization.)
+For the cached download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A vscode-extensions.scalameta.metals https://github.com/r-ryantm/nixpkgs/archive/706975252619ec36e7439bf88be6a299849d59b9.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/706975252619ec36e7439bf88be6a299849d59b9#vscode-extensions.scalameta.metals
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/h7crmyrvr4p5sw0n71bda93qfcj0ls6g-vscode-extension-scalameta-metals-1.64.0
+ls -la /nix/store/h7crmyrvr4p5sw0n71bda93qfcj0ls6g-vscode-extension-scalameta-metals-1.64.0/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
+Commit: `706975252619ec36e7439bf88be6a299849d59b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.scalameta.metals
+
+---
+
+###### Maintainer pings
+
+> [!TIP]
+> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
