@@ -1,15 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 8.0.0 -> 8.0.2
-Date: Thu, 05 Mar 2026 07:52:17 +0000
-Message-ID: <496756.merged.1772697137@nixpkgs.nixlore.dev>
-In-Reply-To: <496756@nixpkgs.nixlore.dev>
-References: <496756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.5.1 -> 1.4.5.2
+Date: Thu, 05 Mar 2026 07:53:20 +0000
+Message-ID: <496775.r3894579565@nixpkgs.nixlore.dev>
+In-Reply-To: <496775@nixpkgs.nixlore.dev>
+References: <496775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496756
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496775#pullrequestreview-3894579565
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63858ef0ccbcc63f396350b8fe514a1e70262798.
+Approved.
+
+LGTM
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
