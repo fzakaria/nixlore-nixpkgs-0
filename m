@@ -1,28 +1,190 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vencord: 1.14.2 -> 1.14.3
-Date: Thu, 05 Mar 2026 05:16:10 +0000
-Message-ID: <496749.c4002265735@nixpkgs.nixlore.dev>
-In-Reply-To: <496749@nixpkgs.nixlore.dev>
-References: <496749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.5.0 -> 1.5.2
+Date: Thu, 05 Mar 2026 05:23:25 +0000
+Message-ID: <496709.c4002298899@nixpkgs.nixlore.dev>
+In-Reply-To: <496709@nixpkgs.nixlore.dev>
+References: <496709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496749#issuecomment-4002265735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496709#issuecomment-4002298899
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 496709`
+Commit: [`36fd95301e5d9ec3cfed00af452798a45615ded1`](https://github.com/NixOS/nixpkgs/commit/36fd95301e5d9ec3cfed00af452798a45615ded1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36fd95301e5d9ec3cfed00af452798a45615ded1..pull/496709/head))
+Merge: [`de0e8429a098b38038ece5bf726908c609007edf`](https://github.com/NixOS/nixpkgs/commit/de0e8429a098b38038ece5bf726908c609007edf)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/22697656936
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- seagoat
+- seagoat.dist
+
+  :white_check_mark: 14 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- open-webui
+- open-webui.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+seagoat
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built seagoat-1.1.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/seagoat-1.1.0...OK
+Repacking wheel as ./seagoat-1.1.0-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for seagoat-1.1.0-py3-none-any.whl
+  - stop-words&lt;2019.0.0,&gt;=2018.7.23 not satisfied by version 2025.11.4</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- open-webui
+- open-webui.dist
+- seagoat
+- seagoat.dist
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+seagoat
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built seagoat-1.1.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/seagoat-1.1.0...OK
+Repacking wheel as ./seagoat-1.1.0-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for seagoat-1.1.0-py3-none-any.whl
+  - stop-words&lt;2019.0.0,&gt;=2018.7.23 not satisfied by version 2025.11.4</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 12 packages failed to build:
+
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- seagoat
+- seagoat.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- seagoat
+- seagoat.dist
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+seagoat
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built seagoat-1.1.0-py3-none-any.whl
+Finished creating a wheel...
+/nix/build/nix-3310-2498163175/source/dist /nix/build/nix-3310-2498163175/source
+Unpacking to: unpacked/seagoat-1.1.0...OK
+Repacking wheel as ./seagoat-1.1.0-py3-none-any.whl...OK
+/nix/build/nix-3310-2498163175/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for seagoat-1.1.0-py3-none-any.whl
+  - stop-words&lt;2019.0.0,&gt;=2018.7.23 not satisfied by version 2025.11.4</pre>
