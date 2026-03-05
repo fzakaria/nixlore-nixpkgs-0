@@ -1,61 +1,113 @@
-From: "ambiso" <ambiso@users.noreply.github.com>
+From: "Walavouchey" <Walavouchey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: fix virt-secret-init-encryption
-Date: Thu, 05 Mar 2026 10:14:56 +0000
-Message-ID: <496839.c4003952762@nixpkgs.nixlore.dev>
-In-Reply-To: <496839@nixpkgs.nixlore.dev>
-References: <496839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] osu-lazer{,-bin}: 2026.119.0 -> 2026.305.0
+Date: Thu, 05 Mar 2026 10:15:47 +0000
+Message-ID: <496840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496839#issuecomment-4003952762
-X-GitHub-Login: ambiso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496840
+X-GitHub-Login: Walavouchey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing this with 
+## Things done
 
-```nix
-{
-  inputs.nixpkgs.url = "github:ryand56/nixpkgs/fix/libvirt/vsie";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  outputs =
-    { self, nixpkgs, ... }:
-    {
-      vm = self.nixosConfigurations.vm.config.system.build.vm;
-      nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          {
-            virtualisation.libvirtd.enable = true;
-            users.users.root.password = "";
-            system.stateVersion = "25.05";
-          }
-        ];
-      };
-    };
-}
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[compare upstream changes on GitHub](https://github.com/ppy/osu/compare/2026.119.0-lazer...2026.305.0-lazer)
+
+the diffs were generated using [nixpkgs-update](https://github.com/nix-community/nixpkgs-update)
+
+relevant check output (click to expand)
+```
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 2026.305.0 with grep in /nix/store/id92mc2wjbx8vn8lhlh7xzbyw00gxis1-osu-lazer-bin-2026.305.0
+- found 2026.305.0 in filename of file in /nix/store/id92mc2wjbx8vn8lhlh7xzbyw00gxis1-osu-lazer-bin-2026.305.0
+
+[...]
+
+Nixpkgs review skipped
+
+[...]
+
+- found 2026.305.0 with grep in /nix/store/j53irn96iw9f49i6x6s2wx028rgzss6q-osu-lazer-2026.305.0
+- found 2026.305.0 in filename of file in /nix/store/j53irn96iw9f49i6x6s2wx028rgzss6q-osu-lazer-2026.305.0
+```
+**Instructions to test osu-lazer** (click to expand)
+build the derivation with:
+```
+nix-build -A osu-lazer https://github.com/Walavouchey/nixpkgs/archive/1795b6306e5bcf7b4b876e76d90e5e857f7db608.tar.gz
+```
+or
+```
+nix build github:Walavouchey/nixpkgs/1795b6306e5bcf7b4b876e76d90e5e857f7db608#osu-lazer
+```
+if it complains about unfree software, set `export NIXPKGS_ALLOW_UNFREE=1` and add `--impure` to the above command
+
+you can then run it either from the symlink:
+```
+./result/bin/osu!
+```
+or from the store path:
+```
+/nix/store/j53irn96iw9f49i6x6s2wx028rgzss6q-osu-lazer-2026.305.0/bin/osu!
+```
+**Instructions to test osu-lazer-bin** (click to expand)
+build the derivation with:
+```
+nix-build -A osu-lazer-bin https://github.com/Walavouchey/nixpkgs/archive/a1e7c760fb4332577e76909448966c116f7b9ade.tar.gz
+```
+or:
+```
+nix build github:Walavouchey/nixpkgs/a1e7c760fb4332577e76909448966c116f7b9ade#osu-lazer-bin
+```
+if it complains about unfree software, set `export NIXPKGS_ALLOW_UNFREE=1` and add `--impure` to the above command
+
+you can then run it either from the symlink:
+```
+./result/bin/osu!
+```
+or from the store path:
+```
+/nix/store/id92mc2wjbx8vn8lhlh7xzbyw00gxis1-osu-lazer-bin-2026.305.0/bin/osu!
+```
+cc maintainers @gepbird @thiagokokada @Guanran928 @stepbrobd
+
+nixpkgs-review:
+```
+--------- Report for 'x86_64-linux' ---------
+2 packages built:
+osu-lazer osu-lazer-bin
 ```
 
-and then `nix build .#vm && ./result/bin/run-nixos-vm` I get:
-
-```
-[root@nixos:~]# systemctl status virt-secret-init-encryption.service --no-pager
-× virt-secret-init-encryption.service
-     Loaded: loaded (/etc/systemd/system/virt-secret-init-encryption.service; linked; preset: ignored)
-     Active: failed (Result: exit-code) since Thu 2026-03-05 10:14:23 UTC; 2min 43s ago
- Invocation: 44e8cca779b440c19cca57233b204473
-    Process: 633 ExecStart=/nix/store/2hjsch59amjs3nbgh7ahcfzm2bfwl8zi-bash-5.3p9/bin/bash -c umask 0077 && (dd if=/dev/random status=none bs=32 count=1 | systemd-creds encrypt --name=secrets-encryption-key - /var/lib/libvirt/secrets/secrets-encryption-key) (code=exited, status=1/FAILURE)
-   Main PID: 633 (code=exited, status=1/FAILURE)
-         IP: 0B in, 0B out
-         IO: 8K read, 0B written
-   Mem peak: 2.5M
-        CPU: 15ms
-
-Mar 05 10:14:23 nixos systemd[1]: Starting virt-secret-init-encryption.service...
-Mar 05 10:14:23 nixos bash[647]: /nix/store/2hjsch59amjs3nbgh7ahcfzm2bfwl8zi-bash-5.3p9/bin/bash: line 1: dd: command not found
-Mar 05 10:14:23 nixos systemd-creds[648]: Credential secret file '/var/lib/systemd/credential.secret' is not located on encrypted media, using anyway.
-Mar 05 10:14:23 nixos systemd-creds[648]: Failed to write result: No such file or directory
-Mar 05 10:14:23 nixos systemd[1]: virt-secret-init-encryption.service: Main process exited, code=exited, status=1/FAILURE
-Mar 05 10:14:23 nixos systemd[1]: virt-secret-init-encryption.service: Failed with result 'exit-code'.
-Mar 05 10:14:23 nixos systemd[1]: Failed to start virt-secret-init-encryption.service.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496840
+base-commit: 289c8a834fbf87af1f01cb78f479537ef5219a0b
