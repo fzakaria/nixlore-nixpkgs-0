@@ -1,51 +1,28 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.43.2 -> 0.47.0
-Date: Thu, 05 Mar 2026 03:59:53 +0000
-Message-ID: <496766.c4001973034@nixpkgs.nixlore.dev>
-In-Reply-To: <496766@nixpkgs.nixlore.dev>
-References: <496766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timoni: 0.25.2 -> 0.26.0
+Date: Thu, 05 Mar 2026 04:01:29 +0000
+Message-ID: <496614.c4001978262@nixpkgs.nixlore.dev>
+In-Reply-To: <496614@nixpkgs.nixlore.dev>
+References: <496614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496766#issuecomment-4001973034
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496614#issuecomment-4001978262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@janvotava wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: janvotava is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: janvotava is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 496766`
-Commit: [`9f2214d7a0635f099c47bc8c93741685c7f47f05`](https://github.com/NixOS/nixpkgs/commit/9f2214d7a0635f099c47bc8c93741685c7f47f05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f2214d7a0635f099c47bc8c93741685c7f47f05..pull/496766/head))
-Merge: [`97974273e70e507bd0a83dab6f0c341b4d6a782c`](https://github.com/NixOS/nixpkgs/commit/97974273e70e507bd0a83dab6f0c341b4d6a782c)
-
-Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/22700816081
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- crush
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- crush
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- crush
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- crush
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
