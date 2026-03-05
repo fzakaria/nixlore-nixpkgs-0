@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ory: `ory version` does not return appropriate build data about binary
-Date: Thu, 05 Mar 2026 03:39:30 +0000
-Message-ID: <495374.closed.1772681970@nixpkgs.nixlore.dev>
-In-Reply-To: <495374@nixpkgs.nixlore.dev>
-References: <495374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.paddlepaddle: update dependencies
+Date: Thu, 05 Mar 2026 06:11:33 +0000
+Message-ID: <495096.merged.1772691093@nixpkgs.nixlore.dev>
+In-Reply-To: <495096@nixpkgs.nixlore.dev>
+References: <495096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495374
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495096
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as db56b6f7cb724461341bb21cde4497dfb14b9088.
