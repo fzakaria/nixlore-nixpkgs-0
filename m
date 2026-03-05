@@ -1,27 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Thu, 05 Mar 2026 08:40:26 +0000
-Message-ID: <490985.rc2888528457@nixpkgs.nixlore.dev>
-In-Reply-To: <490985.rc2859098447@nixpkgs.nixlore.dev>
-References: <490985@nixpkgs.nixlore.dev> <490985.rc2859098447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.steampy: init at 1.2.1
+Date: Thu, 05 Mar 2026 08:56:59 +0000
+Message-ID: <490823.c4003426344@nixpkgs.nixlore.dev>
+In-Reply-To: <490823@nixpkgs.nixlore.dev>
+References: <490823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2888528457
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490823#issuecomment-4003426344
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-> @@ -217,21 +214,23 @@ in
-> [...]
-> +            mode = "0770";
-> +          };
-> +          "${cfg.dataDir}/config".d = {
-> +            user = "pangolin";
-> +            group = "fossorial";
-> +            mode = "0770";
-> +          };
-> +          "${cfg.dataDir}/config/letsencrypt".d = {
-
-this can be removed too then
+Thanks, should be fine now.
