@@ -1,27 +1,15 @@
-From: "NullString1" <NullString1@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Init p-stream-desktop at 1.2.3
-Date: Thu, 05 Mar 2026 09:08:59 +0000
-Message-ID: <495539.rc2888667949@nixpkgs.nixlore.dev>
-In-Reply-To: <495539.rc2872290408@nixpkgs.nixlore.dev>
-References: <495539@nixpkgs.nixlore.dev> <495539.rc2872290408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: init at 0.11.0
+Date: Thu, 05 Mar 2026 09:12:47 +0000
+Message-ID: <495431.merged.1772701967@nixpkgs.nixlore.dev>
+In-Reply-To: <495431@nixpkgs.nixlore.dev>
+References: <495431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495539#discussion_r2888667949
-X-GitHub-Login: NullString1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495431
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/p-/p-stream-desktop/package.nix b/pkgs/by-name/p-/p-stream-desktop/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "p-stream-desktop";
-> +  version = "1.2.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "p-stream";
-> +    repo = "p-stream-desktop";
-> +    rev = "${finalAttrs.version}";
-
-Not sure why it disappeared but I've set it back to tag
+Merged into master as a6bbd7c18d5615e28e0eb62f94b26cfe1bf1c85b.
