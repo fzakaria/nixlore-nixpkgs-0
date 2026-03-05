@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cm-unicode: fix install phase
-Date: Thu, 05 Mar 2026 13:35:19 +0000
-Message-ID: <496829.c4005102508@nixpkgs.nixlore.dev>
-In-Reply-To: <496829@nixpkgs.nixlore.dev>
-References: <496829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: init at 0.1.7
+Date: Thu, 05 Mar 2026 13:35:32 +0000
+Message-ID: <496721.r3896524256@nixpkgs.nixlore.dev>
+In-Reply-To: <496721@nixpkgs.nixlore.dev>
+References: <496721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496829#issuecomment-4005102508
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496721#pullrequestreview-3896524256
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`InstallPhase` got flagged as a potential environment variable that was not in `env`, lucky find :)
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
