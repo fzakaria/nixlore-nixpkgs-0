@@ -1,16 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/shadow: use su from sudo-rs when enabled
-Date: Thu, 05 Mar 2026 08:17:17 +0000
-Message-ID: <495216.c4003200661@nixpkgs.nixlore.dev>
-In-Reply-To: <495216@nixpkgs.nixlore.dev>
-References: <495216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluvio: init at 0.18.1
+Date: Thu, 05 Mar 2026 09:00:10 +0000
+Message-ID: <495549.r3894957622@nixpkgs.nixlore.dev>
+In-Reply-To: <495549@nixpkgs.nixlore.dev>
+References: <495549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495216#issuecomment-4003200661
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495549#pullrequestreview-3894957622
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa did you test this on your system and it works?
-It definitely doesn't work for me, but I haven't had the time yet to investigate further.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
