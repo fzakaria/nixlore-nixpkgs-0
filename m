@@ -1,56 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] Revert "python3Packages.aiodukeenergy: 0.3.0 -> 1.0.0"
-Date: Thu, 05 Mar 2026 06:58:56 +0000
-Message-ID: <496802.patch.0d9bef03dd6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] Revert "python3Packages.energyzero: 4.0.1 -> 5.0.0"
+Date: Thu, 05 Mar 2026 06:58:57 +0000
+Message-ID: <496802.patch.e9471178eaaf@nixpkgs.nixlore.dev>
 In-Reply-To: <496802@nixpkgs.nixlore.dev>
 References: <496802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802/commits/0d9bef03dd6da352091e330989c046258f593ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802/commits/e9471178eaaf060a181a3588247b711a94659c05
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f26066c6ef9ea728c8637c1577d28558b72cc6ee because it
-broke home-assistant.tests.components.duke_energy.
+This reverts commit f83a8e85b4f5d0e978fdf9c9c55e08bbf42c0703 because it
+broke home-assistant.tests.components.energyzero.
 ---
- pkgs/development/python-modules/aiodukeenergy/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/energyzero/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiodukeenergy/default.nix b/pkgs/development/python-modules/aiodukeenergy/default.nix
-index 54878fc31c9f..52dbd8296db7 100644
---- a/pkgs/development/python-modules/aiodukeenergy/default.nix
-+++ b/pkgs/development/python-modules/aiodukeenergy/default.nix
-@@ -5,7 +5,6 @@
-   fetchFromGitHub,
-   lib,
-   poetry-core,
--  pyjwt,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-@@ -14,21 +13,20 @@
+diff --git a/pkgs/development/python-modules/energyzero/default.nix b/pkgs/development/python-modules/energyzero/default.nix
+index dee80614ff94..94a3fe441a1b 100644
+--- a/pkgs/development/python-modules/energyzero/default.nix
++++ b/pkgs/development/python-modules/energyzero/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "aiodukeenergy";
--  version = "1.0.0";
-+  version = "0.3.0";
+   pname = "energyzero";
+-  version = "5.0.0";
++  version = "4.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "hunterjm";
-     repo = "aiodukeenergy";
+     owner = "klaasnicolaas";
+     repo = "python-energyzero";
      tag = "v${version}";
--    hash = "sha256-tHtuQFOw9CPqWJ6QzdqcN3W8uzjgZFh5z8DqAc+5jLo=";
-+    hash = "sha256-BYDC2j2s6gg8/owTDdijqmReUSqDYWqHXf8BUzYn+sI=";
+-    hash = "sha256-gX8clg0xqIhk8/RYV6P5exnzXPLmYLGUX65Y0Nwt2F8=";
++    hash = "sha256-Tisng08X/jyNtT27qy1hH6qM6Nqho/X8bg1tFg1oIx8=";
    };
  
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-     aiohttp
--    pyjwt
-     yarl
-   ];
- 
+   postPatch = ''
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module for getting the dynamic prices from EnergyZero";
+     homepage = "https://github.com/klaasnicolaas/python-energyzero";
+-    changelog = "https://github.com/klaasnicolaas/python-energyzero/releases/tag/${src.tag}";
++    changelog = "https://github.com/klaasnicolaas/python-energyzero/releases/tag/v${version}";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fab ];
+   };
