@@ -1,28 +1,51 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.mkPackageVariants: init; openssl: migrate to mkPackageVariants
-Date: Thu, 05 Mar 2026 13:53:32 +0000
-Message-ID: <496617.rc2890133921@nixpkgs.nixlore.dev>
-In-Reply-To: <496617.rc2886788641@nixpkgs.nixlore.dev>
-References: <496617@nixpkgs.nixlore.dev> <496617.rc2886788641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.16 -> 2.16.20
+Date: Thu, 05 Mar 2026 13:54:08 +0000
+Message-ID: <496853.c4005221151@nixpkgs.nixlore.dev>
+In-Reply-To: <496853@nixpkgs.nixlore.dev>
+References: <496853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496617#discussion_r2890133921
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496853#issuecomment-4005221151
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -1047,4 +1047,248 @@ rec {
-> [...]
-> +        pkg.overrideAttrs (o: {
-> +          passthru =
-> +            o.passthru or { }
-> +            // mkVariantPassthru variantArgs
-> +            // {
-> +              inherit variantArgs;
-> +            };
-> +        });
+## `nixpkgs-review` result
 
-While writing down the new version of my [RFC 197](https://github.com/NixOS/rfcs/pull/197) I thought we could maybe make all versioned packages package sets like we currently do for nix with `nixVersions`.
-If we do that it would be consistent to also have versioned package sets be in a package-set-set like currently for `ocamlPackages` with `ocaml-ng` and `lixPackages` with `lixPackageSets`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496853`
+Commit: [`ff91a789ea9f2b4f3cd857bef0320d7f2d3ccd9b`](https://github.com/NixOS/nixpkgs/commit/ff91a789ea9f2b4f3cd857bef0320d7f2d3ccd9b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff91a789ea9f2b4f3cd857bef0320d7f2d3ccd9b..pull/496853/head))
+Merge: [`4ae0738ed10aa2a76ecd7d473024499225d2747e`](https://github.com/NixOS/nixpkgs/commit/4ae0738ed10aa2a76ecd7d473024499225d2747e)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/22720719181
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
