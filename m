@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: 2.11.0 -> 2.12.0
-Date: Thu, 05 Mar 2026 15:06:47 +0000
-Message-ID: <490768.c4005736638@nixpkgs.nixlore.dev>
-In-Reply-To: <490768@nixpkgs.nixlore.dev>
-References: <490768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.steampy: init at 1.2.1
+Date: Thu, 05 Mar 2026 18:25:01 +0000
+Message-ID: <490823.rc2891530246@nixpkgs.nixlore.dev>
+In-Reply-To: <490823.patch.53d447b93071@nixpkgs.nixlore.dev>
+References: <490823@nixpkgs.nixlore.dev> <490823.patch.53d447b93071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490768#issuecomment-4005736638
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490823#discussion_r2891530246
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/steampy/default.nix b/pkgs/development/python-modules/steampy/default.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2838
+```suggestion
+```
+This can go
