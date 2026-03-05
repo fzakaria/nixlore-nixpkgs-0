@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] showmethekey: 1.19.0 -> 1.21.0
-Date: Thu, 05 Mar 2026 16:17:56 +0000
-Message-ID: <496935.patch.85af025d03cb@nixpkgs.nixlore.dev>
-In-Reply-To: <496935@nixpkgs.nixlore.dev>
-References: <496935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.4.22 -> 6.5.9
+Date: Thu, 05 Mar 2026 16:18:23 +0000
+Message-ID: <496916.c4006226700@nixpkgs.nixlore.dev>
+In-Reply-To: <496916@nixpkgs.nixlore.dev>
+References: <496916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496935/commits/85af025d03cb0de1f7d438d2bc679e8db95ce7b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496916#issuecomment-4006226700
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/showmethekey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sh/showmethekey/package.nix b/pkgs/by-name/sh/showmethekey/package.nix
-index 22d1a9bafc11..9b59ac29a67f 100644
---- a/pkgs/by-name/sh/showmethekey/package.nix
-+++ b/pkgs/by-name/sh/showmethekey/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "showmethekey";
--  version = "1.19.0";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlynxZhou";
-     repo = "showmethekey";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jQRckUqLe9sshi3SJqpFwSsy5H0Gp17kkcCdslwg6cM=";
-+    hash = "sha256-YcRlcfkdSF3z+5raIECdJsnxYP0ij8P2aHAODrblzP4=";
-   };
- 
-   nativeBuildInputs = [
+Actually come to think of it, @diogotcorreia why not have `php ? php85` in the inputs then just use `php` everywhere instead of using `let ... in`? That way it becomes trivially overridable for everyone.
