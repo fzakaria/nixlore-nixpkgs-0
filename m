@@ -1,15 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.13.0 -> 0.13.1
-Date: Thu, 05 Mar 2026 09:31:30 +0000
-Message-ID: <496823.c4003665550@nixpkgs.nixlore.dev>
-In-Reply-To: <496823@nixpkgs.nixlore.dev>
-References: <496823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kontainer: 1.3.0 -> 1.4.1
+Date: Thu, 05 Mar 2026 09:31:50 +0000
+Message-ID: <496815.merged.1772703110@nixpkgs.nixlore.dev>
+In-Reply-To: <496815@nixpkgs.nixlore.dev>
+References: <496815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496823#issuecomment-4003665550
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 682ec599ef6b9808cfbb7a6ccd6c3637a0659390.
