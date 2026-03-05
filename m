@@ -1,38 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 145.0.7632.116-1 -> 145.0.7632.159-1
-Date: Thu, 05 Mar 2026 02:49:18 +0000
-Message-ID: <496730.r3893286396@nixpkgs.nixlore.dev>
-In-Reply-To: <496730@nixpkgs.nixlore.dev>
-References: <496730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: 0.23 -> 0.24
+Date: Thu, 05 Mar 2026 02:51:15 +0000
+Message-ID: <496753.c4001752595@nixpkgs.nixlore.dev>
+In-Reply-To: <496753@nixpkgs.nixlore.dev>
+References: <496753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496730#pullrequestreview-3893286396
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496753#issuecomment-4001752595
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/1py7v0ny1q9j9qbh7x1h4r8bk8ac957y-vm-test-run-chromium-ungoogled
-~~~
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 496730`
-Commit: `59231173aca39869163068f3fa3831efc8342d4d`
+Command: `nixpkgs-review pr 496753`
+Commit: `b6756a77833cb0030be0e40c327cf5ca680e1e09`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python314Packages.llm-anthropic
+- python314Packages.llm-anthropic.dist
