@@ -1,28 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 8.0.2 -> 8.0.3
-Date: Thu, 05 Mar 2026 14:40:39 +0000
-Message-ID: <496879.c4005545936@nixpkgs.nixlore.dev>
-In-Reply-To: <496879@nixpkgs.nixlore.dev>
-References: <496879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Bulk replace `http://` with `https://`
+Date: Thu, 05 Mar 2026 14:40:46 +0000
+Message-ID: <496560.c4005546707@nixpkgs.nixlore.dev>
+In-Reply-To: <496560@nixpkgs.nixlore.dev>
+References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496879#issuecomment-4005545936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560#issuecomment-4005546707
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mynacol wants to merge this PR.
+I'm going to verify these commits using a second mechanism (replacing the sha256 hashes with blanks, and making sure it still downloads), just as a double-check of the `--rebuild` method.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Mynacol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Mynacol is a maintainer of all touched packages.
+Here's the script I'm using to verify (it's finding false positives, apparently the `--rebuild` method is not as reliable as I thought)
+```bash
+#! /usr/bin/env bash
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+set -e
+
+trap exit SIGINT
+
+while read -r line; do
+    attrPath=$(echo "$line" | jq -r '.attrPath | join(".")')
+    position=$(echo "$line" | jq -r .extraValue.position)
+    position=${position%:*}
+    position=${position#/nix/store/*-source/}
+    echo >&2
+    echo "PROCESSING $attrPath in $position" >&2
+    parent=$(dirname "$position")
+    if ! grep -qr "url = \"https" "$parent"; then
+        continue
+    fi
+    for f in $(find "$parent" -type f); do
+        sed -i 's/sha256 = ".*"/sha256 = ""/g' "$f"
+        sed -i 's/hash = ".*"/hash = ""/g' "$f"
+    done
+    if ! git diff --exit-code >&2; then
+        if ! nix build .#${attrPath}.src |& grep -q "mismatch"; then
+            echo "${attrPath}"
+        fi
+        git stash > /dev/null
+    fi
+done < only-http.txt
+
+```
