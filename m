@@ -1,15 +1,18 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atproto-goat: add isabelroses as maintainer
-Date: Thu, 05 Mar 2026 15:54:27 +0000
-Message-ID: <496920.merged.1772726067@nixpkgs.nixlore.dev>
-In-Reply-To: <496920@nixpkgs.nixlore.dev>
-References: <496920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-04
+Date: Thu, 05 Mar 2026 15:54:31 +0000
+Message-ID: <496925.r3897709438@nixpkgs.nixlore.dev>
+In-Reply-To: <496925@nixpkgs.nixlore.dev>
+References: <496925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496920
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496925#pullrequestreview-3897709438
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5b734af7bc6fa0cad227c2e58a80443e7f5bd4e.
+The PR's base branch is set to `release-25.11`, and this PR causes 722 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
+If it does not cause a mass rebuild, this message can be ignored.
