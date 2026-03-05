@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shellhazard" <shellhazard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos-lsp: 0.1.47 -> 0.1.50
-Date: Thu, 05 Mar 2026 03:37:36 +0000
-Message-ID: <496768.patch.7cec1fa334e3@nixpkgs.nixlore.dev>
-In-Reply-To: <496768@nixpkgs.nixlore.dev>
-References: <496768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/rmfakecloud: add dataDir option
+Date: Thu, 05 Mar 2026 03:43:42 +0000
+Message-ID: <496769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496768/commits/7cec1fa334e34cc9aa18f9257dbbb655aff3cbb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496769
+X-GitHub-Login: shellhazard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typos-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This adds a module option to specify a custom data directory. Internally, this is handled using bind mounts. Prior art: #410531.
 
-diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
-index f07e21a34339..09de04d2881a 100644
---- a/pkgs/by-name/ty/typos-lsp/package.nix
-+++ b/pkgs/by-name/ty/typos-lsp/package.nix
-@@ -7,16 +7,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "typos-lsp";
-   # Please update the corresponding VSCode extension too.
-   # See pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
--  version = "0.1.47";
-+  version = "0.1.50";
- 
-   src = fetchFromGitHub {
-     owner = "tekumara";
-     repo = "typos-lsp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Sv11I2HdPwgxA1SV1/bo9MS2aanzqjtm4KtnMl6iiqU=";
-+    hash = "sha256-DInO8+VrphHZjlP7oegJKJG05dIFxsmcJKqU2hG4zT0=";
-   };
- 
--  cargoHash = "sha256-qgpM5z5VF1fvaZKmJJZXTHOFMuz82a6UtnkKhgYUh3M=";
-+  cargoHash = "sha256-zgbmPuvoAsvCdq49mT3YTNpeh91n0YLluwKEKJk9UaQ=";
- 
-   # fix for compilation on aarch64
-   # see https://github.com/NixOS/nixpkgs/issues/145726
+While the existing example suggests specifying `extraSettings."DATADIR"`, in practice this doesn't work as the service runs under `DynamicUser` and will be rendered nonfunctional if you do, so we can be fairly sure that nobody's using it.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496769
+base-commit: 5e5d744401b775307c11bcb4f37fe163b7a813d2
