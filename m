@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-cli: 2026.1.0 -> 2026.2.0
-Date: Thu, 05 Mar 2026 21:10:19 +0000
-Message-ID: <496989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-cli: 2026.1.0 -> 2026.2.0
+Date: Thu, 05 Mar 2026 21:10:20 +0000
+Message-ID: <496989.patch.ea9c5bf9d873@nixpkgs.nixlore.dev>
+In-Reply-To: <496989@nixpkgs.nixlore.dev>
+References: <496989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496989/commits/ea9c5bf9d873477512020a76d6effa0a9384a87b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,107 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bitwarden/clients/compare/cli-v2026.1.0...cli-v2026.2.0
 
 Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2026.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496989
-base-commit: 4cd68a879fc784eec6680ef2d1e91693d75a721d
+ .../bi/bitwarden-cli/fix-lockfile.patch       | 56 -------------------
+ pkgs/by-name/bi/bitwarden-cli/package.nix     | 11 +---
+ 2 files changed, 3 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/by-name/bi/bitwarden-cli/fix-lockfile.patch
+
+diff --git a/pkgs/by-name/bi/bitwarden-cli/fix-lockfile.patch b/pkgs/by-name/bi/bitwarden-cli/fix-lockfile.patch
+deleted file mode 100644
+index 5acd9a8072a3..000000000000
+--- a/pkgs/by-name/bi/bitwarden-cli/fix-lockfile.patch
++++ /dev/null
+@@ -1,56 +0,0 @@
+-diff --git a/package-lock.json b/package-lock.json
+-index 32d5abebb913..fea866c148c9 100644
+---- a/package-lock.json
+-+++ b/package-lock.json
+-@@ -231,51 +231,6 @@
+-         "bw": "build/bw.js"
+-       }
+-     },
+--    "apps/cli/node_modules/define-lazy-prop": {
+--      "version": "2.0.0",
+--      "license": "MIT",
+--      "engines": {
+--        "node": ">=8"
+--      }
+--    },
+--    "apps/cli/node_modules/is-docker": {
+--      "version": "2.2.1",
+--      "license": "MIT",
+--      "bin": {
+--        "is-docker": "cli.js"
+--      },
+--      "engines": {
+--        "node": ">=8"
+--      },
+--      "funding": {
+--        "url": "https://github.com/sponsors/sindresorhus"
+--      }
+--    },
+--    "apps/cli/node_modules/is-wsl": {
+--      "version": "2.2.0",
+--      "license": "MIT",
+--      "dependencies": {
+--        "is-docker": "^2.0.0"
+--      },
+--      "engines": {
+--        "node": ">=8"
+--      }
+--    },
+--    "apps/cli/node_modules/open": {
+--      "version": "8.4.2",
+--      "license": "MIT",
+--      "dependencies": {
+--        "define-lazy-prop": "^2.0.0",
+--        "is-docker": "^2.1.1",
+--        "is-wsl": "^2.2.0"
+--      },
+--      "engines": {
+--        "node": ">=12"
+--      },
+--      "funding": {
+--        "url": "https://github.com/sponsors/sindresorhus"
+--      }
+--    },
+-     "apps/desktop": {
+-       "name": "@bitwarden/desktop",
+-       "version": "2025.12.1",
+diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+index ab80c47171d9..3551c76265cd 100644
+--- a/pkgs/by-name/bi/bitwarden-cli/package.nix
++++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
+@@ -14,20 +14,15 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "bitwarden-cli";
+-  version = "2026.1.0";
++  version = "2026.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     tag = "cli-v${finalAttrs.version}";
+-    hash = "sha256-Z6YMAzn1J5n27qqx3PsaMmD9uIK7FTEl1/tEzePD+6Y=";
++    hash = "sha256-BiL9ugimdDKIzIoehGqdBfJkTOjbOMl8XV+0g/aGS/k=";
+   };
+ 
+-  patches = [
+-    # https://github.com/bitwarden/clients/pull/18308
+-    ./fix-lockfile.patch
+-  ];
+-
+   postPatch = ''
+     # remove code under unfree license
+     rm -r bitwarden_license
+@@ -35,7 +30,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   nodejs = nodejs_22;
+ 
+-  npmDepsHash = "sha256-lXESe2FwwJIiFVFI5adAgJLhMsK2DTc8V8jELMr5E84=";
++  npmDepsHash = "sha256-S34Lxr9dH9wjBmpDYA530z2/HiY4D4b/3rswWDqsrFU=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     perl
