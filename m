@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "crueter" <crueter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Security review team
-Date: Thu, 05 Mar 2026 18:58:33 +0000
-Message-ID: <494349.c4007036874@nixpkgs.nixlore.dev>
-In-Reply-To: <494349@nixpkgs.nixlore.dev>
-References: <494349@nixpkgs.nixlore.dev>
+Subject: Re: eden: ui theming does not work
+Date: Thu, 05 Mar 2026 20:44:37 +0000
+Message-ID: <494154.c4007671026@nixpkgs.nixlore.dev>
+In-Reply-To: <494154@nixpkgs.nixlore.dev>
+References: <494154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494349#issuecomment-4007036874
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494154#issuecomment-4007671026
+X-GitHub-Login: crueter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The focus is on review, rather than on merge. With security-sensitive package PRs, having timely merge with appropriate review is critical. 
+> It appears that eden conditionally builds theming support depending on whether the required libraries are present at build time
 
-I think there is an important distinction: all changes create risks, many changes fix _some_ defects, relatively few changes are urgent fixes to critical problems. 
-
-I expect that sometimes, but not too often, a security review will end with the conclusion «this is a fix that we need merged yesterday» and the corresponding action. But it is good that it is treated as an emergency exception, the default being to review for security concerns, but to give other maintainers a chance to think about maintainability implications / breaking changes, if it is not urgent.
+This *definitely* isn't the case... you just need some theming plugin installed at runtime.
