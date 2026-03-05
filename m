@@ -1,15 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.23.13 -> 0.23.14
-Date: Thu, 05 Mar 2026 14:36:24 +0000
-Message-ID: <496899.merged.1772721384@nixpkgs.nixlore.dev>
-In-Reply-To: <496899@nixpkgs.nixlore.dev>
-References: <496899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] freetube: 0.23.13 -> 0.23.14
+Date: Thu, 05 Mar 2026 14:37:01 +0000
+Message-ID: <496906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496899
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edd93c2f8cc348813b9802e4042e572544e980ca.
+Bot-based backport to `release-25.11`, triggered by a label in #496899.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496906
+base-commit: 445a0bfa0e450fc1eeba9c9d3e72910275b601f8
