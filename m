@@ -1,15 +1,28 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bulk replace `http://` with `https://`
-Date: Thu, 05 Mar 2026 19:29:26 +0000
-Message-ID: <496560.c4007228748@nixpkgs.nixlore.dev>
-In-Reply-To: <496560@nixpkgs.nixlore.dev>
-References: <496560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waves: 0.1.41 -> 0.1.42
+Date: Thu, 05 Mar 2026 19:33:06 +0000
+Message-ID: <496973.c4007253493@nixpkgs.nixlore.dev>
+In-Reply-To: <496973@nixpkgs.nixlore.dev>
+References: <496973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560#issuecomment-4007228748
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496973#issuecomment-4007253493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also found out why my `--rebuild` method wasn't working all the time for identifying broken links: `fetchurl` will as a last resort try `tarballs.nixos.org`.
+@llehouerou wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: llehouerou is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: llehouerou is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
