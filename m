@@ -1,49 +1,56 @@
-From: "raphaelweis" <raphaelweis@users.noreply.github.com>
+From: =?utf-8?q?Rapha=C3=ABl_Weis?= <raphael.weis.g@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.diffs-nvim: init at 0.3.0-unstable-2026-03-05
-Date: Thu, 05 Mar 2026 10:40:33 +0000
-Message-ID: <496846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.diffs-nvim: init at 0.3.0-unstable-2026-03-05
+Date: Thu, 05 Mar 2026 10:40:34 +0000
+Message-ID: <496846.patch.730cb058d5ec@nixpkgs.nixlore.dev>
+In-Reply-To: <496846@nixpkgs.nixlore.dev>
+References: <496846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496846/commits/730cb058d5eceb9deba8e44a831cfec4d6137a64
 X-GitHub-Login: raphaelweis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [barretruth/diffs.nvim](https://github.com/barrettruth/diffs.nvim) with `vim-plugins-updater`.
-`diffs.nvim` is a plugin that providers treesitter syntax highlighting for diffs in neovim.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/barrettruth/diffs.nvim
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496846
-base-commit: 289c8a834fbf87af1f01cb78f479537ef5219a0b
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 83a5c9873f4e..aea54c3e4205 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4666,6 +4666,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  diffs-nvim = buildVimPlugin {
++    pname = "diffs.nvim";
++    version = "0.3.0-unstable-2026-03-05";
++    src = fetchFromGitHub {
++      owner = "barrettruth";
++      repo = "diffs.nvim";
++      rev = "7a3c4ea01e2ad53c6b54136bc19b7f0ad977da7d";
++      hash = "sha256-rsgboDQ7s9pIc+pDOJgwTA6c950CDY7gLsyn5oycsGI=";
++    };
++    meta.homepage = "https://github.com/barrettruth/diffs.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   diffview-nvim = buildVimPlugin {
+     pname = "diffview.nvim";
+     version = "0-unstable-2024-06-13";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 13c7055fd023..ebfc5d978792 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -357,6 +357,7 @@ https://github.com/onsails/diaglist.nvim/,,
+ https://github.com/nvim-lua/diagnostic-nvim/,,
+ https://github.com/3rd/diagram.nvim/,HEAD,
+ https://github.com/monaqa/dial.nvim/,HEAD,
++https://github.com/barrettruth/diffs.nvim/,HEAD,
+ https://github.com/sindrets/diffview.nvim/,,
+ https://github.com/elihunter173/dirbuf.nvim/,HEAD,
+ https://github.com/direnv/direnv.vim/,,
