@@ -1,24 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Openexr 338
-Date: Thu, 05 Mar 2026 23:38:08 +0000
-Message-ID: <497020.r3900316920@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] incus: 6.21.0 -> 6.22.0
+Date: Thu, 05 Mar 2026 23:38:09 +0000
+Message-ID: <497020.patch.2d3f3e431375@nixpkgs.nixlore.dev>
 In-Reply-To: <497020@nixpkgs.nixlore.dev>
 References: <497020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020#pullrequestreview-3900316920
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/2d3f3e431375361db0594a084e10bd47926a0f61
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Changelog: https://github.com/lxc/incus/releases/tag/v6.22.0
+(cherry picked from commit 5e8b8b3121cfe5c016849d267ff13d8b48832a77)
+---
+ pkgs/by-name/in/incus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The PR's base branch is set to `master`, but 6913 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
-  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc fabb8c9deee281e50b1065002c9828f2cf7b2239
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index 7cb7224d8356..8d2039dbf683 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -1,7 +1,7 @@
+ import ./generic.nix {
+-  hash = "sha256-zn4U44aGBQGjCyvziIPKqhR6RbQJTR0yF8GkyxGeSMc=";
+-  version = "6.21.0";
+-  vendorHash = "sha256-ECk3gB94B5vv9N2S7beU6B3jSsq1x8vXtcpXg/KBHYI=";
++  hash = "sha256-KanD657VNxcf7xjFkEoQZJz3hB12KOuAAEInNZoQmcY=";
++  version = "6.22.0";
++  vendorHash = "sha256-9ksX6/atzRkPCXrMZj0q+sEV0RY9UJ1QgGmc4YWs2Uw=";
+   patches = [ ];
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
