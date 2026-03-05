@@ -1,15 +1,15 @@
-From: "LucienDufour" <LucienDufour@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.html2pdf4doc: 0.0.21 -> 0.0.25
-Date: Tue, 03 Mar 2026 12:40:02 +0000
-Message-ID: <471689.closed.1772541602@nixpkgs.nixlore.dev>
-In-Reply-To: <471689@nixpkgs.nixlore.dev>
-References: <471689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/build-support/node/build-npm-package: enable structuredAttrs
+Date: Thu, 05 Mar 2026 10:31:16 +0000
+Message-ID: <471597.c4004054220@nixpkgs.nixlore.dev>
+In-Reply-To: <471597@nixpkgs.nixlore.dev>
+References: <471597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471689
-X-GitHub-Login: LucienDufour
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471597#issuecomment-4004054220
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Added a less invasive change to https://github.com/NixOS/nixpkgs/pull/487974 instead.
