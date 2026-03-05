@@ -1,17 +1,29 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: init at 0.1.7
-Date: Thu, 05 Mar 2026 16:59:55 +0000
-Message-ID: <496721.rc2891202335@nixpkgs.nixlore.dev>
-In-Reply-To: <496721.rc2890040062@nixpkgs.nixlore.dev>
-References: <496721@nixpkgs.nixlore.dev> <496721.rc2890040062@nixpkgs.nixlore.dev>
+Subject: Python: SourcelessFileLoader does not use io.open_code()
+Date: Thu, 05 Mar 2026 17:01:03 +0000
+Message-ID: <496940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496721#discussion_r2891202335
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496940
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/rocprof-trace-decoder/use-system-dependencies.patch b/pkgs/development/rocm-modules/rocprof-trace-decoder/use-system-dependencies.patch
+- [CVE-2026-2297](https://nvd.nist.gov/vuln/detail/CVE-2026-2297)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0521)
+- affected package maintainers: cc @mweinelt, @natsukium
 
-👍
+## Description
+
+The import hook in CPython that handles legacy *.pyc files (SourcelessFileLoader) is incorrectly handled in FileLoader (a base class) and so does not use io.open_code() to read the .pyc files. sys.audit handlers for this audit event therefore do not fire.
+
+Affected packages
+
+## Additional comment
+```
+Upstream issue: https://github.com/python/cpython/issues/145506
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/496940
