@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: changedetection-io: changedetection-io 0.54.2 is broken due to missing runtime dependencies, upstream issues
-Date: Thu, 05 Mar 2026 19:44:59 +0000
-Message-ID: <496696.closed.1772739899@nixpkgs.nixlore.dev>
-In-Reply-To: <496696@nixpkgs.nixlore.dev>
-References: <496696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] roboto*: use installFonts
+Date: Thu, 05 Mar 2026 19:46:02 +0000
+Message-ID: <496974.r3899231690@nixpkgs.nixlore.dev>
+In-Reply-To: <496974@nixpkgs.nixlore.dev>
+References: <496974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496696
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496974#pullrequestreview-3899231690
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
