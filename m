@@ -1,31 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] r2modman: add hythera as maintainer
-Date: Thu, 05 Mar 2026 00:09:49 +0000
-Message-ID: <496731.patch.df98610d82cf@nixpkgs.nixlore.dev>
-In-Reply-To: <496731@nixpkgs.nixlore.dev>
-References: <496731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] chatzone-desktop: 5.5.0 -> 5.6.0
+Date: Thu, 05 Mar 2026 00:10:04 +0000
+Message-ID: <496732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496731/commits/df98610d82cfb48f6581fb8d722fe28123b036e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496732
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf04ee55111be422fb07d22a539dddad9b23d041)
----
- pkgs/by-name/r2/r2modman/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #493733.
 
-diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
-index 4763d2bd1207..2ed0e41efcad 100644
---- a/pkgs/by-name/r2/r2modman/package.nix
-+++ b/pkgs/by-name/r2/r2modman/package.nix
-@@ -111,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "r2modman";
-     maintainers = with lib.maintainers; [
-       huantian
-+      hythera
-     ];
-     inherit (electron.meta) platforms;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496732
+base-commit: 4f710974c93125f6e27380f2d7dc8d138486050c
