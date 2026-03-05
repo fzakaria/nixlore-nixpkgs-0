@@ -1,96 +1,46 @@
 From: "Hanabel M." <hanabel.mengistu@circleci.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] chunk-cli: init at 0.6.1
-Date: Thu, 05 Mar 2026 16:48:28 +0000
-Message-ID: <496937.patch.9b0cf7507fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add hanabelmengistu
+Date: Thu, 05 Mar 2026 16:48:29 +0000
+Message-ID: <496937.patch.a71e4d8ea5ed@nixpkgs.nixlore.dev>
 In-Reply-To: <496937@nixpkgs.nixlore.dev>
 References: <496937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496937/commits/9b0cf7507fe2f7757a7e41cbd031731227ee9d54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496937/commits/a71e4d8ea5ed69929df85b4f7f06278fccff4274
 X-GitHub-Login: hanabel1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made-with: Cursor
 ---
- pkgs/by-name/ch/chunk-cli/package.nix | 70 +++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/ch/chunk-cli/package.nix
+ maintainers/maintainer-list.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chunk-cli/package.nix b/pkgs/by-name/ch/chunk-cli/package.nix
-new file mode 100644
-index 000000000000..f69f7e757a67
---- /dev/null
-+++ b/pkgs/by-name/ch/chunk-cli/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "chunk-cli";
-+  version = "0.6.1";
-+
-+  src =
-+    let
-+      inherit (stdenv.hostPlatform) system;
-+      baseUrl = "https://github.com/CircleCI-Public/chunk-cli/releases/download/v${finalAttrs.version}";
-+      platform =
-+        {
-+          x86_64-linux = {
-+            asset = "chunk-cli_Linux_x86_64.tar.gz";
-+            hash = "sha256-c2shfzy/DVMty1bAlCfi2xH3BGNL9i3SaQeaOJVu9i8=";
-+          };
-+          aarch64-linux = {
-+            asset = "chunk-cli_Linux_arm64.tar.gz";
-+            hash = "sha256-wOFJpZTg9qb/Ci3YPKek6Ek8QKMV4gBVSXzl8W4qcog=";
-+          };
-+          x86_64-darwin = {
-+            asset = "chunk-cli_Darwin_x86_64.tar.gz";
-+            hash = "sha256-4rES26zi94eI0+cv9Q+fBx77zJB3NKHUASvwbzqZu0Q==";
-+          };
-+          aarch64-darwin = {
-+            asset = "chunk-cli_Darwin_arm64.tar.gz";
-+            hash = "sha256-lkjjraD3GVEllXdz1J1Pza+XYm6YQaJw3tbOFH0eofo=";
-+          };
-+        }
-+        .${system} or (throw "Unsupported system: ${system}");
-+    in
-+    fetchurl {
-+      url = "${baseUrl}/${platform.asset}";
-+      hash = platform.hash;
-+    };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    binary=$(find . -type f -executable \( -name 'chunk' -o -name 'chunk-cli' \) 2>/dev/null | head -1)
-+    if [ -z "$binary" ]; then
-+      binary=$(find . -type f -executable 2>/dev/null | head -1)
-+    fi
-+    install -m755 "$binary" $out/bin/chunk
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Chunk CLI by CircleCI - context generation from PR review comments for AI coding guidance";
-+    homepage = "https://github.com/CircleCI-Public/chunk-cli";
-+    changelog = "https://github.com/CircleCI-Public/chunk-cli/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    mainProgram = "chunk";
-+    maintainers = with lib.maintainers; [ hanabelmengistu ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4f3cae95d838..94349f906f58 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10218,6 +10218,11 @@
+     githubId = 56235032;
+     name = "Hamza Remmal";
+   };
++  hanabelmengistu = {
++    name = "hanabel.mengistu@circleci.com";
++    github = "hanabel1";
++    githubId = 224660613;
 +  };
-+})
+   hanemile = {
+     email = "mail@emile.space";
+     github = "HanEmile";
+@@ -10236,11 +10241,6 @@
+     githubId = 33062605;
+     name = "Hannes Hattenbach";
+   };
+-  hanabelmengistu = {
+-    name = "hanabel.mengistu@circleci.com";
+-    github = "hanabel1";
+-    githubId = 224660613;
+-  };
+   hansjoergschurr = {
+     email = "commits@schurr.at";
+     github = "hansjoergschurr";
