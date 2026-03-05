@@ -1,131 +1,106 @@
 From: "miruku" <miruku@miruku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.pypcode: init at 3.3.3
-Date: Thu, 05 Mar 2026 12:05:46 +0000
-Message-ID: <496866.patch.eb2dda47aea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.pyxdia: init at 0.1.0
+Date: Thu, 05 Mar 2026 12:05:47 +0000
+Message-ID: <496866.patch.4f7c4814060f@nixpkgs.nixlore.dev>
 In-Reply-To: <496866@nixpkgs.nixlore.dev>
 References: <496866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/eb2dda47aea7c75c8c35f5cb786aceb1260cd06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/4f7c4814060f42b2d4b7d6678a6411f9e003f2be
 X-GitHub-Login: misaka18931
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypcode/default.nix        | 92 +++++++++++++++++++
+ .../python-modules/pyxdia/default.nix         | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypcode/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyxdia/default.nix
 
-diff --git a/pkgs/development/python-modules/pypcode/default.nix b/pkgs/development/python-modules/pypcode/default.nix
+diff --git a/pkgs/development/python-modules/pyxdia/default.nix b/pkgs/development/python-modules/pyxdia/default.nix
 new file mode 100644
-index 000000000000..291da656bea2
+index 000000000000..db9335723d10
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypcode/default.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/development/python-modules/pyxdia/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
++  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  python,
-+  cmake,
++  fetchzip,
++  pythonOlder,
 +  setuptools,
-+  nanobind,
-+  furo,
-+  ipython,
-+  myst-parser,
-+  sphinxHook,
-+  sphinx-autodoc-typehints,
++  blink,
 +  pytestCheckHook,
-+  pytest-cov,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pypcode";
-+  version = "3.3.3";
++  pname = "pyxdia";
++  version = "0.1.0";
 +
-+  pyproject = true;
-+
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
-+
-+  sphinxBuilders = [
-+    "html"
-+    "man"
-+  ];
++  disabled = pythonOlder "3.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "angr";
-+    repo = "pypcode";
-+    rev = "v${version}";
-+    hash = "sha256-m3Ee1n6TIbcihTwz1ihpn10gC1YsSlFO17Gj0QVya2A=";
++    owner = "mborgerson";
++    repo = "xdia";
++    tag = "v${version}";
++    hash = "sha256-VfA4xaszdd8ZhPdbEsawDzzl2F4tM4vk8uQIuDpULE0=";
 +  };
 +
-+  dontUseCmakeConfigure = true;
++  xdia = fetchzip {
++    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdia.zip";
++    stripRoot = false;
++    hash = "sha256-/r60NLacyL92drPpligmom5Eb3wNfzTJ0M0cieu7Ouw=";
++  };
 +
-+  nativeBuildInputs = [
-+    sphinxHook
-+    furo
-+    ipython
-+    myst-parser
-+    sphinx-autodoc-typehints
-+  ];
++  xdialdr = fetchzip {
++    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdialdr.tar.xz";
++    stripRoot = false;
++    hash = "sha256-rt2CF/p1jjWME9OPNyi+qmXPFmWxz4IS434n+Hb/8B4=";
++  };
 +
-+  build-system = [
-+    cmake
-+    setuptools
-+    nanobind
-+  ];
++  pyproject = true;
++  sourceRoot = "${src.name}/pyxdia";
 +
-+  # remove source headers
-+  postInstall = ''
-+    rm -rf $out/${python.sitePackages}/pypcode/{sleigh,zlib}
-+    rm -f $out/${python.sitePackages}/pypcode/*.{c,cpp,h,hpp}
++  postPatch = ''
++    mkdir pyxdia/bin
++    cp $xdia/* pyxdia/bin
++    cp $xdialdr/* pyxdia/bin
++  ''
++  + lib.optionalString (with stdenv.hostPlatform; !isLinux || !isx86_64) ''
++    ln -s ${lib.getExe blink} pyxdia/bin
++  ''
++  + ''
++    rm pyxdia/bin/*.txt
 +  '';
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov
-+  ];
++  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [
-+    "pypcode"
-+  ];
++  PDB_TEST_FILES = "${src}/tests";
 +
-+  preCheck = ''
-+    rm -rf pypcode
-+  '';
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pytestFlagsArray = [
-+    "--no-cov"
-+  ];
++  pythonImportsCheck = [ "pyxdia" ];
 +
-+  meta = with lib; {
-+    description = "Machine code disassembly and IR translation library";
-+    homepage = "https://api.angr.io/projects/pypcode/en/latest/";
-+    changelog = "https://github.com/angr/pypcode/releases";
-+    license = with licenses; [
-+      bsd2
-+      asl20
-+      zlib
-+    ];
-+    maintainers = with maintainers; [ misaka18931 ];
++  meta = {
++    description = "Extract useful program information from PDB files";
++    homepage = "https://github.com/mborgerson/xdia";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ misaka18931 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 55dc4a49879f..63dce2bd4b6d 100644
+index 63dce2bd4b6d..4f996358290f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14420,6 +14420,8 @@ self: super: with self; {
+@@ -16148,6 +16148,8 @@ self: super: with self; {
  
-   pypck = callPackage ../development/python-modules/pypck { };
+   pyxdg = callPackage ../development/python-modules/pyxdg { };
  
-+  pypcode = callPackage ../development/python-modules/pypcode { };
++  pyxdia = callPackage ../development/python-modules/pyxdia { };
 +
-   pypdf = callPackage ../development/python-modules/pypdf { };
+   pyxeoma = callPackage ../development/python-modules/pyxeoma { };
  
-   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
+   pyxiaomigateway = callPackage ../development/python-modules/pyxiaomigateway { };
