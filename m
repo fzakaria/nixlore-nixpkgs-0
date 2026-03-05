@@ -1,73 +1,48 @@
-From: "Arian van Putten" <arian@arianvp.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nixos/tests/systemd-repart: do not assume structured journal logs in tests
-Date: Thu, 05 Mar 2026 23:38:52 +0000
-Message-ID: <497020.patch.e770b19ecc86@nixpkgs.nixlore.dev>
-In-Reply-To: <497020@nixpkgs.nixlore.dev>
-References: <497020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remmina: remove Plasma 5 kwallet
+Date: Thu, 05 Mar 2026 23:39:22 +0000
+Message-ID: <497021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/e770b19ecc868cfa05a33b3fc40a778bde333a1a
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-repart and systemd-journal start up in parallel. This means
-that quite often systemd-repart ends up logging to /dev/kmesg as opposed
-to the journal.
+Plasma 6 uses secret service anyhow.
 
-This makes the tests very flakey (see e.g.
-https://hydra.nixos.org/job/nixos/release-25.11/nixos.tests.systemd-repart.after-initrd.x86_64-linux)
+## Things done
 
-Instead we switch to --syslog-identifier which is set for both
-logs in /dev/kmesg and for journal logs
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-(cherry picked from commit 363e3096c771732764e2708b585c91c6a7eec57e)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/systemd-repart.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/tests/systemd-repart.nix b/nixos/tests/systemd-repart.nix
-index 96a33633dc46..7448ae1c0e33 100644
---- a/nixos/tests/systemd-repart.nix
-+++ b/nixos/tests/systemd-repart.nix
-@@ -110,8 +110,7 @@ in
-         machine.start()
-         machine.wait_for_unit("multi-user.target")
- 
--        systemd_repart_logs = machine.succeed("journalctl --boot --unit systemd-repart.service")
--        assert "Growing existing partition 1." in systemd_repart_logs
-+        machine.succeed("journalctl --boot --grep 'Growing existing partition 1.' --identifier systemd-repart")
-       '';
-   };
- 
-@@ -173,8 +172,7 @@ in
-         machine.start()
-         machine.wait_for_unit("multi-user.target")
- 
--        systemd_repart_logs = machine.succeed("journalctl --boot --unit systemd-repart.service")
--        assert "Encrypting future partition 2" in systemd_repart_logs
-+        machine.succeed("journalctl --boot --grep 'Encrypting future partition 2' --identifier systemd-repart")
- 
-         assert "/dev/mapper/created-crypt" in machine.succeed("mount")
-       '';
-@@ -205,8 +203,7 @@ in
-         machine.start()
-         machine.wait_for_unit("multi-user.target")
- 
--        systemd_repart_logs = machine.succeed("journalctl --unit systemd-repart.service")
--        assert "Growing existing partition 1." in systemd_repart_logs
-+        machine.succeed("journalctl --grep 'Growing existing partition 1.' --identifier systemd-repart")
-       '';
-   };
- 
-@@ -273,8 +270,7 @@ in
-         machine.start()
-         machine.wait_for_unit("multi-user.target")
- 
--        systemd_repart_logs = machine.succeed("journalctl --boot --unit systemd-repart.service")
--        assert "Adding new partition 2 to partition table." in systemd_repart_logs
-+        machine.succeed("journalctl --boot --grep 'Adding new partition 2 to partition table.' --identifier systemd-repart")
-       '';
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/497021
+base-commit: 45664cea962751d70e1cbb1f01724da3872802d1
