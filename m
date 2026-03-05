@@ -1,51 +1,47 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: 15.1.0 -> 15.9.1
-Date: Thu, 05 Mar 2026 21:44:47 +0000
-Message-ID: <496997.patch.4bc87a0cfb36@nixpkgs.nixlore.dev>
-In-Reply-To: <496997@nixpkgs.nixlore.dev>
-References: <496997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] galaxy-buds-client: 5.1.2 -> 5.2.0
+Date: Thu, 05 Mar 2026 21:46:11 +0000
+Message-ID: <496998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496997/commits/4bc87a0cfb3627377c30366b6bb84f91a080ce01
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496998
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firebase-tools/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Diff: https://github.com/ThePBone/GalaxyBudsClient/compare/5.1.2...5.2.0
+## Things done
 
-diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-index be117a067589..da402b2fba65 100644
---- a/pkgs/by-name/fi/firebase-tools/package.nix
-+++ b/pkgs/by-name/fi/firebase-tools/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
-+  nodejs_22,
-   python3,
-   xcbuild,
-   nix-update-script,
-@@ -10,16 +11,17 @@
- 
- buildNpmPackage rec {
-   pname = "firebase-tools";
--  version = "15.1.0";
-+  version = "15.9.1";
-+  nodejs = nodejs_22;
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
-     tag = "v${version}";
--    hash = "sha256-b9dXWCrP70htLbZX0xcoFv8CEgxPjJthhneuuxnO9hQ=";
-+    hash = "sha256-FSgDzxd0C8DmDfcRmo3i8G1xkOYvyeQEaWxMYVdUOr4=";
-   };
- 
--  npmDepsHash = "sha256-v2Dcfx5hcYvi43g8ihNIKNKBS5duiLSaonb/y0QJBy8=";
-+  npmDepsHash = "sha256-uMSNrXHg9FWaYDok/BxKkpy2cF+Go7YbgjFJZbnktoo=";
- 
-   # No more package-lock.json in upstream src
-   postPatch = ''
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496998
+base-commit: 70cbfb15e9bf4b818d2d7708b9e4eb7be1a0b7b9
