@@ -1,15 +1,15 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: 1.1.0 -> 1.2.0
-Date: Thu, 05 Mar 2026 06:26:38 +0000
-Message-ID: <496113.c4002572439@nixpkgs.nixlore.dev>
-In-Reply-To: <496113@nixpkgs.nixlore.dev>
-References: <496113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: v11.7.0 -> v12.1.0
+Date: Thu, 05 Mar 2026 06:29:44 +0000
+Message-ID: <496509.c4002587831@nixpkgs.nixlore.dev>
+In-Reply-To: <496509@nixpkgs.nixlore.dev>
+References: <496509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496113#issuecomment-4002572439
-X-GitHub-Login: bahrom04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496509#issuecomment-4002587831
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package for linux only, why it got error on darwin runner?
+We'll look into this - thanks for reporting!
