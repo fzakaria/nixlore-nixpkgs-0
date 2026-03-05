@@ -1,41 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NanoMQ 0.24.6 Use-After-Free Leading to Heap Corruption and Broker Crash
-Date: Thu, 05 Mar 2026 11:08:23 +0000
-Message-ID: <496854@nixpkgs.nixlore.dev>
+Subject: Nfs-utils: rpc.mountd in the nfs-utils privilege escalation
+Date: Thu, 05 Mar 2026 11:08:25 +0000
+Message-ID: <496855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496855
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-22040](https://nvd.nist.gov/vuln/detail/CVE-2026-22040)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0519)
-- affected package maintainers: cc @sikmir
+- [CVE-2025-12801](https://nvd.nist.gov/vuln/detail/CVE-2025-12801)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0520)
+- affected package maintainers: cc @abbradar
 
 ## Description
 
-NanoMQ MQTT Broker (NanoMQ) is an all-around Edge Messaging Platform. In version 0.24.6, by generating a combined traffic pattern of high-frequency publishes and rapid reconnect/kick-out using the same ClientID and massive subscribe/unsubscribe jitter, it is possible to reliably trigger heap memory corruption in the Broker process, causing it to exit immediately with SIGABRT due to free(): invalid pointer. As of time of publication, no known patched versions are available.
+A vulnerability was recently discovered in the rpc.mountd daemon in the nfs-utils package for Linux, that allows a NFSv3 client to escalate the
+privileges assigned to it in the /etc/exports file at mount time. In particular, it allows the client to access any subdirectory or subtree of an exported directory, regardless of the set file permissions, and regardless of any 'root_squash' or 'all_squash' attributes that would normally be expected to apply to that client.
 
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
+- Confidentiality (C): High (H)
 - Integrity (I): None (N)
-- Availability (A): High (H)
+- Availability (A): None (N)
 
 Affected packages
-- `nanomq` (0.24.5@nixos-25.11, 0.24.5@nixos-unstable)
+- `nfs-utils` (2.7.1@nixos-25.11, 2.8.5@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/nanomq/nanomq/security/advisories/GHSA-v57q-w88m-424r
+RH issue: https://bugzilla.redhat.com/show_bug.cgi?id=2413081
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496854
+GitHub: https://github.com/NixOS/nixpkgs/issues/496855
