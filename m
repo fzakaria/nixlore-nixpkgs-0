@@ -1,52 +1,39 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teleport_18: 18.7.0 -> 18.7.2; teleport_17: 17.7.19 -> 17.7.20
-Date: Thu, 05 Mar 2026 11:16:43 +0000
-Message-ID: <496858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teleport_18: 18.7.0 -> 18.7.2
+Date: Thu, 05 Mar 2026 11:16:44 +0000
+Message-ID: <496858.patch.0313663608a0@nixpkgs.nixlore.dev>
+In-Reply-To: <496858@nixpkgs.nixlore.dev>
+References: <496858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496858/commits/0313663608a0f1d42b14307da4d4a674ff01d3e2
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gravitational/teleport/releases/v18.7.1 https://github.com/gravitational/teleport/releases/v18.7.2
+Changelogs: https://github.com/gravitational/teleport/releases/v18.7.1 https://github.com/gravitational/teleport/releases/tag/v18.7.2
 Diff: https://github.com/gravitational/teleport/compare/v18.7.0...v18.7.2
-
-Changelog: https://github.com/gravitational/teleport/releases/tag/v17.7.20
-Diff: https://github.com/gravitational/teleport/compare/v17.7.19...v17.7.20
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496858
-base-commit: 0dd0b1c99fa91456968be682e0d5dbd3ca86aee0
+ pkgs/by-name/te/teleport_18/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
+index a2d8fee6a708..7dfa795d9410 100644
+--- a/pkgs/by-name/te/teleport_18/package.nix
++++ b/pkgs/by-name/te/teleport_18/package.nix
+@@ -7,10 +7,10 @@
+ }:
+ 
+ buildTeleport {
+-  version = "18.7.0";
+-  hash = "sha256-1AzIZ2jbYncpUStIrKgP6jhkJ42HDoXfhEv5hJdyDnA=";
+-  vendorHash = "sha256-p600z/Fm3y5KG8fDItIc/Xq4O0/DWHjcmrh5qJmCy1I=";
+-  pnpmHash = "sha256-/sLG0yfMIguj+yzr3bDj1AoPvDEva6ETjyKcqm4Fvks=";
++  version = "18.7.2";
++  hash = "sha256-1ANYBYNhTzSA3zhgUgKks73piHdw+4iXGFmGUWHTYpE=";
++  vendorHash = "sha256-0HxDrsWWRjuaVGtbX7xwCMsj2dYRJr3wmpf8qInlyBE=";
++  pnpmHash = "sha256-XJ2SLCMoFFeoBQ3YKIlq4APNOhSS8ipTNQufQ1nkYqs=";
+   cargoHash = "sha256-SfVoh4HnHSOz1haPPV7a/RyA6LFjLRe78Mn2fVdVyEA=";
+ 
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
