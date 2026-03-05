@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camunda-modeler: 5.44.0 -> 5.45.0
-Date: Thu, 05 Mar 2026 21:00:01 +0000
-Message-ID: <496918.c4007756620@nixpkgs.nixlore.dev>
-In-Reply-To: <496918@nixpkgs.nixlore.dev>
-References: <496918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: 1.4.5 -> 1.4.6
+Date: Thu, 05 Mar 2026 21:00:43 +0000
+Message-ID: <496981.r3899641626@nixpkgs.nixlore.dev>
+In-Reply-To: <496981@nixpkgs.nixlore.dev>
+References: <496981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496918#issuecomment-4007756620
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496981#pullrequestreview-3899641626
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vringar wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vringar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vringar is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: Leixb <Leixb@users.noreply.github.com>
