@@ -1,15 +1,19 @@
-From: "lenianiva" <lenianiva@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openbao: Allow openbao service sockets to be accessed by other services
-Date: Thu, 05 Mar 2026 19:07:49 +0000
-Message-ID: <496820.closed.1772737669@nixpkgs.nixlore.dev>
-In-Reply-To: <496820@nixpkgs.nixlore.dev>
-References: <496820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-machines: 349 -> 349.1
+Date: Thu, 05 Mar 2026 19:11:07 +0000
+Message-ID: <496833.r3898997347@nixpkgs.nixlore.dev>
+In-Reply-To: <496833@nixpkgs.nixlore.dev>
+References: <496833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820
-X-GitHub-Login: lenianiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496833#pullrequestreview-3898997347
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I already tested it locally a few days ago
+
+Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
