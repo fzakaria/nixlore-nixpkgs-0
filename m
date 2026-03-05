@@ -1,48 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] home-assistant: fix some component tests
-Date: Thu, 05 Mar 2026 06:58:52 +0000
-Message-ID: <496802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] Revert "python3Packages.pyspeex-noise: 1.0.2 -> 2.0.0"
+Date: Thu, 05 Mar 2026 06:58:53 +0000
+Message-ID: <496802.patch.cd9a3356b957@nixpkgs.nixlore.dev>
+In-Reply-To: <496802@nixpkgs.nixlore.dev>
+References: <496802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802/commits/cd9a3356b9578895c3482da27ff7d5592b7deb8a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were broken by the last round of automatic updates in python-updates.
+This reverts commit 8f8cffba1fbfe781ea486b3bac27fa97a996177e.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Too early for the home-assistant assist pipeline.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496802
-base-commit: 2dbe324e967958a042a5969a4d50e899e79cf744
+ pkgs/development/python-modules/pyspeex-noise/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyspeex-noise/default.nix b/pkgs/development/python-modules/pyspeex-noise/default.nix
+index c686097363b4..493ba3b44375 100644
+--- a/pkgs/development/python-modules/pyspeex-noise/default.nix
++++ b/pkgs/development/python-modules/pyspeex-noise/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyspeex-noise";
+-  version = "2.0.0";
++  version = "1.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "pyspeex-noise";
+-    tag = "v${version}";
+-    hash = "sha256-sOm3zYXI84c/8Qh4rvEZGcBo/avqS+ul+uLwtmCCc1I=";
++    tag = version;
++    hash = "sha256-XtLA5yVVCZdpALPu3fx+U+aaA729Vs1UeOJsIm6/S+k=";
+   };
+ 
+   build-system = [
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/rhasspy/pyspeex-noise/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/rhasspy/pyspeex-noise/blob/${src.rev}/CHANGELOG.md";
+     description = "Noise suppression and automatic gain with speex";
+     homepage = "https://github.com/rhasspy/pyspeex-noise";
+     license = with lib.licenses; [
