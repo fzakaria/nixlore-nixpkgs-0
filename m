@@ -1,47 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.mdx-wikilink-plus: init at 1.4.1
-Date: Thu, 05 Mar 2026 15:44:05 +0000
-Message-ID: <496922.patch.b5c287630562@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.mkdocs-custom-tags-attributes: init at 0.3.2
+Date: Thu, 05 Mar 2026 15:44:06 +0000
+Message-ID: <496922.patch.c31ff172d14c@nixpkgs.nixlore.dev>
 In-Reply-To: <496922@nixpkgs.nixlore.dev>
 References: <496922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496922/commits/b5c287630562a711ff468405d2b54e6006a79791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496922/commits/c31ff172d14c58f8dd34f7ed8406803ac9adbb2b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mdx-wikilink-plus/default.nix             | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/mdx-wikilink-plus/default.nix
+ .../mkdocs-custom-tags-attributes/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocs-custom-tags-attributes/default.nix
 
-diff --git a/pkgs/development/python-modules/mdx-wikilink-plus/default.nix b/pkgs/development/python-modules/mdx-wikilink-plus/default.nix
+diff --git a/pkgs/development/python-modules/mkdocs-custom-tags-attributes/default.nix b/pkgs/development/python-modules/mkdocs-custom-tags-attributes/default.nix
 new file mode 100644
-index 000000000000..0eaf114866c7
+index 000000000000..e9872366cbc1
 --- /dev/null
-+++ b/pkgs/development/python-modules/mdx-wikilink-plus/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/mkdocs-custom-tags-attributes/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  markdown,
++  mkdocs,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mdx-wikilink-plus";
-+  version = "1.4.1";
++  pname = "mkdocs-custom-tags-attributes";
++  version = "0.3.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "neurobin";
-+    repo = "mdx_wikilink_plus";
++    owner = "Mara-Li";
++    repo = "mkdocs-custom-tags-attributes";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-d0F0blSYYRNbkwnbL9kzkNbfNVG2NZV74WapP5ubkoo=";
++    hash = "sha256-oP2yfq16gc+0aA7GOcXKZ2x4n5AakWMHy3RO3o0MaqI=";
 +  };
 +
 +  build-system = [
@@ -49,35 +49,36 @@ index 000000000000..0eaf114866c7
 +  ];
 +
 +  dependencies = [
-+    markdown
++    mkdocs
 +  ];
 +
 +  pythonImportsCheck = [
-+    "mdx_wikilink_plus"
++    "custom_attributes"
 +  ];
 +
-+  # No tests available.
 +  doCheck = false;
 +
 +  meta = {
-+    description = "A wikilink extension for Python Markdown";
-+    homepage = "https://github.com/neurobin/mdx_wikilink_plus";
-+    changelog = "https://github.com/neurobin/mdx_wikilink_plus/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
++    description = "A mkdocs plugin to create custom attributes using hashtags";
++    homepage = "https://github.com/Mara-Li/mkdocs-custom-tags-attributes";
++    changelog = "https://github.com/Mara-Li/mkdocs-custom-tags-attributes/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "mdx-wikilink-plus";
++    mainProgram = "mkdocs-custom-tags-attributes";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9bab08a81b8a..53a1743d87d3 100644
+index 53a1743d87d3..7877d06d9195 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9614,6 +9614,8 @@ self: super: with self; {
+@@ -9901,6 +9901,10 @@ self: super: with self; {
  
-   mdx-truly-sane-lists = callPackage ../development/python-modules/mdx-truly-sane-lists { };
+   mkdocs-callouts = callPackage ../development/python-modules/mkdocs-callouts { };
  
-+  mdx-wikilink-plus = callPackage ../development/python-modules/mdx-wikilink-plus { };
++  mkdocs-custom-tags-attributes =
++    callPackage ../development/python-modules/mkdocs-custom-tags-attributes
++      { };
 +
-   mean-average-precision = callPackage ../development/python-modules/mean-average-precision { };
+   mkdocs-drawio-exporter = callPackage ../development/python-modules/mkdocs-drawio-exporter { };
  
-   measurement = callPackage ../development/python-modules/measurement { };
+   mkdocs-drawio-file = callPackage ../development/python-modules/mkdocs-drawio-file { };
