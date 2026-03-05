@@ -1,15 +1,18 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_clickhouse:_26.1.3.52-stable_=E2=86=92_26.2.3.2?= =?utf-8?q?-stable,_clickhouse-lts:_25.8.15.35-lts_=E2=86=92_25.8.18.1-lts?=
-Date: Thu, 05 Mar 2026 19:58:35 +0000
-Message-ID: <496435.merged.1772740715@nixpkgs.nixlore.dev>
-In-Reply-To: <496435@nixpkgs.nixlore.dev>
-References: <496435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] searchix: init at 0.4.4
+Date: Thu, 05 Mar 2026 20:09:26 +0000
+Message-ID: <496233.c4007462881@nixpkgs.nixlore.dev>
+In-Reply-To: <496233@nixpkgs.nixlore.dev>
+References: <496233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496435
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496233#issuecomment-4007462881
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef637021095695ff1889f9c98519311b137b7fd0.
+go-modules fail with:
+```
+cp: -r not specified; omitting directory '/nix/store/lfm7kb5wqjcgwnq3gm1805xlm680bnnc-source'
+```
