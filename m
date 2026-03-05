@@ -1,27 +1,24 @@
-From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pegasus-frontend: 0-unstable-2024-11-11 -> 0-unstable-2025-03-02
-Date: Thu, 05 Mar 2026 04:38:38 +0000
-Message-ID: <496779.c4002140287@nixpkgs.nixlore.dev>
-In-Reply-To: <496779@nixpkgs.nixlore.dev>
-References: <496779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] biome: added schema to build-result
+Date: Thu, 05 Mar 2026 04:42:51 +0000
+Message-ID: <496781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496779#issuecomment-4002140287
-X-GitHub-Login: itzTheMeow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496781
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #476453.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 496779`
-Commit: `7b1a7649c2517756e6bd33eb8b0cfe61d754f08f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pegasus-frontend
+GitHub: https://github.com/NixOS/nixpkgs/pull/496781
+base-commit: 74d5b058c3b3d3f0226cb9e6bbe11e128d2c80cf
