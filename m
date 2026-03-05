@@ -1,50 +1,42 @@
-From: "iamkaran" <iamkaran@users.noreply.github.com>
+From: "iamkaran" <kforkaranveer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuclei: 3.7.0 -> 3.7.1
-Date: Thu, 05 Mar 2026 12:00:10 +0000
-Message-ID: <496865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuclei: 3.7.0 -> 3.7.1
+Date: Thu, 05 Mar 2026 12:00:11 +0000
+Message-ID: <496865.patch.52bebc19c201@nixpkgs.nixlore.dev>
+In-Reply-To: <496865@nixpkgs.nixlore.dev>
+References: <496865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496865/commits/52bebc19c201c8964d78bbc236e5bf8f3711499a
 X-GitHub-Login: iamkaran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note: `versionCheckHook` fails because binary reports `v3.7.0` despite being built from `v3.7.1` source. this issue appears to be not introduced by this bump.
-
-changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.7.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496865
-base-commit: 0fb3a4ea3368e358887a42a067903db59f48fb18
+ pkgs/by-name/nu/nuclei/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nu/nuclei/package.nix b/pkgs/by-name/nu/nuclei/package.nix
+index 63c11e8c55cf..3d65475bda8e 100644
+--- a/pkgs/by-name/nu/nuclei/package.nix
++++ b/pkgs/by-name/nu/nuclei/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "nuclei";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = "nuclei";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MAOyMpcJsw4O+oC3IhEBF1XR6KSLBHhYZDnmNnwX4mo=";
++    hash = "sha256-PiuFlEIEQNsVLLwHVDi+b/ABPyrp4+hnO6JjLGHxWc0=";
+   };
+ 
+-  vendorHash = "sha256-XaRcVKFgsQnPngqmp7QIcx2jV7h51EafNlZjSd9lUIE=";
++  vendorHash = "sha256-eevywU57QoA2K/Fl4XQZwaiyGCiGDrkvAdco6khcInc=";
+ 
+   proxyVendor = true; # hash mismatch between Linux and Darwin
+ 
