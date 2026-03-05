@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] searchix: init at 0.4.4
-Date: Thu, 05 Mar 2026 17:10:25 +0000
-Message-ID: <496233.rc2891248084@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 17:11:21 +0000
+Message-ID: <496233.rc2891252735@nixpkgs.nixlore.dev>
 In-Reply-To: <496233.patch.f7f476c9c28c@nixpkgs.nixlore.dev>
 References: <496233@nixpkgs.nixlore.dev> <496233.patch.f7f476c9c28c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496233#discussion_r2891248084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496233#discussion_r2891252735
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,57 @@
 > [...]
 > +
-> +  subPackages = [ "cmd/searchix-web" ];
-> +
 > +  tags = [ "embed" ];
 > +
 > +  ldflags = [
 > +    "-s"
 > +    "-w"
+> +    "-X"
+> +    "alin.ovh/searchix/internal/config.Version=${version}"
 
 ```suggestion
+    "-X=alin.ovh/searchix/internal/config.Version=${finalAttrs.version}"
 ```
-`-w` is implied by `-s`
-https://tip.golang.org/doc/go1.22#linker
+For readability
