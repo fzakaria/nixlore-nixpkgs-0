@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: Fibocom 350-GL modem issues
-Date: Thu, 05 Mar 2026 11:41:15 +0000
-Message-ID: <493446.c4004451141@nixpkgs.nixlore.dev>
-In-Reply-To: <493446@nixpkgs.nixlore.dev>
-References: <493446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librep: fix build
+Date: Thu, 05 Mar 2026 11:58:12 +0000
+Message-ID: <493393.merged.1772711892@nixpkgs.nixlore.dev>
+In-Reply-To: <493393@nixpkgs.nixlore.dev>
+References: <493393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-4004451141
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493393
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lucky you to not have an FCC lock i guess
+Merged into master as 51ac08b761d45d3f1cac2e4ea287c38db6ab2854.
