@@ -1,49 +1,48 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nanomq:_0.24.5_=E2=86=92_0.24.10?=
-Date: Thu, 05 Mar 2026 17:48:37 +0000
-Message-ID: <496947@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nanomq:_0.24.5_=E2=86=92_0.24.10?=
+Date: Thu, 05 Mar 2026 17:48:38 +0000
+Message-ID: <496947.patch.67fbbc44a67b@nixpkgs.nixlore.dev>
+In-Reply-To: <496947@nixpkgs.nixlore.dev>
+References: <496947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496947/commits/67fbbc44a67b62f8504fdbfeeda41e658d2cca00
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nanomq/nanomq/compare/0.24.5...0.24.10
-
-Resolves https://github.com/NixOS/nixpkgs/issues/496854, https://github.com/NixOS/nixpkgs/issues/487291
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496947
-base-commit: ea0e90e2b9c61533237950fb4e53dfda81e41c8d
+ pkgs/by-name/na/nanomq/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/na/nanomq/package.nix b/pkgs/by-name/na/nanomq/package.nix
+index ef1f0e3db184..18ab5746dbd1 100644
+--- a/pkgs/by-name/na/nanomq/package.nix
++++ b/pkgs/by-name/na/nanomq/package.nix
+@@ -49,13 +49,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nanomq";
+-  version = "0.24.5";
++  version = "0.24.10";
+ 
+   src = fetchFromGitHub {
+     owner = "emqx";
+     repo = "nanomq";
+     tag = finalAttrs.version;
+-    hash = "sha256-tyhAEYdYCO0Tur7HDXXbBSQ8tzTHCbW9B8aBu0sMEEI=";
++    hash = "sha256-2laH4qJo4sQtjsUDEljUoipAXs+LRH+xmOP4a0zz1Y8=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -132,5 +132,9 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sikmir ];
+     platforms = lib.platforms.unix;
++    knownVulnerabilities = [
++      "CVE-2026-22040"
++      "CVE-2025-68699"
++    ];
+   };
+ })
