@@ -1,15 +1,19 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_clickhouse:_26.1.3.52-stable_=E2=86=92_26.2.3.2?= =?utf-8?q?-stable,_clickhouse-lts:_25.8.15.35-lts_=E2=86=92_25.8.18.1-lts?=
-Date: Thu, 05 Mar 2026 16:03:16 +0000
-Message-ID: <496435.c4006120912@nixpkgs.nixlore.dev>
-In-Reply-To: <496435@nixpkgs.nixlore.dev>
-References: <496435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2026-02-06 -> 2.20220925.4.0a-unstable-2026-03-03
+Date: Thu, 05 Mar 2026 16:22:34 +0000
+Message-ID: <496351.r3897900669@nixpkgs.nixlore.dev>
+In-Reply-To: <496351@nixpkgs.nixlore.dev>
+References: <496351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496435#issuecomment-4006120912
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496351#pullrequestreview-3897900669
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange that that didn't trip up on my two runs of the tests. Validated the new fix across both LTS and stable.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
