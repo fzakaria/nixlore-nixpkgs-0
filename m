@@ -1,85 +1,52 @@
-From: "azahi" <azat@bahawi.net>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.56.2 -> 2.62.2
-Date: Thu, 05 Mar 2026 13:27:08 +0000
-Message-ID: <496890.patch.9570b7c4205b@nixpkgs.nixlore.dev>
-In-Reply-To: <496890@nixpkgs.nixlore.dev>
-References: <496890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gotenberg: 8.25.1 -> 8.27.0; Migrate to finalAttrs
+Date: Thu, 05 Mar 2026 13:27:37 +0000
+Message-ID: <496891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496890/commits/9570b7c4205ba2efe599374863b4ccbd7203f94d
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496891
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+Release: https://github.com/gotenberg/gotenberg/releases/tag/v8.27.0
+Diff: https://github.com/gotenberg/gotenberg/compare/v8.25.1...v8.27.0
 
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index 65f5c8a1a324..f48fb10a3768 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -10,29 +10,25 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "werf";
--  version = "2.56.2";
-+  version = "2.62.2";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xf7S3hpJ/+ZmmBdGWOsyshF+FI5X9M3yOvjrxpNgy+Y=";
-+    hash = "sha256-DRztwFKP3G5NyonyHtEMmHLDYgd0GAomEv3Kk1ANDsk=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-YNcff8KwSWfiILBuSVS7BFokMgsErQ1AhrXJGrhztDM=";
--
--  subPackages = [ "cmd/werf" ];
--
--  nativeBuildInputs = [
--    installShellFiles
--    versionCheckHook
--  ];
-+  vendorHash = "sha256-DLDwZEKFOgzFvPOwJ99h/a7QVRHGgRHmWFue1JvmRh8=";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-   buildInputs =
-     lib.optionals stdenv.hostPlatform.isLinux [ btrfs-progs ]
-     ++ lib.optionals stdenv.hostPlatform.isGnu [ stdenv.cc.libc.static ];
- 
-+  subPackages = [ "cmd/werf" ];
-+
-   env.CGO_ENABLED = if stdenv.hostPlatform.isLinux then 1 else 0;
- 
-   ldflags = [
-@@ -62,7 +58,6 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
--
-   preCheck = ''
-     # Test all packages.
-     unset subPackages
-@@ -72,7 +67,8 @@ buildGoModule (finalAttrs: {
-       integration/suites \
-       pkg/true_git/*_test.go \
-       pkg/werf/exec/*_test.go \
--      test/e2e
-+      test/e2e \
-+      test/legacy_e2e
-   ''
-   + lib.optionalString (finalAttrs.env.CGO_ENABLED == 0) ''
-     # A workaround for osusergo.
-@@ -80,7 +76,7 @@ buildGoModule (finalAttrs: {
-   '';
- 
-   doInstallCheck = true;
--
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "version";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+Additional changes: Migrate to `finalAttrs`, Add myself as a maintainer✌️
+(I saw that #484969 is not up to date, and the package also needed to be moved to `buildGo126Module` anyway.)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496891
+base-commit: d8b1df3a1f25c84fc301f86caa2437ae07c44358
