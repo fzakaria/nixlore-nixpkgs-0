@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: facilitate using mainProgram on darwin
-Date: Thu, 05 Mar 2026 20:53:27 +0000
-Message-ID: <491451.merged.1772744007@nixpkgs.nixlore.dev>
-In-Reply-To: <491451@nixpkgs.nixlore.dev>
-References: <491451@nixpkgs.nixlore.dev>
+Subject: Re: zotero: mainProgram doesn't exist / work on darwin
+Date: Thu, 05 Mar 2026 20:53:28 +0000
+Message-ID: <491449.closed.1772744008@nixpkgs.nixlore.dev>
+In-Reply-To: <491449@nixpkgs.nixlore.dev>
+References: <491449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491449
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83009945357cad5ff78c9a78a904217092973ece.
+Closed.
