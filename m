@@ -1,15 +1,17 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "Lagoja" <Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coccinelle: 1.3.0 -> 1.3.1
-Date: Thu, 05 Mar 2026 00:48:35 +0000
-Message-ID: <496490.closed.1772671715@nixpkgs.nixlore.dev>
-In-Reply-To: <496490@nixpkgs.nixlore.dev>
-References: <496490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.16.0 -> 0.17.0
+Date: Thu, 05 Mar 2026 01:03:36 +0000
+Message-ID: <496417.r3892940572@nixpkgs.nixlore.dev>
+In-Reply-To: <496417@nixpkgs.nixlore.dev>
+References: <496417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496490
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496417#pullrequestreview-3892940572
+X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Lagoja <Lagoja@users.noreply.github.com>
