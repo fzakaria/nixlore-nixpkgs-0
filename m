@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: 2025-08-12 -> 2025-11-05
-Date: Thu, 05 Mar 2026 13:15:09 +0000
-Message-ID: <458850.merged.1772716509@nixpkgs.nixlore.dev>
-In-Reply-To: <458850@nixpkgs.nixlore.dev>
-References: <458850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udpipe1: init at version 1.4.0
+Date: Thu, 05 Mar 2026 17:12:12 +0000
+Message-ID: <458819.c4006475515@nixpkgs.nixlore.dev>
+In-Reply-To: <458819@nixpkgs.nixlore.dev>
+References: <458819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458850
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#issuecomment-4006475515
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d374aa2407e34c7c40ebd935a6b2a9f9ae51f307.
+good, now let's just run `nix fmt` to pass the ci
