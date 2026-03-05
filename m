@@ -1,88 +1,198 @@
 From: "miruku" <miruku@miruku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.archinfo: 9.2.154 -> 9.2.204
-Date: Thu, 05 Mar 2026 12:05:52 +0000
-Message-ID: <496866.patch.3c470be58b68@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.angr: 9.2.193 -> 9.2.204
+Date: Thu, 05 Mar 2026 12:05:53 +0000
+Message-ID: <496866.patch.1de5d5fd3053@nixpkgs.nixlore.dev>
 In-Reply-To: <496866@nixpkgs.nixlore.dev>
 References: <496866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/3c470be58b6832ee84edfd7671da3148a186a838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/1de5d5fd3053cf448af33c53990477a702819f2f
 X-GitHub-Login: misaka18931
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/archinfo/default.nix       | 56 ++++++++++++++++---
- 1 file changed, 49 insertions(+), 7 deletions(-)
+ .../python-modules/angr/default.nix           | 153 ++++++++++++++----
+ 1 file changed, 118 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index 6a047838ef0b..1be02b0ecd7e 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
-@@ -1,30 +1,69 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 97981c960938..f108462604be 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -1,99 +1,164 @@
  {
    lib,
--  backports-strenum,
+   stdenv,
+-  ailment,
+-  archinfo,
++  angr,
    buildPythonPackage,
-   fetchFromGitHub,
--  pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+  backports-strenum,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-rust,
++  pyvex,
++  rustPlatform,
++  cargo,
++  rustc,
++  archinfo,
+   cachetools,
+   capstone,
+   cffi,
+   claripy,
+   cle,
+-  cppheaderparser,
+   cxxheaderparser,
+-  dpkt,
+-  fetchFromGitHub,
+   gitpython,
+-  itanium-demangler,
++  lmdb,
++  msgspec,
+   mulpyplexer,
+-  nampa,
+   networkx,
+-  progressbar2,
+   protobuf,
+   psutil,
+   pycparser,
+-  pyformlang,
+   pydemumble,
+-  pyvex,
 +  pypcode,
-+  # check inputs
+   rich,
+-  rpyc,
+-  setuptools,
+   sortedcontainers,
+-  sqlalchemy,
+   sympy,
+-  unicorn-angr,
+-  unique-log-filter,
++  typing-extensions,
++  sqlalchemy,
++  keystone-engine,
++  opentelemetry-api,
++  pydantic,
++  unicorn,
 +  pytestCheckHook,
-+  pytest,
 +  pytest-xdist,
-+  # docs
++  autoPatchelfHook,
 +  sphinxHook,
 +  furo,
 +  myst-parser,
-+  sphinx,
 +  sphinx-autodoc-typehints,
  }:
  
- buildPythonPackage rec {
-   pname = "archinfo";
--  version = "9.2.154";
++let
++  # The binaries are following the argr projects release cycle
 +  version = "9.2.204";
++
++  # Binary files from https://github.com/angr/binaries (only used for testing and only here)
++  binaries = fetchFromGitHub {
++    owner = "angr";
++    repo = "binaries";
++    tag = "v${version}";
++    hash = "sha256-c6weHSSGhGmjjhkotELxCXhV+ACe5ub7T28hoVWM3aE=";
++  };
++in
+ buildPythonPackage rec {
+   pname = "angr";
+-  version = "9.2.193";
++  inherit version;
    pyproject = true;
  
--  disabled = pythonOlder "3.12";
 +  outputs = [
 +    "out"
 +    "doc"
 +    "man"
 +  ];
 +
-+  disabled = pythonOlder "3.10";
- 
    src = fetchFromGitHub {
      owner = "angr";
-     repo = "archinfo";
+     repo = "angr";
      tag = "v${version}";
--    hash = "sha256-Vks7Rjd8x2zeHnJPs0laH56S4b8pnR1cK82SpK+XOgE=";
-+    hash = "sha256-/6hoY34hUZtB0SazpZe7CEfoWQoLxgtszMjbY1jw4fM=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  dependencies = lib.optionals (pythonOlder "3.11") [ backports-strenum ];
-+
-+  optional-dependencies = {
-+    pcode = [ pypcode ];
+-    hash = "sha256-7wBfxHWD5FRin8pfKup4izJBQzFN5N5dQZqIto5y83k=";
++    hash = "sha256-eEFxubSQnVg+26Ie+F3iys9VlUPnUMyOPVFq3gS6MHo=";
 +  };
 +
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src pname version;
++    hash = "sha256-eO/Ap1cBncA5OhkWIeAol7TCyJ8LhQBkHXnr9RpcFCo=";
+   };
+ 
+   pythonRelaxDeps = [ "capstone" ];
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-rust
++  ];
+ 
+   dependencies = [
+-    ailment
+     archinfo
+     cachetools
+     capstone
+     cffi
+     claripy
+     cle
+-    cppheaderparser
+     cxxheaderparser
+-    dpkt
+     gitpython
+-    itanium-demangler
++    lmdb
++    msgspec
+     mulpyplexer
+-    nampa
+     networkx
+-    progressbar2
+     protobuf
+     psutil
+     pycparser
+-    pyformlang
+     pydemumble
++    pypcode
+     pyvex
+     rich
+-    rpyc
+     sortedcontainers
+     sympy
+-    unique-log-filter
++    typing-extensions
+   ];
+ 
+   optional-dependencies = {
+     angrdb = [ sqlalchemy ];
+-    unicorn = [ unicorn-angr ];
++    keystone = [ keystone-engine ];
++    telemetry = [ opentelemetry-api ];
++    unicorn = [ unicorn ];
++    all = [
++      sqlalchemy
++      keystone-engine
++      opentelemetry-api
++      unicorn
++    ];
+   };
+ 
+-  setupPyBuildFlags = lib.optionals stdenv.hostPlatform.isLinux [
+-    "--plat-name"
+-    "linux"
 +  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++    # building docs
 +    sphinxHook
 +    furo
 +    myst-parser
-+    sphinx
 +    sphinx-autodoc-typehints
-+  ];
-+
+   ];
+ 
+-  # Tests have additional requirements, e.g., pypcode and angr binaries
+-  # cle is executing the tests with the angr binaries
+-  doCheck = false;
 +  sphinxBuilders = [
 +    "html"
 +    "man"
@@ -90,15 +200,47 @@ index 6a047838ef0b..1be02b0ecd7e 100644
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest
 +    pytest-xdist
++    autoPatchelfHook
++  ]
++  ++ optional-dependencies.all;
++
++  dontAutoPatchelf = true;
++
++  # llm integration requires pydantic-ai, which is not packaged in nixpkgs
++  disabledTestPaths = [
++    "tests/llm"
++  ];
++
++  disabledTests = [
++    "test_manyfloatsum_symbolic_i386"
++    "test_manyfloatsum_symbolic_x86_64"
 +  ];
  
-   pythonImportsCheck = [ "archinfo" ];
+   pythonImportsCheck = [
+     "angr"
+@@ -103,10 +168,28 @@ buildPythonPackage rec {
+     "archinfo"
+   ];
  
-@@ -32,6 +71,9 @@ buildPythonPackage rec {
-     description = "Classes with architecture-specific information";
-     homepage = "https://github.com/angr/archinfo";
++  preCheck = ''
++    rm -rf angr
++    cp -r ${binaries} $TMPDIR/binaries
++  ''
++  + lib.optionalString (with stdenv.hostPlatform; isLinux && isx86_64) ''
++    chmod +w $TMPDIR/binaries/tests/x86_64/ctype*
++    autoPatchelf $TMPDIR/binaries/tests/x86_64/ctype*
++  '';
++
++  doCheck = false;
++
++  passthru.tests.pytest = angr.overridePythonAttrs (prev: {
++    doCheck = true;
++  });
++
+   meta = {
+     description = "Powerful and user-friendly binary analysis platform";
+     homepage = "https://angr.io/";
      license = lib.licenses.bsd2;
 -    maintainers = with lib.maintainers; [ fab ];
 +    maintainers = with lib.maintainers; [
