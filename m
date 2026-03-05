@@ -1,55 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_18: 18.7.0 -> 18.7.2; teleport_17: 17.7.19 -> 17.7.20
-Date: Thu, 05 Mar 2026 12:20:29 +0000
-Message-ID: <496858.c4004674593@nixpkgs.nixlore.dev>
-In-Reply-To: <496858@nixpkgs.nixlore.dev>
-References: <496858@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
+Date: Thu, 05 Mar 2026 12:21:26 +0000
+Message-ID: <496822.c4004679126@nixpkgs.nixlore.dev>
+In-Reply-To: <496822@nixpkgs.nixlore.dev>
+References: <496822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496858#issuecomment-4004674593
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4004679126
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+OK. That box is missing both AVX and AVX2.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+It would be good to find a minimal reproducer to find the root cause.
 
-Command: `nixpkgs-review pr 496858`
-Commit: [`bfaf0cf708b94b1682c374878e92ed3639a359fe`](https://github.com/NixOS/nixpkgs/commit/bfaf0cf708b94b1682c374878e92ed3639a359fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bfaf0cf708b94b1682c374878e92ed3639a359fe..pull/496858/head))
-Merge: [`24b7dfe741a27430c6be711b2c0207e4fe6847b6`](https://github.com/NixOS/nixpkgs/commit/24b7dfe741a27430c6be711b2c0207e4fe6847b6)
-
-Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/22715404060
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
+Do you have a more complete traceback?
