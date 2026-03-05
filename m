@@ -1,15 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sebschmi" <sebschmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `http://` -> `https://` reverts
-Date: Thu, 05 Mar 2026 14:47:59 +0000
-Message-ID: <496887.merged.1772722079@nixpkgs.nixlore.dev>
-In-Reply-To: <496887@nixpkgs.nixlore.dev>
-References: <496887@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
+Date: Thu, 05 Mar 2026 14:49:18 +0000
+Message-ID: <496822.c4005604600@nixpkgs.nixlore.dev>
+In-Reply-To: <496822@nixpkgs.nixlore.dev>
+References: <496822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496887
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4005604600
+X-GitHub-Login: sebschmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 954e9a9127b88c528b232c48142345c8d845951a.
+> Try the following, please
+> 
+> ```
+> nix-shell -I nixpkgs=channel:nixpkgs-unstable -p python3.pkgs.numpy
+> ```
+> 
+> Then execute a simple python script that uses numpy, e.g.
+> 
+> import numpy as np
+> a = np.array([1.0, 2.0])
+> b = np.array([3.0, 4.0])
+> c = a + b
+> print(c)
+> 
+> Maybe that is sufficient as a reproducer.
+
+Yes:
+
+```
+python3 test.py
+fish: Job 1, 'python3 test.py' terminated by signal SIGILL (Illegal instruction)
+```
