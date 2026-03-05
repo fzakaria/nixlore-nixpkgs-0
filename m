@@ -1,28 +1,27 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.20.0 -> 0.24.0
-Date: Thu, 05 Mar 2026 18:40:05 +0000
-Message-ID: <496881.c4006945505@nixpkgs.nixlore.dev>
-In-Reply-To: <496881@nixpkgs.nixlore.dev>
-References: <496881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: convert boot.postBootCommands that load the nix DB to systemd services
+Date: Thu, 05 Mar 2026 18:40:17 +0000
+Message-ID: <496852.rc2891581888@nixpkgs.nixlore.dev>
+In-Reply-To: <496852.rc2890693599@nixpkgs.nixlore.dev>
+References: <496852@nixpkgs.nixlore.dev> <496852.rc2890693599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496881#issuecomment-4006945505
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496852#discussion_r2891581888
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
+> @@ -31,17 +31,34 @@
+> [...]
+>            rm /nix-path-registration
+> -        fi
+> 
+> -        # nixos-rebuild also requires a "system" profile
+> -        ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
+> -      '';
+> +          # nixos-rebuild also requires a "system" profile
+> +          ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/system --set /run/current-system
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496881`
-Commit: `929dc7c9d7ea88459a2ccd8945c81eb16082bbb7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cook-cli
-- nixpkgs-manual
+Thanks for running the test.
