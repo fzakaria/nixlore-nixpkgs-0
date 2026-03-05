@@ -1,53 +1,64 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] fira-math: use installFonts
-Date: Thu, 05 Mar 2026 04:35:34 +0000
-Message-ID: <496780.patch.9b20a9b67ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] fira-mono: use installFonts
+Date: Thu, 05 Mar 2026 04:35:35 +0000
+Message-ID: <496780.patch.878a461b0c44@nixpkgs.nixlore.dev>
 In-Reply-To: <496780@nixpkgs.nixlore.dev>
 References: <496780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496780/commits/9b20a9b67ca1bf4bfda04f018c13f30e20f8bd75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496780/commits/878a461b0c44c1bbbb91f43d6b77e91bbcf63ae4
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fira-math/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/fi/fira-mono/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/fi/fira-math/package.nix b/pkgs/by-name/fi/fira-math/package.nix
-index 7e74d3fd0ca7..984c90e2033b 100644
---- a/pkgs/by-name/fi/fira-math/package.nix
-+++ b/pkgs/by-name/fi/fira-math/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/fi/fira-mono/package.nix b/pkgs/by-name/fi/fira-mono/package.nix
+index e6588d8e0e81..e1b26b110885 100644
+--- a/pkgs/by-name/fi/fira-mono/package.nix
++++ b/pkgs/by-name/fi/fira-mono/package.nix
+@@ -2,26 +2,26 @@
    lib,
-   fetchFromGitHub,
-   python3,
-+  installFonts,
    stdenvNoCC,
+   fetchzip,
++  installFonts,
  }:
  
-@@ -21,6 +22,7 @@ stdenvNoCC.mkDerivation {
-   };
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "fira-mono";
+   version = "3.2";
  
-   nativeBuildInputs = [
-+    installFonts
-     (python3.withPackages (
-       ps: with ps; [
-         fontmake
-@@ -39,14 +41,6 @@ stdenvNoCC.mkDerivation {
-     runHook postBuild
-   '';
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
+   src = fetchzip {
+     url = "https://carrois.com/downloads/Fira/Fira_Mono_${
+-      lib.replaceStrings [ "." ] [ "_" ] version
++      lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+     }.zip";
+     hash = "sha256-Ukc+K2sdSz+vUQFD8mmwJHZQ3N68oM4fk6YzGLwzAfQ=";
+   };
  
 -  installPhase = ''
 -    runHook preInstall
 -
--    install -D "build/"*.otf -t "$out/share/fonts/opentype/"
+-    install -Dm644 Fonts/FiraMono_OTF*/*.otf -t $out/share/fonts/opentype
 -
 -    runHook postInstall
 -  '';
--
++  nativeBuildInputs = [ installFonts ];
+ 
    meta = {
-     description = "Math font with Unicode math support based on FiraSans and FiraGO";
-     homepage = "https://github.com/firamath/firamath";
+     homepage = "https://carrois.com/fira/";
+@@ -36,4 +36,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.rycee ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
