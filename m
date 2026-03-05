@@ -1,140 +1,121 @@
-From: "miruku" <miruku@miruku.moe>
+From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.pyvex: 9.2.154 -> 9.2.204
-Date: Thu, 05 Mar 2026 12:05:48 +0000
-Message-ID: <496866.patch.1c887459d696@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] uefi-firmware-parser: make available as python package
+Date: Thu, 05 Mar 2026 12:05:49 +0000
+Message-ID: <496866.patch.85bc78d03abc@nixpkgs.nixlore.dev>
 In-Reply-To: <496866@nixpkgs.nixlore.dev>
 References: <496866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/1c887459d696a84dde7b96dcafd1af30e9ffa09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496866/commits/85bc78d03abcb1411c202872a683c5aa39bfe62d
 X-GitHub-Login: misaka18931
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyvex/default.nix          | 79 ++++++++++++-------
- 1 file changed, 50 insertions(+), 29 deletions(-)
+ .../ue/uefi-firmware-parser/package.nix       | 39 +------------------
+ .../uefi-firmware-parser/default.nix          | 37 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 40 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/development/python-modules/uefi-firmware-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index e707085be503..1af2a27c4a64 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -1,57 +1,76 @@
- {
-   lib,
-   stdenv,
--  bitstring,
-   buildPythonPackage,
--  buildPackages,
+diff --git a/pkgs/by-name/ue/uefi-firmware-parser/package.nix b/pkgs/by-name/ue/uefi-firmware-parser/package.nix
+index f8a80b53a406..70df43486d3f 100644
+--- a/pkgs/by-name/ue/uefi-firmware-parser/package.nix
++++ b/pkgs/by-name/ue/uefi-firmware-parser/package.nix
+@@ -1,38 +1 @@
+-{
+-  fetchFromGitHub,
+-  lib,
+-  nix-update-script,
+-  python3,
+-}:
+-
+-python3.pkgs.buildPythonApplication (finalAttrs: {
+-  pname = "uefi-firmware-parser";
+-  version = "1.13";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "theopolis";
+-    repo = "uefi-firmware-parser";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-JPNur7Ipi+Ite9B7lqDm7h7iYUga8D+l18J2knCWZpk=";
+-  };
+-
+-  build-system = [
+-    python3.pkgs.setuptools
+-    python3.pkgs.wheel
+-  ];
+-
+-  pythonRemoveDeps = [ "future" ];
+-
+-  pythonImportsCheck = [ "uefi_firmware" ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Tool for parsing, extracting, and recreating UEFI firmware volumes";
+-    homepage = "https://github.com/theopolis/uefi-firmware-parser";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.unix;
+-    mainProgram = "uefi-firmware-parser";
+-  };
+-})
++{ python3Packages }: with python3Packages; toPythonApplication uefi-firmware-parser
+diff --git a/pkgs/development/python-modules/uefi-firmware-parser/default.nix b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
+new file mode 100644
+index 000000000000..a1f32de22bb8
+--- /dev/null
++++ b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
+@@ -0,0 +1,37 @@
++{
 +  fetchFromGitHub,
-+  cmake,
-+  ninja,
-   cffi,
--  fetchPypi,
--  pycparser,
--  setuptools,
-+  scikit-build-core,
-+  bitstring,
-+  pytestCheckHook,
-+  pytest-xdist,
-+  sphinxHook,
-+  furo,
-+  myst-parser,
-+  sphinx-autodoc-typehints,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyvex";
--  version = "9.2.154";
-+  version = "9.2.204";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-a3ei2w66v18QKAofpPvDUoM42zHRHPrNQic+FE+rLKY=";
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
++  lib,
++  buildPythonPackage,
++  setuptools,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "uefi-firmware-parser";
++  version = "1.12";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "angr";
-+    repo = pname;
++    owner = "theopolis";
++    repo = "uefi-firmware-parser";
 +    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-FzvJrAWPqKb0nrk6Y2iAu8TMRx81/BbUlrjf86gvySo=";
-   };
- 
--  build-system = [ setuptools ];
++    hash = "sha256-Yiw9idmvSpx4CcVrXHznR8vK/xl7DTL+L7k4Nvql2B8=";
++  };
++
 +  build-system = [
-+    cmake
-+    ninja
-+    scikit-build-core
-+    cffi
-+  ];
- 
-   dependencies = [
-     bitstring
-     cffi
--    pycparser
-   ];
- 
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  dontUseCmakeConfigure = true;
- 
--  nativeBuildInputs = [ cffi ];
-+  nativeBuildInputs = [
-+    sphinxHook
-+    furo
-+    myst-parser
-+    sphinx-autodoc-typehints
++    setuptools
++    wheel
 +  ];
 +
-+  sphinxBuilders = [
-+    "html"
-+    "man"
-+  ];
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace vex/Makefile-gcc \
-       --replace-fail '/usr/bin/ar' 'ar'
-   '';
- 
--  setupPyBuildFlags = lib.optionals stdenv.hostPlatform.isLinux [
--    "--plat-name"
--    "linux"
-+  nativeCheckInputs = [
-+    pytest-xdist
-+    pytestCheckHook
-   ];
- 
--  preBuild = ''
--    export CC=${stdenv.cc.targetPrefix}cc
--    substituteInPlace pyvex_c/Makefile \
--      --replace-fail 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
--  '';
--
--  # No tests are available on PyPI, GitHub release has tests
--  # Switch to GitHub release after all angr parts are present
--  doCheck = false;
--
-   pythonImportsCheck = [ "pyvex" ];
- 
-   meta = {
-@@ -59,9 +78,11 @@ buildPythonPackage rec {
-     homepage = "https://github.com/angr/pyvex";
-     license = with lib.licenses; [
-       bsd2
--      gpl3Plus
--      lgpl3Plus
-+      gpl2Only
-+    ];
-+    maintainers = with lib.maintainers; [
-+      fab
-+      misaka18931
-     ];
--    maintainers = with lib.maintainers; [ fab ];
++  pythonRemoveDeps = [ "future" ];
++
++  pythonImportsCheck = [ "uefi_firmware" ];
++
++  meta = {
++    description = "Tool for parsing, extracting, and recreating UEFI firmware volumes";
++    homepage = "https://github.com/theopolis/uefi-firmware-parser";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    mainProgram = "uefi-firmware-parser";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4f996358290f..150200eb647a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20236,6 +20236,8 @@ self: super: with self; {
+     inherit (pkgs) libx11 libxext;
    };
- }
+ 
++  uefi-firmware-parser = callPackage ../development/python-modules/uefi-firmware-parser { };
++
+   ufal-chu-liu-edmonds = callPackage ../development/python-modules/ufal-chu-liu-edmonds { };
+ 
+   ufmt = callPackage ../development/python-modules/ufmt { };
