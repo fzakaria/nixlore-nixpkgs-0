@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: Update source hash
-Date: Thu, 05 Mar 2026 03:31:56 +0000
-Message-ID: <496744.merged.1772681516@nixpkgs.nixlore.dev>
-In-Reply-To: <496744@nixpkgs.nixlore.dev>
-References: <496744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.knx-frontend: 2026.2.13.222258 -> 2026.3.2.183756
+Date: Thu, 05 Mar 2026 03:33:58 +0000
+Message-ID: <496679.merged.1772681638@nixpkgs.nixlore.dev>
+In-Reply-To: <496679@nixpkgs.nixlore.dev>
+References: <496679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496744
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496679
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67d198089af27af91a0116d1a06db6518d049315.
+Merged into master as a267a473ce8a7240cbecce980403da3185a70cb3.
