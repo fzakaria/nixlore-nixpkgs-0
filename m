@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
-Date: Thu, 05 Mar 2026 20:21:50 +0000
-Message-ID: <496325.rc2892087811@nixpkgs.nixlore.dev>
-In-Reply-To: <496325.patch.f7767d001de0@nixpkgs.nixlore.dev>
-References: <496325@nixpkgs.nixlore.dev> <496325.patch.f7767d001de0@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 20:29:07 +0000
+Message-ID: <496325.rc2892133757@nixpkgs.nixlore.dev>
+In-Reply-To: <496325.rc2892087811@nixpkgs.nixlore.dev>
+References: <496325@nixpkgs.nixlore.dev> <496325.rc2892087811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#discussion_r2892087811
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#discussion_r2892133757
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          name = mkOption {
 
-Maybe this should default to its own key in this instances hash?
-
-It feels like `services.forgejo.runner.instances."test" = {}` should be enough to define `name` as `test`
+Agreed that name should come from the attrset.
