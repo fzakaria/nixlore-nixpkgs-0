@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pgmpy: 1.0.0-unstable-2025-12-20 -> 1.0.0
-Date: Thu, 05 Mar 2026 03:01:13 +0000
-Message-ID: <478966.closed.1772679673@nixpkgs.nixlore.dev>
-In-Reply-To: <478966@nixpkgs.nixlore.dev>
-References: <478966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] code-cursor: 2.2.44 -> 2.3.29, auto-update vscodeVersion and save to sources.json
+Date: Thu, 05 Mar 2026 10:17:41 +0000
+Message-ID: <478688.merged.1772705861@nixpkgs.nixlore.dev>
+In-Reply-To: <478688@nixpkgs.nixlore.dev>
+References: <478688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478966
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478688
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as 7c4c72771b8a6855a2ad04f3aa7ee84402febbbb.
