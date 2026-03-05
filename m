@@ -1,70 +1,28 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.ddgs: modernize
-Date: Thu, 05 Mar 2026 00:37:01 +0000
-Message-ID: <496738.patch.f90b25201882@nixpkgs.nixlore.dev>
-In-Reply-To: <496738@nixpkgs.nixlore.dev>
-References: <496738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkbit: 6.5.0 -> 6.6.0
+Date: Thu, 05 Mar 2026 00:38:35 +0000
+Message-ID: <496697.c4001222415@nixpkgs.nixlore.dev>
+In-Reply-To: <496697@nixpkgs.nixlore.dev>
+References: <496697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496738/commits/f90b252018821a9afb2b4db784179af80b12976d
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496697#issuecomment-4001222415
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- replaced `rec` by `finalAttrs`
-- sorted inputs and dependencies alphabeticaly
----
- .../python-modules/ddgs/default.nix           | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+@qubitnano wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/ddgs/default.nix b/pkgs/development/python-modules/ddgs/default.nix
-index f256d2137c3f..5e712ce28a76 100644
---- a/pkgs/development/python-modules/ddgs/default.nix
-+++ b/pkgs/development/python-modules/ddgs/default.nix
-@@ -1,18 +1,18 @@
- {
--  lib,
-   buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
-   click,
--  lxml,
--  versionCheckHook,
--  primp,
-   fastapi,
-+  fetchFromGitHub,
-+  lib,
-+  lxml,
-   mcp,
-+  primp,
-+  setuptools,
-   uvicorn,
-+  versionCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ddgs";
-   version = "9.11.4";
-   pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "deedy5";
-     repo = "ddgs";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-+UefNpWKq1Rcm90M+hQavEORYZF4FWC1FzH7TfAH6WA=";
-   };
- 
-@@ -49,8 +49,8 @@ buildPythonPackage rec {
-     description = "A metasearch library that aggregates results from diverse web search services";
-     mainProgram = "ddgs";
-     homepage = "https://github.com/deedy5/ddgs";
--    changelog = "https://github.com/deedy5/ddgs/releases/tag/${src.tag}";
-+    changelog = "https://github.com/deedy5/ddgs/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ drawbu ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qubitnano is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
