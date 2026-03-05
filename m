@@ -1,17 +1,23 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openbao: Allow openbao service sockets to be accessed by other services
-Date: Thu, 05 Mar 2026 18:47:32 +0000
-Message-ID: <496820.c4006982545@nixpkgs.nixlore.dev>
-In-Reply-To: <496820@nixpkgs.nixlore.dev>
-References: <496820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvAdapters: add `overrideMkDerivationArgs`
+Date: Thu, 05 Mar 2026 18:50:20 +0000
+Message-ID: <496862.c4006996204@nixpkgs.nixlore.dev>
+In-Reply-To: <496862@nixpkgs.nixlore.dev>
+References: <496862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820#issuecomment-4006982545
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496862#issuecomment-4006996204
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > What permissions should I set on the secret file if I don't know which user runs the openbao service?
+Thank you for picking this up! I'd love to see a followup commit which rewrites a lot of the other functions in `adapters.nix` in terms of `overrideMkDerivationArgs` to show how common this pattern is. For example, the following could be rewritten:
 
-It doesn't matter, leave default (root), systemd will create a copy of that file in memory in a location where openbao.service can access it.
+- `makeStaticLibraries`
+- `propagateBuildInputs`
+- `addAttrsToDerivation`
+- `keepDebugInfo`
+- `useGoldLinker`
+- `impureUseNativeOptimizations`
+- `withCFlags`
