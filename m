@@ -1,57 +1,41 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] ripdrag: add nix-update-script
-Date: Thu, 05 Mar 2026 17:55:50 +0000
-Message-ID: <496952.patch.45281b0718e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] rune-languageserver: add progrm_jarvis to maintainers
+Date: Thu, 05 Mar 2026 17:55:51 +0000
+Message-ID: <496952.patch.34baf5fe4e9f@nixpkgs.nixlore.dev>
 In-Reply-To: <496952@nixpkgs.nixlore.dev>
 References: <496952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496952/commits/45281b0718e9014f5620d124a3409299e8b333ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496952/commits/34baf5fe4e9fa87f791c81564c4ff328ef60df37
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/ripdrag/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rune-languageserver/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ri/ripdrag/package.nix b/pkgs/by-name/ri/ripdrag/package.nix
-index cc9a8511579e..5adf25b0b4d3 100644
---- a/pkgs/by-name/ri/ripdrag/package.nix
-+++ b/pkgs/by-name/ri/ripdrag/package.nix
-@@ -5,6 +5,8 @@
-   pkg-config,
-   wrapGAppsHook4,
-   gtk4,
-+  versionCheckHook,
-+  nix-update-script,
- }:
+diff --git a/pkgs/by-name/ru/rune-languageserver/package.nix b/pkgs/by-name/ru/rune-languageserver/package.nix
+index 5d7cf2d7a205..6a0978f08900 100644
+--- a/pkgs/by-name/ru/rune-languageserver/package.nix
++++ b/pkgs/by-name/ru/rune-languageserver/package.nix
+@@ -11,7 +11,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   version = "0.14.1";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -14,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "nik012003";
-     repo = "ripdrag";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-1IUS0PNzIoSrlBXQrUmw/lXUD8auVVKhu/irSoYoK6w=";
+   src = fetchCrate {
+-    inherit (finalAttrs) pname version;
++    pname = "rune-languageserver";
++    inherit (finalAttrs) version;
+     hash = "sha256-0b8XGbMQqMolOdQEMjpwHAVI3A4fXemyCowN39qY16A=";
    };
  
-@@ -27,10 +29,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [ gtk4 ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Application that lets you drag and drop files from and to the terminal";
-     homepage = "https://github.com/nik012003/ripdrag";
--    changelog = "https://github.com/nik012003/ripdrag/releases/tag/${finalAttrs.src.rev}";
-+    changelog = "https://github.com/nik012003/ripdrag/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
-     maintainers = [ lib.maintainers.progrm_jarvis ];
-     mainProgram = "ripdrag";
+@@ -39,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       asl20
+       mit
+     ];
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.progrm_jarvis ];
+     mainProgram = "rune-languageserver";
+   };
+ })
