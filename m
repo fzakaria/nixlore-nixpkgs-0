@@ -1,50 +1,57 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bant: 0.2.4 -> 0.2.5
-Date: Thu, 05 Mar 2026 00:16:46 +0000
-Message-ID: <496734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bant: 0.2.4 -> 0.2.5
+Date: Thu, 05 Mar 2026 00:16:47 +0000
+Message-ID: <496734.patch.c993e6709610@nixpkgs.nixlore.dev>
+In-Reply-To: <496734@nixpkgs.nixlore.dev>
+References: <496734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496734/commits/c993e6709610d6ad6082572e3ac8400524f51581
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest release https://github.com/hzeller/bant/releases/tag/v0.2.5
-
-Since this uses updated MODULE.bazel dependencies, fetch the latest bazel central registry as registry to use.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496734
-base-commit: 5d2d5b0ede6ca11a56524d8bc56138181861e75e
+ pkgs/by-name/ba/bant/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bant/package.nix b/pkgs/by-name/ba/bant/package.nix
+index fbf07613ed3c..8dd39af4aff7 100644
+--- a/pkgs/by-name/ba/bant/package.nix
++++ b/pkgs/by-name/ba/bant/package.nix
+@@ -14,19 +14,19 @@ let
+   registry = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = "bazel-central-registry";
+-    rev = "1f55d91e1be0e4863a698b9d7582cf097ad456ee";
+-    hash = "sha256-ESHF5FhLvn4u4j//6AFiSJRJYSKrI4EKr4oDwvsrcPM=";
++    rev = "dc643526b97838ffe421b833dd8b9c95e71702e8";
++    hash = "sha256-SLtrNU5uEt8rRJDUdV/IaI37CujsTHLlE31l2zYoRss=";
+   };
+ in
+ buildBazelPackage rec {
+   pname = "bant";
+-  version = "0.2.4";
++  version = "0.2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "hzeller";
+     repo = "bant";
+     rev = "v${version}";
+-    hash = "sha256-A+qaFTfAAU2k4AnFB+0ahw1udmJ+BIOK8Af0OQ+4LMY=";
++    hash = "sha256-qS2oKQ9/vNX58PftEjHD+3ApXtWL90YVBHnifLtDTcU=";
+   };
+ 
+   bazelFlags = [
+@@ -47,8 +47,8 @@ buildBazelPackage rec {
+   fetchAttrs = {
+     hash =
+       {
+-        aarch64-linux = "sha256-aGfFbeosrWhNqiHV9ng59DeMZSGjaylPRfolxatauJE";
+-        x86_64-linux = "sha256-nbHHkgN4O8bWZzrpQUMZbm4+iRffqdfu7C1kkLJ3GDQ=";
++        aarch64-linux = "sha256-vg2U7v68Tn6cxPakeWir8TpHL3oMxZ2AzJ68TMR1+/E=";
++        x86_64-linux = "sha256-jIffzBTO+5VMX73vV4XPlGv7/26oMLXpYdb0vzFgulc=";
+       }
+       .${system} or (throw "No hash for system: ${system}");
+   };
