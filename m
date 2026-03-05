@@ -1,60 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.transformers: 5.2.0 -> 5.3.0
-Date: Thu, 05 Mar 2026 12:28:17 +0000
-Message-ID: <496691.c4004714905@nixpkgs.nixlore.dev>
-In-Reply-To: <496691@nixpkgs.nixlore.dev>
-References: <496691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] workflows: document write permissions
+Date: Thu, 05 Mar 2026 12:29:48 +0000
+Message-ID: <496872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496691#issuecomment-4004714905
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496872
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #496418.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 496691 --package python314Packages.transformers --package python3Packages.transformers`
-Commit: `e9e4e359ac132ed3b6b38768c66f8d6bcbbd0a9f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.transformers
-- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.transformers
-- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.transformers
-- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.transformers
-- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/496872
+base-commit: 7e0818ccec5c23a98be90a7e40453de53a86406d
