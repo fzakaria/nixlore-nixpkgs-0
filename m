@@ -1,50 +1,68 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] Revert "python3Packages.energyzero: 4.0.1 -> 5.0.0"
-Date: Thu, 05 Mar 2026 06:58:57 +0000
-Message-ID: <496802.patch.e9471178eaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] Revert "python3Packages.holidays: 0.85 -> 0.89"
+Date: Thu, 05 Mar 2026 06:58:58 +0000
+Message-ID: <496802.patch.ff02e52070cd@nixpkgs.nixlore.dev>
 In-Reply-To: <496802@nixpkgs.nixlore.dev>
 References: <496802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802/commits/e9471178eaaf060a181a3588247b711a94659c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802/commits/ff02e52070cd749319cde3979c1c2292b276d023
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f83a8e85b4f5d0e978fdf9c9c55e08bbf42c0703 because it
-broke home-assistant.tests.components.energyzero.
+This reverts commit 13716aff67c4d39ad7fcfd0615fbaa101d73b056 because it
+broke home-assistant.tests.components.holiday.
 ---
- pkgs/development/python-modules/energyzero/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/holidays/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/energyzero/default.nix b/pkgs/development/python-modules/energyzero/default.nix
-index dee80614ff94..94a3fe441a1b 100644
---- a/pkgs/development/python-modules/energyzero/default.nix
-+++ b/pkgs/development/python-modules/energyzero/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index db4da8a1c994..647859ca8621 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -8,7 +8,6 @@
+   numpy,
+   polib,
+   pytest-cov-stub,
+-  pytest-xdist,
+   pytestCheckHook,
+   python-dateutil,
+   setuptools,
+@@ -16,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "energyzero";
--  version = "5.0.0";
-+  version = "4.0.1";
+   pname = "holidays";
+-  version = "0.89";
++  version = "0.85";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "klaasnicolaas";
-     repo = "python-energyzero";
+     owner = "vacanza";
+     repo = "python-holidays";
      tag = "v${version}";
--    hash = "sha256-gX8clg0xqIhk8/RYV6P5exnzXPLmYLGUX65Y0Nwt2F8=";
-+    hash = "sha256-Tisng08X/jyNtT27qy1hH6qM6Nqho/X8bg1tFg1oIx8=";
+-    hash = "sha256-g7f0364Xxz+jTjgA8y0nEPbzNalQdMLdwoBZ2odq1W0=";
++    hash = "sha256-ExleK66foB2Q/KK7zcPJ16q4ucz3gOkntB2SQETfHqk=";
    };
  
+   build-system = [
+@@ -37,10 +36,6 @@ buildPythonPackage rec {
+ 
    postPatch = ''
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module for getting the dynamic prices from EnergyZero";
-     homepage = "https://github.com/klaasnicolaas/python-energyzero";
--    changelog = "https://github.com/klaasnicolaas/python-energyzero/releases/tag/${src.tag}";
-+    changelog = "https://github.com/klaasnicolaas/python-energyzero/releases/tag/v${version}";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
+     patchShebangs scripts/l10n/*.py
+-
+-    # generating l10n files imports holidays before distinfo metadata exists
+-    substituteInPlace holidays/version.py \
+-      --replace-fail 'version("holidays")' '"${version}"'
+   '';
+ 
+   preBuild = ''
+@@ -56,7 +51,6 @@ buildPythonPackage rec {
+     numpy
+     polib
+     pytest-cov-stub
+-    pytest-xdist
+     pytestCheckHook
+   ];
+ 
