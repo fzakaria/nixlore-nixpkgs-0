@@ -1,46 +1,45 @@
-From: "CherryKitten" <sammy@cherrykitten.dev>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] gotosocial: 0.20.3 -> 0.21.0
-Date: Thu, 05 Mar 2026 23:38:04 +0000
-Message-ID: <497020.patch.dbd9010326ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] forgejo-runner: 12.7.0 -> 12.7.1
+Date: Thu, 05 Mar 2026 23:38:05 +0000
+Message-ID: <497020.patch.f2d612168de8@nixpkgs.nixlore.dev>
 In-Reply-To: <497020@nixpkgs.nixlore.dev>
 References: <497020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/dbd9010326ef4c3f69d9e92e804f536f0b152047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/f2d612168de8b2beef4c45b2b0a65c649ffd02fc
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 26ba2ddc46a705489368357ba63570335182fbd5)
+Changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.7.1
+(cherry picked from commit a7abbfe9548c99af69e664565eb759b7e7978440)
 ---
- pkgs/by-name/go/gotosocial/package.nix | 6 +++---
+ pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 5188263f0652..c9df25d418eb 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -9,11 +9,11 @@ let
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
- 
--  version = "0.20.3";
-+  version = "0.21.0";
- 
-   web-assets = fetchurl {
-     url = "https://codeberg.org/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
--    hash = "sha256-Xh4SgzBG2Cm4SaMb9lebW/gBv94HuVXNSjd8L+bowUg=";
-+    hash = "sha256-eExVquNTXkvxg0SAR60kXi5mnROp+tHNO3os1K+rWzU=";
-   };
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index a9377913f8c8..579941cea7c3 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -49,17 +49,17 @@ let
  in
- buildGo124Module rec {
-@@ -23,7 +23,7 @@ buildGo124Module rec {
-   src = fetchFromCodeberg {
-     inherit owner repo;
-     tag = "v${version}";
--    hash = "sha256-tWICsPN9r3mJqcs0EHE1+QFhQCzI1pD1eXZXSi2Peo4=";
-+    hash = "sha256-ifSm3tV8P435v7WUS2BYXfVS3FHu9Axz3IQWGdTw3Bg=";
+ buildGoModule rec {
+   pname = "forgejo-runner";
+-  version = "12.7.0";
++  version = "12.7.1";
+ 
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-pQYlacbctW+Cbm3abDps2ZpqX/iPhgAgJnBsaXcny6w=";
++    hash = "sha256-agPlx+bBBqFZnoxxedVvKcAZ7QP09YqaY3TfOunDBOM=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-nceLZzbSk56l3NLgusw6JKi1owniQVudNDgC7fsHxYQ=";
++  vendorHash = "sha256-wGCOcrQRxe+1P7deuPwox8yo2GXhI9GgXuMTY81TFKo=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
