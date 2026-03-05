@@ -1,15 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastddsgen: 4.2.0 -> 4.3.0, drop patches
-Date: Wed, 04 Mar 2026 23:29:27 +0000
-Message-ID: <494895.merged.1772666967@nixpkgs.nixlore.dev>
-In-Reply-To: <494895@nixpkgs.nixlore.dev>
-References: <494895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: build web assets from source
+Date: Thu, 05 Mar 2026 01:48:41 +0000
+Message-ID: <495006.r3893093360@nixpkgs.nixlore.dev>
+In-Reply-To: <495006@nixpkgs.nixlore.dev>
+References: <495006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494895
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495006#pullrequestreview-3893093360
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d57e4a39f850f7a029a843406860e5db75d81dd3.
+Approved.
+
+This is a great change. I believe it also will allow us to start auto updating to new released package versions via nixpkgs-update / updateScript. I believe the main blocker before was this inner web-assets derivation.
+
+Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
