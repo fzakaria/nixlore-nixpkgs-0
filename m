@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newdoc: 2.18.6 -> 2.18.7
-Date: Thu, 05 Mar 2026 02:49:08 +0000
-Message-ID: <496762.patch.3ab44e8bac77@nixpkgs.nixlore.dev>
-In-Reply-To: <496762@nixpkgs.nixlore.dev>
-References: <496762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 145.0.7632.116-1 -> 145.0.7632.159-1
+Date: Thu, 05 Mar 2026 02:49:18 +0000
+Message-ID: <496730.r3893286396@nixpkgs.nixlore.dev>
+In-Reply-To: <496730@nixpkgs.nixlore.dev>
+References: <496730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496762/commits/3ab44e8bac771d482515c7c9bc5161ad6129ec53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496730#pullrequestreview-3893286396
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/newdoc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ne/newdoc/package.nix b/pkgs/by-name/ne/newdoc/package.nix
-index 23697a014d02..15a297cc1200 100644
---- a/pkgs/by-name/ne/newdoc/package.nix
-+++ b/pkgs/by-name/ne/newdoc/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "newdoc";
--  version = "2.18.6";
-+  version = "2.18.7";
- 
-   src = fetchFromGitHub {
-     owner = "redhat-documentation";
-     repo = "newdoc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fd5B6xC/wKiaepHy5GsHeyqzghcnNCOT7GySfIEW8IM=";
-+    hash = "sha256-hAqmBH/Di9Zo5mB1lFp/wPAyRndoHWQRdRSWal1QFF8=";
-   };
- 
--  cargoHash = "sha256-6VIC+OZifbIRWKtbG+MFLxhK8C2PM1pFr3MjF2hf6vs=";
-+  cargoHash = "sha256-S8rjpRsL50f3YqLTwIpch0/sBQZhIlFnMu25tIZFXtU=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/1py7v0ny1q9j9qbh7x1h4r8bk8ac957y-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496730`
+Commit: `59231173aca39869163068f3fa3831efc8342d4d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
