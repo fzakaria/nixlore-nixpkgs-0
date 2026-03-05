@@ -1,15 +1,28 @@
-From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/scx-loader: init scx-loader at 1.1.1
-Date: Thu, 05 Mar 2026 12:33:57 +0000
-Message-ID: <483360.c4004745774@nixpkgs.nixlore.dev>
-In-Reply-To: <483360@nixpkgs.nixlore.dev>
-References: <483360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groovy-language-server: init at 0-unstable-2025-12-03
+Date: Thu, 05 Mar 2026 21:07:22 +0000
+Message-ID: <483523.c4007794804@nixpkgs.nixlore.dev>
+In-Reply-To: <483523@nixpkgs.nixlore.dev>
+References: <483523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360#issuecomment-4004745774
-X-GitHub-Login: name-tar-xz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483523#issuecomment-4007794804
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-scx-loader only supports a subset of all scx schedulers which are listed [here](https://github.com/sched-ext/scx-loader/blob/c21306e11f44670dbd2f8e0b2030468e736a051c/crates/scx_loader/src/main.rs#L113). Adding more schedulers would require patching it for each new scheduler (eg: https://github.com/sched-ext/scx-loader/pull/36, https://github.com/sched-ext/scx-loader/pull/9). So it wouldn't be able to replace the nixos module without patches.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483523`
+Commit: `5d2283589c547d3f0f836db7d95a2d12784adc69`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- groovy-language-server
+- nixpkgs-manual
