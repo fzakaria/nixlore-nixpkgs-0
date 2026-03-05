@@ -1,69 +1,54 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] roboto-serif: use installFonts
-Date: Thu, 05 Mar 2026 19:23:54 +0000
-Message-ID: <496974.patch.aae62105afad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] roboto-slab: use installFonts
+Date: Thu, 05 Mar 2026 19:23:55 +0000
+Message-ID: <496974.patch.e61b0ea7287b@nixpkgs.nixlore.dev>
 In-Reply-To: <496974@nixpkgs.nixlore.dev>
 References: <496974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496974/commits/aae62105afad782fa7f18b6fcbcf7b91e7c058b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496974/commits/e61b0ea7287b5927f49d855c06f7c992060c6dd2
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/roboto-serif/package.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ pkgs/by-name/ro/roboto-slab/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ro/roboto-serif/package.nix b/pkgs/by-name/ro/roboto-serif/package.nix
-index d56d902adf47..96cfc91421ff 100644
---- a/pkgs/by-name/ro/roboto-serif/package.nix
-+++ b/pkgs/by-name/ro/roboto-serif/package.nix
-@@ -3,14 +3,20 @@
-   stdenvNoCC,
-   fetchurl,
-   unzip,
+diff --git a/pkgs/by-name/ro/roboto-slab/package.nix b/pkgs/by-name/ro/roboto-slab/package.nix
+index 7e14f377c0d1..8f00f9531931 100644
+--- a/pkgs/by-name/ro/roboto-slab/package.nix
++++ b/pkgs/by-name/ro/roboto-slab/package.nix
+@@ -1,10 +1,11 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchFromGitHub,
 +  installFonts,
  }:
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "roboto-serif";
-   version = "1.008";
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   pname = "roboto-slab";
+   version = "2.000";
  
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   src = fetchurl {
--    url = "https://github.com/googlefonts/roboto-serif/releases/download/v${version}/RobotoSerifFonts-v${version}.zip";
-+    url = "https://github.com/googlefonts/roboto-serif/releases/download/v${finalAttrs.version}/RobotoSerifFonts-v${finalAttrs.version}.zip";
-     hash = "sha256-Nm9DcxL0CgA51nGeZJPWSCipgqwnNPlhj0wHyGhLaYQ=";
+@@ -15,14 +16,11 @@ stdenv.mkDerivation {
+     sha256 = "1v6z0a2xgwgf9dyj62sriy8ckwpbwlxkki6gfax1f4h4livvzpdn";
    };
- 
-@@ -18,16 +24,9 @@ stdenvNoCC.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     unzip
-+    installFonts
-   ];
  
 -  installPhase = ''
--    runHook preInstall
--
--    install -Dm644 variable/*.ttf -t $out/share/fonts/truetype
--
--    runHook postInstall
--  '';
--
+-    mkdir -p $out/share/fonts/truetype
+-    cp -a fonts/static/*.ttf $out/share/fonts/truetype/
++  postPatch = ''
++    rm -r ./old
+   '';
+ 
+-  outputHashAlgo = "sha256";
+-  outputHashMode = "recursive";
+-  outputHash = "0g663npi5lkvwcqafd4cjrm90ph0nv1lig7d19xzfymnj47qpj8x";
++  nativeBuildInputs = [ installFonts ];
+ 
    meta = {
-     description = "Roboto family of fonts";
-     longDescription = ''
-@@ -40,4 +39,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = with lib.maintainers; [ wegank ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+     homepage = "https://fonts.google.com/specimen/Roboto+Slab";
