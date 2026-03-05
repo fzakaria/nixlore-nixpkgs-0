@@ -1,19 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.2.20 -> 2026.3.3
-Date: Thu, 05 Mar 2026 09:41:52 +0000
-Message-ID: <496763.r3895220285@nixpkgs.nixlore.dev>
-In-Reply-To: <496763@nixpkgs.nixlore.dev>
-References: <496763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kontainer: 1.3.0 -> 1.4.1
+Date: Thu, 05 Mar 2026 09:42:29 +0000
+Message-ID: <496828.c4003752650@nixpkgs.nixlore.dev>
+In-Reply-To: <496828@nixpkgs.nixlore.dev>
+References: <496828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496763#pullrequestreview-3895220285
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496828#issuecomment-4003752650
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
