@@ -1,12 +1,12 @@
 From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scala-next: 3.8.1 -> 3.8.2
-Date: Thu, 05 Mar 2026 13:44:54 +0000
-Message-ID: <496896.c4005161315@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 13:48:15 +0000
+Message-ID: <496896.c4005182939@nixpkgs.nixlore.dev>
 In-Reply-To: <496896@nixpkgs.nixlore.dev>
 References: <496896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496896#issuecomment-4005161315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496896#issuecomment-4005182939
 X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
