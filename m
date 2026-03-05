@@ -1,46 +1,90 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fasm: 1.73.74 -> 1.73.75
-Date: Thu, 05 Mar 2026 04:43:42 +0000
-Message-ID: <496782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fasm: 1.73.74 -> 1.73.75
+Date: Thu, 05 Mar 2026 04:43:43 +0000
+Message-ID: <496782.patch.59cc4d3be46b@nixpkgs.nixlore.dev>
+In-Reply-To: <496782@nixpkgs.nixlore.dev>
+References: <496782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496782/commits/59cc4d3be46bd8cf917159a2dbf624b508eff00d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496782
-base-commit: 5ba73e27226f8509ac6f3e15b65c5bd5384f21c9
+ pkgs/development/compilers/fasm/bin.nix     | 26 +++++++++++++++++++--
+ pkgs/development/compilers/fasm/default.nix |  4 +++-
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/fasm/bin.nix b/pkgs/development/compilers/fasm/bin.nix
+index 1428eb91179f..21a40595f6a9 100644
+--- a/pkgs/development/compilers/fasm/bin.nix
++++ b/pkgs/development/compilers/fasm/bin.nix
+@@ -2,15 +2,18 @@
+   stdenvNoCC,
+   lib,
+   fetchurl,
++  writeShellScript,
++  curl,
++  nix-update,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "fasm-bin";
+-  version = "1.73.34";
++  version = "1.73.35";
+ 
+   src = fetchurl {
+     url = "https://flatassembler.net/fasm-${finalAttrs.version}.tgz";
+-    hash = "sha256-CAlGTsfvpDRWsHh9UysgBorjX+mygEWjFeRaznyDszw=";
++    hash = "sha256-o03sfQvC3Hn6q7aL2LwvYrbPsx1pwBRJNnzkzYCYk04=";
+   };
+ 
+   installPhase = ''
+@@ -21,6 +24,25 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = writeShellScript "update-fasm" ''
++    set -euo pipefail
++
++    version=""
++    while IFS= read -r line; do
++      if [[ "$line" =~ fasm-([0-9]+\.[0-9]+\.[0-9]+)\.tgz ]]; then
++        version="''${BASH_REMATCH[1]}"
++        break
++      fi
++    done < <(${lib.getExe curl} -fsSL https://flatassembler.net/download.php)
++
++    if [[ -z "$version" ]]; then
++      echo "Could not determine latest fasm version" >&2
++      exit 1
++    fi
++
++    ${lib.getExe nix-update} fasm-bin --version "$version"
++  '';
++
+   meta = {
+     description = "x86(-64) macro assembler to binary, MZ, PE, COFF, and ELF";
+     homepage = "https://flatassembler.net/";
+diff --git a/pkgs/development/compilers/fasm/default.nix b/pkgs/development/compilers/fasm/default.nix
+index 13dde1459657..02776217b25a 100644
+--- a/pkgs/development/compilers/fasm/default.nix
++++ b/pkgs/development/compilers/fasm/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ fasm-bin ];
+ 
+   buildPhase = ''
+-    fasm source/Linux${lib.optionalString isx86_64 "/x64"}/fasm.asm fasm
++    fasm source/linux${lib.optionalString isx86_64 "/x64"}/fasm.asm fasm
+     for tool in listing prepsrc symbols; do
+       fasm tools/libc/$tool.asm
+       cc -o tools/libc/fasm-$tool tools/libc/$tool.o
+@@ -33,4 +33,6 @@ stdenv.mkDerivation {
+     cp -r examples/ *.txt tools/fas.txt $docs
+     cp tools/readme.txt $docs/tools.txt
+   '';
++
++  passthru.updateScript = fasm-bin.updateScript;
+ }
