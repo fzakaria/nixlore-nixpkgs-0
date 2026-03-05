@@ -1,15 +1,24 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk_9_6: init at 9.6.0
-Date: Thu, 05 Mar 2026 15:15:26 +0000
-Message-ID: <496715.c4005800694@nixpkgs.nixlore.dev>
-In-Reply-To: <496715@nixpkgs.nixlore.dev>
-References: <496715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] home-assistant: support prowl component
+Date: Thu, 05 Mar 2026 15:16:12 +0000
+Message-ID: <496911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496715#issuecomment-4005800694
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It trigger rebuild of openusd on darwin cause of https://github.com/NixOS/nixpkgs/blob/80bdc1e5ce51f56b19791b52b2901187931f5353/pkgs/development/python-modules/openusd/default.nix#L82
+Bot-based backport to `release-25.11`, triggered by a label in #464430.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496911
+base-commit: d57ee4aae4393bc696d034547bcacd4474661333
