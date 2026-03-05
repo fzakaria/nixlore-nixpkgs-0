@@ -1,15 +1,17 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebox: 0.23.1 -> 0.24.0
-Date: Thu, 05 Mar 2026 13:47:02 +0000
-Message-ID: <496527.c4005175185@nixpkgs.nixlore.dev>
-In-Reply-To: <496527@nixpkgs.nixlore.dev>
-References: <496527@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_clickhouse:_26.1.3.52-stable_=E2=86=92_26.2.3.2?= =?utf-8?q?-stable,_clickhouse-lts:_25.8.15.35-lts_=E2=86=92_25.8.18.1-lts?=
+Date: Thu, 05 Mar 2026 13:48:39 +0000
+Message-ID: <496435.c4005185541@nixpkgs.nixlore.dev>
+In-Reply-To: <496435@nixpkgs.nixlore.dev>
+References: <496435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496527#issuecomment-4005175185
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496435#issuecomment-4005185541
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes: #496661 #496660 #496659
+> @misuzu Added a wait condition that fixes this.
+
+The test still fails for me...
