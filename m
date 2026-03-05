@@ -1,27 +1,23 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 4.1.1 -> 5.2.0
-Date: Thu, 05 Mar 2026 16:31:41 +0000
-Message-ID: <495208.rc2891100420@nixpkgs.nixlore.dev>
-In-Reply-To: <495208.rc2869660134@nixpkgs.nixlore.dev>
-References: <495208@nixpkgs.nixlore.dev> <495208.rc2869660134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xla: 0-unstable-2025-01-21 -> 0-unstable-2026-02-21
+Date: Thu, 05 Mar 2026 16:42:26 +0000
+Message-ID: <495323.c4006358010@nixpkgs.nixlore.dev>
+In-Reply-To: <495323@nixpkgs.nixlore.dev>
+References: <495323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495208#discussion_r2891100420
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495323#issuecomment-4006358010
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-> @@ -6,22 +6,32 @@
-> [...]
-> -    hash = "sha256-nWp8cG0lFYUEO11lcZGkqx5QvOSfSVnqIqpHA8YAN30=";
-> +    hash = "sha256-Az2pZriKPXgLK1QarwycWUEn5VBufUQdYomYlpStOrY=";
->    };
->  
-> +  # This package uses the `if TYPE_CHECKING:` pattern in the test code to avoid
-> +  # expensive imports (see https://docs.python.org/3/library/typing.html#typing.TYPE_CHECKING for more info on this pattern).
-> +  # In Python 3.13, this makes tests fail with errors like "NameError: name 'AiohttpClientMocker' is not defined" error.
-> +  # However, Python 3.14 introduces lazy annotations (see https://peps.python.org/pep-0563/), which should fix this problem.
+> Aren't FODs disallowed to reference store paths? Well, in a way that's clearly visible to Nix that is. How did they sneak in?
 
-I now pushed a change to use the `import` approach. Unfortunately, it wasn't completely trivial, I had to make sure that the `import` line isn't already in the file (otherwise Python would complain and fail).
+That's a good question! I tracked this down to `buildBazelPackage` and in particular this line: https://github.com/NixOS/nixpkgs/blob/6f8f61df9e377f9dc9b0d18c45024ca6a57bb99a/pkgs/build-support/build-bazel-package/default.nix#L235
+
+Because we are compressing the tar, the paths are garbled and sneak past the /nix/store path checker. I have a WIP branch that tars-but-does-not-compress the deps output and the checker correctly fires with this change. And AFAICT there is no upside to compressing here: the deps tarball is an intermediate/ephemeral build artifact, and we are just wasting cpu cycles compressing and decompressing it. 
+
+This would also be a quality-of-life win for anyone working with `buildBazelPackage` IMHO. These /nix/store paths are a major source of deps hash volatility.
+
+cc @Ericson2314 from our convo last night
