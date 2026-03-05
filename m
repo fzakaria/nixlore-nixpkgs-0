@@ -1,19 +1,15 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.43.2 -> 0.47.0
-Date: Thu, 05 Mar 2026 15:02:42 +0000
-Message-ID: <496766.r3897293604@nixpkgs.nixlore.dev>
-In-Reply-To: <496766@nixpkgs.nixlore.dev>
-References: <496766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero-beta: drop
+Date: Thu, 05 Mar 2026 15:07:22 +0000
+Message-ID: <496900.c4005740746@nixpkgs.nixlore.dev>
+In-Reply-To: <496900@nixpkgs.nixlore.dev>
+References: <496900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496766#pullrequestreview-3897293604
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496900#issuecomment-4005740746
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
+Please add entry in `pkgs/top-level/aliases.nix`
