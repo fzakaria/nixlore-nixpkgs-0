@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.librehardwaremonitor-api: 1.9.1 -> 1.10.1
-Date: Thu, 05 Mar 2026 03:34:48 +0000
-Message-ID: <491969.reopened.1772681688@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 03:37:55 +0000
+Message-ID: <491969.merged.1772681875@nixpkgs.nixlore.dev>
 In-Reply-To: <491969@nixpkgs.nixlore.dev>
 References: <491969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491969
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into wip-home-assistant as 50cfd872a6d7415501aaf407dd0e8b2f7884f174.
