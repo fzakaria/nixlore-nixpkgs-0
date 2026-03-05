@@ -1,29 +1,28 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argagg: move NIX_CFLAGS_COMPILE into env for structuredAttrs
-Date: Thu, 05 Mar 2026 09:48:32 +0000
-Message-ID: <496830.c4003790439@nixpkgs.nixlore.dev>
-In-Reply-To: <496830@nixpkgs.nixlore.dev>
-References: <496830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egctl: 1.6.4 -> 1.7.0
+Date: Thu, 05 Mar 2026 09:48:47 +0000
+Message-ID: <496759.c4003791820@nixpkgs.nixlore.dev>
+In-Reply-To: <496759@nixpkgs.nixlore.dev>
+References: <496759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496830#issuecomment-4003790439
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496759#issuecomment-4003791820
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@maxbrunet wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: maxbrunet is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 496830`
-Commit: `f28cd3e0a989890c9bdabad09e2f4660eab8b9bb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- appimageupdate
-- appimageupdate-qt
-- argagg
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
