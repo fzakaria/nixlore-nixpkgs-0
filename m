@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] Revert "python3Packages.meteo-lt-pkg: 0.2.4 -> 0.4.0"
-Date: Thu, 05 Mar 2026 06:59:00 +0000
-Message-ID: <496802.patch.aa8225dcfb9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] Revert "python3Packages.nsapi: 3.1.3 -> 3.2.1"
+Date: Thu, 05 Mar 2026 06:59:01 +0000
+Message-ID: <496802.patch.fcffc9341017@nixpkgs.nixlore.dev>
 In-Reply-To: <496802@nixpkgs.nixlore.dev>
 References: <496802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802/commits/aa8225dcfb9b23b8a12fead4fa553a73f4a518b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496802/commits/fcffc93410170713a89763c78de7d81899a69f74
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit d08dbe1520ef855e81fe28109ad90ecc48fab1b8 because it
-broke home-assistant.tests.components.meteo_lt.
+This reverts commit 2a66c41b11334867422940d6151e3363f49a1e5c because it
+broke home-assistant.tests.components.nederlandse_spoorwegen.
 ---
- pkgs/development/python-modules/meteo-lt-pkg/default.nix | 4 ++--
+ pkgs/development/python-modules/nsapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meteo-lt-pkg/default.nix b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-index 6b556f7a5e82..dd1639485fce 100644
---- a/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-+++ b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/nsapi/default.nix b/pkgs/development/python-modules/nsapi/default.nix
+index 2f50f218aee6..cb92ca9806d0 100644
+--- a/pkgs/development/python-modules/nsapi/default.nix
++++ b/pkgs/development/python-modules/nsapi/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "meteo-lt-pkg";
--  version = "0.4.0";
-+  version = "0.2.4";
+   pname = "nsapi";
+-  version = "3.2.1";
++  version = "3.1.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Brunas";
-     repo = "meteo_lt-pkg";
+     owner = "aquatix";
+     repo = "ns-api";
      tag = "v${version}";
--    hash = "sha256-JYuWO9w0JHjmx4pnjh/WSKJNxVePkqWzPew0wd06uJ8=";
-+    hash = "sha256-OjIBgIOSJ65ryIF4D/UUUa1Oq0sPkKnaQEJeviimqhE=";
+-    hash = "sha256-eZT6DU68wcEYyoFejECuluzit9MDA269zaKVFWpSuc8=";
++    hash = "sha256-Buhc0643WeX/4ZU/RkzNWiFjfEAJUtNL6uJ98unTnCg=";
    };
  
    build-system = [ setuptools ];
