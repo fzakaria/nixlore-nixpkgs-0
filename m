@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.imgw-pib: 2.0.1 -> 2.0.2
-Date: Thu, 05 Mar 2026 03:29:55 +0000
-Message-ID: <493963.merged.1772681395@nixpkgs.nixlore.dev>
-In-Reply-To: <493963@nixpkgs.nixlore.dev>
-References: <493963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: init at 0.11.0
+Date: Thu, 05 Mar 2026 09:35:56 +0000
+Message-ID: <493842.c4003705241@nixpkgs.nixlore.dev>
+In-Reply-To: <493842@nixpkgs.nixlore.dev>
+References: <493842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493963
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493842#issuecomment-4003705241
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as 773a4cf82a3fcd4dc6de0f439c9c5a79a2a3c84e.
+went ahead and merged https://github.com/NixOS/nixpkgs/pull/495431 which duplicates this. feel free to open another PR to add yourself as co-maintainer, if you & macalinao are both interested in that, and thanks for the contribution nonetheless
