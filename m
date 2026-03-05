@@ -1,63 +1,18 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.131.0 -> 1.132.0
-Date: Wed, 04 Mar 2026 23:47:29 +0000
-Message-ID: <496464.c4001018491@nixpkgs.nixlore.dev>
-In-Reply-To: <496464@nixpkgs.nixlore.dev>
-References: <496464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 145.0.7632.116 -> 145.0.7632.159
+Date: Thu, 05 Mar 2026 00:01:13 +0000
+Message-ID: <496322.c4001074726@nixpkgs.nixlore.dev>
+In-Reply-To: <496322@nixpkgs.nixlore.dev>
+References: <496322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496464#issuecomment-4001018491
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496322#issuecomment-4001074726
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Google updated their blog post, which mentions the following CVEs now:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 496464`
-Commit: [`24ced627833d899b508d01b8f7771e6f8a636eb2`](https://github.com/NixOS/nixpkgs/commit/24ced627833d899b508d01b8f7771e6f8a636eb2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24ced627833d899b508d01b8f7771e6f8a636eb2..pull/496464/head))
-Merge: [`6426bef120d881e4c6443d06109f31e3730a8f1e`](https://github.com/NixOS/nixpkgs/commit/6426bef120d881e4c6443d06109f31e3730a8f1e)
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/22693470158
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
+CVE-2026-3536 CVE-2026-3537 CVE-2026-3538 CVE-2026-3539 CVE-2026-3540
+CVE-2026-3541 CVE-2026-3542 CVE-2026-3543 CVE-2026-3544 CVE-2026-3545
