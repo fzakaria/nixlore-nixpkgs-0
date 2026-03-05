@@ -1,17 +1,27 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.40.5 -> 0.41.0
-Date: Thu, 05 Mar 2026 16:44:24 +0000
-Message-ID: <495838.r3898017353@nixpkgs.nixlore.dev>
-In-Reply-To: <495838@nixpkgs.nixlore.dev>
-References: <495838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kiwix-serve: init module
+Date: Thu, 05 Mar 2026 17:35:30 +0000
+Message-ID: <496047.rc2891347073@nixpkgs.nixlore.dev>
+In-Reply-To: <496047.patch.8c6fb9a75252@nixpkgs.nixlore.dev>
+References: <496047@nixpkgs.nixlore.dev> <496047.patch.8c6fb9a75252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495838#pullrequestreview-3898017353
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496047#discussion_r2891347073
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/kiwix-serve.nix b/nixos/modules/services/misc/kiwix-serve.nix
+> @@ -0,0 +1,179 @@
+> [...]
+> +      {
+> +        description = "ZIM file HTTP server";
+> +        after = [ "network.target" ];
+> +        wantedBy = [ "multi-user.target" ];
+> +
+> +        script = ''
+> +          ${startCommand} ${lib.optionalString (cfg.library != { }) ''"${mkLibrary cfg.library}"/*''}
+> +        '';
 
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+`script` is only needed when executing multiple commands. since this is only a single command, it can be specified as `serviceConfig.ExecStart = "${startCommand} ...";`. this is a bit easier to manage as sysadmin, since it surfaces the actual `kiwix-serve` command directly in `systemctl cat kiwix-serve` or `systemctl edit --runtime kiwix-serve` etc.
