@@ -1,23 +1,15 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stirling-pdf: 2.4.5 -> 2.6.0; nixos/stirling-pdf: add timhae as maintainer
-Date: Thu, 05 Mar 2026 16:34:44 +0000
-Message-ID: <496929.rc2891113817@nixpkgs.nixlore.dev>
-In-Reply-To: <496929.rc2891016485@nixpkgs.nixlore.dev>
-References: <496929@nixpkgs.nixlore.dev> <496929.rc2891016485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.4.22 -> 6.5.9
+Date: Thu, 05 Mar 2026 16:35:30 +0000
+Message-ID: <496916.c4006333147@nixpkgs.nixlore.dev>
+In-Reply-To: <496916@nixpkgs.nixlore.dev>
+References: <496916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496929#discussion_r2891113817
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496916#issuecomment-4006333147
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stirling-pdf/package.nix b/pkgs/by-name/st/stirling-pdf/package.nix
-> @@ -15,7 +15,7 @@
->    wrapGAppsHook3,
->  
->    glib-networking,
-> -  jre,
-> +  openjdk25,
-
-thanks for the suggestion, I updated the pr
+I personally dislike adding apostrophes to variables, but that's only personal preference. You can go ahead with `php'` :)
