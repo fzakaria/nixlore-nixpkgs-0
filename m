@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: 0.1.34592 -> 0.1.34770
-Date: Thu, 05 Mar 2026 11:52:23 +0000
-Message-ID: <496864.patch.b410183b980c@nixpkgs.nixlore.dev>
-In-Reply-To: <496864@nixpkgs.nixlore.dev>
-References: <496864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.diffs-nvim: init at 0.3.0-unstable-2026-03-05
+Date: Thu, 05 Mar 2026 11:52:33 +0000
+Message-ID: <496846.c4004519198@nixpkgs.nixlore.dev>
+In-Reply-To: <496846@nixpkgs.nixlore.dev>
+References: <496846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496864/commits/b410183b980c299b63e5f12f874bf27eb105c1aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496846#issuecomment-4004519198
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/circleci-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/circleci-cli/package.nix b/pkgs/by-name/ci/circleci-cli/package.nix
-index 5acaff20d3bf..bedd2f5016d1 100644
---- a/pkgs/by-name/ci/circleci-cli/package.nix
-+++ b/pkgs/by-name/ci/circleci-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "circleci-cli";
--  version = "0.1.34592";
-+  version = "0.1.34770";
- 
-   src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = "circleci-cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-yvR38Tyju26D0EdH7s1yioGr32l8d3VfHgC7lY2OmF4=";
-+    sha256 = "sha256-UTlwpAraM7Q4pEtB3i8h0uDpGG64wYm+2a+47q7R7UA=";
-   };
- 
-   vendorHash = "sha256-GRWo9oq8M7zJoWCg6iNLbR+DPXvMXF3v+YRU2BBH5+8=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496846 --package vimPlugins.diffs-nvim`
+Commit: `730cb058d5eceb9deba8e44a831cfec4d6137a64`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diffs-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diffs-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diffs-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diffs-nvim
