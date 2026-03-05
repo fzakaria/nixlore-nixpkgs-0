@@ -1,62 +1,39 @@
-From: "Myles Wirth" <regime_skylark.0y@icloud.com>
+From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] calendr: init at 1.20.3
-Date: Thu, 05 Mar 2026 20:40:24 +0000
-Message-ID: <496982.patch.15b221dacd79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calendr: 1.22.2 -> 1.26.0
+Date: Thu, 05 Mar 2026 20:40:25 +0000
+Message-ID: <496982.patch.876394c43f93@nixpkgs.nixlore.dev>
 In-Reply-To: <496982@nixpkgs.nixlore.dev>
 References: <496982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496982/commits/15b221dacd799a7bfbadcbb06cf40bbe133b1238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496982/commits/876394c43f934889e27c2cb7639a0278a7873182
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (gpt-6-luna)
 ---
- pkgs/by-name/ca/calendr/package.nix | 37 +++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ca/calendr/package.nix
+ pkgs/by-name/ca/calendr/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ca/calendr/package.nix b/pkgs/by-name/ca/calendr/package.nix
-new file mode 100644
-index 000000000000..13c074e2446b
---- /dev/null
+index 13c074e2446b..8d8716ffdd5e 100644
+--- a/pkgs/by-name/ca/calendr/package.nix
 +++ b/pkgs/by-name/ca/calendr/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchurl,
-+  stdenvNoCC,
-+  unzip,
-+  nix-update-script,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "calendr";
-+  version = "1.20.3";
-+
-+  src = fetchurl {
-+    url = "https://github.com/pakerwreah/Calendr/releases/download/v${finalAttrs.version}/Calendr.zip";
-+    hash = "sha256-l3ZEYRW4/17+DxrFbKLPGkZ+ce3Ss06yZBYb4VDGd+Y=";
-+  };
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  sourceRoot = "Calendr.app";
-+
-+  installPhase = ''
-+    mkdir -p "$out/Applications/Calendr.app"
-+    cp -R . "$out/Applications/Calendr.app"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/pakerwreah/Calendr/releases/tag/v${finalAttrs.version}";
-+    description = "Menu bar calendar for macOS";
-+    homepage = "https://github.com/pakerwreah/Calendr";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+@@ -7,11 +7,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "calendr";
+-  version = "1.20.3";
++  version = "1.26.0";
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/pakerwreah/Calendr/releases/download/v${finalAttrs.version}/Calendr.zip";
+-    hash = "sha256-l3ZEYRW4/17+DxrFbKLPGkZ+ce3Ss06yZBYb4VDGd+Y=";
++    hash = "sha256-ZCwJVv0PFpgS3zrO0Ny8ireoYfCgF9ohCUAIE/3tDV4=";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
