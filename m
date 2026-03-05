@@ -1,17 +1,27 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rimsort: 1.0.47 -> 1.0.73
-Date: Thu, 05 Mar 2026 20:43:08 +0000
-Message-ID: <496387.r3899536289@nixpkgs.nixlore.dev>
-In-Reply-To: <496387@nixpkgs.nixlore.dev>
-References: <496387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
+Date: Thu, 05 Mar 2026 20:57:04 +0000
+Message-ID: <496325.rc2892286073@nixpkgs.nixlore.dev>
+In-Reply-To: <496325.rc2892156231@nixpkgs.nixlore.dev>
+References: <496325@nixpkgs.nixlore.dev> <496325.rc2892156231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496387#pullrequestreview-3899536289
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#discussion_r2892286073
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
+> @@ -0,0 +1,289 @@
+> [...]
+> +
+> +    instances = mkOption {
+> +      default = { };
+> +      description = ''
+> +        Forgejo Actions Runner instances.
+> +      '';
+> +      type = attrsOf (submodule {
+> +        options = {
 
-Reviewed-by: weirdrock <weirdrock@users.noreply.github.com>
+That's the pattern I typically use, and added here.
