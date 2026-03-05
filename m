@@ -1,41 +1,34 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] mailpit: 1.28.3 -> 1.29.2
-Date: Thu, 05 Mar 2026 23:38:34 +0000
-Message-ID: <497020.patch.b6b67fa84e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] mailpit: fix build on aarch64-linux
+Date: Thu, 05 Mar 2026 23:38:35 +0000
+Message-ID: <497020.patch.74b7dc8491ef@nixpkgs.nixlore.dev>
 In-Reply-To: <497020@nixpkgs.nixlore.dev>
 References: <497020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/b6b67fa84e55716f2cc280765ac296a450f7b4d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497020/commits/74b7dc8491ef848ce659f3e3a76962fb2c795202
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/494723 / CVE-2026-27808
-
-Changes:
-https://github.com/axllent/mailpit/releases/tag/v1.29.2
-https://github.com/axllent/mailpit/releases/tag/v1.29.1
-https://github.com/axllent/mailpit/releases/tag/v1.29.0
-https://github.com/axllent/mailpit/releases/tag/v1.28.4
-(cherry picked from commit 213a4667937e81592c9fae174e9f53c3e6485e4b)
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 0bb256b96893dc93ee2ae7750bb4ecd2a7d46fcf)
 ---
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ma/mailpit/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index a564becc52c2..61fbe3252bf2 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.28.3";
--  hash = "sha256-5QfGfEevV/8Epmh7cSHwB11J6wmpXzXHsPCrDms1bAo=";
--  npmDepsHash = "sha256-zyEk7OcaN8ikJFvSzIIVvTKICi8GtekT4FB2YDHzo3o=";
--  vendorHash = "sha256-yx7L7evEt0p/U8H+gNGl1sx/JZ5qg+0fInFjZK8xdp4=";
-+  version = "1.29.2";
-+  hash = "sha256-6kmxf57GOtXNPYNyvTTsklfwbjmIDmKapcOXJc6eLRk=";
-+  npmDepsHash = "sha256-DVNQe1o2yOUkZ7789nW2cV/YCpUT6ibhWK7hZlWp6tw=";
-+  vendorHash = "sha256-oHAB4V/6i+Pez7Qe9fzRKvIXqEMIsOfeFpnBRQwYv0U=";
- }
+diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
+index 4b0341c59ee2..fdc3d4831c2e 100644
+--- a/pkgs/by-name/ma/mailpit/package.nix
++++ b/pkgs/by-name/ma/mailpit/package.nix
+@@ -43,6 +43,9 @@ let
+       hash = source.npmDepsHash;
+     };
+ 
++    # error "C++20 or later required." for dependency node_modules/tree-sitter
++    env.NIX_CFLAGS_COMPILE = "-std=c++20";
++
+     nativeBuildInputs = [
+       nodejs
+       python3
