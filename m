@@ -1,37 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.spotipy: 2.25.2 -> 2.26.0
-Date: Thu, 05 Mar 2026 02:24:03 +0000
-Message-ID: <496758.patch.546fa38376ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.troi: 2026.03.03.0 -> 2026.03.10.0
+Date: Thu, 05 Mar 2026 02:24:04 +0000
+Message-ID: <496758.patch.584768e27ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <496758@nixpkgs.nixlore.dev>
 References: <496758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496758/commits/546fa38376ef52fd8912a4ec756c7af7c2739215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496758/commits/584768e27ab8d844b1435af92426dc80e5ee0387
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spotipy/default.nix | 4 ++--
+ pkgs/development/python-modules/troi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spotipy/default.nix b/pkgs/development/python-modules/spotipy/default.nix
-index 5547b667dab1..4fd9dac3cd41 100644
---- a/pkgs/development/python-modules/spotipy/default.nix
-+++ b/pkgs/development/python-modules/spotipy/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/troi/default.nix b/pkgs/development/python-modules/troi/default.nix
+index f8186db275f4..3dc53240d6be 100644
+--- a/pkgs/development/python-modules/troi/default.nix
++++ b/pkgs/development/python-modules/troi/default.nix
+@@ -26,14 +26,14 @@
  
  buildPythonPackage rec {
-   pname = "spotipy";
--  version = "2.25.2";
-+  version = "2.26.0";
-   format = "setuptools";
+   pname = "troi";
+-  version = "2026.03.03.0";
++  version = "2026.03.10.0";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XtRcBEFWylUYmX4lArHyweczZAfLH7j+ES0US01Sgsg=";
-+    hash = "sha256-32ol2CCQcu+ozqFlYI7mRIhOOAT4dittjgbKGlx/imM=";
+   src = fetchFromGitHub {
+     owner = "metabrainz";
+     repo = "troi-recommendation-playground";
+     tag = "v${version}";
+-    hash = "sha256-G7w6VPxsj+7xxKw2sMzXJAHZVyu5mmMIwhbWdWUguKs=";
++    hash = "sha256-wZeWdps60cOO5aIPZLGjZMsgEqAjnKuA56WKXVg9nuo=";
    };
  
-   propagatedBuildInputs = [
+   build-system = [
