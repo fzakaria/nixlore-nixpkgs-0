@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kontainer: 1.3.0 -> 1.4.1
-Date: Thu, 05 Mar 2026 08:25:02 +0000
-Message-ID: <496815.patch.12896b3de344@nixpkgs.nixlore.dev>
-In-Reply-To: <496815@nixpkgs.nixlore.dev>
-References: <496815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] roboto*: use installFonts
+Date: Thu, 05 Mar 2026 08:25:48 +0000
+Message-ID: <496792.rc2888461789@nixpkgs.nixlore.dev>
+In-Reply-To: <496792.patch.b69c072c5616@nixpkgs.nixlore.dev>
+References: <496792@nixpkgs.nixlore.dev> <496792.patch.b69c072c5616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496815/commits/12896b3de344ae356a629cf4e67f8d2e1126eb17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496792#discussion_r2888461789
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kontainer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ro/roboto-slab/package.nix b/pkgs/by-name/ro/roboto-slab/package.nix
+> @@ -15,15 +16,16 @@ stdenv.mkDerivation {
+> [...]
+> -  installPhase = ''
+> -    mkdir -p $out/share/fonts/truetype
+> -    cp -a fonts/static/*.ttf $out/share/fonts/truetype/
+> -  '';
+> -
+>    outputHashAlgo = "sha256";
+>    outputHashMode = "recursive";
+>    outputHash = "0g663npi5lkvwcqafd4cjrm90ph0nv1lig7d19xzfymnj47qpj8x";
 
-diff --git a/pkgs/by-name/ko/kontainer/package.nix b/pkgs/by-name/ko/kontainer/package.nix
-index 55730d3baa42..97ed933356ce 100644
---- a/pkgs/by-name/ko/kontainer/package.nix
-+++ b/pkgs/by-name/ko/kontainer/package.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kontainer";
--  version = "1.3.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "DenysMb";
-     repo = "Kontainer";
-     tag = finalAttrs.version;
--    hash = "sha256-fHXpbQyNEX7jO+v81dVhGodlJ4OrbPn53mgAJbCiyWw=";
-+    hash = "sha256-15H4fTZ4Tja+nt0iKtFuULj/4g/0UK+W79R4kH7BFcs=";
-   };
- 
-   postPatch = ''
+```suggestion
+```
+
+
+These lines should be removed as they are a diffrent hash than what would be produced by the current derivation.
