@@ -1,36 +1,27 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] various: take maintenance over more figsoda's Rust packages
-Date: Thu, 05 Mar 2026 18:29:52 +0000
-Message-ID: <496952.c4006893876@nixpkgs.nixlore.dev>
-In-Reply-To: <496952@nixpkgs.nixlore.dev>
-References: <496952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: init at 0.1.7
+Date: Thu, 05 Mar 2026 18:31:27 +0000
+Message-ID: <496721.rc2891552683@nixpkgs.nixlore.dev>
+In-Reply-To: <496721.patch.144e64eb7d08@nixpkgs.nixlore.dev>
+References: <496721@nixpkgs.nixlore.dev> <496721.patch.144e64eb7d08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496952#issuecomment-4006893876
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496721#discussion_r2891552683
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix b/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  '';
+> +
+> +  checkPhase =
+> +    let
+> +      # - Sanitize tests fail because the UBSan runtime (__ubsan_vptr_type_cache) is not available for
+> +      #   LD_PRELOAD in the sandbox.
+> +      # - Validate tests fail because they depend on execute tests producing output files first, but
+> +      #   CTest runs them concurrently without proper ordering.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496952`
-Commit: `5aa9bd10cc0e15b9e0fe111a4b59dfd3f0e893b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- csv2svg
-- fw
-- ripdrag
-- rust-code-analysis
-- rust-script
-- rustywind
-- safecloset
-- simple-http-server
-- ssh-openpgp-auth
-- sshd-openpgp-auth
+https://github.com/ROCm/rocm-systems/pull/3800
