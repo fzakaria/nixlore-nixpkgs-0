@@ -1,20 +1,15 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.20.0 -> 0.24.0
-Date: Thu, 05 Mar 2026 18:41:54 +0000
-Message-ID: <496881.r3898845629@nixpkgs.nixlore.dev>
-In-Reply-To: <496881@nixpkgs.nixlore.dev>
-References: <496881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: move env flags and split flags for structuredAttrs
+Date: Thu, 05 Mar 2026 18:44:01 +0000
+Message-ID: <496831.merged.1772736241@nixpkgs.nixlore.dev>
+In-Reply-To: <496831@nixpkgs.nixlore.dev>
+References: <496831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496881#pullrequestreview-3898845629
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496831
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-From my testing everything seems to be working. Thanks for the PR!
-I've yet to deal with update scripts but seems like something needs to be adjusted indeed.
-
-Reviewed-by: ginkogruen <ginkogruen@users.noreply.github.com>
+Merged into master as b75d794479c2ce1dbff1f77e7ec9d8f768582ced.
