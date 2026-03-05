@@ -1,21 +1,50 @@
-From: "blakesmith" <blakesmith@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotosocial: 0.21.0 -> 0.21.1
-Date: Thu, 05 Mar 2026 14:43:52 +0000
-Message-ID: <496884.r3897157537@nixpkgs.nixlore.dev>
-In-Reply-To: <496884@nixpkgs.nixlore.dev>
-References: <496884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk_9_6: init at 9.6.0
+Date: Thu, 05 Mar 2026 14:45:17 +0000
+Message-ID: <496715.c4005576184@nixpkgs.nixlore.dev>
+In-Reply-To: <496715@nixpkgs.nixlore.dev>
+References: <496715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496884#pullrequestreview-3897157537
-X-GitHub-Login: blakesmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496715#issuecomment-4005576184
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-> I was able to use nix-update-script for this bump, so I added it here as well.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Woohoo! Thanks so much for this! This will make @CherryKitten and my life a little bit easier going forward. 😁
+Command: `nixpkgs-review pr 496715`
+Commit: [`ae64742a9e1f260454835efa63879820e25bd94d`](https://github.com/NixOS/nixpkgs/commit/ae64742a9e1f260454835efa63879820e25bd94d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae64742a9e1f260454835efa63879820e25bd94d..pull/496715/head))
+Merge: [`d7c4b8cd76249b648aae7f89db1506536bb4fd69`](https://github.com/NixOS/nixpkgs/commit/d7c4b8cd76249b648aae7f89db1506536bb4fd69)
 
-Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/22710845192
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vtk_9_6
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vtk_9_6
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- f3d
+- openusd
+- python313Packages.f3d
+- python313Packages.openusd
+- python314Packages.f3d
+- python314Packages.openusd
+- vtk_9_6
