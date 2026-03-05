@@ -1,61 +1,96 @@
-From: "nat" <nat@nekopon.pl>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.telethon: exclude async test patch on 1.42.0
-Date: Thu, 05 Mar 2026 19:16:41 +0000
-Message-ID: <496970.patch.542f2196e153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mediaflow-proxy: init at 2.4.4
+Date: Thu, 05 Mar 2026 19:16:42 +0000
+Message-ID: <496970.patch.4a21e09f1dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <496970@nixpkgs.nixlore.dev>
 References: <496970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496970/commits/542f2196e1534c8441789f11e95ef30557658840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496970/commits/4a21e09f1dbe6f13d1c6549d0e385f7f58f5aa94
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d167920c3ef8c54548b76283536d641427eecb7a)
 ---
- .../python-modules/telethon/default.nix       | 31 ++++++++++---------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ pkgs/by-name/me/mediaflow-proxy/package.nix | 71 +++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/me/mediaflow-proxy/package.nix
 
-diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
-index 56e716ababde..129e6c92e68a 100644
---- a/pkgs/development/python-modules/telethon/default.nix
-+++ b/pkgs/development/python-modules/telethon/default.nix
-@@ -24,21 +24,22 @@ buildPythonPackage rec {
-     hash = "sha256-NMHJkSTGR3/tck0k97EfVN9f85PAWst+EZ6G7Tgrt5s=";
-   };
- 
--  patches = [
--    # https://github.com/LonamiWebs/Telethon/pull/4670
--    (fetchpatch {
--      url = "https://github.com/LonamiWebs/Telethon/commit/8e2a46568ef9193f5887aea1abf919ac4ca6d31e.patch";
--      name = "fix_async_test.patch";
--      hash = "sha256-oVpLnO4OxNam/mq945OskVEHkbS5TDSUXk/0xPHVv3I=";
--    })
--  ]
--  ++ lib.optionals (lib.versionOlder version "1.40.1") [
--    (fetchpatch {
--      url = "https://github.com/LonamiWebs/Telethon/commit/ae9c798e2c3648ff40dee1b3f371f5d66851642e.patch";
--      name = "fix_test_messages_test.patch";
--      hash = "sha256-8SJm8EE6w7zRQxt1NuTX6KP1MTYPiYO/maJ5tOA2I9w=";
--    })
--  ];
-+  patches =
-+    lib.optionals (lib.versionOlder version "1.42.0") [
-+      # https://github.com/LonamiWebs/Telethon/pull/4670
-+      (fetchpatch {
-+        url = "https://github.com/LonamiWebs/Telethon/commit/8e2a46568ef9193f5887aea1abf919ac4ca6d31e.patch";
-+        name = "fix_async_test.patch";
-+        hash = "sha256-oVpLnO4OxNam/mq945OskVEHkbS5TDSUXk/0xPHVv3I=";
-+      })
-+    ]
-+    ++ lib.optionals (lib.versionOlder version "1.40.1") [
-+      (fetchpatch {
-+        url = "https://github.com/LonamiWebs/Telethon/commit/ae9c798e2c3648ff40dee1b3f371f5d66851642e.patch";
-+        name = "fix_test_messages_test.patch";
-+        hash = "sha256-8SJm8EE6w7zRQxt1NuTX6KP1MTYPiYO/maJ5tOA2I9w=";
-+      })
-+    ];
- 
-   postPatch = ''
-     substituteInPlace telethon/crypto/libssl.py --replace-fail \
+diff --git a/pkgs/by-name/me/mediaflow-proxy/package.nix b/pkgs/by-name/me/mediaflow-proxy/package.nix
+new file mode 100644
+index 000000000000..a2b0f3457c9a
+--- /dev/null
++++ b/pkgs/by-name/me/mediaflow-proxy/package.nix
+@@ -0,0 +1,71 @@
++{
++  fetchFromGitHub,
++  lib,
++  nixosTests,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: rec {
++  pname = "mediaflow-proxy";
++  version = "2.4.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mhdzumair";
++    repo = "mediaflow-proxy";
++    tag = finalAttrs.version;
++    hash = "sha256-pY9VoHQ72NejZYmFnikjT+1LD2rzT+xKkqDEkSU2NEk=";
++  };
++
++  dontWrapPythonPrograms = true;
++
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [
++    fastapi
++    aiohttp
++    aiohttp-socks
++    tenacity
++    xmltodict
++    pydantic-settings
++    gunicorn
++    pycryptodome
++    uvicorn
++    tqdm
++    aiofiles
++    beautifulsoup4
++    lxml
++    psutil
++    curl-cffi
++    telethon
++    cryptg
++    redis
++    av
++  ];
++
++  postInstall = ''
++    makeWrapper ${lib.getExe python3Packages.gunicorn} "''${!outputBin}"/bin/mediaflow-proxy \
++      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}:${python3Packages.makePythonPath dependencies}" \
++      --set-default MEDIAFLOW_PROXY_WORKERS 1 \
++      --set-default MEDIAFLOW_PROXY_WORKER_TIMEOUT 120 \
++      --set-default MEDIAFLOW_PROXY_HOST "[::1]" \
++      --set-default MEDIAFLOW_PROXY_PORT 8888 \
++      --add-flags "mediaflow_proxy.main:app -k uvicorn.workers.UvicornWorker \
++        -w \"\$MEDIAFLOW_PROXY_WORKERS\" \
++        -b \"\$MEDIAFLOW_PROXY_HOST:\$MEDIAFLOW_PROXY_PORT\" \
++        -t \"\$MEDIAFLOW_PROXY_WORKER_TIMEOUT\""
++  '';
++
++  passthru.tests = {
++    # smoke-test = nixosTests.mediaflow-proxy;
++  };
++
++  meta = {
++    description = "A high-performance proxy server for streaming media";
++    homepage = "https://github.com/mhdzumair/mediaflow-proxy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ diogotcorreia ];
++    mainProgram = "mediaflow-proxy";
++    platforms = lib.platforms.all;
++  };
++})
