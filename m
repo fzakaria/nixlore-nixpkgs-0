@@ -1,15 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-zpm: 6.0.0-rc.13 -> 6.0.0-rc.15
-Date: Thu, 05 Mar 2026 13:31:11 +0000
-Message-ID: <490751.merged.1772717471@nixpkgs.nixlore.dev>
-In-Reply-To: <490751@nixpkgs.nixlore.dev>
-References: <490751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: 2.11.0 -> 2.12.0
+Date: Thu, 05 Mar 2026 15:01:02 +0000
+Message-ID: <490768.r3897281982@nixpkgs.nixlore.dev>
+In-Reply-To: <490768@nixpkgs.nixlore.dev>
+References: <490768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490751
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490768#pullrequestreview-3897281982
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 422f127425c9d2a56bf54e316ce5db6dd4e5ff94.
+Approved.
+
+LGTM
+
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
