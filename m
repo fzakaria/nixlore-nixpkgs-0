@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
-Date: Thu, 05 Mar 2026 16:03:33 +0000
-Message-ID: <496822.c4006122948@nixpkgs.nixlore.dev>
-In-Reply-To: <496822@nixpkgs.nixlore.dev>
-References: <496822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: 0.26.1 -> tag-test
+Date: Thu, 05 Mar 2026 16:03:53 +0000
+Message-ID: <496928.closed.1772726633@nixpkgs.nixlore.dev>
+In-Reply-To: <496928@nixpkgs.nixlore.dev>
+References: <496928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4006122948
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496928
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @doronbehar as numpy maintainer.
+Closed without merging.
