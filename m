@@ -1,22 +1,17 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "hamidr" <hamidr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] minimal-bootstrap: Minor improvements
-Date: Thu, 05 Mar 2026 10:41:16 +0000
-Message-ID: <496543.rc2889172179@nixpkgs.nixlore.dev>
-In-Reply-To: <496543.rc2884983811@nixpkgs.nixlore.dev>
-References: <496543@nixpkgs.nixlore.dev> <496543.rc2884983811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybugdb: 0.14.2 -> 0.15.1
+Date: Thu, 05 Mar 2026 10:49:57 +0000
+Message-ID: <496288.r3895628644@nixpkgs.nixlore.dev>
+In-Reply-To: <496288@nixpkgs.nixlore.dev>
+References: <496288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496543#discussion_r2889172179
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496288#pullrequestreview-3895628644
+X-GitHub-Login: hamidr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-> @@ -90,4 +92,5 @@ bash.runCommand "${pname}-${version}"
->      sed -i 's|/bin/sh|${lib.getExe bash}|' $out/bin/*
->      ln -s ../lib/libc.so $out/bin/ldd
->      ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
-> +    find $out/{bin,lib} -type f -exec strip --strip-unneeded {} + || true
+Approved.
 
-`--strip-debug` seems okay.
+Reviewed-by: hamidr <hamidr@users.noreply.github.com>
