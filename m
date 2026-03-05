@@ -1,19 +1,17 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: 125 -> 126
-Date: Thu, 05 Mar 2026 16:21:23 +0000
-Message-ID: <494399.r3897893291@nixpkgs.nixlore.dev>
-In-Reply-To: <494399@nixpkgs.nixlore.dev>
-References: <494399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs: remove AnchorJS dependency
+Date: Thu, 05 Mar 2026 16:35:50 +0000
+Message-ID: <494150.c4006334448@nixpkgs.nixlore.dev>
+In-Reply-To: <494150@nixpkgs.nixlore.dev>
+References: <494150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494399#pullrequestreview-3897893291
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494150#issuecomment-4006334448
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM!
-
-Reviewed-by: flosse <flosse@users.noreply.github.com>
+https://discourse.nixos.org/t/better-navigation-of-nixos-org-manuals/2085/25
