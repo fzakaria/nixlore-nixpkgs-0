@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "paschoal" <paschoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] transmission_4: 4.1.0 -> 4.1.1
-Date: Thu, 05 Mar 2026 03:56:32 +0000
-Message-ID: <496217.merged.1772682992@nixpkgs.nixlore.dev>
-In-Reply-To: <496217@nixpkgs.nixlore.dev>
-References: <496217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: remove icon in not spec-compliant location
+Date: Thu, 05 Mar 2026 04:29:08 +0000
+Message-ID: <496376.c4002112091@nixpkgs.nixlore.dev>
+In-Reply-To: <496376@nixpkgs.nixlore.dev>
+References: <496376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496217
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496376#issuecomment-4002112091
+X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 74d5b058c3b3d3f0226cb9e6bbe11e128d2c80cf.
+i've added that due an error during the app load; if that is no longer the case then it is safe to remove.
