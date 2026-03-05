@@ -1,15 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: Fibocom 350-GL modem issues
-Date: Thu, 05 Mar 2026 04:28:34 +0000
-Message-ID: <493446.c4002110450@nixpkgs.nixlore.dev>
-In-Reply-To: <493446@nixpkgs.nixlore.dev>
-References: <493446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] np2kai: 0.86rev22-unstable-2025-09-13 -> 0.86rev22-unstable-2026-02-08
+Date: Thu, 05 Mar 2026 07:09:25 +0000
+Message-ID: <493413.merged.1772694565@nixpkgs.nixlore.dev>
+In-Reply-To: <493413@nixpkgs.nixlore.dev>
+References: <493413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-4002110450
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493413
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Script works fine for me. Have tried it once so far. Have not made the polkit changes, and running script as non-root seems to be fine.
+Merged into master as 0655f6b081495c6d500a476e81996e1699febd3f.
