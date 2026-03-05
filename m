@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store-frontend: 2.16.16 -> 2.16.20
-Date: Thu, 05 Mar 2026 10:58:09 +0000
-Message-ID: <496699.c4004217906@nixpkgs.nixlore.dev>
-In-Reply-To: <496699@nixpkgs.nixlore.dev>
-References: <496699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3Packages.zarr.optional-dependencies: fix the eval
+Date: Thu, 05 Mar 2026 11:01:24 +0000
+Message-ID: <496827.merged.1772708484@nixpkgs.nixlore.dev>
+In-Reply-To: <496827@nixpkgs.nixlore.dev>
+References: <496827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496699#issuecomment-4004217906
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496827
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9b93297c22ab313c8d7c24a3637f09a19dceb2d7.
