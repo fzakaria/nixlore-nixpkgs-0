@@ -1,52 +1,38 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/systemd: add support for soft-reboot
-Date: Thu, 05 Mar 2026 13:20:38 +0000
-Message-ID: <496888.patch.f5800b7dd7db@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos-test-driver: add function to reset connection during internal reboot
+Date: Thu, 05 Mar 2026 13:20:39 +0000
+Message-ID: <496888.patch.02a8b6a6fc4a@nixpkgs.nixlore.dev>
 In-Reply-To: <496888@nixpkgs.nixlore.dev>
 References: <496888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496888/commits/f5800b7dd7db66e8e0156de5aca3fe52448f8606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496888/commits/02a8b6a6fc4a92bc396ab3fcd6acc997bd493c1a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../lib/test-driver/src/test_driver/machine/__init__.py  | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index c5e6b28ae78d..fb868b58a733 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -144,6 +144,8 @@ let
-     "final.target"
-     "kexec.target"
-     "systemd-kexec.service"
-+    "systemd-soft-reboot.service"
-+    "soft-reboot.target"
-   ]
-   ++ lib.optional cfg.package.withUtmp "systemd-update-utmp.service"
-   ++ [
-@@ -852,6 +854,20 @@ in
-       };
-     };
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index f722d36ae40e..5782c9dc2330 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1190,6 +1190,15 @@ class Machine:
+         self.send_key("ctrl-alt-delete")
+         self.connected = False
  
-+    # make sure /run/next-system isn't garbage collected before the next boot
-+    systemd.tmpfiles.rules = [ "L+ /nix/var/nix/gcroots/next-system - - - - /run/next-system" ];
++    def disconnect(self) -> None:
++        """Reset connection but don't send reboot key.
++        This is used in soft-reboot test to prevent EOF from polluting
++        the command output byte stream, resulting in errors like
++        "Invalid base64-encoded string: number of data characters (25)
++        cannot be 1 more than a multiple of 4"
++        """
++        self.connected = False
 +
-+    # if /run/next-system exists, activate it before  rebooting
-+    systemd.services.systemd-soft-reboot-activate-next-system = {
-+      wantedBy = [ "soft-reboot.target" ];
-+      before = [ "systemd-soft-reboot.service" ];
-+      unitConfig = {
-+        DefaultDependencies = false;
-+        ConditionPathExists = "/run/next-system/activate";
-+      };
-+      serviceConfig.ExecStart = "/run/next-system/activate";
-+    };
-+
-     # run0 is supposed to authenticate the user via polkit and then run a command. Without this next
-     # part, run0 would fail to run the command even if authentication is successful and the user has
-     # permission to run the command. This next part is only enabled if polkit is enabled because the
+     def wait_for_x(self, timeout: int = 900) -> None:
+         """
+         Wait until it is possible to connect to the X server.
