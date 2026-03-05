@@ -1,55 +1,69 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] roboto-mono: use installFonts
-Date: Thu, 05 Mar 2026 06:08:43 +0000
-Message-ID: <496792.patch.b0d9a788b8b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] roboto-serif: use installFonts
+Date: Thu, 05 Mar 2026 06:08:44 +0000
+Message-ID: <496792.patch.aae62105afad@nixpkgs.nixlore.dev>
 In-Reply-To: <496792@nixpkgs.nixlore.dev>
 References: <496792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496792/commits/b0d9a788b8b0bd951ac4bc67f83f9d2ffaef849a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496792/commits/aae62105afad782fa7f18b6fcbcf7b91e7c058b9
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/roboto-mono/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/ro/roboto-serif/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ro/roboto-mono/package.nix b/pkgs/by-name/ro/roboto-mono/package.nix
-index 77cde639a0bd..790871a5f8c4 100644
---- a/pkgs/by-name/ro/roboto-mono/package.nix
-+++ b/pkgs/by-name/ro/roboto-mono/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ro/roboto-serif/package.nix b/pkgs/by-name/ro/roboto-serif/package.nix
+index d56d902adf47..96cfc91421ff 100644
+--- a/pkgs/by-name/ro/roboto-serif/package.nix
++++ b/pkgs/by-name/ro/roboto-serif/package.nix
+@@ -3,14 +3,20 @@
+   stdenvNoCC,
+   fetchurl,
+   unzip,
 +  installFonts,
-   nix-update-script,
  }:
  
-@@ -9,6 +10,11 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "roboto-mono";
-   version = "3.001";
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "roboto-serif";
+   version = "1.008";
  
 +  outputs = [
 +    "out"
 +    "webfont"
 +  ];
 +
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "robotomono";
-@@ -16,11 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-i0r8x4VgaOYW/pYXK+AXw7jMwhA8Hs9VQ1lq5f/xTe0=";
+   src = fetchurl {
+-    url = "https://github.com/googlefonts/roboto-serif/releases/download/v${version}/RobotoSerifFonts-v${version}.zip";
++    url = "https://github.com/googlefonts/roboto-serif/releases/download/v${finalAttrs.version}/RobotoSerifFonts-v${finalAttrs.version}.zip";
+     hash = "sha256-Nm9DcxL0CgA51nGeZJPWSCipgqwnNPlhj0wHyGhLaYQ=";
    };
+ 
+@@ -18,16 +24,9 @@ stdenvNoCC.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     unzip
++    installFonts
+   ];
  
 -  installPhase = ''
 -    runHook preInstall
--    install -Dm644 fonts/ttf/*.ttf -t $out/share/fonts/truetype/RobotoMono
+-
+-    install -Dm644 variable/*.ttf -t $out/share/fonts/truetype
+-
 -    runHook postInstall
 -  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   passthru.updateScript = nix-update-script { };
- 
+-
+   meta = {
+     description = "Roboto family of fonts";
+     longDescription = ''
+@@ -40,4 +39,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = with lib.maintainers; [ wegank ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
