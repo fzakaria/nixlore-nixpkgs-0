@@ -1,20 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: migrate to by-name
-Date: Thu, 05 Mar 2026 21:01:13 +0000
-Message-ID: <496987.c4007763159@nixpkgs.nixlore.dev>
-In-Reply-To: <496987@nixpkgs.nixlore.dev>
-References: <496987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: 1.4.5 -> 1.4.6
+Date: Thu, 05 Mar 2026 21:01:14 +0000
+Message-ID: <496981.c4007763253@nixpkgs.nixlore.dev>
+In-Reply-To: <496981@nixpkgs.nixlore.dev>
+References: <496981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496987#issuecomment-4007763159
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496981#issuecomment-4007763253
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496987`
-Commit: `3304a302e007002ba6775e3f75aa4634ab9e44ac`
+@NixOS/nixpkgs-merge-bot merge
