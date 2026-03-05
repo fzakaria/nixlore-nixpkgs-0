@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunacy: 12.3 -> 14.1
-Date: Thu, 05 Mar 2026 07:45:12 +0000
-Message-ID: <496808.patch.8dee35c9a7b7@nixpkgs.nixlore.dev>
-In-Reply-To: <496808@nixpkgs.nixlore.dev>
-References: <496808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-03-04
+Date: Thu, 05 Mar 2026 07:46:02 +0000
+Message-ID: <496807.r3894535220@nixpkgs.nixlore.dev>
+In-Reply-To: <496807@nixpkgs.nixlore.dev>
+References: <496807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496808/commits/8dee35c9a7b71ac90fe64a8fcc391fd26558c83a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496807#pullrequestreview-3894535220
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunacy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lu/lunacy/package.nix b/pkgs/by-name/lu/lunacy/package.nix
-index c5311735b081..5f4dd221a682 100644
---- a/pkgs/by-name/lu/lunacy/package.nix
-+++ b/pkgs/by-name/lu/lunacy/package.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lunacy";
--  version = "12.3";
-+  version = "14.1";
- 
-   src = fetchurl {
-     url = "https://lcdn.icons8.com/setup/Lunacy_${finalAttrs.version}.deb";
--    hash = "sha256-Sa6LnB+YGkHpNpETjGHYUChCFu6Ginz+VQO8dPKVRBE=";
-+    hash = "sha256-riOlvd3ZxdCw5pe5v0R0jqVMpOFOiVfqxmgh8YqnPd0=";
-   };
- 
-   buildInputs = [
+The PR's base branch is set to `master`, and this PR causes 738 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
