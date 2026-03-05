@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: 0.25.2 -> 0.26.0
-Date: Thu, 05 Mar 2026 04:01:29 +0000
-Message-ID: <496614.c4001978262@nixpkgs.nixlore.dev>
-In-Reply-To: <496614@nixpkgs.nixlore.dev>
-References: <496614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newdoc: 2.18.6 -> 2.18.7
+Date: Thu, 05 Mar 2026 04:01:30 +0000
+Message-ID: <496762.c4001978324@nixpkgs.nixlore.dev>
+In-Reply-To: <496762@nixpkgs.nixlore.dev>
+References: <496762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496614#issuecomment-4001978262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496762#issuecomment-4001978324
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@janvotava wants to merge this PR.
+@iamanaws wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: janvotava is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: janvotava is a maintainer of all touched packages.
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
