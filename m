@@ -1,27 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: convert boot.postBootCommands that load the nix DB to systemd services
-Date: Thu, 05 Mar 2026 17:49:10 +0000
-Message-ID: <496852.rc2891394726@nixpkgs.nixlore.dev>
-In-Reply-To: <496852.rc2890693599@nixpkgs.nixlore.dev>
-References: <496852@nixpkgs.nixlore.dev> <496852.rc2890693599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.17.4 -> 0.17.6
+Date: Thu, 05 Mar 2026 17:49:14 +0000
+Message-ID: <496844.c4006671344@nixpkgs.nixlore.dev>
+In-Reply-To: <496844@nixpkgs.nixlore.dev>
+References: <496844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496852#discussion_r2891394726
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496844#issuecomment-4006671344
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
-> @@ -31,17 +31,34 @@
-> [...]
->            rm /nix-path-registration
-> -        fi
-> 
-> -        # nixos-rebuild also requires a "system" profile
-> -        ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
-> -      '';
-> +          # nixos-rebuild also requires a "system" profile
-> +          ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/system --set /run/current-system
+0.17.7-rc0 has fixes for qwen3.5 context. But yeah, let's wait for release.
 
-To clarify I like `getExe` as well. I don't like `getExe'` (prime). As I said, not blocking, no need to modify for this. Thanks.
+The main thing I don't understand is how proxyVendor = true; was supposed to work,
+and why I had to do all this junk in preBuild. Am I doing it wrong?
+Why do I have to copy all these C files into the vendor directories?
+Should I have used additional -I flags instead? To what directories in what variables?
