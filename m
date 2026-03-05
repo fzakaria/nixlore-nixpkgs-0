@@ -1,36 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-04
-Date: Thu, 05 Mar 2026 18:58:30 +0000
-Message-ID: <496925.r3898916841@nixpkgs.nixlore.dev>
-In-Reply-To: <496925@nixpkgs.nixlore.dev>
-References: <496925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.17.4 -> 0.17.6
+Date: Thu, 05 Mar 2026 19:00:14 +0000
+Message-ID: <496844.c4007045099@nixpkgs.nixlore.dev>
+In-Reply-To: <496844@nixpkgs.nixlore.dev>
+References: <496844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496925#pullrequestreview-3898916841
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496844#issuecomment-4007045099
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> 0.17.7-rc0 has fixes for qwen3.5 context. But yeah, let's wait for release.
+> 
+> 
+> 
+> The main thing I don't understand is how proxyVendor = true; was supposed to work,
+> 
+> and why I had to do all this junk in preBuild. Am I doing it wrong?
+> 
+> Why do I have to copy all these C files into the vendor directories?
+> 
+> Should I have used additional -I flags instead? To what directories in what variables?
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496925 --package linux_xanmod_latest --package linux_xanmod`
-Commit: `b73472d05369372e8d3e355638d2b418a1d3f283`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
-- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Maybe this only applies to unstable releases and stable releases do not need this.
