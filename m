@@ -1,13 +1,13 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egctl: 1.6.4 -> 1.7.0
-Date: Thu, 05 Mar 2026 09:31:03 +0000
-Message-ID: <496759.c4003661151@nixpkgs.nixlore.dev>
-In-Reply-To: <496759@nixpkgs.nixlore.dev>
-References: <496759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.13.0 -> 0.13.1
+Date: Thu, 05 Mar 2026 09:31:30 +0000
+Message-ID: <496823.c4003665550@nixpkgs.nixlore.dev>
+In-Reply-To: <496823@nixpkgs.nixlore.dev>
+References: <496823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496759#issuecomment-4003661151
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496823#issuecomment-4003665550
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
