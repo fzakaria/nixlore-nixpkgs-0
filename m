@@ -1,27 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: 0.29.1 -> 0.31.1
-Date: Thu, 05 Mar 2026 16:13:47 +0000
-Message-ID: <494791.rc2891002664@nixpkgs.nixlore.dev>
-In-Reply-To: <494791.rc2884483948@nixpkgs.nixlore.dev>
-References: <494791@nixpkgs.nixlore.dev> <494791.rc2884483948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluxcd: 2.7.5 -> 2.8.1
+Date: Thu, 05 Mar 2026 16:15:28 +0000
+Message-ID: <495022.c4006206301@nixpkgs.nixlore.dev>
+In-Reply-To: <495022@nixpkgs.nixlore.dev>
+References: <495022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494791#discussion_r2891002664
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495022#issuecomment-4006206301
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
-> @@ -52,11 +54,36 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      "-x"
->      "spotlessCheck"
-> +    # disable the checks to work around this issue:
-> +    # Could not determine the dependencies of task ':pkl-cli:check'.
-> +    # > Could not create task ':pkl-cli:testStartJavaExecutableJdk17'.
-> +    #    > Cannot find a Java installation on your machine (Linux 6.18.13 amd64) matching: {languageVersion=17, vendor=any vendor, implementation=vendor-specific, nativeImageCapable=false}. Toolchain auto-provisioning is not enabled.
-> +    "-x"
-> +    "check"
+SchahinRohani, I'm sorry for the early approval. I meant to convey the package is good. Which is, I have tested here.
 
-Hm, even if the task is disabled it cannot be instantiated. I guess you'd need to patch out the [relevant `buildSrc` code](https://github.com/apple/pkl/blob/0.31.0/buildSrc/src/main/kotlin/pklJavaExecutable.gradle.kts) but maybe `-x check` the juice isn't worth the squeeze here. I won't (and probably can't anyways 😅) block this bump for that.
+Still, just now I realized that you have made a single commit. Please, make the commit adding yourself as a maintainer a discrete commit. (Like: "fluxcd: add SchahinRohani as maintainer")  Such that your entry as a maintainer and the package upgrade itself are untied. (And can be reversed, as required.) For example, let's say we need to rollback the upgrade, then we shouldn't rollback yourself as a maintainer. Also, if you ever want to leave being a maintainer you can reverse the commit, which is going to work. And the package remains untouched. Hope it makes sense.
+
+Welcome as a fluxcd maintainer!
