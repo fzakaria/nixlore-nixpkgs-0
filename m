@@ -1,27 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
-Date: Thu, 05 Mar 2026 21:27:09 +0000
-Message-ID: <496325.rc2892417976@nixpkgs.nixlore.dev>
-In-Reply-To: <496325.rc2892156231@nixpkgs.nixlore.dev>
-References: <496325@nixpkgs.nixlore.dev> <496325.rc2892156231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] home-assistant: 2026.2.3 -> 2026.3.1
+Date: Thu, 05 Mar 2026 21:30:10 +0000
+Message-ID: <496442.rc2892432250@nixpkgs.nixlore.dev>
+In-Reply-To: <496442.rc2886703717@nixpkgs.nixlore.dev>
+References: <496442@nixpkgs.nixlore.dev> <496442.rc2886703717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#discussion_r2892417976
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442#discussion_r2892432250
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
-> @@ -0,0 +1,289 @@
-> [...]
-> +
-> +    instances = mkOption {
-> +      default = { };
-> +      description = ''
-> +        Forgejo Actions Runner instances.
-> +      '';
-> +      type = attrsOf (submodule {
-> +        options = {
+> diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
 
-Works like a dream, thanks!
+I rebase on `git merge-base master staging`
