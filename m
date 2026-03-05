@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langchain-huggingface: 1.2.0 -> 1.2.1
-Date: Thu, 05 Mar 2026 21:53:14 +0000
-Message-ID: <495997.merged.1772747594@nixpkgs.nixlore.dev>
-In-Reply-To: <495997@nixpkgs.nixlore.dev>
-References: <495997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kiwix-serve: init module
+Date: Thu, 05 Mar 2026 22:20:15 +0000
+Message-ID: <496047.rc2892685664@nixpkgs.nixlore.dev>
+In-Reply-To: <496047.patch.8c6fb9a75252@nixpkgs.nixlore.dev>
+References: <496047@nixpkgs.nixlore.dev> <496047.patch.8c6fb9a75252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495997
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496047#discussion_r2892685664
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb21cb0f082c2d544db0f7e80322deda16c3da8.
+> diff --git a/nixos/modules/services/misc/kiwix-serve.nix b/nixos/modules/services/misc/kiwix-serve.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +    ];
+> +
+> +    systemd.services.kiwix-serve =
+> +      let
+> +        library = mkLibrary cfg.library;
+> +      in
+> +      {
+> +        description = "ZIM file HTTP server";
+
+```suggestion
+        description = "ZIM file HTTP server";
+        documentation = [ "https://kiwix-tools.readthedocs.io/en/latest/kiwix-serve.html" ];
+```
