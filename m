@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-03-04
-Date: Thu, 05 Mar 2026 15:49:39 +0000
-Message-ID: <496807.merged.1772725779@nixpkgs.nixlore.dev>
-In-Reply-To: <496807@nixpkgs.nixlore.dev>
-References: <496807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-04
+Date: Thu, 05 Mar 2026 15:50:19 +0000
+Message-ID: <496925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496807
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3f12bfdf44bdd1da4e5017e1322c3cdd90ce829.
+Bot-based backport to `release-25.11`, triggered by a label in #496807.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496925
+base-commit: 672f1607d328dc0a911afbeaded1518399c0c34a
