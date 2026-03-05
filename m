@@ -1,27 +1,17 @@
 From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages.org-publish-rss: init at 0-unstable-2026-01-09
-Date: Thu, 05 Mar 2026 11:58:47 +0000
-Message-ID: <496860.rc2889546556@nixpkgs.nixlore.dev>
-In-Reply-To: <496860.rc2889444854@nixpkgs.nixlore.dev>
-References: <496860@nixpkgs.nixlore.dev> <496860.rc2889444854@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 11:59:49 +0000
+Message-ID: <496860.c4004558924@nixpkgs.nixlore.dev>
+In-Reply-To: <496860@nixpkgs.nixlore.dev>
+References: <496860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496860#discussion_r2889546556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496860#issuecomment-4004558924
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/org-publish-rss/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/org-publish-rss/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev = "92aa98cb41635f7dd577295223a64ae44b80c99d";
-> +    hash = "sha256-OPAyTLcYSKYqCcO6DP0yfoNYsIZzOwhZ0u9YcE4+TFU=";
-> +  };
-> +
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  meta = with lib; {
-> +    description = " Automatically generate RSS feeds for org-publish projects";
+Thanks for your review @jian-lin!
 
-Thanks! Fixed!
+I've emailed the maintainer (https://taingram.org/), let's see what they say.
