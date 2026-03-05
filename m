@@ -1,46 +1,62 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "Myles Wirth" <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calendr: init at 1.26.0
-Date: Thu, 05 Mar 2026 20:40:23 +0000
-Message-ID: <496982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calendr: init at 1.20.3
+Date: Thu, 05 Mar 2026 20:40:24 +0000
+Message-ID: <496982.patch.15b221dacd79@nixpkgs.nixlore.dev>
+In-Reply-To: <496982@nixpkgs.nixlore.dev>
+References: <496982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496982/commits/15b221dacd799a7bfbadcbb06cf40bbe133b1238
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496982
-base-commit: 9d642f0bbd45854a59f12d5ad42ef51610a40526
+ pkgs/by-name/ca/calendr/package.nix | 37 +++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ca/calendr/package.nix
+
+diff --git a/pkgs/by-name/ca/calendr/package.nix b/pkgs/by-name/ca/calendr/package.nix
+new file mode 100644
+index 000000000000..13c074e2446b
+--- /dev/null
++++ b/pkgs/by-name/ca/calendr/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  fetchurl,
++  stdenvNoCC,
++  unzip,
++  nix-update-script,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "calendr";
++  version = "1.20.3";
++
++  src = fetchurl {
++    url = "https://github.com/pakerwreah/Calendr/releases/download/v${finalAttrs.version}/Calendr.zip";
++    hash = "sha256-l3ZEYRW4/17+DxrFbKLPGkZ+ce3Ss06yZBYb4VDGd+Y=";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  sourceRoot = "Calendr.app";
++
++  installPhase = ''
++    mkdir -p "$out/Applications/Calendr.app"
++    cp -R . "$out/Applications/Calendr.app"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/pakerwreah/Calendr/releases/tag/v${finalAttrs.version}";
++    description = "Menu bar calendar for macOS";
++    homepage = "https://github.com/pakerwreah/Calendr";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ philocalyst ];
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
