@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plotpy: 2.8.3 -> 2.8.4
-Date: Thu, 05 Mar 2026 17:22:16 +0000
-Message-ID: <496944.patch.0b00f89e20d9@nixpkgs.nixlore.dev>
-In-Reply-To: <496944@nixpkgs.nixlore.dev>
-References: <496944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmrpflash: 0.9.26 -> 0.9.27
+Date: Thu, 05 Mar 2026 17:26:14 +0000
+Message-ID: <496901.c4006535353@nixpkgs.nixlore.dev>
+In-Reply-To: <496901@nixpkgs.nixlore.dev>
+References: <496901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496944/commits/0b00f89e20d96e837e817bb62a1223f114d1db4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496901#issuecomment-4006535353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plotpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@dadada wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/plotpy/default.nix b/pkgs/development/python-modules/plotpy/default.nix
-index 92b1c410f741..17ac66b97533 100644
---- a/pkgs/development/python-modules/plotpy/default.nix
-+++ b/pkgs/development/python-modules/plotpy/default.nix
-@@ -32,14 +32,14 @@
- 
- buildPythonPackage rec {
-   pname = "plotpy";
--  version = "2.8.3";
-+  version = "2.8.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PlotPyStack";
-     repo = "PlotPy";
-     tag = "v${version}";
--    hash = "sha256-MhJY9ENKAbsD0usHeCQhJFDKP2SoDVPXlnQ8OMi2YjU=";
-+    hash = "sha256-h2cB0sFZ5o4VPqQZ8rXio0iNsKTVLHsOJddACYlPyLs=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: dadada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dadada is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
