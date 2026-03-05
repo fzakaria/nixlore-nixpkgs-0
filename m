@@ -1,17 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: init at 0.1.7
-Date: Thu, 05 Mar 2026 16:53:59 +0000
-Message-ID: <496721.rc2891180984@nixpkgs.nixlore.dev>
-In-Reply-To: <496721.rc2890040062@nixpkgs.nixlore.dev>
-References: <496721@nixpkgs.nixlore.dev> <496721.rc2890040062@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 16:54:05 +0000
+Message-ID: <496721.rc2891181302@nixpkgs.nixlore.dev>
+In-Reply-To: <496721.rc2890034859@nixpkgs.nixlore.dev>
+References: <496721@nixpkgs.nixlore.dev> <496721.rc2890034859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496721#discussion_r2891180984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496721#discussion_r2891181302
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/rocprof-trace-decoder/use-system-dependencies.patch b/pkgs/development/rocm-modules/rocprof-trace-decoder/use-system-dependencies.patch
+> diff --git a/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix b/pkgs/development/rocm-modules/rocprof-trace-decoder/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ROCm";
+> +    repo = "rocm-systems";
+> +    # No tags (yet?)
+> +    rev = "feeca99950c590e0b8228733405c4a1a10fa4773";
+> +    hash = "sha256-gbNhJJckLGQPADqNvcESTyaHHZ4uxHvAPh/W3hCOs7o=";
+> +  };
 
-I'm struggling to find some time lately. If you have the occasion to do it, please go ahead!
+Good idea. Done.
