@@ -1,15 +1,15 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 2.10.1 -> 2.11.0
-Date: Fri, 06 Mar 2026 15:04:41 +0000
-Message-ID: <497232.c4012277291@nixpkgs.nixlore.dev>
-In-Reply-To: <497232@nixpkgs.nixlore.dev>
-References: <497232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: fix some component tests
+Date: Fri, 06 Mar 2026 15:08:09 +0000
+Message-ID: <497069.merged.1772809689@nixpkgs.nixlore.dev>
+In-Reply-To: <497069@nixpkgs.nixlore.dev>
+References: <497069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497232#issuecomment-4012277291
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497069
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm v2.11.1 was released already: https://github.com/golangci/golangci-lint/releases/tag/v2.11.1
+Merged into master as 7dce36ef8b444a4cba100a141376b209b557ae61.
