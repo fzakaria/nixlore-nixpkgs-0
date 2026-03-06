@@ -1,28 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myks: 5.9.2 -> 5.9.3
-Date: Fri, 06 Mar 2026 10:01:29 +0000
-Message-ID: <496927.c4010769374@nixpkgs.nixlore.dev>
-In-Reply-To: <496927@nixpkgs.nixlore.dev>
-References: <496927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium: 0.101.3 -> 0.102.0
+Date: Fri, 06 Mar 2026 10:05:32 +0000
+Message-ID: <496939.rc2894913740@nixpkgs.nixlore.dev>
+In-Reply-To: <496939.patch.8c48d2fbcfba@nixpkgs.nixlore.dev>
+References: <496939@nixpkgs.nixlore.dev> <496939.patch.8c48d2fbcfba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496927#issuecomment-4010769374
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496939#discussion_r2894913740
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zebradil wants to merge this PR.
+> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Zebradil is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+  electron_40,
+```
+And below. Trilium 0.102 uses [Electron 40](https://github.com/TriliumNext/Trilium/blob/v0.102.0/apps/desktop/package.json#L38)
