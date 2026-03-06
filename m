@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenwallet: 3.6.7 -> 3.7.0
-Date: Fri, 06 Mar 2026 09:45:52 +0000
-Message-ID: <496912.c4010694563@nixpkgs.nixlore.dev>
-In-Reply-To: <496912@nixpkgs.nixlore.dev>
-References: <496912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.29.17 -> 1.29.19
+Date: Fri, 06 Mar 2026 09:46:09 +0000
+Message-ID: <497023.merged.1772790369@nixpkgs.nixlore.dev>
+In-Reply-To: <497023@nixpkgs.nixlore.dev>
+References: <497023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496912#issuecomment-4010694563
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497023
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-496912-to-release-25.11 origin/release-25.11
-cd .worktree/backport-496912-to-release-25.11
-git switch --create backport-496912-to-release-25.11
-git cherry-pick -x 8e6e532b5ace1becd8113fc6f83814b5b6b7c2f1
-```
+Merged into master as 2a34fa7b8688d7ed947988f1ed946df9626599bb.
