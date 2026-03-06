@@ -1,49 +1,43 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radicle-ci-broker: 0.25.0 -> 0.26.0
-Date: Fri, 06 Mar 2026 09:52:37 +0000
-Message-ID: <497154.patch.21cbaf5572e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] radicle-job: 0.4.0 -> 0.5.1
+Date: Fri, 06 Mar 2026 09:52:38 +0000
+Message-ID: <497154.patch.7bb34b146857@nixpkgs.nixlore.dev>
 In-Reply-To: <497154@nixpkgs.nixlore.dev>
 References: <497154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497154/commits/21cbaf5572e7c3d18a13df7d22951b6aba624712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497154/commits/7bb34b14685787a17b7fbafe512261c52346eb0d
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:zwTxygwuz5LDGBq255RA2CbNGrz8/tree/NEWS.md
+Changelog: https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/tree/CHANGELOG.md
 ---
- pkgs/by-name/ra/radicle-ci-broker/package.nix | 6 +++---
+ pkgs/by-name/ra/radicle-job/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-ci-broker/package.nix b/pkgs/by-name/ra/radicle-ci-broker/package.nix
-index 07f74a9cb9c6..ccafa6032a3c 100644
---- a/pkgs/by-name/ra/radicle-ci-broker/package.nix
-+++ b/pkgs/by-name/ra/radicle-ci-broker/package.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/ra/radicle-job/package.nix b/pkgs/by-name/ra/radicle-job/package.nix
+index 005817420272..bbbf3b3de996 100644
+--- a/pkgs/by-name/ra/radicle-job/package.nix
++++ b/pkgs/by-name/ra/radicle-job/package.nix
+@@ -9,16 +9,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-ci-broker";
--  version = "0.25.0";
-+  version = "0.26.0";
+   pname = "radicle-job";
+-  version = "0.4.0";
++  version = "0.5.1";
  
    src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "zwTxygwuz5LDGBq255RA2CbNGrz8";
-     node = "z6MkgEMYod7Hxfy9qCvDv5hYHkZ4ciWmLFgfvm3Wn1b2w2FV";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-28PS85ME0Yg6+FnYw8GRNeo56z5efAqSE7FNk7wiTuI=";
-+    hash = "sha256-ns2X+XD1AL7vo9fsAm1WTj/HRBmZ9eJhIH/WYF+j4uM=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git_head
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
+     seed = "iris.radicle.xyz";
+     repo = "z2UcCU1LgMshWvXj6hXSDDrwB8q8M";
+     tag = "releases/v${finalAttrs.version}";
+-    hash = "sha256-EGNs0IOJSp5SMJ3tdGCxIAN6hvVFwWWUmXoB914jw3k=";
++    hash = "sha256-1gvOpdgnug46PUD+4LZF8u73L3XpQGMGZyQCvnYvkgE=";
    };
  
--  cargoHash = "sha256-v+ax8DmXZFxYGYL7WaX5W/UIByuYcvkAMQIqpb6Emyw=";
-+  cargoHash = "sha256-dMc11UB8qzP9uIF9eU+ScwCTmUS/6yLkRYfTxZYnCa0=";
+-  cargoHash = "sha256-+DD2cGfxN0rmFhCazEuRiv3JfLXIC4FjaYHmugCmk+g=";
++  cargoHash = "sha256-nRif/ab+7r9ODuZVXOnYbEDHiipFg91XjezS1OBYYb4=";
  
-   postPatch = ''
-     substituteInPlace build.rs \
+   nativeCheckInputs = [
+     radicle-node
