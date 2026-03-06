@@ -1,17 +1,15 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/foot: add option xdg.serverAutostart, don't hardcode package
-Date: Thu, 05 Mar 2026 18:10:44 +0000
-Message-ID: <493708.c4006790638@nixpkgs.nixlore.dev>
-In-Reply-To: <493708@nixpkgs.nixlore.dev>
-References: <493708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.mediascanner2: 0.118 -> 0.200
+Date: Fri, 06 Mar 2026 10:32:14 +0000
+Message-ID: <493720.merged.1772793134@nixpkgs.nixlore.dev>
+In-Reply-To: <493720@nixpkgs.nixlore.dev>
+References: <493720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493708#issuecomment-4006790638
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493720
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
-
-Hmm, didn't know that wasn't supported. Suggestions appreciated.
+Merged into master as 96d5be91caabe413cc33e4cbbef8f8c6a90bae41.
