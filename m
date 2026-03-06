@@ -1,52 +1,33 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freebsd.iwlwifi-firmware: init
-Date: Fri, 06 Mar 2026 20:19:46 +0000
-Message-ID: <497341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-firmware: build on other unix systems
+Date: Fri, 06 Mar 2026 20:19:47 +0000
+Message-ID: <497341.patch.2c262455c04b@nixpkgs.nixlore.dev>
+In-Reply-To: <497341@nixpkgs.nixlore.dev>
+References: <497341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497341/commits/2c262455c04b9e386685321c1b1a81a56665c6fe
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add a new `freebsd.iwlwifi-firmware` package. This takes iwlwifi firmware files from `linux-firmware` and wraps them in kernel modules.
-
-This works on the upstream FreeBSD kernel with no changes, and a similar approach is done for `drm-kmod`. Upstream FreeBSD puts the firmware files in `/boot/firmware` instead of wrapping, but this won't work for NixBSD as the path is hardcoded and cannot be changed.
-
-As part of this we need a platform list change for linux-firmware, but it should not change any derivations.
-
-- Built on platform:
-  - [x] x86_64-linux (cross for x86_64-freebsd)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+linux-firmware builds fine for FreeBSD, and is used for firmware
+on some other unix systems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497341
-base-commit: 9136383944f22a2eb13b75f31d53965ce1e6d6f1
+ pkgs/by-name/li/linux-firmware/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
+index da540ba5d41d..ce6ee165a0d4 100644
+--- a/pkgs/by-name/li/linux-firmware/package.nix
++++ b/pkgs/by-name/li/linux-firmware/package.nix
+@@ -65,7 +65,7 @@ stdenvNoCC.mkDerivation rec {
+     description = "Binary firmware collection packaged by kernel.org";
+     homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+     license = lib.licenses.unfreeRedistributableFirmware;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ fpletz ];
+     priority = 6; # give precedence to kernel firmware
+     sourceProvenance = with lib.sourceTypes; [ binaryFirmware ];
