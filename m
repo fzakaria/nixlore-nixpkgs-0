@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.langsmith: 0.6.4 -> 0.7.12
-Date: Fri, 06 Mar 2026 05:14:11 +0000
-Message-ID: <496778.c4009620453@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 05:15:01 +0000
+Message-ID: <496778.c4009623705@nixpkgs.nixlore.dev>
 In-Reply-To: <496778@nixpkgs.nixlore.dev>
 References: <496778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496778#issuecomment-4009620453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496778#issuecomment-4009623705
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,21 +20,29 @@ Command: `nixpkgs-review pr 496778`
 Commit: `7297398c31a964330d731279334769f342f4d7b0`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :x: 10 packages failed to build:
 
+- python313Packages.executorch
+- python313Packages.executorch.dist
 - python313Packages.langchain-google-genai
 - python313Packages.langchain-google-genai.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
 - python314Packages.langchain-google-genai
 - python314Packages.langchain-google-genai.dist
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mistralai.dist
 
-  :white_check_mark: 150 packages built:
+  :white_check_mark: 148 packages built:
 
 - langgraph-cli (python313Packages.langgraph-cli)
 - langgraph-cli.dist (python313Packages.langgraph-cli.dist)
 - mlflow-server
 - mlflow-server.dist
+- open-webui
+- open-webui.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
 - python313Packages.great-tables
@@ -64,8 +72,6 @@ Commit: `7297398c31a964330d731279334769f342f4d7b0`
 - python313Packages.langchain-groq.dist
 - python313Packages.langchain-huggingface
 - python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mistralai.dist
 - python313Packages.langchain-mongodb
 - python313Packages.langchain-mongodb.dist
 - python313Packages.langchain-ollama
@@ -138,8 +144,6 @@ Commit: `7297398c31a964330d731279334769f342f4d7b0`
 - python314Packages.langchain-groq.dist
 - python314Packages.langchain-huggingface
 - python314Packages.langchain-huggingface.dist
-- python314Packages.langchain-mistralai
-- python314Packages.langchain-mistralai.dist
 - python314Packages.langchain-mongodb
 - python314Packages.langchain-mongodb.dist
 - python314Packages.langchain-ollama
@@ -184,7 +188,29 @@ Commit: `7297398c31a964330d731279334769f342f4d7b0`
 
 ---
 
-Error logs: `aarch64-darwin`
+Error logs: `x86_64-linux`
+
+python313Packages.executorch
+<pre>[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-pad/xx-pad-p4-scalar-u16.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-transposev/xx-transposev-1x1-scalar-memcpy.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-64.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-2048.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-4.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-16.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-8.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-32.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-64.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/vlog.c.o
+[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-2048.c.o
+[ 97%] Linking C static library libxnnpack-microkernels-prod.a
+[ 97%] Built target xnnpack-microkernels-prod
+[ 97%] Linking CXX static library liboptimized_portable_kernels.a
+[ 97%] Built target optimized_portable_kernels
+make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
+make: *** [Makefile:221: portable_lib] Error 2
+error: command &#x27;/nix/store/csry57ibd85gpfl0w73kgpakyjc4i23p-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
 
 python313Packages.langchain-google-genai
 <pre>E             Omitting 7 identical items, use -vv to show
@@ -198,7 +224,7 @@ tests/unit_tests/test_chat_models.py:1477: AssertionError
 ----------------------------------------------- benchmark: 1 tests -----------------------------------------------
 Name (time in ms)          Min       Max      Mean  StdDev    Median     IQR  Outliers     OPS  Rounds  Iterations
 ------------------------------------------------------------------------------------------------------------------
-test_init_time        188.0687  200.5500  191.6097  4.7535  189.6778  4.4703       1;1  5.2189       6           1
+test_init_time        198.4949  206.1085  201.6956  3.0662  200.3734  4.5303       2;0  4.9580       5           1
 ------------------------------------------------------------------------------------------------------------------
 
 Legend:
@@ -206,13 +232,35 @@ Legend:
   OPS: Operations Per Second, computed as 1 / Mean
 =========================== short test summary info ============================
 FAILED tests/unit_tests/test_chat_models.py::test_response_to_result_grounding_metadata[raw_response0-expected_grounding_metadata0] - AssertionError: assert {&#x27;google_maps...s&#x27;: None, ...} == {&#x27;google_maps...a&#x27;...
-================= 1 failed, 248 passed, 2 deselected in 5.71s ==================</pre>
+================= 1 failed, 248 passed, 2 deselected in 6.13s ==================</pre>
+
+python313Packages.langchain-mistralai
+<pre>-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+-------------------------------------------- benchmark: 1 tests --------------------------------------------
+Name (time in ms)        Min     Max    Mean  StdDev  Median     IQR  Outliers       OPS  Rounds  Iterations
+------------------------------------------------------------------------------------------------------------
+test_init_time        1.4054  1.5905  1.4279  0.0146  1.4259  0.0132     89;16  700.3227     569           1
+------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+============================= slowest 5 durations ==============================
+4.00s call     tests/unit_tests/test_chat_models.py::test_retry_with_failure_then_success
+1.82s call     tests/unit_tests/test_standard.py::TestMistralStandard::test_init_time
+1.06s call     tests/unit_tests/test_embeddings.py::test_mistral_init
+
+(2 durations &lt; 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/unit_tests/test_embeddings.py::test_mistral_init - RuntimeError: Cannot send a request, as the client has been closed.
+====== 1 failed, 27 passed, 1 skipped, 3 deselected, 7 warnings in 7.26s =======</pre>
 
 python314Packages.langchain-google-genai
 <pre>    VersionedUnionType = Union[builtin_types.UnionType, _UnionGenericAlias]
 
-../../../../../../../store/23y0fn08mfl7zz88fa68ljl1ys2l32sb-python3.14-langchain-core-1.2.12/lib/python3.14/site-packages/langchain_core/_api/deprecation.py:25
-  /nix/store/23y0fn08mfl7zz88fa68ljl1ys2l32sb-python3.14-langchain-core-1.2.12/lib/python3.14/site-packages/langchain_core/_api/deprecation.py:25: UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3.14 or greater.
+../../../../nix/store/dfkj3lgg4wfg37p874qv4app7b47kjm6-python3.14-langchain-core-1.2.12/lib/python3.14/site-packages/langchain_core/_api/deprecation.py:25
+  /nix/store/dfkj3lgg4wfg37p874qv4app7b47kjm6-python3.14-langchain-core-1.2.12/lib/python3.14/site-packages/langchain_core/_api/deprecation.py:25: UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3.14 or greater.
     from pydantic.v1.fields import FieldInfo as FieldInfoV1
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -220,7 +268,7 @@ python314Packages.langchain-google-genai
 ----------------------------------------------- benchmark: 1 tests -----------------------------------------------
 Name (time in ms)          Min       Max      Mean  StdDev    Median     IQR  Outliers     OPS  Rounds  Iterations
 ------------------------------------------------------------------------------------------------------------------
-test_init_time        177.0501  186.6030  181.3813  3.8235  180.5841  6.9712       3;0  5.5132       6           1
+test_init_time        196.5448  199.4385  197.2266  1.0921  196.8424  0.1880       1;1  5.0703       6           1
 ------------------------------------------------------------------------------------------------------------------
 
 Legend:
@@ -228,4 +276,26 @@ Legend:
   OPS: Operations Per Second, computed as 1 / Mean
 =========================== short test summary info ============================
 FAILED tests/unit_tests/test_chat_models.py::test_response_to_result_grounding_metadata[raw_response0-expected_grounding_metadata0] - AssertionError: assert {&#x27;google_maps...s&#x27;: None, ...} == {&#x27;google_maps...a&#x27;...
-=========== 1 failed, 248 passed, 2 deselected, 2 warnings in 5.60s ============</pre>
+=========== 1 failed, 248 passed, 2 deselected, 2 warnings in 6.28s ============</pre>
+
+python314Packages.langchain-mistralai
+<pre>-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+-------------------------------------------- benchmark: 1 tests --------------------------------------------
+Name (time in ms)        Min     Max    Mean  StdDev  Median     IQR  Outliers       OPS  Rounds  Iterations
+------------------------------------------------------------------------------------------------------------
+test_init_time        1.4632  1.7727  1.4952  0.0176  1.4935  0.0158     87;15  668.8236     549           1
+------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+============================= slowest 5 durations ==============================
+4.00s call     tests/unit_tests/test_chat_models.py::test_retry_with_failure_then_success
+1.83s call     tests/unit_tests/test_standard.py::TestMistralStandard::test_init_time
+1.06s call     tests/unit_tests/test_embeddings.py::test_mistral_init
+
+(2 durations &lt; 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/unit_tests/test_embeddings.py::test_mistral_init - RuntimeError: Cannot send a request, as the client has been closed.
+====== 1 failed, 27 passed, 1 skipped, 3 deselected, 18 warnings in 7.28s ======</pre>
