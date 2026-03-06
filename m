@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydaikin: 2.18.0 -> 2.18.1
-Date: Fri, 06 Mar 2026 17:55:48 +0000
-Message-ID: <496735.r3905150736@nixpkgs.nixlore.dev>
-In-Reply-To: <496735@nixpkgs.nixlore.dev>
-References: <496735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2026-02-09 -> 4.0.0-unstable-2026-03-01
+Date: Fri, 06 Mar 2026 17:56:07 +0000
+Message-ID: <496631.r3905151999@nixpkgs.nixlore.dev>
+In-Reply-To: <496631@nixpkgs.nixlore.dev>
+References: <496631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496735#pullrequestreview-3905150736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496631#pullrequestreview-3905151999
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
