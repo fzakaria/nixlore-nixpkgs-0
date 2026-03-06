@@ -1,46 +1,48 @@
-From: "bentenjamin" <bentenjamin@users.noreply.github.com>
+From: "bentenjamin" <git@benten.8shield.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaziPackages.faster-piper: Init at 1.0
-Date: Fri, 06 Mar 2026 14:47:31 +0000
-Message-ID: <497242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaziPackages.faster-piper: Init at 1.0
+Date: Fri, 06 Mar 2026 14:47:32 +0000
+Message-ID: <497242.patch.ace46eb05d43@nixpkgs.nixlore.dev>
+In-Reply-To: <497242@nixpkgs.nixlore.dev>
+References: <497242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497242/commits/ace46eb05d434095802a6c06dc96255b68b584b9
 X-GitHub-Login: bentenjamin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497242
-base-commit: 6497f2b363efa321f5ac177633d92f5a7fdce0f3
+ .../ya/yazi/plugins/faster-piper/default.nix  | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/faster-piper/default.nix
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/faster-piper/default.nix b/pkgs/by-name/ya/yazi/plugins/faster-piper/default.nix
+new file mode 100644
+index 000000000000..71b1b08e243c
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi/plugins/faster-piper/default.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkYaziPlugin,
++}:
++mkYaziPlugin {
++  pname = "faster-piper.yazi";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "alberti42";
++    repo = "faster-piper.yazi";
++    rev = "3bb7be5b5327069ee01c8f445e2b93aee6a3c13e";
++    hash = "sha256-Rr1JYSDi4wWQu5DTMu3i2NfrXNG46idXKYJtRTuD38c=";
++  };
++
++  meta = {
++    description = "A fast, cache-aware reimplementation of piper.yazi for Yazi.";
++    homepage = "https://github.com/alberti42/faster-piper.yazi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bentenjamin ];
++  };
++}
