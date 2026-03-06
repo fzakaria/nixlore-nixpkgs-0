@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sidplayfp: 2.16.1 -> 2.16.2
-Date: Fri, 06 Mar 2026 12:20:55 +0000
-Message-ID: <493845.merged.1772799655@nixpkgs.nixlore.dev>
-In-Reply-To: <493845@nixpkgs.nixlore.dev>
-References: <493845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 2.1.0 -> 3.0.0
+Date: Fri, 06 Mar 2026 14:22:31 +0000
+Message-ID: <493891.c4012040054@nixpkgs.nixlore.dev>
+In-Reply-To: <493891@nixpkgs.nixlore.dev>
+References: <493891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493845
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493891#issuecomment-4012040054
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ec540b228fee89957fa6320af21494ac38244c9.
+FYI: https://github.com/afadil/wealthfolio/releases/tag/v3.0.4
