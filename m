@@ -1,56 +1,24 @@
-From: "myaaaaaaaaa" <103326468+myaaaaaaaaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwl: 0.7 -> 0.8
-Date: Fri, 06 Mar 2026 00:11:41 +0000
-Message-ID: <497030.patch.290d89c7f76a@nixpkgs.nixlore.dev>
-In-Reply-To: <497030@nixpkgs.nixlore.dev>
-References: <497030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] buildbox: Update to 1.3.53
+Date: Fri, 06 Mar 2026 00:19:38 +0000
+Message-ID: <497031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497030/commits/290d89c7f76aa0bc26aa9d84e4f5100b30bb677a
-X-GitHub-Login: myaaaaaaaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497031
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dw/dwl/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #487331.
 
-diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
-index 280a15e8da84..a91f2bedc620 100644
---- a/pkgs/by-name/dw/dwl/package.nix
-+++ b/pkgs/by-name/dw/dwl/package.nix
-@@ -14,7 +14,7 @@
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
--  wlroots_0_18,
-+  wlroots_0_19,
-   writeText,
-   libxcb-wm,
-   xwayland,
-@@ -39,13 +39,13 @@
- assert withCustomConfigH -> (configH != null);
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dwl";
--  version = "0.7";
-+  version = "0.8";
- 
-   src = fetchFromCodeberg {
-     owner = "dwl";
-     repo = "dwl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-7SoCITrbMrlfL4Z4hVyPpjB9RrrjLXHP9C5t1DVXBBA=";
-+    hash = "sha256-J76L5ZOCYgfcY08wH5cSLG+UdgDrv50lQyEnJNqDkXI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pixman
-     wayland
-     wayland-protocols
--    wlroots_0_18
-+    wlroots_0_19
-   ]
-   ++ lib.optionals enableXWayland [
-     libx11
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497031
+base-commit: 20f276a6030e95682d3693780ae6c2f40113931e
