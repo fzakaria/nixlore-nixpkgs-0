@@ -1,15 +1,30 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] goarista: add passthru.updateScript
-Date: Fri, 06 Mar 2026 03:00:17 +0000
-Message-ID: <497062.merged.1772766017@nixpkgs.nixlore.dev>
-In-Reply-To: <497062@nixpkgs.nixlore.dev>
-References: <497062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.compressed-tensors: 0.13.0 -> 0.14.0
+Date: Fri, 06 Mar 2026 03:03:21 +0000
+Message-ID: <497064.c4009232771@nixpkgs.nixlore.dev>
+In-Reply-To: <497064@nixpkgs.nixlore.dev>
+References: <497064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497062
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497064#issuecomment-4009232771
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4b4f4c1e8e19cb16ab2d5c537725b2f884d62341.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497064`
+Commit: `ae4aae37382539871fc9304e77c7d3075855529e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.compressed-tensors
+- python313Packages.compressed-tensors.dist
+- python314Packages.compressed-tensors
+- python314Packages.compressed-tensors.dist
