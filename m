@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: 3.4.40.2 -> 3.4.40.3
-Date: Fri, 06 Mar 2026 10:01:28 +0000
-Message-ID: <496796.c4010769271@nixpkgs.nixlore.dev>
-In-Reply-To: <496796@nixpkgs.nixlore.dev>
-References: <496796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myks: 5.9.2 -> 5.9.3
+Date: Fri, 06 Mar 2026 10:01:29 +0000
+Message-ID: <496927.c4010769374@nixpkgs.nixlore.dev>
+In-Reply-To: <496927@nixpkgs.nixlore.dev>
+References: <496927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496796#issuecomment-4010769271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496927#issuecomment-4010769374
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GetPsyched wants to merge this PR.
+@Zebradil wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: GetPsyched is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: GetPsyched is a maintainer of all touched packages.
+- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Zebradil is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
