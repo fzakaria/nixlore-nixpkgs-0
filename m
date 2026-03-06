@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: move NIX_CFLAGS_LINK into env for useGoldLinker and useMoldLinker
-Date: Fri, 06 Mar 2026 18:24:06 +0000
-Message-ID: <492183.reopened.1772821446@nixpkgs.nixlore.dev>
-In-Reply-To: <492183@nixpkgs.nixlore.dev>
-References: <492183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: move env variables into env for structuredAttrs
+Date: Fri, 06 Mar 2026 18:31:35 +0000
+Message-ID: <492198.merged.1772821895@nixpkgs.nixlore.dev>
+In-Reply-To: <492198@nixpkgs.nixlore.dev>
+References: <492198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492183
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492198
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as 369031035099bfb915362f2c0c9fd3a330053041.
