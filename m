@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] troubadix: 26.2.1 -> 26.2.2
-Date: Fri, 06 Mar 2026 20:55:23 +0000
-Message-ID: <495359.merged.1772830523@nixpkgs.nixlore.dev>
-In-Reply-To: <495359@nixpkgs.nixlore.dev>
-References: <495359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlitebrowser: add .app bundle for darwin
+Date: Fri, 06 Mar 2026 21:27:35 +0000
+Message-ID: <495064.c4014248264@nixpkgs.nixlore.dev>
+In-Reply-To: <495064@nixpkgs.nixlore.dev>
+References: <495064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495064#issuecomment-4014248264
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e38d11cd2cee16ca19cbdf98599128c58319f60.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6512
