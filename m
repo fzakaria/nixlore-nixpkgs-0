@@ -1,12 +1,12 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.10.2 -> 2.10.3
-Date: Fri, 06 Mar 2026 12:16:08 +0000
-Message-ID: <497163.c4011411204@nixpkgs.nixlore.dev>
-In-Reply-To: <497163@nixpkgs.nixlore.dev>
-References: <497163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] n8n: 1.123.22 -> 1.123.23, fix 14 CVEs
+Date: Fri, 06 Mar 2026 12:17:16 +0000
+Message-ID: <497177.c4011416604@nixpkgs.nixlore.dev>
+In-Reply-To: <497177@nixpkgs.nixlore.dev>
+References: <497177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497163#issuecomment-4011411204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497177#issuecomment-4011416604
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 497163 --package nixosTests.n8n`
-Commit: `77f85938193de603c1d7245e769f29029085ea83`
+Command: `nixpkgs-review pr 497177 --package nixosTests.n8n`
+Commit: `c181528120b21e9d181b2953134d31376a9e721c`
 
 ---
 ### `x86_64-linux`
