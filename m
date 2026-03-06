@@ -1,17 +1,51 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.musl-*: Fix locale bugs
-Date: Fri, 06 Mar 2026 18:22:33 +0000
-Message-ID: <497199.c4013293161@nixpkgs.nixlore.dev>
-In-Reply-To: <497199@nixpkgs.nixlore.dev>
-References: <497199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.digimend: fix build
+Date: Fri, 06 Mar 2026 18:23:24 +0000
+Message-ID: <497306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497199#issuecomment-4013293161
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497306
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The PR description mentions [CVE-2020-28928](https://github.com/advisories/GHSA-7gwx-j9qc-6c6w), but that one was already fixed in musl 1.2.2. The base version here is 1.2.5. Are both openwall patches for [CVE-2025-26519](https://github.com/advisories/GHSA-xpv5-92cc-8f65)?
+`del_timer_sync` [was renamed to `timer_delete_sync` in Linux 6.2](https://github.com/torvalds/linux/commit/9b13df3fb64ee95e2397585404e442afee2c7d4f). The `del_timer_sync` compatibility wrapper [was removed in Linux 6.15](https://github.com/torvalds/linux/commit/8fa7292fee5c5240402371ea89ab285ec856c916).
 
-Good catch, that's my bad. The two patches together address the 2025 CVE. Fixed the description.
+Hydra: https://hydra.nixos.org/build/323061357/nixlog/2
+Upstream PR: https://github.com/DIGImend/digimend-kernel-drivers/pull/729
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497306
+base-commit: d78e468770f4ab5e00c5015f4d77c1a499a76dc8
