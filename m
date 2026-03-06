@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hap-py: remove
-Date: Fri, 06 Mar 2026 06:18:14 +0000
-Message-ID: <490615.c4009839835@nixpkgs.nixlore.dev>
-In-Reply-To: <490615@nixpkgs.nixlore.dev>
-References: <490615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: Fix PATH prefix
+Date: Fri, 06 Mar 2026 15:57:51 +0000
+Message-ID: <491015.merged.1772812671@nixpkgs.nixlore.dev>
+In-Reply-To: <491015@nixpkgs.nixlore.dev>
+References: <491015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490615#issuecomment-4009839835
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491015
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe open a draft PR.
+Merged into master as 86dccef316d2f5745ff501bab72990b2f73dbe82.
