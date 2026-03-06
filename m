@@ -1,42 +1,63 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.py-sr25519-bindings: update src repo and homepage
-Date: Fri, 06 Mar 2026 22:02:45 +0000
-Message-ID: <497374.patch.76e50405a842@nixpkgs.nixlore.dev>
-In-Reply-To: <497374@nixpkgs.nixlore.dev>
-References: <497374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spade: 0.16.0 -> 0.17.0
+Date: Fri, 06 Mar 2026 22:03:25 +0000
+Message-ID: <497375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497374/commits/76e50405a8423db2cf2624de8460efee3bb1f9c1
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497375
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/py-sr25519-bindings/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- **spade: 0.16.0 -> 0.17.0**
+- **swim: 0.16.0 -> 0.17.0**
 
-diff --git a/pkgs/development/python-modules/py-sr25519-bindings/default.nix b/pkgs/development/python-modules/py-sr25519-bindings/default.nix
-index 8aa65b268b23..f88d6909b8f4 100644
---- a/pkgs/development/python-modules/py-sr25519-bindings/default.nix
-+++ b/pkgs/development/python-modules/py-sr25519-bindings/default.nix
-@@ -15,8 +15,8 @@ buildPythonPackage rec {
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "polkascan";
--    repo = "py-sr25519-bindings";
-+    owner = "JAMdotTech";
-+    repo = "py-sr25519";
-     tag = "v${version}";
-     hash = "sha256-lia0hA3EayeJN4hf1dE5ezuitknIIQirnWwVjGtdMoo=";
-   };
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Python bindings for sr25519 library";
--    homepage = "https://github.com/polkascan/py-sr25519-bindings";
-+    homepage = "https://github.com/JAMdotTech/py-sr25519";
-     changelog = "https://github.com/JAMdotTech/py-sr25519/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
+Blog:
+
+* https://blog.spade-lang.org/v0-17-0/
+
+Diff:
+
+* https://gitlab.com/spade-lang/swim/-/compare/v0.16.0...v0.17.0
+* https://gitlab.com/spade-lang/spade/-/compare/v0.16.0...0.17.0
+
+Changelog:
+
+* https://gitlab.com/spade-lang/swim/-/blob/v0.17.0/CHANGELOG.md
+* https://gitlab.com/spade-lang/spade/-/blob/v0.17.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497375
+base-commit: 67063f61d1b843adc3d0f2fa415977b03d258ad0
