@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "brainlessbitch" <brainlessbitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox: emojies don't load on v148
-Date: Fri, 06 Mar 2026 02:25:49 +0000
-Message-ID: <497039.c4009129261@nixpkgs.nixlore.dev>
-In-Reply-To: <497039@nixpkgs.nixlore.dev>
-References: <497039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hatsune-miku-cursors: init at 1.2.6
+Date: Fri, 06 Mar 2026 02:27:01 +0000
+Message-ID: <497052.c4009132635@nixpkgs.nixlore.dev>
+In-Reply-To: <497052@nixpkgs.nixlore.dev>
+References: <497052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497039#issuecomment-4009129261
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497052#issuecomment-4009132635
+X-GitHub-Login: brainlessbitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does `font.name-list.emoji` in `about:config` say?
+close as dupe of #470876
