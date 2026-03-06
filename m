@@ -1,62 +1,28 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] performous: fix build
-Date: Fri, 06 Mar 2026 09:39:11 +0000
-Message-ID: <497150.patch.95e78f07cdb7@nixpkgs.nixlore.dev>
-In-Reply-To: <497150@nixpkgs.nixlore.dev>
-References: <497150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: fix darwin build
+Date: Fri, 06 Mar 2026 09:42:52 +0000
+Message-ID: <497120.c4010679478@nixpkgs.nixlore.dev>
+In-Reply-To: <497120@nixpkgs.nixlore.dev>
+References: <497120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497150/commits/95e78f07cdb791afe3b9b4ef1d4451e779497d5b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497120#issuecomment-4010679478
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/performous/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+@phip1611 wants to merge this PR.
 
-diff --git a/pkgs/by-name/pe/performous/package.nix b/pkgs/by-name/pe/performous/package.nix
-index 9256a64c627a..71fc1b56f3bd 100644
---- a/pkgs/by-name/pe/performous/package.nix
-+++ b/pkgs/by-name/pe/performous/package.nix
-@@ -7,7 +7,7 @@
-   aubio,
-   boost,
-   cmake,
--  ffmpeg_7,
-+  ffmpeg,
-   fmt,
-   gettext,
-   glew,
-@@ -62,6 +62,12 @@ stdenv.mkDerivation rec {
-       extraPrefix = "ced-src/";
-       hash = "sha256-23VD/4X4BOtcX5k+koSlRMowlbo2jAXbp3XKTXP7VrM=";
-     })
-+    (fetchpatch {
-+      name = "performous-ffmpeg_8.patch";
-+      url = "https://github.com/performous/performous/commit/783befe576051458da7ea0d915d2b4cb986eaf86.patch";
-+      excludes = [ "osx-utils/macos-bundler.py" ];
-+      hash = "sha256-Srkjr8BI98N8Ws853goonvjOrEyWvzjHAIhypgEydns=";
-+    })
-   ];
- 
-   prePatch = ''
-@@ -72,6 +78,8 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace data/CMakeLists.txt \
-       --replace "/usr" "$out"
-+    substituteInPlace {game,testing}/CMakeLists.txt \
-+      --replace-fail "system locale" "locale"
-   '';
- 
-   nativeBuildInputs = [
-@@ -84,7 +92,7 @@ stdenv.mkDerivation rec {
-     SDL2
-     aubio
-     boost
--    ffmpeg_7
-+    ffmpeg
-     fmt
-     glew
-     glibmm
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: phip1611 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phip1611 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
