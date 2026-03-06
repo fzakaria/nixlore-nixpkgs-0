@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jqueuniet" <jqueuniet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glitchtip: 5.1.1 -> 5.2.1
-Date: Thu, 05 Mar 2026 23:32:38 +0000
-Message-ID: <461017.merged.1772753558@nixpkgs.nixlore.dev>
-In-Reply-To: <461017@nixpkgs.nixlore.dev>
-References: <461017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 3.5.5 -> 3.6.1
+Date: Fri, 06 Mar 2026 07:48:06 +0000
+Message-ID: <461036.c4010142402@nixpkgs.nixlore.dev>
+In-Reply-To: <461036@nixpkgs.nixlore.dev>
+References: <461036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461017
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461036#issuecomment-4010142402
+X-GitHub-Login: jqueuniet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c23a8fa6c79e772d3897384cc28cb92e80043955.
+Just wanted to chime in and mention that Mockery 3.6.4 was released three weeks ago, adding Go 1.26 compatibility.
