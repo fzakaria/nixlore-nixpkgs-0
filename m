@@ -1,15 +1,17 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openexr: 3.3.5 -> 3.3.8
-Date: Fri, 06 Mar 2026 03:52:37 +0000
-Message-ID: <497075.closed.1772769157@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 03:54:10 +0000
+Message-ID: <497075.r3901137158@nixpkgs.nixlore.dev>
 In-Reply-To: <497075@nixpkgs.nixlore.dev>
 References: <497075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497075
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497075#pullrequestreview-3901137158
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `release-25.11`, but this PR causes 5264 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
