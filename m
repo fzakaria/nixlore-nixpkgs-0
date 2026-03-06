@@ -1,87 +1,46 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "DayVil" <DayVil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nvidia: use kernel suspend notifiers if available
-Date: Fri, 06 Mar 2026 12:48:06 +0000
-Message-ID: <497206.patch.2e727397a654@nixpkgs.nixlore.dev>
-In-Reply-To: <497206@nixpkgs.nixlore.dev>
-References: <497206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mealie: 3.9.2 -> 3.11.0
+Date: Fri, 06 Mar 2026 12:52:28 +0000
+Message-ID: <497207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497206/commits/2e727397a65419bf7bfc01a030bf617acdc27ade
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497207
+X-GitHub-Login: DayVil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/nvidia.nix | 30 +++++++++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+Updates mealie from 3.9.2 to 3.11.0. Changelog: https://github.com/mealie-recipes/mealie/releases/tag/v3.11.0
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index c18df3bc9829..9e3707f8e790 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -93,6 +93,20 @@ in
-         the NVIDIA docs, on Chapter 22. PCI-Express Runtime D3 (RTD3) Power Management
-       '';
- 
-+      powerManagement.kernelSuspendNotifier =
-+        lib.mkEnableOption ''
-+          NVIDIA driver support for kernel suspend notifiers, which allows the driver
-+          to be notified of suspend and resume events by the kernel, rather than
-+          relying on systemd services.
-+          Requires NVIDIA driver version 595 or newer, and the open source kernel modules.
-+        ''
-+        // {
-+          default = useOpenModules && lib.versionAtLeast nvidia_x11.version "595";
-+          defaultText = lib.literalExpression ''
-+            config.hardware.nvidia.open == true && lib.versionAtLeast config.hardware.nvidia.package.version "595"
-+          '';
-+        };
-+
-       dynamicBoost.enable = lib.mkEnableOption ''
-         dynamic Boost balances power between the CPU and the GPU for improved
-         performance on supported laptops using the nvidia-powerd daemon. For more
-@@ -465,6 +479,13 @@ in
-               assertion = cfg.dynamicBoost.enable -> lib.versionAtLeast nvidia_x11.version "510.39.01";
-               message = "NVIDIA's Dynamic Boost feature only exists on versions >= 510.39.01";
-             }
-+
-+            {
-+              assertion =
-+                cfg.powerManagement.kernelSuspendNotifier
-+                -> (useOpenModules && lib.versionAtLeast nvidia_x11.version "595");
-+              message = "NVIDIA driver support for kernel suspend notifiers requires NVIDIA driver version 595 or newer, and the open source kernel modules.";
-+            }
-           ];
- 
-           # If Optimus/PRIME is enabled, we:
-@@ -576,7 +597,9 @@ in
-               ''
-             );
- 
--          systemd.packages = lib.optional cfg.powerManagement.enable nvidia_x11.out;
-+          systemd.packages = lib.optional (
-+            cfg.powerManagement.enable && !cfg.powerManagement.kernelSuspendNotifier
-+          ) nvidia_x11.out;
- 
-           systemd.services =
-             let
-@@ -592,7 +615,7 @@ in
-               };
-             in
-             lib.mkMerge [
--              (lib.mkIf cfg.powerManagement.enable {
-+              (lib.mkIf (cfg.powerManagement.enable && !cfg.powerManagement.kernelSuspendNotifier) {
-                 nvidia-suspend = nvidiaService "suspend";
-                 nvidia-hibernate = nvidiaService "hibernate";
-                 nvidia-resume = (nvidiaService "resume") // {
-@@ -669,6 +692,9 @@ in
-               ++ lib.optional (
-                 (offloadCfg.enable || cfg.modesetting.enable) && lib.versionAtLeast nvidia_x11.version "545"
-               ) "nvidia-drm.fbdev=1"
-+              ++ lib.optional (
-+                cfg.powerManagement.enable && cfg.powerManagement.kernelSuspendNotifier
-+              ) "nvidia.NVreg_UseKernelSuspendNotifiers=1"
-               ++ lib.optional cfg.powerManagement.enable "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
-               ++ lib.optional useOpenModules "nvidia.NVreg_OpenRmEnableUnsupportedGpus=1"
-               ++ lib.optional (config.boot.kernelPackages.kernel.kernelAtLeast "6.2" && !ibtSupport) "ibt=off";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+## Summary of changes
+
+- 3.9.2 → 3.11.0 (skips 3.10.x patch releases)
+- Switched from python3Packages to python312Packages. Mealie enforces requires-python = ">=3.12,<3.13"
+- Added freezegun as a new dependency (pinned upstream in 3.10.0: mealie-recipes/mealie#6991)
+- Removed stale # pgsql optional-dependencies comment on psycopg2
+- Updated setuptools minimum version constraint to >=82.0.0
+- Updated frontend yarn offline cache hash
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497207
+base-commit: be6da2a1832bf52f9a8d4f96da86b2f9f751d98e
