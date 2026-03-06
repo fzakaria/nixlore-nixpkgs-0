@@ -1,15 +1,15 @@
-From: "scm2342" <scm2342@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-klock: 0.8.2 -> 0.8.4
-Date: Fri, 06 Mar 2026 20:14:51 +0000
-Message-ID: <497330.c4013905460@nixpkgs.nixlore.dev>
-In-Reply-To: <497330@nixpkgs.nixlore.dev>
-References: <497330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andcli: 2.5.0 -> 2.6.0
+Date: Fri, 06 Mar 2026 20:14:53 +0000
+Message-ID: <497260.merged.1772828093@nixpkgs.nixlore.dev>
+In-Reply-To: <497260@nixpkgs.nixlore.dev>
+References: <497260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497330#issuecomment-4013905460
-X-GitHub-Login: scm2342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497260
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0af83759e20831dadbaf7eba0eed96c94f1b6c21.
