@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qcodes-contrib-drivers: 0.24.0 -> 0.24.1
-Date: Fri, 06 Mar 2026 17:43:21 +0000
-Message-ID: <497282.patch.004a4de6079e@nixpkgs.nixlore.dev>
-In-Reply-To: <497282@nixpkgs.nixlore.dev>
-References: <497282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 5.1.0 -> 5.2.2
+Date: Fri, 06 Mar 2026 17:43:52 +0000
+Message-ID: <497251.c4013105681@nixpkgs.nixlore.dev>
+In-Reply-To: <497251@nixpkgs.nixlore.dev>
+References: <497251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497282/commits/004a4de6079eb45c2fac207f6da8f218f8045cd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497251#issuecomment-4013105681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qcodes-contrib-drivers/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Shavyn wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-index 89f14ce5782d..fbe48ea2cd47 100644
---- a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-+++ b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "qcodes-contrib-drivers";
--  version = "0.24.0";
-+  version = "0.24.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "QCoDeS";
-     repo = "Qcodes_contrib_drivers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8XEiBA+WHXrKczvXDIe4033U8JNLatxnHbsBZDorSC4=";
-+    hash = "sha256-s3Q3UV2vvNBDrcYrcl9mh+3LRvnHGDxO7vUZd/OwJM8=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Shavyn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Shavyn is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
