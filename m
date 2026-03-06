@@ -1,48 +1,31 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] prek: 0.3.0 -> 0.3.4
-Date: Fri, 06 Mar 2026 07:47:40 +0000
-Message-ID: <497124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] prek: Use less subjective quote for description
+Date: Fri, 06 Mar 2026 07:47:41 +0000
+Message-ID: <497124.patch.01233e7ba74c@nixpkgs.nixlore.dev>
+In-Reply-To: <497124@nixpkgs.nixlore.dev>
+References: <497124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497124/commits/01233e7ba74ce5f61c82dd84cc10180ed5ba0073
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Motivated by https://github.com/j178/prek/issues/1623, which means `prek` fails to run on NixOS.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497124
-base-commit: 3bb5f20c47dcfcab9acb3be810f42ca1261b49e2
+ pkgs/by-name/pr/prek/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
+index 66b5cf72aebd..38281780af21 100644
+--- a/pkgs/by-name/pr/prek/package.nix
++++ b/pkgs/by-name/pr/prek/package.nix
+@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://github.com/j178/prek";
+-    description = "Better `pre-commit`, re-engineered in Rust ";
++    description = "Reimagined version of pre-commit, built in Rust";
+     mainProgram = "prek";
+     changelog = "https://github.com/j178/prek/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = [ lib.licenses.mit ];
