@@ -1,30 +1,28 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvirt: fix darwin build
-Date: Fri, 06 Mar 2026 07:05:22 +0000
-Message-ID: <497120.patch.6f87691cdd95@nixpkgs.nixlore.dev>
-In-Reply-To: <497120@nixpkgs.nixlore.dev>
-References: <497120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inferno: 0.12.4 -> 0.12.6
+Date: Fri, 06 Mar 2026 07:09:21 +0000
+Message-ID: <497097.c4010004050@nixpkgs.nixlore.dev>
+In-Reply-To: <497097@nixpkgs.nixlore.dev>
+References: <497097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497120/commits/6f87691cdd95f75bc3aed7054b6fce3156e0a805
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497097#issuecomment-4010004050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libvirt/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
-index e8544e5204b6..123407423908 100644
---- a/pkgs/by-name/li/libvirt/package.nix
-+++ b/pkgs/by-name/li/libvirt/package.nix
-@@ -165,6 +165,7 @@ stdenv.mkDerivation rec {
-     # Darwin doesn’t support -fsemantic-interposition, but the problem doesn’t seem to affect Mach-O.
-     # See https://gitlab.com/libvirt/libvirt/-/merge_requests/235
-     sed -i "s/not supported_cc_flags.contains('-fsemantic-interposition')/false/" meson.build
-+    sed -i '/qemucapabilitiestest/d' tests/meson.build
-     sed -i '/qemufirmwaretest/d' tests/meson.build
-     sed -i '/qemuhotplugtest/d' tests/meson.build
-     sed -i '/qemuvhostusertest/d' tests/meson.build
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
