@@ -1,72 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptoscan: init at 1.3.0
-Date: Fri, 06 Mar 2026 12:21:29 +0000
-Message-ID: <497200.patch.f6080789f022@nixpkgs.nixlore.dev>
-In-Reply-To: <497200@nixpkgs.nixlore.dev>
-References: <497200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mini-pqc: init at 0.1.5-unstable-2025-09-17
+Date: Fri, 06 Mar 2026 12:21:30 +0000
+Message-ID: <497192.c4011437303@nixpkgs.nixlore.dev>
+In-Reply-To: <497192@nixpkgs.nixlore.dev>
+References: <497192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497200/commits/f6080789f022ca9be9a0b488cc92bbc2ca90b262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497192#issuecomment-4011437303
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cryptographic Discovery Scanner
+## `nixpkgs-review` result
 
-https://github.com/csnp/cryptoscan
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497192`
+Commit: `f49ad3bedf0120bd8501bdaba17b66ea64dd7f21`
+
 ---
- pkgs/by-name/cr/cryptoscan/package.nix | 44 ++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/cr/cryptoscan/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cr/cryptoscan/package.nix b/pkgs/by-name/cr/cryptoscan/package.nix
-new file mode 100644
-index 000000000000..eb4744aaeb75
---- /dev/null
-+++ b/pkgs/by-name/cr/cryptoscan/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "cryptoscan";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "csnp";
-+    repo = "cryptoscan";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VHr3ZBYzmol3malv1fXQ22bChd4JF7iATp7OhJuLc24=";
-+  };
-+
-+  vendorHash = "sha256-komX1AmHt2NoF1x6xsNa2RFkfVzOXfYEMPhT0zwMxjw=";
-+
-+  ldflags = [
-+    "-s"
-+    "-X=main.version=${finalAttrs.version}"
-+    "-X=main.commit=${finalAttrs.src.rev}"
-+    "-X=main.date=1970-01-01T00:00:00Z"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  subPackages = [ "cmd/cryptoscan/" ];
-+
-+  doInstallCheck = true;
-+
-+  versionCheckProgramArg = [ "version" ];
-+
-+  meta = {
-+    description = "Cryptographic Discovery Scanner";
-+    homepage = "https://github.com/csnp/cryptoscan";
-+    changelog = "https://github.com/csnp/cryptoscan/releases/tag/${finalAttrs.src.rev}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "cryptoscan";
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- mini-pqc
