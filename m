@@ -1,15 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.8.1 -> 0.9.0
-Date: Fri, 06 Mar 2026 16:28:11 +0000
-Message-ID: <497252.merged.1772814491@nixpkgs.nixlore.dev>
-In-Reply-To: <497252@nixpkgs.nixlore.dev>
-References: <497252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.10.2 -> 2.10.4
+Date: Fri, 06 Mar 2026 16:30:01 +0000
+Message-ID: <497234.c4012733070@nixpkgs.nixlore.dev>
+In-Reply-To: <497234@nixpkgs.nixlore.dev>
+References: <497234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497252
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497234#issuecomment-4012733070
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb0cefc8bbc63aaeaadf8134e5fa25d100eba33e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497234`
+Commit: `38006cda031d49a459a7a2085eeb756a799704d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n8n
