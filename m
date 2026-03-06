@@ -1,17 +1,15 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "mugiwarix" <mugiwarix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: fix virt-secret-init-encryption
-Date: Fri, 06 Mar 2026 09:35:11 +0000
-Message-ID: <496839.c4010639408@nixpkgs.nixlore.dev>
-In-Reply-To: <496839@nixpkgs.nixlore.dev>
-References: <496839@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Codex_0.92.0_=E2=86=92_0.110.0?=
+Date: Fri, 06 Mar 2026 09:35:26 +0000
+Message-ID: <496971.c4010641033@nixpkgs.nixlore.dev>
+In-Reply-To: <496971@nixpkgs.nixlore.dev>
+References: <496971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496839#issuecomment-4010639408
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496971#issuecomment-4010641033
+X-GitHub-Login: mugiwarix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything missing at this point? Any reason why we should not merge it as-is?
-
-PS: There is already another solution attempt https://github.com/NixOS/nixpkgs/pull/497135 but I think this PR is the one to be merged
+Currently other codex pull requests (for package update) are waiting for a merge into `master` (solution to avoid including the Carlo.lock): https://github.com/NixOS/nixpkgs/pull/486323.
