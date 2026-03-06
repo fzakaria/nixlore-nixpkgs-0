@@ -1,17 +1,36 @@
-From: "eprovst" <eprovst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.5.1 -> 2.7.1
-Date: Fri, 06 Mar 2026 23:16:54 +0000
-Message-ID: <497318.c4014720306@nixpkgs.nixlore.dev>
-In-Reply-To: <497318@nixpkgs.nixlore.dev>
-References: <497318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchtitan: init at 0.2.2
+Date: Fri, 06 Mar 2026 23:20:01 +0000
+Message-ID: <497391.c4014734088@nixpkgs.nixlore.dev>
+In-Reply-To: <497391@nixpkgs.nixlore.dev>
+References: <497391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497318#issuecomment-4014720306
-X-GitHub-Login: eprovst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497391#issuecomment-4014734088
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a bit more digging. It seems like the correct flow would be that the r-ryantm bot detects that the package is outdated and create a pull request. As those are fully automated you as maintainer are allowed to merge them.
+## `nixpkgs-review` result
 
-Only, the update script is currently broken: https://nixpkgs-update-logs.nix-community.org/multiviewer-for-f1/2026-03-05.log
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497391`
+Commit: `d593889ef1804f41de5f09e520e93b8f4f2b1fd8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.torchtitan
+- python313Packages.torchtitan.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.torchtitan
+- python313Packages.torchtitan.dist
