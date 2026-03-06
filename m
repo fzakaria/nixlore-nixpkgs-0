@@ -1,20 +1,27 @@
-From: "Aras14HD" <Aras14HD@users.noreply.github.com>
+From: "360ied" <360ied@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] classicube: 1.3.7 -> 1.3.8
-Date: Fri, 06 Mar 2026 15:33:34 +0000
-Message-ID: <491622.rc2896425194@nixpkgs.nixlore.dev>
-In-Reply-To: <491622.patch.787689860ba7@nixpkgs.nixlore.dev>
-References: <491622@nixpkgs.nixlore.dev> <491622.patch.787689860ba7@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 19:47:13 +0000
+Message-ID: <491622.c4013782726@nixpkgs.nixlore.dev>
+In-Reply-To: <491622@nixpkgs.nixlore.dev>
+References: <491622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491622#discussion_r2896425194
-X-GitHub-Login: Aras14HD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491622#issuecomment-4013782726
+X-GitHub-Login: 360ied
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/classicube/package.nix b/pkgs/by-name/cl/classicube/package.nix
+## `nixpkgs-review` result
 
-You forgot the closing paren moving to finalAttrs.
-```suggestion
-  });
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491622`
+Commit: `752027784612cfe0ab49470c8238b371972de5ae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- classicube
