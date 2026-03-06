@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rucio: 39.3.1 -> 39.4.0
-Date: Fri, 06 Mar 2026 04:21:30 +0000
-Message-ID: <497085.patch.adcdcdf044a1@nixpkgs.nixlore.dev>
-In-Reply-To: <497085@nixpkgs.nixlore.dev>
-References: <497085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.20 -> 0.0.21
+Date: Fri, 06 Mar 2026 04:23:57 +0000
+Message-ID: <497060.merged.1772771037@nixpkgs.nixlore.dev>
+In-Reply-To: <497060@nixpkgs.nixlore.dev>
+References: <497060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497085/commits/adcdcdf044a18206450dfd0f983018064bda25aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rucio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
-index 576bbb9cac06..12b543300182 100644
---- a/pkgs/development/python-modules/rucio/default.nix
-+++ b/pkgs/development/python-modules/rucio/default.nix
-@@ -40,13 +40,13 @@
- }:
- 
- let
--  version = "39.3.1";
-+  version = "39.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "rucio";
-     repo = "rucio";
-     tag = version;
--    hash = "sha256-MRMMPITyjpEvWuzbeM1wTsmuHIbDDbczbFulKmOeNcU=";
-+    hash = "sha256-ZXb5oxCILy3B261eJiXaHAmtdtjB3lM0awEHYpR1x+U=";
-   };
- in
- buildPythonPackage {
+Merged into master as a1e344a93d4f45ea168c6de22595ac6fc122322e.
