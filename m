@@ -1,41 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "python3Packages.python-telegram-bot: 22.5 -> 22.6"
-Date: Fri, 06 Mar 2026 03:33:36 +0000
-Message-ID: <497069.patch.bb24bcd33dcd@nixpkgs.nixlore.dev>
-In-Reply-To: <497069@nixpkgs.nixlore.dev>
-References: <497069@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixtamal:_1.1.2_=E2=86=92_1.1.3?=
+Date: Fri, 06 Mar 2026 03:34:05 +0000
+Message-ID: <497070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497069/commits/bb24bcd33dcdf3165e8fc7ea4e2ee1c3ebcc3db0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497070
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 526eb9c5c938b8c00755c24eda8bd80b344aff40 because it
-broke home-assistant.tests.components.telegram_bot.
----
- .../python-modules/python-telegram-bot/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+typos & documentation fixes… super minor with no functionality changes but started to add up
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index 0b8ee9e6a532..fdefd6d4867a 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
--  version = "22.6";
-+  version = "22.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-telegram-bot";
-     repo = "python-telegram-bot";
-     tag = "v${version}";
--    hash = "sha256-B7tG70Nzt7HKFD1n1Aq5DGGrcTyb4Df9LF31DGN4KQc=";
-+    hash = "sha256-++vDura+7AkqM7gV12O2CRRQ1H7G5G22VHGo4OdyffU=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497070
+base-commit: 021f840ae3b635b623d0f5081faad8da86b5e364
