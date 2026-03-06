@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove p-rintz
-Date: Fri, 06 Mar 2026 19:52:51 +0000
-Message-ID: <496903.merged.1772826771@nixpkgs.nixlore.dev>
-In-Reply-To: <496903@nixpkgs.nixlore.dev>
-References: <496903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.1.3 -> 2.2.0
+Date: Fri, 06 Mar 2026 19:56:53 +0000
+Message-ID: <496760.r3905726754@nixpkgs.nixlore.dev>
+In-Reply-To: <496760@nixpkgs.nixlore.dev>
+References: <496760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496903
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496760#pullrequestreview-3905726754
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43cf902292e42144c4743ee5642935cd026a7710.
+Approved.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
