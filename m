@@ -1,47 +1,48 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/calibre-web: make calibre package configurable
-Date: Fri, 06 Mar 2026 01:25:14 +0000
-Message-ID: <497044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/calibre-web: make calibre package configurable
+Date: Fri, 06 Mar 2026 01:25:15 +0000
+Message-ID: <497044.patch.507c3536d073@nixpkgs.nixlore.dev>
+In-Reply-To: <497044@nixpkgs.nixlore.dev>
+References: <497044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497044/commits/507c3536d07390861ea13d3681399c09c6cf79b9
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+This allows users to override the calibre package used for ebook
+conversion by setting services.calibre-web.calibrePackage.
 
-This PR makes the calibre package used by calibre-web configurable via the `services.calibre-web.calibrePackage` option, allowing users to specify which calibre package to use for ebook conversion.
-
-## Motivation
-
-Previously, the module hard-coded `pkgs.calibre` for the ebook-convert binary paths. This meant that users who wanted to use a different version of calibre (e.g., from a newer nixpkgs branch) could only do so via overlays, and could not configure it directly through the module options.
-
-For example, when calibre 8.16.2 failed to build due to qtbase6-setup-hook issues (#493843), users had to resort to overlays to use a working version. With this change, users can simply set:
-
-```nix
-services.calibre-web = {
-  enable = true;
-  enableBookConversion = true;
-  calibrePackage = pkgs.calibre-master;  # or any other calibre derivation
-};
-```
-
-## Changes
-
-- Add `services.calibre-web.calibrePackage` option (defaults to `pkgs.calibre`)
-- Replace hard-coded `pkgs.calibre` with `cfg.calibrePackage`
-
-## Testing
-
-- [x] Nix syntax check passed
-- [x] Backward compatible (default behavior unchanged)
-
-## Related Issues
-
-Related to #493843
-
+Previously, the module hard-coded pkgs.calibre which prevented users
+from using an overlay or alternative calibre version when the default
+version was broken or unsuitable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497044
-base-commit: f295bf67b1491f7374578fb0db0449b997073a08
+ nixos/modules/services/web-apps/calibre-web.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
+index 85e0348ed78a..5eb2d452f79f 100644
+--- a/nixos/modules/services/web-apps/calibre-web.nix
++++ b/nixos/modules/services/web-apps/calibre-web.nix
+@@ -27,6 +27,8 @@ in
+ 
+       package = lib.mkPackageOption pkgs "calibre-web" { };
+ 
++      calibrePackage = lib.mkPackageOption pkgs "calibre" { };
++
+       listen = {
+         ip = mkOption {
+           type = types.str;
+@@ -149,8 +151,8 @@ in
+             cfg.options.calibreLibrary != null
+           ) "config_calibre_dir = '${cfg.options.calibreLibrary}'"
+           ++ optionals cfg.options.enableBookConversion [
+-            "config_converterpath = '${pkgs.calibre}/bin/ebook-convert'"
+-            "config_binariesdir = '${pkgs.calibre}/bin/'"
++            "config_converterpath = '${cfg.calibrePackage}/bin/ebook-convert'"
++            "config_binariesdir = '${cfg.calibrePackage}/bin/'"
+           ]
+           ++ optional cfg.options.enableKepubify "config_kepubifypath = '${pkgs.kepubify}/bin/kepubify'"
+         );
