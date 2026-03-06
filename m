@@ -1,15 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] device-tree_rpi: migrate to by-name
-Date: Fri, 06 Mar 2026 09:43:43 +0000
-Message-ID: <496737.merged.1772790223@nixpkgs.nixlore.dev>
-In-Reply-To: <496737@nixpkgs.nixlore.dev>
-References: <496737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.6.7 -> 3.7.0
+Date: Fri, 06 Mar 2026 09:45:33 +0000
+Message-ID: <496912.c4010692671@nixpkgs.nixlore.dev>
+In-Reply-To: <496912@nixpkgs.nixlore.dev>
+References: <496912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496737
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496912#issuecomment-4010692671
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0153334e557e15c82818f4f17f9a0691536a61c.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-496912-to-release-25.11 origin/release-25.11
+cd .worktree/backport-496912-to-release-25.11
+git switch --create backport-496912-to-release-25.11
+git cherry-pick -x 8e6e532b5ace1becd8113fc6f83814b5b6b7c2f1
+```
