@@ -1,51 +1,60 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "calliecameron" <calliecameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl-lsp: init at 0.6.0
-Date: Fri, 06 Mar 2026 16:01:48 +0000
-Message-ID: <497181.c4012588915@nixpkgs.nixlore.dev>
-In-Reply-To: <497181@nixpkgs.nixlore.dev>
-References: <497181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_x11docker_7.6.0-unstable-2024-04-04_=E2=86=92_7?= =?utf-8?q?.8.0?=
+Date: Fri, 06 Mar 2026 16:06:26 +0000
+Message-ID: <497258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497181#issuecomment-4012588915
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497258
+X-GitHub-Login: calliecameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 497181`
-Commit: [`8ac15941caf568b221ae1a5c228d2c7439fcb025`](https://github.com/NixOS/nixpkgs/commit/8ac15941caf568b221ae1a5c228d2c7439fcb025) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ac15941caf568b221ae1a5c228d2c7439fcb025..pull/497181/head))
-Merge: [`f8498943901afcfcc47247c6d3ad304fff45f109`](https://github.com/NixOS/nixpkgs/commit/f8498943901afcfcc47247c6d3ad304fff45f109)
+### Package name
 
-Logs: https://github.com/matdibu/nixpkgs-review-gha/actions/runs/22770519685
+x11docker
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 1 package built:
+7.8.0
 
-- pkl-lsp
+### Nixpkgs version
 
----
-### `aarch64-linux`
+7.6.0-unstable-2024-04-04
 
-  :white_check_mark: 1 package built:
+### Changelog
 
-- pkl-lsp
+https://github.com/mviereck/x11docker/releases/tag/v7.8.0
 
----
-### `x86_64-darwin` (sandbox = false)
+### Additional context
 
-  :white_check_mark: 1 package built:
+_No response_
 
-- pkl-lsp
+### Notify maintainers
+
+
 
 ---
-### `aarch64-darwin` (sandbox = false)
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- pkl-lsp
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/497258
