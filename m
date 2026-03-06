@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fricas: 1.3.12 -> 1.3.13
-Date: Fri, 06 Mar 2026 01:23:36 +0000
-Message-ID: <497043.patch.a563c692edb7@nixpkgs.nixlore.dev>
-In-Reply-To: <497043@nixpkgs.nixlore.dev>
-References: <497043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/calibre-web: make calibre package configurable
+Date: Fri, 06 Mar 2026 01:25:14 +0000
+Message-ID: <497044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497043/commits/a563c692edb78179da58b9d1fd7a1566aa005c37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497044
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fricas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/fr/fricas/package.nix b/pkgs/by-name/fr/fricas/package.nix
-index 9eeadf410d0a..09e0eb7656ad 100644
---- a/pkgs/by-name/fr/fricas/package.nix
-+++ b/pkgs/by-name/fr/fricas/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fricas";
--  version = "1.3.12";
-+  version = "1.3.13";
- 
-   src = fetchFromGitHub {
-     owner = "fricas";
-     repo = "fricas";
-     rev = finalAttrs.version;
--    sha256 = "sha256-GUGJR65K1bPC0D36l4Yyj3GOsWtUrSKLu6JnlfjHzDc=";
-+    sha256 = "sha256-vpClJwB91pCgc6DWy0I2XTfSWkt+7nEAkUK9zz4qh4A=";
-   };
- 
-   buildInputs = [
+This PR makes the calibre package used by calibre-web configurable via the `services.calibre-web.calibrePackage` option, allowing users to specify which calibre package to use for ebook conversion.
+
+## Motivation
+
+Previously, the module hard-coded `pkgs.calibre` for the ebook-convert binary paths. This meant that users who wanted to use a different version of calibre (e.g., from a newer nixpkgs branch) could only do so via overlays, and could not configure it directly through the module options.
+
+For example, when calibre 8.16.2 failed to build due to qtbase6-setup-hook issues (#493843), users had to resort to overlays to use a working version. With this change, users can simply set:
+
+```nix
+services.calibre-web = {
+  enable = true;
+  enableBookConversion = true;
+  calibrePackage = pkgs.calibre-master;  # or any other calibre derivation
+};
+```
+
+## Changes
+
+- Add `services.calibre-web.calibrePackage` option (defaults to `pkgs.calibre`)
+- Replace hard-coded `pkgs.calibre` with `cfg.calibrePackage`
+
+## Testing
+
+- [x] Nix syntax check passed
+- [x] Backward compatible (default behavior unchanged)
+
+## Related Issues
+
+Related to #493843
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497044
+base-commit: f295bf67b1491f7374578fb0db0449b997073a08
