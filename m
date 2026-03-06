@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kiwix-serve: init module
-Date: Fri, 06 Mar 2026 19:54:06 +0000
-Message-ID: <496047.merged.1772826846@nixpkgs.nixlore.dev>
-In-Reply-To: <496047@nixpkgs.nixlore.dev>
-References: <496047@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.conan:_0.0.6_=E2=86=92_0.0.7?=
+Date: Fri, 06 Mar 2026 20:17:56 +0000
+Message-ID: <495941.r3905815304@nixpkgs.nixlore.dev>
+In-Reply-To: <495941@nixpkgs.nixlore.dev>
+References: <495941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496047
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495941#pullrequestreview-3905815304
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0a37ae396dd9a4f3073d988d9bac99410912e67.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
