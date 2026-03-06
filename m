@@ -1,15 +1,16 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
-Date: Thu, 05 Mar 2026 21:28:14 +0000
-Message-ID: <487341.c4007909814@nixpkgs.nixlore.dev>
-In-Reply-To: <487341@nixpkgs.nixlore.dev>
-References: <487341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: Update to 1.3.53
+Date: Fri, 06 Mar 2026 00:19:39 +0000
+Message-ID: <487331.c4008642928@nixpkgs.nixlore.dev>
+In-Reply-To: <487331@nixpkgs.nixlore.dev>
+References: <487331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#issuecomment-4007909814
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487331#issuecomment-4008642928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this @misaka18931! The earliest I can look into this is probably this Sunday, but don't let my review be a blocker.
+Successfully created backport PR for `release-25.11`:
+- #497031
