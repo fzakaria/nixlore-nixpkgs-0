@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.54.1 -> 0.55.0
-Date: Fri, 06 Mar 2026 19:03:52 +0000
-Message-ID: <496821.merged.1772823832@nixpkgs.nixlore.dev>
-In-Reply-To: <496821@nixpkgs.nixlore.dev>
-References: <496821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke: 1.8.10 -> 1.8.11
+Date: Fri, 06 Mar 2026 19:05:04 +0000
+Message-ID: <496757.merged.1772823904@nixpkgs.nixlore.dev>
+In-Reply-To: <496757@nixpkgs.nixlore.dev>
+References: <496757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496757
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8413173d82f01be2c62004ffb474c0b981f089f.
+Merged into master as 50bdcb93ecf4e5b4ff328e31ad2781e0bce5ad2e.
