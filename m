@@ -1,17 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.6.5 -> 1.6.6
-Date: Fri, 06 Mar 2026 15:28:50 +0000
-Message-ID: <496705.r3904395688@nixpkgs.nixlore.dev>
-In-Reply-To: <496705@nixpkgs.nixlore.dev>
-References: <496705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/calibre-web: make calibre package configurable
+Date: Fri, 06 Mar 2026 15:39:19 +0000
+Message-ID: <497044.r3904457768@nixpkgs.nixlore.dev>
+In-Reply-To: <497044@nixpkgs.nixlore.dev>
+References: <497044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496705#pullrequestreview-3904395688
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497044#pullrequestreview-3904457768
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Seems like a reasonable addition, and it looks correct.
+
+Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
