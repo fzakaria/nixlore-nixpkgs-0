@@ -1,20 +1,36 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.25.0 -> 1.26.0
-Date: Fri, 06 Mar 2026 15:18:02 +0000
-Message-ID: <496946.c4012353451@nixpkgs.nixlore.dev>
-In-Reply-To: <496946@nixpkgs.nixlore.dev>
-References: <496946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] various: take maintenance over more figsoda's Rust packages
+Date: Fri, 06 Mar 2026 15:19:46 +0000
+Message-ID: <496952.c4012363462@nixpkgs.nixlore.dev>
+In-Reply-To: <496952@nixpkgs.nixlore.dev>
+References: <496952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496946#issuecomment-4012353451
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496952#issuecomment-4012363462
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `generate-alt-random-writes.py` changed and its hash needs to be updated.
+## `nixpkgs-review` result
 
-Sorry about that, I not only didn't realize that [it wouldn't rebuild on url change](https://ryantm.github.io/nixpkgs/builders/fetchers/#chap-pkgs-fetchers-caveats), but also I forgot I had PGO off and it never fetched it in the first place. Lesson learned, hash updated
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 496952`
+Commit: `2a8be1f1a30fa80dc67ea1cb146e9e1a83c827d8`
 
-Also, `update.sh` seems to be broken since some derivation lacks a `pname` attribute.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- csv2svg
+- fw
+- ripdrag
+- rust-code-analysis
+- rust-script
+- rustywind
+- safecloset
+- simple-http-server
+- ssh-openpgp-auth
+- sshd-openpgp-auth
