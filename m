@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.flashinfer: 0.6.1 -> 0.6.4
-Date: Fri, 06 Mar 2026 20:44:25 +0000
-Message-ID: <495151.c4014038439@nixpkgs.nixlore.dev>
-In-Reply-To: <495151@nixpkgs.nixlore.dev>
-References: <495151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] troubadix: 26.2.1 -> 26.2.2
+Date: Fri, 06 Mar 2026 20:49:28 +0000
+Message-ID: <495359.r3905952755@nixpkgs.nixlore.dev>
+In-Reply-To: <495359@nixpkgs.nixlore.dev>
+References: <495359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151#issuecomment-4014038439
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495359#pullrequestreview-3905952755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Similar to pyopencl package:
+Approved.
 
-Nice, thanks a lot!
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
