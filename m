@@ -1,38 +1,15 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openexr: 3.3.5 -> 3.4.6
-Date: Fri, 06 Mar 2026 16:52:22 +0000
-Message-ID: <497268.patch.3319dde7e5a9@nixpkgs.nixlore.dev>
-In-Reply-To: <497268@nixpkgs.nixlore.dev>
-References: <497268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2605: clarify `nodejs` breaking changes
+Date: Fri, 06 Mar 2026 16:52:25 +0000
+Message-ID: <497194.merged.1772815945@nixpkgs.nixlore.dev>
+In-Reply-To: <497194@nixpkgs.nixlore.dev>
+References: <497194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497268/commits/3319dde7e5a924db82398d6e97fb272d7d6b48ba
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497194
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openexr/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
-index 24287d428065..24a0712c3535 100644
---- a/pkgs/development/libraries/openexr/3.nix
-+++ b/pkgs/development/libraries/openexr/3.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openexr";
--  version = "3.3.5";
-+  version = "3.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     rev = "v${version}";
--    hash = "sha256-J1SButHDPy0gGkVOZKfemaMF0MY/lifB5n39+3GRKR8=";
-+    hash = "sha256-H0oDa7gF19Cp5hyQeHDsk+jiX1kc7Ei2qOH/XE1vI6o=";
-   };
- 
-   outputs = [
+Merged into master as 93ef61211594203c8b3d92acfd4d1044b49f71f7.
