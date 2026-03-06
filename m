@@ -1,28 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.heretic-llm: init at 1.2.0
-Date: Fri, 06 Mar 2026 09:16:53 +0000
-Message-ID: <497051.c4010550540@nixpkgs.nixlore.dev>
-In-Reply-To: <497051@nixpkgs.nixlore.dev>
-References: <497051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.6.7 -> 3.7.0
+Date: Fri, 06 Mar 2026 09:21:25 +0000
+Message-ID: <496912.c4010572384@nixpkgs.nixlore.dev>
+In-Reply-To: <496912@nixpkgs.nixlore.dev>
+References: <496912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497051#issuecomment-4010550540
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496912#issuecomment-4010572384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@JacoMalan1 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 497051`
-Commit: `48029ea577290e99778b1ecc991d32baad8e9530`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- heretic (python313Packages.heretic-llm)
-- heretic.dist (python313Packages.heretic-llm.dist)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
