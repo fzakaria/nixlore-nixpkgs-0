@@ -1,46 +1,42 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Wagtail: Improper escaping of HTML (Cross-site Scripting) on TableBlock class attributes
-Date: Fri, 06 Mar 2026 17:56:38 +0000
-Message-ID: <497291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vunnel: 0.55.1 -> 0.55.2
+Date: Fri, 06 Mar 2026 17:56:39 +0000
+Message-ID: <497290.patch.ec975ecd4f93@nixpkgs.nixlore.dev>
+In-Reply-To: <497290@nixpkgs.nixlore.dev>
+References: <497290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497291
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497290/commits/ec975ecd4f93c22be62423499e5fdb1bb570ae06
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28222](https://nvd.nist.gov/vuln/detail/CVE-2026-28222)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0526)
-- affected package maintainers: cc @sephii
+Diff: https://github.com/anchore/vunnel/compare/v0.55.1...v0.55.2
 
-## Description
-
-Wagtail is an open source content management system built on Django. Prior to versions 6.3.8, 7.0.6, 7.2.3, and 7.3.1, a stored cross-site scripting (XSS) vulnerability exists on rendering TableBlock blocks within a StreamField. A user with access to create or edit pages containing TableBlock StreamField blocks is able to set specially-crafted class attributes on the block which run arbitrary JavaScript code when the page is viewed. When viewed by a user with higher privileges, this could lead to performing actions with that user's credentials. The vulnerability is not exploitable by an ordinary site visitor without access to the Wagtail admin, and only affects sites using TableBlock. This issue has been patched in versions 6.3.8, 7.0.6, 7.2.3, and 7.3.1.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:H/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-
-Affected packages
-- `python312Packages.wagtail` (7.2.2@nixos-25.11)
-- `python313Packages.wagtail` (7.2.2@nixos-25.11, 7.3@nixos-unstable)
-- `python314Packages.wagtail` (7.3@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/wagtail/wagtail/security/advisories/GHSA-p5cm-246w-84jm
-Patch:
-* 7.3.x: https://github.com/wagtail/wagtail/commit/575c0d7c18c7716ed73f7a3c2720ad75956f0a85
-* 7.2.x: https://github.com/wagtail/wagtail/commit/605a5569686565e035313222e1bc2f9802fbc55b
-```
-
+Changelog: https://github.com/anchore/vunnel/releases/tag/v0.55.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/497291
+ pkgs/by-name/vu/vunnel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
+index 4d1fea61386c..a4e0054df158 100644
+--- a/pkgs/by-name/vu/vunnel/package.nix
++++ b/pkgs/by-name/vu/vunnel/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "vunnel";
+-  version = "0.55.1";
++  version = "0.55.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = "vunnel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-D3f+r+FGcdetE8kwSddVRE9qQ+LiwUHaJaUqUS086cs=";
++    hash = "sha256-8+TVIvWqNRGWghJlY+eoE/T6frdI6IzyYhqPrOi1xlk=";
+     leaveDotGit = true;
+   };
+ 
