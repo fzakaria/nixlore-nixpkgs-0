@@ -1,64 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "python3Packages.python-tado: 0.18.16 -> 0.19.2"
-Date: Fri, 06 Mar 2026 03:33:35 +0000
-Message-ID: <497069.patch.885318c44179@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "python3Packages.python-telegram-bot: 22.5 -> 22.6"
+Date: Fri, 06 Mar 2026 03:33:36 +0000
+Message-ID: <497069.patch.bb24bcd33dcd@nixpkgs.nixlore.dev>
 In-Reply-To: <497069@nixpkgs.nixlore.dev>
 References: <497069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497069/commits/885318c44179af53f473306a7863298ae4008f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497069/commits/bb24bcd33dcdf3165e8fc7ea4e2ee1c3ebcc3db0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bf53e79d907bff9a71828d704347cce25d0e30bb because it
-broke home-assistant.tests.components.tado.
+This reverts commit 526eb9c5c938b8c00755c24eda8bd80b344aff40 because it
+broke home-assistant.tests.components.telegram_bot.
 ---
- .../development/python-modules/python-tado/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/python-telegram-bot/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
-index 890dc22bd703..90cba957bc02 100644
---- a/pkgs/development/python-modules/python-tado/default.nix
-+++ b/pkgs/development/python-modules/python-tado/default.nix
-@@ -2,35 +2,33 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-   pytest-cov-stub,
-   pytest-mock,
--  pytest-socket,
-   pytestCheckHook,
-   requests,
-   responses,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+index 0b8ee9e6a532..fdefd6d4867a 100644
+--- a/pkgs/development/python-modules/python-telegram-bot/default.nix
++++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
+@@ -23,14 +23,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-tado";
--  version = "0.19.2";
-+  version = "0.18.16";
+ buildPythonPackage rec {
+   pname = "python-telegram-bot";
+-  version = "22.6";
++  version = "22.5";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "wmalgadey";
-     repo = "PyTado";
-     tag = finalAttrs.version;
--    hash = "sha256-me62VPjKU+vh0vo4Fl86sEse1QZYD2zDpxchSiUcxTY=";
-+    hash = "sha256-jHPTu0/DYJXbSqiJXQzmiK6gmtJf88Y0BV1wj/X+qpc=";
+     owner = "python-telegram-bot";
+     repo = "python-telegram-bot";
+     tag = "v${version}";
+-    hash = "sha256-B7tG70Nzt7HKFD1n1Aq5DGGrcTyb4Df9LF31DGN4KQc=";
++    hash = "sha256-++vDura+7AkqM7gV12O2CRRQ1H7G5G22VHGo4OdyffU=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [ requests ];
- 
-   nativeCheckInputs = [
-     pytest-cov-stub
-     pytest-mock
--    pytest-socket
-     pytestCheckHook
-     responses
-   ];
+   build-system = [
