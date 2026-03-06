@@ -1,46 +1,43 @@
-From: "Nick Blumenauer" <nicknb@posteo.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gurk-rs: 0.8.1 -> 0.9.0
-Date: Fri, 06 Mar 2026 15:38:09 +0000
-Message-ID: <497252.patch.956b038dd173@nixpkgs.nixlore.dev>
-In-Reply-To: <497252@nixpkgs.nixlore.dev>
-References: <497252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.requests-ratelimiter: 0.9.0 -> 0.9.2
+Date: Fri, 06 Mar 2026 15:39:49 +0000
+Message-ID: <497245.c4012474921@nixpkgs.nixlore.dev>
+In-Reply-To: <497245@nixpkgs.nixlore.dev>
+References: <497245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497252/commits/956b038dd173b111ec51b45becf16f6500c5eff2
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497245#issuecomment-4012474921
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gurk-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gu/gurk-rs/package.nix b/pkgs/by-name/gu/gurk-rs/package.nix
-index 4a9318e21a8b..d3f2008b8892 100644
---- a/pkgs/by-name/gu/gurk-rs/package.nix
-+++ b/pkgs/by-name/gu/gurk-rs/package.nix
-@@ -14,20 +14,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gurk-rs";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "boxdot";
-     repo = "gurk-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HBqKcKPsNJQhLGGQ4X+xGPWwSABiaqubn11yyqiL0xU=";
-+    hash = "sha256-w9s7iZ1QPrNleVjAu7Z0ElIRJZWV8l6uCbOZsB7FL4M=";
-   };
- 
-   postPatch = ''
-     rm .cargo/config.toml
-   '';
- 
--  cargoHash = "sha256-oasGeNlY3c0iSxgLqPCo081g7d0fA3I+LyDJdRSiNaE=";
-+  cargoHash = "sha256-PWeIfo5IepPr6Ug0sdXE6aFguNkBuM0/v8HkAeq8hQI=";
- 
-   nativeBuildInputs = [
-     protobuf
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497245`
+Commit: `9f6bce3ccc57a71c504462b097b429d734b95803`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- beets (python313Packages.beets)
+- beets-minimal (python313Packages.beets-minimal)
+- beets-minimal.dist (python313Packages.beets-minimal.dist)
+- beets.dist (python313Packages.beets.dist)
+- python313Packages.beetcamp
+- python313Packages.beetcamp.dist
+- python313Packages.beets-alternatives
+- python313Packages.beets-alternatives.dist
+- python313Packages.beets-audible
+- python313Packages.beets-audible.dist
+- python313Packages.requests-ratelimiter
+- python313Packages.requests-ratelimiter.dist
+- python314Packages.requests-ratelimiter
+- python314Packages.requests-ratelimiter.dist
+- redlist
+- redlist.dist
+- supergee
