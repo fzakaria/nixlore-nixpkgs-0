@@ -1,38 +1,32 @@
 From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] freebsd.backlight: init
-Date: Fri, 06 Mar 2026 20:16:21 +0000
-Message-ID: <497339.patch.4791b9919b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] freebsd.devd: build sound and acpi
+Date: Fri, 06 Mar 2026 20:16:22 +0000
+Message-ID: <497339.patch.41e01ae7d555@nixpkgs.nixlore.dev>
 In-Reply-To: <497339@nixpkgs.nixlore.dev>
 References: <497339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497339/commits/4791b9919b2e47c6bc7df783b02019f3743a48da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497339/commits/41e01ae7d55526af997bedb247f8483b67059bdb
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Audrey Dutcher <audrey@rhelmot.io>
 ---
- pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix
+ pkgs/os-specific/bsd/freebsd/pkgs/devd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix b/pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix
-new file mode 100644
-index 000000000000..365b47f0e767
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix
-@@ -0,0 +1,13 @@
-+{
-+  mkDerivation,
-+  libcapsicum,
-+  libcasper,
-+}:
-+mkDerivation {
-+  path = "usr.bin/backlight";
-+
-+  buildInputs = [
-+    libcapsicum
-+    libcasper
-+  ];
-+}
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/devd.nix b/pkgs/os-specific/bsd/freebsd/pkgs/devd.nix
+index 243a7c577748..13fe09e8a12b 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/devd.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/devd.nix
+@@ -28,6 +28,8 @@ mkDerivation {
+ 
+   MK_TESTS = "no";
+   MK_AUTOFS = "yes";
++  MK_ACPI = "yes";
++  MK_SOUND = "yes";
+   MK_BLUETOOTH = "yes";
+   MK_HYPERV = "yes";
+   MK_USB = "yes";
