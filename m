@@ -1,36 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst_spotinst: 1.232.4 -> 1.232.5
+Subject: [PATCH 1/1] redpanda-client: 25.3.8 -> 25.3.10
 Date: Fri, 06 Mar 2026 10:55:41 +0000
-Message-ID: <497174.patch.038080c84067@nixpkgs.nixlore.dev>
-In-Reply-To: <497174@nixpkgs.nixlore.dev>
-References: <497174@nixpkgs.nixlore.dev>
+Message-ID: <497175.patch.a47284cfd892@nixpkgs.nixlore.dev>
+In-Reply-To: <497175@nixpkgs.nixlore.dev>
+References: <497175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497174/commits/038080c840678b023b56a943f7e6350b1c787381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497175/commits/a47284cfd8925d1159ab6539fcb6466bafe9b04f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ pkgs/by-name/re/redpanda-client/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 003c979bccb2..4031f14c7fd6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1247,11 +1247,11 @@
-     "vendorHash": "sha256-EOr4Ps0IYYOtRq19tt87NFfCEvJTaFBGb5B4mKMll7c="
-   },
-   "spotinst_spotinst": {
--    "hash": "sha256-yDwEtptwNXu/IpoKUK98UkpivTgJaY1FfsshsVpaaOk=",
-+    "hash": "sha256-dZStuj7YjSF9X5/AEkrZyqDT2l2orpV4jY6CJrXjOgA=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.232.4",
-+    "rev": "v1.232.5",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-Cj7RVITkFxIjAZAqHFhnoTa4lTZFXG22ny801g0Y+NE="
-   },
+diff --git a/pkgs/by-name/re/redpanda-client/package.nix b/pkgs/by-name/re/redpanda-client/package.nix
+index a5ec91abb183..cde2a6dc5ded 100644
+--- a/pkgs/by-name/re/redpanda-client/package.nix
++++ b/pkgs/by-name/re/redpanda-client/package.nix
+@@ -7,12 +7,12 @@
+   stdenv,
+ }:
+ let
+-  version = "25.3.8";
++  version = "25.3.10";
+   src = fetchFromGitHub {
+     owner = "redpanda-data";
+     repo = "redpanda";
+     rev = "v${version}";
+-    sha256 = "sha256-u2V820cjduk6V99Kpsr8YADee07ivos8XIK1ZRXCrN4=";
++    sha256 = "sha256-cfT+hh5h/tR6bSJBhE01GcJaQLJa3KFsJLn24bVrr48=";
+   };
+ in
+ buildGoModule rec {
