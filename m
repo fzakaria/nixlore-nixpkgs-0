@@ -1,23 +1,54 @@
-From: "Librist-org" <Librist-org@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pmbootstrap: can't find envkernel.sh
-Date: Fri, 06 Mar 2026 18:05:42 +0000
-Message-ID: <497134.c4013202399@nixpkgs.nixlore.dev>
-In-Reply-To: <497134@nixpkgs.nixlore.dev>
-References: <497134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.93.1 -> 1.94.0
+Date: Fri, 06 Mar 2026 18:07:33 +0000
+Message-ID: <497298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497134#issuecomment-4013202399
-X-GitHub-Login: Librist-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497298
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it can be useful: installation from git works on NixOS. See https://wiki.postmarketos.org/wiki/Pmbootstrap/Installation
+Changelog: https://github.com/rust-lang/rust/releases/tag/1.94.0
+Blog: https://blog.rust-lang.org/2026/03/05/Rust-1.94.0/
+Diff: https://github.com/rust-lang/rust/compare/1.93.1...1.94.0
 
-I added the following necessary packages to `configuration.nix`:
-```
-python312
-python312Packages.tomli
-multipath-tools
-openssl
-```
+Packages built:
+- [x] fd
+- [ ] firefox (I built it on the wrong branch, fails because of protobufc)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497298
+base-commit: ef9ca28baceba7da849e0fdb18bab8d3173fd208
