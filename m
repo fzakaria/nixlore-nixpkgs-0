@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.53.0 -> 0.55.0
-Date: Fri, 06 Mar 2026 09:47:30 +0000
-Message-ID: <497130.merged.1772790450@nixpkgs.nixlore.dev>
-In-Reply-To: <497130@nixpkgs.nixlore.dev>
-References: <497130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: fix darwin build
+Date: Fri, 06 Mar 2026 09:48:41 +0000
+Message-ID: <497120.merged.1772790521@nixpkgs.nixlore.dev>
+In-Reply-To: <497120@nixpkgs.nixlore.dev>
+References: <497120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497120
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4945bad23d3f9cd08c7cb629e86e5db310edfcd1.
+Merged into master as a6c3f17ea069c2c109212aa5a281784dfbb42ad5.
