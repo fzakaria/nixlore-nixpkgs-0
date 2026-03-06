@@ -1,60 +1,208 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librespot: migrate to by-name, modernize derivation
-Date: Fri, 06 Mar 2026 16:47:19 +0000
-Message-ID: <497265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librespot: migrate to by-name
+Date: Fri, 06 Mar 2026 16:47:20 +0000
+Message-ID: <497265.patch.525d9c75f694@nixpkgs.nixlore.dev>
+In-Reply-To: <497265@nixpkgs.nixlore.dev>
+References: <497265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497265/commits/525d9c75f6949e6c574dee411d3e1f73466e116b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the `librespot` package definition to improve maintainability and integration with the Nixpkgs package set. The main change is moving the package to the `by-name` directory and updating its build logic to use more standardized patterns for platform and configuration handling.
-
-Key changes include:
-
-**Refactoring and Standardization:**
-* Moved the `librespot` package from `pkgs/applications/audio/librespot/default.nix` to `pkgs/by-name/li/librespot/package.nix` and updated its implementation to use `rustPackages` instead of the older `rustPlatform`, aligning with current Nixpkgs best practices.
-
-**Platform and Configuration Handling:**
-* Replaced explicit `withALSA`, `withPulseAudio`, and `withPortAudio` parameters with logic that automatically sets these flags based on the build platform and the `config` attribute, making the package easier to use and less error-prone.
-* Updated the use of the `bindgenHook` to reference it from `rustPackages.rustPlatform` for consistency on Darwin platforms.
-
-**Top-level Package Set Cleanup:**
-* Removed the old `librespot` package definition from `pkgs/top-level/all-packages.nix`, as it is now handled through the new structure.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497265
-base-commit: cb83e7058f8640ec0e14845d1bfe02615337e766
+ pkgs/applications/audio/librespot/default.nix | 78 ------------------
+ pkgs/by-name/li/librespot/package.nix         | 79 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 --
+ 3 files changed, 79 insertions(+), 84 deletions(-)
+ delete mode 100644 pkgs/applications/audio/librespot/default.nix
+ create mode 100644 pkgs/by-name/li/librespot/package.nix
+
+diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
+deleted file mode 100644
+index 94c51b22b5eb..000000000000
+--- a/pkgs/applications/audio/librespot/default.nix
++++ /dev/null
+@@ -1,78 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  pkg-config,
+-  stdenv,
+-  openssl,
+-  withALSA ? stdenv.hostPlatform.isLinux,
+-  alsa-lib,
+-  alsa-plugins,
+-  withPortAudio ? false,
+-  portaudio,
+-  withPulseAudio ? false,
+-  libpulseaudio,
+-  withRodio ? true,
+-  withAvahi ? false,
+-  withMDNS ? true,
+-  withDNS-SD ? false,
+-  avahi-compat,
+-  tlsBackend ? "native-tls", # "native-tls" "rustls-tls-native-roots" "rustls-tls-webpki-roots"
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "librespot";
+-  version = "0.8.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "librespot-org";
+-    repo = "librespot";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-twWndV6z5Cdivz7pfAJzdlIjddEiZPEFnTzipMczmJo=";
+-  };
+-
+-  cargoHash = "sha256-Kf3w6tD/MQaXXegtiCkFbUcYwr4OMw6ipLxNLxJ2NTQ=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    makeWrapper
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    rustPlatform.bindgenHook
+-  ];
+-
+-  buildInputs = [
+-    openssl
+-  ]
+-  ++ lib.optional withALSA alsa-lib
+-  ++ lib.optional withDNS-SD avahi-compat
+-  ++ lib.optional withPortAudio portaudio
+-  ++ lib.optional withPulseAudio libpulseaudio;
+-
+-  buildNoDefaultFeatures = true;
+-  buildFeatures = [
+-    tlsBackend
+-  ]
+-  ++ lib.optional withRodio "rodio-backend"
+-  ++ lib.optional withMDNS "with-libmdns"
+-  ++ lib.optional withDNS-SD "with-dns-sd"
+-  ++ lib.optional withALSA "alsa-backend"
+-  ++ lib.optional withAvahi "with-avahi"
+-  ++ lib.optional withPortAudio "portaudio-backend"
+-  ++ lib.optional withPulseAudio "pulseaudio-backend";
+-
+-  postFixup = lib.optionalString withALSA ''
+-    wrapProgram "$out/bin/librespot" \
+-      --set ALSA_PLUGIN_DIR '${alsa-plugins}/lib/alsa-lib'
+-  '';
+-
+-  meta = {
+-    description = "Open Source Spotify client library and playback daemon";
+-    mainProgram = "librespot";
+-    homepage = "https://github.com/librespot-org/librespot";
+-    changelog = "https://github.com/librespot-org/librespot/blob/v${finalAttrs.version}/CHANGELOG.md";
+-    license = with lib.licenses; [ mit ];
+-    maintainers = with lib.maintainers; [ bennofs ];
+-  };
+-})
+diff --git a/pkgs/by-name/li/librespot/package.nix b/pkgs/by-name/li/librespot/package.nix
+new file mode 100644
+index 000000000000..24dd76fd0f1d
+--- /dev/null
++++ b/pkgs/by-name/li/librespot/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  makeWrapper,
++  pkg-config,
++  stdenv,
++  openssl,
++  withALSA ? stdenv.hostPlatform.isLinux,
++  alsa-lib,
++  alsa-plugins,
++  withPortAudio ? stdenv.hostPlatform.isDarwin,
++  portaudio,
++  withPulseAudio ? config.pulseaudio or stdenv.hostPlatform.isLinux,
++  libpulseaudio,
++  config,
++  withRodio ? true,
++  withAvahi ? false,
++  withMDNS ? true,
++  withDNS-SD ? false,
++  avahi-compat,
++  tlsBackend ? "native-tls", # "native-tls" "rustls-tls-native-roots" "rustls-tls-webpki-roots"
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "librespot";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "librespot-org";
++    repo = "librespot";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-twWndV6z5Cdivz7pfAJzdlIjddEiZPEFnTzipMczmJo=";
++  };
++
++  cargoHash = "sha256-Kf3w6tD/MQaXXegtiCkFbUcYwr4OMw6ipLxNLxJ2NTQ=";
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    openssl
++  ]
++  ++ lib.optional withALSA alsa-lib
++  ++ lib.optional withDNS-SD avahi-compat
++  ++ lib.optional withPortAudio portaudio
++  ++ lib.optional withPulseAudio libpulseaudio;
++
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    tlsBackend
++  ]
++  ++ lib.optional withRodio "rodio-backend"
++  ++ lib.optional withMDNS "with-libmdns"
++  ++ lib.optional withDNS-SD "with-dns-sd"
++  ++ lib.optional withALSA "alsa-backend"
++  ++ lib.optional withAvahi "with-avahi"
++  ++ lib.optional withPortAudio "portaudio-backend"
++  ++ lib.optional withPulseAudio "pulseaudio-backend";
++
++  postFixup = lib.optionalString withALSA ''
++    wrapProgram "$out/bin/librespot" \
++      --set ALSA_PLUGIN_DIR '${alsa-plugins}/lib/alsa-lib'
++  '';
++
++  meta = {
++    description = "Open Source Spotify client library and playback daemon";
++    mainProgram = "librespot";
++    homepage = "https://github.com/librespot-org/librespot";
++    changelog = "https://github.com/librespot-org/librespot/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ bennofs ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cb5759dcc792..91b3d8ac762a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9676,12 +9676,6 @@ with pkgs;
+     }
+   );
+ 
+-  librespot = callPackage ../applications/audio/librespot {
+-    withALSA = stdenv.hostPlatform.isLinux;
+-    withPulseAudio = config.pulseaudio or stdenv.hostPlatform.isLinux;
+-    withPortAudio = stdenv.hostPlatform.isDarwin;
+-  };
+-
+   linssid = libsForQt5.callPackage ../applications/networking/linssid { };
+ 
+   deadd-notification-center = haskell.lib.compose.justStaticExecutables (
