@@ -1,68 +1,48 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "ZZBaron" <ZZBaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] semtools: 1.2.0 -> 3.0.1
-Date: Fri, 06 Mar 2026 19:45:17 +0000
-Message-ID: <497326.patch.ac2dd54d4f4e@nixpkgs.nixlore.dev>
-In-Reply-To: <497326@nixpkgs.nixlore.dev>
-References: <497326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jchempaint: update mvnHash, disable version updating
+Date: Fri, 06 Mar 2026 19:45:25 +0000
+Message-ID: <497327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497326/commits/ac2dd54d4f4e27b07dbe97672ff8adea83c0da96
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497327
+X-GitHub-Login: ZZBaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/semtools/package.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+The previous "nightly" release tag was removed by upstream. The most recent version 3.4b, has many build failures. So I am pinning the commit that was used for the nightly release. And disabling version updating for now. Come next release, it will be added back.
 
-diff --git a/pkgs/by-name/se/semtools/package.nix b/pkgs/by-name/se/semtools/package.nix
-index 01d6722dd0da..76b28a1696a0 100644
---- a/pkgs/by-name/se/semtools/package.nix
-+++ b/pkgs/by-name/se/semtools/package.nix
-@@ -1,32 +1,37 @@
- {
-   lib,
--  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-   nix-update-script,
-   openssl,
-   pkg-config,
-+  protobuf,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "semtools";
--  version = "1.2.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "run-llama";
-     repo = "semtools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wpOKEESM3uG9m/EqWnF2uXITbrwIhwe2MSA0FN7Fu+w=";
-+    hash = "sha256-8vQJd1/EnskcMNN2cfXOQxHeLPh61dypL51KwCLps8Q=";
-   };
- 
--  cargoHash = "sha256-irLhwlNnB3G63WUGV2wo+LQGQgNHYzu/vb/RM/G6Fdc=";
-+  cargoHash = "sha256-spllUpCze3ajNZtWVRr9GZLDj7HMi6UIraeEp9XgfK0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    protobuf
-+  ];
- 
--  nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
- 
--  checkFlags = lib.optionals (stdenv.hostPlatform.system == "x86_64-darwin") [
--    # https://github.com/run-llama/semtools/issues/17
--    "--skip=tests::test_search_result_context_calculation"
-+  checkFlags = [
-+    # Require network
-+    "--skip=search::tests"
-+    "--skip=workspace::tests::test_workspace_save_and_open"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497327
+base-commit: f58687cc612ce2892666171edff79d37a9017522
