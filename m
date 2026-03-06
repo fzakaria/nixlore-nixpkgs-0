@@ -1,27 +1,19 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codex: 0.92.0 -> 0.111.0
-Date: Fri, 06 Mar 2026 11:51:35 +0000
-Message-ID: <486323.c4011298152@nixpkgs.nixlore.dev>
-In-Reply-To: <486323@nixpkgs.nixlore.dev>
-References: <486323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: init at 0.58.3
+Date: Fri, 06 Mar 2026 16:01:18 +0000
+Message-ID: <486230.rc2896563136@nixpkgs.nixlore.dev>
+In-Reply-To: <486230.patch.8690f4bc167e@nixpkgs.nixlore.dev>
+References: <486230@nixpkgs.nixlore.dev> <486230.patch.8690f4bc167e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486323#issuecomment-4011298152
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486230#discussion_r2896563136
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486323`
-Commit: `c0844cd924fd4c7e3503ecf65936de384c3137bc`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
