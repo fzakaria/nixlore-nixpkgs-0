@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.331.0 -> 2.332.0
-Date: Fri, 06 Mar 2026 08:12:13 +0000
-Message-ID: <495807.c4010235869@nixpkgs.nixlore.dev>
-In-Reply-To: <495807@nixpkgs.nixlore.dev>
-References: <495807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.nvidia_x11_open: fix build
+Date: Fri, 06 Mar 2026 08:13:52 +0000
+Message-ID: <495704.closed.1772784832@nixpkgs.nixlore.dev>
+In-Reply-To: <495704@nixpkgs.nixlore.dev>
+References: <495704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495807#issuecomment-4010235869
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495704
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #497126
+Closed without merging.
