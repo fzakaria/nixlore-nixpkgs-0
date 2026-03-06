@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot-chat: 0.37.6 -> 0.37.9
-Date: Fri, 06 Mar 2026 19:17:16 +0000
-Message-ID: <497185.r3905537924@nixpkgs.nixlore.dev>
-In-Reply-To: <497185@nixpkgs.nixlore.dev>
-References: <497185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vunnel: 0.55.1 -> 0.55.2
+Date: Fri, 06 Mar 2026 19:17:22 +0000
+Message-ID: <497290.c4013579810@nixpkgs.nixlore.dev>
+In-Reply-To: <497290@nixpkgs.nixlore.dev>
+References: <497290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497185#pullrequestreview-3905537924
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497290#issuecomment-4013579810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497290`
+Commit: `ec975ecd4f93c22be62423499e5fdb1bb570ae06`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vunnel
+- vunnel.dist
