@@ -1,19 +1,22 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl-lsp: init at 0.5.3
-Date: Wed, 04 Mar 2026 15:23:16 +0000
-Message-ID: <474002.c3998243620@nixpkgs.nixlore.dev>
-In-Reply-To: <474002@nixpkgs.nixlore.dev>
-References: <474002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unoconv: fix patch to remove all LooseVersion calls
+Date: Fri, 06 Mar 2026 02:05:59 +0000
+Message-ID: <474026.rc2893392339@nixpkgs.nixlore.dev>
+In-Reply-To: <474026.patch.98c762fbdf62@nixpkgs.nixlore.dev>
+References: <474026@nixpkgs.nixlore.dev> <474026.patch.98c762fbdf62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474002#issuecomment-3998243620
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474026#discussion_r2893392339
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '6.4.2'] was not found in any of the following sources:
+> diff --git a/pkgs/by-name/un/unoconv/0001-Remove-compatibility-fixes-for-very-old-LO-OO.patch b/pkgs/by-name/un/unoconv/0001-Remove-compatibility-fixes-for-very-old-LO-OO.patch
+> @@ -31,18 +21,15 @@ index 6aa1bfa..ae2159f 100755
+>                   if op.userProfile:
+>                       args.append("-env:UserInstallation=file://" + realpath(op.userProfile))
+>                   info(2, '%s listener arguments are %s.' % (product.ooName, args))
+> -@@ -1287,10 +1283,7 @@ def die(ret, msg=None):
 
-In the current [deps.json](https://github.com/ryota2357/nixpkgs/blob/234f3519cb01afba84470f7f00c3932073a2d4c8/pkgs/by-name/pk/pkl-lsp/deps.json#L219), version `6.4.1` of said plugin is mentioned. I hope updating the mitmcache helps here since it's a simple bump.
-
-Might also have to do something with the fact that kotlin doesn't seem to support JDK25 yet. We might have to fall back to JDK21 if possible.
+Why's this hunk dropped? If it's reachable it looks like the original code could TypeError on product.ooSetupVersion <= 3.3: (str <= float).
