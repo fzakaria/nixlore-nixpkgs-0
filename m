@@ -1,15 +1,17 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: fix virt-secret-init-encryption
-Date: Fri, 06 Mar 2026 09:55:19 +0000
-Message-ID: <496839.c4010740250@nixpkgs.nixlore.dev>
-In-Reply-To: <496839@nixpkgs.nixlore.dev>
-References: <496839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: 1.25.0 -> 1.26.0
+Date: Fri, 06 Mar 2026 09:56:14 +0000
+Message-ID: <496946.r3902719962@nixpkgs.nixlore.dev>
+In-Reply-To: <496946@nixpkgs.nixlore.dev>
+References: <496946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496839#issuecomment-4010740250
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496946#pullrequestreview-3902719962
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
+
+`generate-alt-random-writes.py` changed and its hash needs to be updated.
