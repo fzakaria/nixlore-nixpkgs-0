@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webdev: init at 3.8.1
-Date: Fri, 06 Mar 2026 01:20:40 +0000
-Message-ID: <491088.rc2893224505@nixpkgs.nixlore.dev>
-In-Reply-To: <491088.patch.96471db37dd3@nixpkgs.nixlore.dev>
-References: <491088@nixpkgs.nixlore.dev> <491088.patch.96471db37dd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart_frog_cli: init at 1.2.14
+Date: Fri, 06 Mar 2026 01:25:24 +0000
+Message-ID: <491078.rc2893243404@nixpkgs.nixlore.dev>
+In-Reply-To: <491078.patch.8d12ed00a0a9@nixpkgs.nixlore.dev>
+References: <491078@nixpkgs.nixlore.dev> <491078.patch.8d12ed00a0a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491088#discussion_r2893224505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491078#discussion_r2893243404
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webdev/update.nix b/pkgs/by-name/we/webdev/update.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/da/dart_frog_cli/package.nix b/pkgs/by-name/da/dart_frog_cli/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +        dart pub get
-> +      fi
-> +
-> +      # Convert to JSON
-> +      yq -o=json . pubspec.lock > "${packageDir}/pubspec.lock.json"
-> +    }
-> +
-> +    main
+> +  lib,
+> +  buildDartApplication,
+> +  fetchFromGitHub,
+> +  versionCheckHook,
+> +  callPackage,
+> +}:
+> +buildDartApplication rec {
+> +  pname = "dart_frog_cli";
 
-We don't need an extra main function, just write the commands out here
+```suggestion
+  pname = "dart-frog-cli";
+```
+Please also rename the file
