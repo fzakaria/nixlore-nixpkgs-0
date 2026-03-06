@@ -1,15 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebox: 0.23.1 -> 0.24.0
-Date: Fri, 06 Mar 2026 18:14:24 +0000
-Message-ID: <496527.c4013249650@nixpkgs.nixlore.dev>
-In-Reply-To: <496527@nixpkgs.nixlore.dev>
-References: <496527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spire: 1.14.1 -> 1.14.2
+Date: Fri, 06 Mar 2026 18:21:55 +0000
+Message-ID: <496455.merged.1772821315@nixpkgs.nixlore.dev>
+In-Reply-To: <496455@nixpkgs.nixlore.dev>
+References: <496455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496527#issuecomment-4013249650
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496455
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated pnpm and added mit to the licenses
+Merged into master as d78e468770f4ab5e00c5015f4d77c1a499a76dc8.
