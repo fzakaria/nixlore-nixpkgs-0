@@ -1,22 +1,50 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zammad: 6.5.2 -> 7.0.0
-Date: Fri, 06 Mar 2026 14:48:52 +0000
-Message-ID: <497156.c4012188479@nixpkgs.nixlore.dev>
-In-Reply-To: <497156@nixpkgs.nixlore.dev>
-References: <497156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] claude-code: 2.1.66 -> 2.1.70
+Date: Fri, 06 Mar 2026 14:48:55 +0000
+Message-ID: <497243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497156#issuecomment-4012188479
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497243
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not look like `6.x.x` will be getting the security fixes, so we're unfortunately forced to backport this major release.
+Update claude-code, claude-code-bin, and vscode-extensions.anthropic.claude-code to 2.1.70.
 
-MySQL support was removed from the nixos module in 25.05, so that shouldn't be an issue:
-> zammad has had its support for MySQL removed, since it was never working correctly and is now deprecated upstream. Check the [migration guide](https://docs.zammad.org/en/latest/appendix/migrate-to-postgresql.html) for how to convert your database to PostgreSQL.
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-We can't really do anything about the Slack and Twitter removals.
+## Things done
 
-Elasticsearch isn't supported by the nixos module. If it has been setup manually, the index needs to be rebuilt manually. We can't do anything about this either. As far as I understand this should be pretty safe though, no data will be lost. The UX of Zammad will just be degraded until the index has been rebuilt.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497243
+base-commit: 6497f2b363efa321f5ac177633d92f5a7fdce0f3
