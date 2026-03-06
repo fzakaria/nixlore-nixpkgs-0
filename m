@@ -1,17 +1,15 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-lang: GPL3+ -> LGPL3+
-Date: Fri, 06 Mar 2026 18:24:52 +0000
-Message-ID: <486555.r3905286084@nixpkgs.nixlore.dev>
-In-Reply-To: <486555@nixpkgs.nixlore.dev>
-References: <486555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] idescriptor: 0.1.2 -> 0.2.0
+Date: Fri, 06 Mar 2026 19:24:13 +0000
+Message-ID: <486370.merged.1772825053@nixpkgs.nixlore.dev>
+In-Reply-To: <486370@nixpkgs.nixlore.dev>
+References: <486370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486555#pullrequestreview-3905286084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486370
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The currently packaged version is still using the old license, it should be changed once the next version it is packaged.
+Merged into master as d3d6239ddfe8f734fcd83cf440192064ad51213c.
