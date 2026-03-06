@@ -1,19 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rustc-wrapper: use explicit substitution instead of substituteAll
-Date: Thu, 05 Mar 2026 15:43:39 +0000
-Message-ID: <485294.r3897619006@nixpkgs.nixlore.dev>
-In-Reply-To: <485294@nixpkgs.nixlore.dev>
-References: <485294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtkclient: 2.0.1-unstable-2025-09-26 -> 2.1.2
+Date: Fri, 06 Mar 2026 19:32:24 +0000
+Message-ID: <485467.merged.1772825544@nixpkgs.nixlore.dev>
+In-Reply-To: <485467@nixpkgs.nixlore.dev>
+References: <485467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485294#pullrequestreview-3897619006
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485467
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine. Might be nice to use `lib.escapeShellString` so values containing quotes would be handled currently, but that's not currently ever going to happen except in the case of a `sysroot` or `shell` override.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Merged into master as f5601726eaeedd85c5d04f9db4c7fe12aa72edf5.
