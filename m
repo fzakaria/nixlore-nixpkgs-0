@@ -1,50 +1,85 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "robert jakub" <rj@project2.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.meshcore-cli: init at 1.4.1
-Date: Fri, 06 Mar 2026 14:12:50 +0000
-Message-ID: <497236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.meshcore-cli: init at 1.4.1
+Date: Fri, 06 Mar 2026 14:12:51 +0000
+Message-ID: <497236.patch.d36928dd2947@nixpkgs.nixlore.dev>
+In-Reply-To: <497236@nixpkgs.nixlore.dev>
+References: <497236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497236/commits/d36928dd29473a2cf76f5ebdb2ba94573e1bdd9b
 X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meshcore-cli is a tool that connects to your companion radio node (meshcore client) over BLE, TCP or Serial and lets you interact with it from a terminal using a command line interface.
-
-homepage: https://github.com/meshcore-dev/meshcore-cli
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497236
-base-commit: 9f430b2e6f7606d6c9a98bccf09eae6ac90b1885
+ .../python-modules/meshcore-cli/default.nix   | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meshcore-cli/default.nix
+
+diff --git a/pkgs/development/python-modules/meshcore-cli/default.nix b/pkgs/development/python-modules/meshcore-cli/default.nix
+new file mode 100644
+index 000000000000..00797fe5aa82
+--- /dev/null
++++ b/pkgs/development/python-modules/meshcore-cli/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  # dependencies
++  bleak,
++  prompt-toolkit,
++  pycryptodome,
++  requests,
++  meshcore,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "meshcore-cli";
++  version = "1.4.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "meshcore-dev";
++    repo = "meshcore-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-z8k8m6exl5+Fiz7QncN/isG3cQZt17Vb/ruXzPZAMoo=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    bleak
++    prompt-toolkit
++    pycryptodome
++    requests
++    meshcore
++  ];
++
++  pythonImportsCheck = [ "meshcore_cli" ];
++
++  meta = {
++    description = "Command line interface to meshcore companion radios and repeaters";
++    homepage = "https://github.com/meshcore-dev/meshcore-cli";
++    changelog = "https://github.com/meshcore-dev/meshcore-cli/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    mainProgram = "meshcore-cli";
++    maintainers = with lib.maintainers; [ robertjakub ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 097e84c7d506..cc404dad033c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9690,6 +9690,8 @@ self: super: with self; {
+ 
+   meshcore = callPackage ../development/python-modules/meshcore { };
+ 
++  meshcore-cli = callPackage ../development/python-modules/meshcore-cli { };
++
+   meshio = callPackage ../development/python-modules/meshio { };
+ 
+   meshlabxml = callPackage ../development/python-modules/meshlabxml { };
