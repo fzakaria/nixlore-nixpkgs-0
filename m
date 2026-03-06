@@ -1,32 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hcloud: 2.16.0 -> 2.17.0
-Date: Fri, 06 Mar 2026 20:41:52 +0000
-Message-ID: <497346.c4014024807@nixpkgs.nixlore.dev>
-In-Reply-To: <497346@nixpkgs.nixlore.dev>
-References: <497346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iverilog: 12.0 -> 13.0
+Date: Fri, 06 Mar 2026 20:41:55 +0000
+Message-ID: <497168.rc2897766962@nixpkgs.nixlore.dev>
+In-Reply-To: <497168.patch.28fb3a81200f@nixpkgs.nixlore.dev>
+References: <497168@nixpkgs.nixlore.dev> <497168.patch.28fb3a81200f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497346#issuecomment-4014024807
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497168#discussion_r2897766962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/iv/iverilog/package.nix b/pkgs/by-name/iv/iverilog/package.nix
+> @@ -84,11 +76,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    python3 vvp_reg.py || status=1
+>  
+>      runHook postInstallCheck
+>    '';
+>  
+> +  passthru.updateScript = gitUpdater {
+> +    rev-prefix = "v";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497346`
-Commit: `e6a8acc239695ecd1a5caac2a75723d0f501da66`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- octodns-providers.hetzner
-- octodns-providers.hetzner.dist
-- python313Packages.hcloud
-- python313Packages.hcloud.dist
-- python314Packages.hcloud
-- python314Packages.hcloud.dist
+```suggestion
+  passthru.updateScript = nix-update { };
+```
+Why not using `nix-update-script`?
