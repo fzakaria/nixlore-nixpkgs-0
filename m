@@ -1,33 +1,29 @@
 From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zammad: 6.5.2 -> 7.0.0
-Date: Fri, 06 Mar 2026 13:40:46 +0000
-Message-ID: <497156.c4011821474@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 13:41:05 +0000
+Message-ID: <497156.r3903781333@nixpkgs.nixlore.dev>
 In-Reply-To: <497156@nixpkgs.nixlore.dev>
 References: <497156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497156#issuecomment-4011821474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497156#pullrequestreview-3903781333
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changes LGTM from what i can tell.
 
-Command: `nixpkgs-review pr 497156 --additional-package zammad.passthru.tests`
-Commit: `9b75b1590af4eccdd7f9f23eda68c662a148e2e9`
+Given that this is a Release with a security fix this should probably be backported to nixos-25.11 :/
 
----
-### `x86_64-linux`
+At least the mysql removal probably/hopefully has not really much impact given that the zammad module is only supporting the use of postgresql:
 
-  :fast_forward: 2 packages blacklisted:
+https://github.com/NixOS/nixpkgs/blob/fabb8c9deee281e50b1065002c9828f2cf7b2239/nixos/modules/services/development/zammad.nix#L238-L249
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+But there are of course other changes like the removal of Slack or Twitter which could impact users.
 
-  :white_check_mark: 2 packages built:
+I'll go ahead and add the backport label for now but if there are other proposals on how to deal with this that is of course also good.
 
-- zammad
-- zammad.passthru.tests.zammad
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
