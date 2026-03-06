@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "ZZBaron" <ZZBaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linuxPackages.nvidiaPackages.dc_5{3,7}5.fabricmanager: dontFixup
-Date: Fri, 06 Mar 2026 19:19:27 +0000
-Message-ID: <495862.r3905551780@nixpkgs.nixlore.dev>
-In-Reply-To: <495862@nixpkgs.nixlore.dev>
-References: <495862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jchempaint: 3.4-SNAPSHOT-2025-10-15 -> 3.4b
+Date: Fri, 06 Mar 2026 19:49:06 +0000
+Message-ID: <496034.closed.1772826546@nixpkgs.nixlore.dev>
+In-Reply-To: <496034@nixpkgs.nixlore.dev>
+References: <496034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495862#pullrequestreview-3905551780
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496034
+X-GitHub-Login: ZZBaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5 commits seems a bit excessive for this patch, also add @ItsAzM8 to the commit message using Co-Authored-By
+Closed without merging.
