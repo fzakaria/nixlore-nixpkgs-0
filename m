@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sd-st" <sd-st@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emmylua-doc-cli: 0.20.0 -> 0.21.0
-Date: Fri, 06 Mar 2026 14:41:14 +0000
-Message-ID: <497240.patch.a22831e03302@nixpkgs.nixlore.dev>
-In-Reply-To: <497240@nixpkgs.nixlore.dev>
-References: <497240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stl: init at 0.1.0-alpha.79
+Date: Fri, 06 Mar 2026 14:41:40 +0000
+Message-ID: <497241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497240/commits/a22831e033022016bdc60ac4b426fa42349cf9be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497241
+X-GitHub-Login: sd-st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/emmylua-doc-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds stl, the official CLI for the Stainless REST API. This can be used to manage your generated SDKs from the command-line.
 
-diff --git a/pkgs/by-name/em/emmylua-doc-cli/package.nix b/pkgs/by-name/em/emmylua-doc-cli/package.nix
-index f41baf09ac01..58984bca11bd 100644
---- a/pkgs/by-name/em/emmylua-doc-cli/package.nix
-+++ b/pkgs/by-name/em/emmylua-doc-cli/package.nix
-@@ -6,18 +6,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "emmylua_doc_cli";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "EmmyLuaLs";
-     repo = "emmylua-analyzer-rust";
-     tag = finalAttrs.version;
--    hash = "sha256-aC7NrmzL6Ri7oB7jW+uSzbWTXfAUrk0zXH7t6ewukLU=";
-+    hash = "sha256-2H/8ILVk5QnLe099a25pzMEqJLRFDxMG/fQ3f5UwgmI=";
-   };
- 
-   buildAndTestSubdir = "crates/emmylua_doc_cli";
- 
--  cargoHash = "sha256-znpZt/1ss3EcimFSADQi2/14z2etKbv78QQoT823U9Y=";
-+  cargoHash = "sha256-QdL4KtQ4sJUaviqMzxmC1KW4Qy5wO7c5koy0Pl8Eua0=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497241
+base-commit: dd9bf4a8852c2b76b3e6b81a201200bea8bfdcf5
