@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.leanprover.lean4: 0.0.223 -> 0.0.225
-Date: Fri, 06 Mar 2026 19:35:49 +0000
-Message-ID: <496995.merged.1772825749@nixpkgs.nixlore.dev>
-In-Reply-To: <496995@nixpkgs.nixlore.dev>
-References: <496995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prow: 0-unstable-2026-02-24 -> 0-unstable-2026-03-04
+Date: Fri, 06 Mar 2026 19:37:38 +0000
+Message-ID: <497002.merged.1772825858@nixpkgs.nixlore.dev>
+In-Reply-To: <497002@nixpkgs.nixlore.dev>
+References: <497002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497002
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c23d28c8fb3f8cda9c388f26b192d56a0cd3ecd6.
+Merged into master as 277bc34ee47f2a70d265a73cfe5a5a64852c246b.
