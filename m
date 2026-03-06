@@ -1,48 +1,34 @@
-From: "sd-st" <sd-st@users.noreply.github.com>
+From: "S Downward" <stephen@stainless.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stl: init at 0.1.0-alpha.79
-Date: Fri, 06 Mar 2026 14:41:40 +0000
-Message-ID: <497241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sd-st
+Date: Fri, 06 Mar 2026 14:41:41 +0000
+Message-ID: <497241.patch.b942a55fdf7e@nixpkgs.nixlore.dev>
+In-Reply-To: <497241@nixpkgs.nixlore.dev>
+References: <497241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497241/commits/b942a55fdf7e89c85e2237ba1bfd76ef4427f87b
 X-GitHub-Login: sd-st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds stl, the official CLI for the Stainless REST API. This can be used to manage your generated SDKs from the command-line.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497241
-base-commit: dd9bf4a8852c2b76b3e6b81a201200bea8bfdcf5
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 66a4025803fd..46c5332b80ba 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24088,6 +24088,11 @@
+     github = "scvalex";
+     githubId = 2588;
+   };
++  sd-st = {
++    name = "sd-st";
++    github = "sd-st";
++    githubId = 208631639;
++  };
+   sdaqo = {
+     name = "sdaqo";
+     email = "sdaqo.dev@protonmail.com";
