@@ -1,40 +1,29 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "vancluever" <vancluever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.saiph: fix build
-Date: Fri, 06 Mar 2026 20:36:34 +0000
-Message-ID: <497350.patch.8f0b08a0f6d7@nixpkgs.nixlore.dev>
-In-Reply-To: <497350@nixpkgs.nixlore.dev>
-References: <497350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland2: init at 1.0.1
+Date: Fri, 06 Mar 2026 20:37:07 +0000
+Message-ID: <497342.c4014003195@nixpkgs.nixlore.dev>
+In-Reply-To: <497342@nixpkgs.nixlore.dev>
+References: <497342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497350/commits/8f0b08a0f6d74f84c24d5ad6b62224da6c37826f
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497342#issuecomment-4014003195
+X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/saiph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/saiph/default.nix b/pkgs/development/python-modules/saiph/default.nix
-index 33b088eda076..7a72a176aadd 100644
---- a/pkgs/development/python-modules/saiph/default.nix
-+++ b/pkgs/development/python-modules/saiph/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  poetry-core,
-+  hatchling,
-   fetchFromGitHub,
-   pytestCheckHook,
-   doubles,
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   pyproject = true;
- 
-   build-system = [
--    poetry-core
-+    hatchling
-   ];
- 
-   dependencies = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497342`
+Commit: `7195b635f7f0930dc634af17a593e7f2ee1f1dba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- egl-wayland2
+- egl-wayland2.dev
+- nixpkgs-manual
