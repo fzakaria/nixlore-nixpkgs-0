@@ -1,30 +1,28 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langchain-google-genai: fixes
-Date: Fri, 06 Mar 2026 05:28:24 +0000
-Message-ID: <497099.c4009675686@nixpkgs.nixlore.dev>
-In-Reply-To: <497099@nixpkgs.nixlore.dev>
-References: <497099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tev: 2.9.0 -> 2.10.0
+Date: Fri, 06 Mar 2026 05:29:39 +0000
+Message-ID: <497089.c4009679861@nixpkgs.nixlore.dev>
+In-Reply-To: <497089@nixpkgs.nixlore.dev>
+References: <497089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497099#issuecomment-4009675686
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497089#issuecomment-4009679861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Tom94 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Tom94 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Tom94 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 497099`
-Commit: `e89680a39422f05c5a6901bd8edf184e6f0ba5de`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-google-genai.dist
-- python314Packages.langchain-google-genai
-- python314Packages.langchain-google-genai.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
