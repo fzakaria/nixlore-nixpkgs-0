@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tinyhtml5: 2.0.0 -> 2.1.0
-Date: Fri, 06 Mar 2026 15:23:30 +0000
-Message-ID: <497250.patch.3ca130162fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <497250@nixpkgs.nixlore.dev>
-References: <497250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cinny-unwrapped: fix cross compile
+Date: Fri, 06 Mar 2026 15:30:37 +0000
+Message-ID: <497246.c4012422418@nixpkgs.nixlore.dev>
+In-Reply-To: <497246@nixpkgs.nixlore.dev>
+References: <497246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497250/commits/3ca130162fc391513fdb85859f745066f6c23ad7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497246#issuecomment-4012422418
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinyhtml5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#497246](https://github.com/NixOS/nixpkgs/pull/497246)
 
-diff --git a/pkgs/development/python-modules/tinyhtml5/default.nix b/pkgs/development/python-modules/tinyhtml5/default.nix
-index 3907abc36054..215c97897208 100644
---- a/pkgs/development/python-modules/tinyhtml5/default.nix
-+++ b/pkgs/development/python-modules/tinyhtml5/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tinyhtml5";
--  version = "2.0.0";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CourtBouillon";
-     repo = "tinyhtml5";
-     tag = version;
--    hash = "sha256-8OKZAQyFMoICcln6XxTE9MHivXaW8pBVC6n+hbriIoU=";
-+    hash = "sha256-PSDlCLPK3JVMq5dyt6xzNb4xx3F8Jwf8HAgYLKoXH+E=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497246`
+Commit: [`93c743d9963953939017828abe3b20c53084f658`](https://github.com/NixOS/nixpkgs/commit/93c743d9963953939017828abe3b20c53084f658) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93c743d9963953939017828abe3b20c53084f658..pull/497246/head))
+Merge: [`5cf197dcbf0a8d519bf1746261dedbb928171383`](https://github.com/NixOS/nixpkgs/commit/5cf197dcbf0a8d519bf1746261dedbb928171383)
+
+Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/22769483045
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cinny (cinny-unwrapped)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cinny (cinny-unwrapped)
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
