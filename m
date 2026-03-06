@@ -1,10 +1,12 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stats: 2.11.62 -> 2.12.1
-Date: Fri, 06 Mar 2026 06:25:29 +0000
-Message-ID: <497112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stats: 2.11.62 -> 2.12.1
+Date: Fri, 06 Mar 2026 06:25:30 +0000
+Message-ID: <497112.patch.dbd6da5fafa2@nixpkgs.nixlore.dev>
+In-Reply-To: <497112@nixpkgs.nixlore.dev>
+References: <497112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497112/commits/dbd6da5fafa2b1dd2b3678880291805e177b6421
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,25 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/exelban/stats/compare/v2.11.62...v2.12.1
 
 Changelog: https://github.com/exelban/stats/releases/tag/v2.12.1
-
-https://nixpkgs-update-logs.nix-community.org/stats/2026-03-02.log
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497112
-base-commit: 7afd6d60a096a1d2adf9b922300d7e870cebe763
+ pkgs/by-name/st/stats/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index 73d64c7610b9..aa1bfd2049e6 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "stats";
+-  version = "2.11.62";
++  version = "2.12.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
+-    hash = "sha256-23xTP1NbJ43eWISELAUu7aZuIW2cr5O8jV2nRppi9Yw=";
++    hash = "sha256-li4pCrwt37Wmmk3VAJT9XTcqPQ4HywQObUVSSgzARsE=";
+   };
+ 
+   sourceRoot = ".";
