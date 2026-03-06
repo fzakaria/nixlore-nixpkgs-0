@@ -1,33 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] s6-networking-man-pages: 2.7.0.4.1 -> 2.7.2.1.4
-Date: Fri, 06 Mar 2026 11:50:12 +0000
-Message-ID: <497189.patch.1c325c4ded19@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] execline-man-pages: 2.9.6.1.1 -> 2.9.8.1.3
+Date: Fri, 06 Mar 2026 11:50:13 +0000
+Message-ID: <497189.patch.85f56cf637f2@nixpkgs.nixlore.dev>
 In-Reply-To: <497189@nixpkgs.nixlore.dev>
 References: <497189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497189/commits/1c325c4ded195a509a5d4dc7726cda52cb673a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497189/commits/85f56cf637f2cc439091f6053d59dc7cae0abfc9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/s6-networking/default.nix | 4 ++--
+ pkgs/development/skaware-packages/execline/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
-index 2c5493ec7b21..4ae2a68fd99b 100644
---- a/pkgs/development/skaware-packages/s6-networking/default.nix
-+++ b/pkgs/development/skaware-packages/s6-networking/default.nix
-@@ -30,8 +30,8 @@ skawarePackages.buildPackage {
- 
+diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
+index 0f7ae2d61e09..920f0215aee5 100644
+--- a/pkgs/development/skaware-packages/execline/default.nix
++++ b/pkgs/development/skaware-packages/execline/default.nix
+@@ -22,8 +22,8 @@ skawarePackages.buildPackage {
+   # ${version}.3 and so on are created.
    manpages = skawarePackages.buildManPages {
-     pname = "s6-networking-man-pages";
--    version = "2.7.0.4.1";
--    sha256 = "sha256-ocYUZVnkuhO/1qgW3mSooZRoqqch1SgIRoygS3AjeZI=";
-+    version = "2.7.2.1.4";
-+    sha256 = "sha256-N5BXi21JEgF3X5FKg5SzKNKfzYS5uTRqbUvbsrEZ2xg=";
-     description = "Port of the documentation for the s6-networking suite to mdoc";
+     pname = "execline-man-pages";
+-    version = "2.9.6.1.1";
+-    sha256 = "sha256-bj+74zTkGKLdLEb1k4iHfNI1lAuxLBASc5++m17Y0O8=";
++    version = "2.9.8.1.3";
++    sha256 = "sha256-jYNx15n9pOK4PPEf0ynvHpgGucgWQKd/4nggY7OmR4M=";
+     description = "Port of the documentation for the execline suite to mdoc";
      maintainers = [ lib.maintainers.sternenseemann ];
    };
