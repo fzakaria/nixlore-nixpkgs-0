@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] caddy: 2.11.1 -> 2.11.2
-Date: Fri, 06 Mar 2026 08:03:45 +0000
-Message-ID: <497116.closed.1772784225@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 08:03:50 +0000
+Message-ID: <497116.reopened.1772784230@nixpkgs.nixlore.dev>
 In-Reply-To: <497116@nixpkgs.nixlore.dev>
 References: <497116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
