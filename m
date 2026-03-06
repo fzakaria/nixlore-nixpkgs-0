@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
-Date: Thu, 05 Mar 2026 22:44:20 +0000
-Message-ID: <491148.rc2892776298@nixpkgs.nixlore.dev>
-In-Reply-To: <491148.patch.d383e0977e78@nixpkgs.nixlore.dev>
-References: <491148@nixpkgs.nixlore.dev> <491148.patch.d383e0977e78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librechat: patch publicPath to match uploads/imageOutput
+Date: Fri, 06 Mar 2026 01:03:59 +0000
+Message-ID: <491295.c4008811406@nixpkgs.nixlore.dev>
+In-Reply-To: <491295@nixpkgs.nixlore.dev>
+References: <491295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#discussion_r2892776298
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491295#issuecomment-4008811406
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llr/package.nix b/pkgs/by-name/ll/llr/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    install -Dm755 llr64 $out/bin/llr
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "LLR is a primality proving program for numbers of the form N = k*b^n +/- 1,
-> +  (k < b^n)";
-
-```suggestion
-    description = "Primality proving program for numbers of the form N = k*b^n +/- 1, (k < b^n)";
-```
-https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+Thanks @SuperSandro2000!
