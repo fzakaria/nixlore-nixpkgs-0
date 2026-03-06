@@ -1,17 +1,31 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 3.5.0 -> 3.6.2
-Date: Fri, 06 Mar 2026 19:19:37 +0000
-Message-ID: <497247.r3905552352@nixpkgs.nixlore.dev>
-In-Reply-To: <497247@nixpkgs.nixlore.dev>
-References: <497247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohomeconnect: 0.28.0 -> 0.30.0
+Date: Fri, 06 Mar 2026 19:19:56 +0000
+Message-ID: <497297.c4013594156@nixpkgs.nixlore.dev>
+In-Reply-To: <497297@nixpkgs.nixlore.dev>
+References: <497297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497247#pullrequestreview-3905552352
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497297#issuecomment-4013594156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: krovuxdev <krovuxdev@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497297`
+Commit: `bc2f82533ba98fd63c5a9fbba96f26e2b58693dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python314Packages.aiohomeconnect
+- python314Packages.aiohomeconnect.dist
+- tests.home-assistant-component-tests.home_connect
