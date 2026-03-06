@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohomeconnect: 0.28.0 -> 0.30.0
-Date: Fri, 06 Mar 2026 19:19:56 +0000
-Message-ID: <497297.c4013594156@nixpkgs.nixlore.dev>
-In-Reply-To: <497297@nixpkgs.nixlore.dev>
-References: <497297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mprisify: 1.0.0 -> 1.0.1
+Date: Fri, 06 Mar 2026 19:21:02 +0000
+Message-ID: <497171.r3905560852@nixpkgs.nixlore.dev>
+In-Reply-To: <497171@nixpkgs.nixlore.dev>
+References: <497171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497297#issuecomment-4013594156
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497171#pullrequestreview-3905560852
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497297`
-Commit: `bc2f82533ba98fd63c5a9fbba96f26e2b58693dd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.aiohomeconnect
-- python313Packages.aiohomeconnect.dist
-- python314Packages.aiohomeconnect
-- python314Packages.aiohomeconnect.dist
-- tests.home-assistant-component-tests.home_connect
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
