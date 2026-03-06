@@ -1,42 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vunnel: 0.55.1 -> 0.55.2
-Date: Fri, 06 Mar 2026 17:56:39 +0000
-Message-ID: <497290.patch.ec975ecd4f93@nixpkgs.nixlore.dev>
-In-Reply-To: <497290@nixpkgs.nixlore.dev>
-References: <497290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lima-full: init at 2.0.3
+Date: Fri, 06 Mar 2026 17:56:53 +0000
+Message-ID: <497285.r3905155271@nixpkgs.nixlore.dev>
+In-Reply-To: <497285@nixpkgs.nixlore.dev>
+References: <497285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497290/commits/ec975ecd4f93c22be62423499e5fdb1bb570ae06
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497285#pullrequestreview-3905155271
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anchore/vunnel/compare/v0.55.1...v0.55.2
+Approved.
 
-Changelog: https://github.com/anchore/vunnel/releases/tag/v0.55.2
----
- pkgs/by-name/vu/vunnel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
-index 4d1fea61386c..a4e0054df158 100644
---- a/pkgs/by-name/vu/vunnel/package.nix
-+++ b/pkgs/by-name/vu/vunnel/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "vunnel";
--  version = "0.55.1";
-+  version = "0.55.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = "vunnel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D3f+r+FGcdetE8kwSddVRE9qQ+LiwUHaJaUqUS086cs=";
-+    hash = "sha256-8+TVIvWqNRGWghJlY+eoE/T6frdI6IzyYhqPrOi1xlk=";
-     leaveDotGit = true;
-   };
- 
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
