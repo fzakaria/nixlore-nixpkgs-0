@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sc: (2024-08-15) fails to build on nixos-unstable (modern GCC/glibc)
-Date: Thu, 05 Mar 2026 20:47:51 +0000
-Message-ID: <492855.closed.1772743671@nixpkgs.nixlore.dev>
-In-Reply-To: <492855@nixpkgs.nixlore.dev>
-References: <492855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtproxy: init at 1-unstable-2025-11-04
+Date: Fri, 06 Mar 2026 01:48:07 +0000
+Message-ID: <492798.merged.1772761687@nixpkgs.nixlore.dev>
+In-Reply-To: <492798@nixpkgs.nixlore.dev>
+References: <492798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492798
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4181b2b98d96e31f05dfe4295583ef75a01461c0.
