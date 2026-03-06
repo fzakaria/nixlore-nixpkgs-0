@@ -1,46 +1,70 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_Plagborg_Bak_S=C3=B8rensen?= <kristoffer.plagborgbak.soerensen@beumer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-arc: init at 0.2.0
-Date: Fri, 06 Mar 2026 17:08:40 +0000
-Message-ID: <497273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-arc: init at 0.2.0
+Date: Fri, 06 Mar 2026 17:08:41 +0000
+Message-ID: <497273.patch.5426b41c3ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <497273@nixpkgs.nixlore.dev>
+References: <497273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497273/commits/5426b41c3ac34006110f79a1d5bf2bb24907931e
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497273
-base-commit: b48f52a2d9f02fc3e4c6624a6b2434487cfefc03
+ pkgs/by-name/ca/cargo-arc/package.nix | 45 +++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cargo-arc/package.nix
+
+diff --git a/pkgs/by-name/ca/cargo-arc/package.nix b/pkgs/by-name/ca/cargo-arc/package.nix
+new file mode 100644
+index 000000000000..405c971ae6f9
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-arc/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cargo-arc";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "seflue";
++    repo = "cargo-arc";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-b6l9KIDM0V0DDXM5Q79w2ZAHg0nWnlphUdnJyzv3M4Q=";
++  };
++
++  cargoHash = "sha256-NNI1H96sMbGzxkXtvFIXxtPB6XNoPB2Ns4czmG+NGiE=";
++
++  checkFlags = [
++    # Tries to create temp dir
++    "--skip=test_analyze_not_git_repo"
++    # Tries to read from dir $CARGO_MANIFEST_DIR
++    "--skip=test_analyze_empty_history"
++    "--skip=test_analyze_real_repo"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Generate a collapsible arc diagram of your Cargo workspace as SVG";
++    homepage = "https://github.com/seflue/cargo-arc";
++    changelog = "https://github.com/seflue/cargo-arc/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with lib.maintainers; [
++      kpbaks
++      matthiasbeyer
++    ];
++    mainProgram = "cargo-arc";
++  };
++})
