@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unixodbc{,Drivers}: rename from unixODBC{,Drivers}
-Date: Fri, 06 Mar 2026 11:57:38 +0000
-Message-ID: <489676.merged.1772798258@nixpkgs.nixlore.dev>
-In-Reply-To: <489676@nixpkgs.nixlore.dev>
-References: <489676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxhash: rename from xxHash
+Date: Fri, 06 Mar 2026 12:03:50 +0000
+Message-ID: <489737.c4011352922@nixpkgs.nixlore.dev>
+In-Reply-To: <489737@nixpkgs.nixlore.dev>
+References: <489737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489676
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489737#issuecomment-4011352922
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2c2a5622605daedc81a9f5f2a3dce81911a6d9f6.
+Needs to be rebased on current staging.
