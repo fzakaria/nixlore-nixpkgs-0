@@ -1,51 +1,45 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] protobufc: fix build
-Date: Fri, 06 Mar 2026 21:03:49 +0000
-Message-ID: <497358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobufc: fix build
+Date: Fri, 06 Mar 2026 21:03:50 +0000
+Message-ID: <497358.patch.58d00c487b46@nixpkgs.nixlore.dev>
+In-Reply-To: <497358@nixpkgs.nixlore.dev>
+References: <497358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497358/commits/58d00c487b4689b0a8fc63a34ded1a335a7fe355
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Protobufc currently fails in staging for me. Presumably broken by the update in #495529. Upstream issue is https://github.com/protobuf-c/protobuf-c/issues/795.
-The alternative to pinning the protobuf version would be to try to patch it (someone already proposed a patch in the upstream issue), though pinning the version seems to have been done in the past.
-
-Closes: #497555
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497358
-base-commit: ad82c2ebf9b095a1605625d5c6d72f69b1bfae30
+ pkgs/by-name/pr/protobufc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/protobufc/package.nix b/pkgs/by-name/pr/protobufc/package.nix
+index 5b270776e847..c71242bd98dd 100644
+--- a/pkgs/by-name/pr/protobufc/package.nix
++++ b/pkgs/by-name/pr/protobufc/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   autoreconfHook,
+   pkg-config,
+-  protobuf,
++  protobuf_33,
+   zlib,
+   buildPackages,
+ }:
+@@ -32,11 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    protobuf
++    protobuf_33
+     zlib
+   ];
+ 
+-  env.PROTOC = lib.getExe buildPackages.protobuf;
++  env.PROTOC = lib.getExe buildPackages.protobuf_33;
+ 
+   meta = {
+     homepage = "https://github.com/protobuf-c/protobuf-c/";
