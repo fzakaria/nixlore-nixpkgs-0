@@ -1,27 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: fix virt-secret-init-encryption
-Date: Fri, 06 Mar 2026 10:01:27 +0000
-Message-ID: <496839.c4010769184@nixpkgs.nixlore.dev>
-In-Reply-To: <496839@nixpkgs.nixlore.dev>
-References: <496839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: 3.4.40.2 -> 3.4.40.3
+Date: Fri, 06 Mar 2026 10:01:28 +0000
+Message-ID: <496796.c4010769271@nixpkgs.nixlore.dev>
+In-Reply-To: <496796@nixpkgs.nixlore.dev>
+References: <496796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496839#issuecomment-4010769184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496796#issuecomment-4010769271
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phip1611 wants to merge this PR.
+@GetPsyched wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phip1611 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: GetPsyched is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: GetPsyched is a maintainer of all touched packages.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
