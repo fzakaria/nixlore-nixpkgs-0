@@ -1,130 +1,52 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "vancluever" <vancluever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freebsd.iwlwifi-firmware: init
-Date: Fri, 06 Mar 2026 20:19:48 +0000
-Message-ID: <497341.patch.a51a52d832bb@nixpkgs.nixlore.dev>
-In-Reply-To: <497341@nixpkgs.nixlore.dev>
-References: <497341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] egl-wayland2: init at 1.0.1
+Date: Fri, 06 Mar 2026 20:19:56 +0000
+Message-ID: <497342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497341/commits/a51a52d832bb42841c7e7037f538bfc89cfcc914
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497342
+X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../freebsd/pkgs/iwlwifi-firmware/package.nix | 55 +++++++++++++++++++
- .../pkgs/iwlwifi-firmware/src/Makefile.inc    |  8 +++
- .../pkgs/iwlwifi-firmware/src/gen-makefiles   | 26 +++++++++
- 3 files changed, 89 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/package.nix
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/Makefile.inc
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/gen-makefiles
+This adds egl-wayland2 (https://github.com/NVIDIA/egl-wayland2, the dmabuf-based EGL driver) as an independent package.
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/package.nix
-new file mode 100644
-index 000000000000..fc357098f95a
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  mkDerivation,
-+  sys,
-+  buildFreebsd,
-+  linux-firmware,
-+}:
-+mkDerivation rec {
-+  # out-of-tree, but we still want to use freebsd.mkDerivation, which wants an in-tree path
-+  path = "...";
-+
-+  pname = "iwlwifi-firmware";
-+  version = linux-firmware.version;
-+
-+  # Upstream FreeBSD doesn't wrap wifi firmware, only gpu firmware.
-+  # We have to write our own build scripts for this.
-+  src = ./src;
-+
-+  outputs = [
-+    "out"
-+    "debug"
-+  ];
-+
-+  extraNativeBuildInputs = [ buildFreebsd.xargs-j ];
-+
-+  env = sys.passthru.env;
-+  SYSDIR = "${sys.src}/sys";
-+  KERN_DEBUGDIR = "${builtins.placeholder "debug"}/lib/debug";
-+  KERN_DEBUGDIR_KODIR = "${KERN_DEBUGDIR}/kernel";
-+  KERN_DEBUGDIR_KMODDIR = "${KERN_DEBUGDIR}/kernel";
-+  KMODDIR = "${placeholder "out"}/kernel";
-+
-+  LINUX_FIRMWARE = "${linux-firmware}/lib/firmware";
-+
-+  # generates relocations the linker can't handle
-+  hardeningDisable = [
-+    "pic"
-+  ];
-+
-+  makeFlags = [
-+    "DEBUG_FLAGS=-g"
-+    "XARGS_J=xargs-j"
-+    "NO_XREF=1"
-+  ];
-+
-+  preConfigure = ''
-+    bash gen-makefiles
-+  '';
-+
-+  meta = {
-+    description = "Intel Wifi Firmware for FreeBSD";
-+    platforms = lib.platforms.freebsd;
-+    license = linux-firmware.meta.license;
-+  };
-+}
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/Makefile.inc b/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/Makefile.inc
-new file mode 100644
-index 000000000000..810faf24a206
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/Makefile.inc
-@@ -0,0 +1,8 @@
-+KMOD=	${NAME}
-+
-+FIRMWS=	${NAME}:${NAME}
-+
-+CLEANFILES+=	${NAME} ${NAME}.fwo ${NAME}.ko.debug ${NAME}.ko.full
-+
-+${NAME}: ${LINUX_FIRMWARE}/intel/iwlwifi/${NAME}
-+	cp $? ${.TARGET}
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/gen-makefiles b/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/gen-makefiles
-new file mode 100644
-index 000000000000..e9250b7e6e3c
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/iwlwifi-firmware/src/gen-makefiles
-@@ -0,0 +1,26 @@
-+set -e
-+
-+scriptdir=$(cd $(dirname $0) && pwd)
-+fwdir=$LINUX_FIRMWARE/intel/iwlwifi
-+
-+for dir in $scriptdir/*; do
-+	if [ ! -d "$dir" ]; then
-+		continue
-+	fi
-+	rm -rf "$dir"
-+done
-+
-+for file in $fwdir/*.*; do
-+	base=$(basename $file)
-+
-+	echo "SUBDIR += $base" >> Makefile
-+
-+	mkdir -p "$scriptdir/$base"
-+	cat > "$scriptdir/$base/Makefile" <<EOF
-+NAME=		$base
-+
-+.include <bsd.kmod.mk>
-+EOF
-+done
-+
-+echo ".include <bsd.subdir.mk>" >> Makefile
+While the 590 driver appears to currently be bundling it, this makes it available for eligible driver versions outside of this (i.e., 580).
+
+This package is based on the egl-wayland one, with a few minor changes and the removal of X11 as it does not seem to be needed for the build, and nothing in the logs indicates that it is an optional feature.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497342
+base-commit: a9dc6f462725523a7a77a7187514f27f273ba589
