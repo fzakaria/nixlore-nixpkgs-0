@@ -1,52 +1,95 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vitejs: init at 7.3.1
-Date: Fri, 06 Mar 2026 10:30:47 +0000
-Message-ID: <497170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vitejs: init at 7.3.1
+Date: Fri, 06 Mar 2026 10:30:48 +0000
+Message-ID: <497170.patch.78d85b72c5d3@nixpkgs.nixlore.dev>
+In-Reply-To: <497170@nixpkgs.nixlore.dev>
+References: <497170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497170/commits/78d85b72c5d393ea78bc480a4a5ac1261fa6810b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging vite for web app development with NodeJS https://github.com/vitejs/vite
-
-Calling it "vitejs" to avoid name conflict with existing "vite" package.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/245799
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497170
-base-commit: 2f9f45f8de7256a50d4687d8c271ece4a7c39a20
+ pkgs/by-name/vi/vitejs/package.nix | 70 ++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/vi/vitejs/package.nix
+
+diff --git a/pkgs/by-name/vi/vitejs/package.nix b/pkgs/by-name/vi/vitejs/package.nix
+new file mode 100644
+index 000000000000..c1829197c7ad
+--- /dev/null
++++ b/pkgs/by-name/vi/vitejs/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pnpm_10,
++  nodejs_24,
++  makeWrapper,
++  pnpmConfigHook,
++  fetchPnpmDeps,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vitejs";
++  version = "7.3.1";
++
++  src = fetchFromGitHub {
++    owner = "vitejs";
++    repo = "vite";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-ewtFvWeNFb6LowvA83p53+ilsMDugLzXK1I63lhZUAU=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    nodejs_24
++    pnpmConfigHook
++    pnpm_10
++  ];
++
++  pnpmWorkspaces = [ "vite" ];
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      pnpmWorkspaces
++      ;
++    fetcherVersion = 3;
++    hash = "sha256-02s37dcEvxFlaGO+RNxTMPuTV0/sx7hiX1Nzc3A/qro=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm --filter=vite build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib/vite}
++    cp -r {packages,node_modules} $out/lib/vite
++
++    makeWrapper ${lib.getExe nodejs_24} $out/bin/vite \
++      --inherit-argv0 \
++      --add-flags $out/lib/vite/packages/vite/bin/vite.js
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Frontend tooling for NodeJS";
++    homepage = "https://github.com/vitejs/vite";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    mainProgram = "vite";
++  };
++})
