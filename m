@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.1.44 -> 0.1.46
-Date: Fri, 06 Mar 2026 09:37:15 +0000
-Message-ID: <496803.r3902618635@nixpkgs.nixlore.dev>
-In-Reply-To: <496803@nixpkgs.nixlore.dev>
-References: <496803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.29.17 -> 1.29.19
+Date: Fri, 06 Mar 2026 09:38:17 +0000
+Message-ID: <497023.r3902624250@nixpkgs.nixlore.dev>
+In-Reply-To: <497023@nixpkgs.nixlore.dev>
+References: <497023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496803#pullrequestreview-3902618635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497023#pullrequestreview-3902624250
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
