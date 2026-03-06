@@ -1,23 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.paddlepaddle: update dependencies
-Date: Fri, 06 Mar 2026 03:38:04 +0000
-Message-ID: <495096.rc2893633982@nixpkgs.nixlore.dev>
-In-Reply-To: <495096.rc2893352185@nixpkgs.nixlore.dev>
-References: <495096@nixpkgs.nixlore.dev> <495096.rc2893352185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/lint-commits: error when conventional commit format is used
+Date: Fri, 06 Mar 2026 04:01:35 +0000
+Message-ID: <495531.rc2893690257@nixpkgs.nixlore.dev>
+In-Reply-To: <495531.rc2893515211@nixpkgs.nixlore.dev>
+References: <495531@nixpkgs.nixlore.dev> <495531.rc2893515211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495096#discussion_r2893633982
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495531#discussion_r2893690257
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
-> @@ -74,15 +73,18 @@ buildPythonPackage {
->  
->    buildInputs = lib.optionals cudaSupport [ rdma-core ];
->  
-> +  pythonRelaxDeps = [
-> +    opt-einsum
+> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+> @@ -67,68 +46,33 @@ async function checkCommitMessages({ github, context, core, repoPath }) {
+> [...]
+> +  const conventionalCommitTypes = [
+> +    'build',
+> +    'chore',
+> +    'docs',
+> +    'feat',
+> +    'feature',
+> +    'fix',
+> +    'perf',
 
-Oops. Fixed in https://github.com/NixOS/nixpkgs/pull/497072.
+🤦 
+
+I'll work on this :)
