@@ -1,36 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ZZBaron" <ZZBaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kiwix-serve: init module
-Date: Thu, 05 Mar 2026 22:20:51 +0000
-Message-ID: <496047.r3900057652@nixpkgs.nixlore.dev>
-In-Reply-To: <496047@nixpkgs.nixlore.dev>
-References: <496047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jchempaint: 3.4-SNAPSHOT-2025-10-15 -> 3.4b
+Date: Fri, 06 Mar 2026 02:20:38 +0000
+Message-ID: <496034.c4009112645@nixpkgs.nixlore.dev>
+In-Reply-To: <496034@nixpkgs.nixlore.dev>
+References: <496034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496047#pullrequestreview-3900057652
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496034#issuecomment-4009112645
+X-GitHub-Login: ZZBaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496047`
-Commit: `c29e910a954959d4e5f7784110489b9163eefe8b`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+the "nightly" tag has been removed by upstream.
