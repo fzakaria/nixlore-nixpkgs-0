@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coinlive: 0.2.2 -> 0.2.5
-Date: Fri, 06 Mar 2026 08:03:33 +0000
-Message-ID: <497117.closed.1772784213@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 08:03:37 +0000
+Message-ID: <497117.reopened.1772784217@nixpkgs.nixlore.dev>
 In-Reply-To: <497117@nixpkgs.nixlore.dev>
 References: <497117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
