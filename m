@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.3.3 -> 0.3.4
-Date: Fri, 06 Mar 2026 19:18:01 +0000
-Message-ID: <497029.merged.1772824681@nixpkgs.nixlore.dev>
-In-Reply-To: <497029@nixpkgs.nixlore.dev>
-References: <497029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhik: 0.4.2 -> 0.4.3
+Date: Fri, 06 Mar 2026 19:20:55 +0000
+Message-ID: <497041.merged.1772824855@nixpkgs.nixlore.dev>
+In-Reply-To: <497041@nixpkgs.nixlore.dev>
+References: <497041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497041
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b36a367ff0421f783bdcd9ff5e2976c0b836a91.
+Merged into master as 26293df138d2a548de5cdac4b315752dc0a753a0.
