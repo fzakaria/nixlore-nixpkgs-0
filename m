@@ -1,33 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.tuttieee.emacs-mcx: 0.107.2 -> 0.107.5
-Date: Fri, 06 Mar 2026 17:16:41 +0000
-Message-ID: <497276.patch.9aa9290e5ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <497276@nixpkgs.nixlore.dev>
-References: <497276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsanalyzer: init at 0.2.2
+Date: Fri, 06 Mar 2026 17:18:41 +0000
+Message-ID: <497209.rc2896936419@nixpkgs.nixlore.dev>
+In-Reply-To: <497209.patch.322c6ae459b6@nixpkgs.nixlore.dev>
+References: <497209@nixpkgs.nixlore.dev> <497209.patch.322c6ae459b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497276/commits/9aa9290e5ee5e59a2a245df085cc73cd3c619bd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497209#discussion_r2896936419
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tl/tlsanalyzer/package.nix b/pkgs/by-name/tl/tlsanalyzer/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    hash = "sha256-JrQqsDeucekAIc4gXGF5F2iq5UlHG3o6b43zwMdkzTs=";
+> +  };
+> +
+> +  vendorHash = "sha256-CPdAinTb3Yd7dPvDiTHrKk/xeJnO0aAYETWMkf34yWI=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 708fd4dd2927..ba388e710e04 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4770,8 +4770,8 @@ let
-         mktplcRef = {
-           name = "emacs-mcx";
-           publisher = "tuttieee";
--          version = "0.107.2";
--          hash = "sha256-Id8pKACGLtRXas1Tb2dZrw+ZrZvAQLbWcI3Q1gYpXos=";
-+          version = "0.107.5";
-+          hash = "sha256-8rsj1a/Tj4QpvGN83F3aMHNQVC/9TE61AFS5KhiIpy8=";
-         };
-         meta = {
-           changelog = "https://github.com/whitphx/vscode-emacs-mcx/blob/main/CHANGELOG.md";
+```suggestion
+    "-s"
+```
+
+`-s` implies `-w` as of [Go 1.22](https://go.dev/doc/go1.22#linker)
