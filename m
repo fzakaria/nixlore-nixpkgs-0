@@ -1,48 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skim: 3.5.0 -> 3.6.2
-Date: Fri, 06 Mar 2026 15:14:49 +0000
-Message-ID: <497247.patch.7a00ece24330@nixpkgs.nixlore.dev>
-In-Reply-To: <497247@nixpkgs.nixlore.dev>
-References: <497247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync: use new names of pipewire and pulseaudio backends
+Date: Fri, 06 Mar 2026 15:16:43 +0000
+Message-ID: <497238.c4012346484@nixpkgs.nixlore.dev>
+In-Reply-To: <497238@nixpkgs.nixlore.dev>
+References: <497238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497247/commits/7a00ece2433087f015d03d6a36980ccf47dc4d2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497238#issuecomment-4012346484
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skim/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Oh, I didn't think about that. Thanks! Should I also check if `general` is defined? I mean something like this: `(config.services.shairport-sync.settings.general or {}).output_backend or null != ...`
 
-diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
-index 690a0e99ba3e..232281ce6660 100644
---- a/pkgs/by-name/sk/skim/package.nix
-+++ b/pkgs/by-name/sk/skim/package.nix
-@@ -12,7 +12,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "skim";
--  version = "3.5.0";
-+  version = "3.6.2";
- 
-   outputs = [
-     "out"
-@@ -24,14 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "skim-rs";
-     repo = "skim";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Jm0mrxhjjggnfgp0mnau/LI0HwA8A9NkLIwm/ongI/s=";
-+    hash = "sha256-f3WCOED4glzi3m7TVRgFZe51180yPPOIXlO+g5STxi0=";
-   };
- 
-   postPatch = ''
-     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
-   '';
- 
--  cargoHash = "sha256-AU7Mkyjq3I6RmVlYz6A/AEgEyL0q1LwmagYT9v3j60U=";
-+  cargoHash = "sha256-2X89zUXfsy3z5fddD+9QQmJ+dsg4BShByHFsjFWOKwA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   nativeCheckInputs = [
+The `or` keyword does that already for you, no need for nested `or`'s.
