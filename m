@@ -1,17 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.30 -> 0.1.31
-Date: Fri, 06 Mar 2026 10:39:17 +0000
-Message-ID: <497050.c4010952158@nixpkgs.nixlore.dev>
-In-Reply-To: <497050@nixpkgs.nixlore.dev>
-References: <497050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.0.1 -> 2.0.2
+Date: Fri, 06 Mar 2026 10:39:34 +0000
+Message-ID: <497005.merged.1772793574@nixpkgs.nixlore.dev>
+In-Reply-To: <497005@nixpkgs.nixlore.dev>
+References: <497005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497050#issuecomment-4010952158
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497005
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
-
-Runs fine for me.
+Merged into master as f64ddfed97081d7bae4a4dd547f29f867d91a765.
