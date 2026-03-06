@@ -1,68 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.17.11 -> 3.19.0
-Date: Fri, 06 Mar 2026 05:45:13 +0000
-Message-ID: <497103.patch.4e52f57f73c1@nixpkgs.nixlore.dev>
-In-Reply-To: <497103@nixpkgs.nixlore.dev>
-References: <497103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_26: 1.26.0 -> 1.26.1
+Date: Fri, 06 Mar 2026 05:45:21 +0000
+Message-ID: <497104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497103/commits/4e52f57f73c13eedf99bb2ee6fb6098287f8d22b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497104
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/v3.17.11...v3.19.0
+Changelog: https://go.dev/doc/devel/release#go1.26.1
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.19.0
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fl/flexget/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
-index a539085f0edd..75e58d1f61b4 100644
---- a/pkgs/by-name/fl/flexget/package.nix
-+++ b/pkgs/by-name/fl/flexget/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "flexget";
--  version = "3.17.11";
-+  version = "3.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Flexget";
-     repo = "Flexget";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Qfq6TXSNAnIq8m3I7noFe6pIq6PmUTQKUjN+ZC4NxyU=";
-+    hash = "sha256-77jGAju6ZKSsJWHgqJ7aC4xG7Iycwr3mGfRCNDPknEY=";
-   };
- 
-   pythonRelaxDeps = true;
-@@ -68,10 +68,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     transmission-rpc
-     qbittorrent-api
-     deluge-client
--    cloudscraper
-     python-telegram-bot
-     boto3
--    libtorrent-rasterbar
-+    matrix-nio
-+    subliminal
-   ];
- 
-   pythonImportsCheck = [
-@@ -158,6 +158,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "TestYamlLists"
-   ];
- 
-+  disabledTestPaths = [
-+    # FIXME package pytest-ftpserver
-+    "tests/ftp/test_ftp_download.py"
-+    "tests/ftp/test_ftp_list.py"
-+  ];
-+
-   meta = {
-     homepage = "https://flexget.com/";
-     changelog = "https://github.com/Flexget/Flexget/releases/tag/${finalAttrs.src.tag}";
+GitHub: https://github.com/NixOS/nixpkgs/pull/497104
+base-commit: a754e786bf091b01640feec1b810e50fdf606369
