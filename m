@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koffan: init at 2.1.1
-Date: Fri, 06 Mar 2026 15:33:33 +0000
-Message-ID: <494898.merged.1772811213@nixpkgs.nixlore.dev>
-In-Reply-To: <494898@nixpkgs.nixlore.dev>
-References: <494898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: 3.3.5 -> 3.3.8
+Date: Fri, 06 Mar 2026 16:53:52 +0000
+Message-ID: <494981.r3904869881@nixpkgs.nixlore.dev>
+In-Reply-To: <494981@nixpkgs.nixlore.dev>
+References: <494981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494981#pullrequestreview-3904869881
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6ed6898ec8b6167d97d5e97b2716779c31a2b85.
+Approved.
+
+Reviewed-by: paperdigits <paperdigits@users.noreply.github.com>
