@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 6.3.2 -> 6.3.3
-Date: Fri, 06 Mar 2026 19:10:51 +0000
-Message-ID: <497274.r3905503755@nixpkgs.nixlore.dev>
-In-Reply-To: <497274@nixpkgs.nixlore.dev>
-References: <497274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] lima: mark as insecure if older than version 2.x
+Date: Fri, 06 Mar 2026 19:10:53 +0000
+Message-ID: <497311.merged.1772824253@nixpkgs.nixlore.dev>
+In-Reply-To: <497311@nixpkgs.nixlore.dev>
+References: <497311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497274#pullrequestreview-3905503755
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497311
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into release-25.11 as ecdbb8b70d46fdfb9456196ddd75c2337551b510.
