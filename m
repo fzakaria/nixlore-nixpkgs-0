@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.conan:_0.0.6_=E2=86=92_0.0.7?=
-Date: Fri, 06 Mar 2026 20:24:43 +0000
-Message-ID: <495941.merged.1772828683@nixpkgs.nixlore.dev>
-In-Reply-To: <495941@nixpkgs.nixlore.dev>
-References: <495941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.nvidia_x11_open: fix build
+Date: Fri, 06 Mar 2026 21:13:02 +0000
+Message-ID: <495704.c4014189444@nixpkgs.nixlore.dev>
+In-Reply-To: <495704@nixpkgs.nixlore.dev>
+References: <495704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495941
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495704#issuecomment-4014189444
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 092c1a879bd229ef8a84d4ebe5ca9fc29a4707c2.
+FYI, version 595.45.04 (https://github.com/NVIDIA/open-gpu-kernel-modules/releases/tag/595.45.04) was released, which seems to fix this build failure (https://github.com/NVIDIA/open-gpu-kernel-modules/compare/590.48.01...595.45.04#diff-32da369dcd8cd223fa47c8b86028f1a7572ed699c33f2057f4702e4b36f13dd5R1383).
+
+EDIT: not related to the stable drivers. Also, a PR has already been merged to update the beta drivers.
