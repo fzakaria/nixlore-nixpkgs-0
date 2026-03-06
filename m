@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dramatiq: 2.1.0 -> 2.2.1
-Date: Fri, 06 Mar 2026 08:04:31 +0000
-Message-ID: <497108.closed.1772784271@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 08:04:36 +0000
+Message-ID: <497108.reopened.1772784276@nixpkgs.nixlore.dev>
 In-Reply-To: <497108@nixpkgs.nixlore.dev>
 References: <497108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
