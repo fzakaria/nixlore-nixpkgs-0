@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart_frog_cli: init at 1.2.14
-Date: Fri, 06 Mar 2026 01:26:14 +0000
-Message-ID: <491078.rc2893246975@nixpkgs.nixlore.dev>
-In-Reply-To: <491078.patch.8d12ed00a0a9@nixpkgs.nixlore.dev>
-References: <491078@nixpkgs.nixlore.dev> <491078.patch.8d12ed00a0a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaspr_cli: init at 0.23.0
+Date: Fri, 06 Mar 2026 01:27:09 +0000
+Message-ID: <491081.rc2893250425@nixpkgs.nixlore.dev>
+In-Reply-To: <491081.patch.a120c9144abc@nixpkgs.nixlore.dev>
+References: <491081@nixpkgs.nixlore.dev> <491081.patch.a120c9144abc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491078#discussion_r2893246975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491081#discussion_r2893250425
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dart_frog_cli/update.nix b/pkgs/by-name/da/dart_frog_cli/update.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/ja/jaspr_cli/package.nix b/pkgs/by-name/ja/jaspr_cli/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  writeShellApplication,
-> +  common-updater-scripts,
-> +  nix-update,
+> +  versionCheckHook,
+> +  callPackage,
 > +  yq-go,
-> +  dart,
-> +  nix,
+> +  testers,
+> +  jaspr_cli,
 > +}:
-> +let
+> +buildDartApplication rec {
+> +  pname = "jaspr_cli";
 
-Please apply the same changes as I already wrote in the other 2 PRs.
+```suggestion
+  pname = "jaspr-cli";
+```
+also rename the file
