@@ -1,15 +1,17 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.53.0 -> 0.55.0
-Date: Fri, 06 Mar 2026 09:20:52 +0000
-Message-ID: <497130.c4010569939@nixpkgs.nixlore.dev>
-In-Reply-To: <497130@nixpkgs.nixlore.dev>
-References: <497130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxmaxima: migrate to by-name
+Date: Fri, 06 Mar 2026 09:27:09 +0000
+Message-ID: <497137.r3902558296@nixpkgs.nixlore.dev>
+In-Reply-To: <497137@nixpkgs.nixlore.dev>
+References: <497137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497130#issuecomment-4010569939
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497137#pullrequestreview-3902558296
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
