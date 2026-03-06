@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zammad: 6.5.2 -> 7.0.0
-Date: Fri, 06 Mar 2026 19:25:36 +0000
-Message-ID: <497156.rc2897470983@nixpkgs.nixlore.dev>
-In-Reply-To: <497156.patch.3bbdf0ae9628@nixpkgs.nixlore.dev>
-References: <497156@nixpkgs.nixlore.dev> <497156.patch.3bbdf0ae9628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coinlive: 0.2.2 -> 0.2.5
+Date: Fri, 06 Mar 2026 19:25:47 +0000
+Message-ID: <497117.r3905590504@nixpkgs.nixlore.dev>
+In-Reply-To: <497117@nixpkgs.nixlore.dev>
+References: <497117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497156#discussion_r2897470983
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497117#pullrequestreview-3905590504
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
-> @@ -282,6 +282,7 @@ in
->                root = "${config.services.zammad.package}/public/";
->                extraConfig = # nginx
->                  ''
-> +                  proxy_http_version 1.1;
+Approved.
 
-Please set recommendedProxySettings instead.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
