@@ -1,48 +1,44 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] freebsd.sockstat: init
-Date: Fri, 06 Mar 2026 20:16:12 +0000
-Message-ID: <497339.patch.51e5a86ee8e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] freebsd.libc-conf: init
+Date: Fri, 06 Mar 2026 20:16:13 +0000
+Message-ID: <497339.patch.9b1131ee607b@nixpkgs.nixlore.dev>
 In-Reply-To: <497339@nixpkgs.nixlore.dev>
 References: <497339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497339/commits/51e5a86ee8e5562951cda19bc56071709e8ac01e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497339/commits/9b1131ee607b39ba8ec51f5a9f81a7826dfab320
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/bsd/freebsd/pkgs/sockstat.nix | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/sockstat.nix
+ .../bsd/freebsd/pkgs/libc-conf.nix            | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/libc-conf.nix
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/sockstat.nix b/pkgs/os-specific/bsd/freebsd/pkgs/sockstat.nix
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libc-conf.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libc-conf.nix
 new file mode 100644
-index 000000000000..30c85304c3dc
+index 000000000000..8df461f2d9ad
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/sockstat.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/libc-conf.nix
+@@ -0,0 +1,19 @@
 +{
 +  mkDerivation,
-+  libjail,
-+  libxo,
-+  libcasper,
-+  libcapsicum,
 +}:
 +mkDerivation {
-+  path = "usr.bin/sockstat";
-+  outputs = [
-+    "out"
-+    "debug"
++  path = "lib/libc";
++  extraPaths = [
++    "lib/libc_nonshared"
++    "lib/libsys"
++    "sys/sys"
 +  ];
-+  buildInputs = [
-+    libjail
-+    libxo
-+    libcasper
-+    libcapsicum
-+  ];
-+  MK_TESTS = "no";
 +
-+  meta.mainProgram = "sockstat";
++  postPatch = ''
++    sed -E -i -e '/afterinstallconfig/d' -e '/master.passwd/d' "lib/libc/gen/Makefile.inc"
++  '';
++
++  dontBuild = true;
++  installTargets = [ "installconfig" ];
++  MK_TESTS = "no";
 +}
