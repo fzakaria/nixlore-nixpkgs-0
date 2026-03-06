@@ -1,43 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.9.8 -> 7.9.9
-Date: Fri, 06 Mar 2026 06:20:34 +0000
-Message-ID: <497111.patch.051c771b3364@nixpkgs.nixlore.dev>
-In-Reply-To: <497111@nixpkgs.nixlore.dev>
-References: <497111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stats: 2.11.62 -> 2.12.1
+Date: Fri, 06 Mar 2026 06:25:29 +0000
+Message-ID: <497112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497111/commits/051c771b33641474f88cd027adf8b2ec8f0a7953
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497112
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/exelban/stats/compare/v2.11.62...v2.12.1
 
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index ff6914e98d9b..41f1fc7d2a64 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "aws-vault";
--  version = "7.9.8";
-+  version = "7.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-qbz6iWU6aZ8ehckJqBUy5ovcuHVBU0XqonQxH7m44Zo=";
-+    hash = "sha256-Ennf8V1WorldzFfXUrRKmJomG4yrP19qBg0okEX+NWQ=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-K6uW+0yoKBDtBtAZIcVcbqnqD6tQJbSvGGs0wL0R+Wg=";
-+  vendorHash = "sha256-mqw0Hp14wz2FOg7deXC3iiHu55W+yKwf4+JUK+x9nKA=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Changelog: https://github.com/exelban/stats/releases/tag/v2.12.1
+
+https://nixpkgs-update-logs.nix-community.org/stats/2026-03-02.log
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497112
+base-commit: 7afd6d60a096a1d2adf9b922300d7e870cebe763
