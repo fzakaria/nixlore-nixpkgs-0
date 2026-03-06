@@ -1,39 +1,50 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/coredump: migrate to RFC 42-style settings
-Date: Fri, 06 Mar 2026 05:22:37 +0000
-Message-ID: <497098.c4009656250@nixpkgs.nixlore.dev>
-In-Reply-To: <497098@nixpkgs.nixlore.dev>
-References: <497098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.langchain-google-genai: fixes
+Date: Fri, 06 Mar 2026 05:23:00 +0000
+Message-ID: <497099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497098#issuecomment-4009656250
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497099
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+1. Disable bad test
+2. Remove dependency relaxation on langchain-core (was needed pre-1.0)
+3. Migrate to finalAttrs
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 497098`
-Commit: [`cd9c52326950b942baf2fc562d0ddb69562b1a37`](https://github.com/NixOS/nixpkgs/commit/cd9c52326950b942baf2fc562d0ddb69562b1a37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd9c52326950b942baf2fc562d0ddb69562b1a37..pull/497098/head))
-Merge: [`d94a25fb850aa36d11903b520a9a23d23d88c83d`](https://github.com/NixOS/nixpkgs/commit/d94a25fb850aa36d11903b520a9a23d23d88c83d)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/22750215670
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+GitHub: https://github.com/NixOS/nixpkgs/pull/497099
+base-commit: 320131ecf884950fb81a2f911da58b7ba6e27009
