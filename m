@@ -1,19 +1,36 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 8.0.0 -> 8.1.0
-Date: Fri, 06 Mar 2026 09:39:05 +0000
-Message-ID: <496953.r3902628242@nixpkgs.nixlore.dev>
-In-Reply-To: <496953@nixpkgs.nixlore.dev>
-References: <496953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202603041 -> 0.1.202603051
+Date: Fri, 06 Mar 2026 09:39:07 +0000
+Message-ID: <496962.c4010661247@nixpkgs.nixlore.dev>
+In-Reply-To: <496962@nixpkgs.nixlore.dev>
+References: <496962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496953#pullrequestreview-3902628242
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496962#issuecomment-4010661247
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, CI no longer fails.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Command: `nixpkgs-review pr 496962`
+Commit: `c8704486ebbe185233e4ae47d33cba5f3afd3b1d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
