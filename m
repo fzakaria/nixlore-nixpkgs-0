@@ -1,15 +1,15 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 11.7.0 -> 12.0.0
-Date: Wed, 04 Mar 2026 07:34:58 +0000
-Message-ID: <454185.closed.1772609698@nixpkgs.nixlore.dev>
-In-Reply-To: <454185@nixpkgs.nixlore.dev>
-References: <454185@nixpkgs.nixlore.dev>
+Subject: Re: CI: request reviews from maintainers of NixOS modules when changed
+Date: Fri, 06 Mar 2026 05:27:19 +0000
+Message-ID: <454385.closed.1772774839@nixpkgs.nixlore.dev>
+In-Reply-To: <454385@nixpkgs.nixlore.dev>
+References: <454385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454185
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454385
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
