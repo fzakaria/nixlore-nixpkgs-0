@@ -1,24 +1,72 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] lima-full: init at 2.0.3
-Date: Fri, 06 Mar 2026 17:56:17 +0000
-Message-ID: <497285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lima-full: init at 2.0.3
+Date: Fri, 06 Mar 2026 17:56:18 +0000
+Message-ID: <497285.patch.87097ac15ee2@nixpkgs.nixlore.dev>
+In-Reply-To: <497285@nixpkgs.nixlore.dev>
+References: <497285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497285/commits/87097ac15ee2d159b93ab2df60ec569da38d88af
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481991.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1509c61621d0a8d88fd960976e9934de12194a55)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497285
-base-commit: 23dde36646f06c3c396bade80b6b8c10908756f2
+ pkgs/by-name/co/colima/package.nix    | 6 ++----
+ pkgs/by-name/li/lima-full/package.nix | 7 +++++++
+ pkgs/by-name/li/lima/package.nix      | 2 +-
+ 3 files changed, 10 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/li/lima-full/package.nix
+
+diff --git a/pkgs/by-name/co/colima/package.nix b/pkgs/by-name/co/colima/package.nix
+index 8a9f01c4955e..62349cb135f5 100644
+--- a/pkgs/by-name/co/colima/package.nix
++++ b/pkgs/by-name/co/colima/package.nix
+@@ -5,7 +5,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+-  lima,
++  lima-full,
+   makeWrapper,
+   procps,
+   qemu,
+@@ -62,9 +62,7 @@ buildGoModule rec {
+       --prefix PATH : ${
+         lib.makeBinPath [
+           # Suppress warning on `colima start`: https://github.com/abiosoft/colima/issues/1333
+-          (lima.override {
+-            withAdditionalGuestAgents = true;
+-          })
++          lima-full
+           qemu
+         ]
+       }
+diff --git a/pkgs/by-name/li/lima-full/package.nix b/pkgs/by-name/li/lima-full/package.nix
+new file mode 100644
+index 000000000000..e72b02fd668c
+--- /dev/null
++++ b/pkgs/by-name/li/lima-full/package.nix
+@@ -0,0 +1,7 @@
++{
++  lima,
++}:
++
++lima.override {
++  withAdditionalGuestAgents = true;
++}
+diff --git a/pkgs/by-name/li/lima/package.nix b/pkgs/by-name/li/lima/package.nix
+index 219c9db2842d..3dc140d172e7 100644
+--- a/pkgs/by-name/li/lima/package.nix
++++ b/pkgs/by-name/li/lima/package.nix
+@@ -22,7 +22,7 @@
+ }:
+ 
+ buildGoModule (finalAttrs: {
+-  pname = "lima";
++  pname = "lima" + lib.optionalString withAdditionalGuestAgents "-full";
+ 
+   inherit (callPackage ./source.nix { }) version src vendorHash;
+ 
