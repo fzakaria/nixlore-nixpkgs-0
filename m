@@ -1,21 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-concourse-adaptor: init at v0.6.6
-Date: Fri, 06 Mar 2026 10:02:31 +0000
-Message-ID: <491461.r3902716171@nixpkgs.nixlore.dev>
-In-Reply-To: <491461@nixpkgs.nixlore.dev>
-References: <491461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apk-tools: 3.0.3 -> 3.0.4; switch to meson build system
+Date: Fri, 06 Mar 2026 13:51:24 +0000
+Message-ID: <491113.r3903827962@nixpkgs.nixlore.dev>
+In-Reply-To: <491113@nixpkgs.nixlore.dev>
+References: <491113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491461#pullrequestreview-3902716171
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491113#pullrequestreview-3903827962
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Also, please fix the typo in the file path and commit message / PR title:
-```diff
-- radicle-concourse-adaptor
-+ radicle-concourse-adapter
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
