@@ -1,34 +1,57 @@
 From: "S Downward" <stephen@stainless.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add sd-st
-Date: Fri, 06 Mar 2026 14:41:41 +0000
-Message-ID: <497241.patch.b942a55fdf7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stl: init at 0.1.0-alpha.79
+Date: Fri, 06 Mar 2026 14:41:42 +0000
+Message-ID: <497241.patch.7924146645e0@nixpkgs.nixlore.dev>
 In-Reply-To: <497241@nixpkgs.nixlore.dev>
 References: <497241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497241/commits/b942a55fdf7e89c85e2237ba1bfd76ef4427f87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497241/commits/7924146645e05607f5e86b2eb32b4e6fb469a63a
 X-GitHub-Login: sd-st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/st/stl/package.nix | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/st/stl/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 66a4025803fd..46c5332b80ba 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24088,6 +24088,11 @@
-     github = "scvalex";
-     githubId = 2588;
-   };
-+  sd-st = {
-+    name = "sd-st";
-+    github = "sd-st";
-+    githubId = 208631639;
+diff --git a/pkgs/by-name/st/stl/package.nix b/pkgs/by-name/st/stl/package.nix
+new file mode 100644
+index 000000000000..291c5c068b28
+--- /dev/null
++++ b/pkgs/by-name/st/stl/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  go_1_25,
++  fetchFromGitHub,
++}:
++buildGoModule rec {
++  pname = "stl";
++  version = "0.1.0-alpha.79";
++
++  vendorHash = "sha256-OWfYAhV9jFuRTMtjjMdut2htFcYzjDl/RqgzesOBptk=";
++
++  src = fetchFromGitHub {
++    owner = "stainless-api";
++    repo = "stainless-api-cli";
++    rev = "v${version}";
++    hash = "sha256-PrN4/mJmPgDeMXI5W/pM37uCJUurpkMvYGzSlabXKho=";
 +  };
-   sdaqo = {
-     name = "sdaqo";
-     email = "sdaqo.dev@protonmail.com";
++
++  nativeBuildInputs = [ go_1_25 ];
++
++  doCheck = false;
++
++  meta = {
++    description = "The official CLI for the Stainless REST API";
++    homepage = "https://github.com/stainless-api/stainless-api-cli";
++    license = lib.licenses.asl20;
++    mainProgram = "stl";
++    maintainers = [ lib.maintainers.sd-st ];
++    platforms = lib.platforms.all;
++  };
++}
