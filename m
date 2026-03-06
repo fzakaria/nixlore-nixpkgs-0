@@ -1,17 +1,49 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "filip2cz" <filip2cz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: don't prevent a degraded pool machine from booting
-Date: Fri, 06 Mar 2026 00:50:57 +0000
-Message-ID: <497025.c4008763526@nixpkgs.nixlore.dev>
-In-Reply-To: <497025@nixpkgs.nixlore.dev>
-References: <497025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmaze: init at 1.18.0
+Date: Fri, 06 Mar 2026 00:51:55 +0000
+Message-ID: <497038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497025#issuecomment-4008763526
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497038
+X-GitHub-Login: filip2cz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, but it’s one more clue for users that something is wrong. How would users know it’s degraded besides manually running a pool status command? I can’t say I check my pools manually every boot.
+ADD: [TMaze](https://github.com/ur-fault/tmaze), version 1.18.0
+TMaze is an experience combining immensely complex maze-generation algorithms and mind-numming mazes to solve.
 
-You’re proposing a change which could increase likelihood of data loss, as users may be unaware of being in a degraded state. I’m only suggesting we log if that’s the case.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497038
+base-commit: ccdb97fdbee71215dbcff68dcab5ea9991020651
