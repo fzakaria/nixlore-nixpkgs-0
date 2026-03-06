@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/librechat: Cannot use uploaded images/files
-Date: Fri, 06 Mar 2026 01:08:05 +0000
-Message-ID: <491279.closed.1772759285@nixpkgs.nixlore.dev>
-In-Reply-To: <491279@nixpkgs.nixlore.dev>
-References: <491279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono_repo: init at 6.6.3
+Date: Fri, 06 Mar 2026 01:15:50 +0000
+Message-ID: <491085.rc2893206861@nixpkgs.nixlore.dev>
+In-Reply-To: <491085.patch.520cd2c1b207@nixpkgs.nixlore.dev>
+References: <491085@nixpkgs.nixlore.dev> <491085.patch.520cd2c1b207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491085#discussion_r2893206861
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/mo/mono_repo/package.nix b/pkgs/by-name/mo/mono_repo/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  versionCheckHook,
+> +  callPackage,
+> +}:
+> +buildDartApplication rec {
+> +  pname = "mono_repo";
+> +  version = "6.6.3";
+> +
+> +  # Fetch the whole monorepo
+
+```suggestion
+  pname = "mono-repo";
+  version = "6.6.3";
+
+```
