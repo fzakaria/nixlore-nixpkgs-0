@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: 1.14.1 -> 1.14.2
-Date: Fri, 06 Mar 2026 18:21:55 +0000
-Message-ID: <496455.merged.1772821315@nixpkgs.nixlore.dev>
-In-Reply-To: <496455@nixpkgs.nixlore.dev>
-References: <496455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] prismlauncher-unwrapped: 10.0.2 -> 10.0.5
+Date: Fri, 06 Mar 2026 20:07:54 +0000
+Message-ID: <496339.c4013874648@nixpkgs.nixlore.dev>
+In-Reply-To: <496339@nixpkgs.nixlore.dev>
+References: <496339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496455
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496339#issuecomment-4013874648
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d78e468770f4ab5e00c5015f4d77c1a499a76dc8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496339`
+Commit: `1789b6dd9058f2031daa66b1fe878abc11dd12c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- prismlauncher
+- prismlauncher-unwrapped
