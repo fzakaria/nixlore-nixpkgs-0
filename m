@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.7 -> 1.25.8
-Date: Fri, 06 Mar 2026 13:07:22 +0000
-Message-ID: <497159.c4011650171@nixpkgs.nixlore.dev>
-In-Reply-To: <497159@nixpkgs.nixlore.dev>
-References: <497159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] Python: 3.11.14 -> 3.11.15; 3.12.12 -> 3.12.13
+Date: Fri, 06 Mar 2026 13:08:47 +0000
+Message-ID: <497214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497159#issuecomment-4011650171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497214
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #497213
+Bot-based backport to `release-25.11`, triggered by a label in #496258.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497214
+base-commit: 668a4ec8bc060938f7cf0e19414cf15c974f4567
