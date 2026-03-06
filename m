@@ -1,76 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.flashinfer: 0.6.1 -> 0.6.4
-Date: Fri, 06 Mar 2026 23:28:39 +0000
-Message-ID: <495151.c4014766298@nixpkgs.nixlore.dev>
-In-Reply-To: <495151@nixpkgs.nixlore.dev>
-References: <495151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/lint-commits: error when conventional commit format is used
+Date: Fri, 06 Mar 2026 23:52:38 +0000
+Message-ID: <495531.rc2898419662@nixpkgs.nixlore.dev>
+In-Reply-To: <495531.patch.58f002f95010@nixpkgs.nixlore.dev>
+References: <495531@nixpkgs.nixlore.dev> <495531.patch.58f002f95010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151#issuecomment-4014766298
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495531#discussion_r2898419662
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/github-script/get-pr-commit-details.js b/ci/github-script/get-pr-commit-details.js
+> @@ -0,0 +1,111 @@
+> [...]
+> +          \d+\t\d+\t[file path]
+> +          [repeat]
+> +          [blank line]
+> +          ```
+> +        */
+> +      const result = (
+> +        await runGit({
+> +          args: ['log', '--format=%s', '--numstat', '-1', sha],
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`--name-only` should be easier to parse than `--numstat`, it outputs a plain list of touched files.
 
-Command: `nixpkgs-review pr 495151`
-Commit: `e3d21ee4d07ae66916c1e6b7c18ad783aa6c580d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.apache-tvm-ffi
-- python313Packages.apache-tvm-ffi.dist
-- python313Packages.cuda-pathfinder
-- python313Packages.cuda-pathfinder.dist
-- python313Packages.cupy
-- python313Packages.cupy.dist
-- python314Packages.apache-tvm-ffi
-- python314Packages.apache-tvm-ffi.dist
-- python314Packages.cuda-pathfinder
-- python314Packages.cuda-pathfinder.dist
-- python314Packages.cupy
-- python314Packages.cupy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.apache-tvm-ffi
-- python313Packages.apache-tvm-ffi.dist
-- python313Packages.cuda-pathfinder
-- python313Packages.cuda-pathfinder.dist
-- python313Packages.cupy
-- python313Packages.cupy.dist
-- python314Packages.apache-tvm-ffi
-- python314Packages.apache-tvm-ffi.dist
-- python314Packages.cuda-pathfinder
-- python314Packages.cuda-pathfinder.dist
-- python314Packages.cupy
-- python314Packages.cupy.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.apache-tvm-ffi
-- python313Packages.apache-tvm-ffi.dist
-- python314Packages.apache-tvm-ffi
-- python314Packages.apache-tvm-ffi.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.apache-tvm-ffi
-- python313Packages.apache-tvm-ffi.dist
-- python314Packages.apache-tvm-ffi
-- python314Packages.apache-tvm-ffi.dist
+We could suppress the subject, to avoid needing `slice` post-processing. Something like `--format=` or `--format=%n` may work, or there may be a dedicated option (`--no-notes`)?
