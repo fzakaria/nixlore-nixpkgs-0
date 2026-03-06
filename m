@@ -1,48 +1,30 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fs: disable a test that fails on some filesystems
-Date: Fri, 06 Mar 2026 07:11:45 +0000
-Message-ID: <497121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fs: disable a test that fails on some filesystems
+Date: Fri, 06 Mar 2026 07:11:46 +0000
+Message-ID: <497121.patch.99aa9bec90fd@nixpkgs.nixlore.dev>
+In-Reply-To: <497121@nixpkgs.nixlore.dev>
+References: <497121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497121/commits/99aa9bec90fd396b19cc72953651c229c30556dd
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails consistently on my machine :)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497121
-base-commit: ef9ca28baceba7da849e0fdb18bab8d3173fd208
+ pkgs/development/python-modules/fs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
+index 27f9a6d79850..44715f97f82d 100644
+--- a/pkgs/development/python-modules/fs/default.nix
++++ b/pkgs/development/python-modules/fs/default.nix
+@@ -68,6 +68,7 @@ buildPythonPackage rec {
+     # pyftpdlib removed tests from installation in 2.1.0, resulting in
+     #     ModuleNotFoundError: No module named 'pyftpdlib.test'
+     "tests/test_ftpfs.py"
++    "tests/test_encoding.py" # fails under zfs normalization=formD
+   ];
+ 
+   disabledTests = [
