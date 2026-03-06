@@ -1,28 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sebastianpetrovski" <sebastianpetrovski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-go-ttrpc: 1.2.7 -> 1.2.8
-Date: Fri, 06 Mar 2026 07:30:04 +0000
-Message-ID: <496755.c4010075492@nixpkgs.nixlore.dev>
-In-Reply-To: <496755@nixpkgs.nixlore.dev>
-References: <496755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] litellm: 1.80.0 -> 1.81.14
+Date: Fri, 06 Mar 2026 07:46:41 +0000
+Message-ID: <497015.rc2894334703@nixpkgs.nixlore.dev>
+In-Reply-To: <497015.rc2893055574@nixpkgs.nixlore.dev>
+References: <497015@nixpkgs.nixlore.dev> <497015.rc2893055574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496755#issuecomment-4010075492
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497015#discussion_r2894334703
+X-GitHub-Login: sebastianpetrovski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@charludo wants to merge this PR.
+> diff --git a/nixos/modules/services/misc/litellm.nix b/nixos/modules/services/misc/litellm.nix
+> @@ -147,7 +154,10 @@ in
+>            ExecStart = "${lib.getExe cfg.package} --host \"${cfg.host}\" --port ${toString cfg.port} --config ${configFile}";
+>            EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+>            WorkingDirectory = cfg.stateDir;
+> -          StateDirectory = "litellm";
+> +          StateDirectory = [
+> +            "litellm"
+> +            "litellm/ui"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: charludo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: charludo is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+hey @happysalada, you’re right that `StateDirectory = "litellm"` should make `${stateDir}` writable. In my testing, LiteLLM still initially fell back to the packaged `/nix/store` UI path unless `${stateDir}/ui` was pre-created, which is why I added `StateDirectory = "litellm/ui"`. I also found a second issue where UI files could still be read-only (`0444`/`0555`), so I’m about to push a follow-up commit that normalizes `${stateDir}/ui` permissions at startup to ensure route restructuring works reliably.
