@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] cinny-unwrapped: fix cross compile
-Date: Fri, 06 Mar 2026 15:13:44 +0000
-Message-ID: <497246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinny-unwrapped: skip rebuilding native modules
+Date: Fri, 06 Mar 2026 15:13:45 +0000
+Message-ID: <497246.patch.93c743d99639@nixpkgs.nixlore.dev>
+In-Reply-To: <497246@nixpkgs.nixlore.dev>
+References: <497246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497246/commits/93c743d9963953939017828abe3b20c53084f658
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #496178.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ed3af005ba04e541baa14f6cf6c67be8533f4f98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497246
-base-commit: 5d7650149b66c962f05a38f609fb89d4c6a28d53
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index f55428608294..433a166dbb07 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -2,13 +2,7 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  giflib,
+-  python3,
+-  pkg-config,
+-  pixman,
+   nodejs_22,
+-  cairo,
+-  pango,
+   stdenv,
+ }:
+ 
+@@ -29,18 +23,11 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-2Lrd0jAwAH6HkwLHyivqwaEhcpFAIALuno+MchSIfxo=";
+ 
+-  nativeBuildInputs = [
+-    python3
+-    pkg-config
++  # Skip rebuilding native modules since they're not needed for the web app
++  npmRebuildFlags = [
++    "--ignore-scripts"
+   ];
+ 
+-  buildInputs = [
+-    pixman
+-    cairo
+-    pango
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ giflib ];
+-
+   installPhase = ''
+     runHook preInstall
+ 
