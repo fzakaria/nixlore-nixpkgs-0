@@ -1,15 +1,28 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.confcom: 1.2.6 -> 1.8.0, fix build
-Date: Fri, 06 Mar 2026 09:12:17 +0000
-Message-ID: <496948.merged.1772788337@nixpkgs.nixlore.dev>
-In-Reply-To: <496948@nixpkgs.nixlore.dev>
-References: <496948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.heretic-llm: init at 1.2.0
+Date: Fri, 06 Mar 2026 09:16:53 +0000
+Message-ID: <497051.c4010550540@nixpkgs.nixlore.dev>
+In-Reply-To: <497051@nixpkgs.nixlore.dev>
+References: <497051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496948
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497051#issuecomment-4010550540
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da425a7c1409c67063222f4b485063c4a719aaec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497051`
+Commit: `48029ea577290e99778b1ecc991d32baad8e9530`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- heretic (python313Packages.heretic-llm)
+- heretic.dist (python313Packages.heretic-llm.dist)
