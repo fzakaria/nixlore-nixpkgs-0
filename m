@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] buildbox: Update to 1.3.53
-Date: Fri, 06 Mar 2026 00:24:11 +0000
-Message-ID: <497031.c4008662956@nixpkgs.nixlore.dev>
-In-Reply-To: <497031@nixpkgs.nixlore.dev>
-References: <497031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.36.0 -> 1.37.0
+Date: Fri, 06 Mar 2026 00:26:13 +0000
+Message-ID: <496951.merged.1772756773@nixpkgs.nixlore.dev>
+In-Reply-To: <496951@nixpkgs.nixlore.dev>
+References: <496951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497031#issuecomment-4008662956
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496951
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shymega wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shymega is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into master as b2ad9e2890ee05b0e9525829af0115daa2c9f269.
