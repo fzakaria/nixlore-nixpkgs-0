@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guilvareux" <Guilvareux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: 3.11.14 -> 3.11.15; 3.12.12 -> 3.12.13
-Date: Fri, 06 Mar 2026 13:08:49 +0000
-Message-ID: <496258.c4011656801@nixpkgs.nixlore.dev>
-In-Reply-To: <496258@nixpkgs.nixlore.dev>
-References: <496258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-language-server: init at v26.1.3
+Date: Fri, 06 Mar 2026 13:45:47 +0000
+Message-ID: <496211.closed.1772804747@nixpkgs.nixlore.dev>
+In-Reply-To: <496211@nixpkgs.nixlore.dev>
+References: <496211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496258#issuecomment-4011656801
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496211
+X-GitHub-Login: Guilvareux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #497214
+Closed without merging.
