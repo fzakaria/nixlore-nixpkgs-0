@@ -1,27 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.10.2 -> 2.10.4
-Date: Fri, 06 Mar 2026 16:30:01 +0000
-Message-ID: <497234.c4012733070@nixpkgs.nixlore.dev>
-In-Reply-To: <497234@nixpkgs.nixlore.dev>
-References: <497234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prek: 0.3.0 -> 0.3.4
+Date: Fri, 06 Mar 2026 16:30:48 +0000
+Message-ID: <497124.c4012736892@nixpkgs.nixlore.dev>
+In-Reply-To: <497124@nixpkgs.nixlore.dev>
+References: <497124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497234#issuecomment-4012733070
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497124#issuecomment-4012736892
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hi @l0b0, there is already #494497 that does the same thing. If you can implement the suggestions from that PR about disabled test, that will be the differentiator and we can merge it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497234`
-Commit: `38006cda031d49a459a7a2085eeb756a799704d5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n8n
+Yes, I'll make sure the tests pass before setting this ready to merge. But I'm also hoping to simplify the test code a bit, and to make some more tests pass by including more test dependencies.
