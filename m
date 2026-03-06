@@ -1,19 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-web: make calibre package configurable
-Date: Fri, 06 Mar 2026 15:39:19 +0000
-Message-ID: <497044.r3904457768@nixpkgs.nixlore.dev>
-In-Reply-To: <497044@nixpkgs.nixlore.dev>
-References: <497044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.66 -> 2.1.69
+Date: Fri, 06 Mar 2026 15:44:58 +0000
+Message-ID: <496883.c4012501054@nixpkgs.nixlore.dev>
+In-Reply-To: <496883@nixpkgs.nixlore.dev>
+References: <496883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497044#pullrequestreview-3904457768
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496883#issuecomment-4012501054
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems like a reasonable addition, and it looks correct.
-
-Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
+Superseded by #497243 (2.1.66 -> 2.1.70)
