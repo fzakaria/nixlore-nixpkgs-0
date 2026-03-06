@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Kumpelinus" <Kumpelinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zvbi: enable doCheck
-Date: Sun, 01 Mar 2026 17:53:23 +0000
-Message-ID: <443205.merged.1772387603@nixpkgs.nixlore.dev>
-In-Reply-To: <443205@nixpkgs.nixlore.dev>
-References: <443205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moribito: init at 0.2.6
+Date: Fri, 06 Mar 2026 12:51:28 +0000
+Message-ID: <443173.c4011580480@nixpkgs.nixlore.dev>
+In-Reply-To: <443173@nixpkgs.nixlore.dev>
+References: <443173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443205
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443173#issuecomment-4011580480
+X-GitHub-Login: Kumpelinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4010c4b3d703b085daba4f359fb57f039c6c72c5.
+Just rebased to fix merge conflict
