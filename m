@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta: 590.44.01 -> 595.45.04
-Date: Fri, 06 Mar 2026 10:12:42 +0000
-Message-ID: <496945.merged.1772791962@nixpkgs.nixlore.dev>
-In-Reply-To: <496945@nixpkgs.nixlore.dev>
-References: <496945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nim: huge refactor of packages
+Date: Fri, 06 Mar 2026 10:19:33 +0000
+Message-ID: <496960.c4010860220@nixpkgs.nixlore.dev>
+In-Reply-To: <496960@nixpkgs.nixlore.dev>
+References: <496960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496945
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#issuecomment-4010860220
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a6aa948172664883c664df5da40a9a0f27cbf5d.
+Just seeing if a rebase fixes the CI issue.
+
+UPDATE: A Rebase fixed the ci issues.
