@@ -1,51 +1,38 @@
 From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/26] freebsd.zzz: init
-Date: Fri, 06 Mar 2026 20:16:20 +0000
-Message-ID: <497339.patch.a60bbb52909d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/26] freebsd.backlight: init
+Date: Fri, 06 Mar 2026 20:16:21 +0000
+Message-ID: <497339.patch.4791b9919b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <497339@nixpkgs.nixlore.dev>
 References: <497339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497339/commits/a60bbb52909d91fc32b9efa83dac654b49d283aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497339/commits/4791b9919b2e47c6bc7df783b02019f3743a48da
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/pkgs/zzz.nix | 26 +++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/zzz.nix
+ pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/zzz.nix b/pkgs/os-specific/bsd/freebsd/pkgs/zzz.nix
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix b/pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix
 new file mode 100644
-index 000000000000..0236ce9957b0
+index 000000000000..365b47f0e767
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/zzz.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/backlight.nix
+@@ -0,0 +1,13 @@
 +{
-+  lib,
 +  mkDerivation,
-+  acpi,
-+  apm,
-+  bin,
-+  gnugrep,
-+  sysctl,
++  libcapsicum,
++  libcasper,
 +}:
-+
-+let
-+  depsPath = lib.makeBinPath [
-+    acpi
-+    apm
-+    bin
-+    gnugrep
-+    sysctl
-+  ];
-+in
 +mkDerivation {
-+  path = "usr.sbin/zzz";
-+  postPatch = ''
-+    sed -E -i -e "s|/bin/sh|${lib.getBin bin}/bin/sh|g" $BSDSRCDIR/usr.sbin/zzz/zzz.sh
-+    sed -E -i -e "s|PATH=.*|PATH=${depsPath}|g" $BSDSRCDIR/usr.sbin/zzz/zzz.sh
-+  '';
++  path = "usr.bin/backlight";
++
++  buildInputs = [
++    libcapsicum
++    libcasper
++  ];
 +}
