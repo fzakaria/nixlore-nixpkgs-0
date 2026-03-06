@@ -1,61 +1,51 @@
-From: "sophronesis" <oleksandr.buzynnyi@gmail.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetro-tui: init at 3.2.2
-Date: Fri, 06 Mar 2026 16:00:29 +0000
-Message-ID: <497257.patch.d42ccfeb0e82@nixpkgs.nixlore.dev>
-In-Reply-To: <497257@nixpkgs.nixlore.dev>
-References: <497257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl-lsp: init at 0.6.0
+Date: Fri, 06 Mar 2026 16:01:48 +0000
+Message-ID: <497181.c4012588915@nixpkgs.nixlore.dev>
+In-Reply-To: <497181@nixpkgs.nixlore.dev>
+References: <497181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497257/commits/d42ccfeb0e82e56f6ac14842c87d198add27b6b9
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497181#issuecomment-4012588915
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5)
----
- pkgs/by-name/te/tetro-tui/package.nix | 35 +++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/te/tetro-tui/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/tetro-tui/package.nix b/pkgs/by-name/te/tetro-tui/package.nix
-new file mode 100644
-index 000000000000..9a932c769b73
---- /dev/null
-+++ b/pkgs/by-name/te/tetro-tui/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tetro-tui";
-+  version = "3.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "Strophox";
-+    repo = "tetro-tui";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XLqwY0xee92zmN37GKoBt6to66DH4d3iXbBB8MtEO88=";
-+  };
-+
-+  cargoHash = "sha256-OMg7fquP/svsSobCVWM3nJjkF6xszQsw3uMv5jQIWw4=";
-+
-+  meta = {
-+    description = "Terminal game where tetrominos fall and stack";
-+    longDescription = ''
-+      Tetro TUI is a terminal-based tetromino-stacking game with cross-platform
-+      terminal rendering via Crossterm, extensive customization of gameplay and
-+      appearance, and replay recording.
-+    '';
-+    homepage = "https://github.com/Strophox/tetro-tui";
-+    changelog = "https://github.com/Strophox/tetro-tui/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sophronesis ];
-+    mainProgram = "tetro-tui";
-+    platforms = lib.platforms.unix;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497181`
+Commit: [`8ac15941caf568b221ae1a5c228d2c7439fcb025`](https://github.com/NixOS/nixpkgs/commit/8ac15941caf568b221ae1a5c228d2c7439fcb025) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ac15941caf568b221ae1a5c228d2c7439fcb025..pull/497181/head))
+Merge: [`f8498943901afcfcc47247c6d3ad304fff45f109`](https://github.com/NixOS/nixpkgs/commit/f8498943901afcfcc47247c6d3ad304fff45f109)
+
+Logs: https://github.com/matdibu/nixpkgs-review-gha/actions/runs/22770519685
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkl-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkl-lsp
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- pkl-lsp
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- pkl-lsp
