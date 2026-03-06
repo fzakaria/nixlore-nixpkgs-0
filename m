@@ -1,17 +1,59 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: use new names of pipewire and pulseaudio backends
-Date: Fri, 06 Mar 2026 15:16:43 +0000
-Message-ID: <497238.c4012346484@nixpkgs.nixlore.dev>
-In-Reply-To: <497238@nixpkgs.nixlore.dev>
-References: <497238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.66 -> 2.1.70
+Date: Fri, 06 Mar 2026 15:17:00 +0000
+Message-ID: <497243.c4012347976@nixpkgs.nixlore.dev>
+In-Reply-To: <497243@nixpkgs.nixlore.dev>
+References: <497243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497238#issuecomment-4012346484
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497243#issuecomment-4012347976
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, I didn't think about that. Thanks! Should I also check if `general` is defined? I mean something like this: `(config.services.shairport-sync.settings.general or {}).output_backend or null != ...`
+## `nixpkgs-review` result
 
-The `or` keyword does that already for you, no need for nested `or`'s.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497243`
+Commit: [`535880b948abce5aba751ebed376d831146178cf`](https://github.com/NixOS/nixpkgs/commit/535880b948abce5aba751ebed376d831146178cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/535880b948abce5aba751ebed376d831146178cf..pull/497243/head))
+Merge: [`8a18e2561926298c1d9333da020d05963f53039d`](https://github.com/NixOS/nixpkgs/commit/8a18e2561926298c1d9333da020d05963f53039d)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/22769348013
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
