@@ -1,47 +1,27 @@
-From: "Freya Murphy" <freya@freyacat.org>
+From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unofficial-homestuck-collection: 2.7.2 -> 2.8.0
-Date: Fri, 06 Mar 2026 13:11:30 +0000
-Message-ID: <497215.patch.5f903a934d33@nixpkgs.nixlore.dev>
-In-Reply-To: <497215@nixpkgs.nixlore.dev>
-References: <497215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: 0.1.7 -> 0.1.8
+Date: Fri, 06 Mar 2026 13:11:51 +0000
+Message-ID: <497187.c4011669992@nixpkgs.nixlore.dev>
+In-Reply-To: <497187@nixpkgs.nixlore.dev>
+References: <497187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497215/commits/5f903a934d33de12da10f91cff8ba311e12c7336
-X-GitHub-Login: kenshineto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497187#issuecomment-4011669992
+X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/un/unofficial-homestuck-collection/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
-index b82717f2f5a5..a791d7313f37 100644
---- a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
-+++ b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   electron,
-   fetchFromGitHub,
--  fetchurl,
-   fetchYarnDeps,
-   fixup-yarn-lock,
-   replaceVars,
-@@ -15,13 +14,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unofficial-homestuck-collection";
--  version = "2.7.2";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "GiovanH";
-     repo = "unofficial-homestuck-collection";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-0RPZfXdcdBo1OxJU3eSRF7fEO5EYMyJCcAZLEqzDMRk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JHVyg0QIjxPGXf9HsrquV6z6iRCSnw4nHxd+zhNS8H4=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `a8aa3fbdff33bae74a08939a8ae7f901a17d00a2`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zeroclaw
