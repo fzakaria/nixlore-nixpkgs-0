@@ -1,54 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii: 6.4.22 -> 6.5.8
-Date: Fri, 06 Mar 2026 22:32:21 +0000
-Message-ID: <497381.patch.ccbb5545d0b3@nixpkgs.nixlore.dev>
-In-Reply-To: <497381@nixpkgs.nixlore.dev>
-References: <497381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dbip-{asn,country,city}-lite: 2026-02 -> 2026-03
+Date: Fri, 06 Mar 2026 22:33:49 +0000
+Message-ID: <497382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497381/commits/ccbb5545d0b3468fe5c4dc0ffcb130fa01acd6cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497382
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index b1a0cbb09faa..b20669bd7835 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii";
--  version = "6.4.22";
-+  version = "6.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "firefly-iii";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i20D0/z6GA7pZYrWvRJ8tUlptNI5Cl/e9UY0hKg9SP8=";
-+    hash = "sha256-UI0iE3L7HZvd+oGWIz//CBp3RT6VQEByyEwkaZqNfdQ=";
-   };
- 
-   buildInputs = [ php84 ];
-@@ -36,13 +36,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname src version;
-     composerStrictValidation = true;
-     strictDeps = true;
--    vendorHash = "sha256-m+esW/yQs/GSwnw2iqVfSMXCf6/5M4634GUbt4Nnvbg=";
-+    vendorHash = "sha256-iv27c6EUu939G1LJIlH+EaHn1o9t/HyfqZO8e3o/Rjw=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-pu8dxL0NRB1cyqlQEf2zT2wdVp2fbe+Vp85qMs7f6s0=";
-+    hash = "sha256-faH6fCtEM/T5ITI8t7eMQ61ry+5xGto2iNWqsVCZaIU=";
-   };
- 
-   preInstall = ''
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497382
+base-commit: a1b7a54e494b2ddf38641cc6f7acd6e21933a9b5
