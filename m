@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wt: 4.12.0 -> 4.13.2
-Date: Wed, 25 Feb 2026 11:43:30 +0000
-Message-ID: <452578.c3958696672@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2026 03:15:45 +0000
+Message-ID: <452578.c4009267093@nixpkgs.nixlore.dev>
 In-Reply-To: <452578@nixpkgs.nixlore.dev>
 References: <452578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452578#issuecomment-3958696672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452578#issuecomment-4009267093
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for wt is: https://www.webtoolkit.eu/wt
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/emweb/wt/releases/tag/4.12.3)
+- [Release on GitHub](https://github.com/emweb/wt/releases/tag/4.12.5)
 
-- [Compare changes on GitHub](https://github.com/emweb/wt/compare/4.12.0...4.12.3)
+- [Compare changes on GitHub](https://github.com/emweb/wt/compare/4.12.0...4.12.5)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for wt is: https://www.webtoolkit.eu/wt
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.12.3 with grep in /nix/store/iag6pn2d7nmvxb4payfrz82kjhz5x755-wt-4.12.3
-- found 4.12.3 in filename of file in /nix/store/iag6pn2d7nmvxb4payfrz82kjhz5x755-wt-4.12.3
+- found 4.12.5 with grep in /nix/store/gwqp72yhynzawm0bzpqwskkk0k6gg8ig-wt-4.12.5
+- found 4.12.5 in filename of file in /nix/store/gwqp72yhynzawm0bzpqwskkk0k6gg8ig-wt-4.12.5
 
 ---
 
@@ -58,7 +58,7 @@ wt4
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/iag6pn2d7nmvxb4payfrz82kjhz5x755-wt-4.12.3 \
+nix-store -r /nix/store/gwqp72yhynzawm0bzpqwskkk0k6gg8ig-wt-4.12.5 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -70,16 +70,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A wt https://github.com/r-ryantm/nixpkgs/archive/3560a449513ab97126bc2630da3dfd3d4d392d68.tar.gz
+nix-build -A wt https://github.com/r-ryantm/nixpkgs/archive/fe88fa9803200e7426abc1ba20698c8a31be02d6.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/3560a449513ab97126bc2630da3dfd3d4d392d68#wt
+nix build github:r-ryantm/nixpkgs/fe88fa9803200e7426abc1ba20698c8a31be02d6#wt
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/iag6pn2d7nmvxb4payfrz82kjhz5x755-wt-4.12.3
-ls -la /nix/store/iag6pn2d7nmvxb4payfrz82kjhz5x755-wt-4.12.3/bin
+ls -la /nix/store/gwqp72yhynzawm0bzpqwskkk0k6gg8ig-wt-4.12.5
+ls -la /nix/store/gwqp72yhynzawm0bzpqwskkk0k6gg8ig-wt-4.12.5/bin
 ```
 ---
 
@@ -97,7 +97,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `3560a449513ab97126bc2630da3dfd3d4d392d68`
+Commit: `fe88fa9803200e7426abc1ba20698c8a31be02d6`
 
 ---
 ### `x86_64-linux`
