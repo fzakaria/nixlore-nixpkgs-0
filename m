@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: migrate to by-name
-Date: Fri, 06 Mar 2026 09:27:09 +0000
-Message-ID: <497137.r3902558296@nixpkgs.nixlore.dev>
-In-Reply-To: <497137@nixpkgs.nixlore.dev>
-References: <497137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diff-pdf: migrate to by-name
+Date: Fri, 06 Mar 2026 09:28:05 +0000
+Message-ID: <497136.r3902565641@nixpkgs.nixlore.dev>
+In-Reply-To: <497136@nixpkgs.nixlore.dev>
+References: <497136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497137#pullrequestreview-3902558296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497136#pullrequestreview-3902565641
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
