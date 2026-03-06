@@ -1,48 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Hadi Chokr" <hadichokr@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirt: patch hardcoded paths in virt-secret-init-encryption.service
-Date: Fri, 06 Mar 2026 08:39:05 +0000
-Message-ID: <497135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: patch hardcoded paths in virt-secret-init-encryption.service
+Date: Fri, 06 Mar 2026 08:39:06 +0000
+Message-ID: <497135.patch.40196ef9303c@nixpkgs.nixlore.dev>
+In-Reply-To: <497135@nixpkgs.nixlore.dev>
+References: <497135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497135/commits/40196ef9303cd6c7d4fde034401d9a1472ed9d4d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An Upstream Chnage enabled a service by default that isnt patched yet. Patch the service so libvirt starts properly on Linux.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497135
-base-commit: fb9f987b93c9f23f907391ef89d0e1841a6e85ce
+ pkgs/by-name/li/libvirt/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
+index e8544e5204b6..5da2c1690b75 100644
+--- a/pkgs/by-name/li/libvirt/package.nix
++++ b/pkgs/by-name/li/libvirt/package.nix
+@@ -151,18 +151,16 @@ stdenv.mkDerivation rec {
+         --replace "find_program('$binary'" "find_program('${lib.getBin util-linux}/bin/$binary'"
+     done
+ 
++    sed -i 's,define PARTED "parted",define PARTED "${parted}/bin/parted",' \
++      src/storage/storage_backend_disk.c \
++      src/storage/storage_util.c
+   ''
+   + ''
+     substituteInPlace meson.build \
+       --replace "'dbus-daemon'," "'${lib.getBin dbus}/bin/dbus-daemon',"
+   ''
+-  + lib.optionalString isLinux ''
+-    sed -i 's,define PARTED "parted",define PARTED "${parted}/bin/parted",' \
+-      src/storage/storage_backend_disk.c \
+-      src/storage/storage_util.c
+-  ''
+   + lib.optionalString isDarwin ''
+-    # Darwin doesn’t support -fsemantic-interposition, but the problem doesn’t seem to affect Mach-O.
++    # Darwin doesn't support -fsemantic-interposition, but the problem doesn't seem to affect Mach-O.
+     # See https://gitlab.com/libvirt/libvirt/-/merge_requests/235
+     sed -i "s/not supported_cc_flags.contains('-fsemantic-interposition')/false/" meson.build
+     sed -i '/qemufirmwaretest/d' tests/meson.build
+@@ -384,6 +382,10 @@ stdenv.mkDerivation rec {
+     for f in $out/lib/systemd/system/*.service ; do
+       substituteInPlace $f --replace /bin/kill ${coreutils}/bin/kill
+     done
++    substituteInPlace $out/lib/systemd/system/virt-secret-init-encryption.service \
++      --replace '/usr/bin/sh' '${bash}/bin/sh' \
++      --replace 'dd ' '${coreutils}/bin/dd ' \
++      --replace 'systemd-creds' '${systemd}/bin/systemd-creds'
+     rm $out/lib/systemd/system/{virtlockd,virtlogd}.*
+     wrapProgram $out/sbin/libvirtd \
+       --prefix PATH : /run/libvirt/nix-emulators:${binPath}
