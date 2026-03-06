@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/picom: refactor
-Date: Fri, 06 Mar 2026 02:49:21 +0000
-Message-ID: <473601.c4009192015@nixpkgs.nixlore.dev>
-In-Reply-To: <473601@nixpkgs.nixlore.dev>
-References: <473601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apscheduler: 3.11.1 -> 3.11.2
+Date: Fri, 06 Mar 2026 05:38:05 +0000
+Message-ID: <473932.closed.1772775485@nixpkgs.nixlore.dev>
+In-Reply-To: <473932@nixpkgs.nixlore.dev>
+References: <473932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473601#issuecomment-4009192015
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473932
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase on master with the other PR which did something similar.
+Closed without merging.
