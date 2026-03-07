@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlxbf-bootimages: 4.11.0-13611 -> 4.14.0-13878
+Subject: Re: [PATCH 0/1] gvm-libs: 22.35.8 -> 22.36.0
 Date: Sat, 07 Mar 2026 09:59:56 +0000
-Message-ID: <497233.merged.1772877596@nixpkgs.nixlore.dev>
-In-Reply-To: <497233@nixpkgs.nixlore.dev>
-References: <497233@nixpkgs.nixlore.dev>
+Message-ID: <497491.merged.1772877596@nixpkgs.nixlore.dev>
+In-Reply-To: <497491@nixpkgs.nixlore.dev>
+References: <497491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497233
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497491
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ff0010ee0db7795ed66811d9dccb1cf2db6fe17.
+Merged into master as b70ce27ac66c24008893368c1a96a504a7172cab.
