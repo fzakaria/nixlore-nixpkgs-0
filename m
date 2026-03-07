@@ -1,18 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codex: 0.92.0 -> 0.111.0
-Date: Fri, 06 Mar 2026 20:31:25 +0000
-Message-ID: <486323.c4013980625@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 15:10:25 +0000
+Message-ID: <486323.c4016674451@nixpkgs.nixlore.dev>
 In-Reply-To: <486323@nixpkgs.nixlore.dev>
 References: <486323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486323#issuecomment-4013980625
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486323#issuecomment-4016674451
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the file system ordering on different systems/disks is still an issue.
+## `nixpkgs-review` result
 
-Maybe the patch could be extended to remove every problematic Cargo.toml file.
-(To find them, you could glob for every Cargo.toml manually and check if the command fails.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486323`
+Commit: `53d77d372584632a3d7b407609c121f04edecb2c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
