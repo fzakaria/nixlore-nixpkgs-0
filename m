@@ -1,54 +1,63 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octavePackage.{tar: init at 1.0.1, zstd: init at 1.1.0}
-Date: Sat, 07 Mar 2026 19:59:55 +0000
-Message-ID: <497679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octavePackages.octave_tar: init at 1.0.1
+Date: Sat, 07 Mar 2026 19:59:56 +0000
+Message-ID: <497679.patch.d4847567a02e@nixpkgs.nixlore.dev>
+In-Reply-To: <497679@nixpkgs.nixlore.dev>
+References: <497679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497679/commits/d4847567a02e0cd285ba9c848d72128f3b34b814
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I have packages these octave packages:
-
-octavePackage.zstd: init at 1.1.0
-octavePackage.tar: init at 1.0.1
-
-I am packaging a lot more, but I have made this PR because there is an issue with way these package handle their dependencies.
-https://github.com/NixOS/nixpkgs/issues/497661
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497679
-base-commit: f9ddc75fe5e4e575c157dc883fc4727a1aec8d08
+ .../octave-modules/octave_tar/default.nix     | 24 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/octave_tar/default.nix
+
+diff --git a/pkgs/development/octave-modules/octave_tar/default.nix b/pkgs/development/octave-modules/octave_tar/default.nix
+new file mode 100644
+index 000000000000..fc7929e2b26e
+--- /dev/null
++++ b/pkgs/development/octave-modules/octave_tar/default.nix
+@@ -0,0 +1,24 @@
++{
++  buildOctavePackage,
++  lib,
++  fetchFromGitHub,
++}:
++
++buildOctavePackage rec {
++  pname = "octave_tar";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "CNOCTAVE";
++    repo = "octave_tar";
++    tag = version;
++    sha256 = "sha256-uUZnlLeCNUy2LTK+qg9jPQal5IbicKod0hnZ/g8wCyY=";
++  };
++
++  meta = {
++    homepage = "https://gnu-octave.github.io/packages/octave_tar/";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ ];
++    description = "The octave_tar package provides functions for pack and unpack about tar format.";
++  };
++}
+diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
+index 2a779ccac1d2..1339b92f76b0 100644
+--- a/pkgs/top-level/octave-packages.nix
++++ b/pkgs/top-level/octave-packages.nix
+@@ -165,6 +165,8 @@ makeScope newScope (
+ 
+     ocl = callPackage ../development/octave-modules/ocl { };
+ 
++    octave_tar = callPackage ../development/octave-modules/octave_tar { };
++
+     octclip = callPackage ../development/octave-modules/octclip { };
+ 
+     octproj = callPackage ../development/octave-modules/octproj { };
