@@ -1,15 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] prismlauncher-unwrapped: 10.0.2 -> 10.0.5
-Date: Sat, 07 Mar 2026 10:53:35 +0000
-Message-ID: <496339.merged.1772880815@nixpkgs.nixlore.dev>
-In-Reply-To: <496339@nixpkgs.nixlore.dev>
-References: <496339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskell.packages.ghc914.haskell-debugger: fix compilation
+Date: Sat, 07 Mar 2026 11:23:50 +0000
+Message-ID: <496489.rc2899542780@nixpkgs.nixlore.dev>
+In-Reply-To: <496489.patch.f26469276b0a@nixpkgs.nixlore.dev>
+References: <496489@nixpkgs.nixlore.dev> <496489.patch.f26469276b0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496339
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496489#discussion_r2899542780
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e3dc44fc3cfc7f5e8d96f6cfc87eeb26a324164a.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+> @@ -121,6 +126,20 @@ with haskellLib;
+>    # https://github.com/sjakobi/newtype-generics/pull/28/files
+>    newtype-generics = warnAfterVersion "0.6.2" (doJailbreak super.newtype-generics);
+>  
+> +  # haskell-debugger only works with ghc 9.14+
+> +  haskell-debugger-view = unmarkBroken super.haskell-debugger-view;
+
+```suggestion
+  haskell-debugger-view = doDistribute (unmarkBroken super.haskell-debugger-view);
+```
