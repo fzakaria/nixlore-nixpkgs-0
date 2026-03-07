@@ -1,22 +1,59 @@
-From: "nemeott" <nemeott@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-01-12 -> 3.7.0-unstable-2026-03-03
-Date: Sat, 07 Mar 2026 22:44:35 +0000
-Message-ID: <496290.rc2900746922@nixpkgs.nixlore.dev>
-In-Reply-To: <496290.rc2900684481@nixpkgs.nixlore.dev>
-References: <496290@nixpkgs.nixlore.dev> <496290.rc2900684481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lc: 1.67.0 -> 1.69.0
+Date: Sat, 07 Mar 2026 23:52:08 +0000
+Message-ID: <496135.c4017682271@nixpkgs.nixlore.dev>
+In-Reply-To: <496135@nixpkgs.nixlore.dev>
+References: <496135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496290#discussion_r2900746922
-X-GitHub-Login: nemeott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496135#issuecomment-4017682271
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
-> @@ -22,21 +22,26 @@
->    libopus,
->    tinyxml-2,
->    qt5, # Needed for musescore 3.X
-> +  pkgs,
+## `nixpkgs-review` result
 
-My bad I didn't realize they were different.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496135`
+Commit: [`00f0474eee21ca58c7850afc2d16f41e660cec1b`](https://github.com/NixOS/nixpkgs/commit/00f0474eee21ca58c7850afc2d16f41e660cec1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00f0474eee21ca58c7850afc2d16f41e660cec1b..pull/496135/head))
+Merge: [`12d3b44bb5843a754b597bdc3f579e27438d2100`](https://github.com/NixOS/nixpkgs/commit/12d3b44bb5843a754b597bdc3f579e27438d2100)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22809627294
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- aws-lc
+- aws-lc.bin
+- aws-lc.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- aws-lc
+- aws-lc.bin
+- aws-lc.dev
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- aws-lc
+- aws-lc.bin
+- aws-lc.dev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- aws-lc
+- aws-lc.bin
+- aws-lc.dev
