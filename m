@@ -1,15 +1,26 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.2148 -> 9.2.0106
-Date: Fri, 06 Mar 2026 18:51:36 +0000
-Message-ID: <493687.merged.1772823096@nixpkgs.nixlore.dev>
-In-Reply-To: <493687@nixpkgs.nixlore.dev>
-References: <493687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/foot: add option xdg.serverAutostart, don't hardcode package
+Date: Sat, 07 Mar 2026 15:26:03 +0000
+Message-ID: <493708.rc2899887409@nixpkgs.nixlore.dev>
+In-Reply-To: <493708.rc2879894959@nixpkgs.nixlore.dev>
+References: <493708@nixpkgs.nixlore.dev> <493708.rc2879894959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493687
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493708#discussion_r2899887409
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4db16c7abcaa17cf79a383111cdcde6d1b481241.
+> diff --git a/nixos/modules/programs/foot/default.nix b/nixos/modules/programs/foot/default.nix
+> @@ -83,9 +83,12 @@ in
+>          lib.mkIf cfg.serverAutostart "${cfg.package}/share/applications/foot-server.desktop";
+>      };
+>  
+> -    xdg.terminal-exec.settings.default = lib.mkIf cfg.defaultTerminal [
+> -      (if config.programs.foot.serverAutostart then "footclient.desktop" else "foot.desktop")
+> -    ];
+> +    xdg.terminal-exec = lib.mkIf cfg.defaultTerminal {
+> +      enable = true;
+
+I'd add a warning or assert, yes.
