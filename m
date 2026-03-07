@@ -1,40 +1,41 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dbt-protos: 1.0.380 -> 1.0.434
-Date: Sat, 07 Mar 2026 22:05:45 +0000
-Message-ID: <497716.patch.576bac7000fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.dbt-common: 1.28.0-unstable-2025-08-14 -> 1.37.3-unstable-2026-03-02
+Date: Sat, 07 Mar 2026 22:05:46 +0000
+Message-ID: <497716.patch.73a8df26536f@nixpkgs.nixlore.dev>
 In-Reply-To: <497716@nixpkgs.nixlore.dev>
 References: <497716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497716/commits/576bac7000fd2dcd54247e63e856b7149bbd9dcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497716/commits/73a8df26536f397c1902be30429fd4a25aae7184
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5d886ea768c3f4416854a63ef12588431065ea59)
+(cherry picked from commit 5471d921f98b34afeebfa09f9599c86300272077)
 ---
- pkgs/development/python-modules/dbt-protos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dbt-common/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbt-protos/default.nix b/pkgs/development/python-modules/dbt-protos/default.nix
-index 778df8d045d7..0de364210386 100644
---- a/pkgs/development/python-modules/dbt-protos/default.nix
-+++ b/pkgs/development/python-modules/dbt-protos/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
+index 3f44d1da7e43..265dff294da8 100644
+--- a/pkgs/development/python-modules/dbt-common/default.nix
++++ b/pkgs/development/python-modules/dbt-common/default.nix
+@@ -29,14 +29,14 @@
  
- buildPythonPackage rec {
-   pname = "dbt-protos";
--  version = "1.0.380";
-+  version = "1.0.434";
+ buildPythonPackage {
+   pname = "dbt-common";
+-  version = "1.28.0-unstable-2025-08-14";
++  version = "1.37.3-unstable-2026-03-02";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "dbt-labs";
-     repo = "proto-python-public";
-     tag = "v${version}";
--    hash = "sha256-gXaIIcxIKnUe4Pz5CidfWtM3iofUizJ+lXWNcTzL2pY=";
-+    hash = "sha256-sKPPiGL836YB2hIbcmqEC7LXAqYzvXO2a+1dFDVIm0w=";
+     repo = "dbt-common";
+-    rev = "dd34e0a0565620863ff70c0b02421d84fcee8a02"; # They don't tag releases
+-    hash = "sha256-hG6S+IIAR3Cu69oFapQUVoCdaiEQYeMQ/ekBuAXxPrI=";
++    rev = "5b0fcac03a1a01e4001ef1ff75a4132cdb412886"; # They don't tag releases
++    hash = "sha256-b4nMtIkQ8RzBjVexwoiv+V26P/7emdSEEj58BdaggnM=";
    };
  
-   build-system = [
+   build-system = [ hatchling ];
