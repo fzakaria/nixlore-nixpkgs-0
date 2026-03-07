@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghdl: 5.1.1 -> 6.0.0
-Date: Sat, 07 Mar 2026 21:49:01 +0000
-Message-ID: <497710.patch.94febcc6413c@nixpkgs.nixlore.dev>
-In-Reply-To: <497710@nixpkgs.nixlore.dev>
-References: <497710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: 4.8.1 -> 4.8.2
+Date: Sat, 07 Mar 2026 21:49:42 +0000
+Message-ID: <497711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497710/commits/94febcc6413c72c7a0e55c641e98ecef2265c1bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497711
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghdl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes: https://github.com/weechat/weechat/releases/tag/v4.8.2
 
-diff --git a/pkgs/by-name/gh/ghdl/package.nix b/pkgs/by-name/gh/ghdl/package.nix
-index 3d9943397e0b..e5097b5c53e5 100644
---- a/pkgs/by-name/gh/ghdl/package.nix
-+++ b/pkgs/by-name/gh/ghdl/package.nix
-@@ -21,13 +21,13 @@ assert backend == "mcode" || backend == "llvm" || backend == "gcc";
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghdl-${backend}";
--  version = "5.1.1";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghdl";
-     repo = "ghdl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vPeODNTptxIjN6qLoIHaKOFf3P3iAK2GloVreHPaAz8=";
-+    hash = "sha256-Q5lAWMa1SFjoIJTdWlHSbS4Cg5RYWiej8F05Xrz9ArY=";
-   };
- 
-   env.LIBRARY_PATH = "${stdenv.cc.libc}/lib";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497711
+base-commit: c7802e9cf4c57c8348cca7396b641430e0fd9ec0
