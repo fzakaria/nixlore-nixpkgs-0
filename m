@@ -1,60 +1,55 @@
-From: "OctoRocket" <OctoRocket@users.noreply.github.com>
+From: "adamgrav" <adamgrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vintagestory_1.21.6_=E2=86=92_1.22.0-rc.1?=
-Date: Sat, 07 Mar 2026 21:42:21 +0000
-Message-ID: <497707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.2.20 -> 1.2.24
+Date: Sat, 07 Mar 2026 21:45:57 +0000
+Message-ID: <497696.c4017449657@nixpkgs.nixlore.dev>
+In-Reply-To: <497696@nixpkgs.nixlore.dev>
+References: <497696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497707
-X-GitHub-Login: OctoRocket
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497696#issuecomment-4017449657
+X-GitHub-Login: adamgrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 497696`
+Commit: [`4a045ca2146732a91fa4486718a3e6b2a44cbd9a`](https://github.com/NixOS/nixpkgs/commit/4a045ca2146732a91fa4486718a3e6b2a44cbd9a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a045ca2146732a91fa4486718a3e6b2a44cbd9a..pull/497696/head))
+Merge: [`0b04f190bcb71dd42dfea93e627b5b0b03ba9369`](https://github.com/NixOS/nixpkgs/commit/0b04f190bcb71dd42dfea93e627b5b0b03ba9369)
 
-vintagestory
-
-### Upstream version
-
-1.22.0-rc.1
-
-### Nixpkgs version
-
-1.21.6
-
-### Changelog
-
-https://www.vintagestory.at/blog.html/news/1220-rc1-fishing-mechanisms-metalworking-and-more-r433/
-
-### Additional context
-
-The update switches from dotnet 8 to dotnet 10, so the auto-update script PR may not work (if it is implemented that is, which I am unsure of).
-
-### Notify maintainers
-
-@Artturin @GiggleSquid @dtomvan 
+Logs: https://github.com/ollybeck/nixpkgs-review-gha/actions/runs/22807372263
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- opencode
+- opencode-desktop
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/497707
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
