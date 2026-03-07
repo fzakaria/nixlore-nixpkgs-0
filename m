@@ -1,44 +1,30 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] resources: 1.10.1 -> 1.10.2
-Date: Sat, 07 Mar 2026 04:20:58 +0000
-Message-ID: <497445.patch.30f8ddaaf13c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] resources: add graysontinker as maintainer
+Date: Sat, 07 Mar 2026 04:20:59 +0000
+Message-ID: <497445.patch.7c6370f5cac2@nixpkgs.nixlore.dev>
 In-Reply-To: <497445@nixpkgs.nixlore.dev>
 References: <497445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497445/commits/30f8ddaaf13c793b1ea391239025953266062acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497445/commits/7c6370f5cac2cc01dd92804632cb0dc073d441c6
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/resources/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/resources/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/re/resources/package.nix b/pkgs/by-name/re/resources/package.nix
-index 8a365331f98c..b7c5b6de44a6 100644
+index b7c5b6de44a6..e246a11f51c2 100644
 --- a/pkgs/by-name/re/resources/package.nix
 +++ b/pkgs/by-name/re/resources/package.nix
-@@ -23,18 +23,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "resources";
--  version = "1.10.1-1";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "nokyan";
-     repo = "resources";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NjzHGz90MhdjBHP88+qBI/5usCpPPrukSaVHoOJJXSI=";
-+    hash = "sha256-BkyWq3Cwt34lNQ/p1iQcfIlkCefE2YeiQMd1T6ODbxw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-wATJxWemn5VxRsRat5I4uEnymsfMM6AX+hP422cUtBo=";
-+    hash = "sha256-zzSqwc+MoYoieOT0qmgfxKG8/HLGTVsTgcru5wZgn2M=";
-   };
- 
-   nativeBuildInputs = [
+@@ -84,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       lukas-heiligenbrunner
+       ewuuwe
++      graysontinker
+     ];
+     teams = [ lib.teams.gnome-circle ];
+     platforms = lib.platforms.linux;
