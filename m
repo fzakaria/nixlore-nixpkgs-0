@@ -1,51 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wrapt: migrate to finalAttrs
-Date: Sat, 07 Mar 2026 09:09:01 +0000
-Message-ID: <497496.patch.8586cacdf591@nixpkgs.nixlore.dev>
-In-Reply-To: <497496@nixpkgs.nixlore.dev>
-References: <497496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pytest-insta: init at 0.3.0
+Date: Sat, 07 Mar 2026 09:11:07 +0000
+Message-ID: <497497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497496/commits/8586cacdf5917305cbcf3a19d0966c6de1f1fd44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497497
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wrapt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Breakouts some commits from https://github.com/NixOS/nixpkgs/pull/487341
 
-diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
-index e9c1a8b9dafa..92fdef74c688 100644
---- a/pkgs/development/python-modules/wrapt/default.nix
-+++ b/pkgs/development/python-modules/wrapt/default.nix
-@@ -8,7 +8,7 @@
-   sphinx-rtd-theme,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: rec {
-   pname = "wrapt";
-   version = "2.1.2";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "GrahamDumpleton";
-     repo = "wrapt";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-9qXlljAcbV9pggqukPSskPge4YXujCrG0EFSXYHXKAw=";
-   };
- 
-@@ -39,8 +39,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module for decorators, wrappers and monkey patching";
-     homepage = "https://github.com/GrahamDumpleton/wrapt";
--    changelog = "https://github.com/GrahamDumpleton/wrapt/releases/tag/${src.tag}";
-+    changelog = "https://github.com/GrahamDumpleton/wrapt/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd2;
-     maintainers = [ ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497497
+base-commit: 25a8062f40c520ed0544daca0865b141f014d494
