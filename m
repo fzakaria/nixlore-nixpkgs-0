@@ -1,49 +1,59 @@
 From: "Tim Schumacher" <timschumi@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mtkclient: include source-built kamakiri payloads
-Date: Sat, 07 Mar 2026 17:15:10 +0000
-Message-ID: <497644.patch.21530cd9de08@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mtkclient: add a desktop item
+Date: Sat, 07 Mar 2026 17:15:11 +0000
+Message-ID: <497644.patch.5ec069949625@nixpkgs.nixlore.dev>
 In-Reply-To: <497644@nixpkgs.nixlore.dev>
 References: <497644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497644/commits/21530cd9de08931cc0e70aec27c0682a29a02d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497644/commits/5ec0699496255c04123e18d23ff4b3321b24ee24
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mt/mtkclient/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/mt/mtkclient/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/by-name/mt/mtkclient/package.nix b/pkgs/by-name/mt/mtkclient/package.nix
-index 45ad31d53d00..b997dc495022 100644
+index b997dc495022..5ce20a23086f 100644
 --- a/pkgs/by-name/mt/mtkclient/package.nix
 +++ b/pkgs/by-name/mt/mtkclient/package.nix
-@@ -1,6 +1,7 @@
+@@ -1,7 +1,9 @@
  {
    lib,
++  copyDesktopItems,
    fetchFromGitHub,
-+  gcc-arm-embedded,
+   gcc-arm-embedded,
++  makeDesktopItem,
    python3Packages,
    udevCheckHook,
  }:
-@@ -32,10 +33,18 @@ python3Packages.buildPythonApplication rec {
+@@ -33,6 +35,7 @@ python3Packages.buildPythonApplication rec {
  
    nativeBuildInputs = [
      udevCheckHook
-+
-+    # Dependencies for stage1 kamakiri payloads
-+    gcc-arm-embedded
-   ];
++    copyDesktopItems
  
-   pythonImportsCheck = [ "mtkclient" ];
+     # Dependencies for stage1 kamakiri payloads
+     gcc-arm-embedded
+@@ -51,6 +54,18 @@ python3Packages.buildPythonApplication rec {
+     install -Dm444 Setup/Linux/52-mtk.rules -t $out/lib/udev/rules.d
+   '';
  
-+  # Build on-device payloads from source before assembling into a python package.
-+  preBuild = ''
-+    make -C src/stage1
-+  '';
++  desktopItems = [
++    (makeDesktopItem {
++      name = "mtkclient";
++      desktopName = "MTKClient";
++      comment = "Mediatek Flash and Repair Utility";
++      exec = "mtk_gui";
++      categories = [
++        "Development"
++      ];
++    })
++  ];
 +
-   # Note: No need to install other mtkclient udev rules, 50-android.rules is covered by
-   #       systemd 258 or newer and 51-edl.rules only applies to Qualcomm (i.e. not MTK).
-   postInstall = ''
+   meta = {
+     description = "MTK reverse engineering and flash tool";
+     homepage = "https://github.com/bkerler/mtkclient";
