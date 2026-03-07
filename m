@@ -1,38 +1,28 @@
-From: "Kimat Boven" <kimat@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.17.6 -> 0.17.7
-Date: Sat, 07 Mar 2026 09:17:15 +0000
-Message-ID: <497501.patch.7bb45c14dd21@nixpkgs.nixlore.dev>
-In-Reply-To: <497501@nixpkgs.nixlore.dev>
-References: <497501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-zlib: fix path to zlib
+Date: Sat, 07 Mar 2026 09:19:02 +0000
+Message-ID: <497498.c4016071037@nixpkgs.nixlore.dev>
+In-Reply-To: <497498@nixpkgs.nixlore.dev>
+References: <497498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497501/commits/7bb45c14dd218ab5e8dd6fc1188370258827babe
-X-GitHub-Login: kimat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497498#issuecomment-4016071037
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 0d07b5970228..084cd0dc4f10 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -137,13 +137,13 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.17.6";
-+  version = "0.17.7";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hd2U6FoYwtDPOt+AZhsYloWSF2/QE+fsXRcC6OKKJXA=";
-+    hash = "sha256-cAqc38NHvUo5gphq1csTyosTcpUjFcs0dzB0wreEGjs=";
-   };
- 
-   vendorHash = "sha256-Lc1Ktdqtv2VhJQssk8K1UOimeEjVNvDWePE9WkamCos=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497498`
+Commit: `dcb3ca8afcadaeca6361bf41fcd61daf8f8ebd3e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- guile-zlib
+- guix
