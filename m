@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.iamdata: 0.1.202603051 -> 0.1.202603071
-Date: Sat, 07 Mar 2026 10:17:43 +0000
-Message-ID: <497487.merged.1772878663@nixpkgs.nixlore.dev>
-In-Reply-To: <497487@nixpkgs.nixlore.dev>
-References: <497487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iverilog: 12.0 -> 13.0
+Date: Sat, 07 Mar 2026 10:18:27 +0000
+Message-ID: <497168.rc2899469740@nixpkgs.nixlore.dev>
+In-Reply-To: <497168.rc2897770622@nixpkgs.nixlore.dev>
+References: <497168@nixpkgs.nixlore.dev> <497168.rc2897770622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497487
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497168#discussion_r2899469740
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a9bff87dcd23541c86f430779ed155533b78a31.
+> diff --git a/pkgs/by-name/iv/iverilog/package.nix b/pkgs/by-name/iv/iverilog/package.nix
+> @@ -84,11 +76,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    export TMPDIR=$NIX_BUILD_TOP
+> +    cd ivtest
+> +    status=0
+> +    perl vvp_reg.pl -B$(pwd)/.. || status=1
+> +    perl vpi_reg.pl --with-pli1 -B$(pwd)/.. -M$(pwd)/../vpi || status=1
+> +    unset IVL_ROOT
+> +    unset IVERILOG_ICONFIG
+> +    python3 vvp_reg.py || status=1
+
+Was this test there in the last release? Maybe we shouldn't bother and skip it...
