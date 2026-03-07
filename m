@@ -1,33 +1,35 @@
 From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixosTests.dwl: remove redundant qemu option
-Date: Sat, 07 Mar 2026 16:29:37 +0000
-Message-ID: <497616.patch.10e0bdb05e62@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixosTests.drawterm.wayland: enable on aarch64-linux
+Date: Sat, 07 Mar 2026 16:29:38 +0000
+Message-ID: <497616.patch.dc37019878a7@nixpkgs.nixlore.dev>
 In-Reply-To: <497616@nixpkgs.nixlore.dev>
 References: <497616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497616/commits/10e0bdb05e6264e960d81fd42759e86f35152ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497616/commits/dc37019878a74b3e1e58d0a6fdf62914ec1ed620
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now specified in ./common/wayland-cage.nix
+This should work now that wayland-cage now uses virtio-gpu-pci.
 ---
- nixos/tests/dwl.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/tests/drawterm.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/dwl.nix b/nixos/tests/dwl.nix
-index b46c0f98ee97..6398ebeba5cf 100644
---- a/nixos/tests/dwl.nix
-+++ b/nixos/tests/dwl.nix
-@@ -23,9 +23,6 @@
-       services.displayManager.defaultSession = lib.mkForce "dwl";
- 
-       programs.dwl.enable = true;
--
--      # Need to switch to a different GPU driver than the default one (-vga std) so that dwl works on aarch64-linux
--      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+diff --git a/nixos/tests/drawterm.nix b/nixos/tests/drawterm.nix
+index da4ba293990b..ea9d34005c84 100644
+--- a/nixos/tests/drawterm.nix
++++ b/nixos/tests/drawterm.nix
+@@ -27,7 +27,10 @@ let
+           imports = [ ./common/wayland-cage.nix ];
+           services.cage.program = "${pkgs.drawterm-wayland}/bin/drawterm";
+         };
+-      systems = [ "x86_64-linux" ];
++      systems = [
++        "x86_64-linux"
++        "aarch64-linux"
++      ];
      };
+   };
  
-   testScript = ''
