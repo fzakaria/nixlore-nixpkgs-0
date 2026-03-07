@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Acture" <Acture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
-Date: Sat, 07 Mar 2026 08:17:16 +0000
-Message-ID: <452306.rc2899288213@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 10:41:25 +0000
+Message-ID: <452306.rc2899501960@nixpkgs.nixlore.dev>
 In-Reply-To: <452306.rc2858474267@nixpkgs.nixlore.dev>
 References: <452306@nixpkgs.nixlore.dev> <452306.rc2858474267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#discussion_r2899288213
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#discussion_r2899501960
+X-GitHub-Login: Acture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  [[ "$arg" == "-mno-omit-leaf-frame-pointer" ]] || \
 > +                  [[ "$arg" == "-Werror=unguarded-availability" ]]; then
 
-In my opinion, silently dropping flags is not working, and it's difficult to know as a reviewer/maintainer that promised future work will actually happen.
+I agree that silently discarding flags isn’t ideal. The current filtering is meant as a stop‑gap to restore flang usability given the existing technical debt. A more principled approach would be to migrate cc-wrapper to a more generic compiler wrapper where each compiler explicitly declares which hardening flags it supports and which it doesn’t. If you think this approach makes sense, I’m prepared to submit a first PR to redesign the cc-wrapper structure and then a stacked PR adapting flang to it. Please note, however, that such a redesign would touch many parts of the toolchain and likely take considerable time to review and merge.
