@@ -1,21 +1,31 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-01-12 -> 3.7.0-unstable-2026-03-03
-Date: Sat, 07 Mar 2026 09:20:54 +0000
-Message-ID: <496290.c4016073568@nixpkgs.nixlore.dev>
-In-Reply-To: <496290@nixpkgs.nixlore.dev>
-References: <496290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebox: 0.23.1 -> 0.24.0
+Date: Sat, 07 Mar 2026 09:35:48 +0000
+Message-ID: <496527.rc2899405812@nixpkgs.nixlore.dev>
+In-Reply-To: <496527.patch.2d20c8450447@nixpkgs.nixlore.dev>
+References: <496527@nixpkgs.nixlore.dev> <496527.patch.2d20c8450447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496290#issuecomment-4016073568
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496527#discussion_r2899405812
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add this to patches
-```
-fetchpatch {
-  url = "https://github.com/Jojo-Schmitz/MuseScore/commit/bbaa38ba2babb339043f87d50cec3240ca49fe0b.patch";
-  hash = "sha256-TbbrBo4uWCHeAs0Er3eYL+i0JWafI0zhetLpFjN0xg8=";
-}
+> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
+> @@ -102,7 +102,10 @@ buildGoModule {
+>        patrickdag
+>        tebriel
+>      ];
+> -    license = lib.licenses.agpl3Only;
+> +    license = [
+> +      lib.licenses.agpl3Only
+> +      lib.licenses.mit
+> +    ];
+
+```suggestion
+    license = with lib.licenses; [
+      agpl3Only
+      mit
+    ];
 ```
