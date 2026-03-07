@@ -1,48 +1,42 @@
-From: "kjubybot" <kjubybot@users.noreply.github.com>
+From: "kjubybot" <kjubybot@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pihole: 6.1.4 -> 6.4
-Date: Sat, 07 Mar 2026 22:19:47 +0000
-Message-ID: <497718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pihole: 6.1.4 -> 6.4
+Date: Sat, 07 Mar 2026 22:19:48 +0000
+Message-ID: <497718.patch.bc8381ded7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <497718@nixpkgs.nixlore.dev>
+References: <497718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497718/commits/bc8381ded7d450467915d40c6accefe8e67762e9
 X-GitHub-Login: kjubybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pihole core to 6.4
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497718
-base-commit: fb06b2423551fb2d0b0abfe5961d27c0b1db1cfa
+ pkgs/by-name/pi/pihole/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pihole/package.nix b/pkgs/by-name/pi/pihole/package.nix
+index 93b327eae971..a500df987ef0 100644
+--- a/pkgs/by-name/pi/pihole/package.nix
++++ b/pkgs/by-name/pi/pihole/package.nix
+@@ -32,7 +32,7 @@
+ 
+ (resholve.mkDerivation rec {
+   pname = "pihole";
+-  version = "6.1.4";
++  version = "6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "pi-hole";
+@@ -241,9 +241,7 @@
+ 
+   passthru.tests = nixosTests.pihole-ftl;
+ 
+-  passthru = {
+-    inherit stateDir;
+-  };
++  passthru = { inherit stateDir; };
+ }).overrideAttrs
+   (old: {
+     # Resholve can't fix the hardcoded absolute paths, so substitute them before resholving
