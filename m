@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sipvicious: 0.3.4 -> 0.3.5
-Date: Sat, 07 Mar 2026 20:30:11 +0000
-Message-ID: <497686.patch.9670057b93e5@nixpkgs.nixlore.dev>
-In-Reply-To: <497686@nixpkgs.nixlore.dev>
-References: <497686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-openstackclient: enable bash completion
+Date: Sat, 07 Mar 2026 20:34:27 +0000
+Message-ID: <497687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497686/commits/9670057b93e59c3e412afd7f71d115f28c1d80e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497687
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sipvicious/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/si/sipvicious/package.nix b/pkgs/by-name/si/sipvicious/package.nix
-index 6acf8028bff5..0371690eb668 100644
---- a/pkgs/by-name/si/sipvicious/package.nix
-+++ b/pkgs/by-name/si/sipvicious/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "sipvicious";
--  version = "0.3.4";
-+  version = "0.3.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EnableSecurity";
-     repo = "sipvicious";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O8/9Vz/u8BoF1dfGceOJdzPPYLfkdBp2DkwA5WQ3dgo=";
-+    hash = "sha256-jH5/rNGFbiPdSX52UuJCAq5M7Kco7tCAhtcCyZl5wEc=";
-   };
- 
-   build-system = [
+Use installShellFiles input to enable bash completion
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497687
+base-commit: 205ef081d6aa75299eb5732dfd68ef160dfaa360
