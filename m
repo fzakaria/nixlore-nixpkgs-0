@@ -1,56 +1,176 @@
-From: "Denperidge" <cat@denperidge.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filebrowser-quantum: 1.1.0-stable -> 1.2.2-stable
-Date: Sat, 07 Mar 2026 21:20:08 +0000
-Message-ID: <497699.patch.0dd7532c0d81@nixpkgs.nixlore.dev>
-In-Reply-To: <497699@nixpkgs.nixlore.dev>
-References: <497699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.langchain*: fixes
+Date: Sat, 07 Mar 2026 21:23:36 +0000
+Message-ID: <497680.c4017404062@nixpkgs.nixlore.dev>
+In-Reply-To: <497680@nixpkgs.nixlore.dev>
+References: <497680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497699/commits/0dd7532c0d81a9f38afc4efd16935d8d9218f814
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680#issuecomment-4017404062
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filebrowser-quantum/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/filebrowser-quantum/package.nix b/pkgs/by-name/fi/filebrowser-quantum/package.nix
-index df9cef0c6285..ab80d372ed04 100644
---- a/pkgs/by-name/fi/filebrowser-quantum/package.nix
-+++ b/pkgs/by-name/fi/filebrowser-quantum/package.nix
-@@ -6,13 +6,13 @@
- }:
- 
- let
--  version = "1.1.0-stable";
-+  version = "1.2.2-stable";
- 
-   src = fetchFromGitHub {
-     owner = "gtsteffaniak";
-     repo = "filebrowser";
-     tag = "v${version}";
--    hash = "sha256-S3MtqIqmFYDY053HX8yYGxHc6ev0Y8eXbe24TL8PtYQ=";
-+    hash = "sha256-MWFBoVr5WRfLhDUGEGS6ntb3v23HcOcm91x3fGriM2A=";
-   };
- 
-   frontend = buildNpmPackage {
-@@ -20,7 +20,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}/frontend";
--    npmDepsHash = "sha256-pJR5m1XrqeHwOADWMnFDtHivaKCBqqdG2O6fWql7ugA=";
-+    npmDepsHash = "sha256-brW5YR/DNBOCPBDMEjSzyk+YTbrP5ppdQ0US/DLbyIs=";
- 
-     buildPhase = ''
-       runHook preBuild
-@@ -47,7 +47,7 @@ buildGoModule {
- 
-   sourceRoot = "${src.name}/backend";
- 
--  vendorHash = "sha256-t4cREfkj+z+EvgXjzqYc8xs0jhTMUZMjcHxkkuuLpZs=";
-+  vendorHash = "sha256-pU5qtWvhLbMdxzXK6uKxEkvbZdb2oa4ZHKaCPm0bIwU=";
- 
-   preBuild = ''
-     mkdir -p http/embed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497680`
+Commit: `dfe5acbfb7c94494f8b191afefd3a0215bf696fd`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 150 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-google-genai.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-perplexity.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.great-tables
+- python314Packages.great-tables.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-aws
+- python314Packages.langchain-aws.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-core
+- python314Packages.langchain-core.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-fireworks
+- python314Packages.langchain-fireworks.dist
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-google-genai.dist
+- python314Packages.langchain-groq
+- python314Packages.langchain-groq.dist
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-huggingface.dist
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mistralai.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langchain-ollama
+- python314Packages.langchain-ollama.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-perplexity
+- python314Packages.langchain-perplexity.dist
+- python314Packages.langchain-tests
+- python314Packages.langchain-tests.dist
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-text-splitters.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-postgres.dist
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-checkpoint-sqlite.dist
+- python314Packages.langgraph-checkpoint.dist
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-prebuilt.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+- python314Packages.shiny
+- python314Packages.shiny.dist
