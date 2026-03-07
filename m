@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "onatustun" <onatustun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: 13.1.8 -> 13.2.1
-Date: Sat, 07 Mar 2026 17:21:33 +0000
-Message-ID: <497367.merged.1772904093@nixpkgs.nixlore.dev>
-In-Reply-To: <497367@nixpkgs.nixlore.dev>
-References: <497367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprmon: 0.0.12 -> 0.0.13
+Date: Sat, 07 Mar 2026 17:25:44 +0000
+Message-ID: <497217.c4016975406@nixpkgs.nixlore.dev>
+In-Reply-To: <497217@nixpkgs.nixlore.dev>
+References: <497217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497367
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497217#issuecomment-4016975406
+X-GitHub-Login: onatustun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84b09c1d3f1f721927f40994ddd11d583d3c3ecc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497217`
+Commit: `aef562aa709a2790971f9563bff2491ea374d731`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprmon
