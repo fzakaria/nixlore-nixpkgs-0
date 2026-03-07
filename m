@@ -1,88 +1,59 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appflowy: 0.10.6 -> 0.11.4
-Date: Sat, 07 Mar 2026 17:24:19 +0000
-Message-ID: <497646.patch.1f318f843fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <497646@nixpkgs.nixlore.dev>
-References: <497646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokapi: 2.1.0 -> 2.2.3
+Date: Sat, 07 Mar 2026 17:25:08 +0000
+Message-ID: <497563.c4016974094@nixpkgs.nixlore.dev>
+In-Reply-To: <497563@nixpkgs.nixlore.dev>
+References: <497563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497646/commits/1f318f843fa00556fdd05e2b8f0cfb2c676e7e37
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497563#issuecomment-4016974094
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AppFlowy-IO/appflowy/compare/0.10.6...0.11.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/AppFlowy-IO/appflowy/releases/tag/0.11.4
-Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497563`
+Commit: [`9a1d62eea1f4aaa9bf7500bbe1f5811e9da4a0b8`](https://github.com/NixOS/nixpkgs/commit/9a1d62eea1f4aaa9bf7500bbe1f5811e9da4a0b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a1d62eea1f4aaa9bf7500bbe1f5811e9da4a0b8..pull/497563/head))
+Merge: [`6a1a35921e48f05161bb106a80253598d32b8188`](https://github.com/NixOS/nixpkgs/commit/6a1a35921e48f05161bb106a80253598d32b8188)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/22803588654
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-497563-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/m1in8j3xzddm6n6l8q1klalizf1jmmlc-gokapi-2.2.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-497563-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/r8b9dm873jpsd7vcr3jxar525a0yymv6-gokapi-2.2.3
+```
 ---
- pkgs/by-name/ap/appflowy/package.nix | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ap/appflowy/package.nix b/pkgs/by-name/ap/appflowy/package.nix
-index 5b4e4edff427..551fa76b10a3 100644
---- a/pkgs/by-name/ap/appflowy/package.nix
-+++ b/pkgs/by-name/ap/appflowy/package.nix
-@@ -11,6 +11,15 @@
-   keybinder3,
-   libnotify,
-   gst_all_1,
-+  libva,
-+  libvdpau,
-+  lcms2,
-+  libarchive,
-+  alsa-lib,
-+  libpulseaudio,
-+  libgbm,
-+  libxscrnsaver,
-+  libxv,
- }:
- 
- let
-@@ -18,11 +27,11 @@ let
-     rec {
-       x86_64-linux = {
-         urlSuffix = "linux-x86_64.tar.gz";
--        hash = "sha256-87mauW50ccOaPyK04O4I7+0bsvxVrdFxhi/Muc53wDY=";
-+        hash = "sha256-A2XPADCc63OqskfPpkMwL8jCp9k7QsPyN2/FL+eCpfI=";
-       };
-       x86_64-darwin = {
-         urlSuffix = "macos-universal.zip";
--        hash = "sha256-a1WhOQ8NU3/aGAdaw8o3y7ckRdBsNgLZZ2nOrMsQdOA=";
-+        hash = "sha256-YanQYRaGCqq5bOLeSFqUYbq0EtVun80gxGdFJtyZdoI=";
-       };
-       aarch64-darwin = x86_64-darwin;
-     }
-@@ -31,7 +40,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "appflowy";
--  version = "0.10.6";
-+  version = "0.11.4";
- 
-   src = fetchzip {
-     url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${finalAttrs.version}/AppFlowy-${finalAttrs.version}-${dist.urlSuffix}";
-@@ -45,12 +54,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
- 
--  buildInputs = [
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-     gtk3
-     keybinder3
-     libnotify
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-+    libva
-+    libvdpau
-+    lcms2
-+    libarchive
-+    alsa-lib
-+    libpulseaudio
-+    libgbm
-+    libxscrnsaver
-+    libxv
-   ];
- 
-   dontBuild = true;
+  :white_check_mark: 1 package built:
+
+- gokapi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gokapi
