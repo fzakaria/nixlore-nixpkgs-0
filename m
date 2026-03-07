@@ -1,56 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-desktop: 2026.1.0 -> 2026.2.1
-Date: Sat, 07 Mar 2026 11:00:45 +0000
-Message-ID: <497517.patch.12943392f644@nixpkgs.nixlore.dev>
-In-Reply-To: <497517@nixpkgs.nixlore.dev>
-References: <497517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvibrant: 1.1.0 -> 1.2.0
+Date: Sat, 07 Mar 2026 11:04:22 +0000
+Message-ID: <497420.r3908588122@nixpkgs.nixlore.dev>
+In-Reply-To: <497420@nixpkgs.nixlore.dev>
+References: <497420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497517/commits/12943392f64492919fc16889f8a43bbb9b70b0f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497420#pullrequestreview-3908588122
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index a9d5f4038ea4..48822d2e1e24 100644
---- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -33,13 +33,13 @@ let
- in
- buildNpmPackage' rec {
-   pname = "bitwarden-desktop";
--  version = "2026.1.0";
-+  version = "2026.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "desktop-v${version}";
--    hash = "sha256-Z6YMAzn1J5n27qqx3PsaMmD9uIK7FTEl1/tEzePD+6Y=";
-+    hash = "sha256-BiL9ugimdDKIzIoehGqdBfJkTOjbOMl8XV+0g/aGS/k=";
-   };
- 
-   patches = [
-@@ -84,7 +84,7 @@ buildNpmPackage' rec {
-     "--ignore-scripts"
-   ];
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-/S0itw2m2k7GiiwBEzeqFQ8oUYD4yIO4knTTn37qkfA=";
-+  npmDepsHash = "sha256-S34Lxr9dH9wjBmpDYA530z2/HiY4D4b/3rswWDqsrFU=";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit
-@@ -94,7 +94,7 @@ buildNpmPackage' rec {
-       cargoRoot
-       patches
-       ;
--    hash = "sha256-Q1FWH46EcITEwLquv52lnLnhbetD8bpTUl3agFZQ0Es=";
-+    hash = "sha256-qK7cwrTzGKgHdaxaGcpR6bKJP/Tai2F+KFLu/PI6qqA=";
-   };
-   cargoRoot = "apps/desktop/desktop_native";
- 
+there's some breaking changes with the latest driver update so the built binary won't work on systems running drivers pre-v595.
+
+i think the way forward is to build multiple binaries and have the main program be a wrapper which picks the right one (upstream includes a python script for this).
