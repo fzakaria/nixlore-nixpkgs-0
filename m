@@ -1,32 +1,32 @@
-From: "superherointj" <sergiomarcelo@ya.ru>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] maintainers/github-teams/k3s: add superherointj as maintainer
+Subject: [PATCH 1/5] linux_testing: 6.19-rc8 -> 7.0-rc2
 Date: Sat, 07 Mar 2026 18:08:48 +0000
-Message-ID: <497656.patch.41559d674dd7@nixpkgs.nixlore.dev>
-In-Reply-To: <497656@nixpkgs.nixlore.dev>
-References: <497656@nixpkgs.nixlore.dev>
+Message-ID: <497657.patch.2262713c9b90@nixpkgs.nixlore.dev>
+In-Reply-To: <497657@nixpkgs.nixlore.dev>
+References: <497657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497656/commits/41559d674dd77eb43ff561dccd8fb8b81a529067
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497657/commits/2262713c9b90985749490f6e7c8eea5fcd11ccc9
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/github-teams.json | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index d6fadbefea60..32d107c1594a 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -486,7 +486,8 @@
-       "frederictobiasc": 26125115,
-       "heywoodlh": 18178614,
-       "maevii": 41077433,
--      "rorosen": 76747196
-+      "rorosen": 76747196,
-+      "superherointj": 5861043
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 51c85bacf3f6..bfbc16d95176 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.19-rc8",
+-        "hash": "sha256:1vwlhsk3cry48p9v2kqqxkmrsw2sjgspfylv3c7r5430yk7fhyg1",
++        "version": "7.0-rc2",
++        "hash": "sha256:11zw5rck5hg1w8jjjgc8hjmswzdv4k1wqnkg4zmzxg0ds447cd0b",
+         "lts": false
      },
-     "name": "k3s"
-   },
+     "6.1": {
