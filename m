@@ -1,36 +1,16 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.15.1 -> 0.16.0
-Date: Sat, 07 Mar 2026 23:16:27 +0000
-Message-ID: <490175.r3910061567@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 23:17:19 +0000
+Message-ID: <490175.c4017618689@nixpkgs.nixlore.dev>
 In-Reply-To: <490175@nixpkgs.nixlore.dev>
 References: <490175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490175#pullrequestreview-3910061567
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490175#issuecomment-4017618689
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490175`
-Commit: `bb7fe43c1074c41c37ad1fd448d99441f2a824a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- vllm (python313Packages.vllm)
-- vllm.dist (python313Packages.vllm.dist)
-
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+ROCm version is hitting `:1:hip_fatbin.cpp           :689 : 153000054572 us: [pid:99164 tid: 0x7f39ac353780] No compatible code objects found for: gfx90a:sramecc+:xnack-, value of
+  HIP_FORCE_SPIRV_CODEOBJECT: 0` at runtime on Instinct MI210, still root causing.
