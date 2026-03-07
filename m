@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.2.17 -> 1.2.20
-Date: Sat, 07 Mar 2026 21:03:59 +0000
-Message-ID: <497515.merged.1772917439@nixpkgs.nixlore.dev>
-In-Reply-To: <497515@nixpkgs.nixlore.dev>
-References: <497515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] performous: fix build
+Date: Sat, 07 Mar 2026 21:09:17 +0000
+Message-ID: <497150.merged.1772917757@nixpkgs.nixlore.dev>
+In-Reply-To: <497150@nixpkgs.nixlore.dev>
+References: <497150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497515
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497150
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a53c52408bd5832f3b4fe54f493888906dbf6504.
+Merged into master as bc51cb8aa8ba59724592040935bd8bb35ea5b487.
