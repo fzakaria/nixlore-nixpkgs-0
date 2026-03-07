@@ -1,15 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hap-py: compile with latest nixpkgs
-Date: Sat, 07 Mar 2026 10:11:48 +0000
-Message-ID: <497380.merged.1772878308@nixpkgs.nixlore.dev>
-In-Reply-To: <497380@nixpkgs.nixlore.dev>
-References: <497380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uefi-firmware-parser: make available as python package, python3Packages.uefi-firmware-parser: 1.12 -> 1.13
+Date: Sat, 07 Mar 2026 10:15:25 +0000
+Message-ID: <497508.c4016173085@nixpkgs.nixlore.dev>
+In-Reply-To: <497508@nixpkgs.nixlore.dev>
+References: <497508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497380
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497508#issuecomment-4016173085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd4479d3bbbca433c4a8d7b5f4c56fd2f0399d5c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497508`
+Commit: `6e32bab2755c0b20dbbd6824c756ec0413d58bc3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- binwalk
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- uefi-firmware-parser (python313Packages.uefi-firmware-parser)
+- uefi-firmware-parser.dist (python313Packages.uefi-firmware-parser.dist)
+- python314Packages.uefi-firmware-parser
+- python314Packages.uefi-firmware-parser.dist
