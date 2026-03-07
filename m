@@ -1,53 +1,47 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.langchain-xai: 1.2.1 -> 1.2.2
-Date: Sat, 07 Mar 2026 20:00:26 +0000
-Message-ID: <497680.patch.b9d27eb846b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.langchain-text-splitters: build fixes
+Date: Sat, 07 Mar 2026 20:00:27 +0000
+Message-ID: <497680.patch.dfe5acbfb7c9@nixpkgs.nixlore.dev>
 In-Reply-To: <497680@nixpkgs.nixlore.dev>
 References: <497680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680/commits/b9d27eb846b2e90a64824ca9382bcb2657114056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680/commits/dfe5acbfb7c94494f8b191afefd3a0215bf696fd
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-xai/default.nix  | 20 +++++++------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ .../langchain-text-splitters/default.nix         | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-xai/default.nix b/pkgs/development/python-modules/langchain-xai/default.nix
-index 2fd340bbc476..ab01b237473e 100644
---- a/pkgs/development/python-modules/langchain-xai/default.nix
-+++ b/pkgs/development/python-modules/langchain-xai/default.nix
-@@ -23,19 +23,19 @@
+diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+index 6e51732c08ad..437270e4ba75 100644
+--- a/pkgs/development/python-modules/langchain-text-splitters/default.nix
++++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+@@ -19,7 +19,7 @@
    gitUpdater,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "langchain-xai";
--  version = "1.2.1";
-+  version = "1.2.2";
+   pname = "langchain-text-splitters";
+   version = "1.1.1";
    pyproject = true;
- 
+@@ -27,20 +27,14 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
--    tag = "langchain-xai==${version}";
--    hash = "sha256-Eryr68TQDN37AwJVEm1jJvwqcxMjl2KO42dy7doJCrA=";
-+    tag = "langchain-xai==${finalAttrs.version}";
-+    hash = "sha256-RUklm627HiwMcpKkm+0uWZgHp4iDtSsmEpLb9MxumqI=";
+-    tag = "langchain-text-splitters==${version}";
++    tag = "langchain-text-splitters==${finalAttrs.version}";
+     hash = "sha256-I5eMc/E7sCxEQG8+jw3E/M4uB7adKU5IMHRsS6pacsA=";
    };
  
--  sourceRoot = "${src.name}/libs/partners/xai";
-+  sourceRoot = "${finalAttrs.src.name}/libs/partners/xai";
+-  sourceRoot = "${src.name}/libs/text-splitters";
++  sourceRoot = "${finalAttrs.src.name}/libs/text-splitters";
  
    build-system = [ hatchling ];
- 
-@@ -46,12 +46,6 @@ buildPythonPackage rec {
-     requests
-   ];
  
 -  pythonRelaxDeps = [
 -    # Each component release requests the exact latest core.
@@ -55,20 +49,20 @@ index 2fd340bbc476..ab01b237473e 100644
 -    "langchain-core"
 -  ];
 -
-   nativeCheckInputs = [
-     langchain-tests
-     pytest-asyncio
-@@ -78,7 +72,7 @@ buildPythonPackage rec {
+   dependencies = [ langchain-core ];
+ 
+   pythonImportsCheck = [ "langchain_text_splitters" ];
+@@ -63,7 +57,7 @@ buildPythonPackage rec {
    };
  
    meta = {
--    changelog = "https://github.com/langchain-ai/langchain-xai/releases/tag/${src.tag}";
-+    changelog = "https://github.com/langchain-ai/langchain-xai/releases/tag/${finalAttrs.src.tag}";
-     description = "Build LangChain applications with X AI";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/xai";
+-    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
+     description = "LangChain utilities for splitting into chunks a wide variety of text documents";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/text-splitters";
      license = lib.licenses.mit;
-@@ -86,4 +80,4 @@ buildPythonPackage rec {
-       lib.maintainers.sarahec
+@@ -72,4 +66,4 @@ buildPythonPackage rec {
+       sarahec
      ];
    };
 -}
