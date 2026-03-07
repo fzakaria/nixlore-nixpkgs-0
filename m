@@ -1,31 +1,25 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebox: 0.23.1 -> 0.24.0
-Date: Sat, 07 Mar 2026 09:35:48 +0000
-Message-ID: <496527.rc2899405812@nixpkgs.nixlore.dev>
-In-Reply-To: <496527.patch.2d20c8450447@nixpkgs.nixlore.dev>
-References: <496527@nixpkgs.nixlore.dev> <496527.patch.2d20c8450447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonearm: 1.2.0 -> 1.4.0
+Date: Sat, 07 Mar 2026 09:48:24 +0000
+Message-ID: <496523.rc2899430010@nixpkgs.nixlore.dev>
+In-Reply-To: <496523.patch.17c16e53af43@nixpkgs.nixlore.dev>
+References: <496523@nixpkgs.nixlore.dev> <496523.patch.17c16e53af43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496527#discussion_r2899405812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496523#discussion_r2899430010
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-> @@ -102,7 +102,10 @@ buildGoModule {
->        patrickdag
->        tebriel
+> diff --git a/pkgs/by-name/to/tonearm/package.nix b/pkgs/by-name/to/tonearm/package.nix
+> @@ -38,17 +39,17 @@ let
 >      ];
-> -    license = lib.licenses.agpl3Only;
-> +    license = [
-> +      lib.licenses.agpl3Only
-> +      lib.licenses.mit
-> +    ];
+>    };
+>  in
+> -buildGoModule (finalAttrs: {
+> +buildGoModule.override { go = go_1_26; } (finalAttrs: {
 
 ```suggestion
-    license = with lib.licenses; [
-      agpl3Only
-      mit
-    ];
+buildGo126Module (finalAttrs: {
 ```
