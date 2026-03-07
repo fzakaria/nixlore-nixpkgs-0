@@ -1,15 +1,21 @@
-From: "masrlinu" <masrlinu@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cryptomator: Leaking of cleartext paths into log file in non-debug mode
-Date: Sat, 07 Mar 2026 16:03:52 +0000
-Message-ID: <497607.c4016786161@nixpkgs.nixlore.dev>
-In-Reply-To: <497607@nixpkgs.nixlore.dev>
-References: <497607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hipblaslt.src: compress yaml in postFetch to meet output limit
+Date: Sat, 07 Mar 2026 16:07:38 +0000
+Message-ID: <497589.r3909013790@nixpkgs.nixlore.dev>
+In-Reply-To: <497589@nixpkgs.nixlore.dev>
+References: <497589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497607#issuecomment-4016786161
-X-GitHub-Login: masrlinu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497589#pullrequestreview-3909013790
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this issue will be resolved automatically once version 1.19.0 is released as a stable version (i.e., no longer a pre-release), correct?
+Approved.
+
+LGTM. I think we should merge it ASAP since this issue looks like a channel blocker: Firefox indirectly depends on this for some reason.
+
+Also, huge thanks to you @LunNova for keeping ROCm working in Nixpkgs!
+
+Reviewed-by: azahi <azahi@users.noreply.github.com>
