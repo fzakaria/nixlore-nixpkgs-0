@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iso4217: 1.15 -> 1.16
-Date: Sat, 07 Mar 2026 23:54:23 +0000
-Message-ID: <497733.patch.5f8d193920be@nixpkgs.nixlore.dev>
-In-Reply-To: <497733@nixpkgs.nixlore.dev>
-References: <497733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deepwave: fix build
+Date: Sat, 07 Mar 2026 23:57:05 +0000
+Message-ID: <497734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497733/commits/5f8d193920be1fa53cb955d1f00756d648a50787
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497734
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iso4217/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream changed its approach to building the package considerably, which wasn't accounted for in nixpkgs.
 
-diff --git a/pkgs/development/python-modules/iso4217/default.nix b/pkgs/development/python-modules/iso4217/default.nix
-index 53405cb97fb8..cebace0bf539 100644
---- a/pkgs/development/python-modules/iso4217/default.nix
-+++ b/pkgs/development/python-modules/iso4217/default.nix
-@@ -16,14 +16,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "iso4217";
--  version = "1.15";
-+  version = "1.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dahlia";
-     repo = "iso4217";
-     tag = version;
--    hash = "sha256-YhYCCGMj5q+QeXWElysONbFkCVkcQeOPy/Tk4+fyNLk=";
-+    hash = "sha256-C7TwGlbTwpcJ0rE7notWzZHthWzXKMPbHq00zMhfHeA=";
-   };
- 
-   build-system = [ setuptools ];
+Hydra: https://hydra.nixos.org/build/323002039/nixlog/2
+Tracking: #475732
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `python3{13,14}Packages.deepwave`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497734
+base-commit: 0e6cdd5be64608ef630c2e41f8d51d484468492f
