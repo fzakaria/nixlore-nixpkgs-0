@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.castor: 1.2.0 -> 1.3.0
-Date: Sat, 07 Mar 2026 08:17:33 +0000
-Message-ID: <497482.patch.52186e6c48c4@nixpkgs.nixlore.dev>
-In-Reply-To: <497482@nixpkgs.nixlore.dev>
-References: <497482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] llvmPackages_git: 23.0.0-unstable-2026-02-23 -> 23.0.0-unstable-2026-03-02
+Date: Sat, 07 Mar 2026 08:17:57 +0000
+Message-ID: <497483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497482/commits/52186e6c48c4e45b582052a1cfb9826035eca05f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/castor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #495686.
 
-diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-index 663988548b5a..f3c33e6c3b9c 100644
---- a/pkgs/development/php-packages/castor/default.nix
-+++ b/pkgs/development/php-packages/castor/default.nix
-@@ -9,16 +9,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "castor";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolicode";
-     repo = "castor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yTfSRB+Kr244lX4uIttCJltunGe3C67Ti8EUkZQsOIA=";
-+    hash = "sha256-C/Pdw4bGJmt94wPCKFAAPq4w9Gh5eEjOLoqZG5PDQT8=";
-   };
- 
--  vendorHash = "sha256-OkW7I8nowjqd3bmvQwnqog6V73T9C+F763/QNcCXZNM=";
-+  vendorHash = "sha256-QEaz11lWQVnQi5AoouFCQsDomRFVAg0v5xx/4TwVoXA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497483
+base-commit: 9afa931f562141880939246633cedb921b3faad7
