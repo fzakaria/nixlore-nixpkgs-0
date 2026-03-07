@@ -1,36 +1,28 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 23.0.0-unstable-2026-02-23 -> 23.0.0-unstable-2026-03-02
-Date: Sat, 07 Mar 2026 08:17:58 +0000
-Message-ID: <497483.patch.416148b76504@nixpkgs.nixlore.dev>
-In-Reply-To: <497483@nixpkgs.nixlore.dev>
-References: <497483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: 0.13.8 -> 0.13.9
+Date: Sat, 07 Mar 2026 08:20:40 +0000
+Message-ID: <497455.c4015941835@nixpkgs.nixlore.dev>
+In-Reply-To: <497455@nixpkgs.nixlore.dev>
+References: <497455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497483/commits/416148b765049b26e88773e13e2a746ce76463b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497455#issuecomment-4015941835
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2aacfefd8e4ab30d81a2214c84122011db815e4)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index cab990f63433..fcc631e70e23 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -27,9 +27,9 @@ let
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.7".officialRelease.sha256 = "sha256-SaRJ7+iZMhhBdcUDuJpMAY4REQVhrvYMqI2aq3Kz08o=";
-     "23.0.0-git".gitRelease = {
--      rev = "610b40706ff74d2e7785937ed03baa364652dc61";
--      rev-version = "23.0.0-unstable-2026-02-23";
--      sha256 = "sha256-0ap9AFwouOuhVqeRzLaS7mYkBBCGFIakNbgv/VVrRns=";
-+      rev = "0704b68a027a84863bbdc654df1e2989b4de3ab7";
-+      rev-version = "23.0.0-unstable-2026-03-02";
-+      sha256 = "sha256-kOA9DNn3v/LOwrY/cMag3FLeRGdVBnZQoYtw4EwocoU=";
-     };
-   }
-   // llvmVersions;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
