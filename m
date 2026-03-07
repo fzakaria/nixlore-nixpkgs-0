@@ -1,15 +1,19 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.17.6 -> 0.17.7
-Date: Sat, 07 Mar 2026 09:27:49 +0000
-Message-ID: <497501.closed.1772875669@nixpkgs.nixlore.dev>
-In-Reply-To: <497501@nixpkgs.nixlore.dev>
-References: <497501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cljfmt: 0.16.0 -> 0.16.1
+Date: Sat, 07 Mar 2026 09:30:53 +0000
+Message-ID: <497494.r3908323570@nixpkgs.nixlore.dev>
+In-Reply-To: <497494@nixpkgs.nixlore.dev>
+References: <497494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497501
-X-GitHub-Login: kimat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497494#pullrequestreview-3908323570
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: sg-qwt <sg-qwt@users.noreply.github.com>
