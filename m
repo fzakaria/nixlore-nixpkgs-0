@@ -1,99 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.llama-*: updates
-Date: Sat, 07 Mar 2026 13:40:00 +0000
-Message-ID: <497553.c4016542823@nixpkgs.nixlore.dev>
-In-Reply-To: <497553@nixpkgs.nixlore.dev>
-References: <497553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.18.13 -> 6.19.6
+Date: Sat, 07 Mar 2026 13:40:17 +0000
+Message-ID: <497509.c4016543183@nixpkgs.nixlore.dev>
+In-Reply-To: <497509@nixpkgs.nixlore.dev>
+References: <497509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497553#issuecomment-4016542823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497509#issuecomment-4016543183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497553`
-Commit: `0f46c41f2569b267c91eca86cca28f875d1641de`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 73 packages built:
-
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- newelle
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index-workflows
-- python313Packages.llama-index-workflows.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
-- python314Packages.llama-index-workflows
-- python314Packages.llama-index-workflows.dist
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-497509-to-release-25.11 origin/release-25.11
+cd .worktree/backport-497509-to-release-25.11
+git switch --create backport-497509-to-release-25.11
+git cherry-pick -x e2737ee03aac0b70ac5c9e24e89132d6946571de
+```
