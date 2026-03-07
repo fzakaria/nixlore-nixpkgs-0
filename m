@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.20.0 -> 20.20.1
-Date: Sat, 07 Mar 2026 05:48:22 +0000
-Message-ID: <497390.c4015660424@nixpkgs.nixlore.dev>
-In-Reply-To: <497390@nixpkgs.nixlore.dev>
-References: <497390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equibop: use electron 40
+Date: Sat, 07 Mar 2026 05:49:01 +0000
+Message-ID: <497140.c4015661342@nixpkgs.nixlore.dev>
+In-Reply-To: <497140@nixpkgs.nixlore.dev>
+References: <497140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497390#issuecomment-4015660424
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497140#issuecomment-4015661342
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-497390-to-release-25.11 origin/release-25.11
-cd .worktree/backport-497390-to-release-25.11
-git switch --create backport-497390-to-release-25.11
-git cherry-pick -x 0fb0f024eecd0aa2c1bf962295c5fa119bb70035
-```
+We don't think it is worthwhile to pin electron to fix an issue for one specific compositor. I suggest overriding the drv locally in your nixos configuration.
