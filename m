@@ -1,78 +1,54 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-openstackclient: enable bash completion
-Date: Sat, 07 Mar 2026 20:48:58 +0000
-Message-ID: <497687.c4017319304@nixpkgs.nixlore.dev>
-In-Reply-To: <497687@nixpkgs.nixlore.dev>
-References: <497687@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.openusd:_25.05.01_=E2=86=92_26.03?=
+Date: Sat, 07 Mar 2026 20:49:56 +0000
+Message-ID: <497691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497687#issuecomment-4017319304
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497691
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Remove upstreamed embree patch
+- Remove removed distutils dependency
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+--------- Report for 'x86_64-linux' ---------
+     12 packages built:
+     blender blendfarm exhibit f3d f3d.man openusd python313Packages.f3d python313Packages.f3d.man python313Packages.openusd python314Packages.f3d
+     python314Packages.f3d.man python314Packages.openusd
 
-Command: `nixpkgs-review pr 497687`
-Commit: `cb8f9bcd3c2ae74147a33f36a12d73cc7cfd9fd5`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python314Packages.python-troveclient
-- python314Packages.python-troveclient.dist
-
-  :white_check_mark: 21 packages built:
-
-- heatclient (python313Packages.python-heatclient)
-- heatclient.dist (python313Packages.python-heatclient.dist)
-- magnumclient (python313Packages.python-magnumclient)
-- magnumclient.dist (python313Packages.python-magnumclient.dist)
-- neutronclient (python313Packages.python-neutronclient)
-- neutronclient.dist (python313Packages.python-neutronclient.dist)
-- nixpkgs-manual
-- openstackclient (python313Packages.python-openstackclient)
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist (python313Packages.python-openstackclient.dist)
-- troveclient (python313Packages.python-troveclient)
-- troveclient.dist (python313Packages.python-troveclient.dist)
-- python314Packages.python-heatclient
-- python314Packages.python-heatclient.dist
-- python314Packages.python-magnumclient
-- python314Packages.python-magnumclient.dist
-- python314Packages.python-neutronclient
-- python314Packages.python-neutronclient.dist
-- python314Packages.python-openstackclient
-- python314Packages.python-openstackclient.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python314Packages.python-troveclient
-<pre> - Worker 4 (17 tests) =&gt; 0:00:00.347002
- - Worker 5 (17 tests) =&gt; 0:00:00.305288
- - Worker 6 (17 tests) =&gt; 0:00:00.291697
- - Worker 7 (17 tests) =&gt; 0:00:00.317641
- - Worker 8 (17 tests) =&gt; 0:00:00.279970
- - Worker 9 (17 tests) =&gt; 0:00:00.323188
- - Worker 10 (17 tests) =&gt; 0:00:00.292411
- - Worker 11 (17 tests) =&gt; 0:00:00.272293
- - Worker 12 (17 tests) =&gt; 0:00:00.289189
- - Worker 13 (17 tests) =&gt; 0:00:00.297320
- - Worker 14 (16 tests) =&gt; 0:00:00.233841
- - Worker 15 (16 tests) =&gt; 0:00:00.238245
- - Worker 16 (16 tests) =&gt; 0:00:00.261083
- - Worker 17 (16 tests) =&gt; 0:00:00.242989
- - Worker 18 (16 tests) =&gt; 0:00:00.303185
- - Worker 19 (16 tests) =&gt; 0:00:00.255102
- - Worker 20 (16 tests) =&gt; 0:00:00.147397
- - Worker 21 (16 tests) =&gt; 0:00:00.247675
- - Worker 22 (16 tests) =&gt; 0:00:00.233460
- - Worker 23 (16 tests) =&gt; 0:00:00.279507</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/497691
+base-commit: 8fe97e4a934eb9f62cd7673be061d2e7ddb14387
