@@ -1,38 +1,47 @@
-From: "Alex James" <git@alextjam.es>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbuffer: enable on Darwin
-Date: Sat, 07 Mar 2026 03:54:06 +0000
-Message-ID: <497438.patch.27025cfb7c26@nixpkgs.nixlore.dev>
-In-Reply-To: <497438@nixpkgs.nixlore.dev>
-References: <497438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] annotator: 2.0.0 -> 2.0.2
+Date: Sat, 07 Mar 2026 04:02:36 +0000
+Message-ID: <497439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497438/commits/27025cfb7c268413a8f6fea5a90bb40359d1a0bd
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497439
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds on Darwin without any changes.
----
- pkgs/by-name/mb/mbuffer/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mb/mbuffer/package.nix b/pkgs/by-name/mb/mbuffer/package.nix
-index e50da5de9adb..274fb3d667e1 100644
---- a/pkgs/by-name/mb/mbuffer/package.nix
-+++ b/pkgs/by-name/mb/mbuffer/package.nix
-@@ -32,11 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
-   strictDeps = true;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Tool for buffering data streams with a large set of unique features";
-     homepage = "https://www.maier-komor.de/mbuffer.html";
-     license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.linux; # Maybe other non-darwin Unix
-+    platforms = lib.platforms.unix;
-     mainProgram = "mbuffer";
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497439
+base-commit: dd2fd7126724f04ab4796304106d47fe15113360
