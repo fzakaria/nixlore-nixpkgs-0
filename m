@@ -1,15 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SVGO: DoS through entity expansion in DOCTYPE (Billion Laughs)
-Date: Sat, 07 Mar 2026 18:59:40 +0000
-Message-ID: <497579.closed.1772909980@nixpkgs.nixlore.dev>
-In-Reply-To: <497579@nixpkgs.nixlore.dev>
-References: <497579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] svgo: 4.0.0 -> 4.0.1
+Date: Sat, 07 Mar 2026 19:00:10 +0000
+Message-ID: <497672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497579
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497672
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-25.11`, triggered by a label in #497580.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497672
+base-commit: 72d811454c106021f8475437057643e3e3f70bf1
