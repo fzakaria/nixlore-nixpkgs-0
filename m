@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxhash: rename from xxHash
-Date: Sat, 07 Mar 2026 11:33:11 +0000
-Message-ID: <489737.merged.1772883191@nixpkgs.nixlore.dev>
-In-Reply-To: <489737@nixpkgs.nixlore.dev>
-References: <489737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.datagrip: 2025.3.4 -> 2025.3.5
+Date: Sat, 07 Mar 2026 13:28:54 +0000
+Message-ID: <489608.merged.1772890134@nixpkgs.nixlore.dev>
+In-Reply-To: <489608@nixpkgs.nixlore.dev>
+References: <489608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489737
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489608
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3626ecbc14469935aeede19439617292016a7ba8.
+Merged into master as e25f72e033800ad02502171b2a93bc9067125ce2.
