@@ -1,22 +1,24 @@
 From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskell.packages.ghc914.haskell-debugger: fix compilation
-Date: Sat, 07 Mar 2026 14:54:36 +0000
-Message-ID: <496489.rc2899849433@nixpkgs.nixlore.dev>
-In-Reply-To: <496489.rc2899543816@nixpkgs.nixlore.dev>
-References: <496489@nixpkgs.nixlore.dev> <496489.rc2899543816@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 14:54:38 +0000
+Message-ID: <496489.rc2899849456@nixpkgs.nixlore.dev>
+In-Reply-To: <496489.rc2899543355@nixpkgs.nixlore.dev>
+References: <496489@nixpkgs.nixlore.dev> <496489.rc2899543355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496489#discussion_r2899849433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496489#discussion_r2899849456
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1966,6 +1966,9 @@ builtins.intersectAttrs super {
->      broken = false;
->    }) super.cabal-install;
->  
-> +  # lots of errors
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+> @@ -121,6 +126,20 @@ with haskellLib;
+>    # https://github.com/sjakobi/newtype-generics/pull/28/files
+>    newtype-generics = warnAfterVersion "0.6.2" (doJailbreak super.newtype-generics);
+> 
+> +  # haskell-debugger only works with ghc 9.14+
+> +  haskell-debugger-view = unmarkBroken super.haskell-debugger-view;
+> +  haskell-debugger = doJailbreak super.haskell-debugger; # hie-bios < 0.18, random >=1.3.1
 
-Still looking into it (see https://github.com/NixOS/nixpkgs/pull/496626/)
+Probably. I'm thinking we might also want a top-level entry. Should we go as far as adding to `mergeable` ?
