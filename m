@@ -1,26 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Elec3137" <Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/foot: add option xdg.serverAutostart, don't hardcode package
-Date: Sat, 07 Mar 2026 15:50:35 +0000
-Message-ID: <493708.rc2899922697@nixpkgs.nixlore.dev>
-In-Reply-To: <493708.rc2899890340@nixpkgs.nixlore.dev>
-References: <493708@nixpkgs.nixlore.dev> <493708.rc2899890340@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 15:52:47 +0000
+Message-ID: <493708.rc2899925209@nixpkgs.nixlore.dev>
+In-Reply-To: <493708.rc2879894959@nixpkgs.nixlore.dev>
+References: <493708@nixpkgs.nixlore.dev> <493708.rc2879894959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493708#discussion_r2899922697
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493708#discussion_r2899925209
+X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/programs/foot/default.nix b/nixos/modules/programs/foot/default.nix
-> @@ -48,6 +48,17 @@ in
->        };
+> @@ -83,9 +83,12 @@ in
+>          lib.mkIf cfg.serverAutostart "${cfg.package}/share/applications/foot-server.desktop";
 >      };
 >  
-> +    xdg = {
-> +      serverAutostart = lib.mkEnableOption "starting the foot server via xdg-autostart";
-> +
-> +      defaultTerminal = lib.mkEnableOption "foot as the default for terminal-exec";
-> +      defaultTerminalClient =
+> -    xdg.terminal-exec.settings.default = lib.mkIf cfg.defaultTerminal [
+> -      (if config.programs.foot.serverAutostart then "footclient.desktop" else "foot.desktop")
+> -    ];
+> +    xdg.terminal-exec = lib.mkIf cfg.defaultTerminal {
+> +      enable = true;
 
-Agree with default `null`.
+I've added a warning
