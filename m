@@ -1,34 +1,69 @@
 From: "Toomoch" <vallsfustearnau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add macaquinyho
-Date: Sat, 07 Mar 2026 12:18:29 +0000
-Message-ID: <497540.patch.1b713f3d13ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vali: init at version 0.1.1
+Date: Sat, 07 Mar 2026 12:18:30 +0000
+Message-ID: <497540.patch.a6ab8ff8e430@nixpkgs.nixlore.dev>
 In-Reply-To: <497540@nixpkgs.nixlore.dev>
 References: <497540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497540/commits/1b713f3d13ad855e271899eb3293fa9c5b0129d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497540/commits/a6ab8ff8e430610335e0c9f973122a3c6ed79203
 X-GitHub-Login: macaquinyho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/va/vali/package.nix | 44 ++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/va/vali/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 05694b99f0bc..e0ef7316a189 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16044,6 +16044,11 @@
-     githubId = 401263;
-     keys = [ { fingerprint = "1147 43F1 E707 6F3E 6F4B  2C96 B9A8 B592 F126 F8E8"; } ];
-   };
-+  macaquinyho = {
-+    github = "macaquinyho";
-+    githubId = 14185777;
-+    name = "Arnau Valls";
+diff --git a/pkgs/by-name/va/vali/package.nix b/pkgs/by-name/va/vali/package.nix
+new file mode 100644
+index 000000000000..ce87c97fc22e
+--- /dev/null
++++ b/pkgs/by-name/va/vali/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  meson,
++  pkg-config,
++  aml,
++  json_c,
++  ninja,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vali";
++  version = "0.1.1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "emersion";
++    repo = "vali";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-u7tJi3qHT2HEMa+E9RwcvRyrLuBA5o14ID8Kl3xkzHc=";
 +  };
-   macbucheron = {
-     name = "Nathan Deprat";
-     github = "Macbucheron1";
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++  ];
++  propagatedBuildInputs = [
++    json_c
++    aml
++  ];
++
++  doCheck = true;
++
++  meta = {
++    description = "A C library and code generator for Varlink";
++    mainProgram = "vali";
++    homepage = "https://gitlab.freedesktop.org/emersion/vali";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.macaquinyho ];
++    platforms = lib.platforms.linux;
++  };
++})
