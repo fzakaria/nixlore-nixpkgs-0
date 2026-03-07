@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "half-duplex" <half-duplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dbt-common: 1.37.2-unstable-2026-02-16 -> 1.37.3-unstable-2026-03-02
-Date: Sat, 07 Mar 2026 22:07:43 +0000
-Message-ID: <497083.c4017498502@nixpkgs.nixlore.dev>
-In-Reply-To: <497083@nixpkgs.nixlore.dev>
-References: <497083@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: Build failure: telegram-desktop (zip.h: No such file or directory)
+Date: Sat, 07 Mar 2026 22:07:51 +0000
+Message-ID: <497549.c4017498750@nixpkgs.nixlore.dev>
+In-Reply-To: <497549@nixpkgs.nixlore.dev>
+References: <497549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497083#issuecomment-4017498502
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497549#issuecomment-4017498750
+X-GitHub-Login: half-duplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/497716
+On [hydra](https://hydra.nixos.org/build/323262531) (and in op's screenshot) the failure is
+```
+FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/SourceFiles/chat_helpers/spellchecker_common.cpp.o 
+[...]
+In file included from /build/source/Telegram/SourceFiles/chat_helpers/spellchecker_common.cpp:13:
+/build/source/Telegram/lib_base/base/zlib_help.h:9:10: fatal error: zip.h: No such file or directory
+    9 | #include <zip.h>
+      |          ^~~~~~~
+compilation terminated.
+[1027/1657] Building CXX object Telegram/CMakeFiles/Telegram.dir/SourceFiles/chat_helpers/message_field.cpp.o
+ninja: build stopped: subcommand failed.
+```
