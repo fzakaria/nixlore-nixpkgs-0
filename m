@@ -1,31 +1,28 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl-lsp: init at 0.6.0
-Date: Sat, 07 Mar 2026 16:26:17 +0000
-Message-ID: <497181.rc2900018454@nixpkgs.nixlore.dev>
-In-Reply-To: <497181.patch.624509126271@nixpkgs.nixlore.dev>
-References: <497181@nixpkgs.nixlore.dev> <497181.patch.624509126271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.6.9 -> 3.6.10
+Date: Sat, 07 Mar 2026 16:28:36 +0000
+Message-ID: <497377.c4016856913@nixpkgs.nixlore.dev>
+In-Reply-To: <497377@nixpkgs.nixlore.dev>
+References: <497377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497181#discussion_r2900018454
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497377#issuecomment-4016856913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl-lsp/package.nix b/pkgs/by-name/pk/pkl-lsp/package.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +  meta = {
-> +    description = "The Pkl Language Server";
-> +    homepage = "https://github.com/apple/pkl-lsp";
-> +    changelog = "https://pkl-lang.org/lsp/current/CHANGELOG.html#release-${finalAttrs.version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ ryota2357 ];
-> +    mainProgram = "pkl-lsp";
-> +    platforms = lib.platforms.all;
+@djds wants to merge this PR.
 
-This doesn't seem accurate (https://github.com/apple/pkl-lsp/blob/e546ce66340d0a2a40fad9299503584c27ccefba/buildSrc/src/main/kotlin/BuildInfo.kt#L44-L48)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: djds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: djds is a maintainer of all touched packages.
 
-```suggestion
-    platforms = lib.lists.intersectLists (lib.platforms.x86_64 ++ lib.platforms.aarch64) jdk.meta.platforms;
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
