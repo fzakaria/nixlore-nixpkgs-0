@@ -1,34 +1,46 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niquests: fix build on darwin
-Date: Sat, 07 Mar 2026 09:45:52 +0000
-Message-ID: <497310.c4016115386@nixpkgs.nixlore.dev>
-In-Reply-To: <497310@nixpkgs.nixlore.dev>
-References: <497310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phpExtensions.openswoole: 25.2.0 -> 26.2.0, disable for php < 8.3, enable for php 8.5
+Date: Sat, 07 Mar 2026 09:46:17 +0000
+Message-ID: <497505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497310#issuecomment-4016115386
-X-GitHub-Login: robertjakub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497505
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-[...]
+## Things done
 
-it looks that all the packages are failing on Darwin for a while. It works flawlessly on *-linux
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-currently caldav/calendar-cli (aarch64-darwin) fails (example) on: 
-```
-radicale:server.py:326 cannot create server socket on '[::1]:5232': [Errno 1] Operation not permitted
-radicale:server.py:326 cannot create server socket on '127.0.0.1:5232': [Errno 1] Operation not permitted
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-
-both packages (caldav/calendar-cli) needs a `__darwinAllowLocalNetworking = true;` to allow binding to localhost. 
-
-should I make a PRs for caldav/calendar-cli - but it will fail until the niquests will pass the tests and builds sucessfully.  
-
-this is not a case in niquests - it tries to make a connection using the default interface not the localhost. it throws a PermissionError (since it is forbidden). This is why I added the tests/test_rate_limiters.py" to disabledTestPaths (to skip them as they will fail on Darwin). 
-
-Please advise, what I can do ((-;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497505
+base-commit: 6426c1cbf43d77a05ce8ad66f1ee3247d114548a
