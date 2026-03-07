@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-zlib: fix path to zlib
-Date: Sat, 07 Mar 2026 09:13:08 +0000
-Message-ID: <497498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-zlib: fix path to zlib
+Date: Sat, 07 Mar 2026 09:13:09 +0000
+Message-ID: <497498.patch.682ba25a2955@nixpkgs.nixlore.dev>
+In-Reply-To: <497498@nixpkgs.nixlore.dev>
+References: <497498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497498/commits/682ba25a29558983ba7196eb95c7f700959d0061
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +20,7 @@ with `PKG_CHECK_MODULES` macro and take path from `libdir` variable
 inside.
 
 After change in:
-https://github.com/NixOS/nixpkgs/pull/476830
+https://www.github.com/NixOS/nixpkgs/pull/476830
 https://github.com/NixOS/nixpkgs/commit/ff59162e8205c085455b4863d8b871515cbf1bfd
 `libdir` variable in `zlib.pc` points to `zlib.static`, so only `libz.a`
 is there.
@@ -35,6 +37,7 @@ make[1]: *** [Makefile:856: check-TESTS] Error 2
 make[1]: Leaving directory '/build/source'
 make: *** [Makefile:1059: check-am] Error 2
 ```
+
 zlib.log:
 ```
 Backtrace:
@@ -50,42 +53,42 @@ In zlib.scm:
 zlib.scm:486:25: Wrong type to apply: #f
 ```
 ---
+ ...change-zlib-path-from-libdir-to-sharedlibdir.diff | 12 ++++++++++++
+ pkgs/by-name/gu/guile-zlib/package.nix               |  5 +++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/gu/guile-zlib/guile-zlib-change-zlib-path-from-libdir-to-sharedlibdir.diff
 
-See comments in https://github.com/NixOS/nixpkgs/pull/494567 for extra context.
-
-Fixes #493503
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/497498
-base-commit: bd4479d3bbbca433c4a8d7b5f4c56fd2f0399d5c
+diff --git a/pkgs/by-name/gu/guile-zlib/guile-zlib-change-zlib-path-from-libdir-to-sharedlibdir.diff b/pkgs/by-name/gu/guile-zlib/guile-zlib-change-zlib-path-from-libdir-to-sharedlibdir.diff
+new file mode 100644
+index 000000000000..afa338cb38d4
+--- /dev/null
++++ b/pkgs/by-name/gu/guile-zlib/guile-zlib-change-zlib-path-from-libdir-to-sharedlibdir.diff
+@@ -0,0 +1,12 @@
++diff --git a/configure.ac b/configure.ac
++--- a/configure.ac
+++++ b/configure.ac
++@@ -30,7 +30,7 @@ fi
++ 
++ PKG_CHECK_MODULES([LIBZ], [zlib])
++ AC_MSG_CHECKING([libz library directory])
++-PKG_CHECK_VAR([LIBZ_LIBDIR], [zlib], [libdir])
+++PKG_CHECK_VAR([LIBZ_LIBDIR], [zlib], [sharedlibdir])
++ AC_MSG_RESULT([$LIBZ_LIBDIR])
++ AS_IF([test "x$LIBZ_LIBDIR" = "x"], [
++   AC_MSG_FAILURE([Unable to identify libz lib path.])
+diff --git a/pkgs/by-name/gu/guile-zlib/package.nix b/pkgs/by-name/gu/guile-zlib/package.nix
+index 3815bb8b5224..2acf28468ae8 100644
+--- a/pkgs/by-name/gu/guile-zlib/package.nix
++++ b/pkgs/by-name/gu/guile-zlib/package.nix
+@@ -21,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-aaZhwHimQq408DNtHy442kh/EYdRdxP0Z1tQGDKmkmc=";
+   };
+ 
++  patches = [
++    # fix path to libz.so to sharedlibdir from zlib.pc
++    ./guile-zlib-change-zlib-path-from-libdir-to-sharedlibdir.diff
++  ];
++
+   strictDeps = true;
+   nativeBuildInputs = [
+     autoreconfHook
