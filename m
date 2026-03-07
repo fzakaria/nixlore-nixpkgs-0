@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: 1.2025.203 -> 1.2026.048
-Date: Sat, 07 Mar 2026 10:11:11 +0000
-Message-ID: <496949.c4016165061@nixpkgs.nixlore.dev>
-In-Reply-To: <496949@nixpkgs.nixlore.dev>
-References: <496949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: 1.25.0 -> 1.26.0
+Date: Sat, 07 Mar 2026 11:21:26 +0000
+Message-ID: <496946.r3908608424@nixpkgs.nixlore.dev>
+In-Reply-To: <496946@nixpkgs.nixlore.dev>
+References: <496946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496949#issuecomment-4016165061
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496946#pullrequestreview-3908608424
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6516
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
