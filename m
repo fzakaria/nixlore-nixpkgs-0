@@ -1,38 +1,36 @@
-From: "nuclear-gumbo" <nuclear-gumbo@users.noreply.github.com>
+From: "epic9491" <graham@gumbolabs.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add future cursors
-Date: Sat, 07 Mar 2026 20:46:44 +0000
-Message-ID: <497690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: epic9491
+Date: Sat, 07 Mar 2026 20:46:45 +0000
+Message-ID: <497690.patch.9a54814cbf83@nixpkgs.nixlore.dev>
+In-Reply-To: <497690@nixpkgs.nixlore.dev>
+References: <497690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497690/commits/9a54814cbf8377f4fb027fa260b316902da56fbd
 X-GitHub-Login: nuclear-gumbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Future cursor theme for Linux desktops.
-
-https://github.com/yeyushengfan258/Future-cursors
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497690
-base-commit: 189717ab17cd994451bb2c0887cae7466923b691
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3afb70d5de9b..aad072f7700c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7946,6 +7946,13 @@
+     matrix = "@epiceric:nixos.dev";
+     name = "Eric Rodrigues Pires";
+   };
++  epic9491 = {
++    email = "epic9491@tutamail.com";
++    github = "epic9491";
++    githubId = 213664452;
++    matrix = "@gumbo:gaialabs.me";
++    name = "gumbo";
++  }
+   epireyn = {
+     github = "epireyn";
+     githubId = 48213068;
