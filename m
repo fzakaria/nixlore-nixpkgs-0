@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] ghostfolio: 2.237.0 -> 2.239.0
-Date: Sat, 07 Mar 2026 15:51:11 +0000
-Message-ID: <497610.patch.c48376a3bf37@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] ghostfolio: 2.239.0 -> 2.242.0
+Date: Sat, 07 Mar 2026 15:51:12 +0000
+Message-ID: <497610.patch.beabc0559bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <497610@nixpkgs.nixlore.dev>
 References: <497610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497610/commits/c48376a3bf375311092d69009cbef74582a2e785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497610/commits/beabc0559bd99a2ed4f01dec5ecdf36ef3b3a42a
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2bd549f5824ee5332acc79664f85fe8a6bc29be4)
+(cherry picked from commit 162bc02fe1507cced735ea72a1087dc05da209d7)
 ---
  pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index a65002d09af3..f0dc6420b731 100644
+index f0dc6420b731..3969465f3b6c 100644
 --- a/pkgs/by-name/gh/ghostfolio/package.nix
 +++ b/pkgs/by-name/gh/ghostfolio/package.nix
 @@ -11,13 +11,13 @@
  
  buildNpmPackage rec {
    pname = "ghostfolio";
--  version = "2.237.0";
-+  version = "2.239.0";
+-  version = "2.239.0";
++  version = "2.242.0";
  
    src = fetchFromGitHub {
      owner = "ghostfolio";
      repo = "ghostfolio";
      tag = version;
--    hash = "sha256-udko0oiO5tLEDBKxkGiTRU0Qd/Yd0bvPB6iPM5wJ7Ls=";
-+    hash = "sha256-1CJM395lApSIo5/7WVaLaBV1MwNJ7ehWukln59Ew6fg=";
+-    hash = "sha256-1CJM395lApSIo5/7WVaLaBV1MwNJ7ehWukln59Ew6fg=";
++    hash = "sha256-xjY03/3sFUmwlRiNcBPoAK620VS7sgruz41BESMa5Vg=";
      # populate values that require us to use git. By doing this in postFetch we
      # can delete .git afterwards and maintain better reproducibility of the src.
      leaveDotGit = true;
@@ -41,8 +41,8 @@ index a65002d09af3..f0dc6420b731 100644
      '';
    };
  
--  npmDepsHash = "sha256-2j/u++63qaOzvsgdhWeDsH+TUVmOLvgQQRNY14LZI2k=";
-+  npmDepsHash = "sha256-rX/RkM2wjDFoL/BtnNa3WuUlHIIlviGGsfoobDzeD0M=";
+-  npmDepsHash = "sha256-rX/RkM2wjDFoL/BtnNa3WuUlHIIlviGGsfoobDzeD0M=";
++  npmDepsHash = "sha256-ey34WKyCT269Sgf1Kti9ZBeZSvNBcpkM4F/X2ibJktQ=";
  
    nativeBuildInputs = [
      prisma_6
