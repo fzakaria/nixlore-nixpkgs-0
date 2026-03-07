@@ -1,51 +1,40 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-25.11] python3Packages.dbt-common: 1.28.0-unstable-2025-08-14 -> 1.37.3-unstable-2026-03-02
-Date: Sat, 07 Mar 2026 22:05:44 +0000
-Message-ID: <497716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dbt-protos: 1.0.380 -> 1.0.434
+Date: Sat, 07 Mar 2026 22:05:45 +0000
+Message-ID: <497716.patch.576bac7000fd@nixpkgs.nixlore.dev>
+In-Reply-To: <497716@nixpkgs.nixlore.dev>
+References: <497716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497716/commits/576bac7000fd2dcd54247e63e856b7149bbd9dcd
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.dbt-protos: 1.0.380 -> 1.0.434**
-- **python3Packages.dbt-common: 1.28.0-unstable-2025-08-14 -> 1.37.3-unstable-2026-03-02**
-
-manual backport, fixes https://github.com/NixOS/nixpkgs/issues/497568
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5d886ea768c3f4416854a63ef12588431065ea59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497716
-base-commit: c226e83813f94b58de3d75fceff185c9686f1079
+ pkgs/development/python-modules/dbt-protos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dbt-protos/default.nix b/pkgs/development/python-modules/dbt-protos/default.nix
+index 778df8d045d7..0de364210386 100644
+--- a/pkgs/development/python-modules/dbt-protos/default.nix
++++ b/pkgs/development/python-modules/dbt-protos/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dbt-protos";
+-  version = "1.0.380";
++  version = "1.0.434";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dbt-labs";
+     repo = "proto-python-public";
+     tag = "v${version}";
+-    hash = "sha256-gXaIIcxIKnUe4Pz5CidfWtM3iofUizJ+lXWNcTzL2pY=";
++    hash = "sha256-sKPPiGL836YB2hIbcmqEC7LXAqYzvXO2a+1dFDVIm0w=";
+   };
+ 
+   build-system = [
