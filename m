@@ -1,31 +1,31 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/39] filius: update maven deps
-Date: Sat, 07 Mar 2026 01:30:08 +0000
-Message-ID: <497416.patch.6a611d13aeaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/39] exificient: update maven deps
+Date: Sat, 07 Mar 2026 01:30:09 +0000
+Message-ID: <497416.patch.f68756e4e6e3@nixpkgs.nixlore.dev>
 In-Reply-To: <497416@nixpkgs.nixlore.dev>
 References: <497416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/6a611d13aeaa8fe68ab4c569618b65192541c019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/f68756e4e6e3e4b0103103f3d710800ef3446ca5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/filius/package.nix | 2 +-
+ pkgs/by-name/ex/exificient/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fi/filius/package.nix b/pkgs/by-name/fi/filius/package.nix
-index 3bf63e93e17c..ea23e6eaf3bc 100644
---- a/pkgs/by-name/fi/filius/package.nix
-+++ b/pkgs/by-name/fi/filius/package.nix
-@@ -19,7 +19,7 @@ maven.buildMavenPackage rec {
-     hash = "sha256-sIcYjbWONg8Cq+dHpoBYj07cyHV7oX06Xh1zK0CHn64=";
+diff --git a/pkgs/by-name/ex/exificient/package.nix b/pkgs/by-name/ex/exificient/package.nix
+index f64ee15654ad..a5d60537678b 100644
+--- a/pkgs/by-name/ex/exificient/package.nix
++++ b/pkgs/by-name/ex/exificient/package.nix
+@@ -17,7 +17,7 @@ maven.buildMavenPackage rec {
+     hash = "sha256-XrlZQf2BamYw8u1S2qQ6jV9mgyCEjBxKqPZCXMJzXmc=";
    };
  
--  mvnHash = "sha256-/gA49V1Kjh4zJTzDCzFNwZF30ERwPk2lG6lw/jxM2Qo=";
-+  mvnHash = "sha256-41NirfgR9EhHLRT3V6P5KrakYKZ6dJTlXZu6rgCAK3I=";
-   mvnParameters = "-Plinux";
+-  mvnHash = "sha256-/72Pi8WbKhPXu7Zb9r30znY1FHJc7FM42f7uQJqJnWo=";
++  mvnHash = "sha256-8q8voXYxOhWcb3U2Nqg/LRhSru94puhymQa7Z9FR0+g=";
  
-   # tests want to create an X11 window which isn't often feasible
+   mvnParameters = "package assembly:single -Dmaven.test.skip=true";
+ 
