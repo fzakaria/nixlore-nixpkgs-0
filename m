@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labymod-launcher: move icon to spec-compliant location
-Date: Sat, 07 Mar 2026 02:14:41 +0000
-Message-ID: <495792.merged.1772849681@nixpkgs.nixlore.dev>
-In-Reply-To: <495792@nixpkgs.nixlore.dev>
-References: <495792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bogofilter: fix and enable checks; adopt package
+Date: Sat, 07 Mar 2026 03:37:51 +0000
+Message-ID: <495882.merged.1772854671@nixpkgs.nixlore.dev>
+In-Reply-To: <495882@nixpkgs.nixlore.dev>
+References: <495882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495792
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495882
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60e7e5540c3a139990ca3ce61a528fad48757504.
+Merged into master as 6957c4da14ecb8087b91b42f898e56bfe79f2918.
