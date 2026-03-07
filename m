@@ -1,53 +1,56 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.torchao: 0.15.0 -> 0.16.0; python3Packages.torchtune:: 0.6.1 -> 0.6.12-unstable-2026-02-19
-Date: Sat, 07 Mar 2026 22:18:57 +0000
-Message-ID: <497717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.torchao: 0.15.0 -> 0.16.0
+Date: Sat, 07 Mar 2026 22:18:58 +0000
+Message-ID: <497717.patch.246ab860042f@nixpkgs.nixlore.dev>
+In-Reply-To: <497717@nixpkgs.nixlore.dev>
+References: <497717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497717/commits/246ab860042ffd9e4bac8cfcb06b6ec7c049f1cd
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Torchao
-1. Version bump
-2. Disabled failing tests on Darwin
-
-### Torchtune
-1. Bump to unstable version as 0.6.1 was importing packages that were dropped in torchao 0.16.0.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497717
-base-commit: 700a2572b75c97016ec70523e7a4ef7e3be87cd3
+ .../development/python-modules/torchao/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchao/default.nix b/pkgs/development/python-modules/torchao/default.nix
+index 224b3ba8c95b..75fec3ec39b2 100644
+--- a/pkgs/development/python-modules/torchao/default.nix
++++ b/pkgs/development/python-modules/torchao/default.nix
+@@ -33,14 +33,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "torchao";
+-  version = "0.15.0";
++  version = "0.16.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pytorch";
+     repo = "ao";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-N5s2AzkK9HmUT+qVq2owrB/53izDlzd25fqThjA3hPQ=";
++    hash = "sha256-FyBsIVb3zdKtA8Vqjt301bRrGIoyeqiOUADVFGxiRPY=";
+   };
+ 
+   # AttributeError: 'typing.Union' object has no attribute '__module__' and no __dict__ for setting
+@@ -304,6 +304,16 @@ buildPythonPackage (finalAttrs: {
+     "test/quantization/pt2e/test_arm_inductor_quantizer.py"
+     "test/quantization/pt2e/test_x86inductor_fusion.py"
+     "test/quantization/pt2e/test_x86inductor_quantizer.py"
++
++    # TypeError: Trying to convert Float8_e4m3fn to the MPS backend but it does not have support for that dtype.
++    "test/quantization/quantize_/workflows/float8/test_float8_tensor.py"
++
++    # AssertionError: Torch not compiled with CUDA enabled
++    "test/integration/test_integration.py"
++
++    # Wants network access
++    "test/test_low_bit_optim.py::TestQuantize::test_bf16_stochastic_round_dtensor_device_mps_compile_False"
++    "test/test_low_bit_optim.py::TestQuantize::test_bf16_stochastic_round_dtensor_device_mps_compile_True"
+   ];
+ 
+   meta = {
