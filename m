@@ -1,31 +1,31 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/39] cryptomator-cli: update maven deps
-Date: Sat, 07 Mar 2026 01:30:16 +0000
-Message-ID: <497416.patch.6bcc5db52b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/39] commafeed: update maven deps
+Date: Sat, 07 Mar 2026 01:30:17 +0000
+Message-ID: <497416.patch.0a3fcb696794@nixpkgs.nixlore.dev>
 In-Reply-To: <497416@nixpkgs.nixlore.dev>
 References: <497416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/6bcc5db52b00b56f2eb1f3dcfe6c36167512c8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/0a3fcb6967944d8ac65b2056138ca2e4ef9a53f1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/cryptomator-cli/package.nix | 2 +-
+ pkgs/by-name/co/commafeed/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cr/cryptomator-cli/package.nix b/pkgs/by-name/cr/cryptomator-cli/package.nix
-index b98ee6ba9bed..381bc7520644 100644
---- a/pkgs/by-name/cr/cryptomator-cli/package.nix
-+++ b/pkgs/by-name/cr/cryptomator-cli/package.nix
-@@ -27,7 +27,7 @@ maven.buildMavenPackage rec {
+diff --git a/pkgs/by-name/co/commafeed/package.nix b/pkgs/by-name/co/commafeed/package.nix
+index 1a53c5bbd7fa..a13e52be32b3 100644
+--- a/pkgs/by-name/co/commafeed/package.nix
++++ b/pkgs/by-name/co/commafeed/package.nix
+@@ -54,7 +54,7 @@ maven.buildMavenPackage {
  
-   mvnJdk = jdk;
-   mvnParameters = "-Dmaven.test.skip=true";
--  mvnHash = "sha256-54DT4C+WzyUBPxayA9YnB9I/Igd19iZygByUh5of51I=";
-+  mvnHash = "sha256-oMfgWQ6mID1me0OP+BIwGJShCV5r/ahHlcAJ+S1KRBA=";
+   pname = "commafeed";
  
-   env = {
-     APP_VERSION = version;
+-  mvnHash = "sha256-jAU1zaTftMuB1WgOeFzU1i+fFHAw6JYxTGw2mY8VlQw=";
++  mvnHash = "sha256-P3pmU/ou/gErk91ANjD4QuBTldBPKHYtGJREJQVgde8=";
+   mvnJdk = jdk25;
+ 
+   mvnParameters = lib.escapeShellArgs [
