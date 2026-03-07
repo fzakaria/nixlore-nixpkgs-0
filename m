@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rocmPackages: 7.1.1 -> 7.2.0
-Date: Sat, 07 Mar 2026 11:05:56 +0000
-Message-ID: <484792.c4016262311@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 12:58:40 +0000
+Message-ID: <484792.c4016424706@nixpkgs.nixlore.dev>
 In-Reply-To: <484792@nixpkgs.nixlore.dev>
 References: <484792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484792#issuecomment-4016262311
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484792#issuecomment-4016424706
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rocmPackages.hipblaslt` failed to build on Hydra again https://hydra.nixos.org/build/323310565. Is it related to the version bump or these are some kind of OOM shenanigans again?
+It seems that the error is propagated from: <https://hydra.nixos.org/build/323309073>.
+
+So it's a problem with the `torch-no-triton` dependency?
