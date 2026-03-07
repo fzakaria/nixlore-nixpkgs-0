@@ -1,31 +1,35 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/39] trimmomatic: update maven deps
-Date: Sat, 07 Mar 2026 01:30:37 +0000
-Message-ID: <497416.patch.a873a7e01f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/39] tuxguitar: update maven deps
+Date: Sat, 07 Mar 2026 01:30:38 +0000
+Message-ID: <497416.patch.eb89f7585856@nixpkgs.nixlore.dev>
 In-Reply-To: <497416@nixpkgs.nixlore.dev>
 References: <497416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/a873a7e01f9d071ab2f5ca4819a5aafca7faf6c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/eb89f75858560d6a31a1a4fc240b6e5f0aaeeffe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/trimmomatic/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/tu/tuxguitar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trimmomatic/package.nix b/pkgs/by-name/tr/trimmomatic/package.nix
-index 740282aa9ce9..f2a5ec560f8b 100644
---- a/pkgs/by-name/tr/trimmomatic/package.nix
-+++ b/pkgs/by-name/tr/trimmomatic/package.nix
-@@ -19,7 +19,7 @@ maven.buildMavenPackage rec {
-     hash = "sha256-pLUjSVePN++G2XZrdKEdobgBO+UD0PZ9wlhSUlZ7na8=";
+diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
+index d7f70aed6e93..896a6d701d68 100644
+--- a/pkgs/by-name/tu/tuxguitar/package.nix
++++ b/pkgs/by-name/tu/tuxguitar/package.nix
+@@ -60,9 +60,9 @@ let
+   ];
+   # FIXME: Makes hash stable across platforms and convert to a single hash.
+   mvnHashByPlatform = {
+-    "x86_64-linux" = "sha256-7UDFGuOMERvY74mkneusJyuAHfF3U6b4qV4MPHGQYdM=";
+-    "aarch64-linux" = "sha256-7UDFGuOMERvY74mkneusJyuAHfF3U6b4qV4MPHGQYdM=";
+-    "aarch64-darwin" = "sha256-lfO2YH+yKZWzh3MeQ7baESGmmW7zPdTLs8CjZ/FtLu0=";
++    "x86_64-linux" = "sha256-KYF7vSMXPgi6xvtgcSIIEOltK5RL4ynGQf1579Is5nM=";
++    "aarch64-linux" = "sha256-KYF7vSMXPgi6xvtgcSIIEOltK5RL4ynGQf1579Is5nM=";
++    "aarch64-darwin" = "sha256-uJXOACtuE4fKIb4a6C3Cy+MilI8OOdsuAgtJyklxHdw=";
    };
- 
--  mvnHash = "sha256-1XnVdud8nI2SuEPXnwEmbudM+QAeoSVTn0UZ8PKJH44=";
-+  mvnHash = "sha256-J72B3qAVfRZ3lXpNyM1HYmBJQBkzj+J79fLIUJqyPTU=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+   wrapperArgs = [
+     "\${gappsWrapperArgs[@]}"
