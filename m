@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "waltmck" <waltmck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-openstackclient: enable bash completion
-Date: Sat, 07 Mar 2026 23:38:14 +0000
-Message-ID: <497687.r3910105787@nixpkgs.nixlore.dev>
-In-Reply-To: <497687@nixpkgs.nixlore.dev>
-References: <497687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-networkd: add missing linkConfig options to type checker
+Date: Sat, 07 Mar 2026 23:46:14 +0000
+Message-ID: <497731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497687#pullrequestreview-3910105787
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497731
+X-GitHub-Login: waltmck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reopening #492859.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@flokli @ElvishJerricco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497731
+base-commit: a2a1bad9ac87d7ee68490076c0848762a6475bc5
