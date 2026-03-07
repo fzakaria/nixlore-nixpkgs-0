@@ -1,35 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyproxy: 1.11.2 -> 1.11.3
-Date: Sat, 07 Mar 2026 18:52:42 +0000
-Message-ID: <497671.patch.4d404e30bed8@nixpkgs.nixlore.dev>
-In-Reply-To: <497671@nixpkgs.nixlore.dev>
-References: <497671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgo: 4.0.0 -> 4.0.1
+Date: Sat, 07 Mar 2026 18:53:34 +0000
+Message-ID: <497580.r3909358871@nixpkgs.nixlore.dev>
+In-Reply-To: <497580@nixpkgs.nixlore.dev>
+References: <497580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497671/commits/4d404e30bed8be3a353892840ded0002156be198
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497580#pullrequestreview-3909358871
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinyproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ti/tinyproxy/package.nix b/pkgs/by-name/ti/tinyproxy/package.nix
-index 2875acff42cc..9ab1e4826f0c 100644
---- a/pkgs/by-name/ti/tinyproxy/package.nix
-+++ b/pkgs/by-name/ti/tinyproxy/package.nix
-@@ -10,10 +10,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tinyproxy";
--  version = "1.11.2";
-+  version = "1.11.3";
- 
-   src = fetchFromGitHub {
--    hash = "sha256-bpr/O723FmW2gb+85aJrwW5/U7R2HwbePTx15i3rpsE=";
-+    hash = "sha256-In/ZG50i2jKl0x7yfSs3KHlBdm8NdXtspMJPiv4BW6g=";
-     rev = finalAttrs.version;
-     repo = "tinyproxy";
-     owner = "tinyproxy";
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
