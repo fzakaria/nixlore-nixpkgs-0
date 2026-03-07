@@ -1,81 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.wand: 0.6.13 -> 0.7.0
-Date: Sat, 07 Mar 2026 09:01:20 +0000
-Message-ID: <497493.patch.e311cb5e69e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.google-cloud-speech: unpin protobuf
+Date: Sat, 07 Mar 2026 09:01:21 +0000
+Message-ID: <497493.patch.04a23b202c87@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/e311cb5e69e453a7caf57c389bfcd66cdc165ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/04a23b202c872e682392a0eb97f1078f9109c653
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/emcconville/wand/compare/0.6.13...0.7.0
-
-Changelog: https://docs.wand-py.org/en/0.7.0/changes.html
 ---
- .../python-modules/wand/default.nix           | 31 ++++++++-----------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+ .../python-modules/google-cloud-speech/default.nix            | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/wand/default.nix b/pkgs/development/python-modules/wand/default.nix
-index a55258f573b8..8a4f89a2055a 100644
---- a/pkgs/development/python-modules/wand/default.nix
-+++ b/pkgs/development/python-modules/wand/default.nix
-@@ -2,42 +2,37 @@
-   stdenv,
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   imagemagickBig,
--  py,
-   pytestCheckHook,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
+index 9afac1123d80..c42e332258b7 100644
+--- a/pkgs/development/python-modules/google-cloud-speech/default.nix
++++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
+@@ -25,6 +25,10 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "wand";
--  version = "0.6.13";
--  format = "setuptools";
-+  version = "0.7.0";
-+  pyproject = true;
+   build-system = [ setuptools ];
  
--  src = fetchPypi {
--    pname = "Wand";
--    inherit version;
--    hash = "sha256-9QE0hOr3og6yLRghqu/mC1DMMpciNytfhWXUbUqq/Mo=";
-+  src = fetchFromGitHub {
-+    owner = "emcconville";
-+    repo = "wand";
-+    tag = version;
-+    hash = "sha256-U4qxtOC72YSgo74OZdFmMG8W2s4wFI0ohJ7uJ4caabA=";
-   };
- 
-   postPatch = ''
--    substituteInPlace wand/api.py --replace \
-+    substituteInPlace wand/api.py --replace-fail \
-       "magick_home = os.environ.get('MAGICK_HOME')" \
-       "magick_home = '${imagemagickBig}'"
-   '';
- 
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = [
++    "protobuf"
++  ];
 +
-   nativeCheckInputs = [
--    py
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # https://github.com/emcconville/wand/issues/558
--    "test_forward_fourier_transform"
--    "test_inverse_fourier_transform"
--    # our imagemagick doesn't set MagickReleaseDate
--    "test_configure_options"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # AssertionError: assert wand.color.Color('srgb(255,0,1.41553e-14)') == wand.color.Color('srgb(255,0,0)')
-     "test_sparse_color"
-   ];
+   dependencies = [
+     google-api-core
+     google-auth
