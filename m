@@ -1,19 +1,19 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] openblas: fix build on aarch64-linux
-Date: Sat, 07 Mar 2026 12:27:58 +0000
-Message-ID: <497538.rc2899611949@nixpkgs.nixlore.dev>
-In-Reply-To: <497538.patch.654b6d619756@nixpkgs.nixlore.dev>
-References: <497538@nixpkgs.nixlore.dev> <497538.patch.654b6d619756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.1.0 -> 2026.2.1
+Date: Sat, 07 Mar 2026 12:28:05 +0000
+Message-ID: <497517.r3908677017@nixpkgs.nixlore.dev>
+In-Reply-To: <497517@nixpkgs.nixlore.dev>
+References: <497517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497538#discussion_r2899611949
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497517#pullrequestreview-3908677017
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+Approved.
 
-Probably actually caused by this instead in #193729
+Tested build and basic func on x86_64-linux.
 
-That was so long ago and no longer a problem with new gcc
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
