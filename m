@@ -1,21 +1,17 @@
-From: "fkokosinski" <fkokosinski@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRaspberryPiAarch64: init
-Date: Sat, 07 Mar 2026 11:46:47 +0000
-Message-ID: <493816.c4016314502@nixpkgs.nixlore.dev>
-In-Reply-To: <493816@nixpkgs.nixlore.dev>
-References: <493816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helvum: drop
+Date: Sat, 07 Mar 2026 17:59:34 +0000
+Message-ID: <493796.c4017028470@nixpkgs.nixlore.dev>
+In-Reply-To: <493796@nixpkgs.nixlore.dev>
+References: <493796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493816#issuecomment-4016314502
-X-GitHub-Login: fkokosinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493796#issuecomment-4017028470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I simply find it odd to remove the kernel from the vendors
+> depends on the [vulnerable shlex 1.2.0](https://www.cve.org/CVERecord?id=CVE-2024-58266).
 
-RPi boards seem to be supported in the upstream kernel, though:
-* bcm2711 (rpi4) dts: https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/broadcom/bcm2711-rpi-4-b.dts 
-* bcm2712 (rpi5) dts: https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
-
-So we're not necessarily relying on the vendor kernel fork here.
+This is only a low severity CVE and from where should command injections come? From audio interface names? CVEs need to be assessed. Even a high or critical CVE in a package might only affect a part of it which is not even used or compiled by NixOS.
