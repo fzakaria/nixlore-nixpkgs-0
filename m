@@ -1,15 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yash: 2.60 -> 2.61
-Date: Sat, 07 Mar 2026 22:23:08 +0000
-Message-ID: <496225.merged.1772922188@nixpkgs.nixlore.dev>
-In-Reply-To: <496225@nixpkgs.nixlore.dev>
-References: <496225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-01-12 -> 3.7.0-unstable-2026-03-03
+Date: Sat, 07 Mar 2026 22:44:35 +0000
+Message-ID: <496290.rc2900746922@nixpkgs.nixlore.dev>
+In-Reply-To: <496290.rc2900684481@nixpkgs.nixlore.dev>
+References: <496290@nixpkgs.nixlore.dev> <496290.rc2900684481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496225
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496290#discussion_r2900746922
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fd1e7c951f399f9bf17d387ce08e8b3c59626f9.
+> diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
+> @@ -22,21 +22,26 @@
+>    libopus,
+>    tinyxml-2,
+>    qt5, # Needed for musescore 3.X
+> +  pkgs,
+
+My bad I didn't realize they were different.
