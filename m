@@ -1,22 +1,17 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskell.packages.ghc914.haskell-debugger: fix compilation
-Date: Sat, 07 Mar 2026 11:25:09 +0000
-Message-ID: <496489.rc2899543816@nixpkgs.nixlore.dev>
-In-Reply-To: <496489.patch.f26469276b0a@nixpkgs.nixlore.dev>
-References: <496489@nixpkgs.nixlore.dev> <496489.patch.f26469276b0a@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 11:25:16 +0000
+Message-ID: <496489.r3908610017@nixpkgs.nixlore.dev>
+In-Reply-To: <496489@nixpkgs.nixlore.dev>
+References: <496489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496489#discussion_r2899543816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496489#pullrequestreview-3908610017
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1966,6 +1966,9 @@ builtins.intersectAttrs super {
->      broken = false;
->    }) super.cabal-install;
->  
-> +  # lots of errors
+Approved.
 
-What sorts of errors?
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
