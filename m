@@ -1,91 +1,61 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.langchain: 1.2.7 -> 1.2.10
-Date: Sat, 07 Mar 2026 20:00:20 +0000
-Message-ID: <497680.patch.33d75cef6d48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.langchain-anthropic: 1.3.3 -> 1.3.4
+Date: Sat, 07 Mar 2026 20:00:21 +0000
+Message-ID: <497680.patch.37113a9b76df@nixpkgs.nixlore.dev>
 In-Reply-To: <497680@nixpkgs.nixlore.dev>
 References: <497680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680/commits/33d75cef6d48f60663ee320cf17e107d5430e0ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680/commits/37113a9b76df916ce9ab7cb474c6d765da7b765d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain/default.nix      | 24 +++++++------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+ .../python-modules/langchain-anthropic/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index 1282a6a0c1a6..cb439c307d79 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -30,6 +30,7 @@
-   runtimeShell,
- 
-   # tests
-+  blockbuster,
-   langchain-tests,
-   pytest-asyncio,
-   pytest-mock,
-@@ -43,19 +44,19 @@
+diff --git a/pkgs/development/python-modules/langchain-anthropic/default.nix b/pkgs/development/python-modules/langchain-anthropic/default.nix
+index f925977727d5..3ca06b41a74d 100644
+--- a/pkgs/development/python-modules/langchain-anthropic/default.nix
++++ b/pkgs/development/python-modules/langchain-anthropic/default.nix
+@@ -22,19 +22,19 @@
    gitUpdater,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "langchain";
--  version = "1.2.7";
-+  version = "1.2.10";
+   pname = "langchain-anthropic";
+-  version = "1.3.3";
++  version = "1.3.4";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
--    tag = "langchain==${version}";
--    hash = "sha256-vwd8FoXeMLQyFcEViXx/3LqpNieyp4HHevMAv2AxNVY=";
-+    tag = "langchain==${finalAttrs.version}";
-+    hash = "sha256-Icgka7z1wLuxEjUO5baxMya7KfltYsK8TXtCMg73E1Q=";
+-    tag = "langchain-anthropic==${version}";
+-    hash = "sha256-vQ2h92oP3gpSEu3HjQUF+1KWX9gm4Q7osTynu77UlvA=";
++    tag = "langchain-anthropic==${finalAttrs.version}";
++    hash = "sha256-8dGP26N2aheMTtI2wYMBVitlzrTsJZa5Zt5xVl+vqI4=";
    };
  
--  sourceRoot = "${src.name}/libs/langchain_v1";
-+  sourceRoot = "${finalAttrs.src.name}/libs/langchain_v1";
- 
-   postPatch = ''
-     substituteInPlace langchain/agents/middleware/shell_tool.py \
-@@ -64,14 +65,6 @@ buildPythonPackage rec {
+-  sourceRoot = "${src.name}/libs/partners/anthropic";
++  sourceRoot = "${finalAttrs.src.name}/libs/partners/anthropic";
  
    build-system = [ hatchling ];
  
--  pythonRelaxDeps = [
--    # Each component release requests the exact latest core.
--    # That prevents us from updating individual components.
--    "langchain-core"
--    "numpy"
--    "tenacity"
--  ];
--
-   dependencies = [
-     langchain-core
-     langgraph
-@@ -98,6 +91,7 @@ buildPythonPackage rec {
+@@ -72,7 +72,7 @@ buildPythonPackage rec {
    };
  
-   nativeCheckInputs = [
-+    blockbuster
-     langchain-tests
-     # langchain-openai -- causes recursion error
-     pytest-asyncio
-@@ -150,11 +144,11 @@ buildPythonPackage rec {
    meta = {
-     description = "Building applications with LLMs through composability";
-     homepage = "https://github.com/langchain-ai/langchain";
--    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
+-    changelog = "https://github.com/langchain-ai/langchain-anthropic/releases/tag/${src.tag}";
++    changelog = "https://github.com/langchain-ai/langchain-anthropic/releases/tag/${finalAttrs.src.tag}";
+     description = "Build LangChain applications with Anthropic";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       natsukium
-       sarahec
+@@ -80,4 +80,4 @@ buildPythonPackage rec {
+       lib.maintainers.sarahec
      ];
    };
 -}
