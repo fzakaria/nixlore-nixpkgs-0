@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.flashinfer: 0.6.1 -> 0.6.4
-Date: Sat, 07 Mar 2026 20:18:53 +0000
-Message-ID: <495151.merged.1772914733@nixpkgs.nixlore.dev>
-In-Reply-To: <495151@nixpkgs.nixlore.dev>
-References: <495151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia-shell: 4.5.0 -> 4.6.7, noctalia-qs: init at 0.0.9
+Date: Sat, 07 Mar 2026 21:55:42 +0000
+Message-ID: <495434.c4017475121@nixpkgs.nixlore.dev>
+In-Reply-To: <495434@nixpkgs.nixlore.dev>
+References: <495434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#issuecomment-4017475121
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 205ef081d6aa75299eb5732dfd68ef160dfaa360.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6522
