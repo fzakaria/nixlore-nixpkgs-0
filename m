@@ -1,37 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpu-screen-recorder: 5.12.4 -> 5.12.5
-Date: Sat, 07 Mar 2026 04:54:39 +0000
-Message-ID: <497451.patch.1badfa255c8f@nixpkgs.nixlore.dev>
-In-Reply-To: <497451@nixpkgs.nixlore.dev>
-References: <497451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] sing-box: 1.12.23 -> 1.12.24
+Date: Sat, 07 Mar 2026 05:04:33 +0000
+Message-ID: <497447.c4015589525@nixpkgs.nixlore.dev>
+In-Reply-To: <497447@nixpkgs.nixlore.dev>
+References: <497447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497451/commits/1badfa255c8f1c1237fe065573d3e4aa514b988c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497447#issuecomment-4015589525
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpu-screen-recorder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-index 40fe71bad33a..943cd6af157c 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-@@ -28,12 +28,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpu-screen-recorder";
--  version = "5.12.4";
-+  version = "5.12.5";
- 
-   src = fetchgit {
-     url = "https://repo.dec05eba.com/gpu-screen-recorder";
-     tag = finalAttrs.version;
--    hash = "sha256-VceAqiWeDJEAqx96Y4WHUTsPLeb4HvkNbl4fmMi296g=";
-+    hash = "sha256-cw3IejeWFhuFSzUgK2sv4LEa2ohHNx6C3T7+GhHljsY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497447 -p sing-box -p nixosTests.sing-box`
+Commit: [`604b303afce9dd635e34bc3ce57ff6163431e5c5`](https://github.com/NixOS/nixpkgs/commit/604b303afce9dd635e34bc3ce57ff6163431e5c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/604b303afce9dd635e34bc3ce57ff6163431e5c5..pull/497447/head))
+Merge: [`9ce5e054e8854445c16702d4d1b1a57951208979`](https://github.com/NixOS/nixpkgs/commit/9ce5e054e8854445c16702d4d1b1a57951208979)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/22792382290
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
