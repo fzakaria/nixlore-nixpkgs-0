@@ -1,15 +1,15 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 1.1.2 -> 1.1.2-13-fe778e
-Date: Sat, 07 Mar 2026 10:41:28 +0000
-Message-ID: <497141.closed.1772880088@nixpkgs.nixlore.dev>
-In-Reply-To: <497141@nixpkgs.nixlore.dev>
-References: <497141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-02-23 -> 0-unstable-2026-03-05
+Date: Sat, 07 Mar 2026 10:41:57 +0000
+Message-ID: <497157.merged.1772880117@nixpkgs.nixlore.dev>
+In-Reply-To: <497157@nixpkgs.nixlore.dev>
+References: <497157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497141
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497157
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7dd6350b5f7cb9483ed1487402df01b30730fc87.
