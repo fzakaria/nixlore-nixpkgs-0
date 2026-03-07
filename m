@@ -1,48 +1,35 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] openblas: fix build on aarch64-linux
-Date: Sat, 07 Mar 2026 12:15:33 +0000
-Message-ID: <497538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: fix build on aarch64-linux
+Date: Sat, 07 Mar 2026 12:15:34 +0000
+Message-ID: <497538.patch.654b6d619756@nixpkgs.nixlore.dev>
+In-Reply-To: <497538@nixpkgs.nixlore.dev>
+References: <497538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497538/commits/654b6d6197567213a5927346b1e97e76a8c5ef19
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/497522
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497538
-base-commit: 28b363b0ae0d90bea1f388b4c34bc6c0574b7d96
+ pkgs/development/libraries/science/math/openblas/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 9c186314130d..e2cc262d418e 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -194,11 +194,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-YBR81GOLnTsc0g1SZL+j31/OFucJrBRFqtOTV8lcy8U=";
+   };
+ 
+-  postPatch = ''
+-    # cc1: error: invalid feature modifier 'sve2' in '-march=armv8.5-a+sve+sve2+bf16'
+-    substituteInPlace Makefile.arm64 --replace-fail "+sve2+bf16" ""
+-  '';
+-
+   inherit blas64;
+ 
+   # Some hardening features are disabled due to sporadic failures in
