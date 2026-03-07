@@ -1,26 +1,15 @@
-From: "ximimoments" <valentinomartinezferreira456@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] remove unnecessary default.nix
-Date: Sat, 07 Mar 2026 23:57:20 +0000
-Message-ID: <497735.patch.5c9a4db88b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <497735@nixpkgs.nixlore.dev>
-References: <497735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.langchain*: fixes
+Date: Sat, 07 Mar 2026 23:58:43 +0000
+Message-ID: <497680.merged.1772927923@nixpkgs.nixlore.dev>
+In-Reply-To: <497680@nixpkgs.nixlore.dev>
+References: <497680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497735/commits/5c9a4db88b2aefae6e1d18eadbceac48a5c294f1
-X-GitHub-Login: ximimoments
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katifetch/default.nix | 1 -
- 1 file changed, 1 deletion(-)
- delete mode 100644 pkgs/by-name/ka/katifetch/default.nix
-
-diff --git a/pkgs/by-name/ka/katifetch/default.nix b/pkgs/by-name/ka/katifetch/default.nix
-deleted file mode 100644
-index 32d035465bd5..000000000000
---- a/pkgs/by-name/ka/katifetch/default.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--(import ./package.nix)
+Merged into master as cf6dec0c95ad770d3954db92277a740a0776c01c.
