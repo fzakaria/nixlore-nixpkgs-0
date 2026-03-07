@@ -1,48 +1,40 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptyxis: 49.2 -> 49.3
-Date: Sat, 07 Mar 2026 04:13:15 +0000
-Message-ID: <497442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptyxis: 49.2 -> 49.3
+Date: Sat, 07 Mar 2026 04:13:16 +0000
+Message-ID: <497442.patch.0023ef3508b0@nixpkgs.nixlore.dev>
+In-Reply-To: <497442@nixpkgs.nixlore.dev>
+References: <497442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497442/commits/0023ef3508b0709118572bd9afb76b7185aa15a6
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.gnome.org/chergert/ptyxis/-/compare/49.2...49.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497442
-base-commit: dd2fd7126724f04ab4796304106d47fe15113360
+ pkgs/by-name/pt/ptyxis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pt/ptyxis/package.nix b/pkgs/by-name/pt/ptyxis/package.nix
+index 45ce4e5ae30e..f04e67e1b2fa 100644
+--- a/pkgs/by-name/pt/ptyxis/package.nix
++++ b/pkgs/by-name/pt/ptyxis/package.nix
+@@ -16,14 +16,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ptyxis";
+-  version = "49.2";
++  version = "49.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "chergert";
+     repo = "ptyxis";
+     tag = finalAttrs.version;
+-    hash = "sha256-SyWZuohU8KPqPeQe5JN+CFv4kjftGmzsbBRgxu0ttcU=";
++    hash = "sha256-kBkLJdUN9WNP0HLiQQMWBC/49YaLmkgOuIj8jqkgLgY=";
+   };
+ 
+   nativeBuildInputs = [
