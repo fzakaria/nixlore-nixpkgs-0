@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
-Date: Sat, 07 Mar 2026 02:22:15 +0000
-Message-ID: <497402.c4015293771@nixpkgs.nixlore.dev>
-In-Reply-To: <497402@nixpkgs.nixlore.dev>
-References: <497402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starlette-admin: unbreak by patching pyproject
+Date: Sat, 07 Mar 2026 02:23:18 +0000
+Message-ID: <497369.merged.1772850198@nixpkgs.nixlore.dev>
+In-Reply-To: <497369@nixpkgs.nixlore.dev>
+References: <497369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#issuecomment-4015293771
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497369
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a commit that disables the offending tests (with comments explaining why), but please let me know if there's a better way.
+Merged into master as e2fbb67cc1eedacce97b850cd5664d23e15eb984.
