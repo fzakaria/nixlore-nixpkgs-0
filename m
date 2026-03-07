@@ -1,46 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.alibabacloud-credentials: relax aiofiles
-Date: Sat, 07 Mar 2026 10:31:56 +0000
-Message-ID: <497512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.alibabacloud-credentials: relax aiofiles
+Date: Sat, 07 Mar 2026 10:31:57 +0000
+Message-ID: <497512.patch.831e44d28a75@nixpkgs.nixlore.dev>
+In-Reply-To: <497512@nixpkgs.nixlore.dev>
+References: <497512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497512/commits/831e44d28a754b4d920d31ee54cdb2a2c1841a9c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497512
-base-commit: 41b066403a2371af35f5c7e39c5d4ac61b2dc91d
+ .../python-modules/alibabacloud-credentials/default.nix         | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/alibabacloud-credentials/default.nix b/pkgs/development/python-modules/alibabacloud-credentials/default.nix
+index b02b012391f8..8ca36ded04ec 100644
+--- a/pkgs/development/python-modules/alibabacloud-credentials/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-credentials/default.nix
+@@ -20,6 +20,8 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-gEKCgLS8+VRh1B0UkKIjYLi2fRgpvx6zj3T6vMaT8bM=";
+   };
+ 
++  pythonRelaxDeps = [ "aiofiles" ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
