@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wox: 2.0.0 -> 2.0.1
-Date: Sat, 07 Mar 2026 11:42:37 +0000
-Message-ID: <497530.patch.7f41b46f01ed@nixpkgs.nixlore.dev>
-In-Reply-To: <497530@nixpkgs.nixlore.dev>
-References: <497530@nixpkgs.nixlore.dev>
+Subject: prometheus exporters: nextcloud can be phased out
+Date: Sat, 07 Mar 2026 11:42:55 +0000
+Message-ID: <497531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497530/commits/7f41b46f01ed176e428a71d6d6b72901eba18adb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497531
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wo/wox/package.nix b/pkgs/by-name/wo/wox/package.nix
-index 44635613f247..e1a4ad1f1978 100644
---- a/pkgs/by-name/wo/wox/package.nix
-+++ b/pkgs/by-name/wo/wox/package.nix
-@@ -25,13 +25,13 @@
- }:
- 
- let
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Wox-launcher";
-     repo = "Wox";
-     tag = "v${version}";
--    hash = "sha256-6QJCv1geDff4noSaurVsO0Gz0g5+cdobG9DpKBcrMkA=";
-+    hash = "sha256-1g38ry6+iWiRBLVbgLNaotc/jlsG5LLVYvzJbmEjIdA=";
-   };
- 
-   metaCommon = {
+- Unstable (26.05)
+
+### Describe the bug
+
+nextcloud in version 33 got a built in prometheus exporter. 
+
+the existing prometheus exporter can be removed from nixpkgs.
+
+### Steps to reproduce
+
+-
+
+### Expected behaviour
+
+-
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+-
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/497531
