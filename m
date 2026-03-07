@@ -1,17 +1,35 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] colloid-cursors: init at 2025-07-19
-Date: Sat, 07 Mar 2026 06:23:18 +0000
-Message-ID: <487168.c4015717525@nixpkgs.nixlore.dev>
-In-Reply-To: <487168@nixpkgs.nixlore.dev>
-References: <487168@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 06:27:22 +0000
+Message-ID: <487168.rc2899106525@nixpkgs.nixlore.dev>
+In-Reply-To: <487168.patch.819c818085af@nixpkgs.nixlore.dev>
+References: <487168@nixpkgs.nixlore.dev> <487168.patch.819c818085af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487168#issuecomment-4015717525
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487168#discussion_r2899106525
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/co/colloid-cursors/package.nix b/pkgs/by-name/co/colloid-cursors/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +let
+> +  variantString = lib.optionalString (variant == "dark") "-dark";
+> +in
+> +assert lib.assertOneOf "variant" variant [
+> +  "dark"
+> +  "light"
+> +];
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6514
+```suggestion
+assert lib.assertOneOf "variant" variant [
+  "dark"
+  "light"
+];
+let
+  variantString = lib.optionalString (variant == "dark") "-dark";
+in
+```
