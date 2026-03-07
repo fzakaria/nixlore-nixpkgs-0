@@ -1,25 +1,36 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lemmy: Unauthenticated SSRF via file_type query parameter injection in image endpoint
-Date: Sat, 07 Mar 2026 14:09:00 +0000
-Message-ID: <497576@nixpkgs.nixlore.dev>
+Subject: Gokapi: Stored XSS in SVG Hotlinks
+Date: Sat, 07 Mar 2026 14:09:16 +0000
+Message-ID: <497577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497577
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-29178](https://nvd.nist.gov/vuln/detail/CVE-2026-29178)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0533)
-- affected package maintainers: cc @happysalada, @georgyo, @billewanick
+- [CVE-2026-28683](https://nvd.nist.gov/vuln/detail/CVE-2026-28683)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0534)
+- affected package maintainers: cc @delliottxyz
 
 ## Description
 
-Lemmy, a link aggregator and forum for the fediverse, is vulnerable to server-side request forgery via a dependency on activitypub_federation, a framework for ActivityPub federation in Rust. Prior to version 0.19.16, the GET /api/v4/image/{filename} endpoint is vulnerable to unauthenticated SSRF through parameter injection in the file_type query parameter. An attacker can inject arbitrary query parameters into the internal request to pict-rs, including the proxy parameter which causes pict-rs to fetch arbitrary URLs. This issue has been patched in version 0.19.16.
+Gokapi is a self-hosted file sharing server with automatic expiration and encryption support. Prior to version 2.2.3, if a malicious authenticated user uploads SVG and creates a hotlink for it, they can achieve stored XSS. This issue has been patched in version 2.2.3.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 
 Affected packages
-- `lemmy-server` (0.19.13@nixos-25.11, 0.19.15@nixos-unstable)
+- `gokapi` (2.1.0@nixos-25.11, 2.1.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/497576
+GitHub: https://github.com/NixOS/nixpkgs/issues/497577
