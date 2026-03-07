@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucc: 1.6.0 -> 1.7.0
-Date: Sat, 07 Mar 2026 18:39:19 +0000
-Message-ID: <497665.patch.e58417895d35@nixpkgs.nixlore.dev>
-In-Reply-To: <497665@nixpkgs.nixlore.dev>
-References: <497665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kernel updates for 2026-03-07
+Date: Sat, 07 Mar 2026 18:40:26 +0000
+Message-ID: <497657.r3909328796@nixpkgs.nixlore.dev>
+In-Reply-To: <497657@nixpkgs.nixlore.dev>
+References: <497657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497665/commits/e58417895d35fcbabba1b06cd70feaf97ca83237
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497657#pullrequestreview-3909328796
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uc/ucc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
-index d4470dbde4be..ae59eabb2cf3 100644
---- a/pkgs/by-name/uc/ucc/package.nix
-+++ b/pkgs/by-name/uc/ucc/package.nix
-@@ -40,13 +40,13 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "ucc";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "openucx";
-     repo = "ucc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xt138R3lSArfkxi/qJgR2xMlhhtm0hAwIUZBLpwFwvc=";
-+    hash = "sha256-YGvagagGcG6Jiy5VppnfdZ03Sb5+5dYU6NV+RS/KnHY=";
-   };
- 
-   outputs = [
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
