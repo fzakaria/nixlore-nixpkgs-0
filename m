@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinyauth: init at 5.0.1
-Date: Fri, 06 Mar 2026 15:20:33 +0000
-Message-ID: <476356.rc2896361286@nixpkgs.nixlore.dev>
-In-Reply-To: <476356.patch.82f035f07779@nixpkgs.nixlore.dev>
-References: <476356@nixpkgs.nixlore.dev> <476356.patch.82f035f07779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd-filter-dkimsign: fix libexec path inconsistency
+Date: Sat, 07 Mar 2026 16:20:07 +0000
+Message-ID: <476203.rc2900000645@nixpkgs.nixlore.dev>
+In-Reply-To: <476203.rc2657694672@nixpkgs.nixlore.dev>
+References: <476203@nixpkgs.nixlore.dev> <476203.rc2657694672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476356#discussion_r2896361286
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476203#discussion_r2900000645
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinyauth/package.nix b/pkgs/by-name/ti/tinyauth/package.nix
-> @@ -0,0 +1,111 @@
+> diff --git a/pkgs/by-name/op/opensmtpd/libexec_path.diff b/pkgs/by-name/op/opensmtpd/libexec_path.diff
+> @@ -0,0 +1,12 @@
 > [...]
-> +
-> +      mkdir -p $out/dist
-> +      cp -r dist $out
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +    outputHashAlgo = "sha256";
+> +index 2c78868c..4b29744d 100644
+> +--- a/configure.ac
+> ++++ b/configure.ac
+> +@@ -70,6 +70,7 @@ AS_CASE(["$host"],
+> + 			supported by bsd-setproctitle.c])
+> + ],
+> + 	[*-*-linux* | *-gnu* | *-k*bsd*-gnu*], [
+> ++		pkglibexecdir="$libexecdir/smtpd"
 
-```suggestion
-```
-This is redundant with the SRI hash below
+Sorry, I must had brain fog back in Jan, now I understand your concern and indeed the work on `opensmtpd` is not needed, I'm dropping the commit.
