@@ -1,12 +1,12 @@
 From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] colloid-cursors: init at 2025-07-19
-Date: Sat, 07 Mar 2026 06:54:59 +0000
-Message-ID: <487168.rc2899154818@nixpkgs.nixlore.dev>
-In-Reply-To: <487168.rc2899111153@nixpkgs.nixlore.dev>
-References: <487168@nixpkgs.nixlore.dev> <487168.rc2899111153@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 06:56:07 +0000
+Message-ID: <487168.rc2899157666@nixpkgs.nixlore.dev>
+In-Reply-To: <487168.rc2899111504@nixpkgs.nixlore.dev>
+References: <487168@nixpkgs.nixlore.dev> <487168.rc2899111504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487168#discussion_r2899154818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487168#discussion_r2899157666
 X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/co/colloid-cursors/package.nix b/pkgs/by-name/co/colloid-cursors/package.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +  };
+> +stdenvNoCC.mkDerivation {
+> +  pname = "colloid-cursors";
+> +  version = "2025-07-19";
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    # Loosely based on the install script: https://github.com/vinceliuice/Colloid-icon-theme/blob/main/cursors/install.sh
-> +    mkdir -p $out/share/icons
-> +    cp -r cursors/dist${variantString} $out/share/icons/Colloid${variantString}-cursors
+> +  src = fetchFromGitHub {
+> +    owner = "vinceliuice";
+> +    repo = "Colloid-icon-theme";
+> +    tag = "2025-07-19";
 
 Done.
