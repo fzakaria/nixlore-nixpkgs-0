@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-swiftclient: 4.9.0 -> 4.10.0
-Date: Sat, 07 Mar 2026 21:52:10 +0000
-Message-ID: <497188.closed.1772920330@nixpkgs.nixlore.dev>
-In-Reply-To: <497188@nixpkgs.nixlore.dev>
-References: <497188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-common: 1.37.2-unstable-2026-02-16 -> 1.37.3-unstable-2026-03-02
+Date: Sat, 07 Mar 2026 21:55:24 +0000
+Message-ID: <497083.c4017474408@nixpkgs.nixlore.dev>
+In-Reply-To: <497083@nixpkgs.nixlore.dev>
+References: <497083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497083#issuecomment-4017474408
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've made the backport locally, but the build takes ages for some reason.
