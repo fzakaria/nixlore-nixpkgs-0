@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: remove
-Date: Fri, 06 Mar 2026 23:14:55 +0000
-Message-ID: <487308.merged.1772838895@nixpkgs.nixlore.dev>
-In-Reply-To: <487308@nixpkgs.nixlore.dev>
-References: <487308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goofcord: 1.7.1 -> 2.2.0
+Date: Sat, 07 Mar 2026 03:30:02 +0000
+Message-ID: <487177.c4015421909@nixpkgs.nixlore.dev>
+In-Reply-To: <487177@nixpkgs.nixlore.dev>
+References: <487177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487308
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487177#issuecomment-4015421909
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63527c28712c6ff8475e31fe952394844989e0f3.
+2.1.1 is out.
