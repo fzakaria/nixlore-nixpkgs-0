@@ -1,46 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gwcs: remove --doctest-rst
-Date: Sat, 07 Mar 2026 11:36:11 +0000
-Message-ID: <497528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gwcs: remove --doctest-rst
+Date: Sat, 07 Mar 2026 11:36:12 +0000
+Message-ID: <497528.patch.c919abde31f3@nixpkgs.nixlore.dev>
+In-Reply-To: <497528@nixpkgs.nixlore.dev>
+References: <497528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497528/commits/c919abde31f357a3c9f7d0e049c748a66f3b7449
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497528
-base-commit: aba1fbb8580623dffb93bb1108012a55a87cbf53
+ pkgs/development/python-modules/gwcs/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gwcs/default.nix b/pkgs/development/python-modules/gwcs/default.nix
+index 5f9d43c78d73..7053149a64d5 100644
+--- a/pkgs/development/python-modules/gwcs/default.nix
++++ b/pkgs/development/python-modules/gwcs/default.nix
+@@ -25,6 +25,10 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-0iUnapBn8yDCx1tqHD10Ljid15yBuqlICyFuva2LNPk=";
+   };
+ 
++  postPatch = ''
++    sed -i "/--doctest-rst/d" pyproject.toml
++  '';
++
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -39,9 +43,7 @@ buildPythonPackage (finalAttrs: {
+     scipy
+   ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "gwcs" ];
+ 
