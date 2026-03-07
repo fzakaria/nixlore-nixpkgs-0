@@ -1,67 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux/common-config: update for 7.0, tweak preemption settings
+Subject: [PATCH 0/2] eslint: 9.39.2 -> 10.0.3
 Date: Sat, 07 Mar 2026 18:08:52 +0000
-Message-ID: <497657.patch.b215ccdf1cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <497657@nixpkgs.nixlore.dev>
-References: <497657@nixpkgs.nixlore.dev>
+Message-ID: <497658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497657/commits/b215ccdf1cc7a8d87167fb775097ffa738a888fe
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497658
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+Changelog: https://github.com/eslint/eslint/blob/v10.0.3/CHANGELOG.md
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 23b8aabf4e9a..66859facc6d9 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -575,7 +575,7 @@ let
-             # Enable Hyper-V Synthetic DRM Driver
-             DRM_HYPERV = whenAtLeast "5.14" module;
-             # And disable the legacy framebuffer driver when we have the new one
--            FB_HYPERV = whenAtLeast "5.14" no;
-+            FB_HYPERV = whenBetween "5.14" "7.0" no;
-           }
-       // lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux") {
-         # Intel GVT-g graphics virtualization supports 64-bit only
-@@ -739,7 +739,9 @@ let
-       NFS_FSCACHE = yes;
-       NFS_SWAP = yes;
-       NFS_V3_ACL = yes;
--      NFS_V4_1 = yes; # NFSv4.1 client support
-+      # NFSv4.1 is enabled unconditionally on 7.0 and up
-+      # see: https://github.com/torvalds/linux/commit/7537db24806fdc3d3ec4fef53babdc22c9219e75
-+      NFS_V4_1 = whenOlder "7.0" yes;
-       NFS_V4_2 = yes;
-       NFS_V4_SECURITY_LABEL = yes;
-       NFS_LOCALIO = whenAtLeast "6.12" yes;
-@@ -1168,7 +1170,7 @@ let
- 
-         ACCESSIBILITY = yes; # Accessibility support
-         AUXDISPLAY = yes; # Auxiliary Display support
--        HIPPI = yes;
-+        HIPPI = whenOlder "7.0" yes;
-         MTD_COMPLEX_MAPPINGS = yes; # needed for many devices
- 
-         SCSI_LOWLEVEL = yes; # enable lots of SCSI devices
-@@ -1378,8 +1380,14 @@ let
-         HMM_MIRROR = yes;
-         DRM_AMDGPU_USERPTR = yes;
- 
-+        # We want to prefer PREEMPT_LAZY when available, and fall back on PREEMPT_VOLUNTARY.
-+        # It just so happens that kconfig asks for PREEMPT_LAZY first, so doing it like this
-+        # does what we want.
-+        # FIXME: This is stupid and bad.
-+        # See: https://github.com/torvalds/linux/commit/7dadeaa6e851e7d67733f3e24fc53ee107781d0f
-         PREEMPT = no;
--        PREEMPT_VOLUNTARY = yes;
-+        PREEMPT_LAZY = option yes;
-+        PREEMPT_VOLUNTARY = option yes;
- 
-         X86_AMD_PLATFORM_DEVICE = lib.mkIf stdenv.hostPlatform.isx86 yes;
-         X86_PLATFORM_DRIVERS_DELL = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "5.12" yes);
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497658
+base-commit: 5a60c0dff24e7109c0e87fd53e5bbc0032fa0cbd
