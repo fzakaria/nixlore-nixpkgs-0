@@ -1,31 +1,31 @@
 From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixosTests/common: switch to virtio-gpu-pci driver
-Date: Sat, 07 Mar 2026 04:52:09 +0000
-Message-ID: <497449.patch.0f6270062e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixosTests.freetube: unmark as broken on aarch64
+Date: Sat, 07 Mar 2026 04:52:10 +0000
+Message-ID: <497449.patch.1b9006ab30d2@nixpkgs.nixlore.dev>
 In-Reply-To: <497449@nixpkgs.nixlore.dev>
 References: <497449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497449/commits/0f6270062e413f3d58409f02f5caa42b39eac8a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497449/commits/1b9006ab30d20f77ee72ff8f69b12efe2462e259
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works on aarch64 while "-vga virtio" does not.
 ---
- nixos/tests/common/wayland-cage.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/freetube.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/tests/common/wayland-cage.nix b/nixos/tests/common/wayland-cage.nix
-index fd0700941392..38b052a0773e 100644
---- a/nixos/tests/common/wayland-cage.nix
-+++ b/nixos/tests/common/wayland-cage.nix
-@@ -8,6 +8,6 @@
-   };
+diff --git a/nixos/tests/freetube.nix b/nixos/tests/freetube.nix
+index 1d4b59a03102..ef3a845d2b6f 100644
+--- a/nixos/tests/freetube.nix
++++ b/nixos/tests/freetube.nix
+@@ -35,8 +35,6 @@ let
+           "${name}" = machine;
+         };
+         meta.maintainers = with pkgs.lib.maintainers; [ kirillrdy ];
+-        # time-out on ofborg
+-        meta.broken = pkgs.stdenv.hostPlatform.isAarch64;
+         enableOCR = true;
  
-   virtualisation = {
--    qemu.options = [ "-vga virtio" ];
-+    qemu.options = [ "-vga none -device virtio-gpu-pci" ];
-   };
- }
+         testScript = ''
