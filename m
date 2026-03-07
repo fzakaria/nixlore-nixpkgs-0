@@ -1,38 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] arrow-cpp: specify extra PROTOBUF_HOME variable for apache-orc
-Date: Sat, 07 Mar 2026 09:02:08 +0000
-Message-ID: <497493.patch.c89e51ff4709@nixpkgs.nixlore.dev>
-In-Reply-To: <497493@nixpkgs.nixlore.dev>
-References: <497493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 10.3.0 -> 10.4.0
+Date: Sat, 07 Mar 2026 09:04:04 +0000
+Message-ID: <497490.merged.1772874244@nixpkgs.nixlore.dev>
+In-Reply-To: <497490@nixpkgs.nixlore.dev>
+References: <497490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/c89e51ff4709d2fb8536ba049a3d0017f636f6c6
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497490
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CMake declarations for apache-orc expect the presence of
-`PROTOBUF_HOME` in order to consider the library found, in addition to
-the currently specified zstd and lz4 locations. We add it accordingly.
----
- pkgs/by-name/ar/arrow-cpp/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index 9d1a29b09cc6..ad816e4ff8cc 100644
---- a/pkgs/by-name/ar/arrow-cpp/package.nix
-+++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -131,8 +131,10 @@ stdenv.mkDerivation (finalAttrs: {
-       };
- 
-       # apache-orc looks for things in caps
--      LZ4_ROOT = lz4;
--      ZSTD_ROOT = zstd.dev;
-+      LZ4_HOME = lz4;
-+      PROTOBUF_HOME = protobuf;
-+      SNAPPY_HOME = snappy.dev;
-+      ZSTD_HOME = zstd.dev;
-       ARROW_TEST_DATA = "${arrow-testing}/data";
-       PARQUET_TEST_DATA = "${parquet-testing}/data";
-       GTEST_FILTER =
+Merged into master as 6b8be50d2f1e869f55cc8dda137cb14ad7a5aa5d.
