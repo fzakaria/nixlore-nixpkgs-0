@@ -1,32 +1,59 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpExtensions.openswoole: disable for php < 8.3, enable for php 8.5
-Date: Sat, 07 Mar 2026 09:46:19 +0000
-Message-ID: <497505.patch.184b05012c90@nixpkgs.nixlore.dev>
-In-Reply-To: <497505@nixpkgs.nixlore.dev>
-References: <497505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] public-inbox: 1.9.0 -> 2.1.0
+Date: Sat, 07 Mar 2026 09:47:26 +0000
+Message-ID: <497503.c4016117428@nixpkgs.nixlore.dev>
+In-Reply-To: <497503@nixpkgs.nixlore.dev>
+References: <497503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497505/commits/184b05012c90300739953460f0e0470de925a265
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497503#issuecomment-4016117428
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openswoole 26.x dropped support for PHP 8.2 and older, and now
-supports PHP 8.5.
----
- pkgs/development/php-packages/openswoole/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
-index 865979da3efc..f3919b0272a4 100644
---- a/pkgs/development/php-packages/openswoole/default.nix
-+++ b/pkgs/development/php-packages/openswoole/default.nix
-@@ -35,6 +35,6 @@ buildPecl {
-       You can use the sync or async, Coroutine API to write whole applications or create thousands of light weight Coroutines within one Linux process.
-     '';
-     teams = [ lib.teams.php ];
--    broken = lib.versionOlder php.version "8.2" || lib.versionAtLeast php.version "8.5";
-+    broken = lib.versionOlder php.version "8.3";
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497503`
+Commit: [`8b62a0b087254a349f83145bc799c3898a386ea1`](https://github.com/NixOS/nixpkgs/commit/8b62a0b087254a349f83145bc799c3898a386ea1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b62a0b087254a349f83145bc799c3898a386ea1..pull/497503/head))
+Merge: [`0ce8c3d9e79d2f9bf172bd3e83d48836d4f71989`](https://github.com/NixOS/nixpkgs/commit/0ce8c3d9e79d2f9bf172bd3e83d48836d4f71989)
+
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/22796643877
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- public-inbox
+- public-inbox.devdoc
+- public-inbox.sa_config
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- public-inbox
+- public-inbox.devdoc
+- public-inbox.sa_config
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- public-inbox
+- public-inbox.devdoc
+- public-inbox.sa_config
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- public-inbox
+- public-inbox.devdoc
+- public-inbox.sa_config
