@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] maven: add meta.changelog
-Date: Sat, 07 Mar 2026 18:47:04 +0000
-Message-ID: <497667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maven: add meta.changelog
+Date: Sat, 07 Mar 2026 18:47:05 +0000
+Message-ID: <497667.patch.4add0778e47a@nixpkgs.nixlore.dev>
+In-Reply-To: <497667@nixpkgs.nixlore.dev>
+References: <497667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497667/commits/4add0778e47a9b5a3a6a84fbbf6de1868ff9dd3d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #497430.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4ed976945e40239a6f99e687a6bbe90167ea713d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497667
-base-commit: 72d811454c106021f8475437057643e3e3f70bf1
+ pkgs/by-name/ma/maven/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
+index 20d6103e48d0..3461828bfb9b 100644
+--- a/pkgs/by-name/ma/maven/package.nix
++++ b/pkgs/by-name/ma/maven/package.nix
+@@ -78,6 +78,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       manage a project's build, reporting and documentation from a central piece
+       of information.
+     '';
++    changelog = "https://maven.apache.org/docs/${finalAttrs.version}/release-notes.html";
+     sourceProvenance = with lib.sourceTypes; [
+       binaryBytecode
+       binaryNativeCode
