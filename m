@@ -1,56 +1,66 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] apache-orc: 2.2.1 -> 2.3.0
-Date: Sat, 07 Mar 2026 09:02:05 +0000
-Message-ID: <497493.patch.ed0f31832589@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] apache-orc: fix linking against abseil libraries
+Date: Sat, 07 Mar 2026 09:02:06 +0000
+Message-ID: <497493.patch.180b26240737@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/ed0f31832589481a4f750cb40a4c5e7b188135d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/180b26240737a9d74582effc5e157e7f6c29e9db
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/apache/orc/releases/tag/v2.3.0
----
- pkgs/by-name/ap/apache-orc/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Orc's CMake declarations do not correctly attempt to link in abseil, so
+we add the relevant library they need. Without these, we get errors
+like:
 
+```
+<store path>/bin/ld: <store path>/lib/libabsl_raw_hash-set.so.2601.0.0:
+error adding symbols: DSO missing from command line
+```
+---
+ pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch | 12 ++++++++++++
+ pkgs/by-name/ap/apache-orc/package.nix             |  9 +++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch
+
+diff --git a/pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch b/pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch
+new file mode 100644
+index 000000000000..4c1416901f02
+--- /dev/null
++++ b/pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch
+@@ -0,0 +1,12 @@
++diff --git a/tools/src/CMakeLists.txt b/tools/src/CMakeLists.txt
++index 81e2da6f19..cdb809aed9 100644
++--- a/tools/src/CMakeLists.txt
+++++ b/tools/src/CMakeLists.txt
++@@ -64,6 +64,7 @@
++ target_link_libraries (orc-metadata
++   orc-tools-common
++   orc::protobuf
+++  absl::raw_hash_set
++   )
++ 
++  add_executable (orc-statistics
 diff --git a/pkgs/by-name/ap/apache-orc/package.nix b/pkgs/by-name/ap/apache-orc/package.nix
-index 577eb5013e7e..6da289372c7d 100644
+index 6da289372c7d..86146a938cb6 100644
 --- a/pkgs/by-name/ap/apache-orc/package.nix
 +++ b/pkgs/by-name/ap/apache-orc/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "apache-orc";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "orc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H7nowl2pq31RIAmTUz15x48Wc99MljFJboc4F7Ln/zk=";
-+    hash = "sha256-QQdRzwmUF1Qwxg53kJv1Q6yFuHqSrLYwUxKt+6wK9Hs=";
+@@ -36,6 +36,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-QQdRzwmUF1Qwxg53kJv1Q6yFuHqSrLYwUxKt+6wK9Hs=";
    };
  
++  patches = [
++    # Orc's CMake declarations do not correctly attempt to link in abseil,
++    # so we add the relevant library they need. Without these, we get errors
++    # like:
++    # <store path>/bin/ld: <store path>/lib/libabsl_raw_hash-set.so.2601.0.0:
++    # error adding symbols: DSO missing from command line
++    ./cmake-link-abseil.patch
++  ];
++
    nativeBuildInputs = [
-@@ -65,12 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env = {
-     GTEST_HOME = gtest.dev;
--    LZ4_ROOT = lz4;
-+    LZ4_HOME = lz4;
-     ORC_FORMAT_URL = orc-format;
-     PROTOBUF_HOME = protobuf;
--    SNAPPY_ROOT = snappy.dev;
--    ZLIB_ROOT = zlib.dev;
--    ZSTD_ROOT = zstd.dev;
-+    SNAPPY_HOME = snappy.dev;
-+    ZLIB_HOME = zlib.dev;
-+    ZSTD_HOME = zstd.dev;
-   };
- 
-   meta = {
+     cmake
+   ];
