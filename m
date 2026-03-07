@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] calibre: backport multiple CVE patches
-Date: Sat, 07 Mar 2026 16:34:22 +0000
-Message-ID: <496499.c4016869820@nixpkgs.nixlore.dev>
-In-Reply-To: <496499@nixpkgs.nixlore.dev>
-References: <496499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: disable installation checks
+Date: Sat, 07 Mar 2026 17:37:47 +0000
+Message-ID: <496548.c4016995901@nixpkgs.nixlore.dev>
+In-Reply-To: <496548@nixpkgs.nixlore.dev>
+References: <496548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496499#issuecomment-4016869820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496548#issuecomment-4016995901
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2843
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2844
