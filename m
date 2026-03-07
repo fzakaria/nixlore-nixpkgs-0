@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: 1.14.14 -> 2.0.5
-Date: Sat, 07 Mar 2026 02:51:19 +0000
-Message-ID: <497256.c4015348097@nixpkgs.nixlore.dev>
-In-Reply-To: <497256@nixpkgs.nixlore.dev>
-References: <497256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fuse3: define alias on Darwin
+Date: Sat, 07 Mar 2026 02:54:57 +0000
+Message-ID: <497429.r3907103567@nixpkgs.nixlore.dev>
+In-Reply-To: <497429@nixpkgs.nixlore.dev>
+References: <497429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497256#issuecomment-4015348097
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497429#pullrequestreview-3907103567
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#492821
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
