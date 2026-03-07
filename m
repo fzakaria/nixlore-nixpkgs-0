@@ -1,19 +1,15 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "Kharacternyk" <Kharacternyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcpkg: 2025.10.17 -> 2026.01.16
-Date: Sat, 07 Mar 2026 09:56:04 +0000
-Message-ID: <493132.r3908403565@nixpkgs.nixlore.dev>
-In-Reply-To: <493132@nixpkgs.nixlore.dev>
-References: <493132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.modal: init at 1.3.5
+Date: Sat, 07 Mar 2026 14:57:43 +0000
+Message-ID: <493089.c4016655614@nixpkgs.nixlore.dev>
+In-Reply-To: <493089@nixpkgs.nixlore.dev>
+References: <493089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493132#pullrequestreview-3908403565
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493089#issuecomment-4016655614
+X-GitHub-Login: Kharacternyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good to me, and the tool is working as expected. Thank you!
-
-Reviewed-by: Guekka <Guekka@users.noreply.github.com>
+Hey @mana-byte, I believe I've fixed all the issues, thanks for reviewing. I cannot be completely sure that the darwin build doesn't fail further in the process though.
