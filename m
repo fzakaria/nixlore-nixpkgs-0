@@ -1,53 +1,28 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "MadeInShineA" <MadeInShineA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 4.12 -> 4.16
-Date: Sat, 07 Mar 2026 15:14:55 +0000
-Message-ID: <495833.c4016683702@nixpkgs.nixlore.dev>
-In-Reply-To: <495833@nixpkgs.nixlore.dev>
-References: <495833@nixpkgs.nixlore.dev>
+Subject: Re: Avoid using `default.target` in typical system-level systemd unit
+Date: Sat, 07 Mar 2026 15:42:52 +0000
+Message-ID: <495691.c4016733361@nixpkgs.nixlore.dev>
+In-Reply-To: <495691@nixpkgs.nixlore.dev>
+References: <495691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495833#issuecomment-4016683702
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495691#issuecomment-4016733361
+X-GitHub-Login: MadeInShineA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm starting to work on this!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm a bit confused about how to chose the correct option between `multi-user.target` and `graphical.target` and mostly how to test that I chose the right option.
 
-Command: `nixpkgs-review pr 495833`
-Commit: `436056af01c5d7d5bb3112b4ee3c96d23e5657f1`
+As I understood, the previous use of `default.target` was linking to either of the option depending of the need graphics or not. Therefore I would assume that `graphical.target` should be used when there is a need for graphics, and otherwise `multi-user.target`should be used ? 
 
----
-### `x86_64-linux`
+Which test / procedure should I run to make sure I chose the correct value ? 
 
-  :x: 1 package failed to build:
+Also should I make 1 pr for all the mentioned modules, or 1 pr per module ? What's usually the go to here ?
 
-- seaweedfs
 
----
+Sorry it's my first time trying to contribute to nixpkgs...
 
-Error logs: `x86_64-linux`
-
-seaweedfs
-<pre>created by google.golang.org/grpc/internal/transport.NewHTTP2Client in goroutine 1771
-	/build/source/vendor/google.golang.org/grpc/internal/transport/http2_client.go:467 +0x244b
-
-goroutine 1777 [chan receive]:
-google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0xc000c0e510, {0x135cde0, 0xc000c13180})
-	/build/source/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:88 +0xe5
-created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 1761
-	/build/source/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52 +0x11a
-
-goroutine 1801 [select]:
-google.golang.org/grpc/internal/transport.(*controlBuffer).get(0xc000a27180, 0x1)
-	/build/source/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:425 +0x108
-google.golang.org/grpc/internal/transport.(*loopyWriter).run(0xc00048c0a0)
-	/build/source/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:602 +0x78
-google.golang.org/grpc/internal/transport.NewHTTP2Client.func6()
-	/build/source/vendor/google.golang.org/grpc/internal/transport/http2_client.go:469 +0xd2
-created by google.golang.org/grpc/internal/transport.NewHTTP2Client in goroutine 1810
-	/build/source/vendor/google.golang.org/grpc/internal/transport/http2_client.go:467 +0x244b
-FAIL	github.com/seaweedfs/seaweedfs/test/volume_server/grpc	600.011s
-FAIL</pre>
+Thanks!!
