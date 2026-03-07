@@ -1,209 +1,118 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.langchain*: fixes
-Date: Sat, 07 Mar 2026 21:29:27 +0000
-Message-ID: <497680.c4017414482@nixpkgs.nixlore.dev>
-In-Reply-To: <497680@nixpkgs.nixlore.dev>
-References: <497680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] updateAutotoolsGnuConfigScriptsHook: fix error: attribute 'shell'
+Date: Sat, 07 Mar 2026 21:31:02 +0000
+Message-ID: <497701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680#issuecomment-4017414482
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497701
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix nixpkgs eval using `pkgsCross.aarch64-multiplatform` :
+`nix-env --option system x86_64-linux --nix-path nixpkgs=..../nixpkgs -f '<nixpkgs>' -qaP --out-path --no-allow-import-from-derivation -A pkgsCross.aarch64-multiplatform`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Before this PR, the output was :
+```log
+       … while querying the derivation named 'update-autotools-gnu-config-scripts-hook'
 
-Command: `nixpkgs-review pr 497680`
-Commit: `dfe5acbfb7c94494f8b191afefd3a0215bf696fd`
+       … while calling the 'getAttr' builtin
+         at «nix-internal»/derivation-internal.nix:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
 
----
-### `x86_64-linux`
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
 
-  :x: 2 packages failed to build:
+       … while evaluating derivation 'update-autotools-gnu-config-scripts-hook'
+         whose name attribute is located at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:536:13
 
-- python313Packages.executorch
-- python313Packages.executorch.dist
+       … while evaluating attribute 'gnu_config' of derivation 'update-autotools-gnu-config-scripts-hook'
+         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/top-level/all-packages.nix:290:7:
+          289|     substitutions = {
+          290|       gnu_config = gnu-config.override {
+             |       ^
+          291|         runtimeShell = targetPackages.stdenv.shell;
 
-  :white_check_mark: 152 packages built:
+       … while calling the 'getAttr' builtin
+         at «nix-internal»/derivation-internal.nix:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
 
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mlflow-server
-- mlflow-server.dist
-- open-webui
-- open-webui.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-core
-- python313Packages.langchain-core.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-fireworks.dist
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-google-genai.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mistralai.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-perplexity.dist
-- python313Packages.langchain-tests
-- python313Packages.langchain-tests.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.great-tables
-- python314Packages.great-tables.dist
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-anthropic.dist
-- python314Packages.langchain-aws
-- python314Packages.langchain-aws.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-core
-- python314Packages.langchain-core.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-fireworks
-- python314Packages.langchain-fireworks.dist
-- python314Packages.langchain-google-genai
-- python314Packages.langchain-google-genai.dist
-- python314Packages.langchain-groq
-- python314Packages.langchain-groq.dist
-- python314Packages.langchain-huggingface
-- python314Packages.langchain-huggingface.dist
-- python314Packages.langchain-mistralai
-- python314Packages.langchain-mistralai.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-ollama
-- python314Packages.langchain-ollama.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-perplexity
-- python314Packages.langchain-perplexity.dist
-- python314Packages.langchain-tests
-- python314Packages.langchain-tests.dist
-- python314Packages.langchain-text-splitters
-- python314Packages.langchain-text-splitters.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langchain.dist
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-postgres.dist
-- python314Packages.langgraph-checkpoint-sqlite
-- python314Packages.langgraph-checkpoint-sqlite.dist
-- python314Packages.langgraph-checkpoint.dist
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-cli.dist
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-prebuilt.dist
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-runtime-inmem.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.langgraph.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
-- python314Packages.shiny
-- python314Packages.shiny.dist
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'gnu-config-aarch64-unknown-linux-gnu-2024-01-01'
+         whose name attribute is located at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:536:13
+
+       … while evaluating attribute 'fixupPhase' of derivation 'gnu-config-aarch64-unknown-linux-gnu-2024-01-01'
+         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/by-name/gn/gnu-config/package.nix:57:3:
+           56|
+           57|   fixupPhase = ''
+             |   ^
+           58|     runHook preFixup
+
+       … while evaluating the attribute 'stdenv.shell'
+         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/booter.nix:144:5:
+          143|     __raw = true;
+          144|     stdenv.cc =
+             |     ^
+          145|       if buildPackages.stdenv.hasCC then
+
+       error: attribute 'shell' missing
+       at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/top-level/all-packages.nix:291:24:
+          290|       gnu_config = gnu-config.override {
+          291|         runtimeShell = targetPackages.stdenv.shell;
+             |                        ^
+          292|       };
+
+```
+This is related/inspired by : #116207 #207315 #347053
+
+## Things done
+
+- Built on platform: (nothing to build)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-python313Packages.executorch
-<pre>[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-pad/xx-pad-p4-scalar-u16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-transposev/xx-transposev-1x1-scalar-memcpy.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-8.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-4.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-32.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/vlog.c.o
-[ 97%] Linking CXX static library liboptimized_portable_kernels.a
-[ 97%] Linking C static library libxnnpack-microkernels-prod.a
-[ 97%] Built target optimized_portable_kernels
-[ 97%] Built target xnnpack-microkernels-prod
-make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
-make: *** [Makefile:221: portable_lib] Error 2
-error: command &#x27;/nix/store/csry57ibd85gpfl0w73kgpakyjc4i23p-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/497701
+base-commit: bfbe96615b82f8c9ebf337f1aae1a7a41af0cb4c
