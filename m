@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] protobufc: fix build
-Date: Sat, 07 Mar 2026 14:07:42 +0000
-Message-ID: <497358.c4016581160@nixpkgs.nixlore.dev>
-In-Reply-To: <497358@nixpkgs.nixlore.dev>
-References: <497358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapr-cli: 1.16.4 -> 1.17.0
+Date: Sat, 07 Mar 2026 14:08:37 +0000
+Message-ID: <497502.c4016582342@nixpkgs.nixlore.dev>
+In-Reply-To: <497502@nixpkgs.nixlore.dev>
+References: <497502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497358#issuecomment-4016581160
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497502#issuecomment-4016582342
+X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It currently blocks Firefox and a lot more.
+@NixOS/nixpkgs-merge-bot merge
