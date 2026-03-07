@@ -1,15 +1,15 @@
-From: "Teeco123" <Teeco123@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.kiosk-mode: 10.0.1 -> 11.0.0
-Date: Sat, 07 Mar 2026 19:13:47 +0000
-Message-ID: <497527.c4017148504@nixpkgs.nixlore.dev>
-In-Reply-To: <497527@nixpkgs.nixlore.dev>
-References: <497527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-common: 1.37.2-unstable-2026-02-16 -> 1.37.3-unstable-2026-03-02
+Date: Sat, 07 Mar 2026 19:15:20 +0000
+Message-ID: <497083.merged.1772910920@nixpkgs.nixlore.dev>
+In-Reply-To: <497083@nixpkgs.nixlore.dev>
+References: <497083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497527#issuecomment-4017148504
-X-GitHub-Login: Teeco123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497083
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should i keep it as draft until HA 2026.3.0?
+Merged into master as 64807957b4de4d7f2d1f7e77248a47077b172545.
