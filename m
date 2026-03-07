@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysyncthru: 0.8.0 -> 0.10.1
-Date: Sat, 07 Mar 2026 06:21:11 +0000
-Message-ID: <497446.merged.1772864471@nixpkgs.nixlore.dev>
-In-Reply-To: <497446@nixpkgs.nixlore.dev>
-References: <497446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prek: 0.3.0 -> 0.3.4
+Date: Sat, 07 Mar 2026 06:32:48 +0000
+Message-ID: <497124.c4015732374@nixpkgs.nixlore.dev>
+In-Reply-To: <497124@nixpkgs.nixlore.dev>
+References: <497124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497124#issuecomment-4015732374
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fbd4361b3a128506685a89bb18ff29ff23f6c59.
+Hi @l0b0, you might want to take a look at this PR that we recently merged: https://github.com/NixOS/nixpkgs/pull/497147 -- tests are gone, as the exclusion list was too long and just blocked automatic upgrades. I was planning to rely on cargo-nextest ability to archive everything needed, and then run tests elsewhere, so I could write a NixOS tests for prek. That'll take a while, thus, if you want to try, please feel free.
