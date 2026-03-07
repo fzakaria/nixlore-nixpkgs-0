@@ -1,17 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] labymod-launcher: move icon to spec-compliant location
-Date: Sat, 07 Mar 2026 02:09:08 +0000
-Message-ID: <495792.r3906981320@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 02:14:41 +0000
+Message-ID: <495792.merged.1772849681@nixpkgs.nixlore.dev>
 In-Reply-To: <495792@nixpkgs.nixlore.dev>
 References: <495792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495792#pullrequestreview-3906981320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495792
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 60e7e5540c3a139990ca3ce61a528fad48757504.
