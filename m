@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.13.0 -> 1.13.2
-Date: Sat, 07 Mar 2026 18:07:42 +0000
-Message-ID: <497459.c4017041416@nixpkgs.nixlore.dev>
-In-Reply-To: <497459@nixpkgs.nixlore.dev>
-References: <497459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openpgp-card-tools: 0.11.10 -> 0.11.11
+Date: Sat, 07 Mar 2026 18:09:15 +0000
+Message-ID: <497550.r3909244809@nixpkgs.nixlore.dev>
+In-Reply-To: <497550@nixpkgs.nixlore.dev>
+References: <497550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497459#issuecomment-4017041416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497550#pullrequestreview-3909244809
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update the ldflags/build tags to match upstream defaults in https://github.com/SagerNet/sing-box/tree/v1.13.2/release, see also https://sing-box.sagernet.org/installation/build-from-source/#for-downstream-packagers
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
