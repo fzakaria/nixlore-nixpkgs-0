@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enzyme: 0.0.249 -> 0.0.250
-Date: Sat, 07 Mar 2026 15:41:05 +0000
-Message-ID: <497598.patch.296000dab0b0@nixpkgs.nixlore.dev>
-In-Reply-To: <497598@nixpkgs.nixlore.dev>
-References: <497598@nixpkgs.nixlore.dev>
+Subject: Authlib: Setting `alg: none` and a blank signature appears to bypass signature verification
+Date: Sat, 07 Mar 2026 15:42:38 +0000
+Message-ID: <497599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497598/commits/296000dab0b04bd2929e3eb5e254e50cceb544fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497599
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enzyme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-28802](https://nvd.nist.gov/vuln/detail/CVE-2026-28802)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0540)
+- affected package maintainers: cc @flokli
 
-diff --git a/pkgs/by-name/en/enzyme/package.nix b/pkgs/by-name/en/enzyme/package.nix
-index 9f34ddd41e0a..5613977152eb 100644
---- a/pkgs/by-name/en/enzyme/package.nix
-+++ b/pkgs/by-name/en/enzyme/package.nix
-@@ -7,13 +7,13 @@
- }:
- llvmPackages.stdenv.mkDerivation rec {
-   pname = "enzyme";
--  version = "0.0.249";
-+  version = "0.0.250";
- 
-   src = fetchFromGitHub {
-     owner = "EnzymeAD";
-     repo = "Enzyme";
-     rev = "v${version}";
--    hash = "sha256-M15AUk5x/vB6TpWVXueXGAChnlVvKCgrQxJb6tY2Y0M=";
-+    hash = "sha256-wyvYVI/HmCtBwIb1mIYJ/p2YQTH8fleP3xPUZsMeb1U=";
-   };
- 
-   postPatch = ''
+## Description
+
+Authlib is a Python library which builds OAuth and OpenID Connect servers. From version 1.6.5 to before version 1.6.7, previous tests involving passing a malicious JWT containing alg: none and an empty signature was passing the signature verification step without any changes to the application code when a failure was expected.. This issue has been patched in version 1.6.7.
+
+Affected packages
+- `python313Packages.authlib` (1.6.6@nixos-unstable)
+- `python314Packages.authlib` (1.6.6@nixos-unstable)
+
+## Additional comment
+```
+https://github.com/authlib/authlib/security/advisories/GHSA-7wc2-qxgw-g8gg
+https://github.com/authlib/authlib/commit/a61c2acb807496e67f32051b5f1b1d5ccf8f0a75
+https://github.com/authlib/authlib/commit/b87c32ed07b8ae7f805873e1c9cafd1016761df7
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/497599
