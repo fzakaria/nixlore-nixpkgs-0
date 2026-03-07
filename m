@@ -1,17 +1,15 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: 0.29.1 -> 0.31.1
-Date: Sat, 07 Mar 2026 11:42:07 +0000
-Message-ID: <494791.rc2899567458@nixpkgs.nixlore.dev>
-In-Reply-To: <494791.rc2884491649@nixpkgs.nixlore.dev>
-References: <494791@nixpkgs.nixlore.dev> <494791.rc2884491649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rust-rover: 2025.3.3 -> 2025.3.4
+Date: Sat, 07 Mar 2026 13:33:32 +0000
+Message-ID: <494574.merged.1772890412@nixpkgs.nixlore.dev>
+In-Reply-To: <494574@nixpkgs.nixlore.dev>
+References: <494574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494791#discussion_r2899567458
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494574
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl/repair_org.msgpack-msgpack-core_lockfiles.patch b/pkgs/by-name/pk/pkl/repair_org.msgpack-msgpack-core_lockfiles.patch
-
-interestingly enough, the lockfile was out of sync on the previous release as well
+Merged into master as f15eb0d4edbe6771a05245cb37a14e4e0da0db3f.
