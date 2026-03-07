@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylua: 2.3.1 -> 2.4.0
-Date: Sat, 07 Mar 2026 16:37:29 +0000
-Message-ID: <497614.merged.1772901449@nixpkgs.nixlore.dev>
-In-Reply-To: <497614@nixpkgs.nixlore.dev>
-References: <497614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11docker: 7.6.0-unstable-2024-04-04 -> 7.8.0
+Date: Sat, 07 Mar 2026 16:37:34 +0000
+Message-ID: <497617.c4016877078@nixpkgs.nixlore.dev>
+In-Reply-To: <497617@nixpkgs.nixlore.dev>
+References: <497617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497614
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497617#issuecomment-4016877078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f74fc46e880e61307522926d34faa7a5a5d5acae.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6518
