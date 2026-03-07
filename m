@@ -1,17 +1,41 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Dewm-Bot" <Dewm-Bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: 3.1.8 -> 3.1.9
-Date: Sat, 07 Mar 2026 05:37:40 +0000
-Message-ID: <495259.r3907587082@nixpkgs.nixlore.dev>
-In-Reply-To: <495259@nixpkgs.nixlore.dev>
-References: <495259@nixpkgs.nixlore.dev>
+Subject: Re: tuned-ppd: fails because of unknown profile
+Date: Sat, 07 Mar 2026 06:13:15 +0000
+Message-ID: <495361.c4015700697@nixpkgs.nixlore.dev>
+In-Reply-To: <495361@nixpkgs.nixlore.dev>
+References: <495361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495259#pullrequestreview-3907587082
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495361#issuecomment-4015700697
+X-GitHub-Login: Dewm-Bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You have to change powersave to power-saver in the battery section...
+This config here works for me, I have the bazzite tuned profiles placed in /etc/tuned as per this config.
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+```nix
+    services.tlp.enable = false;
+
+    services.tuned.enable = true;
+    services.tuned.settings.daemon = true;
+    services.tuned.ppdSupport = true;
+    services.tuned.settings.profile_dirs = "/etc/tuned/";
+    services.tuned.ppdSettings = {
+        profiles = {
+            balanced = "balanced-bazzite";
+            performance = "throughput-performance-bazzite";
+            power-saver = "powersave-bazzite";
+        };
+        battery = {
+            balanced = "balanced-battery-bazzite";
+            performance = "balanced-bazzite";
+            power-saver = "powersave-battery-bazzite";
+        };
+        main = {
+            default = "balanced";
+            battery_detection = true;
+        };
+    };
+```
