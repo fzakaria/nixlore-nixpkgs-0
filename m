@@ -1,22 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Contract for files containing secrets
-Date: Sat, 07 Mar 2026 18:22:29 +0000
-Message-ID: <495303.c4017066334@nixpkgs.nixlore.dev>
-In-Reply-To: <495303@nixpkgs.nixlore.dev>
-References: <495303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.flashinfer: 0.6.1 -> 0.6.4
+Date: Sat, 07 Mar 2026 18:58:33 +0000
+Message-ID: <495151.rc2900290957@nixpkgs.nixlore.dev>
+In-Reply-To: <495151.rc2900192323@nixpkgs.nixlore.dev>
+References: <495151@nixpkgs.nixlore.dev> <495151.rc2900192323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#issuecomment-4017066334
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151#discussion_r2900290957
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i now understand what you mean about the machinery being intended to propagate defaults from the consuming modules, and how that intent has led to the three existing implementations.
-i think i'd be fine with ~~either of the three for now~~, tho on the first one it'd be good to document fragility issues still.
+> diff --git a/pkgs/development/python-modules/cuda-pathfinder/default.nix b/pkgs/development/python-modules/cuda-pathfinder/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  meta = {
+> +    description = "one-stop solution for locating CUDA components";
+> +    homepage = "https://github.com/NVIDIA/cuda-python/tree/main/cuda_pathfinder";
+> +    changelog = "https://nvidia.github.io/cuda-python/cuda-pathfinder/${finalAttrs.version}/release/${finalAttrs.version}-notes.html";
+> +    license = lib.licenses.unfreeRedistributable; # NVIDIA Proprietary Software
 
-edit: since one service could have many secrets, maybe this PR would end up maybe a bit less elegant than the second one to scale it
-
-> Maybe this contract should be renamed to "fileSecretsContract" or something like that.
-
-having the name mention files i would consider as helping clarify scope, yeah.
+https://github.com/NVIDIA/cuda-python/blob/main/cuda_pathfinder/LICENSE
