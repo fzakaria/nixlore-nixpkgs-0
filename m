@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.timm: 1.0.24 -> 1.0.25
-Date: Fri, 06 Mar 2026 23:00:51 +0000
-Message-ID: <493480.merged.1772838051@nixpkgs.nixlore.dev>
-In-Reply-To: <493480@nixpkgs.nixlore.dev>
-References: <493480@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Sat, 07 Mar 2026 10:34:39 +0000
+Message-ID: <493446.c4016213056@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493480
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-4016213056
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9505f3f989d4a7af743a1bc79dc19a49d1cb50fc.
+Yeah, S3 is nonexistent on most machines unless you want to spend (close to enterprise) money. Seems to have always been the case.
+
+I have a Ryzen 5800H laptop and S3 works fine, just like my T480. Yes, the CPU gets to 95 Celsius from time to time when gaming. The BIOS is quite locked away because it's a gaming laptop
