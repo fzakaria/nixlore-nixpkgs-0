@@ -1,15 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-remote-desktop: Not functioning
-Date: Sat, 07 Mar 2026 13:15:03 +0000
-Message-ID: <490350.closed.1772889303@nixpkgs.nixlore.dev>
-In-Reply-To: <490350@nixpkgs.nixlore.dev>
-References: <490350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: init at 3.0.1
+Date: Sat, 07 Mar 2026 14:01:36 +0000
+Message-ID: <490382.rc2899777461@nixpkgs.nixlore.dev>
+In-Reply-To: <490382.rc2881079774@nixpkgs.nixlore.dev>
+References: <490382@nixpkgs.nixlore.dev> <490382.rc2881079774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490350
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382#discussion_r2899777461
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/tu/tuxbox/package.nix b/pkgs/by-name/tu/tuxbox/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "tuxbox";
+> +  version = "3.0.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AndyCappDev";
+> +    repo = "tuxbox";
+> +    rev = "67e38741d1951267902cdb0583e7708a19571aa0";
+
+@SuperSandro2000 is this a blocker? I'm committed to stay up-to-date with any changes in upstream, so the use of a revision should not be too much of a problem.
