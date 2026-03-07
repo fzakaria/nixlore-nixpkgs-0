@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synthv1: 1.3.2 -> 1.4.1
-Date: Sat, 07 Mar 2026 12:51:55 +0000
-Message-ID: <497551.patch.f073b737608a@nixpkgs.nixlore.dev>
-In-Reply-To: <497551@nixpkgs.nixlore.dev>
-References: <497551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.16.900 -> 2.17.900
+Date: Sat, 07 Mar 2026 12:52:41 +0000
+Message-ID: <497480.merged.1772887961@nixpkgs.nixlore.dev>
+In-Reply-To: <497480@nixpkgs.nixlore.dev>
+References: <497480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497551/commits/f073b737608a6d6fe2bc738082c523d7db2de156
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497480
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/synthv1/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sy/synthv1/package.nix b/pkgs/by-name/sy/synthv1/package.nix
-index 17592763ae2d..b8c26a5d5eb9 100644
---- a/pkgs/by-name/sy/synthv1/package.nix
-+++ b/pkgs/by-name/sy/synthv1/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "synthv1";
--  version = "1.3.2";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/synthv1/synthv1-${finalAttrs.version}.tar.gz";
--    hash = "sha256-tCxgJdl5PMNvnhPZOsNhlS3LqBksmXBojfnSLZUZKMY=";
-+    hash = "sha256-z4jy6Zo7LaYLf3QoAXl0MvZ9rcZWThWwChGDJBY0HYg=";
-   };
- 
-   postPatch = ''
+Merged into master as 83e39bea75a5585faccce48dcb3d62bf1820d455.
