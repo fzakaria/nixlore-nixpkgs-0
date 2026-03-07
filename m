@@ -1,15 +1,15 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selfci: 0-unstable-2026-01-17 -> 0.5.0
-Date: Fri, 06 Mar 2026 23:30:54 +0000
-Message-ID: <490007.c4014773662@nixpkgs.nixlore.dev>
-In-Reply-To: <490007@nixpkgs.nixlore.dev>
-References: <490007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxhash: rename from xxHash
+Date: Sat, 07 Mar 2026 11:33:11 +0000
+Message-ID: <489737.merged.1772883191@nixpkgs.nixlore.dev>
+In-Reply-To: <489737@nixpkgs.nixlore.dev>
+References: <489737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490007#issuecomment-4014773662
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489737
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yo. There's such a thing as fetchFromRadicle already? Pushed a new version.
+Merged into staging as 3626ecbc14469935aeede19439617292016a7ba8.
