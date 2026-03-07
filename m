@@ -1,46 +1,66 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sing-box: 1.13.0 -> 1.13.2
-Date: Sat, 07 Mar 2026 06:17:23 +0000
-Message-ID: <497459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sing-box: 1.13.0 -> 1.13.2
+Date: Sat, 07 Mar 2026 06:17:24 +0000
+Message-ID: <497459.patch.ca6769f40e5f@nixpkgs.nixlore.dev>
+In-Reply-To: <497459@nixpkgs.nixlore.dev>
+References: <497459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497459/commits/ca6769f40e5ffc671feab1111794bdf27298b50e
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497459
-base-commit: 9d51fccd15f0605ccef6cb5042a41d8d4e8394c5
+ pkgs/by-name/si/sing-box/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 2998b4b4ee3d..b61a15c3a545 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -10,26 +10,30 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+-  version = "1.13.0";
++  version = "1.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "SagerNet";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lhkz/mXydZz5iJllqSp4skA4+jxs8oUmon/oFs98Zfc=";
++    hash = "sha256-hoqEaliddv9G91QdU1DQTag/HsViqRBML2a9iGNEcaI=";
+   };
+ 
+-  vendorHash = "sha256-vVLaG0PV1OXA+YL67BnrHJiSkNVzJbZ8TeMKbO2rMu0=";
++  vendorHash = "sha256-HAfBXVwwWM6x2Dj1jYXKrmeKtDMXRcYwkbondWkUonI=";
+ 
+   tags = [
++    "with_gvisor"
+     "with_quic"
+     "with_dhcp"
+     "with_wireguard"
+     "with_utls"
+     "with_acme"
+     "with_clash_api"
+-    "with_gvisor"
+     "with_tailscale"
++    "with_ccm"
++    "with_ocm"
++    "badlinkname"
++    "tfogo_checklinkname0"
+   ];
+ 
+   subPackages = [
+@@ -42,6 +46,8 @@ buildGoModule (finalAttrs: {
+ 
+   ldflags = [
+     "-X=github.com/sagernet/sing-box/constant.Version=${finalAttrs.version}"
++    "-X=internal/godebug.defaultGODEBUG=multipathtcp=0"
++    "-checklinkname=0"
+   ];
+ 
+   postInstall = ''
