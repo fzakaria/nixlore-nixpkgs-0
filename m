@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.homeassistant-stubs: 2026.2.3 -> 2026.3.1
-Date: Sat, 07 Mar 2026 09:00:56 +0000
-Message-ID: <497493.patch.727555b7584c@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Merge master into staging-next
+Date: Sat, 07 Mar 2026 09:00:57 +0000
+Message-ID: <497493.patch.28a1816c4172@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/727555b7584c147504ce4391fce512dcc820d49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/28a1816c417202bd0f4d7955a925f00627b52c67
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KapJI/homeassistant-stubs/compare/2026.2.3...2026.3.1
-
-Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2026.3.1
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index a14d16faaf9d..4013b2e2d616 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2026.2.3";
-+  version = "2026.3.1";
-   pyproject = true;
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     tag = version;
--    hash = "sha256-WImlT+rtIXwdVpph4T1VIksNPQ9U4nn0Bl23LRBaP/k=";
-+    hash = "sha256-l9ECa6hcJWtZDGTpQVuvZDiGaAn2nlywqVFy1Eg1p3E=";
-   };
- 
-   build-system = [
+[nixlore: commit 28a1816c417202bd0f4d7955a925f00627b52c67 is a merge and has no patch of its own.]
