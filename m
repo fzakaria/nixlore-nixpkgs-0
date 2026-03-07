@@ -1,66 +1,60 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] apache-orc: fix linking against abseil libraries
-Date: Sat, 07 Mar 2026 09:02:06 +0000
-Message-ID: <497493.patch.180b26240737@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] apache-orc: fix build with protobuf 34
+Date: Sat, 07 Mar 2026 09:02:07 +0000
+Message-ID: <497493.patch.fc00bcd2f582@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/180b26240737a9d74582effc5e157e7f6c29e9db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/fc00bcd2f5826ee0f2b840da387d33ccb60b4ae9
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Orc's CMake declarations do not correctly attempt to link in abseil, so
-we add the relevant library they need. Without these, we get errors
-like:
-
-```
-<store path>/bin/ld: <store path>/lib/libabsl_raw_hash-set.so.2601.0.0:
-error adding symbols: DSO missing from command line
-```
+Protobuf 34 adds `[[nodiscard]]` to several serialization functions. In
+order to avoid these warnings causing build failures, we add handling
+for this failure case
 ---
- pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch | 12 ++++++++++++
- pkgs/by-name/ap/apache-orc/package.nix             |  9 +++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch
+ pkgs/by-name/ap/apache-orc/package.nix            |  5 +++++
+ .../ap/apache-orc/protobuf34-nodiscard.patch      | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch
 
-diff --git a/pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch b/pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch
-new file mode 100644
-index 000000000000..4c1416901f02
---- /dev/null
-+++ b/pkgs/by-name/ap/apache-orc/cmake-link-abseil.patch
-@@ -0,0 +1,12 @@
-+diff --git a/tools/src/CMakeLists.txt b/tools/src/CMakeLists.txt
-+index 81e2da6f19..cdb809aed9 100644
-+--- a/tools/src/CMakeLists.txt
-++++ b/tools/src/CMakeLists.txt
-+@@ -64,6 +64,7 @@
-+ target_link_libraries (orc-metadata
-+   orc-tools-common
-+   orc::protobuf
-++  absl::raw_hash_set
-+   )
-+ 
-+  add_executable (orc-statistics
 diff --git a/pkgs/by-name/ap/apache-orc/package.nix b/pkgs/by-name/ap/apache-orc/package.nix
-index 6da289372c7d..86146a938cb6 100644
+index 86146a938cb6..57d13a92797e 100644
 --- a/pkgs/by-name/ap/apache-orc/package.nix
 +++ b/pkgs/by-name/ap/apache-orc/package.nix
-@@ -36,6 +36,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-QQdRzwmUF1Qwxg53kJv1Q6yFuHqSrLYwUxKt+6wK9Hs=";
-   };
- 
-+  patches = [
-+    # Orc's CMake declarations do not correctly attempt to link in abseil,
-+    # so we add the relevant library they need. Without these, we get errors
-+    # like:
-+    # <store path>/bin/ld: <store path>/lib/libabsl_raw_hash-set.so.2601.0.0:
-+    # error adding symbols: DSO missing from command line
-+    ./cmake-link-abseil.patch
-+  ];
+@@ -43,6 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # <store path>/bin/ld: <store path>/lib/libabsl_raw_hash-set.so.2601.0.0:
+     # error adding symbols: DSO missing from command line
+     ./cmake-link-abseil.patch
 +
-   nativeBuildInputs = [
-     cmake
++    # Protobuf 34 adds `[[nodiscard]]` to several serialization functions. In
++    # order to avoid these warnings causing build failures, we add handling for
++    # this failure case.
++    ./protobuf34-nodiscard.patch
    ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch b/pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch
+new file mode 100644
+index 000000000000..643b7da2aeca
+--- /dev/null
++++ b/pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch
+@@ -0,0 +1,15 @@
++diff --git a/c++/src/ColumnWriter.cc b/c++/src/ColumnWriter.cc
++index 9cdbae0709..d049e91bb1 100644
++--- a/c++/src/ColumnWriter.cc
+++++ b/c++/src/ColumnWriter.cc
++@@ -212,7 +212,9 @@
++       }
++     }
++     // write row index to output stream
++-    rowIndex->SerializeToZeroCopyStream(indexStream.get());
+++    if (!rowIndex->SerializeToZeroCopyStream(indexStream.get())) {
+++      throw std::logic_error("Failed to write index stream.");
+++    }
++ 
++     // construct row index stream
++     proto::Stream stream;
