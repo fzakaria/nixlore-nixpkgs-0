@@ -1,58 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pytest-insta: 0.3.0 -> 0.4.1
-Date: Sat, 07 Mar 2026 09:11:09 +0000
-Message-ID: <497497.patch.1c9c3372865e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pytest-insta: migrate to finalAttrs
+Date: Sat, 07 Mar 2026 09:11:10 +0000
+Message-ID: <497497.patch.1c531b5ca35e@nixpkgs.nixlore.dev>
 In-Reply-To: <497497@nixpkgs.nixlore.dev>
 References: <497497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497497/commits/1c9c3372865e096815f14a05d62d279d0b3c76c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497497/commits/1c531b5ca35ea1408e71661527919aa0f857d0b6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/vberlier/pytest-insta/blob/vv0.4.1/CHANGELOG.md
 ---
- .../python-modules/pytest-insta/default.nix       | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytest-insta/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytest-insta/default.nix b/pkgs/development/python-modules/pytest-insta/default.nix
-index 7367bf06824f..f67ebd1d0a07 100644
+index f67ebd1d0a07..d5915d05c96e 100644
 --- a/pkgs/development/python-modules/pytest-insta/default.nix
 +++ b/pkgs/development/python-modules/pytest-insta/default.nix
-@@ -4,23 +4,30 @@
-   fetchFromGitHub,
-   pytest,
-   pytestCheckHook,
-+  uv-build,
+@@ -8,7 +8,7 @@
    wrapt,
--  poetry-core,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: rec {
    pname = "pytest-insta";
--  version = "0.3.0";
-+  version = "0.4.1";
+   version = "0.4.1";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "vberlier";
      repo = pname;
-     tag = "v${version}";
--    hash = "sha256-kXsKM84yXdGE89KxUtxT2mINmS2lXkuEqB6a9oXZqGo=";
-+    hash = "sha256-zOhWDaCGkE/Ke2MLRyttDH85t+I9kfBZZwVDRN1sprs=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-zOhWDaCGkE/Ke2MLRyttDH85t+I9kfBZZwVDRN1sprs=";
    };
  
--  build-system = [ poetry-core ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.8,<0.10.0" "uv_build"
-+  '';
-+
-+  pythonRelaxDeps = [ "wrapt" ];
-+
-+  build-system = [ uv-build ];
- 
-   buildInputs = [ pytest ];
- 
+@@ -40,8 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Pytest plugin for snapshot testing";
+     homepage = "https://github.com/vberlier/pytest-insta";
+-    changelog = "https://github.com/vberlier/pytest-insta/blob/v${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/vberlier/pytest-insta/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
