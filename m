@@ -1,17 +1,17 @@
-From: "babeuh" <babeuh@users.noreply.github.com>
+From: "eprovst" <eprovst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] multiviewer-for-f1: fix updateScript
-Date: Sat, 07 Mar 2026 01:21:11 +0000
-Message-ID: <497406.rc2898614731@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 01:22:00 +0000
+Message-ID: <497406.rc2898616029@nixpkgs.nixlore.dev>
 In-Reply-To: <497406.rc2898539514@nixpkgs.nixlore.dev>
 References: <497406@nixpkgs.nixlore.dev> <497406.rc2898539514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497406#discussion_r2898614731
-X-GitHub-Login: babeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497406#discussion_r2898616029
+X-GitHub-Login: eprovst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
 
-TIL `__curPos`. Yes that looks like an improvement to me
+Ah, thanks! Can confirm that your `sed` script together with `__curPos.file` works (see latest commit).
