@@ -1,18 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "bgub" <bgub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eden: add dependency for theming support
-Date: Sat, 07 Mar 2026 08:40:09 +0000
-Message-ID: <495267.c4015980141@nixpkgs.nixlore.dev>
-In-Reply-To: <495267@nixpkgs.nixlore.dev>
-References: <495267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-pomodoro: init at 0.1.0
+Date: Sat, 07 Mar 2026 08:46:21 +0000
+Message-ID: <495307.c4015991955@nixpkgs.nixlore.dev>
+In-Reply-To: <495307@nixpkgs.nixlore.dev>
+References: <495307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495267#issuecomment-4015980141
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495307#issuecomment-4015991955
+X-GitHub-Login: bgub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've installed plasma on my laptop and `eden` from nixpkgs respects its theme out of the box so it's probably an issue with your system setup. Check if your `QT_PLUGIN_PATH` points to the relevant plugins, e.g.,
-```terminal
-IFS=:; find -H $QT_PLUGIN_PATH -name KDEPlasmaPlatformTheme6.so
-```
+Closing this for now. I'm not planning to carry a nixpkgs package forward at the moment, and NixOS users can use the Flatpak build instead: https://github.com/pop-os/cosmic-flatpak/pull/116
