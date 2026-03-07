@@ -1,41 +1,64 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dbt-common: 1.28.0-unstable-2025-08-14 -> 1.37.3-unstable-2026-03-02
-Date: Sat, 07 Mar 2026 22:05:46 +0000
-Message-ID: <497716.patch.73a8df26536f@nixpkgs.nixlore.dev>
-In-Reply-To: <497716@nixpkgs.nixlore.dev>
-References: <497716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle_9: 9.3.1 -> 9.4.0
+Date: Sat, 07 Mar 2026 22:06:13 +0000
+Message-ID: <497703.c4017496172@nixpkgs.nixlore.dev>
+In-Reply-To: <497703@nixpkgs.nixlore.dev>
+References: <497703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497716/commits/73a8df26536f397c1902be30429fd4a25aae7184
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497703#issuecomment-4017496172
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5471d921f98b34afeebfa09f9599c86300272077)
----
- pkgs/development/python-modules/dbt-common/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
-index 3f44d1da7e43..265dff294da8 100644
---- a/pkgs/development/python-modules/dbt-common/default.nix
-+++ b/pkgs/development/python-modules/dbt-common/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage {
-   pname = "dbt-common";
--  version = "1.28.0-unstable-2025-08-14";
-+  version = "1.37.3-unstable-2026-03-02";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dbt-labs";
-     repo = "dbt-common";
--    rev = "dd34e0a0565620863ff70c0b02421d84fcee8a02"; # They don't tag releases
--    hash = "sha256-hG6S+IIAR3Cu69oFapQUVoCdaiEQYeMQ/ekBuAXxPrI=";
-+    rev = "5b0fcac03a1a01e4001ef1ff75a4132cdb412886"; # They don't tag releases
-+    hash = "sha256-b4nMtIkQ8RzBjVexwoiv+V26P/7emdSEEj58BdaggnM=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497703`
+Commit: `32623710644a2101e5d5858fbd1ff78be016e39c`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- jabref
+- keyguard
+
+  :white_check_mark: 7 packages built:
+
+- corretto25
+- corretto25.debug
+- ed-odyssey-materials-helper
+- freeplane
+- gradle_9
+- gradle_9-unwrapped
+- nixpkgs-manual
+
+---
+
+Error logs: `x86_64-linux`
+
+jabref
+<pre>   &gt; Could not resolve all artifacts for configuration &#x27;classpath&#x27;.
+      &gt; Could not find org.jetbrains.kotlin:kotlin-stdlib:2.3.0.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.pom
+        Required by:
+            buildscript of project &#x27;:build-logic&#x27;
+      &gt; Could not find org.jetbrains.kotlin:kotlin-stdlib:2.3.0.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.pom
+        Required by:
+            buildscript of project &#x27;:build-logic&#x27; &gt; org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.4.2 &gt; org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.4.2
+
+* Try:
+&gt; If the artifact you are trying to retrieve can be found in the repository but without metadata in &#x27;Maven POM&#x27; format, you need to adjust the &#x27;metadataSources { ... }&#x27; of the repository declaration.
+&gt; Run with --stacktrace option to get the stack trace.
+&gt; Run with --info or --debug option to get more log output.
+&gt; Run with --scan to get full insights from a Build Scan (powered by Develocity).
+&gt; Get more help at https://help.gradle.org.
+
+BUILD FAILED in 16s</pre>
