@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phpExtensions.openswoole: 25.2.0 -> 26.2.0
-Date: Sat, 07 Mar 2026 09:46:18 +0000
-Message-ID: <497505.patch.ac75203859b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phpExtensions.openswoole: disable for php < 8.3, enable for php 8.5
+Date: Sat, 07 Mar 2026 09:46:19 +0000
+Message-ID: <497505.patch.184b05012c90@nixpkgs.nixlore.dev>
 In-Reply-To: <497505@nixpkgs.nixlore.dev>
 References: <497505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497505/commits/ac75203859b9a86d88f9b9e1f392e01d4064883e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497505/commits/184b05012c90300739953460f0e0470de925a265
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+openswoole 26.x dropped support for PHP 8.2 and older, and now
+supports PHP 8.5.
 ---
- pkgs/development/php-packages/openswoole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/openswoole/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
-index 2dec6017a672..865979da3efc 100644
+index 865979da3efc..f3919b0272a4 100644
 --- a/pkgs/development/php-packages/openswoole/default.nix
 +++ b/pkgs/development/php-packages/openswoole/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "25.2.0";
-+  version = "26.2.0";
- in
- buildPecl {
-   inherit version;
-@@ -19,7 +19,7 @@ buildPecl {
-     owner = "openswoole";
-     repo = "swoole-src";
-     rev = "v${version}";
--    hash = "sha256-1Bq/relLhjPRROikpCzSzzrelxW3AiMA5G17Ln2lg34=";
-+    hash = "sha256-fTr7CuWZt902YnTtEriWL8wjHni71N/u5upJqY+UvYs=";
+@@ -35,6 +35,6 @@ buildPecl {
+       You can use the sync or async, Coroutine API to write whole applications or create thousands of light weight Coroutines within one Linux process.
+     '';
+     teams = [ lib.teams.php ];
+-    broken = lib.versionOlder php.version "8.2" || lib.versionAtLeast php.version "8.5";
++    broken = lib.versionOlder php.version "8.3";
    };
- 
-   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
+ }
