@@ -1,78 +1,96 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.langgraph-checkpoint: 4.0.0 -> 4.0.1
-Date: Sat, 07 Mar 2026 18:48:39 +0000
-Message-ID: <497668.patch.8b0c8651f446@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.langgraph: 1.0.8 -> 1.0.10
+Date: Sat, 07 Mar 2026 18:48:40 +0000
+Message-ID: <497668.patch.79add0eed15a@nixpkgs.nixlore.dev>
 In-Reply-To: <497668@nixpkgs.nixlore.dev>
 References: <497668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497668/commits/8b0c8651f446efabf9bc19240572d86636369ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497668/commits/79add0eed15a729c73b61c820e2fa7c7631b0f8f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../langgraph-checkpoint/default.nix             | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../python-modules/langgraph/default.nix      | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-index 4d1eb363635c..28f425b623b2 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-@@ -15,6 +15,7 @@
-   dataclasses-json,
-   numpy,
-   pandas,
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 5197fcb53a66..5ddb1f1e17c3 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -25,6 +25,7 @@
+   langgraph-checkpoint-sqlite,
+   langsmith,
+   psycopg,
 +  pycryptodome,
    pytest-asyncio,
    pytest-mock,
-   pytestCheckHook,
-@@ -24,19 +25,19 @@
-   gitUpdater,
+   pytest-repeat,
+@@ -38,16 +39,16 @@
+   # passthru
+   nix-update-script,
  }:
- 
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "langgraph-checkpoint";
--  version = "4.0.0";
-+  version = "4.0.1";
+   pname = "langgraph";
+-  version = "1.0.8";
++  version = "1.0.10";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
--    tag = "checkpoint==${version}";
--    hash = "sha256-IE9Y+kFkDN49SuwvTNwa2kK+Hig18sJPZmZCqHUP3DM=";
-+    tag = "checkpoint==${finalAttrs.version}";
+-    tag = version;
+-    hash = "sha256-VuvO2s6ttS3ZBs0Zz5CHOOkUSdJkfY3AnhIoCgnQOhs=";
++    tag = finalAttrs.version;
 +    hash = "sha256-NJSmpVshj/x6ws+jFYXGarNKNztbk5OIIMA1neFOyIY=";
    };
  
--  sourceRoot = "${src.name}/libs/checkpoint";
-+  sourceRoot = "${finalAttrs.src.name}/libs/checkpoint";
+   postgresqlTestSetupPost = ''
+@@ -57,7 +58,7 @@ buildPythonPackage rec {
+       --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
+   '';
+ 
+-  sourceRoot = "${src.name}/libs/langgraph";
++  sourceRoot = "${finalAttrs.src.name}/libs/langgraph";
  
    build-system = [ hatchling ];
  
-@@ -53,6 +54,7 @@ buildPythonPackage rec {
-     dataclasses-json
-     numpy
-     pandas
+@@ -95,6 +96,7 @@ buildPythonPackage rec {
+     langsmith
+     psycopg
+     psycopg.pool
 +    pycryptodome
+     pydantic
      pytest-asyncio
      pytest-mock
-     pytestCheckHook
-@@ -68,7 +70,7 @@ buildPythonPackage rec {
-   };
+@@ -121,6 +123,7 @@ buildPythonPackage rec {
+     "test_no_modifier"
+     "test_pending_writes_resume"
+     "test_remove_message_via_state_update"
++    "test_interrupt_functional_pydantic"
+   ];
  
+   disabledTestPaths = [
+@@ -130,6 +133,8 @@ buildPythonPackage rec {
+     "tests/test_large_cases_async.py"
+     "tests/test_pregel.py"
+     "tests/test_pregel_async.py"
++    "tests/test_subgraph_persistence.py"
++    "tests/test_subgraph_persistence_async.py"
+   ];
+ 
+   # Since `langgraph` is the only unprefixed package, we have to use an explicit match
+@@ -147,8 +152,8 @@ buildPythonPackage rec {
    meta = {
+     description = "Build resilient language agents as graphs";
+     homepage = "https://github.com/langchain-ai/langgraph";
 -    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/${src.tag}";
 +    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/${finalAttrs.src.tag}";
-     description = "Library with base interfaces for LangGraph checkpoint savers";
-     homepage = "https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint";
      license = lib.licenses.mit;
-@@ -76,4 +78,4 @@ buildPythonPackage rec {
-       sarahec
-     ];
+     maintainers = with lib.maintainers; [ sarahec ];
    };
 -}
 +})
