@@ -1,17 +1,18 @@
-From: "metaspartan" <metaspartan@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mactop: 2.0.5 -> 2.0.9
-Date: Fri, 06 Mar 2026 20:58:19 +0000
-Message-ID: <477686.c4014115961@nixpkgs.nixlore.dev>
-In-Reply-To: <477686@nixpkgs.nixlore.dev>
-References: <477686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bentopdf: init at 1.15.4
+Date: Sat, 07 Mar 2026 11:36:51 +0000
+Message-ID: <477863.c4016303281@nixpkgs.nixlore.dev>
+In-Reply-To: <477863@nixpkgs.nixlore.dev>
+References: <477863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477686#issuecomment-4014115961
-X-GitHub-Login: metaspartan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477863#issuecomment-4016303281
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea it seems @natsukium is inactive, also current version is mactop v2.0.9 whenever I am added as a maintainer can get latest version added...
+What should we do about this PR since https://github.com/NixOS/nixpkgs/pull/484169 got merged?
 
-@ilkecan maybe can assist?
+Do we close it? or make it an update PR (`v1.11.2` -> `v1.15.4`)?
+The latest version is `v2.4.1`, so maybe there is no point in an intermediate update to `v1.15.4`.
