@@ -1,61 +1,46 @@
-From: "Brian McGillion" <bmg.avoin@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edk2: Fix cross-compile
-Date: Sat, 07 Mar 2026 06:10:17 +0000
-Message-ID: <497458.patch.cdf448de6019@nixpkgs.nixlore.dev>
-In-Reply-To: <497458@nixpkgs.nixlore.dev>
-References: <497458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.13.0 -> 1.13.2
+Date: Sat, 07 Mar 2026 06:17:23 +0000
+Message-ID: <497459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497458/commits/cdf448de601993a1dd47924c7b37f3c77d7b88a5
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497459
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  deep-merge env in mkDerivation to preserve GCC5 prefix
+## Things done
 
-  The shallow `//` merge in edk2.mkDerivation allowed consumers' `env`
-  attrs to completely overwrite the base `env` containing GCC5_*_PREFIX,
-  causing cross-compilation failures (e.g. x86_64 -> aarch64 OVMF) with
-  `gcc: error: unrecognized command-line option '-mlittle-endian'`.
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  Exclude `env` from the consumer attrs spread and explicitly deep-merge
-  it, ensuring GCC5_*_PREFIX is always set as a base while consumer `env`
-  keys (NIX_CFLAGS_COMPILE, PYTHON_COMMAND, etc.) are merged on top.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  Fixes regression from c7b9734f4ae8 ("edk2: move env variable(s) into
-  env for structuredAttrs").
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
 ---
- pkgs/by-name/ed/edk2/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index f37043b1d54e..32d2848178e1 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -182,8 +182,6 @@ stdenv.mkDerivation (finalAttrs: {
-           ++ attrs.nativeBuildInputs or [ ];
-           strictDeps = true;
- 
--          env.${"GCC5_${targetArch}_PREFIX"} = stdenv.cc.targetPrefix;
--
-           prePatch = ''
-             rm -rf BaseTools
-             ln -sv ${buildPackages.edk2}/BaseTools BaseTools
-@@ -211,7 +209,14 @@ stdenv.mkDerivation (finalAttrs: {
-         // removeAttrs attrs [
-           "nativeBuildInputs"
-           "depsBuildBuild"
-+          "env"
-         ]
-+        // {
-+          env = {
-+            ${"GCC5_${targetArch}_PREFIX"} = stdenv.cc.targetPrefix;
-+          }
-+          // (attrs.env or { });
-+        }
-       );
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/497459
+base-commit: 9d51fccd15f0605ccef6cb5042a41d8d4e8394c5
