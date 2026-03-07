@@ -1,48 +1,47 @@
-From: "Teeco123" <Teeco123@users.noreply.github.com>
+From: "Kacper Gajko" <kacper.gajko1@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.kiosk-mode: 10.0.1 -> 11.0.0
-Date: Sat, 07 Mar 2026 11:32:23 +0000
-Message-ID: <497527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.kiosk-mode: 10.0.1 -> 11.0.0
+Date: Sat, 07 Mar 2026 11:32:24 +0000
+Message-ID: <497527.patch.54fe1ba0f231@nixpkgs.nixlore.dev>
+In-Reply-To: <497527@nixpkgs.nixlore.dev>
+References: <497527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497527/commits/54fe1ba0f231977af5103cbd65cf43a932df7d11
 X-GitHub-Login: Teeco123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release](https://github.com/NemesisRE/kiosk-mode/releases/tag/v11.0.0)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/NemesisRE/kiosk-mode/compare/v10.0.1...v11.0.0
+Changelog: https://github.com/NemesisRE/kiosk-mode/releases/tag/v11.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497527
-base-commit: 1019050cd44aa1acda669009d59d259420c77b88
+ .../custom-lovelace-modules/kiosk-mode/package.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
+index 3e5bc5e5381b..5fd45f587fa7 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
+@@ -10,19 +10,19 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "kiosk-mode";
+-  version = "10.0.1";
++  version = "11.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nemesisre";
+     repo = "kiosk-mode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y8ck4Y8tmZkUv35n78u+PRc+i6wF6iuhYbQJ7wQPVqE=";
++    hash = "sha256-aAZkqTSzH3JXLhp7QGfTYLTMLCe2TrqvonPQrVyeC7w=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 3;
+-    hash = "sha256-4pTI5d1Mn/GtbjkOAyemxXN2k2rRj8kYS4t2C6OLVSc=";
++    hash = "sha256-aubBpCupXGemYmeO+Sao9nsUtCm01M7fALbpd4qe7cA=";
+   };
+ 
+   nativeBuildInputs = [
