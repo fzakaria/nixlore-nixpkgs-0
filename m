@@ -1,38 +1,48 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.openusd:_25.05.01_=E2=86=92_26.?= =?utf-8?q?03?=
-Date: Sat, 07 Mar 2026 20:55:39 +0000
-Message-ID: <497691.c4017333370@nixpkgs.nixlore.dev>
-In-Reply-To: <497691@nixpkgs.nixlore.dev>
-References: <497691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] node-red: 4.1.2 -> 4.1.7
+Date: Sat, 07 Mar 2026 20:58:11 +0000
+Message-ID: <497694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497691#issuecomment-4017333370
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497694
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Upstream now provides a package-lock.json, so the vendored lockfile and the update script are no longer needed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 497691`
-Commit: `916d18598dee8dea5db54597088d1d3df57fa027`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- blender
-- blendfarm
-- exhibit
-- f3d
-- f3d.man
-- openusd
-- python313Packages.f3d
-- python313Packages.f3d.man
-- python313Packages.openusd
-- python314Packages.f3d
-- python314Packages.f3d.man
-- python314Packages.openusd
+GitHub: https://github.com/NixOS/nixpkgs/pull/497694
+base-commit: 97f9ae06c2c29ad759c86b9dbff3b8acc794715b
