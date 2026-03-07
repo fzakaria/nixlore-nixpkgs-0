@@ -1,28 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-ui: 3.4.3 -> 3.5.0
-Date: Sat, 07 Mar 2026 19:04:29 +0000
-Message-ID: <497332.c4017135221@nixpkgs.nixlore.dev>
-In-Reply-To: <497332@nixpkgs.nixlore.dev>
-References: <497332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-common: 1.37.2-unstable-2026-02-16 -> 1.37.3-unstable-2026-03-02
+Date: Sat, 07 Mar 2026 19:09:56 +0000
+Message-ID: <497083.c4017142996@nixpkgs.nixlore.dev>
+In-Reply-To: <497083@nixpkgs.nixlore.dev>
+References: <497083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497332#issuecomment-4017135221
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497083#issuecomment-4017142996
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+build failures are pre-existing, this release includes the security fix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python313Packages.dbt-snowflake.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.dbt-adapters.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.dbt-bigquery.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.dbt-common.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.dbt-core.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.dbt-postgres.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.dbt-redshift.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.dbt-snowflake.x86_64-linux
