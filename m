@@ -1,33 +1,15 @@
-From: "Alex James" <git@alextjam.es>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.pyfuse3: limit platforms to Linux
-Date: Sat, 07 Mar 2026 09:01:38 +0000
-Message-ID: <497493.patch.e422aa3ab42c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.google-cloud-*: unpin protobuf (#498976)
+Date: Sat, 07 Mar 2026 09:01:39 +0000
+Message-ID: <497493.patch.22a9ed10d656@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/e422aa3ab42c0b73718bda6bc7186e7d174bce98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/22a9ed10d65609dc87563a0556e474e83f50c367
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyfuse3 currently depends on some Linux-only headers [1] and does not
-build on Darwin. Update meta.platforms to reflect this.
-
-[1]: https://github.com/libfuse/pyfuse3/issues/121
----
- pkgs/development/python-modules/pyfuse3/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
-index c7b2a766feea..96af3308d5b0 100644
---- a/pkgs/development/python-modules/pyfuse3/default.nix
-+++ b/pkgs/development/python-modules/pyfuse3/default.nix
-@@ -62,5 +62,6 @@ buildPythonPackage rec {
-       dotlambda
-     ];
-     changelog = "https://github.com/libfuse/pyfuse3/blob/${src.tag}/Changes.rst";
-+    platforms = lib.platforms.linux;
-   };
- }
+[nixlore: commit 22a9ed10d65609dc87563a0556e474e83f50c367 is a merge and has no patch of its own.]
