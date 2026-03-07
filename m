@@ -1,46 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/home-assistant: open sonos component specific ports when in use and openFirewall is true
-Date: Sat, 07 Mar 2026 21:37:31 +0000
-Message-ID: <497705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/home-assistant: add openFirewallForComponents option and open sonos component specific ports when it is enabled
+Date: Sat, 07 Mar 2026 21:37:32 +0000
+Message-ID: <497705.patch.02080bb9b191@nixpkgs.nixlore.dev>
+In-Reply-To: <497705@nixpkgs.nixlore.dev>
+References: <497705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497705/commits/02080bb9b191f87d4fd2c87f8e64744bc2b0af8a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497705
-base-commit: 12726aa6487caecbea556dd383ac97c85b768776
+ .../home-automation/home-assistant.nix        | 28 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index dc1900f52c1e..7860ca773f64 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -569,7 +569,25 @@ in
+     openFirewall = mkOption {
+       default = false;
+       type = types.bool;
+-      description = "Whether to open the firewall for the specified port.";
++      description = ''
++        Whether to open the firewall for the specified frontend port
++
++        :::{.note}
++        For components specific ports see {option}`services.home-assistant.openFirewallForComponents`.
++        :::
++      '';
++    };
++
++    openFirewallForComponents = mkOption {
++      default = false;
++      type = types.bool;
++      description = ''
++        Whether to open required firewall ports for enabled components.
++
++        :::{.note}
++        For the frontend see {option}`services.home-assistant.openFirewall`.
++        :::
++      '';
+     };
+ 
+     blueprints = mergeAttrsList (
+@@ -620,7 +638,13 @@ in
+       }
+     ];
+ 
+-    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.config.http.server_port ];
++    networking.firewall.allowedTCPPorts = mkMerge [
++      (mkIf cfg.openFirewall [ cfg.config.http.server_port ])
++      (mkIf cfg.openFirewallForComponents
++        # https://www.home-assistant.io/integrations/sonos/#network-requirements
++        (optionals (useComponent "sonos") [ 1400 ])
++      )
++    ];
+ 
+     # symlink the configuration to /etc/home-assistant
+     environment.etc = mkMerge [
