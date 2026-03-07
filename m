@@ -1,15 +1,30 @@
-From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/scx-loader: init scx-loader at 1.1.1
-Date: Sat, 07 Mar 2026 21:26:13 +0000
-Message-ID: <483360.c4017408796@nixpkgs.nixlore.dev>
-In-Reply-To: <483360@nixpkgs.nixlore.dev>
-References: <483360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.foundrytools: init at 0.1.5
+Date: Sat, 07 Mar 2026 22:09:12 +0000
+Message-ID: <483275.rc2900686720@nixpkgs.nixlore.dev>
+In-Reply-To: <483275.patch.20b6d30d2c40@nixpkgs.nixlore.dev>
+References: <483275@nixpkgs.nixlore.dev> <483275.patch.20b6d30d2c40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360#issuecomment-4017408796
-X-GitHub-Login: name-tar-xz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483275#discussion_r2900686720
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 1.1.0 and added upstream's service hardening.
+> diff --git a/pkgs/development/python-modules/foundrytools/default.nix b/pkgs/development/python-modules/foundrytools/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    ufo2ft
+> +    ufolib2
+> +  ];
+> +
+> +  # No tests
+> +  # nativeCheckInputs = [
+> +  #   pytestCheckHook
+> +  # ];
+
+```suggestion
+  # No tests
+  doCheck = false;
+```
