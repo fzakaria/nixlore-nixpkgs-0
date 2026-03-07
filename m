@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/39] maven: 3.9.12 -> 3.9.16
-Date: Sat, 07 Mar 2026 01:30:05 +0000
-Message-ID: <497416.patch.16e05c4074ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/39] anyk: fix mvnHash after update
+Date: Sat, 07 Mar 2026 01:30:06 +0000
+Message-ID: <497416.patch.d3438a9a8fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <497416@nixpkgs.nixlore.dev>
 References: <497416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/16e05c4074ce7bd8982878480f4f783a900c3707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416/commits/d3438a9a8fc1cfe85d64da7f0330f8fc64cc5ad4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maven/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/anyk/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-index fbdaaa80885f..43c4799a1254 100644
---- a/pkgs/by-name/ma/maven/package.nix
-+++ b/pkgs/by-name/ma/maven/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "maven";
--  version = "3.9.12";
-+  version = "3.9.16";
+diff --git a/pkgs/by-name/an/anyk/package.nix b/pkgs/by-name/an/anyk/package.nix
+index 962e55cc5dea..b9b453d61c03 100644
+--- a/pkgs/by-name/an/anyk/package.nix
++++ b/pkgs/by-name/an/anyk/package.nix
+@@ -36,7 +36,7 @@ let
  
-   src = fetchurl {
-     url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/apache-maven-${finalAttrs.version}-bin.tar.gz";
--    hash = "sha256-+iyZSHKSlsI6/Rj9AakPYs3aCaRhkbVKi8N2TC7ugS4=";
-+    hash = "sha256-gP/KIq7Z6LlxOiMvM5T9gdfyAyLfde/bKwR9vT46I7s=";
-   };
+     src = lib.sources.sourceFilesBySuffices ./. [ "pom.xml" ];
  
-   sourceRoot = ".";
+-    mvnHash = "sha256-4keHPzS8pbIIwODmBUMofJt27n5WqYh+IGqE6d9od7k=";
++    mvnHash = "sha256-6pezqcTIPR5NYFQUmLZ5Y3TOd+XRcB/eRmNSAEoBmls=";
+ 
+     installPhase = ''
+       mkdir -p $out/share/java
