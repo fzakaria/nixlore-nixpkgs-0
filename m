@@ -1,15 +1,17 @@
 From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] devcontainer: 0.83.0 -> 0.84.0
-Date: Sat, 07 Mar 2026 19:56:13 +0000
-Message-ID: <492156.c4017228214@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 19:58:28 +0000
+Message-ID: <492156.r3909516687@nixpkgs.nixlore.dev>
 In-Reply-To: <492156@nixpkgs.nixlore.dev>
 References: <492156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492156#issuecomment-4017228214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492156#pullrequestreview-3909516687
 X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>
