@@ -1,15 +1,22 @@
-From: "SabrinaIsHere" <SabrinaIsHere@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numaplayer: init at 2.1.8
-Date: Sat, 07 Mar 2026 17:21:55 +0000
-Message-ID: <497042.c4016968223@nixpkgs.nixlore.dev>
-In-Reply-To: <497042@nixpkgs.nixlore.dev>
-References: <497042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: add dc_580 and dc_590 drivers
+Date: Sat, 07 Mar 2026 17:50:40 +0000
+Message-ID: <496834.rc2900143204@nixpkgs.nixlore.dev>
+In-Reply-To: <496834.rc2899567205@nixpkgs.nixlore.dev>
+References: <496834@nixpkgs.nixlore.dev> <496834.rc2899567205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497042#issuecomment-4016968223
-X-GitHub-Login: SabrinaIsHere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496834#discussion_r2900143204
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been looking at this for a while and I'm really not sure what's going wrong, if anyone with a little more experience wants to clarify I'd really appreciate it
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -136,6 +147,17 @@ rec {
+>      useFabricmanager = true;
+>    };
+>  
+> +  dc_legacy_535 = generic rec {
+
+No, except that it isn't June, but I am not against removal prematurely.
