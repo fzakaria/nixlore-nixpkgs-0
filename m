@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ethtool: 6.15 -> 6.19
-Date: Sat, 07 Mar 2026 04:18:50 +0000
-Message-ID: <497444.patch.2e3767c90239@nixpkgs.nixlore.dev>
-In-Reply-To: <497444@nixpkgs.nixlore.dev>
-References: <497444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] resources: 1.10.1 -> 1.10.2; add self as maintainer
+Date: Sat, 07 Mar 2026 04:20:57 +0000
+Message-ID: <497445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497444/commits/2e3767c90239e2fb5f01d6306625f2ed8a8064ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497445
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/ethtool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update Resources from v1.10.1 to v1.10.2. Some improvements to Intel NPU support.
 
-diff --git a/pkgs/by-name/et/ethtool/package.nix b/pkgs/by-name/et/ethtool/package.nix
-index cdb6ad61e124..ccaed2c7e885 100644
---- a/pkgs/by-name/et/ethtool/package.nix
-+++ b/pkgs/by-name/et/ethtool/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ethtool";
--  version = "6.15";
-+  version = "6.19";
- 
-   src = fetchurl {
-     url = "mirror://kernel/software/network/ethtool/ethtool-${finalAttrs.version}.tar.xz";
--    hash = "sha256-lHfDZRFNkQEgquxTNqHRYZbIM9hIb3xtpnvt71eICt4=";
-+    hash = "sha256-HCEUq24MDSqmfWmZYOsR3080HiQDE5zfKK6dqFimAl8=";
-   };
- 
-   nativeBuildInputs = [
+Commits: https://github.com/nokyan/resources/compare/v1.10.1..v1.10.2
+Release notes: https://github.com/nokyan/resources/releases/tag/v1.10.2
+
+Added myself as a maintainer as I've done most of the recent updates and would like to hear about any issues that pop up.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497445
+base-commit: 1d784f7a68c694194ae3adf60db0d39c963d0d31
