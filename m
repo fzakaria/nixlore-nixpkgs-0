@@ -1,82 +1,17 @@
-From: "vic" <vic@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib/modules.nix: mkAliasOptionModule not producing correct location for errors.
-Date: Sat, 07 Mar 2026 06:53:36 +0000
-Message-ID: <497463@nixpkgs.nixlore.dev>
+Subject: Re: lib/modules.nix: mkAliasOptionModule not producing correct location for errors.
+Date: Sat, 07 Mar 2026 06:55:33 +0000
+Message-ID: <497463.c4015766104@nixpkgs.nixlore.dev>
+In-Reply-To: <497463@nixpkgs.nixlore.dev>
+References: <497463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497463
-X-GitHub-Login: vic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497463#issuecomment-4015766104
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- Unstable (26.05)
-
-### Describe the bug
-
-Using aliased options does not produces correct locations of definitions, locations are shown as the place where the alias was made and not the file where the final user actually set the value.
-
-See error reproduction at:
-
-https://discourse.nixos.org/t/lib-mkalias-renamedoptionmodule-doesnt-preserve-location-of-option-definition/75879
-
-Is there a way to fix that? First reported here: https://github.com/vic/den/discussions/219
-
-### Steps to reproduce
-
-Steps detailed at 
-https://discourse.nixos.org/t/lib-mkalias-renamedoptionmodule-doesnt-preserve-location-of-option-definition/75879
-
-### Expected behaviour
-
-location should be reported as the file where user made the definition not the place where the alias was made.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.13, NixOS, 26.05 (Yarara), 26.05.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/2715qxhm1acrc11b3bvg632d8mk562n7-source`
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/497463
+https://discourse.nixos.org/t/lib-mkalias-renamedoptionmodule-doesnt-preserve-location-of-option-definition/75879/2
