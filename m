@@ -1,15 +1,15 @@
-From: "mbarneyjr" <mbarneyjr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-cloudformation-languageserver: init at 1.12.0
-Date: Sat, 07 Mar 2026 00:57:55 +0000
-Message-ID: <489310.c4015053681@nixpkgs.nixlore.dev>
-In-Reply-To: <489310@nixpkgs.nixlore.dev>
-References: <489310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko: wrap app binary into bin on darwin
+Date: Sat, 07 Mar 2026 03:38:14 +0000
+Message-ID: <489379.merged.1772854694@nixpkgs.nixlore.dev>
+In-Reply-To: <489379@nixpkgs.nixlore.dev>
+References: <489379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489310#issuecomment-4015053681
-X-GitHub-Login: mbarneyjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489379
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've incorporated all of the suggested changes, it builds and the update script still runs. Let me know if there's anything else you'd like me to change, thanks again! 🙏
+Merged into master as 34cf98534088b397445d2715a1be92105b47e73e.
