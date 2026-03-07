@@ -1,25 +1,18 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.triton: add patch to support ROCm gfx906 target
-Date: Sat, 07 Mar 2026 00:59:51 +0000
-Message-ID: <497412.rc2898574119@nixpkgs.nixlore.dev>
-In-Reply-To: <497412.patch.d61c78f4921b@nixpkgs.nixlore.dev>
-References: <497412@nixpkgs.nixlore.dev> <497412.patch.d61c78f4921b@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2026 01:00:47 +0000
+Message-ID: <497412.r3906826541@nixpkgs.nixlore.dev>
+In-Reply-To: <497412@nixpkgs.nixlore.dev>
+References: <497412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497412#discussion_r2898574119
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497412#pullrequestreview-3906826541
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-> @@ -63,6 +63,7 @@ buildPythonPackage (finalAttrs: {
->        libcudaStubsDir =
->          if cudaSupport then "${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs" else null;
->      })
-> +    ./0005-add-gcn5-gfx906-target.patch
-
-```suggestion
-    # Backport of https://github.com/triton-lang/triton/pull/9628 (does not apply cleanly)
-    ./0005-add-gcn5-gfx906-target.patch
-```
+The PR's base branch is set to `master`, and this PR causes 621 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
