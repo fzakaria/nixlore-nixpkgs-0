@@ -1,60 +1,38 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] apache-orc: fix build with protobuf 34
-Date: Sat, 07 Mar 2026 09:02:07 +0000
-Message-ID: <497493.patch.fc00bcd2f582@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] arrow-cpp: specify extra PROTOBUF_HOME variable for apache-orc
+Date: Sat, 07 Mar 2026 09:02:08 +0000
+Message-ID: <497493.patch.c89e51ff4709@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/fc00bcd2f5826ee0f2b840da387d33ccb60b4ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/c89e51ff4709d2fb8536ba049a3d0017f636f6c6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Protobuf 34 adds `[[nodiscard]]` to several serialization functions. In
-order to avoid these warnings causing build failures, we add handling
-for this failure case
+The CMake declarations for apache-orc expect the presence of
+`PROTOBUF_HOME` in order to consider the library found, in addition to
+the currently specified zstd and lz4 locations. We add it accordingly.
 ---
- pkgs/by-name/ap/apache-orc/package.nix            |  5 +++++
- .../ap/apache-orc/protobuf34-nodiscard.patch      | 15 +++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch
+ pkgs/by-name/ar/arrow-cpp/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-orc/package.nix b/pkgs/by-name/ap/apache-orc/package.nix
-index 86146a938cb6..57d13a92797e 100644
---- a/pkgs/by-name/ap/apache-orc/package.nix
-+++ b/pkgs/by-name/ap/apache-orc/package.nix
-@@ -43,6 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # <store path>/bin/ld: <store path>/lib/libabsl_raw_hash-set.so.2601.0.0:
-     # error adding symbols: DSO missing from command line
-     ./cmake-link-abseil.patch
-+
-+    # Protobuf 34 adds `[[nodiscard]]` to several serialization functions. In
-+    # order to avoid these warnings causing build failures, we add handling for
-+    # this failure case.
-+    ./protobuf34-nodiscard.patch
-   ];
+diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+index 9d1a29b09cc6..ad816e4ff8cc 100644
+--- a/pkgs/by-name/ar/arrow-cpp/package.nix
++++ b/pkgs/by-name/ar/arrow-cpp/package.nix
+@@ -131,8 +131,10 @@ stdenv.mkDerivation (finalAttrs: {
+       };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch b/pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch
-new file mode 100644
-index 000000000000..643b7da2aeca
---- /dev/null
-+++ b/pkgs/by-name/ap/apache-orc/protobuf34-nodiscard.patch
-@@ -0,0 +1,15 @@
-+diff --git a/c++/src/ColumnWriter.cc b/c++/src/ColumnWriter.cc
-+index 9cdbae0709..d049e91bb1 100644
-+--- a/c++/src/ColumnWriter.cc
-++++ b/c++/src/ColumnWriter.cc
-+@@ -212,7 +212,9 @@
-+       }
-+     }
-+     // write row index to output stream
-+-    rowIndex->SerializeToZeroCopyStream(indexStream.get());
-++    if (!rowIndex->SerializeToZeroCopyStream(indexStream.get())) {
-++      throw std::logic_error("Failed to write index stream.");
-++    }
-+ 
-+     // construct row index stream
-+     proto::Stream stream;
+       # apache-orc looks for things in caps
+-      LZ4_ROOT = lz4;
+-      ZSTD_ROOT = zstd.dev;
++      LZ4_HOME = lz4;
++      PROTOBUF_HOME = protobuf;
++      SNAPPY_HOME = snappy.dev;
++      ZSTD_HOME = zstd.dev;
+       ARROW_TEST_DATA = "${arrow-testing}/data";
+       PARQUET_TEST_DATA = "${parquet-testing}/data";
+       GTEST_FILTER =
