@@ -1,17 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "nathan-gs" <nathan-gs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {openssl_3_5,openssl_3_6}: Fix ELF ABI mismatch on powerpc64
-Date: Sat, 07 Mar 2026 19:52:30 +0000
-Message-ID: <497525.r3909498354@nixpkgs.nixlore.dev>
-In-Reply-To: <497525@nixpkgs.nixlore.dev>
-References: <497525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zookeeper: 3.9.4 -> 3.9.5
+Date: Sat, 07 Mar 2026 19:59:21 +0000
+Message-ID: <497204.c4017234591@nixpkgs.nixlore.dev>
+In-Reply-To: <497204@nixpkgs.nixlore.dev>
+References: <497204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497525#pullrequestreview-3909498354
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497204#issuecomment-4017234591
+X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thillux <thillux@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
