@@ -1,52 +1,56 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "locnide" <locnide@alpaga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.panel: fix build
-Date: Sat, 07 Mar 2026 16:59:15 +0000
-Message-ID: <497638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.panel: fix build
+Date: Sat, 07 Mar 2026 16:59:16 +0000
+Message-ID: <497638.patch.7fd6d4958cb6@nixpkgs.nixlore.dev>
+In-Reply-To: <497638@nixpkgs.nixlore.dev>
+References: <497638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497638/commits/7fd6d4958cb68853e1f8b7abbd97f96d27e88ebf
 X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Panel build is broken since https://github.com/NixOS/nixpkgs/pull/482364
+Linkify-it-py, markdown-it-py and mdit-py-plugins were missing and
+preventing build.
 
-This PR fixes the build of panel python package by adding missing dependencies (three completely missing and two transitive)
-
-Add myself as maintainer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Narwhal and pandas where not preventing build, as they were available as
+transitive dependencies. They have also been added for exhaustivity.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497638
-base-commit: 64247564163577020b262d3097ab059c0de51d00
+ pkgs/development/python-modules/panel/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+index af7574ee8e4c..b5235334a211 100644
+--- a/pkgs/development/python-modules/panel/default.nix
++++ b/pkgs/development/python-modules/panel/default.nix
+@@ -4,9 +4,14 @@
+   fetchPypi,
+   bleach,
+   bokeh,
++  linkify-it-py,
++  markdown,
++  markdown-it-py,
++  mdit-py-plugins,
++  narwhals,
++  pandas,
+   param,
+   pyviz-comms,
+-  markdown,
+   pyct,
+   requests,
+   setuptools,
+@@ -36,7 +41,12 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     bleach
+     bokeh
++    linkify-it-py
+     markdown
++    markdown-it-py
++    mdit-py-plugins
++    narwhals
++    pandas
+     param
+     pyct
+     pyviz-comms
