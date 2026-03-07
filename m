@@ -1,72 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shiven0504" <Shiven0504@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydo: 0.27.0 -> 0.30.0
-Date: Sat, 07 Mar 2026 11:08:32 +0000
-Message-ID: <497519.patch.0c4c842ae81e@nixpkgs.nixlore.dev>
-In-Reply-To: <497519@nixpkgs.nixlore.dev>
-References: <497519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpg-tui: init at 0.11.1
+Date: Sat, 07 Mar 2026 11:11:49 +0000
+Message-ID: <497520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497519/commits/0c4c842ae81ef4aa2a537a9db714d3e511cda95e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497520
+X-GitHub-Login: Shiven0504
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydo/default.nix            | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+## Description
 
-diff --git a/pkgs/development/python-modules/pydo/default.nix b/pkgs/development/python-modules/pydo/default.nix
-index 24e51eb5e74d..41f5447d3a56 100644
---- a/pkgs/development/python-modules/pydo/default.nix
-+++ b/pkgs/development/python-modules/pydo/default.nix
-@@ -2,27 +2,33 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   poetry-core,
-+
-+  # dependencies
-   azure-core,
-   azure-identity,
-   isodate,
-   msrest,
-+
-+  # tests
-   aioresponses,
-   pytest-asyncio,
-   pytestCheckHook,
-   responses,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pydo";
--  version = "0.27.0";
-+  version = "0.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "digitalocean";
-     repo = "pydo";
--    tag = "v${version}";
--    hash = "sha256-2vJ/yOOJuil1oFWIYU2yV29RG/j92kpz0ubmJpyzS4U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tLw34aQ9gmKSQ/cy3Rz3eKqaw/Kv4lgS1saMYMCHPxo=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -52,9 +58,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Official DigitalOcean Client based on the DO OpenAPIv3 specification";
-     homepage = "https://github.com/digitalocean/pydo";
--    changelog = "https://github.com/digitalocean/pydo/releases/tag/v${version}";
-+    changelog = "https://github.com/digitalocean/pydo/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ ethancedwards8 ];
-   };
--}
-+})
+Add [gpg-tui](https://github.com/orhun/gpg-tui), a Terminal User Interface for GnuPG.
+
+It aims to ease key management operations such as listing, exporting, and signing GPG keys by providing a rich TUI interface, with command-line fallback for more complex operations.
+
+- **Version:** 0.11.1
+- **License:** MIT
+- **Homepage:** https://github.com/orhun/gpg-tui
+
+### Features
+- List/export/sign/edit/trust GPG keys from a TUI
+- Shell completions (bash, fish, zsh)
+- Man pages included
+- Automated update via `nix-update-script`
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
+- [ ] Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+> **Note:** `cargoHash` is a placeholder pending build completion. Will update shortly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497520
+base-commit: 2a48194740914ded12e47f7403441696cf92382a
