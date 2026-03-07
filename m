@@ -1,47 +1,28 @@
-From: "Kacper Gajko" <kacper.gajko1@icloud.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.kiosk-mode: 10.0.1 -> 11.0.0
-Date: Sat, 07 Mar 2026 11:32:24 +0000
-Message-ID: <497527.patch.54fe1ba0f231@nixpkgs.nixlore.dev>
-In-Reply-To: <497527@nixpkgs.nixlore.dev>
-References: <497527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rpxy: 0.10.4 -> 0.11.0
+Date: Sat, 07 Mar 2026 11:34:44 +0000
+Message-ID: <497518.c4016299495@nixpkgs.nixlore.dev>
+In-Reply-To: <497518@nixpkgs.nixlore.dev>
+References: <497518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497527/commits/54fe1ba0f231977af5103cbd65cf43a932df7d11
-X-GitHub-Login: Teeco123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497518#issuecomment-4016299495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NemesisRE/kiosk-mode/compare/v10.0.1...v11.0.0
-Changelog: https://github.com/NemesisRE/kiosk-mode/releases/tag/v11.0.0
----
- .../custom-lovelace-modules/kiosk-mode/package.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@jpteb wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-index 3e5bc5e5381b..5fd45f587fa7 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-@@ -10,19 +10,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kiosk-mode";
--  version = "10.0.1";
-+  version = "11.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "nemesisre";
-     repo = "kiosk-mode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y8ck4Y8tmZkUv35n78u+PRc+i6wF6iuhYbQJ7wQPVqE=";
-+    hash = "sha256-aAZkqTSzH3JXLhp7QGfTYLTMLCe2TrqvonPQrVyeC7w=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 3;
--    hash = "sha256-4pTI5d1Mn/GtbjkOAyemxXN2k2rRj8kYS4t2C6OLVSc=";
-+    hash = "sha256-aubBpCupXGemYmeO+Sao9nsUtCm01M7fALbpd4qe7cA=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jpteb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpteb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
