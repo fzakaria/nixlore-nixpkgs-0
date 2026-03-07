@@ -1,36 +1,24 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gokapi: Privilege escalation with auth token
-Date: Sat, 07 Mar 2026 16:46:33 +0000
-Message-ID: <497629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix-tlspol: 1.8.26 -> 1.8.27
+Date: Sat, 07 Mar 2026 16:46:35 +0000
+Message-ID: <497621.c4016891075@nixpkgs.nixlore.dev>
+In-Reply-To: <497621@nixpkgs.nixlore.dev>
+References: <497621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497629
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497621#issuecomment-4016891075
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-29060](https://nvd.nist.gov/vuln/detail/CVE-2026-29060)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0553)
-- affected package maintainers: cc @delliottxyz
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-## Description
-
-Gokapi is a self-hosted file sharing server with automatic expiration and encryption support. Prior to version 2.2.3, a registered user without privileges to create or modify file requests is able to create a short-lived API key that has the permission to do so. The user must be registered with Gokapi. If there are no users with access to the admin/upload menu, there is no impact. This issue has been patched in version 2.2.3.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:L
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
-
-Affected packages
-- `gokapi` (2.1.0@nixos-25.11, 2.1.0@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/497629
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-497621-to-release-25.11 origin/release-25.11
+cd .worktree/backport-497621-to-release-25.11
+git switch --create backport-497621-to-release-25.11
+git cherry-pick -x fbb0dc01cffd990851e16b719eb4899bd08d4b50
+```
