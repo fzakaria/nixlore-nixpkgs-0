@@ -1,48 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.reflex-chakra: add missing input
-Date: Sat, 07 Mar 2026 08:24:43 +0000
-Message-ID: <497486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.reflex-chakra: add missing input
+Date: Sat, 07 Mar 2026 08:24:44 +0000
+Message-ID: <497486.patch.a4ee9a403111@nixpkgs.nixlore.dev>
+In-Reply-To: <497486@nixpkgs.nixlore.dev>
+References: <497486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497486/commits/a4ee9a4031112d17ea2be46344287fcb015cd600
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up #497369
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497486
-base-commit: c60ba578a0d69ca4bb482f866f054c4a2dc5e29a
+ pkgs/development/python-modules/reflex-chakra/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/reflex-chakra/default.nix b/pkgs/development/python-modules/reflex-chakra/default.nix
+index 99f76ae0c952..47790a3543ee 100644
+--- a/pkgs/development/python-modules/reflex-chakra/default.nix
++++ b/pkgs/development/python-modules/reflex-chakra/default.nix
+@@ -3,8 +3,9 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
+-  reflex,
+   pytestCheckHook,
++  reflex,
++  uv-dynamic-versioning,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,7 +22,9 @@ buildPythonPackage rec {
+ 
+   build-system = [
+     hatchling
++    uv-dynamic-versioning
+   ];
++
+   dependencies = [ reflex ];
+ 
+   pythonImportsCheck = [ "reflex_chakra" ];
