@@ -1,32 +1,22 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.10.30 -> 0.12.4
-Date: Sat, 07 Mar 2026 21:59:35 +0000
-Message-ID: <496103.r3909938542@nixpkgs.nixlore.dev>
-In-Reply-To: <496103@nixpkgs.nixlore.dev>
-References: <496103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-01-12 -> 3.7.0-unstable-2026-03-03
+Date: Sat, 07 Mar 2026 22:07:42 +0000
+Message-ID: <496290.rc2900684481@nixpkgs.nixlore.dev>
+In-Reply-To: <496290.patch.e6c0ce1279aa@nixpkgs.nixlore.dev>
+References: <496290@nixpkgs.nixlore.dev> <496290.patch.e6c0ce1279aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496103#pullrequestreview-3909938542
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496290#discussion_r2900684481
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
+> @@ -22,21 +22,26 @@
+>    libopus,
+>    tinyxml-2,
+>    qt5, # Needed for musescore 3.X
+> +  pkgs,
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496103`
-Commit: `fff4c2d1f30ca87c79571151eb186395f61754ea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- modrinth-app
-- modrinth-app-unwrapped
-
-Reviewed-by: encode42 <encode42@users.noreply.github.com>
+No! Add fetch patch instead of pkgs
