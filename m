@@ -1,107 +1,60 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.langchain-aws: 1.2.5 -> 1.3.1
-Date: Sat, 07 Mar 2026 20:00:23 +0000
-Message-ID: <497680.patch.5407eaec288c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.langchain-tests: 1.1.2 -> 1.1.5
+Date: Sat, 07 Mar 2026 20:00:24 +0000
+Message-ID: <497680.patch.cc78f717df03@nixpkgs.nixlore.dev>
 In-Reply-To: <497680@nixpkgs.nixlore.dev>
 References: <497680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680/commits/5407eaec288c8c8aec57c2fb9fd670fb9f3f3a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497680/commits/cc78f717df03d9586a9c3d1f788d98e7f1e19637
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-aws/default.nix  | 34 ++++++++++++-------
- 1 file changed, 22 insertions(+), 12 deletions(-)
+ .../python-modules/langchain-tests/default.nix     | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index 3581dfa14354..a1b15105683a 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -12,6 +12,10 @@
-   numpy,
-   pydantic,
- 
-+  # optional-dependencies
-+  langchain-anthropic,
-+  anthropic,
-+
-   # tests
-   langchain-tests,
-   pytest-asyncio,
-@@ -22,16 +26,16 @@
+diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+index bb08244095a2..28add86608d3 100644
+--- a/pkgs/development/python-modules/langchain-tests/default.nix
++++ b/pkgs/development/python-modules/langchain-tests/default.nix
+@@ -26,19 +26,19 @@
    gitUpdater,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "langchain-aws";
--  version = "1.2.5";
-+  version = "1.3.1";
+   pname = "langchain-tests";
+-  version = "1.1.2";
++  version = "1.1.5";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain-aws";
--    tag = "langchain-aws==${version}";
--    hash = "sha256-mOK7rTDJPU4eS5jCzQ+yUDl2fkY3x4Mpl5bGEF3eLFc=";
-+    tag = "langchain-aws==${finalAttrs.version}";
-+    hash = "sha256-hKMTzN2NVMSMCVsFroFFUM0embz8KHbDnmunwOb9ofw=";
+     repo = "langchain";
+-    tag = "langchain-tests==${version}";
+-    hash = "sha256-g5s7zL4l/kIUoIu7/3+Ve3SXW3O9tj8f2N3bZ0gbBts=";
++    tag = "langchain-tests==${finalAttrs.version}";
++    hash = "sha256-HyPJ3binXV3ypksvpyz1t6B1Zdz3NY6z4Ttq7K4yo+g=";
    };
  
-   postPatch = ''
-@@ -39,7 +43,7 @@ buildPythonPackage rec {
-       --replace-fail "--snapshot-warn-unused" ""
-   '';
- 
--  sourceRoot = "${src.name}/libs/aws";
-+  sourceRoot = "${finalAttrs.src.name}/libs/aws";
+-  sourceRoot = "${src.name}/libs/standard-tests";
++  sourceRoot = "${finalAttrs.src.name}/libs/standard-tests";
  
    build-system = [ hatchling ];
  
-@@ -51,19 +55,25 @@ buildPythonPackage rec {
-   ];
- 
-   pythonRelaxDeps = [
--    # Boto @ 1.35 has outstripped the version requirement
-+    # Boto3 spec has outstripped the version requirement
-     "boto3"
--    # Each component release requests the exact latest core.
--    # That prevents us from updating individual components.
--    "langchain-core"
-   ];
- 
-+  optional-dependencies = {
-+    anthropic = [
-+      anthropic.optional-dependencies.bedrock
-+      langchain-anthropic
-+    ];
-+  };
-+
-   nativeCheckInputs = [
-+    anthropic
-     langchain-tests
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
--  ];
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   enabledTestPaths = [ "tests/unit_tests" ];
- 
-@@ -83,7 +93,7 @@ buildPythonPackage rec {
+@@ -84,7 +84,7 @@ buildPythonPackage rec {
    };
  
    meta = {
--    changelog = "https://github.com/langchain-ai/langchain-aws/releases/tag/${src.tag}";
-+    changelog = "https://github.com/langchain-ai/langchain-aws/releases/tag/${finalAttrs.src.tag}";
-     description = "Build LangChain application on AWS";
-     homepage = "https://github.com/langchain-ai/langchain-aws/";
+-    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
+     description = "Build context-aware reasoning applications";
+     homepage = "https://github.com/langchain-ai/langchain";
      license = lib.licenses.mit;
-@@ -92,4 +102,4 @@ buildPythonPackage rec {
+@@ -93,4 +93,4 @@ buildPythonPackage rec {
        sarahec
      ];
    };
