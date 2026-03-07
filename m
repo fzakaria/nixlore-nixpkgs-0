@@ -1,35 +1,48 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixosTests.drawterm.wayland: enable on aarch64-linux
-Date: Sat, 07 Mar 2026 04:52:15 +0000
-Message-ID: <497449.patch.3ba22b632b84@nixpkgs.nixlore.dev>
-In-Reply-To: <497449@nixpkgs.nixlore.dev>
-References: <497449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fio: fix build on Darwin
+Date: Sat, 07 Mar 2026 04:52:22 +0000
+Message-ID: <497450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497449/commits/3ba22b632b843211181af6625c423d7606bd28ee
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497450
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should work now that wayland-cage now uses virtio-gpu-pci.
----
- nixos/tests/drawterm.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Fix building fio on Darwin by limiting libnbd to Linux. Also remove a couple of unused patches and run the unit tests during `checkPhase`.
 
-diff --git a/nixos/tests/drawterm.nix b/nixos/tests/drawterm.nix
-index da4ba293990b..ea9d34005c84 100644
---- a/nixos/tests/drawterm.nix
-+++ b/nixos/tests/drawterm.nix
-@@ -27,7 +27,10 @@ let
-           imports = [ ./common/wayland-cage.nix ];
-           services.cage.program = "${pkgs.drawterm-wayland}/bin/drawterm";
-         };
--      systems = [ "x86_64-linux" ];
-+      systems = [
-+        "x86_64-linux"
-+        "aarch64-linux"
-+      ];
-     };
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497450
+base-commit: db5dc058ef08dcec3e1bac3f028410873cd78b0d
