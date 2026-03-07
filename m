@@ -1,26 +1,26 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.google-cloud-appengine-logging: unpin protobuf
-Date: Sat, 07 Mar 2026 09:01:23 +0000
-Message-ID: <497493.patch.7fd11724ff55@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.google-cloud-os-config: unpin protobuf
+Date: Sat, 07 Mar 2026 09:01:24 +0000
+Message-ID: <497493.patch.dd0c11737ded@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/7fd11724ff551dadd056911d0b14341a3dfb4ede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493/commits/dd0c11737dedf1ba9601a2549d91b7ec6a05198f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-appengine-logging/default.nix | 4 ++++
+ .../python-modules/google-cloud-os-config/default.nix         | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index b0afbfd77763..da57c08873cb 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -25,6 +25,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
+index 78aef666177c..e2b1348506a7 100644
+--- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
++++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
+@@ -23,6 +23,10 @@ buildPythonPackage rec {
  
    build-system = [ setuptools ];
  
@@ -30,4 +30,4 @@ index b0afbfd77763..da57c08873cb 100644
 +
    dependencies = [
      google-api-core
-     grpc-google-iam-v1
+     proto-plus
