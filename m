@@ -1,30 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytest-insta: init at 0.3.0
-Date: Sat, 07 Mar 2026 09:31:55 +0000
-Message-ID: <497497.c4016088921@nixpkgs.nixlore.dev>
-In-Reply-To: <497497@nixpkgs.nixlore.dev>
-References: <497497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-zlib: fix path to zlib
+Date: Sat, 07 Mar 2026 09:32:48 +0000
+Message-ID: <497498.c4016090486@nixpkgs.nixlore.dev>
+In-Reply-To: <497498@nixpkgs.nixlore.dev>
+References: <497498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497497#issuecomment-4016088921
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497498#issuecomment-4016090486
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+If they expect shared objects in libdir then I'd argue it's an upstream bug and it would be preferable to send them a patch like this one:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497497`
-Commit: `1c531b5ca35ea1408e71661527919aa0f857d0b6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pytest-insta
-- python313Packages.pytest-insta.dist
-- python314Packages.pytest-insta
-- python314Packages.pytest-insta.dist
+```diff
+diff --git a/configure.ac b/configure.ac
+index dc2534d..dc5726e 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -30,7 +30,7 @@ fi
+ 
+ PKG_CHECK_MODULES([LIBZ], [zlib])
+ AC_MSG_CHECKING([libz library directory])
+-PKG_CHECK_VAR([LIBZ_LIBDIR], [zlib], [libdir])
++PKG_CHECK_VAR([LIBZ_LIBDIR], [zlib], [sharedlibdir])
+ AC_MSG_RESULT([$LIBZ_LIBDIR])
+ AS_IF([test "x$LIBZ_LIBDIR" = "x"], [
+   AC_MSG_FAILURE([Unable to identify libz lib path.])
+```
