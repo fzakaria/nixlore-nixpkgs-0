@@ -1,43 +1,36 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LangGraph: Unsafe msgpack deserialization in LangGraph checkpoint loading
-Date: Sat, 07 Mar 2026 17:09:47 +0000
-Message-ID: <497642@nixpkgs.nixlore.dev>
+Subject: File Browser: TUS Delete Endpoint Bypasses Delete Permission Check
+Date: Sat, 07 Mar 2026 17:11:42 +0000
+Message-ID: <497643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497643
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28277](https://nvd.nist.gov/vuln/detail/CVE-2026-28277)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0561)
-- affected package maintainers: cc @sarahec
+- [CVE-2026-29188](https://nvd.nist.gov/vuln/detail/CVE-2026-29188)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0562)
+- affected package maintainers: cc @HritwikSinghal
 
 ## Description
 
-LangGraph SQLite Checkpoint is an implementation of LangGraph CheckpointSaver that uses SQLite DB (both sync and async, via aiosqlite). In version 1.0.9 and prior, LangGraph checkpointers can load msgpack-encoded checkpoints that reconstruct Python objects during deserialization. If an attacker can modify checkpoint data in the backing store (for example, after a database compromise or other privileged write access to the persistence layer), they can potentially supply a crafted payload that triggers unsafe object reconstruction when the checkpoint is loaded. No known patch is public.
+File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview, rename and edit files. Prior to version 2.61.1, a broken access control vulnerability in the TUS protocol DELETE endpoint allows authenticated users with only Create permission to delete arbitrary files and directories within their scope, bypassing the intended Delete permission restriction. Any multi-user deployment where administrators explicitly restrict file deletion for certain users is affected. This issue has been patched in version 2.61.1.
 
-CVSS CVSS:3.1/AV:A/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Adjacent (A)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
+- Confidentiality (C): None (N)
 - Integrity (I): High (H)
 - Availability (A): High (H)
 
 Affected packages
-- `python312Packages.langgraph` (1.0.5@nixos-25.11)
-- `python313Packages.langgraph` (1.0.5@nixos-25.11, 1.0.8@nixos-unstable)
-- `python314Packages.langgraph` (1.0.8@nixos-unstable)
-
-## Additional comment
-```
-https://github.com/langchain-ai/langgraph/security/advisories/GHSA-g48c-2wqr-h844
-```
+- `filebrowser` (2.57.1@nixos-25.11, 2.57.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/497642
+GitHub: https://github.com/NixOS/nixpkgs/issues/497643
