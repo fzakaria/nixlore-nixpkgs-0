@@ -1,15 +1,24 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixosTests: fix and re-enable broken aarch64 tests
-Date: Sat, 07 Mar 2026 05:47:48 +0000
-Message-ID: <497449.c4015659661@nixpkgs.nixlore.dev>
-In-Reply-To: <497449@nixpkgs.nixlore.dev>
-References: <497449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_20: 20.20.0 -> 20.20.1
+Date: Sat, 07 Mar 2026 05:48:22 +0000
+Message-ID: <497390.c4015660424@nixpkgs.nixlore.dev>
+In-Reply-To: <497390@nixpkgs.nixlore.dev>
+References: <497390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497449#issuecomment-4015659661
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497390#issuecomment-4015660424
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-lock-handler
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-497390-to-release-25.11 origin/release-25.11
+cd .worktree/backport-497390-to-release-25.11
+git switch --create backport-497390-to-release-25.11
+git cherry-pick -x 0fb0f024eecd0aa2c1bf962295c5fa119bb70035
+```
