@@ -1,46 +1,40 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] phpExtensions.openswoole: 25.2.0 -> 26.2.0, disable for php < 8.3, enable for php 8.5
-Date: Sat, 07 Mar 2026 09:46:17 +0000
-Message-ID: <497505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] phpExtensions.openswoole: 25.2.0 -> 26.2.0
+Date: Sat, 07 Mar 2026 09:46:18 +0000
+Message-ID: <497505.patch.ac75203859b9@nixpkgs.nixlore.dev>
+In-Reply-To: <497505@nixpkgs.nixlore.dev>
+References: <497505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497505/commits/ac75203859b9a86d88f9b9e1f392e01d4064883e
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497505
-base-commit: 6426c1cbf43d77a05ce8ad66f1ee3247d114548a
+ pkgs/development/php-packages/openswoole/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
+index 2dec6017a672..865979da3efc 100644
+--- a/pkgs/development/php-packages/openswoole/default.nix
++++ b/pkgs/development/php-packages/openswoole/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ let
+-  version = "25.2.0";
++  version = "26.2.0";
+ in
+ buildPecl {
+   inherit version;
+@@ -19,7 +19,7 @@ buildPecl {
+     owner = "openswoole";
+     repo = "swoole-src";
+     rev = "v${version}";
+-    hash = "sha256-1Bq/relLhjPRROikpCzSzzrelxW3AiMA5G17Ln2lg34=";
++    hash = "sha256-fTr7CuWZt902YnTtEriWL8wjHni71N/u5upJqY+UvYs=";
+   };
+ 
+   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
