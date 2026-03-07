@@ -1,18 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgff: 2.0.0 -> 2.0.1
-Date: Sat, 07 Mar 2026 20:34:54 +0000
-Message-ID: <497543.c4017293275@nixpkgs.nixlore.dev>
-In-Reply-To: <497543@nixpkgs.nixlore.dev>
-References: <497543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 2026.2.2 -> 2026.3.0
+Date: Sat, 07 Mar 2026 20:45:39 +0000
+Message-ID: <497356.merged.1772916339@nixpkgs.nixlore.dev>
+In-Reply-To: <497356@nixpkgs.nixlore.dev>
+References: <497356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497543#issuecomment-4017293275
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497356
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Salmon build fails on master as well, due to cmake changes. PR is created  https://github.com/NixOS/nixpkgs/pull/497683.
-The proposed fix works with this update, so we can merge safely.
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 63b01b7bb8e49e2ae00a966d60f387c089636433.
