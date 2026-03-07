@@ -1,92 +1,54 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.langgraph: 1.0.8 -> 1.0.10
-Date: Sat, 07 Mar 2026 18:48:40 +0000
-Message-ID: <497668.patch.79add0eed15a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.langgraph-sdk: 0.3.6 -> 0.3.9
+Date: Sat, 07 Mar 2026 18:48:41 +0000
+Message-ID: <497668.patch.0679e6989e9d@nixpkgs.nixlore.dev>
 In-Reply-To: <497668@nixpkgs.nixlore.dev>
 References: <497668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497668/commits/79add0eed15a729c73b61c820e2fa7c7631b0f8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497668/commits/0679e6989e9d8c5ddc4fb5075be59ea2feeab2d5
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langgraph/default.nix      | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/langgraph-sdk/default.nix       | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
-index 5197fcb53a66..5ddb1f1e17c3 100644
---- a/pkgs/development/python-modules/langgraph/default.nix
-+++ b/pkgs/development/python-modules/langgraph/default.nix
-@@ -25,6 +25,7 @@
-   langgraph-checkpoint-sqlite,
-   langsmith,
-   psycopg,
-+  pycryptodome,
-   pytest-asyncio,
-   pytest-mock,
-   pytest-repeat,
-@@ -38,16 +39,16 @@
-   # passthru
-   nix-update-script,
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+index 2c2e4706e922..0d0b0fbaa3a3 100644
+--- a/pkgs/development/python-modules/langgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
+@@ -16,19 +16,19 @@
+   gitUpdater,
  }:
+ 
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "langgraph";
--  version = "1.0.8";
-+  version = "1.0.10";
+   pname = "langgraph-sdk";
+-  version = "0.3.6";
++  version = "0.3.9";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
--    tag = version;
--    hash = "sha256-VuvO2s6ttS3ZBs0Zz5CHOOkUSdJkfY3AnhIoCgnQOhs=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-NJSmpVshj/x6ws+jFYXGarNKNztbk5OIIMA1neFOyIY=";
+-    tag = "sdk==${version}";
+-    hash = "sha256-8Cnftu0uFzyBa3IBN9ktUoXZ1FRaDVaCuFxjVnqfDNU=";
++    tag = "sdk==${finalAttrs.version}";
++    hash = "sha256-E/GM0p9x2/hNfL2u4TsG9UxnnMX42f5PjeIo9KfRY0k=";
    };
  
-   postgresqlTestSetupPost = ''
-@@ -57,7 +58,7 @@ buildPythonPackage rec {
-       --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
-   '';
- 
--  sourceRoot = "${src.name}/libs/langgraph";
-+  sourceRoot = "${finalAttrs.src.name}/libs/langgraph";
+-  sourceRoot = "${src.name}/libs/sdk-py";
++  sourceRoot = "${finalAttrs.src.name}/libs/sdk-py";
  
    build-system = [ hatchling ];
  
-@@ -95,6 +96,7 @@ buildPythonPackage rec {
-     langsmith
-     psycopg
-     psycopg.pool
-+    pycryptodome
-     pydantic
-     pytest-asyncio
-     pytest-mock
-@@ -121,6 +123,7 @@ buildPythonPackage rec {
-     "test_no_modifier"
-     "test_pending_writes_resume"
-     "test_remove_message_via_state_update"
-+    "test_interrupt_functional_pydantic"
-   ];
- 
-   disabledTestPaths = [
-@@ -130,6 +133,8 @@ buildPythonPackage rec {
-     "tests/test_large_cases_async.py"
-     "tests/test_pregel.py"
-     "tests/test_pregel_async.py"
-+    "tests/test_subgraph_persistence.py"
-+    "tests/test_subgraph_persistence_async.py"
-   ];
- 
-   # Since `langgraph` is the only unprefixed package, we have to use an explicit match
-@@ -147,8 +152,8 @@ buildPythonPackage rec {
+@@ -54,8 +54,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Build resilient language agents as graphs";
-     homepage = "https://github.com/langchain-ai/langgraph";
+     description = "SDK for interacting with the LangGraph Cloud REST API";
+     homepage = "https://github.com/langchain-ai/langgraph/tree/main/libs/sdk-py";
 -    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/${src.tag}";
 +    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
