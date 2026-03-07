@@ -1,64 +1,21 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] charls: 2.4.2 -> 2.4.3
-Date: Sat, 07 Mar 2026 18:36:39 +0000
-Message-ID: <496357.c4017087685@nixpkgs.nixlore.dev>
-In-Reply-To: <496357@nixpkgs.nixlore.dev>
-References: <496357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasm-bindgen-cli_0_2_114: init at 0.2.114
+Date: Sat, 07 Mar 2026 18:54:05 +0000
+Message-ID: <496279.r3909359735@nixpkgs.nixlore.dev>
+In-Reply-To: <496279@nixpkgs.nixlore.dev>
+References: <496279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496357#issuecomment-4017087685
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496279#pullrequestreview-3909359735
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> > please also change the top-level alias [here](https://github.com/NixOS/nixpkgs/blob/0d60a07834d66731ade3c0368db89e29eb722f7d/pkgs/top-level/aliases.nix#L2020)
+> 
+> alias updated
 
-Command: `nixpkgs-review pr 496357`
-Commit: `510d15adf2ab9fec7afb27b465c1a5537b8ea82f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- charls
-- copyparty
-- copyparty-full-buggy
-- copyparty-full-buggy.dist
-- copyparty-most
-- copyparty-most.dist
-- copyparty.dist
-- orthanc
-- orthanc-framework
-- orthanc-plugin-dicomweb
-- orthanc.dev
-- orthanc.doc
-- python313Packages.fabio
-- python313Packages.fabio.dist
-- python313Packages.hdf5plugin
-- python313Packages.hdf5plugin.dist
-- python313Packages.highdicom
-- python313Packages.highdicom.dist
-- python313Packages.nexusformat
-- python313Packages.nexusformat.dist
-- python313Packages.pillow-jpls
-- python313Packages.pillow-jpls.dist
-- python313Packages.pyjpegls
-- python313Packages.pyjpegls.dist
-- python314Packages.fabio
-- python314Packages.fabio.dist
-- python314Packages.hdf5plugin
-- python314Packages.hdf5plugin.dist
-- python314Packages.highdicom
-- python314Packages.highdicom.dist
-- python314Packages.nexusformat
-- python314Packages.nexusformat.dist
-- python314Packages.pillow-jpls
-- python314Packages.pillow-jpls.dist
-- python314Packages.pyjpegls
-- python314Packages.pyjpegls.dist
-- silx
-- silx.dist
+@NullString1 Changes must have gotten missing with the rebases. I don't see it in the changes.
