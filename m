@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: disable installation checks
-Date: Sat, 07 Mar 2026 17:37:47 +0000
-Message-ID: <496548.c4016995901@nixpkgs.nixlore.dev>
-In-Reply-To: <496548@nixpkgs.nixlore.dev>
-References: <496548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-01-12 -> 3.7.0-unstable-2026-03-03
+Date: Sat, 07 Mar 2026 18:10:16 +0000
+Message-ID: <496290.c4017045743@nixpkgs.nixlore.dev>
+In-Reply-To: <496290@nixpkgs.nixlore.dev>
+References: <496290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496548#issuecomment-4016995901
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496290#issuecomment-4017045743
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2844
+@NixOS/nixpkgs-merge-bot merge
