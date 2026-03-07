@@ -1,41 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hongdown: 0.3.4 -> 0.5.1
-Date: Sat, 07 Mar 2026 14:01:01 +0000
-Message-ID: <497570.patch.cd1ed7d80e81@nixpkgs.nixlore.dev>
-In-Reply-To: <497570@nixpkgs.nixlore.dev>
-References: <497570@nixpkgs.nixlore.dev>
+Subject: OliveTin: JWT Audience Validation Bypass in Local Key and HMAC Modes
+Date: Sat, 07 Mar 2026 14:01:25 +0000
+Message-ID: <497571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497570/commits/cd1ed7d80e813dc87e925e854b4937516fa22748
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497571
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hongdown/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-30223](https://nvd.nist.gov/vuln/detail/CVE-2026-30223)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0529)
+- affected package maintainers: cc @Defelo
 
-diff --git a/pkgs/by-name/ho/hongdown/package.nix b/pkgs/by-name/ho/hongdown/package.nix
-index 30f8beb67ae2..f7250d2adf72 100644
---- a/pkgs/by-name/ho/hongdown/package.nix
-+++ b/pkgs/by-name/ho/hongdown/package.nix
-@@ -5,15 +5,15 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hongdown";
--  version = "0.3.4";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "dahlia";
-     repo = "hongdown";
-     tag = finalAttrs.version;
--    hash = "sha256-Bj0ECrYRnXSjgyblocnVjdYipuzbX2+G3KRWZvdR9Rk=";
-+    hash = "sha256-JnfYBPWnZgZ7149yVsabP3n2+GnxR6ZvK0S+4w6x/c4=";
-   };
--  cargoHash = "sha256-q84orbkrcKbO5FeI9dk0E92EtE9eQ8n/yGjXzh9MIgg=";
-+  cargoHash = "sha256-Vn5dEaDnZ2FQ6ZlDKbbQ5lUvjyhIuhT2/xEaZ8KWmRA=";
-   meta = {
-     description = "Markdown formatter that enforces Hong Minhee's Markdown style conventions";
-     mainProgram = "hongdown";
+## Description
+
+OliveTin gives access to predefined shell commands from a web interface. Prior to version 3000.11.1, when JWT authentication is configured using either "authJwtPubKeyPath" (local RSA public key) or "authJwtHmacSecret" (HMAC secret), the configured audience value (authJwtAud) is not enforced during token parsing. As a result, validly signed JWT tokens with an incorrect aud claim are accepted for authentication. This allows authentication using tokens intended for a different audience/service. This issue has been patched in version 3000.11.1.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `olivetin` (2025.11.25@nixos-25.11, 2025.11.25@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/497571
