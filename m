@@ -1,100 +1,57 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] libcss: vendor patches (no longer exist on server)
-Date: Sun, 08 Mar 2026 14:06:06 +0000
-Message-ID: <497910.patch.3eda73a37c2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] mpir: change src location to GitHub
+Date: Sun, 08 Mar 2026 14:06:07 +0000
+Message-ID: <497910.patch.031a6eb4f472@nixpkgs.nixlore.dev>
 In-Reply-To: <497910@nixpkgs.nixlore.dev>
 References: <497910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497910/commits/3eda73a37c2a6fd24203187142d51c6e77a2b78b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497910/commits/031a6eb4f4726878010a1a78e66aad7ab18ffd67
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The official website appears to be a virus site now.
+
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- .../fix-calloc-transposed-args-computed.patch | 11 +++++++
- .../fix-calloc-transposed-args-select.patch   | 29 +++++++++++++++++++
- pkgs/by-name/li/libcss/package.nix            | 12 ++------
- 3 files changed, 42 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch
- create mode 100644 pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch
+ pkgs/by-name/mp/mpir/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch
-new file mode 100644
-index 000000000000..1bec9eeffaf4
---- /dev/null
-+++ b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch
-@@ -0,0 +1,11 @@
-+--- a/src/select/computed.c
-++++ b/src/select/computed.c
-+@@ -73,7 +73,7 @@
-+ 	if (result == NULL)
-+ 		return CSS_BADPARM;
-+ 
-+-	s = calloc(sizeof(css_computed_style), 1);
-++	s = calloc(1, sizeof(css_computed_style));
-+ 	if (s == NULL)
-+ 		return CSS_NOMEM;
-+ 
-diff --git a/pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch
-new file mode 100644
-index 000000000000..8a23e7e813bc
---- /dev/null
-+++ b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch
-@@ -0,0 +1,29 @@
-+--- a/src/select/select.c
-++++ b/src/select/select.c
-+@@ -138,7 +138,7 @@
-+ {
-+ 	struct css_node_data *nd;
-+ 
-+-	nd = calloc(sizeof(struct css_node_data), 1);
-++	nd = calloc(1, sizeof(struct css_node_data));
-+ 	if (nd == NULL) {
-+ 		return CSS_NOMEM;
-+ 	}
-+@@ -234,7 +234,7 @@
-+ 	if (result == NULL)
-+ 		return CSS_BADPARM;
-+ 
-+-	c = calloc(sizeof(css_select_ctx), 1);
-++	c = calloc(1, sizeof(css_select_ctx));
-+ 	if (c == NULL)
-+ 		return CSS_NOMEM;
-+ 
-+@@ -613,7 +613,7 @@
-+ 	*node_bloom = NULL;
-+ 
-+ 	/* Create the node's bloom */
-+-	bloom = calloc(sizeof(css_bloom), CSS_BLOOM_SIZE);
-++	bloom = calloc(CSS_BLOOM_SIZE, sizeof(css_bloom));
-+ 	if (bloom == NULL) {
-+ 		return CSS_NOMEM;
-+ 	}
-diff --git a/pkgs/by-name/li/libcss/package.nix b/pkgs/by-name/li/libcss/package.nix
-index 54c0ce25bb31..9e749639bcfb 100644
---- a/pkgs/by-name/li/libcss/package.nix
-+++ b/pkgs/by-name/li/libcss/package.nix
-@@ -22,18 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # select: computed: Squash -Wcalloc-transposed-args (gcc-14)
-     # remove on next release
--    (fetchpatch {
--      name = "fix-calloc-transposed-args-computed.patch";
--      url = "https://source.netsurf-browser.org/libcss.git/patch/?id=0541e18b442d2f46abc0f0b09e0db950e1b657e5";
--      hash = "sha256-6nrT1S1E+jU6UDr3BZo9GH8jcSiIwTNLnmI1rthhhws=";
--    })
-+    ./fix-calloc-transposed-args-computed.patch
-     # select: select: Squash -Wcalloc-transposed-args (gcc-14)
-     # remove on next release
--    (fetchpatch {
--      name = "fix-calloc-transposed-args-select.patch";
--      url = "https://source.netsurf-browser.org/libcss.git/patch/?id=8619d09102d6cc34d63fe87195c548852fc93bf4";
--      hash = "sha256-Clkhw/n/+NQR/T8Gi+2Lc1Neq5dWsNKM8RqieYuTnzQ=";
--    })
-+    ./fix-calloc-transposed-args-select.patch
+diff --git a/pkgs/by-name/mp/mpir/package.nix b/pkgs/by-name/mp/mpir/package.nix
+index 72998f3e8901..d27c0a71aaf7 100644
+--- a/pkgs/by-name/mp/mpir/package.nix
++++ b/pkgs/by-name/mp/mpir/package.nix
+@@ -1,10 +1,11 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   m4,
+   which,
+   yasm,
++  texinfo,
+   autoreconfHook,
+   fetchpatch,
+   buildPackages,
+@@ -20,12 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
+     m4
+     which
+     yasm
++    texinfo
+     autoreconfHook
    ];
  
-   nativeBuildInputs = [ pkg-config ];
+-  src = fetchurl {
+-    url = "https://mpir.org/mpir-${finalAttrs.version}.tar.bz2";
+-    sha256 = "sha256-eerJcapTwvVSPhExL8wWq4y46Y7zPm6ll5j5BHRwZOU=";
++  src = fetchFromGitHub {
++    owner = "wbhart";
++    repo = "mpir";
++    tag = "mpir-${finalAttrs.version}";
++    hash = "sha256-Q5P3N2w6NX+s5Fu3obTDOg+tEAWnAMDgbRlzFTpolmg=";
+   };
+ 
+   patches = [
