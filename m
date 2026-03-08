@@ -1,19 +1,48 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stub-ld: shrink build closure and re-enable i686 version on x86_64
-Date: Sun, 08 Mar 2026 01:49:36 +0000
-Message-ID: <497575.c4017942856@nixpkgs.nixlore.dev>
-In-Reply-To: <497575@nixpkgs.nixlore.dev>
-References: <497575@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[25.11]_gvfs:_1.58.0_=E2=86=92_1.58.2?=
+Date: Sun, 08 Mar 2026 01:49:58 +0000
+Message-ID: <497765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497575#issuecomment-4017942856
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497765
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Concerns I have with the current implementation:
-- The way I'm getting the relevant strings for cross-compilation is pretty ugly.
-- Since M2 lacks a preprocessor and all input files must be explicitly listed, future updates to stage0-posix that change the file structure of m2libc could break this build script.
+Manual backport of #497534.
 
-The cleanest solution to both problems would probably be to add a simple builder that abstracts these concerns away to stage0-posix itself. Not sure how the maintainers would feel about that, though.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497765
+base-commit: 1c9364de67cf737c2ad14190a55770c257c6585a
