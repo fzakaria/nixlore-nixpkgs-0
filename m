@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: move env variables into env for structuredAttrs
-Date: Sun, 08 Mar 2026 00:02:41 +0000
-Message-ID: <495170.merged.1772928161@nixpkgs.nixlore.dev>
-In-Reply-To: <495170@nixpkgs.nixlore.dev>
-References: <495170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia-shell: 4.5.0 -> 4.6.7, noctalia-qs: init at 0.0.9
+Date: Sun, 08 Mar 2026 00:16:13 +0000
+Message-ID: <495434.r3910204078@nixpkgs.nixlore.dev>
+In-Reply-To: <495434@nixpkgs.nixlore.dev>
+References: <495434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495170
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#pullrequestreview-3910204078
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3543535a0e577636809ce3017cd26d6178d68367.
+New runtime dep on wlr-randr? Otherwise LGTM.
