@@ -1,63 +1,61 @@
 From: "mana-byte" <manaikilaut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] sbomnix: remove pyrate-limiter_2 override
-Date: Sun, 08 Mar 2026 19:44:36 +0000
-Message-ID: <497999.patch.18ba36899b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] conkeyscan: use finalAttrs pattern
+Date: Sun, 08 Mar 2026 19:44:37 +0000
+Message-ID: <497999.patch.2c225d7e3e91@nixpkgs.nixlore.dev>
 In-Reply-To: <497999@nixpkgs.nixlore.dev>
 References: <497999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497999/commits/18ba36899b26c9996a863a66b4b8aad4236113ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497999/commits/2c225d7e3e91d483adfe89e8381514df8f27a5ac
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sb/sbomnix/package.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+ pkgs/by-name/co/conkeyscan/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sb/sbomnix/package.nix b/pkgs/by-name/sb/sbomnix/package.nix
-index 1dd45df9a6d3..d444cd44d110 100644
---- a/pkgs/by-name/sb/sbomnix/package.nix
-+++ b/pkgs/by-name/sb/sbomnix/package.nix
-@@ -8,18 +8,7 @@
-   python3,
-   vulnix,
+diff --git a/pkgs/by-name/co/conkeyscan/package.nix b/pkgs/by-name/co/conkeyscan/package.nix
+index 9128e1f7ca0a..75fcf783d722 100644
+--- a/pkgs/by-name/co/conkeyscan/package.nix
++++ b/pkgs/by-name/co/conkeyscan/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   fetchpatch,
  }:
--
--let
--  python = python3.override {
--    self = python3;
--    packageOverrides = self: super: {
--      pyrate-limiter = super.pyrate-limiter_2;
--    };
--  };
--
--in
--
--python.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "sbomnix";
-   version = "1.7.4";
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "conkeyscan";
+   version = "1.1.0";
    pyproject = true;
-@@ -42,7 +31,7 @@ python.pkgs.buildPythonApplication rec {
-       lib.makeBinPath [
-         git
-         nix
--        python.pkgs.graphviz
-+        python3.pkgs.graphviz
-         nix-visualize
-         vulnix
-         grype
-@@ -50,9 +39,9 @@ python.pkgs.buildPythonApplication rec {
-     }"
-   ];
+@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "CompassSecurity";
+     repo = "conkeyscan";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-xYCms+Su7FmaG7KVHZpzfD/wx9Gepz11t8dEK/YDfvI=";
+   };
  
--  build-system = [ python.pkgs.setuptools ];
-+  build-system = [ python3.pkgs.setuptools ];
+@@ -27,7 +27,7 @@ python3.pkgs.buildPythonApplication rec {
  
--  dependencies = with python.pkgs; [
-+  dependencies = with python3.pkgs; [
-     beautifulsoup4
-     colorlog
-     dfdiskcache
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace-fail "{{VERSION_PLACEHOLDER}}" "${version}"
++      --replace-fail "{{VERSION_PLACEHOLDER}}" "${finalAttrs.version}"
+   '';
+ 
+   build-system = with python3.pkgs; [ setuptools ];
+@@ -51,9 +51,9 @@ python3.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "Tool to scan Confluence for keywords";
+     homepage = "https://github.com/CompassSecurity/conkeyscan";
+-    changelog = "https://github.com/CompassSecurity/conkeyscan/releases/tag/v${version}";
++    changelog = "https://github.com/CompassSecurity/conkeyscan/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "conkeyscan";
+   };
+-}
++})
