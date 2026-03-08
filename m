@@ -1,48 +1,68 @@
-From: "philipp-tty" <philipp-tty@users.noreply.github.com>
+From: "Philipp" <philipphickisch@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multiviewer-for-f1: 2.1.0 -> 2.6.0
-Date: Sun, 08 Mar 2026 00:21:01 +0000
-Message-ID: <497742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multiviewer-for-f1: 2.1.0 -> 2.6.0
+Date: Sun, 08 Mar 2026 00:21:02 +0000
+Message-ID: <497742.patch.0a381a939eee@nixpkgs.nixlore.dev>
+In-Reply-To: <497742@nixpkgs.nixlore.dev>
+References: <497742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497742/commits/0a381a939eee4e026cfed572ccf1907e0024e9cc
 X-GitHub-Login: philipp-tty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package to the latest upstream version. The previous maintainer appears to be inactive, and the application had become broken in the meantime. This update restores functionality and brings the package in sync with the current upstream release.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497742
-base-commit: 088d3eb06f973c710f69f165fa312c1bae48641a
+ maintainers/maintainer-list.nix                |  5 +++++
+ pkgs/by-name/mu/multiviewer-for-f1/package.nix | 10 +++++-----
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4f6e5d56d5c9..b59667ec4e01 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20916,6 +20916,11 @@
+     githubId = 9267430;
+     name = "Philipp Mildenberger";
+   };
++  philipp-tty = {
++    github = "philipp-tty";
++    githubId = 19515917;
++    name = "Philipp";
++  };
+   philiptaron = {
+     email = "philip.taron@gmail.com";
+     github = "philiptaron";
+diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+index ffc05433cd5b..27874dc676aa 100644
+--- a/pkgs/by-name/mu/multiviewer-for-f1/package.nix
++++ b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+@@ -31,15 +31,15 @@
+   writeScript,
+ }:
+ let
+-  id = "305607196";
++  id = "367699519";
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "multiviewer-for-f1";
+-  version = "2.3.0";
++  version = "2.6.0";
+ 
+   src = fetchurl {
+-    url = "https://releases.multiviewer.dev/download/${id}/multiviewer_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-Uc4db2o4XBV9eRNugxS6pA9Z5YhjY5QnEkwOICXmUwc=";
++    url = "https://releases.multiviewer.app/download/${id}/multiviewer_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-tlDrPA1drM/rNtiXb1GZPzxkCwYi3I9Gkvr3tJ9YzcI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -127,7 +127,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://multiviewer.app";
+     downloadPage = "https://multiviewer.app/download";
+     license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ babeuh ];
++    maintainers = with lib.maintainers; [ babeuh philipp-tty];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "multiviewer";
+   };
