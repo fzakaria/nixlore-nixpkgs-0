@@ -1,19 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.steampy: init at 1.2.1
-Date: Sun, 08 Mar 2026 11:51:40 +0000
-Message-ID: <490823.r3911358564@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 11:57:21 +0000
+Message-ID: <490823.merged.1772971041@nixpkgs.nixlore.dev>
 In-Reply-To: <490823@nixpkgs.nixlore.dev>
 References: <490823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490823#pullrequestreview-3911358564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490823
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-All good, thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 43118e4004c4b84606bfe4d7b080c376509e1507.
