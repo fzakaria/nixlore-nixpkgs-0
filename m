@@ -1,58 +1,52 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.pymupdf: 1.26.7 -> 1.27.1
-Date: Sun, 08 Mar 2026 18:50:48 +0000
-Message-ID: <497987.patch.95e6cb0de58c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.pymupdf: migrate to finalAttrs
+Date: Sun, 08 Mar 2026 18:50:49 +0000
+Message-ID: <497987.patch.bbdda46732fa@nixpkgs.nixlore.dev>
 In-Reply-To: <497987@nixpkgs.nixlore.dev>
 References: <497987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497987/commits/95e6cb0de58c08f624d140be5bcbc4ea00528d39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497987/commits/bbdda46732fa0e5205a55db7133d262b79c72717
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required some mypy-running tests to be disabled.
 ---
- pkgs/development/python-modules/pymupdf/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pymupdf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 589b57f819a3..209680050eb3 100644
+index 209680050eb3..29ae26cd4837 100644
 --- a/pkgs/development/python-modules/pymupdf/default.nix
 +++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -44,14 +44,14 @@ let
+@@ -42,7 +42,7 @@ let
+   mupdf-cxx-lib = toPythonModule (lib.getLib mupdf-cxx);
+   mupdf-cxx-dev = lib.getDev mupdf-cxx;
  in
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pymupdf";
--  version = "1.26.7";
-+  version = "1.27.1";
+   version = "1.27.1";
    pyproject = true;
- 
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "pymupdf";
      repo = "PyMuPDF";
-     tag = version;
--    hash = "sha256-7OidTOG3KAx7EaQ3Bu4i1Fw007oXVAipBHeYNkmbIcA=";
-+    hash = "sha256-Ebvdkvp0y7seG0sciMMnztflIBVRHh/Cowpw/lSLYLE=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-Ebvdkvp0y7seG0sciMMnztflIBVRHh/Cowpw/lSLYLE=";
    };
  
-   patches = [
-@@ -122,6 +122,7 @@ buildPythonPackage rec {
-     "test_codespell"
-     "test_pylint"
-     "test_flake8"
-+    "test_4751"
-     # Upstream recommends disabling these when not using bundled MuPDF build
-     "test_color_count"
-     "test_3050"
-@@ -140,6 +141,9 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # mad about markdown table formatting
-     "tests/test_tables.py::test_markdown"
-+
-+    # Do not lint code
-+    "tests/test_typing.py"
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin [
-     # Trace/BPT trap: 5 when getting widget options
+@@ -168,9 +168,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python bindings for MuPDF's rendering library";
+     homepage = "https://github.com/pymupdf/PyMuPDF";
+-    changelog = "https://github.com/pymupdf/PyMuPDF/releases/tag/${src.tag}";
++    changelog = "https://github.com/pymupdf/PyMuPDF/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ sarahec ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
