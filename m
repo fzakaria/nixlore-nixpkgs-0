@@ -1,45 +1,21 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_6_19.virtualbox: fix build
-Date: Sun, 08 Mar 2026 19:46:58 +0000
-Message-ID: <497995.c4019859298@nixpkgs.nixlore.dev>
-In-Reply-To: <497995@nixpkgs.nixlore.dev>
-References: <497995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coredns: 1.14.1 -> 1.14.2
+Date: Sun, 08 Mar 2026 19:47:24 +0000
+Message-ID: <497951.c4019859895@nixpkgs.nixlore.dev>
+In-Reply-To: <497951@nixpkgs.nixlore.dev>
+References: <497951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497995#issuecomment-4019859298
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497951#issuecomment-4019859895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Should possibly consider a bump to using go 1.26 instead, but will leave that for if someone else wants to do that.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+You are probably refering to 
 
-Command: `nixpkgs-review pr 497995`
-Commit: [`072b3af762b1dd2292d38fc245e06c1c01780c90`](https://github.com/NixOS/nixpkgs/commit/072b3af762b1dd2292d38fc245e06c1c01780c90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/072b3af762b1dd2292d38fc245e06c1c01780c90..pull/497995/head))
-Merge: [`602605cdee7e6679855a4b2c556827d6024e6f97`](https://github.com/NixOS/nixpkgs/commit/602605cdee7e6679855a4b2c556827d6024e6f97)
+> In addition, the release updates the build to Go 1.26.1, which include security fixes addressing CVE-2026-27137, CVE-2026-27138, CVE-2026-27139, CVE-2026-25679, and CVE-2026-27142.
 
-Logs: https://github.com/limwa/nixpkgs-review-gha/actions/runs/22828376419
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxKernel.packages.linux_6_12.virtualbox
-- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_12_hardened.virtualbox)
-- linuxPackages.virtualbox (linuxKernel.packages.linux_6_18.virtualbox)
-- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_19.virtualbox)
-- linuxKernel.packages.linux_6_6.virtualbox
-- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
-- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
-- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox, linuxPackages_xanmod_stable.virtualbox)
-- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+Those fixes are als on 1.25.8 and those are just written there because security scanner like trivy flag those all day and all binaries that where built with a previous go version.
