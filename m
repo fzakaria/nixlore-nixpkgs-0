@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-gitlab: 7.1.0 -> 8.1.0
-Date: Sun, 08 Mar 2026 04:40:04 +0000
-Message-ID: <449872.c4018317755@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 16:57:28 +0000
+Message-ID: <449872.c4019549768@nixpkgs.nixlore.dev>
 In-Reply-To: <449872@nixpkgs.nixlore.dev>
 References: <449872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449872#issuecomment-4018317755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449872#issuecomment-4019549768
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,9 @@ Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-
 
 Command: `nixpkgs-review pr 449872`
 Commit: [`06710eadbb77ca4ab33a64d18667ba235c6513e0`](https://github.com/NixOS/nixpkgs/commit/06710eadbb77ca4ab33a64d18667ba235c6513e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06710eadbb77ca4ab33a64d18667ba235c6513e0..pull/449872/head))
-Merge: [`740b4e4e364d9730e9b173119d34bde902abaff6`](https://github.com/NixOS/nixpkgs/commit/740b4e4e364d9730e9b173119d34bde902abaff6)
+Merge: [`2c148bf216bcdb88850b8b8c8ec2ea554a29380d`](https://github.com/NixOS/nixpkgs/commit/2c148bf216bcdb88850b8b8c8ec2ea554a29380d)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/22811197404
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/22822641592
 
 Download packages from cache:
 
@@ -102,6 +102,8 @@ nix-store -r --add-root nixpkgs-pr-449872-x86_64-darwin \
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
   ' \
+  /nix/store/2whgkc1vxyrmzmkkfk9bwxrjcisivlap-python3.13-datalad-gooey-unstable-2024-02-20 \
+  /nix/store/9476d1ssxzk5bmg5sm9sa6r68vfxswcy-python3.13-datalad-gooey-unstable-2024-02-20-dist \
   /nix/store/pvwdm4mrpvqhdlxkirf0zd6q9md49nqp-python3.13-datalad-1.3.1 \
   /nix/store/4ld5lf336iw0xifd1rj73diwyzx0xy0y-python3.13-datalad-1.3.1-dist \
   /nix/store/gbs24g5y0rwbrlslrnwn7xhq3w7njv57-gitlab-art-0.5.0 \
@@ -110,8 +112,16 @@ nix-store -r --add-root nixpkgs-pr-449872-x86_64-darwin \
   /nix/store/k0ykr95hsa9xidmdyk3sa7wqad1xl5dy-marge-bot-1.0.0-dist \
   /nix/store/4j9hav3q1f0g4vfrq4jdwbzw2gb1sv91-packj-0.15-beta \
   /nix/store/bvvgqxgqk89ggkyigw58ns4d7s8y61d9-packj-0.15-beta-dist \
+  /nix/store/lvfd14gppv8mpf6zyaisnn13wr90hcq5-python3.13-datalad-next-1.6.0-unstable-2025-07-04 \
+  /nix/store/jgrr1n03fx2vbdx70yd5pynk0k9mwvha-python3.13-datalad-next-1.6.0-unstable-2025-07-04-dist \
   /nix/store/vk7j89cgggkhfh5fzy19m37zdw2aqn37-python3.13-python-gitlab-8.1.0 \
   /nix/store/v2lp8bpjhhxz1fhwccwlrlhfvzwhwdhh-python3.13-python-gitlab-8.1.0-dist \
+  /nix/store/7aqjjd78ngafbn9xq96aw3vkdapx0mrm-python3.14-datalad-gooey-unstable-2024-02-20 \
+  /nix/store/4b5jhnhfhjs4vn5sbk7wbi5qs4f6jk07-python3.14-datalad-gooey-unstable-2024-02-20-dist \
+  /nix/store/fyh6lig4r3kh09wibnll6k5jkr12xib3-python3.14-datalad-next-1.6.0-unstable-2025-07-04 \
+  /nix/store/cjj5vziq8s97mbvdk4pxjaa4azds94ys-python3.14-datalad-next-1.6.0-unstable-2025-07-04-dist \
+  /nix/store/2jjr213c6w4g13wckd29765hmz22n11h-python3.14-datalad-1.3.1 \
+  /nix/store/pdy6xrx0cy64n4si3dvd516pdjgdqa04-python3.14-datalad-1.3.1-dist \
   /nix/store/y8xw286iq3abg8pk71616b1v4bv6961q-python3.14-python-gitlab-8.1.0 \
   /nix/store/cr351gkap8hq1s2f765bh5hg81d596sl-python3.14-python-gitlab-8.1.0-dist
 ```
@@ -124,6 +134,8 @@ nix-store -r --add-root nixpkgs-pr-449872-aarch64-darwin \
   mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
   ' \
   /nix/store/vg8qwy5cl5frn0qcwz9calhk65h4m2cy-python3.13-datalad-1.3.1 \
+  /nix/store/wmg6pxx47jijns02jk1jmnqzb28djkzv-python3.13-datalad-gooey-unstable-2024-02-20 \
+  /nix/store/vf47bw4417s90qqrk7lgb4g8hv0cw5vd-python3.13-datalad-gooey-unstable-2024-02-20-dist \
   /nix/store/pbkdv6qjdsvx2zmzd3bgb0ski0q5xbnf-python3.13-datalad-1.3.1-dist \
   /nix/store/dsxq99skifflcigv7bnl9xvdjxls8314-gitlab-art-0.5.0 \
   /nix/store/ndr5qnm9m588j2wyv77i9xsdx46gg2fi-gitlab-art-0.5.0-dist \
@@ -131,9 +143,15 @@ nix-store -r --add-root nixpkgs-pr-449872-aarch64-darwin \
   /nix/store/xrfnrkmxg2abchgqqbva9sad05bhv95g-marge-bot-1.0.0-dist \
   /nix/store/0qgv94n8y2z59ap27npm7f5prchq3z31-packj-0.15-beta \
   /nix/store/ndxraazavrvwmwpqd0qyqgm3dj7xchvv-packj-0.15-beta-dist \
+  /nix/store/c4rhklg1zj8nr3q368fhnq52gw3jyb61-python3.13-datalad-next-1.6.0-unstable-2025-07-04 \
+  /nix/store/1i0i0g1xann7d5yqpi4ajpsa8fslfh0s-python3.13-datalad-next-1.6.0-unstable-2025-07-04-dist \
   /nix/store/371zr94pr0pqm3bh0fvxnmzpczxbiwpl-python3.13-python-gitlab-8.1.0 \
   /nix/store/slgzsj4yda6hp3mzg6cwnjyv9i9d51ms-python3.13-python-gitlab-8.1.0-dist \
   /nix/store/7dynfyknxjvv032v3kkk7smwz943kx26-python3.14-datalad-1.3.1 \
+  /nix/store/kmzb0k6hfq7zimd5caag7rs6basfa3yf-python3.14-datalad-gooey-unstable-2024-02-20 \
+  /nix/store/x878w5xx0n5s1nqyvimr7qhlbmv1mmd7-python3.14-datalad-gooey-unstable-2024-02-20-dist \
+  /nix/store/ci87qfqvp86xyh8bfx9dclx1qwrnjm5r-python3.14-datalad-next-1.6.0-unstable-2025-07-04 \
+  /nix/store/vlxss4xi9kxs58fp6iw7cxfdvy5wiznk-python3.14-datalad-next-1.6.0-unstable-2025-07-04-dist \
   /nix/store/qanzmj2xs6ia3mndfai4c85wpwd6nbr3-python3.14-datalad-1.3.1-dist \
   /nix/store/j9h77sxlgvqr80a2x74285ja5i0mqmdx-python3.14-python-gitlab-8.1.0 \
   /nix/store/1j87kwg0rhrx0zg5jvyai3fz8pamr4vx-python3.14-python-gitlab-8.1.0-dist
@@ -203,24 +221,13 @@ nix-store -r --add-root nixpkgs-pr-449872-aarch64-darwin \
 - python314Packages.python-gitlab.dist
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin` (sandbox = false)
 
-  :x: 10 packages failed to build:
-
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
-- python313Packages.datalad-next
-- python313Packages.datalad-next.dist
-- python314Packages.datalad
-- python314Packages.datalad-gooey
-- python314Packages.datalad-gooey.dist
-- python314Packages.datalad-next
-- python314Packages.datalad-next.dist
-- python314Packages.datalad.dist
-
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 22 packages built:
 
 - datalad (python313Packages.datalad)
+- datalad-gooey (python313Packages.datalad-gooey)
+- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
 - datalad.dist (python313Packages.datalad.dist)
 - gitlab-art
 - gitlab-art.dist
@@ -228,76 +235,27 @@ nix-store -r --add-root nixpkgs-pr-449872-aarch64-darwin \
 - marge-bot.dist
 - packj
 - packj.dist
-- python313Packages.python-gitlab
-- python313Packages.python-gitlab.dist
-- python314Packages.python-gitlab
-- python314Packages.python-gitlab.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-python313Packages.datalad-next
-<pre>ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_upload - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_delete - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_upload_errors - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_custom_http_headers_via_config - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_size_less_progress_reporting - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_header_adding - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_download - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload_from_stdin - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload_timeout - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_check_return_code - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_stat - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_delete - _queue.Empty
-ERROR datalad_next/utils/tests/test_deprecated.py::test_deprecated - _queue.Empty
-ERROR datalad_next/utils/tests/test_multihash.py::test_multihash - _queue.Empty
-ERROR datalad_next/utils/tests/test_multihash.py::test_noophash - _queue.Empty
-ERROR datalad_next/utils/tests/test_paramdictator.py::test_paramdictator - _queue.Empty
-ERROR datalad_next/utils/tests/test_parse_www_authenticate.py::test_parse_www_authenticate - _queue.Empty
-ERROR datalad_next/utils/tests/test_patch.py::test_patched_env - _queue.Empty
-================ 38 deselected, 355 errors in 328.45s (0:05:28) ================</pre>
-
-python314Packages.datalad
-<pre>
-        elapsed = time.time() - start_time
-        # Ensure test runs fast (sleep is mocked) - fail if implementation changes
-        # and starts sleeping for real
-&gt;       assert elapsed &lt; 1.0, f&quot;Test took {elapsed:.1f}s, expected &lt; 1s (is sleep mocked?)&quot;
-E       AssertionError: Test took 1.5s, expected &lt; 1s (is sleep mocked?)
-E       assert 1.4657959938049316 &lt; 1.0
-
-datalad/downloaders/tests/test_http.py:891: AssertionError
-=============================== warnings summary ===============================
-datalad/distribution/tests/test_get.py:220
-datalad/distribution/tests/test_get.py:220
-datalad/distribution/tests/test_get.py:220
-  /nix/build/nix-5750-945993601/source/datalad/distribution/tests/test_get.py:220: PytestUnknownMarkWarning: Unknown pytest.mark.ai_generated - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-    @pytest.mark.ai_generated
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED datalad/downloaders/tests/test_http.py::test_server_error_retry - AssertionError: Test took 1.5s, expected &lt; 1s (is sleep mocked?)
-= 1 failed, 1118 passed, 97 skipped, 3 xfailed, 1 xpassed, 3 warnings in 10783.46s (2:59:43) =</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 8 packages failed to build:
-
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
 - python313Packages.datalad-next
 - python313Packages.datalad-next.dist
+- python313Packages.python-gitlab
+- python313Packages.python-gitlab.dist
+- python314Packages.datalad
 - python314Packages.datalad-gooey
 - python314Packages.datalad-gooey.dist
 - python314Packages.datalad-next
 - python314Packages.datalad-next.dist
+- python314Packages.datalad.dist
+- python314Packages.python-gitlab
+- python314Packages.python-gitlab.dist
 
-  :white_check_mark: 14 packages built:
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 22 packages built:
 
 - datalad (python313Packages.datalad)
+- datalad-gooey (python313Packages.datalad-gooey)
+- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
 - datalad.dist (python313Packages.datalad.dist)
 - gitlab-art
 - gitlab-art.dist
@@ -305,57 +263,15 @@ FAILED datalad/downloaders/tests/test_http.py::test_server_error_retry - Asserti
 - marge-bot.dist
 - packj
 - packj.dist
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
 - python313Packages.python-gitlab
 - python313Packages.python-gitlab.dist
 - python314Packages.datalad
+- python314Packages.datalad-gooey
+- python314Packages.datalad-gooey.dist
+- python314Packages.datalad-next
+- python314Packages.datalad-next.dist
 - python314Packages.datalad.dist
 - python314Packages.python-gitlab
 - python314Packages.python-gitlab.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python313Packages.datalad-next
-<pre>ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_upload - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_delete - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_upload_errors - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_custom_http_headers_via_config - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_size_less_progress_reporting - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_header_adding - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_download - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload_from_stdin - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload_timeout - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_check_return_code - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_stat - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_delete - _queue.Empty
-ERROR datalad_next/utils/tests/test_deprecated.py::test_deprecated - _queue.Empty
-ERROR datalad_next/utils/tests/test_multihash.py::test_multihash - _queue.Empty
-ERROR datalad_next/utils/tests/test_multihash.py::test_noophash - _queue.Empty
-ERROR datalad_next/utils/tests/test_paramdictator.py::test_paramdictator - _queue.Empty
-ERROR datalad_next/utils/tests/test_parse_www_authenticate.py::test_parse_www_authenticate - _queue.Empty
-ERROR datalad_next/utils/tests/test_patch.py::test_patched_env - _queue.Empty
-================ 38 deselected, 355 errors in 317.33s (0:05:17) ================</pre>
-
-python314Packages.datalad-next
-<pre>ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_upload - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_delete - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_file.py::test_file_url_upload_errors - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_custom_http_headers_via_config - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_size_less_progress_reporting - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_http.py::test_header_adding - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_download - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload_from_stdin - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_url_upload_timeout - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_check_return_code - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_stat - _queue.Empty
-ERROR datalad_next/url_operations/tests/test_ssh.py::test_ssh_delete - _queue.Empty
-ERROR datalad_next/utils/tests/test_deprecated.py::test_deprecated - _queue.Empty
-ERROR datalad_next/utils/tests/test_multihash.py::test_multihash - _queue.Empty
-ERROR datalad_next/utils/tests/test_multihash.py::test_noophash - _queue.Empty
-ERROR datalad_next/utils/tests/test_paramdictator.py::test_paramdictator - _queue.Empty
-ERROR datalad_next/utils/tests/test_parse_www_authenticate.py::test_parse_www_authenticate - _queue.Empty
-ERROR datalad_next/utils/tests/test_patch.py::test_patched_env - _queue.Empty
-================ 38 deselected, 355 errors in 317.71s (0:05:17) ================</pre>
