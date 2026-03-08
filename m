@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ols: 0-unstable-2025-11-02 -> dev-2026-02
-Date: Sun, 08 Mar 2026 08:43:47 +0000
-Message-ID: <493353.merged.1772959427@nixpkgs.nixlore.dev>
-In-Reply-To: <493353@nixpkgs.nixlore.dev>
-References: <493353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.29 -> LTS 24.32
+Date: Sun, 08 Mar 2026 10:57:13 +0000
+Message-ID: <493468.c4018835862@nixpkgs.nixlore.dev>
+In-Reply-To: <493468@nixpkgs.nixlore.dev>
+References: <493468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493353
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468#issuecomment-4018835862
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 935cc4ae6a5bcd9f250d1a35ac605b042b1f6482.
+web3/haskcoin stuff is broken because of https://github.com/jprupp/secp256k1-haskell/issues/50, looks like an easy to patch issue if anyone is interested in picking that up, maybe @hellwolf?
