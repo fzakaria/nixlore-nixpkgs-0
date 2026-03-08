@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.conjure-python-client: 3.1.0 -> 3.3.0
-Date: Sun, 08 Mar 2026 01:49:35 +0000
-Message-ID: <497764.patch.b26417634fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <497764@nixpkgs.nixlore.dev>
-References: <497764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stub-ld: shrink build closure and re-enable i686 version on x86_64
+Date: Sun, 08 Mar 2026 01:49:36 +0000
+Message-ID: <497575.c4017942856@nixpkgs.nixlore.dev>
+In-Reply-To: <497575@nixpkgs.nixlore.dev>
+References: <497575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497764/commits/b26417634fc4bb510708ed48dc52ae5cc7a38000
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497575#issuecomment-4017942856
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/conjure-python-client/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Concerns I have with the current implementation:
+- The way I'm getting the relevant strings for cross-compilation is pretty ugly.
+- Since M2 lacks a preprocessor and all input files must be explicitly listed, future updates to stage0-posix that change the file structure of m2libc could break this build script.
 
-diff --git a/pkgs/development/python-modules/conjure-python-client/default.nix b/pkgs/development/python-modules/conjure-python-client/default.nix
-index de2bb79a2b74..971f1fd317de 100644
---- a/pkgs/development/python-modules/conjure-python-client/default.nix
-+++ b/pkgs/development/python-modules/conjure-python-client/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "3.1.0";
-+  version = "3.3.0";
-   pname = "conjure-python-client";
-   pyproject = true;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "palantir";
-     repo = "conjure-python-client";
-     tag = version;
--    hash = "sha256-dfoP0/v0yFAyBo4wADDGGTggVuFBoG53e5WTBvKQaS0=";
-+    hash = "sha256-z6+790fFpI7uYI6O4MXnCOZc/o96r2f8ttj+IsXStYI=";
-   };
- 
-   # https://github.com/palantir/conjure-python-client/blob/3.0.0/setup.py#L57
+The cleanest solution to both problems would probably be to add a simple builder that abstracts these concerns away to stage0-posix itself. Not sure how the maintainers would feel about that, though.
