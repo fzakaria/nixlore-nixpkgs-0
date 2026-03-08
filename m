@@ -1,15 +1,51 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stub-ld: shrink build closure and re-enable i686 version on x86_64
-Date: Sun, 08 Mar 2026 07:55:54 +0000
-Message-ID: <497575.c4018592522@nixpkgs.nixlore.dev>
-In-Reply-To: <497575@nixpkgs.nixlore.dev>
-References: <497575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 2.11.0 -> 2.11.2
+Date: Sun, 08 Mar 2026 08:14:07 +0000
+Message-ID: <497834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497575#issuecomment-4018592522
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497834
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to get gcc's preprocessor to merge everything together. That should make it more robust in the face of stage0-posix updates.
+Changelogs:
+
+- https://github.com/golangci/golangci-lint/releases/tag/v2.11.1
+- https://github.com/golangci/golangci-lint/releases/tag/v2.11.2
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497834
+base-commit: 608d0cadfed240589a7eea422407a547ad626a14
