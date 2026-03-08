@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openasar: 0-unstable-2026-02-23 -> 0-unstable-2026-03-04
-Date: Sun, 08 Mar 2026 20:45:47 +0000
-Message-ID: <498018.patch.13a682f08cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <498018@nixpkgs.nixlore.dev>
-References: <498018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.experiment-utilities: disable broken test
+Date: Sun, 08 Mar 2026 20:48:49 +0000
+Message-ID: <498017.c4019987583@nixpkgs.nixlore.dev>
+In-Reply-To: <498017@nixpkgs.nixlore.dev>
+References: <498017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498018/commits/13a682f08cdc27a28e7f4f5b8e07166e3b73d75d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498017#issuecomment-4019987583
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openasar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
-index ab9fddf48cef..bd940595d8cf 100644
---- a/pkgs/by-name/op/openasar/package.nix
-+++ b/pkgs/by-name/op/openasar/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openasar";
--  version = "0-unstable-2026-02-23";
-+  version = "0-unstable-2026-03-04";
- 
-   src = fetchFromGitHub {
-     owner = "GooseMod";
-     repo = "OpenAsar";
--    rev = "31dfb7bcc0dfecc9e4ef62b65fbc5dcbc34d04fc";
--    hash = "sha256-/Uc5u7YT2LxRkUtPyZ9Y9MQvKDmwQUSmexQFby9MWzI=";
-+    rev = "a75870297df907d43ac6565385b0af4a781cf6fe";
-+    hash = "sha256-tEKt2Qfk29HP448keMb7JR4+iTR3AXCho7PdkF0D1i0=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498017`
+Commit: `d6739c47bf8be1c353a49cf839d396a053c34da6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.experiment-utilities
+- python313Packages.experiment-utilities.dist
+- python314Packages.experiment-utilities
+- python314Packages.experiment-utilities.dist
