@@ -1,17 +1,28 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pocket-id: add delay between restarts
-Date: Sun, 08 Mar 2026 22:06:54 +0000
-Message-ID: <497937.r3912089669@nixpkgs.nixlore.dev>
-In-Reply-To: <497937@nixpkgs.nixlore.dev>
-References: <497937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.11 -> 2.42.14
+Date: Sun, 08 Mar 2026 22:08:48 +0000
+Message-ID: <497831.c4020119241@nixpkgs.nixlore.dev>
+In-Reply-To: <497831@nixpkgs.nixlore.dev>
+References: <497831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497937#pullrequestreview-3912089669
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497831#issuecomment-4020119241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Gerg-L wants to merge this PR.
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Gerg-L is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gerg-L is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
