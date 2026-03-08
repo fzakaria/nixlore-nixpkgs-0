@@ -1,42 +1,52 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eask-cli: use GitHub releases for update script
-Date: Sun, 08 Mar 2026 21:27:46 +0000
-Message-ID: <498036.patch.f5cf16062266@nixpkgs.nixlore.dev>
-In-Reply-To: <498036@nixpkgs.nixlore.dev>
-References: <498036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bbot: add websockets to pythonRelaxDeps and add maintainer
+Date: Sun, 08 Mar 2026 21:28:40 +0000
+Message-ID: <498006.c4020051495@nixpkgs.nixlore.dev>
+In-Reply-To: <498006@nixpkgs.nixlore.dev>
+References: <498006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498036/commits/f5cf1606226673f5a5a9fa521ad7645199361dd5
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498006#issuecomment-4020051495
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use --use-github-releases to avoid triggering updates on pre-releases.
----
- pkgs/by-name/ea/eask-cli/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
-index 0d81e23ef65d..0afd665f83f1 100644
---- a/pkgs/by-name/ea/eask-cli/package.nix
-+++ b/pkgs/by-name/ea/eask-cli/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
-+  nix-update-script,
-   versionCheckHook,
- }:
- 
-@@ -26,6 +27,10 @@ buildNpmPackage (finalAttrs: {
- 
-   doInstallCheck = true;
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--use-github-releases" ];
-+  };
-+
-   meta = {
-     changelog = "https://github.com/emacs-eask/cli/blob/${finalAttrs.version}/CHANGELOG.md";
-     description = "CLI for building, runing, testing, and managing your Emacs Lisp dependencies";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498006`
+Commit: `ef8e8232e9cb6134447163f4e862cd6a673b2f4a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bbot
+- bbot.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bbot
+- bbot.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bbot
+- bbot.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bbot
+- bbot.dist
