@@ -1,33 +1,50 @@
-From: "locnide" <locnide@alpaga.dev>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.datashader: add locnide as maintainer
-Date: Sun, 08 Mar 2026 15:57:07 +0000
-Message-ID: <497939.patch.25cd5546734d@nixpkgs.nixlore.dev>
-In-Reply-To: <497939@nixpkgs.nixlore.dev>
-References: <497939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant-custom-components.homematicip_local: 2.3.2 -> 2.4.0
+Date: Sun, 08 Mar 2026 15:59:46 +0000
+Message-ID: <497940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497939/commits/25cd5546734d90b1dddf290a4d1f9779ffab55c5
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497940
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datashader/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Diff: https://github.com/SukramJ/custom_homematic/compare/2.3.2...2.4.0
 
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
-index 71fa33b6511c..6c60062871df 100644
---- a/pkgs/development/python-modules/datashader/default.nix
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -71,6 +71,9 @@ buildPythonPackage rec {
-     homepage = "https://datashader.org";
-     changelog = "https://github.com/holoviz/datashader/blob/${src.tag}/CHANGELOG.rst";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ nickcao ];
-+    maintainers = with lib.maintainers; [
-+      nickcao
-+      locnide
-+    ];
-   };
- }
+Changelog: https://github.com/SukramJ/custom_homematic/blob/2.4.0/changelog.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497940
+base-commit: 01ed1d505ecef8ed83a33c79e35f95ed49598026
