@@ -1,15 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle_9: 9.3.1 -> 9.4.0
-Date: Sun, 08 Mar 2026 21:43:12 +0000
-Message-ID: <497703.c4020075778@nixpkgs.nixlore.dev>
-In-Reply-To: <497703@nixpkgs.nixlore.dev>
-References: <497703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-stack-client: 0.5.1 -> 0.5.2
+Date: Sun, 08 Mar 2026 21:46:01 +0000
+Message-ID: <497932.c4020079499@nixpkgs.nixlore.dev>
+In-Reply-To: <497932@nixpkgs.nixlore.dev>
+References: <497932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497703#issuecomment-4020075778
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497932#issuecomment-4020079499
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the deps.json for jabref needs to be rebuilt
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497932`
+Commit: `2d20a94ef29a630e2b828178cb9f7a1a681fe9a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.llama-stack-client
+- python313Packages.llama-stack-client.dist
+- python314Packages.llama-stack-client
+- python314Packages.llama-stack-client.dist
