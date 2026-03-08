@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langsmith: 0.6.4 -> 0.7.12
-Date: Sun, 08 Mar 2026 13:23:58 +0000
-Message-ID: <496778.merged.1772976238@nixpkgs.nixlore.dev>
-In-Reply-To: <496778@nixpkgs.nixlore.dev>
-References: <496778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: 1.13.2 -> 1.14.1
+Date: Sun, 08 Mar 2026 13:30:51 +0000
+Message-ID: <497001.c4019062072@nixpkgs.nixlore.dev>
+In-Reply-To: <497001@nixpkgs.nixlore.dev>
+References: <497001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496778
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497001#issuecomment-4019062072
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f1a318cd37d549c06b96de6bcd20bbc2102b616.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/5rj1q39wxliv2958h52lmix8saiyy1ng-source.drv':
+           likely URL: (unknown)
+            specified: sha256-+7BgxSvVEqdwT3fGqK62nysFLZMpLXeQwVXcvP9pgqQ=
+                  got: sha256-p1YncYUUxld9iwFXXZ+lTxYgku8l+/K6dbxZx2EcJ6k=
+        expected path: /nix/store/jnhw1dbd3hbyj856alqyiapr16akq3qx-source
+             got path: /nix/store/wqfd8znin27zn4apki4pzsq10d3hk66v-source
+```
+
+on x86_64-linux
