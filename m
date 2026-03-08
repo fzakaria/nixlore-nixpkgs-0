@@ -1,12 +1,12 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] libdom: vendor patch (no longer exists on server)
-Date: Sun, 08 Mar 2026 14:06:05 +0000
-Message-ID: <497910.patch.654a61f90f4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] libcss: vendor patches (no longer exist on server)
+Date: Sun, 08 Mar 2026 14:06:06 +0000
+Message-ID: <497910.patch.3eda73a37c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <497910@nixpkgs.nixlore.dev>
 References: <497910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497910/commits/654a61f90f4f582c816fa14ae0f036b3c887999f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497910/commits/3eda73a37c2a6fd24203187142d51c6e77a2b78b
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,87 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- .../libdom/fix-calloc-transposed-args.patch   | 40 +++++++++++++++++++
- pkgs/by-name/li/libdom/package.nix            |  6 +--
- 2 files changed, 41 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch
+ .../fix-calloc-transposed-args-computed.patch | 11 +++++++
+ .../fix-calloc-transposed-args-select.patch   | 29 +++++++++++++++++++
+ pkgs/by-name/li/libcss/package.nix            | 12 ++------
+ 3 files changed, 42 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch
+ create mode 100644 pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch
 
-diff --git a/pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch b/pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch
+diff --git a/pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch
 new file mode 100644
-index 000000000000..17523accefb8
+index 000000000000..1bec9eeffaf4
 --- /dev/null
-+++ b/pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch
-@@ -0,0 +1,40 @@
-+--- a/bindings/xml/expat_xmlparser.c
-++++ b/bindings/xml/expat_xmlparser.c
-+@@ -484,7 +484,7 @@
++++ b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-computed.patch
+@@ -0,0 +1,11 @@
++--- a/src/select/computed.c
+++++ b/src/select/computed.c
++@@ -73,7 +73,7 @@
++ 	if (result == NULL)
++ 		return CSS_BADPARM;
 + 
-+ 	UNUSED(int_enc);
++-	s = calloc(sizeof(css_computed_style), 1);
+++	s = calloc(1, sizeof(css_computed_style));
++ 	if (s == NULL)
++ 		return CSS_NOMEM;
 + 
-+-	parser = calloc(sizeof(*parser), 1);
-++	parser = calloc(1, sizeof(*parser));
-+ 	if (parser == NULL) {
-+ 		msg(DOM_MSG_CRITICAL, mctx, "No memory for parser");
-+ 		return NULL;
-+--- a/src/core/node.c
-++++ b/src/core/node.c
-+@@ -2379,7 +2379,7 @@
-+ 	if (t == NULL) {
-+ 		/* Create the event target list */
-+ 		size = 64;
-+-		t = calloc(sizeof(*t), size);
-++		t = calloc(size, sizeof(*t));
-+ 		if (t == NULL) {
-+ 			return DOM_NO_MEM_ERR;
-+ 		}
-+--- a/src/html/html_document.c
-++++ b/src/html/html_document.c
-+@@ -134,13 +134,12 @@
-+ 	doc->cookie = NULL;
-+ 	doc->body = NULL;
+diff --git a/pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch
+new file mode 100644
+index 000000000000..8a23e7e813bc
+--- /dev/null
++++ b/pkgs/by-name/li/libcss/fix-calloc-transposed-args-select.patch
+@@ -0,0 +1,29 @@
++--- a/src/select/select.c
+++++ b/src/select/select.c
++@@ -138,7 +138,7 @@
++ {
++ 	struct css_node_data *nd;
 + 
-+-	doc->memoised = calloc(sizeof(dom_string *), hds_COUNT);
-++	doc->memoised = calloc(hds_COUNT, sizeof(dom_string *));
-+ 	if (doc->memoised == NULL) {
-+ 		error = DOM_NO_MEM_ERR;
-+ 		goto out;
++-	nd = calloc(sizeof(struct css_node_data), 1);
+++	nd = calloc(1, sizeof(struct css_node_data));
++ 	if (nd == NULL) {
++ 		return CSS_NOMEM;
 + 	}
-+-	doc->elements = calloc(sizeof(dom_string *),
-+-			DOM_HTML_ELEMENT_TYPE__COUNT);
-++	doc->elements = calloc(DOM_HTML_ELEMENT_TYPE__COUNT, sizeof(dom_string *));
-+ 	if (doc->elements == NULL) {
-+ 		error = DOM_NO_MEM_ERR;
-+ 		goto out;
-diff --git a/pkgs/by-name/li/libdom/package.nix b/pkgs/by-name/li/libdom/package.nix
-index 7022a9c21add..98a96ff6d179 100644
---- a/pkgs/by-name/li/libdom/package.nix
-+++ b/pkgs/by-name/li/libdom/package.nix
-@@ -23,11 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
++@@ -234,7 +234,7 @@
++ 	if (result == NULL)
++ 		return CSS_BADPARM;
++ 
++-	c = calloc(sizeof(css_select_ctx), 1);
+++	c = calloc(1, sizeof(css_select_ctx));
++ 	if (c == NULL)
++ 		return CSS_NOMEM;
++ 
++@@ -613,7 +613,7 @@
++ 	*node_bloom = NULL;
++ 
++ 	/* Create the node's bloom */
++-	bloom = calloc(sizeof(css_bloom), CSS_BLOOM_SIZE);
+++	bloom = calloc(CSS_BLOOM_SIZE, sizeof(css_bloom));
++ 	if (bloom == NULL) {
++ 		return CSS_NOMEM;
++ 	}
+diff --git a/pkgs/by-name/li/libcss/package.nix b/pkgs/by-name/li/libcss/package.nix
+index 54c0ce25bb31..9e749639bcfb 100644
+--- a/pkgs/by-name/li/libcss/package.nix
++++ b/pkgs/by-name/li/libcss/package.nix
+@@ -22,18 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
    patches = [
-     # fixes libdom build on gcc 14 due to calloc-transposed-args warning
+     # select: computed: Squash -Wcalloc-transposed-args (gcc-14)
      # remove on next release
 -    (fetchpatch {
--      name = "fix-calloc-transposed-args.patch";
--      url = "https://source.netsurf-browser.org/libdom.git/patch/?id=2687282d56dfef19e26e9639a5c0cd81de957e22";
--      hash = "sha256-1uAdLM9foplCVu8IQlMMlXh6OWHs5eUgsKp+0ZqM9yM=";
+-      name = "fix-calloc-transposed-args-computed.patch";
+-      url = "https://source.netsurf-browser.org/libcss.git/patch/?id=0541e18b442d2f46abc0f0b09e0db950e1b657e5";
+-      hash = "sha256-6nrT1S1E+jU6UDr3BZo9GH8jcSiIwTNLnmI1rthhhws=";
 -    })
-+    ./fix-calloc-transposed-args.patch
++    ./fix-calloc-transposed-args-computed.patch
+     # select: select: Squash -Wcalloc-transposed-args (gcc-14)
+     # remove on next release
+-    (fetchpatch {
+-      name = "fix-calloc-transposed-args-select.patch";
+-      url = "https://source.netsurf-browser.org/libcss.git/patch/?id=8619d09102d6cc34d63fe87195c548852fc93bf4";
+-      hash = "sha256-Clkhw/n/+NQR/T8Gi+2Lc1Neq5dWsNKM8RqieYuTnzQ=";
+-    })
++    ./fix-calloc-transposed-args-select.patch
    ];
  
    nativeBuildInputs = [ pkg-config ];
