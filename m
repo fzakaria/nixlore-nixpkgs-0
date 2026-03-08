@@ -1,95 +1,33 @@
-From: "winston" <hey@winston.sh>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome-manuals: init at 49.0
-Date: Sun, 08 Mar 2026 01:40:26 +0000
-Message-ID: <497761.patch.4cac8c43f19e@nixpkgs.nixlore.dev>
-In-Reply-To: <497761@nixpkgs.nixlore.dev>
-References: <497761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stirling-pdf: remove override in all-packages.nix
+Date: Sun, 08 Mar 2026 01:41:26 +0000
+Message-ID: <497762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497761/commits/4cac8c43f19ea39e7a922e8792e8b1fbf21b4af3
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497762
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-manuals/package.nix | 70 +++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/gn/gnome-manuals/package.nix
+This is one of the last steps towards #483820, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
 
-diff --git a/pkgs/by-name/gn/gnome-manuals/package.nix b/pkgs/by-name/gn/gnome-manuals/package.nix
-new file mode 100644
-index 000000000000..16d40c101425
---- /dev/null
-+++ b/pkgs/by-name/gn/gnome-manuals/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  stdenv,
-+  lib,
-+  desktop-file-utils,
-+  fetchurl,
-+  flatpak,
-+  glib,
-+  gnome,
-+  gom,
-+  gtk4,
-+  libadwaita,
-+  libdex,
-+  libfoundry,
-+  libpanel,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  webkitgtk_6_0,
-+  wrapGAppsHook4,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gnome-manuals";
-+  version = "49.0";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/manuals/${lib.versions.major finalAttrs.version}/manuals-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-7WRGxMLSnCuQYrKoynJxzbrPx4z9tP3NDzvEjYyefwg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    flatpak
-+    glib
-+    gom
-+    gtk4
-+    libadwaita
-+    libdex
-+    libfoundry
-+    libpanel
-+    webkitgtk_6_0
-+  ];
-+
-+  strictDeps = true;
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${libpanel}/share")
-+  '';
-+
-+  passthru.updateScript = gnome.updateScript {
-+    packageName = "manuals";
-+  };
-+
-+  meta = {
-+    description = "Tool for browsing documentation";
-+    mainProgram = "manuals";
-+    homepage = "https://apps.gnome.org/Manuals/";
-+    changelog = "https://gitlab.gnome.org/GNOME/manuals/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
-+    license = lib.licenses.gpl3Plus;
-+    teams = [ lib.teams.gnome ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497762
+base-commit: e1f5d1a7074c29da6428f90d07cf356e82259ea3
