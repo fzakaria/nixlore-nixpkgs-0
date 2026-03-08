@@ -1,37 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mailchecker: 6.0.19 -> 6.0.20
-Date: Sun, 08 Mar 2026 07:02:45 +0000
-Message-ID: <497825.patch.fd59d3d220e8@nixpkgs.nixlore.dev>
-In-Reply-To: <497825@nixpkgs.nixlore.dev>
-References: <497825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.troi: 2025.08.06.3 -> 2026.03.03.0
+Date: Sun, 08 Mar 2026 07:04:46 +0000
+Message-ID: <497693.r3911093866@nixpkgs.nixlore.dev>
+In-Reply-To: <497693@nixpkgs.nixlore.dev>
+References: <497693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497825/commits/fd59d3d220e8017b6588c9d1778aa812b104456c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497693#pullrequestreview-3911093866
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index 6120717368f6..4563e2050f65 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "6.0.19";
-+  version = "6.0.20";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MuLQdGiFZbhd/1Zc+VnTo3UW3EAyISzz/c1F3D0F2UE=";
-+    hash = "sha256-lT4WxafcpOXbxJfInRjDx1x+mvZMBa7m0ASvr4oD64o=";
-   };
- 
-   build-system = [ setuptools ];
+## `nixpkgs-review` result for [#497693](https://github.com/NixOS/nixpkgs/pull/497693)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497693`
+Commit: [`e66cbfc6768d33c4458fd8623ff1101fc74e4061`](https://github.com/NixOS/nixpkgs/commit/e66cbfc6768d33c4458fd8623ff1101fc74e4061) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e66cbfc6768d33c4458fd8623ff1101fc74e4061..pull/497693/head))
+Merge: [`25efe111f4ca07fa414cbddb658737635681dbdc`](https://github.com/NixOS/nixpkgs/commit/25efe111f4ca07fa414cbddb658737635681dbdc)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/22815799110
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.troi
+- python313Packages.troi.dist
+- python314Packages.troi
+- python314Packages.troi.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.troi
+- python313Packages.troi.dist
+- python314Packages.troi
+- python314Packages.troi.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.troi
+- python313Packages.troi.dist
+- python314Packages.troi
+- python314Packages.troi.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.troi
+- python313Packages.troi.dist
+- python314Packages.troi
+- python314Packages.troi.dist
+
+---
+
+Diff: https://github.com/metabrainz/troi-recommendation-playground/compare/v2025.08.06.3...v2026.03.03.0
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
