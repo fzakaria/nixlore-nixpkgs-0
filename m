@@ -1,49 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wails: do not overwrite user provided tools
-Date: Sun, 08 Mar 2026 18:05:46 +0000
-Message-ID: <497974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wails: do not overwrite user provided tools
+Date: Sun, 08 Mar 2026 18:05:47 +0000
+Message-ID: <497974.patch.8932d2d9bff2@nixpkgs.nixlore.dev>
+In-Reply-To: <497974@nixpkgs.nixlore.dev>
+References: <497974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497974/commits/8932d2d9bff2af155a3c9ed5c91fae6013ec87be
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example when building a project with golang 1.26 we want to use the user provoided compiler and not have to run wailts like:
+For example when building a project with golang 1.26 we want to use the
+user provoided compiler and not have to run wailts like:
   GOTOOLCHAIN=go1.26.0 wails build -compiler '${go_1_26}/bin/go'
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497974
-base-commit: df6c2ecdae6ab68b4efd739ed2b5fa2c9740a970
+ pkgs/by-name/wa/wails/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wails/package.nix b/pkgs/by-name/wa/wails/package.nix
+index f8bf0042f5d9..e5a5be49d192 100644
+--- a/pkgs/by-name/wa/wails/package.nix
++++ b/pkgs/by-name/wa/wails/package.nix
+@@ -64,7 +64,7 @@ buildGoModule (finalAttrs: {
+   # As Wails calls a compiler, certain apps and libraries need to be made available.
+   postFixup = ''
+     wrapProgram $out/bin/wails \
+-      --prefix PATH : ${
++      --suffix PATH : ${
+         lib.makeBinPath [
+           pkg-config
+           go
+@@ -72,7 +72,7 @@ buildGoModule (finalAttrs: {
+           nodejs
+         ]
+       } \
+-      --prefix LD_LIBRARY_PATH : "${
++      --suffix LD_LIBRARY_PATH : "${
+         lib.makeLibraryPath (
+           lib.optionals stdenv.hostPlatform.isLinux [
+             gtk3
