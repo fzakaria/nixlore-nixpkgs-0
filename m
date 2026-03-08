@@ -1,27 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zashboard: init at 3.4.0
-Date: Sun, 08 Mar 2026 14:37:24 +0000
-Message-ID: <480306.rc2901918516@nixpkgs.nixlore.dev>
-In-Reply-To: <480306.patch.b698b0234a37@nixpkgs.nixlore.dev>
-References: <480306@nixpkgs.nixlore.dev> <480306.patch.b698b0234a37@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_supabase_2.17.0_=E2=86=92_2.27.2?=
+Date: Sun, 08 Mar 2026 14:47:36 +0000
+Message-ID: <480059.c4019185755@nixpkgs.nixlore.dev>
+In-Reply-To: <480059@nixpkgs.nixlore.dev>
+References: <480059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480306#discussion_r2901918516
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480059#issuecomment-4019185755
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zashboard/package.nix b/pkgs/by-name/za/zashboard/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    pnpm run build
-> +
-> +    runHook postBuild
-> +  '';
+> [@Macbucheron1](https://github.com/Macbucheron1) Thanks! This means we don't need `python3Packages.supafunc` or `python3Packages.gotrue` anymore, correct?
 
-I think these lines can all be removed and simply build the package with npm.
+Yes, those are the legacy packages, replaced upstream by supabase-functions and supabase-auth !
