@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] glitchtip: 5.2.1 -> 6.0.9 -> 6.1.4
-Date: Sun, 08 Mar 2026 00:16:46 +0000
-Message-ID: <497264.rc2900865576@nixpkgs.nixlore.dev>
-In-Reply-To: <497264@nixpkgs.nixlore.dev>
-References: <497264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tesserocr: revert 2.8.0 -> 2.9.2, fix build
+Date: Sun, 08 Mar 2026 00:18:24 +0000
+Message-ID: <497237.r3910212673@nixpkgs.nixlore.dev>
+In-Reply-To: <497237@nixpkgs.nixlore.dev>
+References: <497237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497264#discussion_r2900865576
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497237#pullrequestreview-3910212673
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-organizations/default.nix b/pkgs/development/python-modules/django-organizations/default.nix
-> @@ -41,6 +41,10 @@ buildPythonPackage rec {
->  
->    pythonImportsCheck = [ "organizations" ];
->  
-> +  disabledTests = lib.optionals (lib.versionAtLeast django.version "6.0") [
-> +    "test_no_missing_migrations"
-> +  ];
-
-Add a comment why it's failing. Have you reported this upstream?
+dummy comment to trigger merge
