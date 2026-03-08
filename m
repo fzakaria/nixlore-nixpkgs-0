@@ -1,51 +1,58 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.{pymupdf,pymupdf4llm}, browsr: fix build
-Date: Sun, 08 Mar 2026 18:50:47 +0000
-Message-ID: <497987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.pymupdf: 1.26.7 -> 1.27.1
+Date: Sun, 08 Mar 2026 18:50:48 +0000
+Message-ID: <497987.patch.95e6cb0de58c@nixpkgs.nixlore.dev>
+In-Reply-To: <497987@nixpkgs.nixlore.dev>
+References: <497987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497987/commits/95e6cb0de58c08f624d140be5bcbc4ea00528d39
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/322427188
-
-1. python3Packages.{pymupdf,pymupdf4llm}: version update, add finalAttrs
-2. browsr: relax dependency on universal-pathlib, add finalAttrs
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Required some mypy-running tests to be disabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497987
-base-commit: fcc709bc9ee393eb7e7f1e0c241d025be1927bd2
+ pkgs/development/python-modules/pymupdf/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index 589b57f819a3..209680050eb3 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -44,14 +44,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pymupdf";
+-  version = "1.26.7";
++  version = "1.27.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pymupdf";
+     repo = "PyMuPDF";
+     tag = version;
+-    hash = "sha256-7OidTOG3KAx7EaQ3Bu4i1Fw007oXVAipBHeYNkmbIcA=";
++    hash = "sha256-Ebvdkvp0y7seG0sciMMnztflIBVRHh/Cowpw/lSLYLE=";
+   };
+ 
+   patches = [
+@@ -122,6 +122,7 @@ buildPythonPackage rec {
+     "test_codespell"
+     "test_pylint"
+     "test_flake8"
++    "test_4751"
+     # Upstream recommends disabling these when not using bundled MuPDF build
+     "test_color_count"
+     "test_3050"
+@@ -140,6 +141,9 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # mad about markdown table formatting
+     "tests/test_tables.py::test_markdown"
++
++    # Do not lint code
++    "tests/test_typing.py"
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin [
+     # Trace/BPT trap: 5 when getting widget options
