@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory-hydra: init at 25.4.0
-Date: Sun, 08 Mar 2026 05:46:06 +0000
-Message-ID: <495436.c4018410767@nixpkgs.nixlore.dev>
-In-Reply-To: <495436@nixpkgs.nixlore.dev>
-References: <495436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xla: 0-unstable-2025-01-21 -> 0-unstable-2026-02-21
+Date: Sun, 08 Mar 2026 07:19:31 +0000
+Message-ID: <495323.c4018549750@nixpkgs.nixlore.dev>
+In-Reply-To: <495323@nixpkgs.nixlore.dev>
+References: <495323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495436#issuecomment-4018410767
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495323#issuecomment-4018549750
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would love this!!
+any objections to merging?
