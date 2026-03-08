@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "quickdudley" <quickdudley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] calibre: backport multiple CVE patches
-Date: Sun, 08 Mar 2026 21:27:25 +0000
-Message-ID: <496499.merged.1773005245@nixpkgs.nixlore.dev>
-In-Reply-To: <496499@nixpkgs.nixlore.dev>
-References: <496499@nixpkgs.nixlore.dev>
+Subject: Re: nix-functional-tests: test failure: local-overlay-store - nix-functional-tests:stale-file-handle
+Date: Sun, 08 Mar 2026 22:05:35 +0000
+Message-ID: <496466.c4020112899@nixpkgs.nixlore.dev>
+In-Reply-To: <496466@nixpkgs.nixlore.dev>
+References: <496466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496499
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496466#issuecomment-4020112899
+X-GitHub-Login: quickdudley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as a801c7d4cd9c02648a56591df80687605e9add12.
+In my case the failing derivation is a dependency of nix rather than lix. I don't know why it's trying to build nix - I have enabled the option to use lix as my primary nix implementation and I also have overrides on several packages that normally depend on nix to make them depend on lix instead.
