@@ -1,15 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svix-server: 1.76.1 -> 1.86.0
-Date: Sat, 07 Mar 2026 15:07:30 +0000
-Message-ID: <450771.merged.1772896050@nixpkgs.nixlore.dev>
-In-Reply-To: <450771@nixpkgs.nixlore.dev>
-References: <450771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.obstore: init at 0.9.1
+Date: Sun, 08 Mar 2026 11:50:48 +0000
+Message-ID: <450944.c4018909570@nixpkgs.nixlore.dev>
+In-Reply-To: <450944@nixpkgs.nixlore.dev>
+References: <450944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450771
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450944#issuecomment-4018909570
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a293da4d2983134d3ad4651d8ddb261f56891f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450944`
+Commit: `183a8167549dbb0787da1e8329393b372cdf09a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.obstore
+- python313Packages.obstore.dist
+- python314Packages.obstore
+- python314Packages.obstore.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.obstore
+- python313Packages.obstore.dist
+- python314Packages.obstore
+- python314Packages.obstore.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.obstore
+- python313Packages.obstore.dist
+- python314Packages.obstore
+- python314Packages.obstore.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.obstore
+- python313Packages.obstore.dist
+- python314Packages.obstore
+- python314Packages.obstore.dist
