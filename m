@@ -1,30 +1,46 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rogcat: 0.5.0 -> 0.5.1
-Date: Thu, 10 Dec 2026 21:04:37 +0000
-Message-ID: <599975.c7600398953@nixpkgs.nixlore.dev>
-In-Reply-To: <599975@nixpkgs.nixlore.dev>
-References: <599975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.kaldi-native-fbank: init at 1.22.3
+Date: Sun, 08 Mar 2026 22:31:27 +0000
+Message-ID: <498056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599975#issuecomment-7600398953
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498056
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 599975`
-Commit: [`42226fc08cc76e8c5f1e58a6eba6c412b9bbe79c`](https://github.com/NixOS/nixpkgs/commit/42226fc08cc76e8c5f1e58a6eba6c412b9bbe79c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42226fc08cc76e8c5f1e58a6eba6c412b9bbe79c..pull/599975/head))
-Merge: [`bfd33affe50bdfeae6eb55f6588d377e6a676b0f`](https://github.com/NixOS/nixpkgs/commit/bfd33affe50bdfeae6eb55f6588d377e6a676b0f)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48646903218/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- rogcat
+GitHub: https://github.com/NixOS/nixpkgs/pull/498056
+base-commit: 906ca72ee7af9cd5e16664e9d2ded50ee6c305ce
