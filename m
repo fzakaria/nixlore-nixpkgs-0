@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tandoor Recipes affected by Blind SSRF with Internal Network Access via Recipe Import
-Date: Sun, 08 Mar 2026 10:54:55 +0000
-Message-ID: <490665.closed.1772967295@nixpkgs.nixlore.dev>
-In-Reply-To: <490665@nixpkgs.nixlore.dev>
-References: <490665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.steampy: init at 1.2.1
+Date: Sun, 08 Mar 2026 11:06:51 +0000
+Message-ID: <490823.c4018848412@nixpkgs.nixlore.dev>
+In-Reply-To: <490823@nixpkgs.nixlore.dev>
+References: <490823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490665
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490823#issuecomment-4018848412
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Nice, can you make sure the file is properly formatted `nix fmt` and squash your commits into one?
