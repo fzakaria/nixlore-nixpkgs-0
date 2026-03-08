@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxbox: init at 3.0.1
-Date: Sun, 08 Mar 2026 00:35:50 +0000
-Message-ID: <490382.rc2900886911@nixpkgs.nixlore.dev>
-In-Reply-To: <490382.rc2881079774@nixpkgs.nixlore.dev>
-References: <490382@nixpkgs.nixlore.dev> <490382.rc2881079774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: 4.2.0 -> 4.3.2
+Date: Sun, 08 Mar 2026 03:17:50 +0000
+Message-ID: <490321.r3910737969@nixpkgs.nixlore.dev>
+In-Reply-To: <490321@nixpkgs.nixlore.dev>
+References: <490321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382#discussion_r2900886911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490321#pullrequestreview-3910737969
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuxbox/package.nix b/pkgs/by-name/tu/tuxbox/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  pname = "tuxbox";
-> +  version = "3.0.1";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "AndyCappDev";
-> +    repo = "tuxbox";
-> +    rev = "67e38741d1951267902cdb0583e7708a19571aa0";
+Approved.
 
-We don't need the versionCheckHook, we can omit that.
+Working on my machine.
 
-We want to use the tags to ship the software in that state, not a few commits after. That makes debugging with upstream a lot easier.
+Reviewed-by: mjm <mjm@users.noreply.github.com>
