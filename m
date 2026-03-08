@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "python3Packages.pylink-square: 1.6.0 -> 2.0.0"
-Date: Sun, 08 Mar 2026 14:25:19 +0000
-Message-ID: <497916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "python3Packages.pylink-square: 1.6.0 -> 2.0.0"
+Date: Sun, 08 Mar 2026 14:25:20 +0000
+Message-ID: <497916.patch.8066986a30d0@nixpkgs.nixlore.dev>
+In-Reply-To: <497916@nixpkgs.nixlore.dev>
+References: <497916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497916/commits/8066986a30d0cb89b1f8d822037c398bed252bdd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 This reverts commit 6dc073f2c927e9fbbf68ff60f8d14923b138e589.
 
 This fixes the build of pyocd, the only consumer of pylink-square
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497916
-base-commit: 185066cad6159a47e16f6e29a0610e92e2a4027a
+ pkgs/development/python-modules/pylink-square/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylink-square/default.nix b/pkgs/development/python-modules/pylink-square/default.nix
+index fb88358c0be1..8dbc0145b610 100644
+--- a/pkgs/development/python-modules/pylink-square/default.nix
++++ b/pkgs/development/python-modules/pylink-square/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylink-square";
+-  version = "2.0.0";
++  version = "1.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "square";
+     repo = "pylink";
+     tag = "v${version}";
+-    hash = "sha256-QitJGJGgXeSl5RaYW6+VtwOrV9AYDA9+kUHNtopDgVc=";
++    hash = "sha256-rkkdnpkl9UHcBDjp6lsFXR1zNn7tH1KeTQ7wV+yJ3m0=";
+   };
+ 
+   patches = [
