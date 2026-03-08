@@ -1,22 +1,15 @@
-From: "NullString1" <NullString1@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasm-bindgen-cli_0_2_114: init at 0.2.114
-Date: Sun, 08 Mar 2026 10:33:40 +0000
-Message-ID: <496279.c4018805755@nixpkgs.nixlore.dev>
-In-Reply-To: <496279@nixpkgs.nixlore.dev>
-References: <496279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2_1_35: 1.35.0+rke2r3 -> 1.35.1+rke2r1
+Date: Sun, 08 Mar 2026 10:48:07 +0000
+Message-ID: <496256.merged.1772966887@nixpkgs.nixlore.dev>
+In-Reply-To: <496256@nixpkgs.nixlore.dev>
+References: <496256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496279#issuecomment-4018805755
-X-GitHub-Login: NullString1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496256
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > please also change the top-level alias [here](https://github.com/NixOS/nixpkgs/blob/0d60a07834d66731ade3c0368db89e29eb722f7d/pkgs/top-level/aliases.nix#L2020)
-> > 
-> > 
-> > alias updated
-> 
-> @NullString1 Changes must have gotten missing with the rebases. I don't see it in the changes.
-
-apologies sorted that
+Merged into master as f1f1f32ed360f4dd8a7028f9a1ef05e893f3a7a1.
