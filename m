@@ -1,30 +1,60 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxslim: uses hatchling, not setuptools
-Date: Sun, 08 Mar 2026 23:41:51 +0000
-Message-ID: <498053.rc2902613512@nixpkgs.nixlore.dev>
-In-Reply-To: <498053.rc2902598350@nixpkgs.nixlore.dev>
-References: <498053@nixpkgs.nixlore.dev> <498053.rc2902598350@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 23:41:58 +0000
+Message-ID: <498053.c4020279316@nixpkgs.nixlore.dev>
+In-Reply-To: <498053@nixpkgs.nixlore.dev>
+References: <498053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498053#discussion_r2902613512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498053#issuecomment-4020279316
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnxslim/default.nix b/pkgs/development/python-modules/onnxslim/default.nix
-> @@ -13,15 +13,15 @@
-> [...]
->    version = "0.1.82";
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "inisis";
->      repo = "OnnxSlim";
-> -    tag = "v${version}";
-> +    tag = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-I think the consensus of `finalAttrs` was agreed upon.
-`nix-init` for instance now uses the same pattern as I pushed here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-There are even tree-wide efforts of migrating to it.
+Command: `nixpkgs-review pr 498053`
+Commit: `0890fdf0ee29e365aaf769fa4d6a419bba9835b7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python314Packages.onnxslim
+- python314Packages.onnxslim.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python314Packages.onnxslim
+- python314Packages.onnxslim.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python314Packages.onnxslim
+- python314Packages.onnxslim.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python314Packages.onnxslim
+- python314Packages.onnxslim.dist
