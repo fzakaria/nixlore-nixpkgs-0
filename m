@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xnldorker: init at 4.1
-Date: Sun, 08 Mar 2026 09:31:47 +0000
-Message-ID: <497846.c4018722724@nixpkgs.nixlore.dev>
-In-Reply-To: <497846@nixpkgs.nixlore.dev>
-References: <497846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.55.3 -> 0.55.4
+Date: Sun, 08 Mar 2026 09:32:03 +0000
+Message-ID: <497639.c4018723054@nixpkgs.nixlore.dev>
+In-Reply-To: <497639@nixpkgs.nixlore.dev>
+References: <497639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497846#issuecomment-4018722724
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497639#issuecomment-4018723054
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 497846`
-Commit: `3b60e6e630cd83c34b33a56782e24eaeeafeda51`
+Command: `nixpkgs-review pr 497639`
+Commit: `f8e7597f4d26ca3dc7fe6f2950fb90b2bf78d316`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 2 packages built:
 
-- xnldorker
-- xnldorker.dist
+- nixpkgs-manual
+- proto
