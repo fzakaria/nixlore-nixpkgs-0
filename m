@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deezer-desktop: init at 7.1.100
-Date: Sun, 08 Mar 2026 00:23:31 +0000
-Message-ID: <488329.c4017733994@nixpkgs.nixlore.dev>
-In-Reply-To: <488329@nixpkgs.nixlore.dev>
-References: <488329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hound: vendor check-config patch, fix check being a no-op
+Date: Sun, 08 Mar 2026 00:36:37 +0000
+Message-ID: <488407.merged.1772930197@nixpkgs.nixlore.dev>
+In-Reply-To: <488407@nixpkgs.nixlore.dev>
+References: <488407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488329#issuecomment-4017733994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488407
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #497744
+Merged into master as 91458b5177ce9e1112880f74e7941ef44138a3c0.
