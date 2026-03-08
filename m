@@ -1,15 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tesserocr: revert 2.8.0 -> 2.9.2, fix build
-Date: Sun, 08 Mar 2026 00:24:04 +0000
-Message-ID: <497237.merged.1772929444@nixpkgs.nixlore.dev>
-In-Reply-To: <497237@nixpkgs.nixlore.dev>
-References: <497237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
+Date: Sun, 08 Mar 2026 00:27:47 +0000
+Message-ID: <497402.c4017740051@nixpkgs.nixlore.dev>
+In-Reply-To: <497402@nixpkgs.nixlore.dev>
+References: <497402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497237
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#issuecomment-4017740051
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2ff6e4d1a3e62f66db44932664c6b04b4eea4e7.
+I stole a bit of your code but I:
+
+1. Re-generated the torrent without any trackers.
+2. Added a single explicit test case instead of parameterized test cases, because we're really only testing one thing.
+3. Left the tests that warn disabled.
+
+I also fixed a bug where failing tests would fail to report their failure and silently succeed (found running the tests on master and wondering why they were succeeding when they should have been reproducing a bug...).
