@@ -1,24 +1,21 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "tennysontbardwell" <tennysontbardwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: decent-sampler: tarball doesn't exist
-Date: Sun, 08 Mar 2026 22:15:45 +0000
-Message-ID: <497975.c4020133166@nixpkgs.nixlore.dev>
-In-Reply-To: <497975@nixpkgs.nixlore.dev>
-References: <497975@nixpkgs.nixlore.dev>
+Subject: Re: rWrapper: makeWrapper too slow for many packages
+Date: Sun, 08 Mar 2026 22:32:39 +0000
+Message-ID: <497990.c4020160075@nixpkgs.nixlore.dev>
+In-Reply-To: <497990@nixpkgs.nixlore.dev>
+References: <497990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497975#issuecomment-4020133166
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497990#issuecomment-4020160075
+X-GitHub-Login: tennysontbardwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The author of the package has changed where he hosts the files, thus breaking current nix builds. The download page is here:
-https://store.decentsamples.com/downloads/decent-sampler/versions
+> You should be more specific about what you expect
 
-and the urls to download are now of the form:
+I am trying to report that the bash wrapper script, located at `/run/current-system/sw/bin/R`, takes more than 15s on my system to build the environment before it executes the actual R binary. That is to say, all executions of `R`, regardless of the arguments passed, takes 15s. I think that this wrapper script should take less than 1s.
 
-```
-https://98379b15d2b7e421989ad0783ccb292b.r2.cloudflarestorage.com/decent-samples/production/builds/ds/1.16.0/Decent_Sampler-1.16.0-Linux-Static-x86_64.tar.gz?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=953b755d189ec5fa4679b898372d6b6d%2F20260308%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20260308T204446Z&X-Amz-SignedHeaders=host&X-Amz-Expires=3600&X-Amz-Signature=6ad892bddb1426aeb0a5e45ed7db6c170b3563a2d0d27e22ac777c38c3286d4b
-```
+I agree that there are many other things that would make me sad, such as R failing to start, or being very very slow for other reasons. However, in my mind, those are out of scope for this report.
 
-These seem to be time-sensitive signed url's. I'm not sure I can put them in a build file.
+Please follow up if I explain anything badly!
