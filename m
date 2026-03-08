@@ -1,16 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tlsrpt: reuse sender address as envelope sender
+Subject: [PATCH 1/1] nixos/tlsrpt: reuse sender address as envelope sender
 Date: Sun, 08 Mar 2026 01:07:06 +0000
-Message-ID: <497587.c4017828553@nixpkgs.nixlore.dev>
-In-Reply-To: <497587@nixpkgs.nixlore.dev>
-References: <497587@nixpkgs.nixlore.dev>
+Message-ID: <497756.patch.68e84225dbb0@nixpkgs.nixlore.dev>
+In-Reply-To: <497756@nixpkgs.nixlore.dev>
+References: <497756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497587#issuecomment-4017828553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497756/commits/68e84225dbb0ae52a4af42a3522df7a5b596d590
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #497756
+This prevents leaking the local user and hostname into the envelope,
+which could prevent DKIM signing due to lack of keys for the MX hostname.
+
+(cherry picked from commit 77bf0b01d0b77c2ac2e4da41ec872c63e7892d4c)
+---
+ nixos/modules/services/mail/tlsrpt.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/mail/tlsrpt.nix b/nixos/modules/services/mail/tlsrpt.nix
+index 52ed3793309d..76ba800ee6c3 100644
+--- a/nixos/modules/services/mail/tlsrpt.nix
++++ b/nixos/modules/services/mail/tlsrpt.nix
+@@ -244,12 +244,12 @@ in
+               type = with types; nullOr str;
+               default =
+                 if config.services.postfix.enable && config.services.postfix.setSendmail then
+-                  "/run/wrappers/bin/sendmail -i -t"
++                  "/run/wrappers/bin/sendmail -i -t -f ${cfg.reportd.settings.sender_address}"
+                 else
+                   null;
+               defaultText = lib.literalExpression ''
+                 if config.services.postfix.enable && config.services.postfix.setSendmail then
+-                  "/run/wrappers/bin/sendmail -i -t"
++                  "/run/wrappers/bin/sendmail -i -t -f $${cfg.reportd.settings.sender_address}"
+                 else
+                   null
+               '';
