@@ -1,17 +1,15 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencv: move env variables into env for structuredAttrs
-Date: Sat, 07 Mar 2026 23:56:55 +0000
-Message-ID: <495170.r3910128304@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 00:02:41 +0000
+Message-ID: <495170.merged.1772928161@nixpkgs.nixlore.dev>
 In-Reply-To: <495170@nixpkgs.nixlore.dev>
 References: <495170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495170#pullrequestreview-3910128304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495170
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Merged into master as 3543535a0e577636809ce3017cd26d6178d68367.
