@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.batinfo: 2.0 -> 0.4.2
-Date: Sun, 08 Mar 2026 00:38:00 +0000
-Message-ID: <495358.closed.1772930280@nixpkgs.nixlore.dev>
-In-Reply-To: <495358@nixpkgs.nixlore.dev>
-References: <495358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oathkeeper: fix ldflags for build info
+Date: Sun, 08 Mar 2026 03:53:07 +0000
+Message-ID: <495402.merged.1772941987@nixpkgs.nixlore.dev>
+In-Reply-To: <495402@nixpkgs.nixlore.dev>
+References: <495402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495358
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495402
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 41a5d4a6f17e34e1fce1d81666989c8aa1dbb9ff.
