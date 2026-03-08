@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: 8.3.4 -> 10.4.0
-Date: Sat, 07 Mar 2026 23:58:24 +0000
-Message-ID: <496938.reopened.1772927904@nixpkgs.nixlore.dev>
-In-Reply-To: <496938@nixpkgs.nixlore.dev>
-References: <496938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] avdl: init 0.1.7+1.12.1
+Date: Sun, 08 Mar 2026 00:04:00 +0000
+Message-ID: <496713.merged.1772928240@nixpkgs.nixlore.dev>
+In-Reply-To: <496713@nixpkgs.nixlore.dev>
+References: <496713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496938
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496713
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-25.11 as 8df9724afeef8f8109d0c50f969509a71057b415.
