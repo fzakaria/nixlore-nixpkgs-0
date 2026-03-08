@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.29 -> LTS 24.32
-Date: Sun, 08 Mar 2026 10:57:13 +0000
-Message-ID: <493468.c4018835862@nixpkgs.nixlore.dev>
-In-Reply-To: <493468@nixpkgs.nixlore.dev>
-References: <493468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] r10k: 5.0.0 -> 5.0.2, puppet-lint: 4.3.0 -> 5.1.1, pdk: 3.3.0 -> 3.4.0
+Date: Sun, 08 Mar 2026 17:16:58 +0000
+Message-ID: <493405.c4019582456@nixpkgs.nixlore.dev>
+In-Reply-To: <493405@nixpkgs.nixlore.dev>
+References: <493405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468#issuecomment-4018835862
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493405#issuecomment-4019582456
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-web3/haskcoin stuff is broken because of https://github.com/jprupp/secp256k1-haskell/issues/50, looks like an easy to patch issue if anyone is interested in picking that up, maybe @hellwolf?
+Will merge this PR next week
