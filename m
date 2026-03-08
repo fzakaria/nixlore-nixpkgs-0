@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mupen64plus: 0-unstable-2026-01-20 -> 0-unstable-2026-03-03
-Date: Sun, 08 Mar 2026 23:06:55 +0000
-Message-ID: <497866.merged.1773011215@nixpkgs.nixlore.dev>
-In-Reply-To: <497866@nixpkgs.nixlore.dev>
-References: <497866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.torchao: 0.15.0 -> 0.16.0; python3Packages.torchtune:: 0.6.1 -> 0.6.12-unstable-2026-02-19
+Date: Sun, 08 Mar 2026 23:10:56 +0000
+Message-ID: <497717.r3912161266@nixpkgs.nixlore.dev>
+In-Reply-To: <497717@nixpkgs.nixlore.dev>
+References: <497717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497866
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497717#pullrequestreview-3912161266
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94c4d5766317f56ad4e1972927859732abbad5be.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
