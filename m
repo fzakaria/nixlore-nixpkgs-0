@@ -1,23 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: allow local networking when using iserv-proxy
-Date: Sun, 08 Mar 2026 10:42:50 +0000
-Message-ID: <497113.rc2901665653@nixpkgs.nixlore.dev>
-In-Reply-To: <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
-References: <497113@nixpkgs.nixlore.dev> <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: init at 0.0.15
+Date: Sun, 08 Mar 2026 10:45:40 +0000
+Message-ID: <497465.rc2901668501@nixpkgs.nixlore.dev>
+In-Reply-To: <497465.rc2901583405@nixpkgs.nixlore.dev>
+References: <497465@nixpkgs.nixlore.dev> <497465.rc2901583405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113#discussion_r2901665653
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497465#discussion_r2901668501
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -959,6 +960,9 @@ lib.fix (
->          ''}
->        '';
->  
-> +      # iserv-proxy needs local network access
-> +      ${if __darwinAllowLocalNetworking then "__darwinAllowLocalNetworking" else null} = true;
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -0,0 +1,195 @@
+> [...]
+> +    mkdir -p $out/libexec/t3code/apps/{desktop,server}
+> +    cp -R --no-preserve=mode node_modules $out/libexec/t3code/
+> +    cp -R --no-preserve=mode apps/server/{node_modules,dist} $out/libexec/t3code/apps/server/
+> +    cp -R --no-preserve=mode apps/desktop/{node_modules,dist-electron} $out/libexec/t3code/apps/desktop/
+> +
+> +    find $out/libexec/t3code -xtype l -delete
+> +
+> +    makeWrapper ${lib.getExe nodejs} $out/bin/t3code \
 
-Would be more consistent to put this into the `optionalAttrs` block at the bottom of the file.
+I'm conflicted about this. Are there other instances in nixpkgs doing this that aren't an accident?
