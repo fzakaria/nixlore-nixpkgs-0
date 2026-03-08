@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chordtoll" <chordtoll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.proton-vpn-daemon: 0.13.4 -> 0.13.5
-Date: Sun, 08 Mar 2026 03:22:31 +0000
-Message-ID: <497785.patch.425f189b9231@nixpkgs.nixlore.dev>
-In-Reply-To: <497785@nixpkgs.nixlore.dev>
-References: <497785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libamplsolver: 20211109 -> 1.0.1
+Date: Sun, 08 Mar 2026 03:25:45 +0000
+Message-ID: <497786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497785/commits/425f189b9231fcafe64ad77f6aef46a9a834165a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497786
+X-GitHub-Login: chordtoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/proton-vpn-daemon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Swap upstreams from the developer's download page (does not offer versioned releases, only the latest unstable build) to the official github mirror. This lets us move to the stable release 1.0.1.
 
-diff --git a/pkgs/development/python-modules/proton-vpn-daemon/default.nix b/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-index cf33b61f2bcc..0e122ce9fa0d 100644
---- a/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "proton-vpn-daemon";
--  version = "0.13.4";
-+  version = "0.13.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-daemon";
-     tag = "v${version}";
--    hash = "sha256-0CqMGyaHjMktM3N1MfrELprZQZqJD1w/mFaOJvJApZQ=";
-+    hash = "sha256-pLLMXRMzPyfEA3YVNRHfhQAbK4YdwTWbVpeVkSeqAiI=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497786
+base-commit: e3e9c86e417526b2e5c43126fb1e4c2f4147fbc1
