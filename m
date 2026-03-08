@@ -1,15 +1,33 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
-Date: Sun, 08 Mar 2026 22:08:28 +0000
-Message-ID: <498040.c4020118299@nixpkgs.nixlore.dev>
-In-Reply-To: <498040@nixpkgs.nixlore.dev>
-References: <498040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.0.99 -> 1.1.0
+Date: Sun, 08 Mar 2026 22:09:15 +0000
+Message-ID: <498041.c4020120036@nixpkgs.nixlore.dev>
+In-Reply-To: <498041@nixpkgs.nixlore.dev>
+References: <498041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4020118299
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498041#issuecomment-4020120036
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For opentelemetry changes, might switch to depend on https://github.com/NixOS/nixpkgs/pull/489017 instead
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- garnet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- garnet
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- garnet
