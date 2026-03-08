@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igir: 4.2.0 -> 4.3.2
-Date: Sun, 08 Mar 2026 03:35:22 +0000
-Message-ID: <490321.merged.1772940922@nixpkgs.nixlore.dev>
-In-Reply-To: <490321@nixpkgs.nixlore.dev>
-References: <490321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.15.1 -> 0.16.0
+Date: Sun, 08 Mar 2026 03:55:53 +0000
+Message-ID: <490175.c4018209053@nixpkgs.nixlore.dev>
+In-Reply-To: <490175@nixpkgs.nixlore.dev>
+References: <490175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490175#issuecomment-4018209053
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 381548fda58beeb01917dac73c2a27e266559c04.
+Failure unrelated, [rocm-comgr problem.](https://github.com/NixOS/nixpkgs/pull/497809)
