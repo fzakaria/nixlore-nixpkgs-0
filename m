@@ -1,28 +1,17 @@
-From: "filip2cz" <filip2cz@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmaze: init at 1.18.0
-Date: Sun, 08 Mar 2026 13:11:45 +0000
-Message-ID: <497038.c4019027819@nixpkgs.nixlore.dev>
-In-Reply-To: <497038@nixpkgs.nixlore.dev>
-References: <497038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: init at 0.29.0
+Date: Sun, 08 Mar 2026 13:19:57 +0000
+Message-ID: <496607.r3911446927@nixpkgs.nixlore.dev>
+In-Reply-To: <496607@nixpkgs.nixlore.dev>
+References: <496607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497038#issuecomment-4019027819
-X-GitHub-Login: filip2cz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496607#pullrequestreview-3911446927
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497038`
-Commit: `d47b570d933ef459e778b44865a295495ac30625`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- tmaze
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
