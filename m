@@ -1,15 +1,25 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: 0.13.0-unstable-2026-01-02 -> 0.13.0-unstable-2026-03-04
-Date: Sun, 08 Mar 2026 12:44:08 +0000
-Message-ID: <478371.merged.1772973848@nixpkgs.nixlore.dev>
-In-Reply-To: <478371@nixpkgs.nixlore.dev>
-References: <478371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
+Date: Sun, 08 Mar 2026 22:46:35 +0000
+Message-ID: <478109.rc2902544514@nixpkgs.nixlore.dev>
+In-Reply-To: <478109.rc2720782908@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev> <478109.rc2720782908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478371
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2902544514
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b125fb751ec77314834edba95eeea0bb6bc324f.
+> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+> @@ -96,6 +97,8 @@ in
+>          requiredSystemFeatures = [
+>            "nixos-test"
+>          ]
+> +        # Containers use systemd-nspawn, which requires pid 0 inside of the sandbox.
+> +        ++ lib.optional (builtins.length (lib.attrNames containers) > 0) "uid-range"
+
+Ohh the "this is blocked" is related to uid-range, not to this PR. I get it now, thanks!
+
+But then again, I do understand it correctly that it's fine for infra for this code-path to exist here, we just can't build any of these tests on h.n.o, correct @nixos/infra?
