@@ -1,17 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helvum: drop
-Date: Sun, 08 Mar 2026 16:16:21 +0000
-Message-ID: <493796.c4019382787@nixpkgs.nixlore.dev>
-In-Reply-To: <493796@nixpkgs.nixlore.dev>
-References: <493796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/envfs: fix compatibility with systemd in initrd
+Date: Sun, 08 Mar 2026 16:22:55 +0000
+Message-ID: <494001.rc2902057046@nixpkgs.nixlore.dev>
+In-Reply-To: <494001.patch.3a6f7a60acf4@nixpkgs.nixlore.dev>
+References: <494001@nixpkgs.nixlore.dev> <494001.patch.3a6f7a60acf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493796#issuecomment-4019382787
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494001#discussion_r2902057046
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can, but it can also mean that dumb scanners are used. Please take a read in this issue from gosu https://github.com/tianon/gosu/issues/104 which very often has to fight with this and I must agree with the maintainer, uses a lot of time for very questionable benefit.
+> diff --git a/nixos/modules/tasks/filesystems/envfs.nix b/nixos/modules/tasks/filesystems/envfs.nix
+> @@ -74,5 +74,39 @@ in
+> [...]
+> +            mode = "0755";
+> +            user = "root";
+> +          };
+> +        };
+> +        # During switch-root, base_filesystem_create_fd() creates a symlink
+> +        # /bin -> /usr/bin. systemd-fstab-generator then canonicalizes the /bin
+> +        # fstab entry through this symlink, producing a duplicate
+> +        # usr-bin.mount.
 
-This is just as a general note. helvum is unmaintained which is admitted by upstream but just because some dependency has some low CVE does not mean anything is unmaintained or vulnerable. I have to fight with this on the weekly at my day job and using tools like govulncheck makes the churn from infinite to doable. Not sure if rust has something similar but if it has we absolute should run that on the upstream source code and down rank any CVE to LOW or not applicable.
+```suggestion
+        # During switch-root, base_filesystem_create_fd() creates a symlink
+        # /bin -> /usr/bin if /bin does not exist. systemd-fstab-generator then canonicalizes the /bin
+        # fstab entry through this symlink, producing a duplicate
+        # usr-bin.mount. Create /bin to avoid this behaviour.
+```
