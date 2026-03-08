@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] supabase-py: 2.27.2 -> 2.28.0
-Date: Sun, 08 Mar 2026 02:20:00 +0000
-Message-ID: <494511.merged.1772936400@nixpkgs.nixlore.dev>
-In-Reply-To: <494511@nixpkgs.nixlore.dev>
-References: <494511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2026-01-16 -> 0-unstable-2026-02-19
+Date: Sun, 08 Mar 2026 08:41:37 +0000
+Message-ID: <494251.merged.1772959297@nixpkgs.nixlore.dev>
+In-Reply-To: <494251@nixpkgs.nixlore.dev>
+References: <494251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494251
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92cfc5b4b0639e8842016d419be526464e412d48.
+Merged into master as c64cc16a4f42d50ae1df2f723c13f2aa31cf32b7.
