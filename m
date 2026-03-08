@@ -1,70 +1,47 @@
-From: "algo124" <algo124@users.noreply.github.com>
+From: "waltmck" <waltmck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: decent-sampler: tarball doesn't exist
-Date: Sun, 08 Mar 2026 18:11:16 +0000
-Message-ID: <497975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: add missing linkConfig options to type checker
+Date: Sun, 08 Mar 2026 18:15:09 +0000
+Message-ID: <497731.rc2902217057@nixpkgs.nixlore.dev>
+In-Reply-To: <497731.rc2901676246@nixpkgs.nixlore.dev>
+References: <497731@nixpkgs.nixlore.dev> <497731.rc2901676246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497975
-X-GitHub-Login: algo124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497731#discussion_r2902217057
+X-GitHub-Login: waltmck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -155,8 +199,8 @@ let
+>          (assertRange "CombinedChannels" 1 4294967295)
+>          (assertInt "RxBufferSize")
+>          (assertInt "TxBufferSize")
+> -        (assertRange "ReceiveQueues" 1 4096)
+> -        (assertRange "TransmitQueues" 1 4096)
+> +        (assertRange "ReceiveQueues" 1 8184)
 
-- Stable (25.11)
-
-### Describe the bug
-
-Upon updating my system, I receive this error and the rebuild stops.
+For my NIC `ethtool -g eth0` outputs
 ```
-unpacking source archive /build/Decent_Sampler-1.13.12-Linux-Static-x86_64.tar.gz?rlkey=orvjprslmwn0dkfs0ncx6nxnm&dl=0
-tar: This does not look like a tar archive
-tar: Skipping to next header
-tar: Exiting with failure status due to previous errors
+Ring parameters for eth0:
+RX:	8184
+RX Mini:	n/a
+RX Jumbo: n/a
+TX: 8184
+TX push buff len: n/a
+HDS thresh: n/a
+RX: 2048
+RX Mini: n/a
+RX Jumbo: n/a
+TX: 4096
+RX Buf Len: n/a
+CQE Size: n/a
+TX Push: off
+RX Push: off
+TX push buff len:	n/a
+TCP data split: n/a
+HDS thresh: n/a
 ```
+I can then run `ethtool --set-ring eth0 rx 8184 tx 8184` and RX and TX are updated appropriately (and I can measure a speed difference with `iperf3`).
 
-I see that [the file at the link in question](https://www.dropbox.com/scl/fo/a0i0udw7ggfwnjoi05hh3/ADKHnE9GsrZx5RepuBKy7dg/Decent_Sampler-1.15.5-Linux-Static-x86_64.tar.gz?rlkey=orvjprslmwn0dkfs0ncx6nxnm&dl=0) it should be pulling from doesn't exist.
-
-### Steps to reproduce
-
-1. Add "decent-sampler" to your shell or config and attempt to install/update. Rebuild fails.
-
-### Expected behaviour
-
-Should install fine.
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.12.70, NixOS, 25.11 (Xantusia), 25.11.6074.fa56d7d6de78`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos-25.11, nixpkgs, unstable"`
- - nixpkgs: `/nix/store/rxhn2kzva70sf99xpvf701g36qjbn1my-nixpkgs/nixpkgs`
-
-### Notify maintainers
-
-@adam248 @chewblacka @kaptcha0
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/497975
+Do you know if there is any reason why `systemd.link(5)` only supports buffer sizes up to 4096? Should this be reported upstream as a bug in their documentation?
