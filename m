@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philipp-tty" <philipp-tty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-upload: 0.71.3 -> 0.71.4
-Date: Sun, 08 Mar 2026 00:20:34 +0000
-Message-ID: <497741.patch.f1258b5a8cde@nixpkgs.nixlore.dev>
-In-Reply-To: <497741@nixpkgs.nixlore.dev>
-References: <497741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multiviewer-for-f1: 2.1.0 -> 2.6.0
+Date: Sun, 08 Mar 2026 00:21:01 +0000
+Message-ID: <497742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497741/commits/f1258b5a8cded4e190884227f706dc907c873177
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497742
+X-GitHub-Login: philipp-tty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update the package to the latest upstream version. The previous maintainer appears to be inactive, and the application had become broken in the meantime. This update restores functionality and brings the package in sync with the current upstream release.
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index c67befca45d6..d2b9c19e7bba 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -67,13 +67,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.71.3";
-+  version = "0.71.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1doOf/rgGbD/YtMY0+j1VM7933zR+G+Vyq6bF5fyuMg=";
-+    hash = "sha256-e/fe4wEjz7apA5RZ4nGIaunp0+5NVH4yMHK/l/MfcWI=";
-   };
- 
-   vendorHash = "sha256-NeZuj9o2yu5di+6jbNqCnAw0fI55GA5Otmr77c08QFc=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497742
+base-commit: 088d3eb06f973c710f69f165fa312c1bae48641a
