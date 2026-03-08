@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goresym: 3.2 -> 3.3
-Date: Sun, 08 Mar 2026 16:34:54 +0000
-Message-ID: <497874.merged.1772987694@nixpkgs.nixlore.dev>
-In-Reply-To: <497874@nixpkgs.nixlore.dev>
-References: <497874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] monado: 25.0.0 -> 25.1.0
+Date: Sun, 08 Mar 2026 16:37:11 +0000
+Message-ID: <497893.merged.1772987831@nixpkgs.nixlore.dev>
+In-Reply-To: <497893@nixpkgs.nixlore.dev>
+References: <497893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497874
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497893
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5de717d1f45e31c40be870125acd61b37f1a2529.
+Merged into release-25.11 as 99556bcecb1b6e944ff0bd83978e4f0af4280b2c.
