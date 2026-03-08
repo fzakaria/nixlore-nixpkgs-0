@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] python3Packages.psd-tools: 1.10.13 -> 1.12.2
-Date: Sun, 08 Mar 2026 14:03:06 +0000
-Message-ID: <494984.c4019107003@nixpkgs.nixlore.dev>
-In-Reply-To: <494984@nixpkgs.nixlore.dev>
-References: <494984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
+Date: Sun, 08 Mar 2026 14:39:58 +0000
+Message-ID: <494785.rc2901921229@nixpkgs.nixlore.dev>
+In-Reply-To: <494785.rc2901805023@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev> <494785.rc2901805023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494984#issuecomment-4019107003
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2901921229
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
+> @@ -2,48 +2,53 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [
+>      makeBinaryWrapper
+>      nodejs
+>      pnpmConfigHook
+> -    pnpm_9
+> +    pnpm_10
+
+Then I'd suggest that you pin to the same version for pnpmDeps.
