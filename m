@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.requests-hardened: init at 1.2.0
-Date: Sun, 08 Mar 2026 15:06:47 +0000
-Message-ID: <497929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pproxy: fix rev
+Date: Sun, 08 Mar 2026 15:06:48 +0000
+Message-ID: <497929.patch.4aebe505d391@nixpkgs.nixlore.dev>
+In-Reply-To: <497929@nixpkgs.nixlore.dev>
+References: <497929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497929/commits/4aebe505d39120147cd0313535aebd3c0494f40f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #490605.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5a3164e9cd249c2fcebb599af8c39d514238c933)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497929
-base-commit: af77e03919839d1f32dacbaeb4f33c31d78a5353
+ pkgs/development/python-modules/pproxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pproxy/default.nix b/pkgs/development/python-modules/pproxy/default.nix
+index c90178b43b2b..d6be273d815c 100644
+--- a/pkgs/development/python-modules/pproxy/default.nix
++++ b/pkgs/development/python-modules/pproxy/default.nix
+@@ -21,8 +21,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "qwj";
+     repo = "python-proxy";
+-    rev = "7fccf8dd62204f34b0aa3a70fc568fd6ddff7728";
+-    sha256 = "sha256-bOqDdNiaZ5MRi/UeF0hJwMs+rfQBKRsTmXrZ6ieIguo=";
++    tag = version;
++    hash = "sha256-DWxbU2LtXzec1T175cMVJuWuhnxWYhe0FH67stMyOTM=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -61,6 +61,6 @@ buildPythonPackage rec {
+     mainProgram = "pproxy";
+     homepage = "https://github.com/qwj/python-proxy";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.ryand56 ];
+   };
+ }
