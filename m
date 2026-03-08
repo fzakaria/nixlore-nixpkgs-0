@@ -1,17 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
-Date: Sat, 07 Mar 2026 23:51:00 +0000
-Message-ID: <497402.r3910119689@nixpkgs.nixlore.dev>
-In-Reply-To: <497402@nixpkgs.nixlore.dev>
-References: <497402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glitchtip: 5.2.1 -> 6.0.9 -> 6.1.4
+Date: Sun, 08 Mar 2026 00:01:15 +0000
+Message-ID: <497264.r3910133986@nixpkgs.nixlore.dev>
+In-Reply-To: <497264@nixpkgs.nixlore.dev>
+References: <497264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#pullrequestreview-3910119689
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497264#pullrequestreview-3910133986
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
