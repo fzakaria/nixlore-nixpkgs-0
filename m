@@ -1,44 +1,46 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.beetcamp: 0.23.0 -> 0.24.0
-Date: Sun, 08 Mar 2026 00:40:49 +0000
-Message-ID: <497752.patch.a8513eb0a26b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.rich-tables: mark as broken depending on multimethod.version
+Date: Sun, 08 Mar 2026 00:40:50 +0000
+Message-ID: <497752.patch.014bcabed201@nixpkgs.nixlore.dev>
 In-Reply-To: <497752@nixpkgs.nixlore.dev>
 References: <497752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497752/commits/a8513eb0a26bb00e7daae3aa6981946deba9eaf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497752/commits/014bcabed2012a3b6264a201ce59ad1b6678a28a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/snejus/beetcamp/compare/0.23.0...0.24.0
-
-Doesn't fix the test failures present since beets was updated
-previously.
 ---
- pkgs/development/python-modules/beetcamp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/rich-tables/default.nix            | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beetcamp/default.nix b/pkgs/development/python-modules/beetcamp/default.nix
-index 723a081fe014..a694f25c2c3c 100644
---- a/pkgs/development/python-modules/beetcamp/default.nix
-+++ b/pkgs/development/python-modules/beetcamp/default.nix
-@@ -17,7 +17,7 @@
- }:
- 
- let
--  version = "0.23.0";
-+  version = "0.24.0";
- in
- buildPythonPackage {
-   pname = "beetcamp";
-@@ -28,7 +28,7 @@ buildPythonPackage {
-     owner = "snejus";
-     repo = "beetcamp";
-     tag = version;
--    hash = "sha256-8FEDpobEGZ0Lw1+JRoFIEe3AuiuX7dwsRab+P3hC3W0=";
-+    hash = "sha256-8SsdBxDgPn3CIKjyYV68/5GbMnOYv/oIg3/DoUeG30k=";
+diff --git a/pkgs/development/python-modules/rich-tables/default.nix b/pkgs/development/python-modules/rich-tables/default.nix
+index 2c7d29b51316..cdf9331a4125 100644
+--- a/pkgs/development/python-modules/rich-tables/default.nix
++++ b/pkgs/development/python-modules/rich-tables/default.nix
+@@ -46,10 +46,6 @@ buildPythonPackage {
+     ];
    };
  
-   patches = [
+-  pythonRelaxDeps = [
+-    "multimethod"
+-  ];
+-
+   pythonImportsCheck = [
+     "rich_tables"
+   ];
+@@ -62,5 +58,12 @@ buildPythonPackage {
+       lib.maintainers._9999years
+     ];
+     mainProgram = "table";
++    # Putting "multimethod" in `pythonRelaxDeps` makes this package build, but
++    # it breaks dependent packages like `beetcamp` that depend on
++    # `rich-tables`. The following upstream issue asks upstream to support
++    # multimethod>=2:
++    #
++    # https://github.com/snejus/rich-tables/issues/10:
++    broken = lib.versionAtLeast multimethod.version "2";
+   };
+ }
