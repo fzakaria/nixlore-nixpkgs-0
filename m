@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.91.1 -> 4.115.0
-Date: Sat, 07 Mar 2026 21:50:18 +0000
-Message-ID: <486785.rc2900640242@nixpkgs.nixlore.dev>
-In-Reply-To: <486785.patch.ac72964e813c@nixpkgs.nixlore.dev>
-References: <486785@nixpkgs.nixlore.dev> <486785.patch.ac72964e813c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polysh: init at 1.0.4
+Date: Sun, 08 Mar 2026 18:32:30 +0000
+Message-ID: <486570.c4019740754@nixpkgs.nixlore.dev>
+In-Reply-To: <486570@nixpkgs.nixlore.dev>
+References: <486570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486785#discussion_r2900640242
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486570#issuecomment-4019740754
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-server/package.nix b/pkgs/by-name/co/code-server/package.nix
-> @@ -225,30 +237,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    ${patchEsbuild "./lib/vscode/build" "0.12.6"}
-> -    ${patchEsbuild "./lib/vscode/extensions" "0.11.23"}
-> -
-> -    # Kerberos errors while building, so remove it for now as it is not
-> -    # required.
-> -    yarn remove kerberos --cwd lib/vscode/remote --offline --frozen-lockfile --ignore-scripts --ignore-engines
-> +    ${patchEsbuild "./lib/vscode/build" "0.27.2" esbuild_0272}
-> +    ${patchEsbuild "./lib/vscode/extensions" "0.27.2" esbuild_0272}
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    ${patchEsbuild "./lib/vscode/build" "0.27.2"}
-    ${patchEsbuild "./lib/vscode/extensions" "0.27.2"}
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6525
