@@ -1,23 +1,35 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: fix TestAzuriteGeneric.Empty exclusion on x86_64-darwin
-Date: Sun, 08 Mar 2026 22:58:24 +0000
-Message-ID: <498008.r3912146346@nixpkgs.nixlore.dev>
-In-Reply-To: <498008@nixpkgs.nixlore.dev>
-References: <498008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxscript: disable test requiring gpu
+Date: Sun, 08 Mar 2026 23:05:17 +0000
+Message-ID: <498052.c4020212746@nixpkgs.nixlore.dev>
+In-Reply-To: <498052@nixpkgs.nixlore.dev>
+References: <498052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498008#pullrequestreview-3912146346
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498052#issuecomment-4020212746
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-1. Confirmed that existing code breaks when built on x86_64-darwin
-2. Confirmed that existing code works on aarch64-darwin
-3. Confirmed that PR works on both
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thank you! LGTM
+Command: `nixpkgs-review pr 498052 --extra-nixpkgs-config '{ allowUnfree = true; rocmSupport = true; }'`
+Commit: `d99eb7be6fd7c5f701ca1a254ea79aaff6217a6b`
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- nixpkgs-manual
+- python313Packages.onnx-asr
+- python313Packages.onnx-asr.dist
+- python313Packages.onnxscript
+- python313Packages.onnxscript.dist
+- python314Packages.onnx-asr
+- python314Packages.onnx-asr.dist
+- python314Packages.onnxscript
+- python314Packages.onnxscript.dist
