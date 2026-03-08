@@ -1,26 +1,24 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: don't gzip deps tarball
-Date: Sun, 08 Mar 2026 12:48:58 +0000
-Message-ID: <497817.rc2901788129@nixpkgs.nixlore.dev>
-In-Reply-To: <497817.patch.5517af77e556@nixpkgs.nixlore.dev>
-References: <497817@nixpkgs.nixlore.dev> <497817.patch.5517af77e556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] monado: 25.0.0 -> 25.1.0
+Date: Sun, 08 Mar 2026 12:49:56 +0000
+Message-ID: <497893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497817#discussion_r2901788129
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497893
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/envoy/package.nix b/pkgs/by-name/en/envoy/package.nix
-> @@ -49,7 +49,7 @@ let
->        depsHash
->      else
->        {
-> -        x86_64-linux = "sha256-CMd8dIyvuYFoHg1+AdkkyBj5P367ZcklCOgih+7uQIA=";
-> +        x86_64-linux = "sha256-CUWT2EIHG9vWo4aUbA18SpYn2HTa9haWNo7lGLN8ihw=";
->          aarch64-linux = "sha256-NJIkiTIJBZFPb+FpTYo6pQQQt8++VuCHHj0Y0AjqWGo=";
+Bot-based backport to `release-25.11`, triggered by a label in #469440.
 
-```suggestion
-        aarch64-linux = "sha256-bdFQlvBi7UG2oV8h74geNZbDQCXh+4oIQxD8JNtpWf4=";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497893
+base-commit: 94c0ed064fb06a898e04593cec4d8a1545746454
