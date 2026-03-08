@@ -1,19 +1,52 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] super-productivity: 17.0.12 -> 17.2.1
-Date: Sun, 08 Mar 2026 11:47:36 +0000
-Message-ID: <491247.r3911354839@nixpkgs.nixlore.dev>
-In-Reply-To: <491247@nixpkgs.nixlore.dev>
-References: <491247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixmate: 0.7.2 -> 0.7.3, add maintainer
+Date: Sun, 08 Mar 2026 12:12:58 +0000
+Message-ID: <491102.c4018940968@nixpkgs.nixlore.dev>
+In-Reply-To: <491102@nixpkgs.nixlore.dev>
+References: <491102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491247#pullrequestreview-3911354839
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491102#issuecomment-4018940968
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-lgtm
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+Command: `nixpkgs-review pr 491102`
+Commit: `81eacb1e381de81e65da0c99bf03ac791d438335`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixmate
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixmate
+- nixpkgs-manual
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixmate
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixmate
+- nixpkgs-manual
