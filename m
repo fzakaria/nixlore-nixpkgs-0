@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onnxslim: uses hatchling, not setuptools
-Date: Sun, 08 Mar 2026 22:38:55 +0000
-Message-ID: <498053.c4020169257@nixpkgs.nixlore.dev>
-In-Reply-To: <498053@nixpkgs.nixlore.dev>
-References: <498053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.correctionlib: 2.7.0 -> 2.8.0
+Date: Sun, 08 Mar 2026 22:42:34 +0000
+Message-ID: <498048.c4020174280@nixpkgs.nixlore.dev>
+In-Reply-To: <498048@nixpkgs.nixlore.dev>
+References: <498048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498053#issuecomment-4020169257
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498048#issuecomment-4020174280
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,45 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 498053`
-Commit: `224d2d673e02f1c40a290af8120021012158e00d`
+Command: `nixpkgs-review pr 498048`
+Commit: `083f5c6346a3ef0ba563f8825b4eb203fc7675bc`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.onnxslim
-- python313Packages.onnxslim.dist
-- python314Packages.onnxslim
-- python314Packages.onnxslim.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python314Packages.correctionlib
+- python314Packages.correctionlib.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python314Packages.correctionlib
+- python314Packages.correctionlib.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python314Packages.correctionlib
+- python314Packages.correctionlib.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python314Packages.correctionlib
+- python314Packages.correctionlib.dist
