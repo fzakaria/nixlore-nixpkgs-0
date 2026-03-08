@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: rework provider code generation
-Date: Sun, 08 Mar 2026 20:10:05 +0000
-Message-ID: <495392.merged.1773000605@nixpkgs.nixlore.dev>
-In-Reply-To: <495392@nixpkgs.nixlore.dev>
-References: <495392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers: drop averelld
+Date: Sun, 08 Mar 2026 22:53:05 +0000
+Message-ID: <495511.r3912139527@nixpkgs.nixlore.dev>
+In-Reply-To: <495511@nixpkgs.nixlore.dev>
+References: <495511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495392
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495511#pullrequestreview-3912139527
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c34ce1ed0dfbbf693c0376a69a84e4419edc5059.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
