@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Marry `meta.broken` with `meta.problems`
-Date: Sat, 07 Mar 2026 23:58:46 +0000
-Message-ID: <494416.c4017692392@nixpkgs.nixlore.dev>
-In-Reply-To: <494416@nixpkgs.nixlore.dev>
-References: <494416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meson: fix postPatch for pypy; pypy3Packages.sphinx: update pypy test paths; pypy3Packages.zopfli: replace setuptools version pin for pypy
+Date: Sun, 08 Mar 2026 02:08:19 +0000
+Message-ID: <494447.closed.1772935699@nixpkgs.nixlore.dev>
+In-Reply-To: <494447@nixpkgs.nixlore.dev>
+References: <494447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494416#issuecomment-4017692392
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil I'm happy to merge this if you feel it's ready!
+Closed without merging.
