@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ssdp: 1.3.1 -> 1.3.2
-Date: Sun, 08 Mar 2026 15:24:58 +0000
-Message-ID: <497934.patch.2693e1389e5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ssdp: migrate to finalAttrs
+Date: Sun, 08 Mar 2026 15:24:59 +0000
+Message-ID: <497934.patch.340afa988134@nixpkgs.nixlore.dev>
 In-Reply-To: <497934@nixpkgs.nixlore.dev>
 References: <497934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497934/commits/2693e1389e5eb3f7b4eab5b7e936f199a7bd6fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497934/commits/340afa9881340e456c4dc3184337e8959aea83ef
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ssdp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ssdp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ssdp/default.nix b/pkgs/development/python-modules/ssdp/default.nix
-index 19d6f3a74f51..9ae505985447 100644
+index 9ae505985447..313a4ed57354 100644
 --- a/pkgs/development/python-modules/ssdp/default.nix
 +++ b/pkgs/development/python-modules/ssdp/default.nix
-@@ -12,14 +12,14 @@
+@@ -10,7 +10,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "ssdp";
--  version = "1.3.1";
-+  version = "1.3.2";
+   version = "1.3.2";
    pyproject = true;
- 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "codingjoe";
      repo = "ssdp";
-     tag = version;
--    hash = "sha256-HsU67vsJvoVyOy2QEq8leYcjl1EVdQ039jN1QyL0XgU=";
-+    hash = "sha256-1LO5+lfykaepp+MfS/2mlngobhcV1nZvU19Jb0sbVzk=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-1LO5+lfykaepp+MfS/2mlngobhcV1nZvU19Jb0sbVzk=";
    };
  
-   build-system = [
+@@ -45,9 +45,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python asyncio library for Simple Service Discovery Protocol (SSDP)";
+     homepage = "https://github.com/codingjoe/ssdp";
+-    changelog = "https://github.com/codingjoe/ssdp/releases/tag/${src.tag}";
++    changelog = "https://github.com/codingjoe/ssdp/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "ssdp";
+   };
+-}
++})
