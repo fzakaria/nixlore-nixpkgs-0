@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: 2026.02.23.00 -> 2026.04.27.00
-Date: Sun, 08 Mar 2026 15:15:30 +0000
-Message-ID: <497930.patch.c47c13cea646@nixpkgs.nixlore.dev>
-In-Reply-To: <497930@nixpkgs.nixlore.dev>
-References: <497930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.schwifty: fix GitHub release tag for changelog
+Date: Sun, 08 Mar 2026 15:15:39 +0000
+Message-ID: <497931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497930/commits/c47c13cea6466bfed97237097b2d83467faae2c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497931
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release tags for schwifty are different between PyPI (e.g. `2026.1.0`) and GitHub (e.g. `2026.01.0`). This fix zero-pads the minor version in the changelog URL.
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 48c181ac0cb8..d3c15c0430fb 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "reindeer";
--  version = "2026.02.23.00";
-+  version = "2026.04.27.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m2IqtOzkrKhFfpwNX1KGW2HZz9DLskGXHum8mc4SVuc=";
-+    hash = "sha256-IrFIIlM8ZM2ha4R/3f6XrXlcI45bMR5LP6JYD3CDMVc=";
-   };
- 
--  cargoHash = "sha256-fWpxIQJOcqzUwHNID+Wc+3QOY9P9hIAYSb9wP8x4pVU=";
-+  cargoHash = "sha256-WWELFOnrX+mzZMe9Xr/zumIXJqjlCZHaoWSKaLWNo3k=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497931
+base-commit: b53ebb597d25b5051267b448b90ae8946ba65ea4
