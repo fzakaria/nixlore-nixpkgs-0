@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xnldorker: init at 4.1
-Date: Sun, 08 Mar 2026 09:46:25 +0000
-Message-ID: <497846.merged.1772963185@nixpkgs.nixlore.dev>
-In-Reply-To: <497846@nixpkgs.nixlore.dev>
-References: <497846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hmcl: 3.11.1 -> 3.11.2
+Date: Sun, 08 Mar 2026 09:47:11 +0000
+Message-ID: <497848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497846
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 324e360343b9c5ac24705aaefbc8d1e0410a86ee.
+Bot-based backport to `release-25.11`, triggered by a label in #497299.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497848
+base-commit: d351a3bce30b8f0d0a36281754b62942977fabe5
