@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oxdraw: init at 0.2.0
-Date: Sun, 08 Mar 2026 00:18:50 +0000
-Message-ID: <483951.merged.1772929130@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 05:49:58 +0000
+Message-ID: <483951.c4018415413@nixpkgs.nixlore.dev>
 In-Reply-To: <483951@nixpkgs.nixlore.dev>
 References: <483951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483951#issuecomment-4018415413
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 088d3eb06f973c710f69f165fa312c1bae48641a.
+Thanks!
