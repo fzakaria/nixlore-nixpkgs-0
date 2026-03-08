@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-02-20 -> 0-unstable-2026-02-27
-Date: Sun, 08 Mar 2026 11:42:59 +0000
-Message-ID: <495414.c4018898541@nixpkgs.nixlore.dev>
-In-Reply-To: <495414@nixpkgs.nixlore.dev>
-References: <495414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] [Backport release-25.11] Gnome updates 2026-02-14
+Date: Sun, 08 Mar 2026 11:46:46 +0000
+Message-ID: <495324.c4018903046@nixpkgs.nixlore.dev>
+In-Reply-To: <495324@nixpkgs.nixlore.dev>
+References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495414#issuecomment-4018898541
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324#issuecomment-4018903046
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nadiaholmquist wants to merge this PR.
+Friendly asking if you could review this PR @bobby285271 @jtojnar @dasj19 of the GNOME team :)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: nadiaholmquist is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nadiaholmquist is a maintainer of all touched packages.
+Especially the mutter 49.3 update contains important fixes for GNOME's fractional scaling and an annoying bug with a second monitor attached, namely:
+- Improve native Xwayland scaling support [Michel; [!4731 (merged)](https://github.com/GNOME/mutter/-/merge_requests/4731)]
+- Fix Xwayland clients becoming unresponsive on 2nd monitor [Michel; [!4766 (merged)](https://github.com/GNOME/mutter/-/merge_requests/4766)]
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+[mutter 49.3 release notes](https://gitlab.gnome.org/GNOME/mutter/-/releases/49.3)
