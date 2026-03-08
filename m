@@ -1,31 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netmaker: Privilege Escalation from Admin to Super-Admin via User Update
-Date: Sun, 08 Mar 2026 03:55:38 +0000
-Message-ID: <497801@nixpkgs.nixlore.dev>
+Subject: league/commonmark: DisallowedRawHtml extension bypass via whitespace in HTML tag names
+Date: Sun, 08 Mar 2026 03:55:40 +0000
+Message-ID: <497802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497802
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-29195](https://nvd.nist.gov/vuln/detail/CVE-2026-29195)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0575)
-- affected package maintainers: cc @urandom2, @qjoly
+- [CVE-2026-30838](https://nvd.nist.gov/vuln/detail/CVE-2026-30838)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0576)
 
 ## Description
 
-Netmaker makes networks with WireGuard. Prior to version 1.5.0, the user update handler (PUT /api/users/{username}) lacks validation to prevent an admin-role user from assigning the super-admin role during account updates. While the code correctly blocks an admin from assigning the admin role to another user, it does not include an equivalent check for the super-admin role. This issue has been patched in version 1.5.0.
+league/commonmark is a PHP Markdown parser. Prior to version 2.8.1, the DisallowedRawHtml extension can be bypassed by inserting a newline, tab, or other ASCII whitespace character between a disallowed HTML tag name and the closing >. For example, <script\n> would pass through unfiltered and be rendered as a valid HTML tag by browsers. This is a cross-site scripting (XSS) vector for any application that relies on this extension to sanitize untrusted user input. All applications using the DisallowedRawHtml extension to process untrusted markdown are affected. Applications that use a dedicated HTML sanitizer (such as HTML Purifier) on the rendered output are not affected. This issue has been patched in version 2.8.1.
 
 Affected packages
-- `netmaker` (1.1.0@nixos-25.11, 1.1.0@nixos-unstable)
-- `netmaker-full` (1.1.0@nixos-25.11, 1.1.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/gravitl/netmaker/security/advisories/GHSA-ch3w-9456-38v3
+Affects flarum per composer.lock file
+@jasondoom @fsagbuya
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/497801
+GitHub: https://github.com/NixOS/nixpkgs/issues/497802
