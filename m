@@ -1,33 +1,31 @@
 From: "Samuel Meenzen" <samuel@meenzen.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/zammad: add proxy_http_version
-Date: Sun, 08 Mar 2026 02:05:24 +0000
-Message-ID: <497766.patch.4e68178dd44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] zammad: add meenzen as maintainer
+Date: Sun, 08 Mar 2026 02:05:25 +0000
+Message-ID: <497766.patch.362a8b9c9799@nixpkgs.nixlore.dev>
 In-Reply-To: <497766@nixpkgs.nixlore.dev>
 References: <497766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497766/commits/4e68178dd44cd320568fce3a4b38951d85b42b44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497766/commits/362a8b9c9799347ef36ba7e5f3515368d021d87d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/zammad/zammad/blob/3790ddc89e8ae9d95f8239cc65e6b5f980ad1ef6/BREAKING_CHANGES.md#nginx-configuration-update this is required for Zammad 7.0.
-
-(cherry picked from commit 2026cc161461fe22ec50efb6d0f4a2559d4ab3bc)
+(cherry picked from commit e2814fc148b5450768b0782c50f8b96c84c38274)
 ---
- nixos/modules/services/development/zammad.nix | 1 +
+ pkgs/by-name/za/zammad/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
-index 6b91626c07da..8887c7b74b67 100644
---- a/nixos/modules/services/development/zammad.nix
-+++ b/nixos/modules/services/development/zammad.nix
-@@ -279,6 +279,7 @@ in
-           locations = {
-             "/" = {
-               proxyPass = "http://127.0.0.1:${toString config.services.zammad.port}";
-+              recommendedProxySettings = true;
-               root = "${config.services.zammad.package}/public/";
-               extraConfig = # nginx
-                 ''
+diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
+index f391781d3672..47af365175d7 100644
+--- a/pkgs/by-name/za/zammad/package.nix
++++ b/pkgs/by-name/za/zammad/package.nix
+@@ -144,6 +144,7 @@ stdenvNoCC.mkDerivation {
+     maintainers = with lib.maintainers; [
+       taeer
+       netali
++      meenzen
+     ];
+   };
+ }
