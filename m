@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.8.8-> 0.8.9
-Date: Sun, 08 Mar 2026 17:40:47 +0000
-Message-ID: <497902.merged.1772991647@nixpkgs.nixlore.dev>
-In-Reply-To: <497902@nixpkgs.nixlore.dev>
-References: <497902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] open-webui: 0.8.8-> 0.8.9
+Date: Sun, 08 Mar 2026 17:41:18 +0000
+Message-ID: <497966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497902
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497966
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15d7ec4d5b763e009b391fed4bbbf8a05b7d7f9f.
+Bot-based backport to `release-25.11`, triggered by a label in #497902.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497966
+base-commit: cc30067f37753c4683993357d1a0f72852e67d6d
