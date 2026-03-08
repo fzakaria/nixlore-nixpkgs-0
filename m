@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] geesefs: 0.43.4 -> 0.43.5
-Date: Sun, 08 Mar 2026 10:39:17 +0000
-Message-ID: <497861.merged.1772966357@nixpkgs.nixlore.dev>
-In-Reply-To: <497861@nixpkgs.nixlore.dev>
-References: <497861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: fix a few packages with high reverse dependencies
+Date: Sun, 08 Mar 2026 10:40:24 +0000
+Message-ID: <497811.rc2901663285@nixpkgs.nixlore.dev>
+In-Reply-To: <497811.patch.e3fdc5e8d7ff@nixpkgs.nixlore.dev>
+References: <497811@nixpkgs.nixlore.dev> <497811.patch.e3fdc5e8d7ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497861
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497811#discussion_r2901663285
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2a67bf14be2496793ff5dbeff7f88a5f38390c8f.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2492,6 +2492,12 @@ with haskellLib;
+> [...]
+>    # Unmaintained
+>    records-sop = doJailbreak super.records-sop;
+> +  failure = appendPatch (fetchpatch {
+> +    # https://github.com/snoyberg/failure/pull/5
+> +    name = "switch-error-to-except";
+> +    url = "https://github.com/snoyberg/failure/commit/d46bebb5afdc17a0feb268bc86adb00b7edc4cc3.patch";
+> +    sha256 = "sha256-CDd/vvlRq1cldyH+qsJVNMiwViqKVSosr9A0ilv2gLM";
+> +  }) (doJailbreak super.failure);
+
+Does this work for all GHC versions we support?
