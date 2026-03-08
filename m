@@ -1,46 +1,50 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.rich-tables: mark as broken depending on multimethod.version
-Date: Sun, 08 Mar 2026 00:40:50 +0000
-Message-ID: <497752.patch.014bcabed201@nixpkgs.nixlore.dev>
-In-Reply-To: <497752@nixpkgs.nixlore.dev>
-References: <497752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _2bwm: fix build with GCC 15
+Date: Sun, 08 Mar 2026 00:41:00 +0000
+Message-ID: <497753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497752/commits/014bcabed2012a3b6264a201ce59ad1b6678a28a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497753
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rich-tables/default.nix            | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Pass `-std=gnu17` to work around incompatible-pointer-types errors. The upstream code declares callback functions with empty parameter lists, which GCC 15 (defaulting to gnu23) now rejects.
 
-diff --git a/pkgs/development/python-modules/rich-tables/default.nix b/pkgs/development/python-modules/rich-tables/default.nix
-index 2c7d29b51316..cdf9331a4125 100644
---- a/pkgs/development/python-modules/rich-tables/default.nix
-+++ b/pkgs/development/python-modules/rich-tables/default.nix
-@@ -46,10 +46,6 @@ buildPythonPackage {
-     ];
-   };
- 
--  pythonRelaxDeps = [
--    "multimethod"
--  ];
--
-   pythonImportsCheck = [
-     "rich_tables"
-   ];
-@@ -62,5 +58,12 @@ buildPythonPackage {
-       lib.maintainers._9999years
-     ];
-     mainProgram = "table";
-+    # Putting "multimethod" in `pythonRelaxDeps` makes this package build, but
-+    # it breaks dependent packages like `beetcamp` that depend on
-+    # `rich-tables`. The following upstream issue asks upstream to support
-+    # multimethod>=2:
-+    #
-+    # https://github.com/snejus/rich-tables/issues/10:
-+    broken = lib.versionAtLeast multimethod.version "2";
-   };
- }
+Ref: #475479
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497753
+base-commit: 2983135f51fb77ff3d61f8f95a4c7fe99ea4d8c1
