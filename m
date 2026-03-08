@@ -1,47 +1,48 @@
-From: "macbucheron1" <nathandeprat@hotmail.fr>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exegol: 5.1.2 -> 5.1.9
-Date: Sun, 08 Mar 2026 14:28:33 +0000
-Message-ID: <497917.patch.b6e923fd065a@nixpkgs.nixlore.dev>
-In-Reply-To: <497917@nixpkgs.nixlore.dev>
-References: <497917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osrm-backend: fix build
+Date: Sun, 08 Mar 2026 14:29:11 +0000
+Message-ID: <497918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497917/commits/b6e923fd065aa1beedf80063219f175a51dfc408
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497918
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exegol/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+The latest released version (6.0.0) of osrm-backend does not compile with Boost 1.89.0 (see https://github.com/Project-OSRM/osrm-backend/issues/7219), so apply the patch from https://github.com/Project-OSRM/osrm-backend/pull/7220.
 
-diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
-index 602b12276abf..e302ddc1f0ba 100644
---- a/pkgs/by-name/ex/exegol/package.nix
-+++ b/pkgs/by-name/ex/exegol/package.nix
-@@ -6,14 +6,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "exegol";
--  version = "5.1.2";
-+  version = "5.1.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ThePorgs";
-     repo = "Exegol";
-     tag = version;
--    hash = "sha256-eoOCVYKHWPsaSxdOF3FTg6dS5JdTSlfNTM6Hrf6KTlc=";
-+    hash = "sha256-nYtJkLpg7kaaENodSNJ9lf91/ry+jR+QuKjM0P39qIw=";
-   };
- 
-   build-system = with python3Packages; [ pdm-backend ];
-@@ -73,6 +73,7 @@ python3Packages.buildPythonApplication rec {
-     maintainers = with lib.maintainers; [
-       _0b11stan
-       charB66
-+      macbucheron
-     ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497918
+base-commit: dc6dc5630474edd1676849910bda90cf7531284d
