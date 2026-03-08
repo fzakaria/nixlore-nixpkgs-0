@@ -1,15 +1,16 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] iroh-ssh: init at 0.2.9
-Date: Sun, 08 Mar 2026 16:25:51 +0000
-Message-ID: <488529.merged.1772987151@nixpkgs.nixlore.dev>
-In-Reply-To: <488529@nixpkgs.nixlore.dev>
-References: <488529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: 4.5.0b2 -> 4.5.0
+Date: Sun, 08 Mar 2026 17:47:02 +0000
+Message-ID: <488417.c4019651779@nixpkgs.nixlore.dev>
+In-Reply-To: <488417@nixpkgs.nixlore.dev>
+References: <488417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488529
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488417#issuecomment-4019651779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ccb3c0e471b88884acc2fea5d75d20dd8324da3.
+Successfully created backport PR for `release-25.11`:
+- #497967
