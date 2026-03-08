@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.correctionlib: 2.7.0 -> 2.8.0
-Date: Sun, 08 Mar 2026 23:27:33 +0000
-Message-ID: <498048.r3912180324@nixpkgs.nixlore.dev>
-In-Reply-To: <498048@nixpkgs.nixlore.dev>
-References: <498048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxslim: uses hatchling, not setuptools
+Date: Sun, 08 Mar 2026 23:29:33 +0000
+Message-ID: <498053.rc2902598350@nixpkgs.nixlore.dev>
+In-Reply-To: <498053.patch.0890fdf0ee29@nixpkgs.nixlore.dev>
+References: <498053@nixpkgs.nixlore.dev> <498053.patch.0890fdf0ee29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498048#pullrequestreview-3912180324
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498053#discussion_r2902598350
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/onnxslim/default.nix b/pkgs/development/python-modules/onnxslim/default.nix
+> @@ -13,15 +13,15 @@
+> [...]
+>    version = "0.1.82";
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "inisis";
+>      repo = "OnnxSlim";
+> -    tag = "v${version}";
+> +    tag = "v${finalAttrs.version}";
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Not a good idea: https://github.com/NixOS/nixpkgs/issues/310373
