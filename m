@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {openssl_3_5,openssl_3_6}: Fix ELF ABI mismatch on powerpc64
-Date: Sun, 08 Mar 2026 11:49:33 +0000
-Message-ID: <497525.merged.1772970573@nixpkgs.nixlore.dev>
-In-Reply-To: <497525@nixpkgs.nixlore.dev>
-References: <497525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.compressed-tensors: 0.13.0 -> 0.14.0
+Date: Sun, 08 Mar 2026 11:50:46 +0000
+Message-ID: <497064.merged.1772970646@nixpkgs.nixlore.dev>
+In-Reply-To: <497064@nixpkgs.nixlore.dev>
+References: <497064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497525
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497064
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 134ef641fa46ed966336e71b1c59b032ee3b2e78.
+Merged into master as 3581a6dd51f8bcfb0ca3b8d44dfa689e158b9587.
