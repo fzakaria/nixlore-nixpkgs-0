@@ -1,27 +1,24 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
-Date: Sun, 08 Mar 2026 00:07:13 +0000
-Message-ID: <497402.rc2900857442@nixpkgs.nixlore.dev>
-In-Reply-To: <497402.rc2900694435@nixpkgs.nixlore.dev>
-References: <497402@nixpkgs.nixlore.dev> <497402.rc2900694435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glitchtip: 5.2.1 -> 6.0.9 -> 6.1.4
+Date: Sun, 08 Mar 2026 00:12:40 +0000
+Message-ID: <497264.rc2900862248@nixpkgs.nixlore.dev>
+In-Reply-To: <497264.patch.36ea75a27788@nixpkgs.nixlore.dev>
+References: <497264@nixpkgs.nixlore.dev> <497264.patch.36ea75a27788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#discussion_r2900857442
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497264#discussion_r2900862248
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchtorrent/tests.nix b/pkgs/build-support/fetchtorrent/tests.nix
-> @@ -94,16 +94,22 @@ builtins.mapAttrs (n: v: testers.invalidateFetcherByDrvHash fetchtorrentWithHash
-> [...]
-> +  #  backend = "rqbit";
-> +  #  inherit (flattened) postFetch;
-> +  #};
-> +  #magnet-link-rqbit = {
-> +  #  inherit (magnet) url;
-> +  #  backend = "rqbit";
-> +  #  inherit (flattened) postFetch;
-> +  #};
+> diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
+> @@ -36,6 +36,10 @@ buildPythonPackage rec {
+>      hash = "sha256-WgO/bDe4anQCc1q2Gdq3W70yDqDgmsvn39Qf9ZNVXuE=";
+>    };
+>  
+> +  patches = lib.optionals (lib.versionAtLeast django.version "6.0") [
+> +    ./django_6-compat.diff
+> +  ];
 
-The warnings weren't wired up before. See https://github.com/NixOS/nixpkgs/pull/497402/changes/22ebb02c6abce07ff549862465d3ff7e6fbe1d27.
+Where does the patch come from? If you pulled it from upstream add a reference. If you have created it yourself submit it upstream and add a reference.
