@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible: 2.20.0 -> 2.20.3
-Date: Sun, 08 Mar 2026 20:36:35 +0000
-Message-ID: <493762.merged.1773002195@nixpkgs.nixlore.dev>
-In-Reply-To: <493762@nixpkgs.nixlore.dev>
-References: <493762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hooky: init at 1.0.3
+Date: Sun, 08 Mar 2026 21:08:46 +0000
+Message-ID: <493902.r3912025785@nixpkgs.nixlore.dev>
+In-Reply-To: <493902@nixpkgs.nixlore.dev>
+References: <493902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493762
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493902#pullrequestreview-3912025785
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47f872cd269e9d10c52035c3a16aeba9a281fc86.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
