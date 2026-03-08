@@ -1,38 +1,27 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_19.virtualbox
-Date: Sun, 08 Mar 2026 19:41:18 +0000
-Message-ID: <491434.c4019851203@nixpkgs.nixlore.dev>
-In-Reply-To: <491434@nixpkgs.nixlore.dev>
-References: <491434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
+Date: Sun, 08 Mar 2026 23:17:13 +0000
+Message-ID: <491148.rc2902582780@nixpkgs.nixlore.dev>
+In-Reply-To: <491148.rc2900682904@nixpkgs.nixlore.dev>
+References: <491148@nixpkgs.nixlore.dev> <491148.rc2900682904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491434#issuecomment-4019851203
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#discussion_r2902582780
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is an overlay you can apply to fix the build failure:
+> diff --git a/pkgs/by-name/ll/llr/package.nix b/pkgs/by-name/ll/llr/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    maintainers = with lib.maintainers; [ dstremur ];
+> +    license = lib.licenses.unfree;
+> +    # LLR links against gwnum.a which is part of the proprietary gwnum library,
+> +    # making the resulting binary unfree even though the LLR source code itself
+> +    # may have different licensing terms.
+> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+> +    platforms = [ "x86_64-linux" ];
+> +    mainProgram = "llr";
 
-```nix
-      (final: prev: {
-        linuxKernel = prev.linuxKernel // {
-          packages = prev.linuxKernel.packages // {
-            linux_6_19 = prev.linuxKernel.packages.linux_6_19 // {
-              virtualbox = prev.linuxKernel.packages.linux_6_19.virtualbox.overrideAttrs (oldAttrs: {
-                patches = (oldAttrs.patches or []) ++ [
-                  (final.fetchpatch {
-                    url = "https://raw.githubusercontent.com/rpmfusion/VirtualBox-kmod/ec4795b376212b9361c2554c249886c62008c3f8/kernel-6.19.patch";
-                    sha256 = "sha256-HhJ/2dnJQIXGv86Avlb42+gRzAgNx3eq81gfDwmqjeU=";
-                    excludes = [
-                      "vboxsf/**/*"
-                      "vboxguest/**/*"
-                    ];
-                  })
-                ];
-              });
-            };
-          };
-        };
-      })
-```
+Indeed that's not worth it. Thanks for trying though :)
