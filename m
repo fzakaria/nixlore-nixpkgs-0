@@ -1,73 +1,71 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.model-hosting-container-standards: 0.1.14 -> 0.1.16
-Date: Sun, 08 Mar 2026 21:35:35 +0000
-Message-ID: <498040.patch.f64ae4299bf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] aiter: fix composable kernel link
+Date: Sun, 08 Mar 2026 21:35:36 +0000
+Message-ID: <498040.patch.6dbbac53efe3@nixpkgs.nixlore.dev>
 In-Reply-To: <498040@nixpkgs.nixlore.dev>
 References: <498040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040/commits/f64ae4299bf15fcff7f770f03b41c030f2a48546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040/commits/6dbbac53efe3570b96806493b1dc7a7c57d0e3cf
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/amd-aiter/default.nix  |  2 +-
+ .../rocm-modules/composable_kernel/base.nix            | 10 +++++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/model-hosting-container-standards/default.nix b/pkgs/development/python-modules/model-hosting-container-standards/default.nix
-index 18a885e8da02..681489005748 100644
---- a/pkgs/development/python-modules/model-hosting-container-standards/default.nix
-+++ b/pkgs/development/python-modules/model-hosting-container-standards/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
+diff --git a/pkgs/development/python-modules/amd-aiter/default.nix b/pkgs/development/python-modules/amd-aiter/default.nix
+index fdd23f47e654..7f4a3251f483 100644
+--- a/pkgs/development/python-modules/amd-aiter/default.nix
++++ b/pkgs/development/python-modules/amd-aiter/default.nix
+@@ -55,7 +55,7 @@ buildPythonPackage (finalAttrs: {
  
-   # build-system
-   poetry-core,
-@@ -22,18 +23,28 @@
+   postPatch = ''
+     rmdir 3rdparty/composable_kernel
+-    ln -sf ${rocmPackages.composable_kernel.src} 3rdparty/composable_kernel
++    ln -sf ${rocmPackages.composable_kernel.composable_kernel_src} 3rdparty/composable_kernel
  
- buildPythonPackage (finalAttrs: {
-   pname = "model-hosting-container-standards";
--  version = "0.1.14";
-+  version = "0.1.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "model-hosting-container-standards";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3Nuus+MO3ASW7y5Bl7+04C2WvuSWG4HKNyQ+bx/uOw4=";
-+    hash = "sha256-bEL2CKJ4IryacurRmSe5nGGHTMIkSegSlbDciAGL6VI=";
+     substituteInPlace pyproject.toml \
+       --replace-fail '"flydsl==0.0.1.dev95158637"' ""
+diff --git a/pkgs/development/rocm-modules/composable_kernel/base.nix b/pkgs/development/rocm-modules/composable_kernel/base.nix
+index 70b5a4cefe7c..49e2d58d0884 100644
+--- a/pkgs/development/rocm-modules/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/composable_kernel/base.nix
+@@ -34,7 +34,9 @@
+     ]
+   ),
+ }:
+-
++let
++  projectRoot = "projects/composablekernel";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   preBuild = ''
+     echo "This derivation isn't intended to be built directly and only exists to be overridden and built in chunks";
+@@ -59,12 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "rocm-libraries";
+     rev = "rocm-${finalAttrs.version}";
+     sparseCheckout = [
+-      "projects/composablekernel"
++      projectRoot
+       "shared"
+     ];
+     hash = "sha256-Zs6wwPmys1kUlgDD4XzKKw273nH/Ur3HtuYxJjvjDs0=";
    };
+-  sourceRoot = "${finalAttrs.src.name}/projects/composablekernel";
++  sourceRoot = "${finalAttrs.src.name}/${projectRoot}";
  
-   sourceRoot = "${finalAttrs.src.name}/python";
+   nativeBuildInputs = [
+     # Deliberately not using ninja
+@@ -179,6 +181,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  patches = [
-+    # Upstream PR: https://github.com/aws/model-hosting-container-standards/pull/63
-+    (fetchpatch {
-+      name = "fix-compat-with-fastapi-0.137.patch";
-+      url = "https://github.com/aws/model-hosting-container-standards/commit/ce3f9590088e3194d56345074c65ae96524fb127.patch";
-+      hash = "sha256-H0oxuIOoGthN+JdXQmeJ/9PRwrfhBUnVEj0ASwgtztQ=";
-+      stripLen = 1;
-+    })
-+  ];
+   passthru = {
+     inherit gpuTargets miOpenReqLibsOnly;
++    composable_kernel_src = "${finalAttrs.src}/${projectRoot}";
 +
-   build-system = [
-     poetry-core
-   ];
-@@ -65,6 +76,11 @@ buildPythonPackage (finalAttrs: {
-     "test_startup_retry_limit"
-   ];
- 
-+  disabledTestPaths = [
-+    # Runs `pip install`
-+    "tests/integration/test_dependency_install_integration.py"
-+  ];
-+
-   meta = {
-     description = "Standardized Python framework for seamless integration between ML frameworks (TensorRT-LLM, vLLM) and Amazon SageMaker hosting";
-     homepage = "https://github.com/aws/model-hosting-container-standards/tree/main/python";
+     updateScript = rocmUpdateScript { inherit finalAttrs; };
+     anyGfx9Target = lib.lists.any (lib.strings.hasPrefix "gfx9") gpuTargets;
+     anyMfmaTarget =
