@@ -1,17 +1,48 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.colcon: 0.19.0 -> 0.20.1
-Date: Sun, 08 Mar 2026 18:19:58 +0000
-Message-ID: <497963.c4019718849@nixpkgs.nixlore.dev>
-In-Reply-To: <497963@nixpkgs.nixlore.dev>
-References: <497963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: do not overwrite user provided tools
+Date: Sun, 08 Mar 2026 18:20:42 +0000
+Message-ID: <497974.c4019720039@nixpkgs.nixlore.dev>
+In-Reply-To: <497974@nixpkgs.nixlore.dev>
+References: <497974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497963#issuecomment-4019718849
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497974#issuecomment-4019720039
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use --symlink-install in almost all of my projects and having colon with this feature broken for python packages would be problematic for me. I don't use colcon from nixpkgs, so I don't want to block this, but it might be problematic for others too.
+## `nixpkgs-review` result
 
-From the link you posted, there seem to be almost no progress in reimplementing this without setuptools. I'd rather help upstream with reimplementing it, but it seems it requires deep knowledge of python packaging, which I don't have.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497974`
+Commit: [`8932d2d9bff2af155a3c9ed5c91fae6013ec87be`](https://github.com/NixOS/nixpkgs/commit/8932d2d9bff2af155a3c9ed5c91fae6013ec87be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8932d2d9bff2af155a3c9ed5c91fae6013ec87be..pull/497974/head))
+Merge: [`87d275f40ab60a02c65d315b2c7916d138603aeb`](https://github.com/NixOS/nixpkgs/commit/87d275f40ab60a02c65d315b2c7916d138603aeb)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22826905646
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- satisfactorymodmanager
+- tiny-rdm
+- wails
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- satisfactorymodmanager
+- tiny-rdm
+- wails
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wails
