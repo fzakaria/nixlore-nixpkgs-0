@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-studio: 0.1.48 -> 0.1.50
-Date: Sun, 08 Mar 2026 14:37:26 +0000
-Message-ID: <497920.patch.78cecd9dca34@nixpkgs.nixlore.dev>
-In-Reply-To: <497920@nixpkgs.nixlore.dev>
-References: <497920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grocy: 4.5.0 -> 4.6.0
+Date: Sun, 08 Mar 2026 14:38:00 +0000
+Message-ID: <497612.rc2901919214@nixpkgs.nixlore.dev>
+In-Reply-To: <497612.rc2900226909@nixpkgs.nixlore.dev>
+References: <497612@nixpkgs.nixlore.dev> <497612.rc2900226909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497920/commits/78cecd9dca34257712f1db793ead8fb92a1ecbeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497612#discussion_r2901919214
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-studio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
+> @@ -119,6 +119,37 @@ in
+>            '';
+>          };
+>        };
+> +
+> +      entryPage = mkOption {
+> +        # https://github.com/grocy/grocy/blob/master/config-dist.php#L75-L78
 
-diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
-index b08a46bfcba6..6b6a2dc5a31a 100644
---- a/pkgs/by-name/sq/sql-studio/package.nix
-+++ b/pkgs/by-name/sq/sql-studio/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "sql-studio";
--  version = "0.1.48";
-+  version = "0.1.50";
- 
-   src = fetchFromGitHub {
-     owner = "frectonz";
-     repo = "sql-studio";
-     tag = version;
--    hash = "sha256-D/yLALIvzus9u8qUw5oLX+mEVzKgGfdZPEWkMEfM5tg=";
-+    hash = "sha256-sXlOnqzi3N+56sdJdkpcVq1mKgdhhu0KdU1Xdoyr10w=";
-   };
- 
-   ui = buildNpmPackage {
-@@ -35,7 +35,7 @@ in
- rustPlatform.buildRustPackage {
-   inherit pname version src;
- 
--  cargoHash = "sha256-CfyR1MNKgQlj0bii6U+En15sVnUpHluHXZn77P3KYgU=";
-+  cargoHash = "sha256-+hf0GtD5lfa//JYFQZFvO+2m9FgOn9jV6NQ0rQejRXg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+I got my own logic backwards, yes this is exactly what we want and what I had intended to do, thank you.
