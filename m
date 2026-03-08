@@ -1,17 +1,51 @@
-From: "ximimoments" <ximimoments@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] katifetch: init at 13.1
-Date: Sun, 08 Mar 2026 16:55:20 +0000
-Message-ID: <497735.rc2902117640@nixpkgs.nixlore.dev>
-In-Reply-To: <497735.rc2902095971@nixpkgs.nixlore.dev>
-References: <497735@nixpkgs.nixlore.dev> <497735.rc2902095971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coredns: 1.14.1 -> 1.14.2
+Date: Sun, 08 Mar 2026 17:00:04 +0000
+Message-ID: <497951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497735#discussion_r2902117640
-X-GitHub-Login: ximimoments
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497951
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/katifetch/default.nix b/pkgs/by-name/ka/katifetch/default.nix
+https://coredns.io/2026/03/06/coredns-1.14.2-release/
+~~Should possibly consider a bump to using go 1.26 instead, but will leave that for if someone else wants to do that.~~ Moot, see https://github.com/NixOS/nixpkgs/pull/497951#issuecomment-4019859895
+Closes #497572
+Closes #497569
 
-oh okay
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497951
+base-commit: c34ce1ed0dfbbf693c0376a69a84e4419edc5059
