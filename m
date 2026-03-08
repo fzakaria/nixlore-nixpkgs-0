@@ -1,49 +1,57 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "Hritwik" <hritwiksinghal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filebrowser: 2.57.1 -> 2.61.2 [CVE]
-Date: Sun, 08 Mar 2026 13:23:37 +0000
-Message-ID: <497903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filebrowser: 2.57.1 -> 2.61.2
+Date: Sun, 08 Mar 2026 13:23:38 +0000
+Message-ID: <497903.patch.cb07c3241c36@nixpkgs.nixlore.dev>
+In-Reply-To: <497903@nixpkgs.nixlore.dev>
+References: <497903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497903/commits/cb07c3241c3606e8fc032460300b402f5e4d80f8
 X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- filebrowser: update 2.57.1 -> 2.61.2
-- fixes 2 CVE's
-  - https://github.com/NixOS/nixpkgs/issues/497643
-  -  https://github.com/NixOS/nixpkgs/issues/497631
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Hritwik <hritwiksinghal@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497903
-base-commit: b6f11389ca200e17b7b9b376757fc7be1986b229
+ pkgs/by-name/fi/filebrowser/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index 78cee393db85..496adbf26209 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -12,13 +12,13 @@
+ }:
+ 
+ let
+-  version = "2.57.1";
++  version = "2.61.2";
+ 
+   src = fetchFromGitHub {
+     owner = "filebrowser";
+     repo = "filebrowser";
+     rev = "v${version}";
+-    hash = "sha256-rd/I5M1SoL6fUNkiv/KwWImbtWCoy0/DR993C714xU8=";
++    hash = "sha256-/8bBYRzWJ00FpcLMB8M6hkyMUEM/0PM8jsvR+m7jfpc=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -41,7 +41,7 @@ let
+         ;
+       fetcherVersion = 3;
+       pnpm = pnpm_10;
+-      hash = "sha256-AfQNSIiTRv+aEGsrRAymwpUO2IWDtvSruLuuTAjWy/0=";
++      hash = "sha256-2e3Gr5/pdOsT3cSTdOz5mAjZaWB1C3qGDikpoa5BoII=";
+     };
+ 
+     installPhase = ''
+@@ -59,7 +59,7 @@ buildGoModule {
+   pname = "filebrowser";
+   inherit version src;
+ 
+-  vendorHash = "sha256-P6R+lBmzYYMqC5D6VwLOE7UnKuYcLN7UDVkZHWLLjMk=";
++  vendorHash = "sha256-aY3OIr0Kbno38Y/PZ03JK5wCCD4HRdnznJ3OaaH/WVA=";
+ 
+   excludedPackages = [ "tools" ];
+ 
