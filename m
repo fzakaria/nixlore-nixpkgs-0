@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: 4.5.0b2 -> 4.5.0
-Date: Sun, 08 Mar 2026 17:47:02 +0000
-Message-ID: <488417.c4019651779@nixpkgs.nixlore.dev>
-In-Reply-To: <488417@nixpkgs.nixlore.dev>
-References: <488417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thruster: init at 0.1.19
+Date: Sun, 08 Mar 2026 23:14:28 +0000
+Message-ID: <488532.rc2902578985@nixpkgs.nixlore.dev>
+In-Reply-To: <488532.patch.df7b0bc985d5@nixpkgs.nixlore.dev>
+References: <488532@nixpkgs.nixlore.dev> <488532.patch.df7b0bc985d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488417#issuecomment-4019651779
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488532#discussion_r2902578985
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #497967
+> diff --git a/pkgs/by-name/th/thruster/package.nix b/pkgs/by-name/th/thruster/package.nix
+
+```suggestion
+buildGo126Module (finalAttrs: {
+```
