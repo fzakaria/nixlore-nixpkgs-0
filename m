@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "awa2333" <awa2333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
-Date: Sat, 07 Mar 2026 22:04:39 +0000
-Message-ID: <474068.merged.1772921079@nixpkgs.nixlore.dev>
-In-Reply-To: <474068@nixpkgs.nixlore.dev>
-References: <474068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] rime-flypy: init at 20240827
+Date: Sun, 08 Mar 2026 04:43:28 +0000
+Message-ID: <474482.closed.1772945008@nixpkgs.nixlore.dev>
+In-Reply-To: <474482@nixpkgs.nixlore.dev>
+References: <474482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474482
+X-GitHub-Login: awa2333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b02b97f078611b5bdd6b883b1f56fae7d37a0a0.
+Closed without merging.
