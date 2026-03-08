@@ -1,51 +1,49 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskellPackages.accelerate: update source
-Date: Sun, 08 Mar 2026 04:11:50 +0000
-Message-ID: <497811.patch.e3fdc5e8d7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskellPackages: update hackage-packages.nix
+Date: Sun, 08 Mar 2026 04:11:51 +0000
+Message-ID: <497811.patch.fb96c045e4fb@nixpkgs.nixlore.dev>
 In-Reply-To: <497811@nixpkgs.nixlore.dev>
 References: <497811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497811/commits/e3fdc5e8d7ff98d5f2b454b99e27a8e50ee6dcf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497811/commits/fb96c045e4fbc23d012a4d5554584c2d924c50aa
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix   | 6 +++---
- .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/haskell-modules/hackage-packages.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 45c86944d773..f108aae91e53 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -42,12 +42,12 @@ with haskellLib;
-     ])
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index e5c9fd2841c4..be20e1d64e06 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -50048,8 +50048,6 @@ self: {
+       ];
+       description = "An embedded language for accelerated array processing";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
  
-     (overrideCabal (drv: {
--      version = "1.3.0.0-unstable-2025-04-25";
-+      version = "1.3.0.0-unstable-2026-01-30";
-       src = pkgs.fetchFromGitHub {
-         owner = "AccelerateHS";
-         repo = "accelerate";
--        rev = "3f681a5091eddf5a3b97f4cd0de32adc830e1117";
--        sha256 = "sha256-tCcl7wAls+5cBSrqbxfEAJngbV43OJcLJdaC4qqkBxc=";
-+        rev = "c22387ed2e00b00a6c79dcec5d22b53874da91fc";
-+        sha256 = "sha256-AtKdxeCytRbmOIFe7OPbSMlhFhJnrgMuIqLFIeqnBGU";
-       };
-     }))
-   ];
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index f3aa8687190c..cccdbc07980b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -20,7 +20,6 @@ broken-packages:
-   - AC-MiniTest # failure in job https://hydra.nixos.org/build/233216015 at 2023-09-02
-   - AC-Terminal # failure in job https://hydra.nixos.org/build/233192747 at 2023-09-02
-   - AC-VanillaArray # failure in job https://hydra.nixos.org/build/233216801 at 2023-09-02
--  - accelerate # failure in job https://hydra.nixos.org/build/307516269 at 2025-09-19
-   - accelerate-fftw # failure in job https://hydra.nixos.org/build/296049868 at 2025-05-02
-   - accelerate-random # failure in job https://hydra.nixos.org/build/296049869 at 2025-05-02
-   - accelerate-utility # failure in job https://hydra.nixos.org/build/296049871 at 2025-05-02
+@@ -230476,8 +230474,6 @@ self: {
+       ];
+       description = "A simple type class for success/failure computations. (deprecated)";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
+ 
+@@ -723542,8 +723538,6 @@ self: {
+       ];
+       description = "Utilities";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
+ 
