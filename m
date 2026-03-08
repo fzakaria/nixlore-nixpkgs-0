@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: don't gzip deps tarball
-Date: Sun, 08 Mar 2026 21:36:16 +0000
-Message-ID: <497817.r3912060558@nixpkgs.nixlore.dev>
-In-Reply-To: <497817@nixpkgs.nixlore.dev>
-References: <497817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle_9: 9.3.1 -> 9.4.0
+Date: Sun, 08 Mar 2026 21:43:12 +0000
+Message-ID: <497703.c4020075778@nixpkgs.nixlore.dev>
+In-Reply-To: <497703@nixpkgs.nixlore.dev>
+References: <497703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497817#pullrequestreview-3912060558
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497703#issuecomment-4020075778
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Probably not. Let's get this one in.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Looks like the deps.json for jabref needs to be rebuilt
