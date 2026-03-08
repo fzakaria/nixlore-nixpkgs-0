@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl-tests: 2.17.9 -> 2.17.10
-Date: Sun, 08 Mar 2026 00:23:34 +0000
-Message-ID: <497393.r3910229244@nixpkgs.nixlore.dev>
-In-Reply-To: <497393@nixpkgs.nixlore.dev>
-References: <497393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tesserocr: revert 2.8.0 -> 2.9.2, fix build
+Date: Sun, 08 Mar 2026 00:24:04 +0000
+Message-ID: <497237.merged.1772929444@nixpkgs.nixlore.dev>
+In-Reply-To: <497237@nixpkgs.nixlore.dev>
+References: <497237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497393#pullrequestreview-3910229244
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497237
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as f2ff6e4d1a3e62f66db44932664c6b04b4eea4e7.
