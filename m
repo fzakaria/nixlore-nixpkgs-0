@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
-Date: Sun, 08 Mar 2026 22:05:22 +0000
-Message-ID: <498040.closed.1773007522@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 22:05:23 +0000
+Message-ID: <498040.reopened.1773007523@nixpkgs.nixlore.dev>
 In-Reply-To: <498040@nixpkgs.nixlore.dev>
 References: <498040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
