@@ -1,24 +1,32 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
-Date: Sun, 08 Mar 2026 15:49:40 +0000
-Message-ID: <497402.rc2902014679@nixpkgs.nixlore.dev>
-In-Reply-To: <497402.rc2900946368@nixpkgs.nixlore.dev>
-References: <497402@nixpkgs.nixlore.dev> <497402.rc2900946368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iverilog: 12.0 -> 13.0
+Date: Sun, 08 Mar 2026 16:01:30 +0000
+Message-ID: <497168.rc2902031335@nixpkgs.nixlore.dev>
+In-Reply-To: <497168.rc2897770622@nixpkgs.nixlore.dev>
+References: <497168@nixpkgs.nixlore.dev> <497168.rc2897770622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#discussion_r2902014679
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497168#discussion_r2902031335
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.gitattributes b/.gitattributes
-> @@ -43,3 +43,6 @@ ci/OWNERS linguist-language=CODEOWNERS
->  # patching CRLF line endings from an upstream source package.
->  *.diff !text !eol
->  *.patch !text !eol
-> +
-> +# Torrent files are binary files and should not be re-encoded.
-> +*.torrent !text !eol
+> diff --git a/pkgs/by-name/iv/iverilog/package.nix b/pkgs/by-name/iv/iverilog/package.nix
+> @@ -84,11 +76,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    export TMPDIR=$NIX_BUILD_TOP
+> +    cd ivtest
+> +    status=0
+> +    perl vvp_reg.pl -B$(pwd)/.. || status=1
+> +    perl vpi_reg.pl --with-pli1 -B$(pwd)/.. -M$(pwd)/../vpi || status=1
+> +    unset IVL_ROOT
+> +    unset IVERILOG_ICONFIG
+> +    python3 vvp_reg.py || status=1
 
-Ah, yeah, that would make sense.
+1. What's this supposed to mean?
+2. Do you you want me to do it or are you doing it?
+3. I see three other possibilities:
+   1. We update without caring for the already failing test
+   2. Use my fixed tests
+   3. We remove the failing test
