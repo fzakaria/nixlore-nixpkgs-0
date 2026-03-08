@@ -1,21 +1,27 @@
-From: "tennysontbardwell" <tennysontbardwell@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rWrapper: makeWrapper too slow for many packages
-Date: Sun, 08 Mar 2026 22:32:39 +0000
-Message-ID: <497990.c4020160075@nixpkgs.nixlore.dev>
-In-Reply-To: <497990@nixpkgs.nixlore.dev>
-References: <497990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.htmlit: init at 0.2.0
+Date: Sun, 08 Mar 2026 22:47:55 +0000
+Message-ID: <497915.rc2902545895@nixpkgs.nixlore.dev>
+In-Reply-To: <497915.rc2902318119@nixpkgs.nixlore.dev>
+References: <497915@nixpkgs.nixlore.dev> <497915.rc2902318119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497990#issuecomment-4020160075
-X-GitHub-Login: tennysontbardwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497915#discussion_r2902545895
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should be more specific about what you expect
+> diff --git a/pkgs/development/ocaml-modules/htmlit/default.nix b/pkgs/development/ocaml-modules/htmlit/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +buildTopkgPackage rec {
+> +  pname = "htmlit";
+> +  version = "0.2.0";
+> +
+> +  minimalOCamlVersion = "4.14.0";
+> +
+> +  src = fetchzip {
 
-I am trying to report that the bash wrapper script, located at `/run/current-system/sw/bin/R`, takes more than 15s on my system to build the environment before it executes the actual R binary. That is to say, all executions of `R`, regardless of the arguments passed, takes 15s. I think that this wrapper script should take less than 1s.
-
-I agree that there are many other things that would make me sad, such as R failing to start, or being very very slow for other reasons. However, in my mind, those are out of scope for this report.
-
-Please follow up if I explain anything badly!
+Fixed.
