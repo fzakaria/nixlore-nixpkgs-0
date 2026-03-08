@@ -1,46 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librenms: 25.12.0 -> 26.2.0
-Date: Sun, 08 Mar 2026 03:04:15 +0000
-Message-ID: <497777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librenms: 25.12.0 -> 26.2.0
+Date: Sun, 08 Mar 2026 03:04:16 +0000
+Message-ID: <497777.patch.49ea1da6cc27@nixpkgs.nixlore.dev>
+In-Reply-To: <497777@nixpkgs.nixlore.dev>
+References: <497777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497777/commits/49ea1da6cc277c4fc0c98d2ac8b085b6691ed9c0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/librenms/librenms/releases/tag/26.2.0
+Changelog: https://github.com/librenms/librenms/releases/tag/26.1.1
+Changelog: https://github.com/librenms/librenms/releases/tag/26.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497777
-base-commit: 2ddefc1bc75e8a326be12c57d746177663e4e1e2
+ pkgs/by-name/li/librenms/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/librenms/package.nix b/pkgs/by-name/li/librenms/package.nix
+index a39e7fa29ef5..65d060171836 100644
+--- a/pkgs/by-name/li/librenms/package.nix
++++ b/pkgs/by-name/li/librenms/package.nix
+@@ -27,16 +27,16 @@ let
+ in
+ phpPackage.buildComposerProject2 rec {
+   pname = "librenms";
+-  version = "25.12.0";
++  version = "26.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "librenms";
+     repo = "librenms";
+     tag = version;
+-    hash = "sha256-d73izEdLWviOp0XcMbQ3goLWgLZupO4QtQv7WUxdfk8=";
++    hash = "sha256-cFFAUgUq+AxOdmHI92WYY6h9jSubXRUL4Jp8q+mDdHg=";
+   };
+ 
+-  vendorHash = "sha256-34+srnXDto82xuITDSPEiNnbCgmZbijvpqpmwlszCEg=";
++  vendorHash = "sha256-73E3fH1JUHxjphF6aPrmNJu3P1DZd28blmBxSiyuCTc=";
+ 
+   php = phpPackage;
+ 
+@@ -84,12 +84,10 @@ phpPackage.buildComposerProject2 rec {
+       --replace-fail '"default": "rrdtool",' '"default": "${rrdtool}/bin/rrdtool",' \
+       --replace-fail '"default": "snmpgetnext",' '"default": "${net-snmp}/bin/snmpgetnext",' \
+       --replace-fail '"default": "traceroute",' '"default": "/run/wrappers/bin/traceroute",' \
+-      --replace-fail '"default": "/usr/bin/dot",' '"default": "${graphviz}/bin/dot",' \
+       --replace-fail '"default": "/usr/bin/ipmitool",' '"default": "${ipmitool}/bin/ipmitool",' \
+       --replace-fail '"default": "/usr/bin/mtr",' '"default": "${mtr}/bin/mtr",' \
+       --replace-fail '"default": "/usr/bin/nfdump",' '"default": "${nfdump}/bin/nfdump",' \
+       --replace-fail '"default": "/usr/bin/nmap",' '"default": "${nmap}/bin/nmap",' \
+-      --replace-fail '"default": "/usr/bin/sfdp",' '"default": "${graphviz}/bin/sfdp",' \
+       --replace-fail '"default": "/usr/bin/snmpbulkwalk",' '"default": "${net-snmp}/bin/snmpbulkwalk",' \
+       --replace-fail '"default": "/usr/bin/snmpget",' '"default": "${net-snmp}/bin/snmpget",' \
+       --replace-fail '"default": "/usr/bin/snmptranslate",' '"default": "${net-snmp}/bin/snmptranslate",' \
