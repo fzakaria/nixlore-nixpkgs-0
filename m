@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kine: 0.14.12 -> 0.14.13
-Date: Sun, 08 Mar 2026 18:06:31 +0000
-Message-ID: <497418.c4019691337@nixpkgs.nixlore.dev>
-In-Reply-To: <497418@nixpkgs.nixlore.dev>
-References: <497418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iverilog: 12.0 -> 13.0
+Date: Sun, 08 Mar 2026 18:08:16 +0000
+Message-ID: <497168.rc2902209343@nixpkgs.nixlore.dev>
+In-Reply-To: <497168.rc2897770622@nixpkgs.nixlore.dev>
+References: <497168@nixpkgs.nixlore.dev> <497168.rc2897770622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497418#issuecomment-4019691337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497168#discussion_r2902209343
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick wants to merge this PR.
+> diff --git a/pkgs/by-name/iv/iverilog/package.nix b/pkgs/by-name/iv/iverilog/package.nix
+> @@ -84,11 +76,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    export TMPDIR=$NIX_BUILD_TOP
+> +    cd ivtest
+> +    status=0
+> +    perl vvp_reg.pl -B$(pwd)/.. || status=1
+> +    perl vpi_reg.pl --with-pli1 -B$(pwd)/.. -M$(pwd)/../vpi || status=1
+> +    unset IVL_ROOT
+> +    unset IVERILOG_ICONFIG
+> +    python3 vvp_reg.py || status=1
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: techknowlogick is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+1. If it was working without the patch, and is now failing, this means that upstream did something that broke the test at some point. So I was suggesting to `git bisect` against the upstream repo and `nix-build`ing to decide whether a commit was good or bad.
+2. If you are willing to, that would be very helpful.
+3. If the test is not "critical", and if we have other means of ensuring that the software works fine, then I would be in favor of skipping this test and not include this intricate patch.
