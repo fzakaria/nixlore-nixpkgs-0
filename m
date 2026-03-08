@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.torchao: 0.15.0 -> 0.16.0; python3Packages.torchtune:: 0.6.1 -> 0.6.12-unstable-2026-02-19
-Date: Sun, 08 Mar 2026 23:10:56 +0000
-Message-ID: <497717.r3912161266@nixpkgs.nixlore.dev>
-In-Reply-To: <497717@nixpkgs.nixlore.dev>
-References: <497717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raygui: fix raygui.pc Cflags
+Date: Sun, 08 Mar 2026 23:18:09 +0000
+Message-ID: <497949.r3912171248@nixpkgs.nixlore.dev>
+In-Reply-To: <497949@nixpkgs.nixlore.dev>
+References: <497949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497717#pullrequestreview-3912161266
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497949#pullrequestreview-3912171248
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Oh yeah `pkg-config --cflags raygui` has `-I\{includedir\}` while `pkg-config --variable=includedir raygui` was good
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
