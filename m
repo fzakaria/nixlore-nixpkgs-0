@@ -1,15 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Xlntaro" <Xlntaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hicolor-icon-theme: add patch to support 1024x1024 resolution
-Date: Sun, 08 Mar 2026 22:05:26 +0000
-Message-ID: <497432.c4020112649@nixpkgs.nixlore.dev>
-In-Reply-To: <497432@nixpkgs.nixlore.dev>
-References: <497432@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: Build failure: telegram-desktop (zip.h: No such file or directory)
+Date: Sun, 08 Mar 2026 22:32:30 +0000
+Message-ID: <497549.closed.1773009150@nixpkgs.nixlore.dev>
+In-Reply-To: <497549@nixpkgs.nixlore.dev>
+References: <497549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497432#issuecomment-4020112649
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497549
+X-GitHub-Login: Xlntaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on KDE. I tried re-login, reboot and removing `~/.cache/icon-cache.kcache` but the correct icon is not shown (only a placeholder icon).
+Closed.
