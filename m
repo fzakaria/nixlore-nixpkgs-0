@@ -1,67 +1,186 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "aktowns" <aktowns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Modular services tracking
-Date: Wed, 04 Mar 2026 16:28:19 +0000
-Message-ID: <428084.c3998655081@nixpkgs.nixlore.dev>
-In-Reply-To: <428084@nixpkgs.nixlore.dev>
-References: <428084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.plasma-bigscreen: init at unstable-2025-07-25
+Date: Sun, 08 Mar 2026 16:09:14 +0000
+Message-ID: <428353.c4019371029@nixpkgs.nixlore.dev>
+In-Reply-To: <428353@nixpkgs.nixlore.dev>
+References: <428353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-3998655081
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428353#issuecomment-4019371029
+X-GitHub-Login: aktowns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I’m again only talking about portability between service managers here, separate from other modularity benefits.)
+It looks like current HEAD for plasma-bigscreen fails as it requires the `clock` plasmoid from 6.6, it also now depends on sdl3 and has one more path that needed patching out. i was able to get everything running on unstable and my xbox controller working to navigate the menus with (using flake-parts, can ignore the `let pkgs =` stuff):
+```nix
+{
+  perSystem =
+    { inputs', ... }:
 
-> I don't get how we can say both "case analysis is bad" and "leak abstractions over widely different things bad". Like, which is it? Most of the argument above is against "leak abstractions over widely different things bad", and I agree actually, but modular services _does not do that_. Instead it goes with the "case analysis" approach (`argv` is hardly an abstraction) which is much less discussed above.
+    # NOTE: from https://github.com/NixOS/nixpkgs/pull/428353#issuecomment-3498917203
+    let pkgs = inputs'.nixpkgs-unstable.legacyPackages; in
+    {
+      packages.plasma-bigscreen = pkgs.kdePackages.mkKdeDerivation {
+        pname = "plasma-bigscreen";
+        version = "unstable-2026-03-07";
 
-If we assume that modular services shouldn’t try to do any abstraction over different service managers, and instead just include raw definitions for each respective service manager, then they don’t constitute a solution to “rampant NixOS vs Home Manager vs Nix Darwin copypasta” in the area of service management – the amount of code for service management will be the same.
+        src = pkgs.fetchFromGitLab {
+          domain = "invent.kde.org";
+          owner = "plasma";
+          repo = "plasma-bigscreen";
+          rev = "bd143fea7e386bac1652b8150a3ed3d5ef7cf93c";
+          hash = "sha256-y439IX7e0+XqxqFj/4+P5le0hA7DiwA+smDsD0UH/fI=";
+        };
 
-I think the truest form of that would look like simply exposing the existing `systemd.*` and `launchd.*` hierarchies verbatim, and guarding those definitions based on platform. This is similar to how Home Manager modules achieve portability between Linux and macOS.
+        # ACHTUNG: seems to be a pathing issue causing the lint to fail, but running is fine.
+        dontQmlLint = true;
 
-In that case, I’d say it’s equivalent to my proposal to instead focus on factoring out the platform‐independent configuration generation parts of modules – except that it has moved into Nixpkgs, which brings it further away from the maintainers of the relevant projects and raises questions of which service managers should be supported in‐tree and which should have to do additional per‐module work out of tree. I’m not sure that is better; configuration generation is much easier to split out as a coherent interface and a public API that multiple projects can use, whereas having service management code that is specific to out‐of‐tree projects and quite coupled to them inside Nixpkgs seems like a layering violation that would cause friction in those projects’ development.
+        extraNativeBuildInputs = [
+          pkgs.pkg-config
+        ];
 
-However, the current reality is that modular services already does try to do some further amount of abstraction than this, because it exposes a shared argv interface independent of the service manager. A modular service that does `process.argv = [ … ];` with no case analysis on the service manager is nominally portable, but in fact produces a rather differently‐behaving service depending on what service manager you use it with, and is probably suitable for essentially no use case.
+        extraBuildInputs = [
+          pkgs.kdePackages.kdeclarative
+          pkgs.kdePackages.qtmultimedia
+          pkgs.kdePackages.qtwebengine
+          pkgs.kdePackages.plasma-nano
+          pkgs.kdePackages.plasma-nm
+          pkgs.kdePackages.milou
+          pkgs.kdePackages.kscreen
+          pkgs.kdePackages.kdeconnect-kde
+          pkgs.sdl3
+        ];
 
-So I think a pure zero‐abstraction case analysis approach would be better than that status quo, but is dubious in terms of benefits both in terms of reducing code duplication and development model. From a nix-darwin point of view, I think it would be far preferable for us to be able to reuse the non‐macOS‐related parts of modules than to have those parts upstream in Nixpkgs too, unless we completely upstreamed nix-darwin.
+        postPatch = ''
+              substituteInPlace bin/plasma-bigscreen-wayland.in \
+                --replace-fail @KDE_INSTALL_FULL_LIBEXECDIR@ "${pkgs.kdePackages.plasma-workspace}/libexec"
 
-It was my understanding that the intention was to add more abstraction rather than less, though. In that case, the problems of the existing leaky abstraction would be accentuated, because the current default execution environment and ambient authority differ substantially between service manager, and a lot of the things we’d need to abstract have implications on program code. The default handling of logging between systemd, launchd, and s6 is very different, along with how you would be expected to adjust it – systemd logs standard output and standard error persistently to the central journal by default, launchd drops it on the floor if you don’t send it to a file, and s6 expects you to set up separate logger processes for each service. For an example that has an impact on program code, I already mentioned the different socket activation APIs, but another one is readiness notification. It’s important for usable service dependencies, but the APIs the service code must use to signal readiness differ between systemd and s6, and as I said, launchd has a different model entirely and no notion of service dependencies or readiness. Right now, if we tried to extend modular services to something like Kubernetes that provides *less* to the service than systemd or launchd by default and requires more explicit information from the service, it’s unclear what the defaults should be for a service defining only `process.argv` to work at all.
+              substituteInPlace bin/plasma-bigscreen-wayland.desktop.cmake \
+                --replace-fail @CMAKE_INSTALL_FULL_LIBEXECDIR@ "${pkgs.kdePackages.plasma-workspace}/libexec"
 
-Making a gradual rollout of further portable abstractions work without regular breaking changes would necessitate the different approach I mentioned, which would be a major breaking change and require quite a bit more upfront work. That’s why I’m sceptical that coupling it to the other benefits of modular services that don’t require the same amount of R&D is the best move, especially if we want to do a mass migration in a timely manner.
+              # Plasma version numbers are required to match, but we are building an
+              # unreleased package against a stable Plasma release.
+              substituteInPlace CMakeLists.txt \
+                --replace-fail 'set(PROJECT_VERSION "6.5.80")' 'set(PROJECT_VERSION "${pkgs.kdePackages.plasma-workspace.version}")'
 
-> This also feels circular to me. The point of upstreaming parts of these other projects is not so half of it can live upstream, and half of it can live downstream, but that the _whole thing_ can go upstream. Then, we're not moving anything further away from anything. Platforms can march higher up through the support tiers too, as more stuff works upstream.
+              # Fix for Qt 6.10+ which requires explicit find_package of private targets
+              # Reference: https://github.com/NixOS/nixpkgs/pull/461599/changes
+              substituteInPlace CMakeLists.txt \
+                --replace-fail \
+                'find_package(Qt6 ''${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
+              Quick
+              Core
+              Qml
+              DBus
+              Network
+              Multimedia
+              WebEngineCore
+              WebEngineQuick
+              WaylandClient
+          )' \
+                'find_package(Qt6 ''${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
+              Quick
+              Core
+              Qml
+              QmlPrivate
+              DBus
+              Network
+              Multimedia
+              WebEngineCore
+              WebEngineQuick
+              WaylandClient
+          )'
+        '';
 
-This wasn’t my understanding; what we have documented and what I understood expectations to be is that the code to glue modular services to a specific service management discipline would live in the existing out‐of‐tree projects. It’s been unclear from previous discussions whether there is interest on either end in having Home Manager and nix-darwin merge into Nixpkgs, even as separate directory hierarchies. If the portability story is based around having every Nix‐based OS and configuration tool become part of a single shared codebase, then I do think that’s something that could use wider community input, and it will accentuate concerns about NixOS maintainers being burdened with expectations of providing support for platforms they have no interest in, even if it’s just a matter of having to exploit Linux/systemd functionality less fully in order to not break them. Maybe that would be a good direction to go in, but it’s a major change, and not one that has been clearly communicated up to this point.
+        preFixup = ''
+          wrapQtApp $out/bin/plasma-bigscreen-wayland
+        '';
 
-I’m also not sure how that ties in to portability to more niche systems like finit – it seems unlikely that finix would ever merge upstream into Nixpkgs, so if modular services require case analysis to support finit then we have precisely the case of code specific to an obscure platform in Nixpkgs, that can never be removed or upstreamed, and that is still split between an upstream and downstream project?
+        passthru.providedSessions = [
+          "plasma-bigscreen-wayland"
+        ];
 
-> Using low tiers to prevent things outright was never the point of that RFC --- the point is to to allow CI to move forward and not allow abandoned side project to stall everyone else. But it's going too far assume that everything that is not Tier 1 today is and must forever remain an abandoned side project. Projects must have at least a _chance_ to prove themselves. If they fail _then_ we can rip it all back out again, sure, no problem.
+        meta = {
+          license = pkgs.lib.licenses.gpl2Plus;
+        };
+      };
+    };
+}
+```
+and for plasma-remotecontrollers
+```nix
+{
+  perSystem =
+    { inputs', ... }:
 
-I agree with that, but I’m talking about wording like this:
+    # NOTE: from https://github.com/NixOS/nixpkgs/pull/428353#issuecomment-3498917203
+    # more info in tv.nix nixos config
+    let pkgs = inputs'.nixpkgs-unstable.legacyPackages; in
+    {
+      packages.plasma-remotecontrollers = pkgs.kdePackages.mkKdeDerivation {
+        pname = "plasma-remotecontrollers";
+        version = "unstable-2026-03-06";
 
-> Completely platform-specific fixes are expected to be rare and non-intrusive.
+        src = pkgs.fetchFromGitLab {
+          domain = "invent.kde.org";
+          owner = "plasma-bigscreen";
+          repo = "plasma-remotecontrollers";
+          rev = "b4f43e8bb588f28a165c0bd42f05dda3c67a62c5";
+          hash = "sha256-C/fX0tcpN+gbW1L3FiFQ+5xLWbUZcNJk4LOv7XwvJTw=";
+        };
 
-> Fixes necessary for this platforms must be either limited to compilation toolchains, or general cleanups of non-standard assumptions (e.g. «everything that is not x86 is a kind of ARM» or «malloc(0) behaviour is a reliable indicator of other malloc features»). These fixes must be generic: there should be a reasonable expectation that other exotic platforms would equally benefit from the exact same fix.
+        extraNativeBuildInputs = [
+          pkgs.cmake
+          pkgs.pkg-config
+        ];
 
-It’s reasonable that we want to let maintainers push back on platform‐specific code for niche platforms that doesn’t generalize or fix an obvious bug, and it happens in practice. I think this generalizes to service management too; it’s not reasonable for services in Nixpkgs to be expected to carry case analysis for every platform and every obscure service manager.
+        extraBuildInputs = [
+          pkgs.kdePackages.kdeclarative
+          pkgs.kdePackages.kwayland
+          pkgs.kdePackages.qtmultimedia
+          pkgs.kdePackages.bluez-qt
+          pkgs.kdePackages.qtwebengine
+          pkgs.kdePackages.plasma-nano
+          pkgs.kdePackages.plasma-nm
+          pkgs.kdePackages.milou
+          pkgs.kdePackages.kscreen
+          pkgs.kdePackages.kdeconnect-kde
+          pkgs.sdl3
+          pkgs.libevdev
+        ];
 
-In fact, I think the case is stronger for service management: the nice thing about portability of packages is that, in an ideal world, we could upstream all these fixes rather than carrying such conditionals and patches in Nixpkgs indefinitely. The fact that we offer reduced levels of support for more obscure platforms legitimizes expecting people to go upstream with portability fixes rather than carrying code for them in Nixpkgs. However, since using modular services to provide service manager portability means forgoing the use of upstream service definitions, there’s no notion of a temporary platform‐specific fix or upstreaming support; such conditionals would need to stick around forever.
+        postPatch = ''
+              # Plasma version numbers are required to match, but we are building an
+              # unreleased package against a stable Plasma release.
+              substituteInPlace CMakeLists.txt \
+                --replace-fail 'set(PROJECT_VERSION "6.4.50")' 'set(PROJECT_VERSION "${pkgs.kdePackages.plasma-workspace.version}")'
 
-> The case analysis approach is perfectly compatible with this. Upstream provides a systemd unit file and some other init's thing, we use them both.
+              # Fix for Qt 6.10+ which requires explicit find_package of private targets
+              # Reference: https://github.com/NixOS/nixpkgs/pull/461599/changes
+              substituteInPlace CMakeLists.txt \
+                --replace-fail \
+                'find_package(Qt6 ''${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
+              Core
+              DBus
+              Gui
+              WaylandClient
+          )' \
+                'find_package(Qt6 ''${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
+              Core
+              Qml
+              QmlPrivate
+              DBus
+              Gui
+              WaylandClient
+          )'
+        '';
 
-I don’t think it’s possible to use an existing systemd `.service` or launchd `.plist` file from upstream with modular services as they stand. That’s something NixOS modules already do. I think the more we move in that direction, the less sense it makes to build out tooling for defining services in Nix code or abstraction layers between service managers, so this seems like a pretty critical design point, and an area where modular services are currently pushing in the opposite direction to recent movement in NixOS.
-
-> Finally all this ignores that even if the service management side is completely different, the program _configuration_ stuff is the same, and despite the trend towards more freeform JSON etc. many NixOS modules still contain lots of configuration code. That stuff is completely reusable and we stand to gain a lot by tying to ruse it.
-
-I didn’t mean to ignore it; focusing on that was my primary proposal for a more viable approach to reducing duplication and allowing reuse of the portable parts of service modules:
-
-> Speaking to @7c6f434c’s point, it does seem to me that if we’re talking about portability and sharing code between different systems, trying to make service management portable is the wrong layer, and that what would allow a lot of practical deduplication between NixOS, Home Manager, nix-darwin is just focusing on the other end and decoupling configuration generation by itself. That code usually is very similar between platforms and unnecessarily duplicated between projects. Since I believe platform‐specific glue in modules is inevitable, focusing on the part that doesn’t touch on OS‐specific abstractions would have the biggest returns for portability and shared logic without requiring a novel abstraction layer.
-
-I think that this approach to portability would be much easier to reuse directly in other projects and involve much fewer questions about maintenance burden, what to support in‐tree, and the effects on the development model of other projects. I can easily see nix-darwin and other projects significantly reducing their code duplication with NixOS with that. (Home Manager is a bit more complicated, since per‐user configuration can often look quite different.) I think it would also change what a mass migration looks like quite significantly, so we should probably decide how we’re going to approach instancing and better modularity for NixOS, and portability of service configuration generation code, before starting to boil the ocean for it.
-
-> The fact of the matter is that NixOS use of modules is a bad dead-end architecture, and we need to fix it. I could also bring up Spectrum and the fact that it doesn't think any of NixOS can be reused is another problem. Even as NixOS remains a huge upgrade over traditional distros, the fact remains that "how to deploy things?" is an area is that is changing a lot in recent years, that needs better answers (and better OS primitives, I might digress), and there is plenty of innovation done in this space, so kubernetes or flatpak slop or whatever doesn't end up eating our lunch. We have to clear out the fundamental tech debt here to foster shared-community experimentation, and not relegate everything to side projects that struggle to keep up with Nixpkgs.
-
-I think Spectrum is a good example of why the `process.argv` baseline is an insufficient leaky abstraction, precisely because the default shares much less than systemd and launchd do and more explicit information on how things should be wired up is required. But I’m not an expert on Spectrum.
-
-I think a service management approach that treats services as maximally hermetic and isolated by default while exposing object‐capability‐style affordances to wire them up to the rest of the system as needed would be a very worthy research project, compelling for portability and security and distributed deployment, a better fit for the Nix model than the current status quo of NixOS and its use of systemd, and could potentially even (though I’m less confident in this) be productively implemented with adapters to existing service managers. I also think it would be a much bigger lift than what modular services currently try to do, involve substantial breaking changes to its model, and would have the best results if it wasn’t tightly coupled to Nix and Nixpkgs but instead an independent component we could reuse and try to get wider buy‐in for. So the fact that such a thing would be very interesting doesn’t seem to me to be an argument for the current portability story of modular services today being compelling.
+        meta = {
+          license = pkgs.lib.licenses.gpl2Plus;
+        };
+      };
+    };
+}
+```
+https://github.com/user-attachments/assets/1b9ce375-a431-4179-988d-3b9333739571
