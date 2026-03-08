@@ -1,15 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abctl: 0.30.3 -> 0.30.4
-Date: Sun, 08 Mar 2026 00:34:29 +0000
-Message-ID: <497283.merged.1772930069@nixpkgs.nixlore.dev>
-In-Reply-To: <497283@nixpkgs.nixlore.dev>
-References: <497283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
+Date: Sun, 08 Mar 2026 00:43:07 +0000
+Message-ID: <497402.rc2900902811@nixpkgs.nixlore.dev>
+In-Reply-To: <497402.patch.b077f0d1170e@nixpkgs.nixlore.dev>
+References: <497402@nixpkgs.nixlore.dev> <497402.patch.b077f0d1170e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497283
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#discussion_r2900902811
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69d609544377e488f3671375bbf8be0cc1583f48.
+> diff --git a/.editorconfig b/.editorconfig
+> @@ -79,7 +79,7 @@ indent_size = unset
+>  trim_trailing_whitespace = true
+>  
+>  # binaries
+> -[*.nib]
+> +[*.{nib,torrent}]
+
+Otherwise `nix fmt` thinks torrent files are text files and complains about the lack of a trailing newline.
