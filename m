@@ -1,84 +1,65 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] budgie-desktop: 10.10.1 -> 10.10.2
-Date: Sun, 08 Mar 2026 06:05:28 +0000
-Message-ID: <497820.patch.018789d09ff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] budgie-control-center: 2.1.0 -> 2.1.1
+Date: Sun, 08 Mar 2026 06:05:29 +0000
+Message-ID: <497820.patch.a7e0f3040b9d@nixpkgs.nixlore.dev>
 In-Reply-To: <497820@nixpkgs.nixlore.dev>
 References: <497820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497820/commits/018789d09ff6a1b817b679fd715c9da244160f51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497820/commits/a7e0f3040b9df5bad2e84f3cd03f1f04e7fd73e9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BuddiesOfBudgie/budgie-desktop/compare/v10.10.1...v10.10.2
+https://github.com/BuddiesOfBudgie/budgie-control-center/compare/v2.1.0...v2.1.1
 ---
- pkgs/by-name/bu/budgie-desktop/package.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/by-name/bu/budgie-control-center/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/bu/budgie-desktop/package.nix b/pkgs/by-name/bu/budgie-desktop/package.nix
-index 34b2115852a7..d7467b3da17b 100644
---- a/pkgs/by-name/bu/budgie-desktop/package.nix
-+++ b/pkgs/by-name/bu/budgie-desktop/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
+diff --git a/pkgs/by-name/bu/budgie-control-center/package.nix b/pkgs/by-name/bu/budgie-control-center/package.nix
+index 341af1c971dc..abfe40091aa8 100644
+--- a/pkgs/by-name/bu/budgie-control-center/package.nix
++++ b/pkgs/by-name/bu/budgie-control-center/package.nix
+@@ -5,7 +5,6 @@
+   replaceVars,
    accountsservice,
-   alsa-lib,
-   budgie-desktop-services,
-@@ -39,11 +38,13 @@
-   vala,
-   validatePkgConfig,
-   wrapGAppsHook3,
-+  xdg-desktop-portal,
- }:
- 
- let
-   pythonEnv = python3.withPackages (
-     pp: with pp; [
-+      dbus-python
-       psutil
-       pygobject3
-       systemd-python
-@@ -52,14 +53,14 @@ let
+   budgie-desktop,
+-  cheese,
+   colord,
+   colord-gtk,
+   cups,
+@@ -19,7 +18,6 @@
+   glibc,
+   gnome,
+   gst_all_1,
+-  gnome-bluetooth_1_0,
+   gnome-color-manager,
+   gnome-desktop,
+   gnome-settings-daemon,
+@@ -72,14 +70,14 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "budgie-desktop";
--  version = "10.10.1";
-+  version = "10.10.2";
+   pname = "budgie-control-center";
+-  version = "2.1.0";
++  version = "2.1.1";
  
    src = fetchFromGitHub {
      owner = "BuddiesOfBudgie";
-     repo = "budgie-desktop";
+     repo = "budgie-control-center";
      tag = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-6SRnub0FMRE9AcHwsnYH4WMdG2kqEpl5dfHy56FwrGU=";
-+    hash = "sha256-Eaq7/LY65HpyPRfR57FWDPqkVqBbymlHHQHFUvxER20=";
+-    hash = "sha256-sdAzReZVAZ5omLOhly/l3buiw01eem+k9+3RbVPzS2g=";
++    hash = "sha256-UiKMYLQ44U4w9MdSTp/AJg3scOoSCeG6gXUBCrM9pc8=";
    };
  
-   outputs = [
-@@ -70,13 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
    patches = [
-     ./plugins.patch
--
--    # Don't use scaling factors
--    # https://github.com/BuddiesOfBudgie/budgie-desktop/pull/864
--    (fetchpatch {
--      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/03d18336c3d50d14e3e81ef03ef8ebd548d8e00c.patch";
--      hash = "sha256-pO1t3nnyYX2XDqH6wr+00MHsM0fAT0MOSuk+lN+2CNY=";
--    })
-   ];
- 
-   nativeBuildInputs = [
-@@ -130,6 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace src/session/budgie-desktop.in \
-       --replace-fail "@bindir@/org.buddiesofbudgie.Services" "${lib.getExe budgie-desktop-services}" \
-+      --replace-fail "@libexecdirroot@/xdg-desktop-portal" "${xdg-desktop-portal}/libexec/xdg-desktop-portal" \
-       --replace-fail "@gsd_libexecdir@/budgie-session-compositor-ready" "${budgie-session}/libexec/budgie-session-compositor-ready"
- 
-     chmod +x src/bridges/labwc/labwc_bridge.py
+@@ -117,8 +115,6 @@ stdenv.mkDerivation (finalAttrs: {
+     glib-networking
+     gnome-desktop
+     gst_all_1.gstreamer
+-    cheese
+-    gnome-bluetooth_1_0
+     gnome-settings-daemon
+     gsettings-desktop-schemas
+     gsound
