@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soft-serve: 0.11.3 -> 0.11.5
-Date: Sun, 08 Mar 2026 03:50:45 +0000
-Message-ID: <497054.c4018187849@nixpkgs.nixlore.dev>
-In-Reply-To: <497054@nixpkgs.nixlore.dev>
-References: <497054@nixpkgs.nixlore.dev>
+Subject: Re: Nfs-utils: rpc.mountd in the nfs-utils privilege escalation
+Date: Sun, 08 Mar 2026 04:23:29 +0000
+Message-ID: <496855.closed.1772943809@nixpkgs.nixlore.dev>
+In-Reply-To: <496855@nixpkgs.nixlore.dev>
+References: <496855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497054#issuecomment-4018187849
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496855
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update contained a security fix in 0.11.4.
-
-https://github.com/charmbracelet/soft-serve/security/advisories/GHSA-3fvx-xrxq-8jvv
+Closed.
