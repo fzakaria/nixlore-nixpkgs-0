@@ -1,41 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pyLoad: Arbitrary File Write via Path Traversal in edit_package()
-Date: Sun, 08 Mar 2026 03:55:09 +0000
-Message-ID: <497793@nixpkgs.nixlore.dev>
+Subject: Defuddle: XSS via unescaped string interpolation in _findContentBySchemaText image tag
+Date: Sun, 08 Mar 2026 03:55:11 +0000
+Message-ID: <497794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497794
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-29778](https://nvd.nist.gov/vuln/detail/CVE-2026-29778)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0567)
-- affected package maintainers: cc @ruby0b
+- [CVE-2026-30830](https://nvd.nist.gov/vuln/detail/CVE-2026-30830)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0568)
+- affected package maintainers: cc @surfaceflinger
 
 ## Description
 
-pyLoad is a free and open-source download manager written in Python. From version 0.5.0b3.dev13 to 0.5.0b3.dev96, the edit_package() function implements insufficient sanitization for the pack_folder parameter. The current protection relies on a single-pass string replacement of "../", which can be bypassed using crafted recursive traversal sequences. This issue has been patched in version 0.5.0b3.dev97.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): Low (L)
+Defuddle cleans up HTML pages. Prior to version 0.9.0, the _findContentBySchemaText method in src/defuddle.ts interpolates image src and alt attributes directly into an HTML string without escaping. An attacker can use a " in the alt attribute to break out of the attribute context and inject event handler. This issue has been patched in version 0.9.0.
 
 Affected packages
-- `pyload-ng` (0.5.0b3.dev88@nixos-25.11, 0.5.0b3.dev88@nixos-unstable)
+- `defuddle-cli` (0.6.4@nixos-25.11, 0.6.4@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/pyload/pyload/security/advisories/GHSA-6px9-j4qr-xfjw
+Upstream advisory: https://github.com/kepano/defuddle/security/advisories/GHSA-5mq8-78gm-pjmq
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/497793
+GitHub: https://github.com/NixOS/nixpkgs/issues/497794
