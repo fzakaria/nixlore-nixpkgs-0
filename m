@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coredns: 1.14.1 -> 1.14.2
-Date: Sun, 08 Mar 2026 20:14:13 +0000
-Message-ID: <497951.reopened.1773000853@nixpkgs.nixlore.dev>
-In-Reply-To: <497951@nixpkgs.nixlore.dev>
-References: <497951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.tesserocr: 2.9.2 -> 2.10.0
+Date: Sun, 08 Mar 2026 20:18:34 +0000
+Message-ID: <497726.r3911975824@nixpkgs.nixlore.dev>
+In-Reply-To: <497726@nixpkgs.nixlore.dev>
+References: <497726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497726#pullrequestreview-3911975824
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: schonfinkel <schonfinkel@users.noreply.github.com>
