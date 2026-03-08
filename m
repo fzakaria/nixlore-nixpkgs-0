@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openbao: Allow openbao service sockets to be accessed by other services
-Date: Sun, 08 Mar 2026 03:43:37 +0000
-Message-ID: <496820.c4018157515@nixpkgs.nixlore.dev>
-In-Reply-To: <496820@nixpkgs.nixlore.dev>
-References: <496820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soft-serve: 0.11.3 -> 0.11.5
+Date: Sun, 08 Mar 2026 03:50:45 +0000
+Message-ID: <497054.c4018187849@nixpkgs.nixlore.dev>
+In-Reply-To: <497054@nixpkgs.nixlore.dev>
+References: <497054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820#issuecomment-4018157515
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497054#issuecomment-4018187849
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think there are multiple other ways to get this working without a static user, can you upload the full file to a gist, so I have more context of what you're doing?
+This update contained a security fix in 0.11.4.
+
+https://github.com/charmbracelet/soft-serve/security/advisories/GHSA-3fvx-xrxq-8jvv
