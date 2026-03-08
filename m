@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] http-nu: 0.9.0 -> 0.17.2
-Date: Sun, 08 Mar 2026 13:45:50 +0000
-Message-ID: <497904.patch.b08337635134@nixpkgs.nixlore.dev>
-In-Reply-To: <497904@nixpkgs.nixlore.dev>
-References: <497904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.36.5 -> 0.36.6
+Date: Sun, 08 Mar 2026 13:46:31 +0000
+Message-ID: <497778.c4019083452@nixpkgs.nixlore.dev>
+In-Reply-To: <497778@nixpkgs.nixlore.dev>
+References: <497778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497904/commits/b08337635134506e4888cc7f6d26aa942032d48f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497778#issuecomment-4019083452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/http-nu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@thilobillerbeck wants to merge this PR.
 
-diff --git a/pkgs/by-name/ht/http-nu/package.nix b/pkgs/by-name/ht/http-nu/package.nix
-index 8beb48736254..bbdba14dcecc 100644
---- a/pkgs/by-name/ht/http-nu/package.nix
-+++ b/pkgs/by-name/ht/http-nu/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "http-nu";
--  version = "0.9.0";
-+  version = "0.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "cablehead";
-     repo = "http-nu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tnu5Ophc20+fhAfqfRgfuJVdWojBBPThNPNlcefDVrs=";
-+    hash = "sha256-6lwc0cMTdBOY5tpBfM4RDczXFbkDppNNftQ5snPrJZA=";
-   };
- 
--  cargoHash = "sha256-J1zGm5F+as/B7lXbiZVBWD4/axfRBFSDL0MEUOQ09GI=";
-+  cargoHash = "sha256-RkwvHB6IanfAoQVdeDqdRR+mvClj7KZufpy+kXGN/yE=";
- 
-   nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-     rustPlatform.bindgenHook
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: thilobillerbeck is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thilobillerbeck is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
