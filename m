@@ -1,30 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.experiment-utilities: disable broken test
-Date: Sun, 08 Mar 2026 20:50:00 +0000
-Message-ID: <498017.c4019989176@nixpkgs.nixlore.dev>
-In-Reply-To: <498017@nixpkgs.nixlore.dev>
-References: <498017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dpkg: 1.23.5 -> 1.23.6
+Date: Sun, 08 Mar 2026 20:50:11 +0000
+Message-ID: <498019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498017#issuecomment-4019989176
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498019
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Summary
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes CVE-2026-2219: `dpkg-deb` did not properly validate the end of the data stream when decompressing a zstd-compressed `.deb` archive, which could result in denial of service (infinite CPU-spinning loop).
 
-Command: `nixpkgs-review pr 498017`
-Commit: `d6739c47bf8be1c353a49cf839d396a053c34da6`
+The fix commit [`6610297a`](https://git.dpkg.org/cgit/dpkg/dpkg.git/commit/?id=6610297a62c0780dd0e80b0e302ef64fdcc9d313) (`libdpkg: Terminate zstd decompression when we have no more data`) is included in upstream 1.23.6.
+
+#closes #497805
+
+## Testing
+
+- Built locally on `aarch64-darwin` ✅
+- `nixpkgs-review rev HEAD` passed (dpkg built successfully; 5 pre-existing unrelated failures) ✅
+- `versionCheckHook` confirmed binary reports `1.23.6` ✅
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.experiment-utilities
-- python313Packages.experiment-utilities.dist
-- python314Packages.experiment-utilities
-- python314Packages.experiment-utilities.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/498019
+base-commit: 0b161956946456cf0acda431e7c97298bf929cdf
