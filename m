@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] monado: 25.0.0 -> 25.1.0
-Date: Sun, 08 Mar 2026 12:49:56 +0000
-Message-ID: <497893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monado: 25.0.0 -> 25.1.0
+Date: Sun, 08 Mar 2026 12:49:57 +0000
+Message-ID: <497893.patch.eecef385af8e@nixpkgs.nixlore.dev>
+In-Reply-To: <497893@nixpkgs.nixlore.dev>
+References: <497893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497893/commits/eecef385af8e0c2d4f4614a74c699176321e0716
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469440.
+https://gitlab.freedesktop.org/monado/monado/-/releases/v25.1.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 6d98774959a43b54a1cc3a0619b610cfd4940b9e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/497893
-base-commit: 94c0ed064fb06a898e04593cec4d8a1545746454
+ pkgs/by-name/mo/monado/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+index 34feeb6da8ea..cb8e3fd687fb 100644
+--- a/pkgs/by-name/mo/monado/package.nix
++++ b/pkgs/by-name/mo/monado/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
+-  fetchpatch2,
+   writeText,
+   bluez,
+   cjson,
+@@ -66,24 +65,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "monado";
+-  version = "25.0.0";
++  version = "25.1.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "monado";
+     repo = "monado";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VxTxvw+ftqlh3qF5qWxpK1OJsRowkRXu0xEH2bDckUA=";
++    hash = "sha256-hUSm76PV+FhvzhiYMUbGcNDQMK1TZCPYh1PNADJmdSU=";
+   };
+ 
+-  patches = [
+-    # Remove with v26
+-    (fetchpatch2 {
+-      url = "https://gitlab.freedesktop.org/monado/monado/-/commit/2a6932d46dad9aa957205e8a47ec2baa33041076.patch";
+-      hash = "sha256-CZMbGgx7mEDcjcoRJHDZ5P6BecFW8CB4fpzxQ9bpAvE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     doxygen
