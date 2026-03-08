@@ -1,55 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: move NIX_CFLAGS_LINK into env by default for makeStaticBinaries
-Date: Sun, 08 Mar 2026 21:55:12 +0000
-Message-ID: <498046.patch.71003837ddbc@nixpkgs.nixlore.dev>
-In-Reply-To: <498046@nixpkgs.nixlore.dev>
-References: <498046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simdutf: 8.0.0 -> 8.1.0
+Date: Sun, 08 Mar 2026 21:58:25 +0000
+Message-ID: <498047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498046/commits/71003837ddbcea5b62136f886e4ff6b393d4de64
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498047
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should not depend on whether __structuredAttrs is enabled;
-it belongs in env regardless.
+Changes: https://github.com/simdutf/simdutf/releases/tag/v8.1.0
 
-Warn if the flag already exists in the wrong place
-(which should not be the case in current nixpkgs).
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/stdenv/adapters.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 93debddba8a1..c5405d6991ae 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -92,16 +92,22 @@ rec {
-             (mkDerivationSuper args).overrideAttrs (
-               args:
-               (
--                if (args.__structuredAttrs or false) || (args ? env.NIX_CFLAGS_LINK) then
-+                if (args ? NIX_CFLAGS_LINK) then
-+                  lib.warn
-+                    (
-+                      "NIX_CFLAGS_LINK is an environment variable and should be defined inside `env`"
-+                      + lib.optionalString (args ? pname) " for package ${args.pname}"
-+                      + lib.optionalString (args ? version) "-${args.version}"
-+                    )
-+                    {
-+                      NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -static";
-+                    }
-+                else
-                   {
-                     env = (args.env or { }) // {
-                       NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -static";
-                     };
-                   }
--                else
--                  {
--                    NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -static";
--                  }
-               )
-               // lib.optionalAttrs (!(args.dontAddStaticConfigureFlags or false)) {
-                 configureFlags = (args.configureFlags or [ ]) ++ [
+GitHub: https://github.com/NixOS/nixpkgs/pull/498047
+base-commit: f07ad9f5cbd87458b85a5290edd4f9ae0fbf312e
