@@ -1,17 +1,21 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.4
-Date: Sun, 08 Mar 2026 13:37:14 +0000
-Message-ID: <494341.c4019070958@nixpkgs.nixlore.dev>
-In-Reply-To: <494341@nixpkgs.nixlore.dev>
-References: <494341@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: makemkv
+Date: Sun, 08 Mar 2026 14:02:27 +0000
+Message-ID: <494356.c4019106072@nixpkgs.nixlore.dev>
+In-Reply-To: <494356@nixpkgs.nixlore.dev>
+References: <494356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#issuecomment-4019070958
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494356#issuecomment-4019106072
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some specific subtitles seem to not display when on wayland, therefore I removed `NIXOS_OZONE_WL` support.
 
-Weird thing is, I can't replicate it when running the appimage version with wayland and the same flags. I don't know what could be causing this issue so its simply removed for now.
+
+I would recommend reporting this issue upstream to fully understand and hopefully get this network availability issue fixed. 
+
+While this is still an ongoing upstream issue, I'm glad we found what is causing it. 
+
+I'm closing this issue with this comment but feel free to re-open it if further steps from nixpkgs side are needed.
