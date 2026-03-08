@@ -1,28 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.55.3 -> 0.55.4
-Date: Sun, 08 Mar 2026 09:32:03 +0000
-Message-ID: <497639.c4018723054@nixpkgs.nixlore.dev>
-In-Reply-To: <497639@nixpkgs.nixlore.dev>
-References: <497639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipvicious: 0.3.4 -> 0.3.5
+Date: Sun, 08 Mar 2026 09:33:39 +0000
+Message-ID: <497686.r3911245904@nixpkgs.nixlore.dev>
+In-Reply-To: <497686@nixpkgs.nixlore.dev>
+References: <497686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497639#issuecomment-4018723054
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497686#pullrequestreview-3911245904
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 497639`
-Commit: `f8e7597f4d26ca3dc7fe6f2950fb90b2bf78d316`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- proto
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
