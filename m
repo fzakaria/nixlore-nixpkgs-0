@@ -1,61 +1,52 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monado: 25.0.0 -> 25.1.0
-Date: Sun, 08 Mar 2026 12:49:57 +0000
-Message-ID: <497893.patch.eecef385af8e@nixpkgs.nixlore.dev>
-In-Reply-To: <497893@nixpkgs.nixlore.dev>
-References: <497893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torchmetrics: 1.8.2 -> 1.9.0
+Date: Sun, 08 Mar 2026 12:53:43 +0000
+Message-ID: <497894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497893/commits/eecef385af8e0c2d4f4614a74c699176321e0716
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497894
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/monado/monado/-/releases/v25.1.0
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 6d98774959a43b54a1cc3a0619b610cfd4940b9e)
+## Things done
+
+Diff: https://github.com/Lightning-AI/torchmetrics/compare/v1.8.2...v1.9.0
+Changelog: https://github.com/Lightning-AI/torchmetrics/releases/tag/v1.9.0
+
+cc @SomeoneSerge
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/mo/monado/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index 34feeb6da8ea..cb8e3fd687fb 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
--  fetchpatch2,
-   writeText,
-   bluez,
-   cjson,
-@@ -66,24 +65,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monado";
--  version = "25.0.0";
-+  version = "25.1.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "monado";
-     repo = "monado";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VxTxvw+ftqlh3qF5qWxpK1OJsRowkRXu0xEH2bDckUA=";
-+    hash = "sha256-hUSm76PV+FhvzhiYMUbGcNDQMK1TZCPYh1PNADJmdSU=";
-   };
- 
--  patches = [
--    # Remove with v26
--    (fetchpatch2 {
--      url = "https://gitlab.freedesktop.org/monado/monado/-/commit/2a6932d46dad9aa957205e8a47ec2baa33041076.patch";
--      hash = "sha256-CZMbGgx7mEDcjcoRJHDZ5P6BecFW8CB4fpzxQ9bpAvE=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     doxygen
+GitHub: https://github.com/NixOS/nixpkgs/pull/497894
+base-commit: e57ea99900d3352a275df3f29e43f4a57c2e3aeb
