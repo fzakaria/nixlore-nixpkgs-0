@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.55.3 -> 0.55.4
-Date: Sun, 08 Mar 2026 09:37:23 +0000
-Message-ID: <497639.merged.1772962643@nixpkgs.nixlore.dev>
-In-Reply-To: <497639@nixpkgs.nixlore.dev>
-References: <497639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipvicious: 0.3.4 -> 0.3.5
+Date: Sun, 08 Mar 2026 09:39:40 +0000
+Message-ID: <497686.merged.1772962780@nixpkgs.nixlore.dev>
+In-Reply-To: <497686@nixpkgs.nixlore.dev>
+References: <497686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497639
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497686
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb0dcb9314f0b23fb70ed6b2acb9ce05a58ace9.
+Merged into master as 70247340f2228f3abd09591a1a03551d0b4ec16f.
