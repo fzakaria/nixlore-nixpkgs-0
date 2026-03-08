@@ -1,15 +1,15 @@
-From: "metaspartan" <metaspartan@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mactop: 2.0.5 -> 2.0.9
-Date: Sat, 07 Mar 2026 21:35:49 +0000
-Message-ID: <477686.c4017427523@nixpkgs.nixlore.dev>
-In-Reply-To: <477686@nixpkgs.nixlore.dev>
-References: <477686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hypothesis_6_136: init
+Date: Sun, 08 Mar 2026 01:23:32 +0000
+Message-ID: <477992.merged.1772933012@nixpkgs.nixlore.dev>
+In-Reply-To: <477992@nixpkgs.nixlore.dev>
+References: <477992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477686#issuecomment-4017427523
-X-GitHub-Login: metaspartan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477992
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea I forgot this repo requires squashed commits, I would rather just make a new PR then whenever we know someone will be able to merge this, the @natsukium should be removed as a maintainer.
+Merged into master as 2642e1db214db161d796cb19c301cd713bffceaa.
