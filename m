@@ -1,48 +1,39 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] x3270: 4.4ga6 -> 4.5ga5
-Date: Sun, 08 Mar 2026 14:06:14 +0000
-Message-ID: <497910.patch.9f32a1c378f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] perseus: fix compilation (use gcc14)
+Date: Sun, 08 Mar 2026 14:06:15 +0000
+Message-ID: <497910.patch.037669dc4b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <497910@nixpkgs.nixlore.dev>
 References: <497910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497910/commits/9f32a1c378f086eee9217b440b1fd4a13fc4407c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497910/commits/037669dc4b2e47d39e1754d17b1a36fcb79c9f31
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Resolves: #497618
+
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- pkgs/by-name/x3/x3270/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/pe/perseus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/x3/x3270/package.nix b/pkgs/by-name/x3/x3270/package.nix
-index e474ddc2f15c..50d615ded7ab 100644
---- a/pkgs/by-name/x3/x3270/package.nix
-+++ b/pkgs/by-name/x3/x3270/package.nix
-@@ -24,8 +24,8 @@
+diff --git a/pkgs/by-name/pe/perseus/package.nix b/pkgs/by-name/pe/perseus/package.nix
+index 08f7e562c039..e3a2ccbe3c8c 100644
+--- a/pkgs/by-name/pe/perseus/package.nix
++++ b/pkgs/by-name/pe/perseus/package.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+-  stdenv,
++  gcc14Stdenv,
+   fetchurl,
+   unzip,
  }:
- let
-   majorVersion = "4";
--  minorVersion = "4";
--  versionSuffix = "ga6";
-+  minorVersion = "5";
-+  versionSuffix = "ga5";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "x3270";
-@@ -33,11 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchurl {
-     url = "https://x3270.bgp.nu/download/0${majorVersion}.0${minorVersion}/suite3270-${finalAttrs.version}-src.tgz";
--    hash = "sha256-hDju5ZeVzTv78ZYwUzabmqMK9rheTZJ7clTSTpkkM7E=";
-+    hash = "sha256-AVdvpYWYzN09Nm/r+u9h49Hek+tgqT+axrpfr4QUTG8=";
-   };
- 
-   postPatch = ''
-     patchShebangs .
-+    substituteInPlace Common/mkversion.py --replace-fail "int(os.environ['SOURCE_DATE_EPOCH'])" "1"
-   '';
- 
-   buildFlags = lib.optional stdenv.hostPlatform.isLinux "unix";
+-stdenv.mkDerivation {
++gcc14Stdenv.mkDerivation {
+   pname = "perseus";
+   version = "4-beta";
+   nativeBuildInputs = [ unzip ];
