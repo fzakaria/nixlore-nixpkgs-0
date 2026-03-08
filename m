@@ -1,31 +1,26 @@
-From: "mzonski" <mzonski@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom: 1.6.0 -> 1.7.0
-Date: Sun, 08 Mar 2026 03:28:42 +0000
-Message-ID: <497784.c4018108163@nixpkgs.nixlore.dev>
-In-Reply-To: <497784@nixpkgs.nixlore.dev>
-References: <497784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python31{2,3}Packages.localstack-ext: build error due to missing dependencies
+Date: Sun, 08 Mar 2026 03:37:52 +0000
+Message-ID: <497663.r3910789537@nixpkgs.nixlore.dev>
+In-Reply-To: <497663@nixpkgs.nixlore.dev>
+References: <497663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497784#issuecomment-4018108163
-X-GitHub-Login: mzonski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497663#pullrequestreview-3910789537
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Pull request overview
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes `localstack-ext` build failures on newer Python versions by ensuring all required Python runtime dependencies are explicitly provided in the derivation, avoiding missing-import failures during build/install.
 
-Command: `nixpkgs-review pr 497784`
-Commit: `93a5ba16988a085f7f18486306ef47a757cb28ea`
+**Changes:**
+- Add `click` to `localstack-ext` inputs and dependency list.
+- Ensure `python-dateutil` is explicitly included (and consistently placed) in inputs/dependencies.
+- Add `pyyaml` and `rich` to inputs and dependency list.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
-
-- flashrom
-- raspberrypi-eeprom
-- ubootPythonTools.binman
-- ubootPythonTools.binman.dist
-- vboot-utils
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
