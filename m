@@ -1,59 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.13.0 -> 1.13.2
-Date: Sun, 08 Mar 2026 12:29:13 +0000
-Message-ID: <497459.c4018963129@nixpkgs.nixlore.dev>
-In-Reply-To: <497459@nixpkgs.nixlore.dev>
-References: <497459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.4.1 -> 7.4.2
+Date: Sun, 08 Mar 2026 12:35:55 +0000
+Message-ID: <497521.c4018976459@nixpkgs.nixlore.dev>
+In-Reply-To: <497521@nixpkgs.nixlore.dev>
+References: <497521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497459#issuecomment-4018963129
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497521#issuecomment-4018976459
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ❌ 6 packages failed to build:
+>
+> *   python313Packages.robotframework-databaselibrary
+> *   python313Packages.robotframework-databaselibrary.dist
+> *   python314Packages.robotframework-databaselibrary
+> *   python314Packages.robotframework-databaselibrary.dist
+> *   robotframework-tidy
+> *   robotframework-tidy.dist
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 497459 -p sing-box -p nixosTests.sing-box`
-Commit: [`ca6769f40e5ffc671feab1111794bdf27298b50e`](https://github.com/NixOS/nixpkgs/commit/ca6769f40e5ffc671feab1111794bdf27298b50e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca6769f40e5ffc671feab1111794bdf27298b50e..pull/497459/head))
-Merge: [`028b73017d8ba75e8c6ab2ebc29dcb5336ded244`](https://github.com/NixOS/nixpkgs/commit/028b73017d8ba75e8c6ab2ebc29dcb5336ded244)
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/22820912713
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+Already fails on the master branch.
