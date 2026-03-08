@@ -1,52 +1,160 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocmPackages.llvm: fix infinite loop in llvm legalize for VBMI targets between v64i8 <-> v32i16
-Date: Sun, 08 Mar 2026 05:46:06 +0000
-Message-ID: <497818.patch.66426604f130@nixpkgs.nixlore.dev>
-In-Reply-To: <497818@nixpkgs.nixlore.dev>
-References: <497818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] nfs-utils: 2.7.1 -> 2.8.6
+Date: Sun, 08 Mar 2026 05:49:33 +0000
+Message-ID: <497814.c4018414722@nixpkgs.nixlore.dev>
+In-Reply-To: <497814@nixpkgs.nixlore.dev>
+References: <497814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497818/commits/66426604f13024aeac357ec4a13c7cff6fdd05e3
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497814#issuecomment-4018414722
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/rocm-modules/llvm/default.nix | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/rocm-modules/llvm/default.nix b/pkgs/development/rocm-modules/llvm/default.nix
-index 161f30355735..8403c2259fa4 100644
---- a/pkgs/development/rocm-modules/llvm/default.nix
-+++ b/pkgs/development/rocm-modules/llvm/default.nix
-@@ -306,6 +306,29 @@ overrideLlvmPackagesRocm (s: {
-         stripLen = 1;
-       })
-       ./perf-increase-namestring-size.patch
-+      # v64i8 shuffle lowering inf loop on VBMI targets, hangs whisper-cpp etc
-+      # https://github.com/NixOS/nixpkgs/issues/497745
-+      (fetchpatch {
-+        # https://github.com/llvm/llvm-project/pull/182832
-+        name = "llvm-x86-v64i8-add-test-coverage.patch";
-+        url = "https://github.com/llvm/llvm-project/commit/0e3a96d0ec01e3575674d72c4e23bf98affdca28.patch";
-+        relative = "llvm";
-+        hash = "sha256-qhRkB8Fjz/fNacuGv1OFkiTNOQ0/QQ9p4pLFudwrTzM=";
-+      })
-+      (fetchpatch {
-+        # https://github.com/llvm/llvm-project/pull/182852
-+        name = "llvm-x86-v64i8-prefer-vpermv3-on-vbmi.patch";
-+        url = "https://github.com/llvm/llvm-project/commit/8f5880d3ae4e5dfc748985d90e5413671028aa3e.patch";
-+        relative = "llvm";
-+        hash = "sha256-4DU6gu/1+iQpzvVYBlTTUKtw77QSRyTja4hdel4D5Cw=";
-+      })
-+      (fetchpatch {
-+        # https://github.com/llvm/llvm-project/pull/183109
-+        name = "llvm-x86-v64i8-skip-repeated-mask-lane-permute-on-vbmi.patch";
-+        url = "https://github.com/llvm/llvm-project/commit/1b9fea021840f17c41ea980300d0fc45e7285909.patch";
-+        relative = "llvm";
-+        hash = "sha256-9Akm78QQr8BIMrVWwDG3poWS1HuQ0hpIQWfke3oADgg=";
-+      })
-       # TODO: consider reapplying "Don't include aliases in RegisterClassInfo::IgnoreCSRForAllocOrder"
-       # it was reverted as it's a pessimization for non-GPU archs, but this compiler
-       # is used mostly for amdgpu
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497814 --additional-package nfs-utils.tests`
+Commit: `38df53fa71c93bd5e7a3433556e1f606de80ecb5`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nfs-utils.tests.nfs3-simple
+
+  :white_check_mark: 104 packages built:
+
+- appvm
+- autofs5
+- booster
+- calamares
+- calamares-nixos
+- calamares.debug
+- ceph (ceph-dev)
+- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph-dev.client, ceph.client)
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
+- ceph.man (ceph-dev.man)
+- collectd
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- docker-machine-kvm2
+- easysnap
+- facter
+- fdroidserver
+- fdroidserver.dist
+- field-monitor
+- freeipa
+- gnome-boxes
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- libguestfs (python313Packages.guestfs)
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- lockbook
+- mgmt
+- minikube
+- nagiosPlugins.check_zfs
+- nfs-ganesha
+- nfs-ganesha.man
+- nfs-ganesha.tools
+- nfs-utils
+- nfs-utils.dev
+- nfs-utils.lib
+- nfs-utils.man
+- nfs-utils.tests.nfs4-kerberos
+- nfs-utils.tests.nfs4-simple
+- ocamlPackages.ocaml_libvirt
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perlPackages.SysVirt (perl540Packages.SysVirt)
+- perlPackages.SysVirt.devdoc (perl540Packages.SysVirt.devdoc)
+- podman-bootc
+- prometheus-libvirt-exporter
+- python312Packages.guestfs
+- python312Packages.guestfs.guestfsd
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- python312Packages.py-libzfs
+- python312Packages.py-libzfs.dist
+- python312Packages.sss
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- python313Packages.sss
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- rubyPackages.ruby-libvirt (rubyPackages_3_3.ruby-libvirt)
+- rubyPackages_3_4.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- sanoid
+- sssd
+- tzpfms
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- zfs (zfs_2_3)
+- zfs.dev (zfs_2_3.dev)
+- zfs_2_4
+- zfs_2_4.dev
+- zfs_unstable
+- zfs_unstable.dev
+- zfstools
+- zpool-auto-expand-partitions
+- zxfer
+
+---
+
+Error logs: `x86_64-linux`
+
+nfs-utils.tests.nfs3-simple
+<pre>client1:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
+client1: Guest root shell did not produce any data yet...
+client1:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
+client1: Guest root shell did not produce any data yet...
+client1:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
+client1: Guest root shell did not produce any data yet...
+client1:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
+timeout reached; test terminating...
+kill machine (pid 39)
+qemu-system-x86_64: terminating on signal 15 from pid 8 (/nix/store/44rn0p64x92bnnh7cwn6x6ybvflybmvz-python3-3.13.12/bin/python3.13)
+kill machine (pid 60)
+cleanup
+qemu-system-x86_64: terminating on signal 15 from pid 8 (/nix/store/44rn0p64x92bnnh7cwn6x6ybvflybmvz-python3-3.13.12/bin/python3.13)
+kill machine (pid 39)
+kill machine (pid 60)
+kill machine (pid 11)
+kill machine (pid 11)
+qemu-system-x86_64: terminating on signal 15 from pid 8 (/nix/store/44rn0p64x92bnnh7cwn6x6ybvflybmvz-python3-3.13.12/bin/python3.13)
+kill vlan (pid 9)
+Terminated                 /nix/store/28h85hr0w6v9y3dza2qz3dvmx2qwkpz1-nixos-test-driver-nfs/bin/nixos-test-driver -o $out</pre>
