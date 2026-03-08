@@ -1,48 +1,42 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eask-cli: use GitHub releases for update script
-Date: Sun, 08 Mar 2026 21:27:45 +0000
-Message-ID: <498036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eask-cli: use GitHub releases for update script
+Date: Sun, 08 Mar 2026 21:27:46 +0000
+Message-ID: <498036.patch.f5cf16062266@nixpkgs.nixlore.dev>
+In-Reply-To: <498036@nixpkgs.nixlore.dev>
+References: <498036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498036/commits/f5cf1606226673f5a5a9fa521ad7645199361dd5
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To prevent https://github.com/NixOS/nixpkgs/pull/497892#issuecomment-4019011039
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use --use-github-releases to avoid triggering updates on pre-releases.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498036
-base-commit: 6736df9e6415c11fa80d18ce2f473bb618ae94cd
+ pkgs/by-name/ea/eask-cli/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
+index 0d81e23ef65d..0afd665f83f1 100644
+--- a/pkgs/by-name/ea/eask-cli/package.nix
++++ b/pkgs/by-name/ea/eask-cli/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  nix-update-script,
+   versionCheckHook,
+ }:
+ 
+@@ -26,6 +27,10 @@ buildNpmPackage (finalAttrs: {
+ 
+   doInstallCheck = true;
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--use-github-releases" ];
++  };
++
+   meta = {
+     changelog = "https://github.com/emacs-eask/cli/blob/${finalAttrs.version}/CHANGELOG.md";
+     description = "CLI for building, runing, testing, and managing your Emacs Lisp dependencies";
