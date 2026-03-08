@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport 493459 to release 25.11
-Date: Sun, 08 Mar 2026 21:47:52 +0000
-Message-ID: <496007.c4020082202@nixpkgs.nixlore.dev>
-In-Reply-To: <496007@nixpkgs.nixlore.dev>
-References: <496007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: link transformers into test code on Darwin
+Date: Sun, 08 Mar 2026 22:26:18 +0000
+Message-ID: <496019.c4020150777@nixpkgs.nixlore.dev>
+In-Reply-To: <496019@nixpkgs.nixlore.dev>
+References: <496019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496007#issuecomment-4020082202
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496019#issuecomment-4020150777
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have to cherry-pick #474094 as the first commit too or backport that PR first..
+Huh. Let me figure out what went wrong.
