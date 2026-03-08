@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Metabase: Server-Side Template Injection via Notifications Endpoint Leads to RCE
-Date: Sun, 08 Mar 2026 00:03:17 +0000
-Message-ID: <493274.closed.1772928197@nixpkgs.nixlore.dev>
-In-Reply-To: <493274@nixpkgs.nixlore.dev>
-References: <493274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
+Date: Sun, 08 Mar 2026 10:37:54 +0000
+Message-ID: <493244.c4018810982@nixpkgs.nixlore.dev>
+In-Reply-To: <493244@nixpkgs.nixlore.dev>
+References: <493244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493274
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#issuecomment-4018810982
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm not sure if I like adding more stuff to the `networking.` namespace (and scripted networking in particular), but it's fairly analogous to macvtap / macvlan, so shouldn't increase the debt much. So whatever.
