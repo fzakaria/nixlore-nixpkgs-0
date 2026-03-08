@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fermyon-spin: 3.5.1 -> 3.6.2
-Date: Sun, 08 Mar 2026 00:07:35 +0000
-Message-ID: <489672.merged.1772928455@nixpkgs.nixlore.dev>
-In-Reply-To: <489672@nixpkgs.nixlore.dev>
-References: <489672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arm-trusted-firmware: 2.13.0 -> 2.14.0
+Date: Sun, 08 Mar 2026 17:51:22 +0000
+Message-ID: <490009.merged.1772992282@nixpkgs.nixlore.dev>
+In-Reply-To: <490009@nixpkgs.nixlore.dev>
+References: <490009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489672
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490009
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34321051b5cf149ec368d90bf54c01ff9d563801.
+Merged into master as 8102001e99e9e34f82cfd4be4cc4c68364b6a386.
