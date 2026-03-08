@@ -1,27 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] monado: 25.0.0 -> 25.1.0
-Date: Sun, 08 Mar 2026 13:03:13 +0000
-Message-ID: <497893.c4019013892@nixpkgs.nixlore.dev>
-In-Reply-To: <497893@nixpkgs.nixlore.dev>
-References: <497893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: don't gzip deps tarball
+Date: Sun, 08 Mar 2026 13:04:22 +0000
+Message-ID: <497817.rc2901803736@nixpkgs.nixlore.dev>
+In-Reply-To: <497817.patch.5517af77e556@nixpkgs.nixlore.dev>
+References: <497817@nixpkgs.nixlore.dev> <497817.patch.5517af77e556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497893#issuecomment-4019013892
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497817#discussion_r2901803736
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ve/verible/package.nix b/pkgs/by-name/ve/verible/package.nix
+> @@ -55,10 +55,13 @@ buildBazelPackage {
+> [...]
+>  
+>    fetchAttrs = {
+> +    preInstall = ''
+> +      rm -rf $bazelOut/external/rules_shell~~sh_configure~local_config_shell
+> +    '';
+>      hash =
+>        {
+>          aarch64-linux = "sha256-SUURIZF3mlFRFKpxdHrgYAbJQ4rkkzCeqcC/1vxmreo=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497893`
-Commit: `eecef385af8e0c2d4f4614a74c699176321e0716`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- monado
+```suggestion
+        aarch64-linux = "sha256-KsXrwRIiCft/WaT0uj28gOj5ahhTKxcaiosbY7Mo3JY=";
+```
