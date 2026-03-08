@@ -1,43 +1,28 @@
-From: "zeus" <zeus1999@vip.qq.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: pin psutil to 7.1.2 for systemmonitor
-Date: Sun, 08 Mar 2026 12:54:22 +0000
-Message-ID: <497895.patch.1a13c9cc3d02@nixpkgs.nixlore.dev>
-In-Reply-To: <497895@nixpkgs.nixlore.dev>
-References: <497895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] nezha{,-agent,-theme-admin,-theme-user}: v2
+Date: Sun, 08 Mar 2026 12:57:08 +0000
+Message-ID: <497884.c4019005149@nixpkgs.nixlore.dev>
+In-Reply-To: <497884@nixpkgs.nixlore.dev>
+References: <497884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497895/commits/1a13c9cc3d02580116ec2d0b1849092f78b22032
-X-GitHub-Login: zeus-x99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497884#issuecomment-4019005149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 0248e3c6612d..a9b1dbb701e9 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -223,6 +223,20 @@ let
-         doCheck = false;
-       });
- 
-+      # Pinned because systemmonitor in Home Assistant 2026.2.3 still requires
-+      # psutil 7.1.2 and breaks with psutil 7.2.1 (missing sbattery in
-+      # psutil._common).
-+      psutil = super.psutil.overridePythonAttrs (oldAttrs: rec {
-+        version = "7.1.2";
-+        src = fetchFromGitHub {
-+          owner = "giampaolo";
-+          repo = "psutil";
-+          tag = "release-${version}";
-+          hash = "sha256-LyGnLrq+SzCQmz8/P5DOugoNEyuH0IC7uIp8UAPwH0U=";
-+        };
-+        doCheck = false;
-+      });
-+
-       wolf-comm = super.wolf-comm.overridePythonAttrs rec {
-         version = "0.0.23";
-         src = fetchFromGitHub {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
