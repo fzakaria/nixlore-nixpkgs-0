@@ -1,45 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tombi: 0.7.33 -> 0.9.2
-Date: Sun, 08 Mar 2026 04:19:42 +0000
-Message-ID: <497813.patch.a60646d23ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <497813@nixpkgs.nixlore.dev>
-References: <497813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.191.0 -> 3.193.0
+Date: Sun, 08 Mar 2026 04:22:07 +0000
+Message-ID: <497776.c4018297278@nixpkgs.nixlore.dev>
+In-Reply-To: <497776@nixpkgs.nixlore.dev>
+References: <497776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497813/commits/a60646d23ae2f1594116449dcde4c45996e242e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497776#issuecomment-4018297278
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tombi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@aaronjheng wants to merge this PR.
 
-diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
-index 690726f692ef..55ba0f243555 100644
---- a/pkgs/by-name/to/tombi/package.nix
-+++ b/pkgs/by-name/to/tombi/package.nix
-@@ -9,19 +9,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tombi";
--  version = "0.7.33";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "tombi-toml";
-     repo = "tombi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MNzz4mgHiKdmrkKwh2E6XlQK2jelEnjoFHolpZJxjw0=";
-+    hash = "sha256-K3kdIGOUADliz0X2UMwFpzOnQ9/q0HnmHCz45A2Zi8w=";
-   };
- 
-   # Tests relies on the presence of network
-   doCheck = false;
-   cargoBuildFlags = [ "--package tombi-cli" ];
--  cargoHash = "sha256-5EZNL5aBdS+1TI4Gx2AQw6Di+5rYQBR3ukexSnFFIcs=";
-+  cargoHash = "sha256-+MKyDJIbPyfnQPJV3pM+USdMrxIgloTGbSwpi1R+eTg=";
- 
-   postPatch = ''
-     substituteInPlace Cargo.toml \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
