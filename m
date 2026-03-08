@@ -1,31 +1,24 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsidplayfp: Ignore alpha & RC releases
-Date: Sun, 08 Mar 2026 12:08:19 +0000
-Message-ID: <497883.patch.c5316ddd3490@nixpkgs.nixlore.dev>
-In-Reply-To: <497883@nixpkgs.nixlore.dev>
-References: <497883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] nezha{,-agent,-theme-admin,-theme-user}: v2
+Date: Sun, 08 Mar 2026 12:09:40 +0000
+Message-ID: <497884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497883/commits/c5316ddd349038c970c729a4ffcbc81a53448d40
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497884
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsidplayfp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #492821.
 
-diff --git a/pkgs/by-name/li/libsidplayfp/package.nix b/pkgs/by-name/li/libsidplayfp/package.nix
-index b6543cf9ea56..4d3bec4e0db7 100644
---- a/pkgs/by-name/li/libsidplayfp/package.nix
-+++ b/pkgs/by-name/li/libsidplayfp/package.nix
-@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     updateScript = gitUpdater {
-       rev-prefix = "v";
--      ignoredVersions = "rc$";
-+      ignoredVersions = "(a|rc)";
-     };
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497884
+base-commit: 94c0ed064fb06a898e04593cec4d8a1545746454
