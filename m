@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coredns: 1.14.1 -> 1.14.2
-Date: Sun, 08 Mar 2026 19:55:37 +0000
-Message-ID: <497951.r3911944687@nixpkgs.nixlore.dev>
-In-Reply-To: <497951@nixpkgs.nixlore.dev>
-References: <497951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkcal: 0.7.30 -> 0.7.31
+Date: Sun, 08 Mar 2026 19:58:35 +0000
+Message-ID: <497648.merged.1772999915@nixpkgs.nixlore.dev>
+In-Reply-To: <497648@nixpkgs.nixlore.dev>
+References: <497648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497951#pullrequestreview-3911944687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497648
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 6a7aef30796dcabe330f1f1061324fcf6fade2c8.
