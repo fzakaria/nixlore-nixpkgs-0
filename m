@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "lenianiva" <lenianiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] launchnext: init at 2.3.0
-Date: Sun, 08 Mar 2026 03:24:14 +0000
-Message-ID: <496651.rc2901218348@nixpkgs.nixlore.dev>
-In-Reply-To: <496651.patch.7fd7be964e35@nixpkgs.nixlore.dev>
-References: <496651@nixpkgs.nixlore.dev> <496651.patch.7fd7be964e35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openbao: Allow openbao service sockets to be accessed by other services
+Date: Sun, 08 Mar 2026 03:33:49 +0000
+Message-ID: <496820.reopened.1772940829@nixpkgs.nixlore.dev>
+In-Reply-To: <496820@nixpkgs.nixlore.dev>
+References: <496820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496651#discussion_r2901218348
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820
+X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/launchnext/package.nix b/pkgs/by-name/la/launchnext/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Bring Launchpad back in MacOS26+, highly customizable, powerful, free.";
-> +    homepage = "https://closex.org/launchnext/";
-> +    license = lib.licenses.gpl3;
-
-```suggestion
-    license = lib.licenses.gpl3Only;
-```
+Reopened.
