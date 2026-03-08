@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updateAutotoolsGnuConfigScriptsHook: fix error: attribute 'shell'
-Date: Sun, 08 Mar 2026 17:00:37 +0000
-Message-ID: <497701.c4019554566@nixpkgs.nixlore.dev>
-In-Reply-To: <497701@nixpkgs.nixlore.dev>
-References: <497701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smoked-salmon: 0.9.7.4 -> 0.10.1
+Date: Sun, 08 Mar 2026 17:01:38 +0000
+Message-ID: <497942.c4019556237@nixpkgs.nixlore.dev>
+In-Reply-To: <497942@nixpkgs.nixlore.dev>
+References: <497942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497701#issuecomment-4019554566
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497942#issuecomment-4019556237
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6524
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497942`
+Commit: `3a8ce409458ef0a966d6fc6414076f13c357a1d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pycambia
+- python313Packages.pycambia.dist
+- python314Packages.pycambia
+- python314Packages.pycambia.dist
+- smoked-salmon
+- smoked-salmon.dist
