@@ -1,15 +1,24 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hyprlandPlugins.hy3
-Date: Sun, 08 Mar 2026 10:11:42 +0000
-Message-ID: <497832.c4018779181@nixpkgs.nixlore.dev>
-In-Reply-To: <497832@nixpkgs.nixlore.dev>
-References: <497832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] geesefs: 0.43.3 -> 0.43.4
+Date: Sun, 08 Mar 2026 10:13:22 +0000
+Message-ID: <497858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497832#issuecomment-4018779181
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't make one until a PR gets merged upstream for the next Hyprland point release.
+Bot-based backport to `release-25.11`, triggered by a label in #494389.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497858
+base-commit: 62ec5accf42707028736d9fb735eb4516f512773
