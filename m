@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goresym: 3.2 -> 3.3
-Date: Sun, 08 Mar 2026 11:31:16 +0000
-Message-ID: <497874.patch.0ad91cc3fb88@nixpkgs.nixlore.dev>
-In-Reply-To: <497874@nixpkgs.nixlore.dev>
-References: <497874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: 0.2.1 -> 0.2.2
+Date: Sun, 08 Mar 2026 11:33:06 +0000
+Message-ID: <497822.c4018885852@nixpkgs.nixlore.dev>
+In-Reply-To: <497822@nixpkgs.nixlore.dev>
+References: <497822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497874/commits/0ad91cc3fb885af21e81138e56311e2b495b9ff5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497822#issuecomment-4018885852
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goresym/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#497822](https://github.com/NixOS/nixpkgs/pull/497822)
 
-diff --git a/pkgs/by-name/go/goresym/package.nix b/pkgs/by-name/go/goresym/package.nix
-index db2f68308083..c1ff26aa83d1 100644
---- a/pkgs/by-name/go/goresym/package.nix
-+++ b/pkgs/by-name/go/goresym/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goresym";
--  version = "3.2";
-+  version = "3.3";
- 
-   src = fetchFromGitHub {
-     owner = "mandiant";
-     repo = "goresym";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VYC9D27/4Up0zIO2wdstdQM8+5FwK+i+nxN8FoYpW4Q=";
-+    hash = "sha256-ICpgsqhF87jp5wrVmY1EhgKy/6XPBV4eXoFbDxPj8jc=";
-   };
- 
-   subPackages = [ "." ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 497822`
+Commit: [`fe7b7725bedb94bf0037926294c3bc750a5cade2`](https://github.com/NixOS/nixpkgs/commit/fe7b7725bedb94bf0037926294c3bc750a5cade2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe7b7725bedb94bf0037926294c3bc750a5cade2..pull/497822/head))
+Merge: [`f7b9e4f9201aa69a607ef7f2be2eb4854b8f5945`](https://github.com/NixOS/nixpkgs/commit/f7b9e4f9201aa69a607ef7f2be2eb4854b8f5945)
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/22819907289
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bulletty
