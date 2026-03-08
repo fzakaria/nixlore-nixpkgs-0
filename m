@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyauth: 5.0.1 -> 5.0.2
-Date: Sun, 08 Mar 2026 18:50:22 +0000
-Message-ID: <497986.patch.ffc8f9a34543@nixpkgs.nixlore.dev>
-In-Reply-To: <497986@nixpkgs.nixlore.dev>
-References: <497986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.tesserocr: 2.9.2 -> 2.10.0
+Date: Sun, 08 Mar 2026 18:50:25 +0000
+Message-ID: <497726.rc2902259170@nixpkgs.nixlore.dev>
+In-Reply-To: <497726.rc2902011789@nixpkgs.nixlore.dev>
+References: <497726@nixpkgs.nixlore.dev> <497726.rc2902011789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497986/commits/ffc8f9a34543d170216773714cdb0bd4556e04c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497726#discussion_r2902259170
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinyauth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/weblate-language-data/default.nix b/pkgs/development/python-modules/weblate-language-data/default.nix
+> @@ -1,20 +1,26 @@
+> [...]
+> -    pname = "weblate_language_data";
+> -    inherit version;
+> -    hash = "sha256-0mGkNbJomRRzS9P3fuUUGl7uipAfZhesoyc7t+Ymyf4=";
+> +  # src = fetchPypi {
+> +  #   pname = "weblate_language_data";
+> +  #   inherit version;
+> +  #   hash = "sha256-cTVNQz+E4R31Cj3mrrCwwUcPkxegOVtpeb2IecxnTvQ=";
+> +  # };
 
-diff --git a/pkgs/by-name/ti/tinyauth/package.nix b/pkgs/by-name/ti/tinyauth/package.nix
-index 1dc47be0a486..6cdb645d8cc1 100644
---- a/pkgs/by-name/ti/tinyauth/package.nix
-+++ b/pkgs/by-name/ti/tinyauth/package.nix
-@@ -11,14 +11,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tinyauth";
--  version = "5.0.1";
-+  version = "5.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "steveiliop56";
-     repo = "tinyauth";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-ypM56yrUWF1OzCj5RBGyEhZzjyDcko7SPQ+eVhHEzmA=";
-+    hash = "sha256-i074facoWTg7+c9OdGhcOEknP/GZ6st0IIdwwvHC7IQ=";
-   };
- 
-   vendorHash = "sha256-qELLarAR78WkDoJKtqaqzIZaTBCuHP41JCyjLZ4aMtM=";
+Done.
