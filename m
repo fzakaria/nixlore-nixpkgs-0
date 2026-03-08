@@ -1,48 +1,24 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3packages.httpagentparser: 1.9.5 -> 1.9.9
-Date: Sun, 08 Mar 2026 14:39:33 +0000
-Message-ID: <497921.patch.92ab9976a2a2@nixpkgs.nixlore.dev>
-In-Reply-To: <497921@nixpkgs.nixlore.dev>
-References: <497921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/mihomo: add an option for processes info
+Date: Sun, 08 Mar 2026 14:39:39 +0000
+Message-ID: <497922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497921/commits/92ab9976a2a278302e194047965540db9319fd52
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- .../python-modules/httpagentparser/default.nix           | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #436367.
 
-diff --git a/pkgs/development/python-modules/httpagentparser/default.nix b/pkgs/development/python-modules/httpagentparser/default.nix
-index dcb857e53b8e..ea304e64af17 100644
---- a/pkgs/development/python-modules/httpagentparser/default.nix
-+++ b/pkgs/development/python-modules/httpagentparser/default.nix
-@@ -2,18 +2,21 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "httpagentparser";
--  version = "1.9.5";
--  format = "setuptools";
-+  version = "1.9.9";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-U879nWWZD2/lnAN4ytjqG53493DS6L2dh2LtrgM76Ao=";
-+    hash = "sha256-I7yvCTJbF692NCg8pk2iP0hcXYO5SB/22IQTp8W8bek=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   # PyPi version does not include test directory
-   doCheck = false;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497922
+base-commit: 43050f0346c2c4d8ced9ce3ba8583d0a3f053f80
