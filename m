@@ -1,17 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fluxer-bin: init at 0.0.8
-Date: Sun, 08 Mar 2026 11:10:45 +0000
-Message-ID: <490554.c4018853436@nixpkgs.nixlore.dev>
-In-Reply-To: <490554@nixpkgs.nixlore.dev>
-References: <490554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: init at 3.0.1
+Date: Sun, 08 Mar 2026 11:24:37 +0000
+Message-ID: <490382.rc2901705520@nixpkgs.nixlore.dev>
+In-Reply-To: <490382.rc2881079774@nixpkgs.nixlore.dev>
+References: <490382@nixpkgs.nixlore.dev> <490382.rc2881079774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490554#issuecomment-4018853436
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382#discussion_r2901705520
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source build is being prepared in #497870, I'll try to undraft it today
+> diff --git a/pkgs/by-name/tu/tuxbox/package.nix b/pkgs/by-name/tu/tuxbox/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "tuxbox";
+> +  version = "3.0.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AndyCappDev";
+> +    repo = "tuxbox";
+> +    rev = "67e38741d1951267902cdb0583e7708a19571aa0";
 
-Edit: it's ready
+The git tag is now used, however, this means that a necessary fix in a later commit is now needed as a patch - `Broaden-pgrep-patterns-to-detect-driver-on-NixOS.patch`
