@@ -1,15 +1,23 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildBazelPackage: don't gzip deps tarball
-Date: Sun, 08 Mar 2026 11:23:33 +0000
-Message-ID: <497817.c4018874133@nixpkgs.nixlore.dev>
-In-Reply-To: <497817@nixpkgs.nixlore.dev>
-References: <497817@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 11:23:53 +0000
+Message-ID: <497817.rc2901704816@nixpkgs.nixlore.dev>
+In-Reply-To: <497817.rc2901692092@nixpkgs.nixlore.dev>
+References: <497817@nixpkgs.nixlore.dev> <497817.rc2901692092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497817#issuecomment-4018874133
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497817#discussion_r2901704816
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note on jaxlib&tensorflow - they are currently mapped to `-bin` versions in nixpkgs, so bazel build is broken for them but binary packages remain non-broken
+> diff --git a/pkgs/by-name/ba/bant/package.nix b/pkgs/by-name/ba/bant/package.nix
+> @@ -48,7 +48,7 @@ buildBazelPackage rec {
+>      hash =
+>        {
+>          aarch64-linux = "sha256-aGfFbeosrWhNqiHV9ng59DeMZSGjaylPRfolxatauJE";
+> -        x86_64-linux = "sha256-nbHHkgN4O8bWZzrpQUMZbm4+iRffqdfu7C1kkLJ3GDQ=";
+> +        x86_64-linux = "sha256-Ip0AJuds0FiBVtgpgrYAWxHyDQjsY5lz/VsjEn5hnnc=";
+
+Note, a new version of `bant` https://github.com/NixOS/nixpkgs/pull/496734 just landed in the merge queue, so this might need adaption.
