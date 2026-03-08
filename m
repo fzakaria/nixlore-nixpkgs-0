@@ -1,31 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n8n-nodes-evolution-api: 1.0.4 -> @1.0.2
-Date: Sun, 08 Mar 2026 00:42:42 +0000
-Message-ID: <497754.patch.c070e0211bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <497754@nixpkgs.nixlore.dev>
-References: <497754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multiviewer-for-f1: 2.3.0 -> 2.6.0
+Date: Sun, 08 Mar 2026 00:43:27 +0000
+Message-ID: <497746.r3910321127@nixpkgs.nixlore.dev>
+In-Reply-To: <497746@nixpkgs.nixlore.dev>
+References: <497746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497754/commits/c070e0211bd01d81193ced9bc421589eb9650079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497746#pullrequestreview-3910321127
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix b/pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix
-index 06360a9a03f4..69117a85c3f6 100644
---- a/pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix
-+++ b/pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "n8n-nodes-evolution-api";
--  version = "1.0.4";
-+  version = "@1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "oriondesign2015";
+Updates the Nixpkgs `multiviewer-for-f1` package to the latest upstream release to restore functionality, and adds a new co-maintainer entry.
+
+**Changes:**
+- Bump `multiviewer-for-f1` from `2.3.0` to `2.6.0` (including new upstream download ID and SHA-256).
+- Switch the release download host to `releases.multiviewer.app`.
+- Add `philipp-tty` as a package maintainer and register them in `maintainers/maintainer-list.nix`.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/mu/multiviewer-for-f1/package.nix | Updates version/ID/hash and points `src` to the new upstream releases host; adds `philipp-tty` to `meta.maintainers`. |
+| maintainers/maintainer-list.nix | Adds the `philipp-tty` maintainer record (GitHub handle + GitHub ID). |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
