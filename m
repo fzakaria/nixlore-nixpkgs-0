@@ -1,17 +1,17 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thruster: init at 0.1.19
-Date: Sun, 08 Mar 2026 23:17:53 +0000
-Message-ID: <488532.rc2902584352@nixpkgs.nixlore.dev>
-In-Reply-To: <488532.patch.df7b0bc985d5@nixpkgs.nixlore.dev>
-References: <488532@nixpkgs.nixlore.dev> <488532.patch.df7b0bc985d5@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 23:19:02 +0000
+Message-ID: <488532.r3912164473@nixpkgs.nixlore.dev>
+In-Reply-To: <488532@nixpkgs.nixlore.dev>
+References: <488532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488532#discussion_r2902584352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488532#pullrequestreview-3912164473
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thruster/package.nix b/pkgs/by-name/th/thruster/package.nix
+Changes requested.
 
-please also add the `versionCheckHook` if possible
+Otherwise LGTM, not tested though
