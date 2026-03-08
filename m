@@ -1,40 +1,46 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.opentelemetry-instrumentation: 0.55b0 -> 0.61b0
-Date: Sun, 08 Mar 2026 22:19:24 +0000
-Message-ID: <498050.patch.d40d2aaddf18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.opentelemetry-instrumentation-requests: fix test fixtures
+Date: Sun, 08 Mar 2026 22:19:25 +0000
+Message-ID: <498050.patch.a84547aa7489@nixpkgs.nixlore.dev>
 In-Reply-To: <498050@nixpkgs.nixlore.dev>
 References: <498050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498050/commits/d40d2aaddf1821f005e4faf984400115563670fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498050/commits/a84547aa748905969c54c0b5a5a154f552d1eb09
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/opentelemetry-instrumentation/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../default.nix                                       | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-index 80c5e8536de1..5bceaef09814 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix
+index e64aa913d50b..5adf35cc516f 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix
+@@ -1,5 +1,6 @@
+ {
+   buildPythonPackage,
++  fetchpatch,
+   requests,
+   hatchling,
+   opentelemetry-api,
+@@ -18,6 +19,16 @@ buildPythonPackage {
  
- buildPythonPackage rec {
-   pname = "opentelemetry-instrumentation";
--  version = "0.55b0";
-+  version = "0.61b0";
-   pyproject = true;
+   sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-requests";
  
-   # To avoid breakage, every package in opentelemetry-python-contrib must inherit this version, src, and meta
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "open-telemetry";
-     repo = "opentelemetry-python-contrib";
-     tag = "v${version}";
--    hash = "sha256-UM9ezCh3TVwyj257O0rvTCIgfrddobWcVIgJmBUj/Vo=";
-+    hash = "sha256-DT13gcYPNYXBPnf622WsA16C+7sabJfOshDquHn06Ok=";
-   };
++  patches = [
++    # remove hardcoded requests version from fixtures
++    (fetchpatch {
++      url = "https://github.com/open-telemetry/opentelemetry-python-contrib/commit/69a94e0c3b25edfdc4abeb18a4d26f5b7532e7ba.patch";
++      stripLen = 2;
++      includes = [ "tests/test_requests_integration.py" ];
++      hash = "sha256-JGWJVHR6lAg8bG1fpfJ4BJbqipnVFRLV7i/bKwOmtPk=";
++    })
++  ];
++
+   build-system = [ hatchling ];
  
-   sourceRoot = "${src.name}/opentelemetry-instrumentation";
+   dependencies = [
