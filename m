@@ -1,89 +1,60 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boost18{7,9}: move cygwin patch to generic.nix
-Date: Sun, 08 Mar 2026 12:30:39 +0000
-Message-ID: <497889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boost187: move cygwin patch to generic.nix
+Date: Sun, 08 Mar 2026 12:30:40 +0000
+Message-ID: <497889.patch.411ccc6f2c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <497889@nixpkgs.nixlore.dev>
+References: <497889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497889/commits/411ccc6f2c6f5c5badeca661e37dc26ded25aab6
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`boost187` and `boost189` currently pin the parameter `patches` directly in `1.87.nix` and `1.89.nix`, which makes it impossible to override that parameter downstream.
-
-fixes https://hydra.nixos.org/build/323065524
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497889`
-Commit: `7161a38c256aede0e3438a39014b539ef1e4dfce`
-
+Since #472755, `boost187.override { patches = ...; }` does not work as expected.
 ---
-### `x86_64-linux`
+ pkgs/development/libraries/boost/1.87.nix    | 10 +---------
+ pkgs/development/libraries/boost/generic.nix |  5 ++++-
+ 2 files changed, 5 insertions(+), 10 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.graph-tool
-- python314Packages.graph-tool
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.graph-tool
-- python314Packages.graph-tool
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.graph-tool
-- python314Packages.graph-tool
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.graph-tool
-- python314Packages.graph-tool
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/497889
-base-commit: 8344b6715dfd8b2484e35a26f6f2376223d41992
+diff --git a/pkgs/development/libraries/boost/1.87.nix b/pkgs/development/libraries/boost/1.87.nix
+index da981280ee16..0e0db3418496 100644
+--- a/pkgs/development/libraries/boost/1.87.nix
++++ b/pkgs/development/libraries/boost/1.87.nix
+@@ -1,10 +1,4 @@
+-{
+-  lib,
+-  stdenv,
+-  callPackage,
+-  fetchurl,
+-  ...
+-}@args:
++{ callPackage, fetchurl, ... }@args:
+ 
+ callPackage ./generic.nix (
+   args
+@@ -21,7 +15,5 @@ callPackage ./generic.nix (
+       # SHA256 from http://www.boost.org/users/history/version_1_87_0.html
+       sha256 = "af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d89";
+     };
+-
+-    patches = lib.optional stdenv.hostPlatform.isCygwin ./Fix-cygwin-build-187.patch;
+   }
+ )
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index d8a31321a80c..0c5c41b0eb16 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -255,7 +255,10 @@ stdenv.mkDerivation {
+         extraPrefix = "libs/context/";
+         hash = "sha256-Z8uw2+4IEybqVcU25i/0XJKS16hi/+3MXUxs53ghjL0=";
+       })
+-    ];
++    ]
++    ++ lib.optional (
++      stdenv.hostPlatform.isCygwin && lib.versionAtLeast version "1.87" && lib.versionOlder version "1.88"
++    ) ./Fix-cygwin-build-187.patch;
+ 
+   meta = {
+     homepage = "http://boost.org/";
