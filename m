@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyspellchecker: 0.8.4 -> 0.9.0
-Date: Sun, 08 Mar 2026 08:39:22 +0000
-Message-ID: <497838.patch.169c16bdcc74@nixpkgs.nixlore.dev>
-In-Reply-To: <497838@nixpkgs.nixlore.dev>
-References: <497838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] warzone2100: 4.6.2 -> 4.6.3
+Date: Sun, 08 Mar 2026 08:39:48 +0000
+Message-ID: <497839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497838/commits/169c16bdcc74a0109cb5983aff7393f8750fd375
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497839
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyspellchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #487939.
 
-diff --git a/pkgs/development/python-modules/pyspellchecker/default.nix b/pkgs/development/python-modules/pyspellchecker/default.nix
-index 6fb003d84a7f..c251f0a5f22c 100644
---- a/pkgs/development/python-modules/pyspellchecker/default.nix
-+++ b/pkgs/development/python-modules/pyspellchecker/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyspellchecker";
--  version = "0.8.4";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "barrust";
-     repo = "pyspellchecker";
-     tag = "v${version}";
--    hash = "sha256-xUCfRI7GcwH7mC8IDX4HCHtKyuOnOZx+kxPRm89X87w=";
-+    hash = "sha256-Ui1IPqvVqf7scMg+B1KmI5jWrHSsuaW6sCoWeiF2oMI=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/497839
+base-commit: d351a3bce30b8f0d0a36281754b62942977fabe5
