@@ -1,27 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "compguy284" <compguy284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ibind: init at 0.1.22
-Date: Mon, 09 Mar 2026 19:55:14 +0000
-Message-ID: <492576.rc2907615276@nixpkgs.nixlore.dev>
-In-Reply-To: <492576.rc2899582829@nixpkgs.nixlore.dev>
-References: <492576@nixpkgs.nixlore.dev> <492576.rc2899582829@nixpkgs.nixlore.dev>
+Subject: Re: nixos/limine: Failed to install bootloader
+Date: Mon, 09 Mar 2026 20:00:14 +0000
+Message-ID: <493017.c4026482925@nixpkgs.nixlore.dev>
+In-Reply-To: <493017@nixpkgs.nixlore.dev>
+References: <493017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492576#discussion_r2907615276
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493017#issuecomment-4026482925
+X-GitHub-Login: compguy284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ibind/default.nix b/pkgs/development/python-modules/ibind/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      --replace-fail '[tool:pytest]' '[pytest]'
-> +  '';
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "ibind" ];
-> +
-> +  meta = {
-> +    description = "IBind is a REST and WebSocket client library for Interactive Brokers Client Portal Web API";
-
-I would rather keep it as close to the upstream description as possible. Removed the beginning to make it comply with the requirements.
+i have just now found out that even thought efibootmgr complains about a boot entry not existing it does add limine to the boot entries. that complaint is what causes the python script to fail.
