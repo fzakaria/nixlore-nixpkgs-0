@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre has IP Ban Bypass via X-Forwarded-For Header Spoofing
-Date: Mon, 09 Mar 2026 15:30:55 +0000
-Message-ID: <496127.closed.1773070255@nixpkgs.nixlore.dev>
-In-Reply-To: <496127@nixpkgs.nixlore.dev>
-References: <496127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
+Date: Mon, 09 Mar 2026 15:50:01 +0000
+Message-ID: <496325.c4024774204@nixpkgs.nixlore.dev>
+In-Reply-To: <496325@nixpkgs.nixlore.dev>
+References: <496325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496127
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#issuecomment-4024774204
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is looking pretty good to me here in nixpkgs. I still need to test this with my local exec runner to see if the hardening is ok.
