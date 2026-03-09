@@ -1,15 +1,21 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre: Path Traversal can Lead to Arbitrary File Write and Potential Code Execution
-Date: Mon, 09 Mar 2026 15:29:35 +0000
-Message-ID: <494340.closed.1773070175@nixpkgs.nixlore.dev>
-In-Reply-To: <494340@nixpkgs.nixlore.dev>
-References: <494340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/taskchampion-sync-server: use DynamicUser after 26.05
+Date: Mon, 09 Mar 2026 16:49:07 +0000
+Message-ID: <494338.c4025190472@nixpkgs.nixlore.dev>
+In-Reply-To: <494338@nixpkgs.nixlore.dev>
+References: <494338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494340
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494338#issuecomment-4025190472
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Doesn't systemd automatically migrate that directory even?
+
+I don't think so.
+
+> DynmaicUser is always pain but making it conditional on stateVersion is just pain in another corner.
+
+That logic is not too hard to grasp IMO.
