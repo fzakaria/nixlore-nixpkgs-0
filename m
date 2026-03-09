@@ -1,31 +1,41 @@
-From: "Shiven0504" <Shiven0504@users.noreply.github.com>
+From: "Shiven Garia" <shivengaria@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: set kexec-path meson option
-Date: Mon, 09 Mar 2026 08:46:40 +0000
-Message-ID: <498170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: set kexec-path meson option
+Date: Mon, 09 Mar 2026 08:46:41 +0000
+Message-ID: <498170.patch.ffe0111b604f@nixpkgs.nixlore.dev>
+In-Reply-To: <498170@nixpkgs.nixlore.dev>
+References: <498170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498170/commits/ffe0111b604fa8b40cde278c0df920c09be1c6dc
 X-GitHub-Login: Shiven0504
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-- Set the `kexec-path` meson option when building systemd with kexec support, pointing it to the `kexec-tools` package binary
+Since systemd/systemd@c3f32b9, meson no longer probes $PATH to
+locate kexec and instead hardcodes /usr/bin/kexec unless the
+-Dkexec-path option is explicitly set.
 
-## Context
-Since systemd/systemd@c3f32b9, meson no longer probes `$PATH` with `find_program()` to locate binaries like `kexec`. Instead it hardcodes `/usr/bin/kexec` unless `-Dkexec-path` is explicitly set. Previously the build would pick up the correct path from `nativeBuildInputs`, but now it needs to be set through the meson option — as the commit itself notes: "on Nix the paths will be totally different and need to be set through the option anyway."
-
-kexec has probably only ever worked on NixOS because of the fallback codepath in `shutdown.c` that reboots via `RB_KEXEC` when the kexec binary isn't found. This also explains why `nixosTests.kexec` passes — the test loads a kernel beforehand, and the actual reboot goes through the fallback path.
-
-This follows the same pattern already used for `kmod-path`, `loadkeys-path`, `setfont-path`, etc.
-
-## Test plan
-- [ ] Build the systemd package with this change
-- [ ] Verify `systemctl kexec` works without falling back to `reboot(RB_KEXEC)`
+kexec has probably only ever worked on NixOS because of the
+fallback codepath in shutdown.c that reboots via RB_KEXEC when
+the kexec binary isn't found.
 
 Fixes #498149
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498170
-base-commit: 7e22215b7e12c8b7382dd850ece234f94cce2e2a
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 77d8b4666219..b1cf61f349a5 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -560,6 +560,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
+     (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
+   ]
++  ++ lib.optionals withKexectools [
++    (lib.mesonOption "kexec-path" "${kexec-tools}/bin/kexec")
++  ]
+   ++ lib.optionals withKmod [
+     (lib.mesonOption "kmod-path" "${kmod}/bin/kmod")
+   ]
