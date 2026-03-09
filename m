@@ -1,27 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "sebschmi" <sebschmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctag: use boost186 to fix build error
-Date: Mon, 09 Mar 2026 19:07:53 +0000
-Message-ID: <496871.rc2907399338@nixpkgs.nixlore.dev>
-In-Reply-To: <496871.rc2898855156@nixpkgs.nixlore.dev>
-References: <496871@nixpkgs.nixlore.dev> <496871.rc2898855156@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
+Date: Mon, 09 Mar 2026 19:10:48 +0000
+Message-ID: <496822.c4026110666@nixpkgs.nixlore.dev>
+In-Reply-To: <496822@nixpkgs.nixlore.dev>
+References: <496822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496871#discussion_r2907399338
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4026110666
+X-GitHub-Login: sebschmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/cctag/package.nix b/pkgs/by-name/cc/cctag/package.nix
-> @@ -26,18 +26,18 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (lib.cmakeBool "CCTAG_WITH_CUDA" false)
->  
-> -    "-DCCTAG_ENABLE_SIMD_AVX2=${if avx2Support then "ON" else "OFF"}"
-> +    (lib.cmakeBool "CCTAG_ENABLE_SIMD_AVX2" avx2Support)
->  
-> -    "-DCCTAG_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
-> -    "-DCCTAG_BUILD_APPS=OFF"
-> +    (lib.cmakeBool "CCTAG_BUILD_TESTS" finalAttrs.doCheck)
-
-Thanks, I applied this - I've seen this pattern in lots of places but haven't found any rationale so far. Would you mind explaining why this is the preferred version?
+After reading the [build script](https://github.com/numpy/numpy/blob/v2.4.3/meson_cpu/meson.build) with aid from the stackoverflow answer, I believe that setting `cpu-baseline` to `none` and `cpu-baseline-detect` to `disabled` should do the trick.
