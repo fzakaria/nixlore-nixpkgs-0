@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] forgejo: 14.0.2 -> 14.0.3, forgejo-lts: 11.0.10 -> 11.0.11
-Date: Mon, 09 Mar 2026 13:10:59 +0000
-Message-ID: <498221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 14.0.2 -> 14.0.3, forgejo-lts: 11.0.10 -> 11.0.11
+Date: Mon, 09 Mar 2026 13:11:00 +0000
+Message-ID: <498180.c4023676429@nixpkgs.nixlore.dev>
+In-Reply-To: <498180@nixpkgs.nixlore.dev>
+References: <498180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498180#issuecomment-4023676429
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498180.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/498221
-base-commit: d41dd1701e603a4bbd129f2e2bc3bd26039942fb
+Successfully created backport PR for `release-25.11`:
+- #498221
