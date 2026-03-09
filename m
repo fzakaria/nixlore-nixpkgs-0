@@ -1,36 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apparmor-profiles: use structuredAttrs instead of passAsFile
-Date: Mon, 09 Mar 2026 14:58:39 +0000
-Message-ID: <498254.patch.d2de2e3598c2@nixpkgs.nixlore.dev>
-In-Reply-To: <498254@nixpkgs.nixlore.dev>
-References: <498254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubecm: 0.35.0 -> 0.35.1
+Date: Mon, 09 Mar 2026 14:59:16 +0000
+Message-ID: <498214.c4024393250@nixpkgs.nixlore.dev>
+In-Reply-To: <498214@nixpkgs.nixlore.dev>
+References: <498214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498254/commits/d2de2e3598c2a0bf3beded11131db11353bd327f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498214#issuecomment-4024393250
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apparmor-profiles/test_config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apparmor-profiles/test_config.nix b/pkgs/by-name/ap/apparmor-profiles/test_config.nix
-index 3aa3d2ee2b32..9d89e1e8572f 100644
---- a/pkgs/by-name/ap/apparmor-profiles/test_config.nix
-+++ b/pkgs/by-name/ap/apparmor-profiles/test_config.nix
-@@ -36,11 +36,11 @@
-         ${bashInteractive}/bin/sh = icnu
-         ${bashInteractive}/bin/bash = icnu
-     '';
--    passAsFile = [ "header" ];
-+    __structuredAttrs = true;
-   }
-   ''
-     mkdir $out
--    cp $headerPath $out/logprof.conf
-+    printf "%s" "$header" > $out/logprof.conf
-     ln -s ${libapparmor.src}/utils/severity.db $out/severity.db
-     sed '1,/\[qualifiers\]/d' ${libapparmor.src}/utils/logprof.conf >> $out/logprof.conf
-   ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498214`
+Commit: `76e0b2023c57e00ba95199eadd234adbe8fef1d9`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kubecm
+- nixpkgs-manual
