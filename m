@@ -1,19 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm_10: 10.29.2 -> 10.30.3
-Date: Mon, 09 Mar 2026 11:38:35 +0000
-Message-ID: <497702.r3914797165@nixpkgs.nixlore.dev>
-In-Reply-To: <497702@nixpkgs.nixlore.dev>
-References: <497702@nixpkgs.nixlore.dev>
+Subject: Re: SiYuan: Unauthenticated reflected SVG XSS in `/api/icon/getDynamicIcon` (`type=8`) enables arbitrary JavaScript execution
+Date: Mon, 09 Mar 2026 11:51:20 +0000
+Message-ID: <497624.c4023209924@nixpkgs.nixlore.dev>
+In-Reply-To: <497624@nixpkgs.nixlore.dev>
+References: <497624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497702#pullrequestreview-3914797165
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497624#issuecomment-4023209924
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Code changes LGTM, but haven't built/tested anything myself
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+fixed in siyuan 3.5.9
