@@ -1,40 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 14.0.2 -> 14.0.3, forgejo-lts: 11.0.10 -> 11.0.11
-Date: Mon, 09 Mar 2026 11:11:04 +0000
-Message-ID: <498180.r3914651195@nixpkgs.nixlore.dev>
-In-Reply-To: <498180@nixpkgs.nixlore.dev>
-References: <498180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.425 -> 1.4.433
+Date: Mon, 09 Mar 2026 11:19:08 +0000
+Message-ID: <498125.c4023030522@nixpkgs.nixlore.dev>
+In-Reply-To: <498125@nixpkgs.nixlore.dev>
+References: <498125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498180#pullrequestreview-3914651195
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498125#issuecomment-4023030522
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498180 --additional-package forgejo-lts.tests --additional-package forgejo.tests`
-Commit: `800bfd5bbc86ca9435074a7916305a480944e80d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- forgejo
-- forgejo-lts
-- forgejo-lts.data
-- forgejo-lts.tests.mysql
-- forgejo-lts.tests.postgres
-- forgejo-lts.tests.sqlite3
-- forgejo.data
-- forgejo.tests.mysql
-- forgejo.tests.postgres
-- forgejo.tests.sqlite3
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
