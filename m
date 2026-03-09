@@ -1,17 +1,20 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghostty{,-bin}: 1.2.3 -> 1.3.0
-Date: Mon, 09 Mar 2026 16:42:43 +0000
-Message-ID: <498283.r3916742548@nixpkgs.nixlore.dev>
-In-Reply-To: <498283@nixpkgs.nixlore.dev>
-References: <498283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replace-secret: migrate to by-name
+Date: Mon, 09 Mar 2026 16:46:26 +0000
+Message-ID: <498284.c4025167144@nixpkgs.nixlore.dev>
+In-Reply-To: <498284@nixpkgs.nixlore.dev>
+References: <498284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498283#pullrequestreview-3916742548
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498284#issuecomment-4025167144
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jcollie <jcollie@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498284`
+Commit: `679f06fe35563f707c44e389065bf0ddbd733fe1`
