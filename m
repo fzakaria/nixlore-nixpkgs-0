@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/power-management: only create systemd units when used
-Date: Mon, 09 Mar 2026 19:46:33 +0000
-Message-ID: <498320.closed.1773085593@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 19:46:35 +0000
+Message-ID: <498320.reopened.1773085595@nixpkgs.nixlore.dev>
 In-Reply-To: <498320@nixpkgs.nixlore.dev>
 References: <498320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
