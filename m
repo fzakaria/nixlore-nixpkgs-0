@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.amd-quark: init at 0.11.1
-Date: Mon, 09 Mar 2026 00:07:38 +0000
-Message-ID: <498069.rc2902646128@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 00:09:00 +0000
+Message-ID: <498069.rc2902647728@nixpkgs.nixlore.dev>
 In-Reply-To: <498069.rc2902638964@nixpkgs.nixlore.dev>
 References: <498069@nixpkgs.nixlore.dev> <498069.rc2902638964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498069#discussion_r2902646128
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498069#discussion_r2902647728
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Many tests require GPU, but I'm too lazy to write a filter for that.
+Valid reason. Please leave a comment so that people will know why they are skipped.
