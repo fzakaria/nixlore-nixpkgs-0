@@ -1,40 +1,24 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ristretto: 0.13.4 -> 0.14.0
-Date: Mon, 09 Mar 2026 13:21:01 +0000
-Message-ID: <498224.patch.80aabbce0fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <498224@nixpkgs.nixlore.dev>
-References: <498224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] moonlight: 1.3.37 -> 1.3.38
+Date: Mon, 09 Mar 2026 13:21:21 +0000
+Message-ID: <498225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498224/commits/80aabbce0fd6ae648149919faef4c04e22cde692
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/ristretto/-/compare/ristretto-0.13.4...ristretto-0.14.0
----
- pkgs/by-name/ri/ristretto/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #483333.
 
-diff --git a/pkgs/by-name/ri/ristretto/package.nix b/pkgs/by-name/ri/ristretto/package.nix
-index a31ad58933bd..91f4e55af016 100644
---- a/pkgs/by-name/ri/ristretto/package.nix
-+++ b/pkgs/by-name/ri/ristretto/package.nix
-@@ -24,14 +24,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ristretto";
--  version = "0.13.4";
-+  version = "0.14.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.xfce.org";
-     owner = "apps";
-     repo = "ristretto";
-     tag = "ristretto-${finalAttrs.version}";
--    hash = "sha256-X0liZddeEOxlo0tyn3Irvo0+MTnMFuvKY2m4h+/EI2E=";
-+    hash = "sha256-3Jlm0fqFKOQF9DG1hqc7P2MrILDe/gKkxkT9WPRflBo=";
-   };
- 
-   strictDeps = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498225
+base-commit: 38d9a8eb308da180aa710bdcb29d31d3ca00980e
