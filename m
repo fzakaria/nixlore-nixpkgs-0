@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.translate-toolkit: 3.18.1 -> 3.19.3
-Date: Mon, 09 Mar 2026 15:09:25 +0000
-Message-ID: <491651.closed.1773068965@nixpkgs.nixlore.dev>
-In-Reply-To: <491651@nixpkgs.nixlore.dev>
-References: <491651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clevis: build and wrap clevis-luks-askpass and add boot.initrd.clevisLuksAskpass module
+Date: Mon, 09 Mar 2026 22:41:12 +0000
+Message-ID: <491919.c4027387664@nixpkgs.nixlore.dev>
+In-Reply-To: <491919@nixpkgs.nixlore.dev>
+References: <491919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491651
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491919#issuecomment-4027387664
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6535
