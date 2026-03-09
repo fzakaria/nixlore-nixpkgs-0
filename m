@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayer-desktop: move icon to spec-compliant location
-Date: Mon, 09 Mar 2026 01:58:26 +0000
-Message-ID: <495952.merged.1773021506@nixpkgs.nixlore.dev>
-In-Reply-To: <495952@nixpkgs.nixlore.dev>
-References: <495952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipscan: move icon to spec-compliant location, fixup desktopitem
+Date: Mon, 09 Mar 2026 01:59:02 +0000
+Message-ID: <495962.merged.1773021542@nixpkgs.nixlore.dev>
+In-Reply-To: <495962@nixpkgs.nixlore.dev>
+References: <495962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495962
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61a1dfac78bf9e62aac903a29ef3a69efba3295d.
+Merged into master as c51c49990d82e6b25bb199fa997a552829174a3a.
