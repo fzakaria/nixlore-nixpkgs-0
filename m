@@ -1,17 +1,24 @@
-From: "MaxMatti" <MaxMatti@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mfcl8690cdwcupswrapper, mfcl8690cdwlpr
-Date: Mon, 09 Mar 2026 20:54:48 +0000
-Message-ID: <498351.c4026856351@nixpkgs.nixlore.dev>
-In-Reply-To: <498351@nixpkgs.nixlore.dev>
-References: <498351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] docker: 29.2.1 -> 29.3.0
+Date: Mon, 09 Mar 2026 20:55:36 +0000
+Message-ID: <498352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498351#issuecomment-4026856351
-X-GitHub-Login: MaxMatti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498352
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages are for printer drivers. The vendors download page is here:
-https://www.brother.de/support/mfcl8690cdw/downloads
-The version for the drivers offered there is 1.5.0, the version that fails to build for me is 1.3.0, perhaps modifying the download link could suffice. Unfortunately I don't know how to test a modified package.
+Bot-based backport to `release-25.11`, triggered by a label in #496961.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498352
+base-commit: 0854421cd17e4793b8571dd7020472a471705c51
