@@ -1,32 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.obstore: unvendor Cargo.lock
-Date: Mon, 09 Mar 2026 04:41:42 +0000
-Message-ID: <498086.c4021051902@nixpkgs.nixlore.dev>
-In-Reply-To: <498086@nixpkgs.nixlore.dev>
-References: <498086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] walker: 2.14.2 -> 2.15.1, elephant: 2.19.3 -> 2.20.0
+Date: Mon, 09 Mar 2026 04:44:26 +0000
+Message-ID: <498112.r3912839474@nixpkgs.nixlore.dev>
+In-Reply-To: <498112@nixpkgs.nixlore.dev>
+References: <498112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498086#issuecomment-4021051902
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498112#pullrequestreview-3912839474
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498086`
-Commit: `a613f730c7e560edc7a529366a895372d0e86bb6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.obstore
-- python313Packages.obstore.dist
-- python314Packages.obstore
-- python314Packages.obstore.dist
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
