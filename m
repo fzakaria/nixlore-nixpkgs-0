@@ -1,46 +1,49 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] budgie-desktop-with-plugins: use structuredAttrs instead of passAsFile
-Date: Mon, 09 Mar 2026 15:25:57 +0000
-Message-ID: <498265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] budgie-desktop-with-plugins: use structuredAttrs instead of passAsFile
+Date: Mon, 09 Mar 2026 15:25:58 +0000
+Message-ID: <498265.patch.d7d1ad9e90d8@nixpkgs.nixlore.dev>
+In-Reply-To: <498265@nixpkgs.nixlore.dev>
+References: <498265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498265/commits/d7d1ad9e90d8a6c68ab5ec7ef32670749aa7b221
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498265
-base-commit: 0a567a7927634641ec341edaa19772ac0556334e
+ pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix b/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix
+index 48ccec922720..3c0b3d6eb7ec 100644
+--- a/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix
++++ b/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix
+@@ -17,8 +17,6 @@ stdenv.mkDerivation {
+ 
+   paths = [ budgie-desktop ] ++ plugins;
+ 
+-  passAsFile = [ "paths" ];
+-
+   nativeBuildInputs = [
+     glib
+     gobject-introspection.setupHook
+@@ -36,7 +34,7 @@ stdenv.mkDerivation {
+ 
+   installPhase = ''
+     mkdir -p $out
+-    for i in $(cat $pathsPath); do
++    for i in "''${paths[@]}"; do
+       ${lndir}/bin/lndir -silent $i $out
+     done
+   '';
+@@ -50,6 +48,8 @@ stdenv.mkDerivation {
+     )
+   '';
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     inherit (budgie-desktop.meta)
+       description
