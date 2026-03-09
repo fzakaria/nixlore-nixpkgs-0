@@ -1,82 +1,211 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] changedetection-io: 0.53.6 -> 0.70.3; nixosTests.changedetection-io: init
-Date: Mon, 09 Mar 2026 19:07:38 +0000
-Message-ID: <498313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] changedetection-io: 0.53.6 -> 0.70.3
+Date: Mon, 09 Mar 2026 19:07:39 +0000
+Message-ID: <498313.patch.ac4f5100a119@nixpkgs.nixlore.dev>
+In-Reply-To: <498313@nixpkgs.nixlore.dev>
+References: <498313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498313/commits/ac4f5100a1193a9257853f24ce1373f59f225e61
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates changedetection-io from 0.53.6 to 0.70.3 and adds a NixOS test for the service and both browser backends.
-
 Diff: https://github.com/dgtlmoon/changedetection.io/compare/0.53.6...0.70.3
 Changelog: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.70.3
 
-Supersedes #500317. The earlier bot updates (#492485, #495058) broke at runtime because new dependencies were missing (#496696, reverted in #496698), so this PR syncs the dependencies by hand and tests the running service, not just the import.
+Sync dependencies with upstream requirements.txt: add arrow, authlib,
+feedparser, linkify-it-py, litellm, mcp-types, orjson, pydantic,
+rank-bm25, rapidfuzz, regex and segno; drop flask-expects-json, janus,
+jinja2-time and levenshtein (replaced upstream by rapidfuzz). playwright
+stays, as the Playwright fetcher imports it but requirements.txt does
+not list it.
 
-## Package
+Build with pyproject = true so the runtime dependency check catches
+the next missing dependency, which is how 0.53.5 and 0.54.2 shipped
+broken (https://github.com/NixOS/nixpkgs/issues/496696). pytest and
+friends are dropped from the runtime requirements; upstream lists
+them so users can run the suite.
 
-- Dependencies follow upstream's `requirements.txt`.
-- Builds with `pyproject = true`
-- Runs upstream's unit test stage (`tests/unit` and `tests/llm`, the paths its CI uses) and `versionCheckHook`.
-- Uses `finalAttrs`, `build-system`/`dependencies` and `nix-update-script`.
+Run upstream's unit test stage (tests/unit and tests/llm) and check
+--version.
 
-### License: unfree -> asl20
+Upstream removed COMMERCIAL_LICENCE.md and the README's commercial
+licensing clause in 0.60.7
+(https://github.com/dgtlmoon/changedetection.io/pull/4445); the
+project is plain Apache-2.0 again, so drop the unfree marking from
+https://github.com/NixOS/nixpkgs/pull/480089.
 
-#480089 marked the package unfree because of the commercial licensing clause in upstream's README and `COMMERCIAL_LICENCE.md`. Upstream removed both in https://github.com/dgtlmoon/changedetection.io/pull/4445, first released in 0.60.7: `COMMERCIAL_LICENCE.md` is present at 0.60.6 and gone from 0.60.7 on. `LICENSE` is Apache-2.0, and `NOTICE` now says the project is licensed under Apache-2.0 with no contributor licence agreement. So `meta.license` goes back to `asl20`.
+Switch to finalAttrs, dependencies/build-system and nix-update-script.
 
-## NixOS test
-
-`nixosTests.changedetection-io` (also `changedetection-io.tests`) runs the module with an nginx node serving a page that rewrites itself with JavaScript with all three methods: `requests`, `playwright` and `webdriver`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Testing details:
-
-- x86_64-linux: package build with its 663 unit tests, `--version` and the import checks passing; `nixosTests.changedetection-io` passes all three subtests.
-- aarch64-darwin: package build, 662 passed and 1 skipped.
-- aarch64-linux: the test evaluates, but I haven't run it there.
-- `nixfmt --check` on the changed files.
-
-### AI assistance
-
-Claude Code (Claude Opus 5.5) did the dependency audit, wrote the package changes, the NixOS test, and this description, and ran the builds and tests listed above. Both commits carry an `Assisted-by:` trailer. I reviewed the diff, the dependency list against upstream's `requirements.txt`, the license evidence, and the test results before submitting.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498313
-base-commit: f68485c594ed85cecca55ebedb7415d41e5c5bb6
+ .../by-name/ch/changedetection-io/package.nix | 85 ++++++++++++++-----
+ 1 file changed, 64 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
+index 5ea42955ee64..6ccf3c4f3e29 100644
+--- a/pkgs/by-name/ch/changedetection-io/package.nix
++++ b/pkgs/by-name/ch/changedetection-io/package.nix
+@@ -1,28 +1,43 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  python3,
+-  gitUpdater,
++  python3Packages,
++  nix-update-script,
++  versionCheckHook,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "changedetection-io";
+-  version = "0.53.6";
+-  format = "setuptools";
++  version = "0.70.3";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+-    tag = version;
+-    hash = "sha256-j7Dw6PLGt955wfQNriRHGtsJzCd50xpHJK0fqVvzIY4=";
++    tag = finalAttrs.version;
++    hash = "sha256-Y+Fmhyj3jAisMNkp7p1baKt246v+T1Uw5JXfStNOQyQ=";
+   };
+ 
++  build-system = with python3Packages; [ setuptools ];
++
+   pythonRelaxDeps = true;
+ 
+-  propagatedBuildInputs =
+-    with python3.pkgs;
++  pythonRemoveDeps = [
++    # Optional, upstream skips it when missing; not packaged
++    "pyppeteerstealth"
++    # Listed in requirements.txt so users can run the test suite
++    "pytest"
++    "pytest-flask"
++    "pytest-mock"
++    "pytest-xdist"
++  ];
++
++  dependencies =
++    with python3Packages;
+     [
+       apprise
++      arrow
++      authlib
+       babel
+       beautifulsoup4
+       blinker
+@@ -33,11 +48,11 @@ python3.pkgs.buildPythonApplication rec {
+       elementpath
+       extruct
+       feedgen
++      feedparser
+       flask
+       flask-babel
+       flask-compress
+       flask-cors
+-      flask-expects-json
+       flask-login
+       flask-paginate
+       flask-restful
+@@ -46,32 +61,38 @@ python3.pkgs.buildPythonApplication rec {
+       gevent
+       greenlet
+       inscriptis
+-      janus
+       jinja2
+-      jinja2-time
+       jq
+       jsonpath-ng
+       jsonschema
+-      levenshtein
++      linkify-it-py
++      litellm
+       loguru
+       lxml
++      mcp-types
+       openapi-core
+       openpyxl
++      orjson
+       paho-mqtt
+       panzi-json-logic
++      # Not in requirements.txt, but the Playwright fetcher imports it
+       playwright
+       pluggy
+       price-parser
+       psutil
+       puremagic
++      pydantic
+       pyppeteer-ng
+-      # pyppeteerstealth
+       python-engineio
+       python-socketio
+       pytz
++      rank-bm25
++      rapidfuzz
+       referencing
++      regex
+       requests
+       requests-file
++      segno
+       selenium
+       timeago
+       tzdata
+@@ -82,22 +103,44 @@ python3.pkgs.buildPythonApplication rec {
+     ++ requests.optional-dependencies.socks
+     ++ openapi-core.optional-dependencies.flask;
+ 
+-  # tests can currently not be run in one pytest invocation and without docker
+-  doCheck = false;
++  nativeCheckInputs = [
++    versionCheckHook
++  ]
++  ++ (with python3Packages; [
++    pytest-flask
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++  ]);
++
++  # Upstream's unit test stage; the rest of the suite needs a live server
++  # per test file and network access.
++  enabledTestPaths = [
++    "changedetectionio/tests/unit"
++    "changedetectionio/tests/llm"
++  ];
++
++  # The autouse live_server fixture binds a socket for every test.
++  __darwinAllowLocalNetworking = true;
++
++  versionCheckProgramArg = "--version";
+ 
+-  pythonImportsCheck = [ "changedetectionio" ];
++  pythonImportsCheck = [
++    "changedetectionio"
++    "changedetectionio.flask_app"
++  ];
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Self-hosted free open source website change detection tracking, monitoring and notification service";
+     homepage = "https://github.com/dgtlmoon/changedetection.io";
+-    changelog = "https://github.com/dgtlmoon/changedetection.io/releases/tag/${src.tag}";
+-    license = lib.licenses.unfree;
++    changelog = "https://github.com/dgtlmoon/changedetection.io/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       mikaelfangel
+       thanegill
+     ];
+     mainProgram = "changedetection.io";
+   };
+-}
++})
