@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-fail2ban-exporter: init at 0.10.3, nixos/prometheus-exporters/fail2ban: init
-Date: Mon, 09 Mar 2026 15:28:56 +0000
-Message-ID: <494160.c4024610106@nixpkgs.nixlore.dev>
-In-Reply-To: <494160@nixpkgs.nixlore.dev>
-References: <494160@nixpkgs.nixlore.dev>
+Subject: Re: calibre: Path Traversal Vulnerability Enables Arbitrary File Write and Remote Code Execution
+Date: Mon, 09 Mar 2026 15:29:11 +0000
+Message-ID: <494339.c4024612293@nixpkgs.nixlore.dev>
+In-Reply-To: <494339@nixpkgs.nixlore.dev>
+References: <494339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494160#issuecomment-4024610106
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494339#issuecomment-4024612293
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I applied the suggested formatting changes :+1:
+Fixed by https://github.com/NixOS/nixpkgs/pull/496499
