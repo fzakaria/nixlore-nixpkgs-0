@@ -1,24 +1,60 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.{protoletariat,kicad-python}: fix build
-Date: Mon, 09 Mar 2026 00:50:42 +0000
-Message-ID: <498079.rc2902709697@nixpkgs.nixlore.dev>
-In-Reply-To: <498079.patch.fa311c3ba40d@nixpkgs.nixlore.dev>
-References: <498079@nixpkgs.nixlore.dev> <498079.patch.fa311c3ba40d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.amd-quark: init at 0.11.1
+Date: Mon, 09 Mar 2026 00:51:29 +0000
+Message-ID: <498069.c4020443700@nixpkgs.nixlore.dev>
+In-Reply-To: <498069@nixpkgs.nixlore.dev>
+References: <498069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498079#discussion_r2902709697
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498069#issuecomment-4020443700
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10721,6 +10721,8 @@ self: super: with self; {
->  
->    mypy-protobuf = callPackage ../development/python-modules/mypy-protobuf { };
->  
-> +  mypy-protobuf-36 = callPackage ../development/python-modules/mypy-protobuf-36 { };
+## `nixpkgs-review` result
 
-```suggestion
-  mypy-protobuf_3_6 = callPackage ../development/python-modules/mypy-protobuf_3_6 { };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498069`
+Commit: `4019a7b8e41650143f92824743e9e6b4352a89b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.amd-quark
+- python313Packages.amd-quark.dist
+- python314Packages.amd-quark
+- python314Packages.amd-quark.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.amd-quark
+- python313Packages.amd-quark.dist
+- python314Packages.amd-quark
+- python314Packages.amd-quark.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.amd-quark
+- python313Packages.amd-quark.dist
+- python314Packages.amd-quark
+- python314Packages.amd-quark.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.amd-quark
+- python313Packages.amd-quark.dist
+- python314Packages.amd-quark
+- python314Packages.amd-quark.dist
