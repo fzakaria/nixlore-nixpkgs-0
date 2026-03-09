@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.manga-reader: 0-unstable-2026-01-16 -> 0-unstable-2026-03-03
-Date: Mon, 09 Mar 2026 17:07:39 +0000
-Message-ID: <498131.c4025352565@nixpkgs.nixlore.dev>
-In-Reply-To: <498131@nixpkgs.nixlore.dev>
-References: <498131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bangr: 1.6.2 -> 1.6.4
+Date: Mon, 09 Mar 2026 17:08:20 +0000
+Message-ID: <498230.r3916927517@nixpkgs.nixlore.dev>
+In-Reply-To: <498230@nixpkgs.nixlore.dev>
+References: <498230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498131#issuecomment-4025352565
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498230#pullrequestreview-3916927517
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SchweGELBin wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: SchweGELBin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: SchweGELBin is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
