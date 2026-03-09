@@ -1,31 +1,47 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/container-config: disable boot.kexec
-Date: Mon, 09 Mar 2026 10:58:06 +0000
-Message-ID: <498188.patch.274799e69c6a@nixpkgs.nixlore.dev>
-In-Reply-To: <498188@nixpkgs.nixlore.dev>
-References: <498188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rio-tiler: add optional-dependencies
+Date: Mon, 09 Mar 2026 11:01:39 +0000
+Message-ID: <498189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498188/commits/274799e69c6a45200bdab1b6a473e7099584c17f
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498189
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Containers don't have their own kernel so including kexec doesn't make sense.
----
- nixos/modules/virtualisation/container-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+obstore merged https://github.com/NixOS/nixpkgs/pull/450944
 
-diff --git a/nixos/modules/virtualisation/container-config.nix b/nixos/modules/virtualisation/container-config.nix
-index 275ae2ec78ac..2351d3993ab2 100644
---- a/nixos/modules/virtualisation/container-config.nix
-+++ b/nixos/modules/virtualisation/container-config.nix
-@@ -16,6 +16,7 @@ with lib;
-     # containers don't have a kernel
-     boot.kernel.enable = false;
-     boot.modprobeConfig.enable = false;
-+    boot.kexec.enable = false;
- 
-     console.enable = mkDefault false;
- 
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498189
+base-commit: c1bdac6ef697975afd2b3b497293b8fb42e277f8
