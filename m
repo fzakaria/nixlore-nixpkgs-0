@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twemoji-color-font-src: init at 15.1.0
-Date: Sun, 08 Mar 2026 15:07:58 +0000
-Message-ID: <481749.merged.1772982478@nixpkgs.nixlore.dev>
-In-Reply-To: <481749@nixpkgs.nixlore.dev>
-References: <481749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-artifacts-credprovider: 1.4.1 -> 2.0.0
+Date: Mon, 09 Mar 2026 10:55:24 +0000
+Message-ID: <481625.c4022891002@nixpkgs.nixlore.dev>
+In-Reply-To: <481625@nixpkgs.nixlore.dev>
+References: <481625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481749
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481625#issuecomment-4022891002
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f47317b58e9aefb6ff4596af35a35000d5db3c3.
+@NixOS/nixpkgs-merge-bot merge
