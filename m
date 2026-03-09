@@ -1,48 +1,35 @@
-From: "an1nf" <an1nf@users.noreply.github.com>
+From: =?utf-8?q?=E1=BC=84=CF=80=CE=B5=CE=B9=CF=81=CE=BF=CE=BD?= <ainfanteh@unal.edu.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add a-peirogon to maintainer list
-Date: Mon, 09 Mar 2026 02:51:33 +0000
-Message-ID: <498104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add a-peirogon
+Date: Mon, 09 Mar 2026 02:51:34 +0000
+Message-ID: <498104.patch.0661cadc7f84@nixpkgs.nixlore.dev>
+In-Reply-To: <498104@nixpkgs.nixlore.dev>
+References: <498104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498104/commits/0661cadc7f848b9e81e683dc0519c13ef600c3ac
 X-GitHub-Login: an1nf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding myself to the maintainer list.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498104
-base-commit: 44ed92959f63dc7533649e42e9a6303e7833a2aa
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 583ade4b98f0..1bba169de103 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -341,6 +341,12 @@
+     githubId = 65275785;
+     name = "Alexander Kenji Berthold";
+   };
++  a-peirogon = {
++    email = "ainfanthe@gmail.com";
++    github = "a-peirogon";
++    githubId = 105471058;
++    name = "Andrés D'Infante";
++  };
+   A1ca7raz = {
+     email = "aya@wtm.moe";
+     github = "A1ca7raz";
