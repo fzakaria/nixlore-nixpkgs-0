@@ -1,43 +1,50 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lix-diff: 1.2.0 -> 1.4.1
-Date: Mon, 09 Mar 2026 15:11:38 +0000
-Message-ID: <498259.patch.3956b937558a@nixpkgs.nixlore.dev>
-In-Reply-To: <498259@nixpkgs.nixlore.dev>
-References: <498259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/team-list: lxc: reuse github-teams membership
+Date: Mon, 09 Mar 2026 15:12:34 +0000
+Message-ID: <498260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498259/commits/3956b937558a03b8bf5f397096e580aac2993e0f
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498260
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tgirlcloud/lix-diff/compare/v1.2.0...v1.4.1
----
- pkgs/by-name/li/lix-diff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This makes use of the already existing github-teams (which are automatically synced) to maintainers/github-teams.json to keep track of team membership.
 
-diff --git a/pkgs/by-name/li/lix-diff/package.nix b/pkgs/by-name/li/lix-diff/package.nix
-index 8653b5ef8264..215b952f39ac 100644
---- a/pkgs/by-name/li/lix-diff/package.nix
-+++ b/pkgs/by-name/li/lix-diff/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lix-diff";
--  version = "1.2.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "tgirlcloud";
-     repo = "lix-diff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ehASke8ZpvHkQI9bCV3/9i1QG67hjSIMoIMQDlbODxU=";
-+    hash = "sha256-aLmCS+Q6B/DU6DZ0U/FfCOovwZTSTAG5vrCGHZ1Xsrk=";
-   };
- 
--  cargoHash = "sha256-ghwCwIg0PDfUfiHnwiUy8kNjPEgVWk92zA5ZnlD8BO8=";
-+  cargoHash = "sha256-g50St9tX2IYaPmnjSE8AeSKqUF5Ou87Y5F0zVBK3Xxo=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Tracking Issue for such migrations: #456365
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498260
+base-commit: 70b7278e2c0acc26ad3360551bf9c15c5ccc0acd
