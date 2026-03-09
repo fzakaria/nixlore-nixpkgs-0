@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slepc4py: 3.24.2 -> 3.24.3
-Date: Mon, 09 Mar 2026 17:35:18 +0000
-Message-ID: <498229.c4025550870@nixpkgs.nixlore.dev>
-In-Reply-To: <498229@nixpkgs.nixlore.dev>
-References: <498229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnldorker: 4.1 -> 4.2
+Date: Mon, 09 Mar 2026 17:36:29 +0000
+Message-ID: <498078.r3917117211@nixpkgs.nixlore.dev>
+In-Reply-To: <498078@nixpkgs.nixlore.dev>
+References: <498078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498229#issuecomment-4025550870
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498078#pullrequestreview-3917117211
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qbisi wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: qbisi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: qbisi is a maintainer of all touched packages.
+Change looks good to me.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
