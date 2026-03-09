@@ -1,29 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
-Date: Mon, 09 Mar 2026 08:43:48 +0000
-Message-ID: <496822.c4022098342@nixpkgs.nixlore.dev>
-In-Reply-To: <496822@nixpkgs.nixlore.dev>
-References: <496822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mkdocs-embed-file-plugin: init at 2.1.5
+Date: Mon, 09 Mar 2026 08:44:34 +0000
+Message-ID: <496922.merged.1773045874@nixpkgs.nixlore.dev>
+In-Reply-To: <496922@nixpkgs.nixlore.dev>
+References: <496922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4022098342
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496922
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you distribute default numpy in NixOS, then the problem is that numpy nowadays assumes SSE4.2, while my machine only has SSE4a.
-
-BTW What happens if you run on your machine:
-
-```
-nix build --rebuild nixpkgs#python3.pkgs.numpy
-```
-
-? Do you get a different output?
-
-> build it according to the existing CPU features if a certain baseline is not met:
-> 
-> [numpy.org/devdocs//building/cpu_simd.html](https://numpy.org/devdocs//building/cpu_simd.html)
-
-I'm sorry I'd really like to help you but I'm not familiar with this subject at all to guess what mesonFlags would help you while not degrading anyone else's Numpy performance.
+Merged into master as 245f18ff75f533f8c9bf227c991a2a3c5714496e.
