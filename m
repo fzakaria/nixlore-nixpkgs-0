@@ -1,47 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3: propagate overrides of spliced pythons
-Date: Mon, 09 Mar 2026 14:52:57 +0000
-Message-ID: <498251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3: avoid a small `rec` near passthruFun
+Date: Mon, 09 Mar 2026 14:52:58 +0000
+Message-ID: <498251.patch.825a7f002c60@nixpkgs.nixlore.dev>
+In-Reply-To: <498251@nixpkgs.nixlore.dev>
+References: <498251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498251/commits/825a7f002c607ced057489ecd7fb1132b94c3c8b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498251
-base-commit: 56cb0489dabb0d4e8e729fd3b70af0808edd00ed
+ .../interpreters/python/cpython/default.nix        | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index c4325a4494f5..69209951c676 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -173,13 +173,19 @@ let
+           };
+         in
+         python;
++      pythonVersion = with sourceVersion; "${major}.${minor}";
++      libPrefix = "python${pythonVersion}${lib.optionalString (!enableGIL) "t"}";
+     in
+-    passthruFun rec {
+-      inherit self sourceVersion packageOverrides;
++    passthruFun {
++      inherit
++        self
++        sourceVersion
++        packageOverrides
++        libPrefix
++        pythonVersion
++        ;
+       implementation = "cpython";
+-      libPrefix = "python${pythonVersion}${lib.optionalString (!enableGIL) "t"}";
+       executable = libPrefix;
+-      pythonVersion = with sourceVersion; "${major}.${minor}";
+       sitePackages = "lib/${libPrefix}/site-packages";
+       inherit hasDistutilsCxxPatch pythonAttr;
+       inherit (splices)
