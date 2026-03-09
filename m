@@ -1,32 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pywerview: 0.7.5 -> 0.7.6
-Date: Mon, 09 Mar 2026 20:30:59 +0000
-Message-ID: <498141.c4026716406@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 20:32:01 +0000
+Message-ID: <498141.r3918049083@nixpkgs.nixlore.dev>
 In-Reply-To: <498141@nixpkgs.nixlore.dev>
 References: <498141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498141#issuecomment-4026716406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498141#pullrequestreview-3918049083
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 498141`
-Commit: `c8a93a05aac7c6c54cc7607820c6ef624bdbf71c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- netexec
-- netexec.dist
-- python313Packages.pywerview
-- python313Packages.pywerview.dist
-- python314Packages.pywerview
-- python314Packages.pywerview.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
