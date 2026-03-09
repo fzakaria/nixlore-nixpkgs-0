@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2026-02-13 -> 0-unstable-2026-03-06
-Date: Mon, 09 Mar 2026 03:30:31 +0000
-Message-ID: <498093.c4020866182@nixpkgs.nixlore.dev>
-In-Reply-To: <498093@nixpkgs.nixlore.dev>
-References: <498093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.datamodel-code-generator: update dependencies
+Date: Mon, 09 Mar 2026 03:30:45 +0000
+Message-ID: <498101.c4020866661@nixpkgs.nixlore.dev>
+In-Reply-To: <498101@nixpkgs.nixlore.dev>
+References: <498101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498093#issuecomment-4020866182
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498101#issuecomment-4020866661
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 498101`
+Commit: `2761911c49a579ecf2f3cc1c6fa30c34bf9d431d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- datamodel-code-generator (python313Packages.datamodel-code-generator)
+- datamodel-code-generator.dist (python313Packages.datamodel-code-generator.dist)
+- python313Packages.compliance-trestle
+- python313Packages.compliance-trestle.dist
+- python314Packages.compliance-trestle
+- python314Packages.compliance-trestle.dist
+- python314Packages.datamodel-code-generator
+- python314Packages.datamodel-code-generator.dist
