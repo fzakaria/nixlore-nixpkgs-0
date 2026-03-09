@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] candy-icons: 0-unstable-2026-02-13 -> 0-unstable-2026-03-06
-Date: Mon, 09 Mar 2026 01:40:34 +0000
-Message-ID: <498093.patch.ea03289a0d67@nixpkgs.nixlore.dev>
-In-Reply-To: <498093@nixpkgs.nixlore.dev>
-References: <498093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.ignite: unbreak
+Date: Mon, 09 Mar 2026 01:48:52 +0000
+Message-ID: <498094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498093/commits/ea03289a0d67ffc611c6c69af5becefffdef1876
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498094
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/candy-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Broken in a mass update.
 
-diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
-index f387e168ecef..6b35620f5558 100644
---- a/pkgs/by-name/ca/candy-icons/package.nix
-+++ b/pkgs/by-name/ca/candy-icons/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "candy-icons";
--  version = "0-unstable-2026-02-13";
-+  version = "0-unstable-2026-03-06";
- 
-   src = fetchFromGitHub {
-     owner = "EliverLara";
-     repo = "candy-icons";
--    rev = "b0a85a7414504191342b0c6d073c6f9233cb923a";
--    hash = "sha256-SzZMCNNTIctzFqx2qHwE4y4lioctpum39AyRrylurZA=";
-+    rev = "83512fbcadcb7e1015ebbe1729a1894946b021be";
-+    hash = "sha256-TzovzmfrUuaSrtpKCQxyXcih7cKSBhBtMpZLVwY/ScA=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498094
+base-commit: c05f674327549bc44314a8e181cbf1990a93bef5
