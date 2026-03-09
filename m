@@ -1,37 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "FazalAAli" <FazalAAli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] python3Packages.trio: disable tests that fail with openssl 4 (upstream is confused)
-Date: Thu, 10 Dec 2026 21:06:16 +0000
-Message-ID: <600497.patch.b20b9d4df40e@nixpkgs.nixlore.dev>
-In-Reply-To: <600497@nixpkgs.nixlore.dev>
-References: <600497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamcontroller: 1.5.0-beta.12 -> 1.5.0-beta.13
+Date: Mon, 09 Mar 2026 15:00:04 +0000
+Message-ID: <498256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/b20b9d4df40e0871b22441644a1c0a4334af621b
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498256
+X-GitHub-Login: FazalAAli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should NOT be merged as is; something here is fundamentally broken.
-i would prefer, however, to let upstream hash out the cause and adopt
-whatever fix they use. i do not know better than them. so, interim "fix"
-so i can get furthe rin testing.
----
- pkgs/development/python-modules/trio/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index b5f51f531026..6b5b4f260d74 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -93,6 +93,10 @@ buildPythonPackage (finalAttrs: {
-   disabledTestPaths = [
-     # linters
-     "src/trio/_tests/tools/test_gen_exports.py"
-+    # upstream hasn't figured out the cause yet
-+    # https://github.com/python-trio/trio/pull/3606
-+    # https://github.com/python-trio/trio/issues/3608
-+    "src/trio/_tests/test_dtls.py"
-   ];
- 
-   meta = {
+Update streamcontroller from 1.5.0-beta.12 to 1.5.0-beta.13.
+
+[Release notes](https://github.com/StreamController/StreamController/releases/tag/1.5.0-beta.13)
+
+### Notable changes
+
+**Features:**
+- New CLI options
+
+**Improvements:**
+- Scroll delay for lengthy labels
+- More distinct icon path usage
+
+**Bug fixes:**
+- Resolved crashes related to ComboRow functionality
+- Fixed missing translation in onboarding dialog
+- Fixed store status code checks
+- Fixed plugin loading when attribution files are missing
+- Fixed thread management on shutdown
+- Fixed image sizing in KeyGrid
+
+**Other:**
+- Added support for mk.2 deck devices via udev rules
+- Added label alignment properties
+
+## Things done
+
+- Built package locally with `nix-build -A streamcontroller`
+- No dependency changes (requirements.txt is identical between releases)
+
+cc: @sifmelcara
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498256
+base-commit: 32fe9748a4d59ef7bfe3375604be4c74bcbfd835
