@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] moonlight: 1.3.39 -> 2026.2.1
-Date: Mon, 09 Mar 2026 13:45:16 +0000
-Message-ID: <498234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlight: 1.3.39 -> 2026.2.1
+Date: Mon, 09 Mar 2026 13:45:17 +0000
+Message-ID: <498234.patch.b9bc808858a6@nixpkgs.nixlore.dev>
+In-Reply-To: <498234@nixpkgs.nixlore.dev>
+References: <498234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498234/commits/b9bc808858a64f1b98441ee8bc4baf575c2da8f2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #489470.
+Diff: https://github.com/moonlight-mod/moonlight/compare/v1.3.39...v2026.2.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://raw.githubusercontent.com/moonlight-mod/moonlight/refs/tags/v2026.2.1/CHANGELOG.md
+(cherry picked from commit 0088bc55d3839cc3288e195952c49e98bbf467e8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498234
-base-commit: 902462bffb32f091e225a88e9148ad5b375d5eef
+ pkgs/by-name/mo/moonlight/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
+index 52d9ba4da6d2..4cfc622e53a3 100644
+--- a/pkgs/by-name/mo/moonlight/package.nix
++++ b/pkgs/by-name/mo/moonlight/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "moonlight";
+-  version = "1.3.39";
++  version = "2026.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "moonlight-mod";
+     repo = "moonlight";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-85W5OrP9Ju4ZJRUEZLpBreKxgUrHgxxZEv7KzcpqNDo=";
++    hash = "sha256-BpTN9AdQEDD2XnEUsUxgkoq+EPGhtnYgJhLKF4GVZoc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 3;
+-    hash = "sha256-+wGup5wJIqTzkr4mTo/CxofffQmUz3JD2s/s/oY0viM=";
++    hash = "sha256-b3d8VcfQjCkcJThebXJ2yvKZfU8u4QnpZgNyqP6XIu0=";
+   };
+ 
+   env = {
