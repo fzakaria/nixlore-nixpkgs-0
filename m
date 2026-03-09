@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] longcat: 0.0.12 -> 0.0.13
-Date: Mon, 09 Mar 2026 10:48:18 +0000
-Message-ID: <498185.patch.de3f817c5140@nixpkgs.nixlore.dev>
-In-Reply-To: <498185@nixpkgs.nixlore.dev>
-References: <498185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/github-script/merge: Add documentation links to GitHub script bot comments
+Date: Mon, 09 Mar 2026 10:51:43 +0000
+Message-ID: <498186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498185/commits/de3f817c51403678c5c38c7f2a30777a60ec2631
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498186
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/longcat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The comment the merge bot comments, upon failure of automatic merging does not match the documentation here https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#merge-bot-constraints.
+Most importantly, a link / explanation to what a nixpkgs committer is, is missing. As well as a link to who r-ryantm is. Both can be confusion to newcomers.
 
-diff --git a/pkgs/by-name/lo/longcat/package.nix b/pkgs/by-name/lo/longcat/package.nix
-index afcb5d2a06e5..68b0cf191656 100644
---- a/pkgs/by-name/lo/longcat/package.nix
-+++ b/pkgs/by-name/lo/longcat/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "0.0.12";
-+  version = "0.0.13";
- in
- buildGoModule {
-   pname = "longcat";
-@@ -16,7 +16,7 @@ buildGoModule {
-     owner = "mattn";
-     repo = "longcat";
-     tag = "v${version}";
--    hash = "sha256-MiUkI7qCN/rDJUkBCyET19CH4iYnl1HwKjRZD2dCTVM=";
-+    hash = "sha256-QKtK7v2+Q5/jZrH1m6u9mwgwMQoaLv3pIRc+hYQn4k0=";
-   };
- 
-   vendorHash = "sha256-ka58YOoyBKLX8Z9ak2+rERXsY3rPUaOanfIFErCJCdE=";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498186
+base-commit: c1bdac6ef697975afd2b3b497293b8fb42e277f8
