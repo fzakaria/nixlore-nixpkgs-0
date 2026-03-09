@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] moonlight: 1.3.37 -> 1.3.38
-Date: Mon, 09 Mar 2026 13:21:21 +0000
-Message-ID: <498225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlight: 1.3.37 -> 1.3.38
+Date: Mon, 09 Mar 2026 13:21:22 +0000
+Message-ID: <498225.patch.072d1bc7c211@nixpkgs.nixlore.dev>
+In-Reply-To: <498225@nixpkgs.nixlore.dev>
+References: <498225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498225/commits/072d1bc7c2116759d7c4348c91cd1b70a8aa34cc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483333.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8745f0147e6d6a288c5ab41137ffb4b1e9b70469)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498225
-base-commit: 38d9a8eb308da180aa710bdcb29d31d3ca00980e
+ pkgs/by-name/mo/moonlight/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
+index ede2467705d7..0fb06be38266 100644
+--- a/pkgs/by-name/mo/moonlight/package.nix
++++ b/pkgs/by-name/mo/moonlight/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "moonlight";
+-  version = "1.3.37";
++  version = "1.3.38";
+ 
+   src = fetchFromGitHub {
+     owner = "moonlight-mod";
+     repo = "moonlight";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4cz1icY7i8RFdh/HhG/y6UzR/zkhsp4+G2dplm4g+wo=";
++    hash = "sha256-xp3CdKoQnnbv+UNfjQskifLn7w+LINCIBaUdSZfTCK4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 3;
+-    hash = "sha256-sU0EBSNwpjqyBsvyJim8Qz90dht7xc6f52HaY0sBPds=";
++    hash = "sha256-yXd9EF20aQr1YUqRyc3QeEVwsMLaT6Xhh/izT/JCVa0=";
+   };
+ 
+   env = {
