@@ -1,17 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebrowser: 2.57.1 -> 2.61.2 [CVE]
-Date: Mon, 09 Mar 2026 10:40:11 +0000
-Message-ID: <497903.c4022807303@nixpkgs.nixlore.dev>
-In-Reply-To: <497903@nixpkgs.nixlore.dev>
-References: <497903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle_9: 9.3.1 -> 9.4.0
+Date: Mon, 09 Mar 2026 10:43:46 +0000
+Message-ID: <497703.merged.1773053026@nixpkgs.nixlore.dev>
+In-Reply-To: <497703@nixpkgs.nixlore.dev>
+References: <497703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497903#issuecomment-4022807303
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497703
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, *approved by a committer* means, as [the documentation](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#approving-merge-bot-changes) says, by one of those people https://github.com/orgs/NixOS/teams/nixpkgs-committers
-
-Thought just committing to nixpkgs was enough. Don't know why in the bot's comment it isn't linked to the documentation though.
+Merged into master as 6b8a963908ffdc087d73f1c890c6792577412b1c.
