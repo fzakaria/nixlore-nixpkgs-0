@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] troubadix: 26.2.2 -> 26.3.0
-Date: Mon, 09 Mar 2026 17:40:35 +0000
-Message-ID: <498138.r3917141470@nixpkgs.nixlore.dev>
-In-Reply-To: <498138@nixpkgs.nixlore.dev>
-References: <498138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slepc4py: 3.24.2 -> 3.24.3
+Date: Mon, 09 Mar 2026 17:41:56 +0000
+Message-ID: <498229.merged.1773078116@nixpkgs.nixlore.dev>
+In-Reply-To: <498229@nixpkgs.nixlore.dev>
+References: <498229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498138#pullrequestreview-3917141470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change looks good to me.
+Merged into master as 53475a339d5c69514bd1339dde2b5c291cd80e10.
