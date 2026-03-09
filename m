@@ -1,59 +1,131 @@
-From: "everettjf" <everettjf@users.noreply.github.com>
+From: "Everett" <everettjf@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microclaw: init at 0.9.0
-Date: Mon, 09 Mar 2026 07:00:10 +0000
-Message-ID: <498144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microclaw: init at 0.9.0
+Date: Mon, 09 Mar 2026 07:00:11 +0000
+Message-ID: <498144.patch.e3a731018e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <498144@nixpkgs.nixlore.dev>
+References: <498144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498144/commits/e3a731018e9f31dd4d16c88f892fb8ffca691ddc
 X-GitHub-Login: everettjf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [MicroClaw](https://github.com/microclaw/microclaw), a self-hosted Rust chat agent that runs on Telegram, Discord, Slack, Feishu/Lark, Matrix and its own built-in web UI. It supports tool execution, scheduled tasks and persistent memory.
-
-- Release: https://github.com/microclaw/microclaw/releases/tag/v0.9.0
-- The package builds only the `microclaw` server binary (`cargoBuildFlags = [ "--package" "microclaw" ]`). The GPUI desktop crates are vendored by `cargoHash` but not compiled.
-- The embedded web UI is built offline with `fetchNpmDeps`.
-- The Rust test suite runs in the sandbox. One test that needs DNS is skipped.
-- `versionCheckHook` checks `microclaw --version`, and `nix-update-script` is set as `passthru.updateScript`.
-
-## AI disclosure
-
-Per the automation/AI policy: the package expression, the helper script I use to refresh this branch, this PR description and my comments were drafted with Claude Code (models: Claude Fable 5.1 and Claude Opus 5.5). The commit carries the matching `Assisted-by:` trailers. I am the upstream author of MicroClaw. I reviewed `package.nix` and the maintainer-list entry myself, built and tested the package as checked below, and I'm happy to answer questions about any part of it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Release: https://github.com/microclaw/microclaw/releases/tag/v0.9.0
+Assisted-by: Claude Code:claude-fable-5-1
+Assisted-by: Claude Code:claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498144
-base-commit: 7d940f867f5df5b8363bde280245a801ba6fde4e
+ maintainers/maintainer-list.nix       |  5 ++
+ pkgs/by-name/mi/microclaw/package.nix | 86 +++++++++++++++++++++++++++
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/mi/microclaw/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 561a615830e3..40ffd85878d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8981,6 +8981,11 @@
+     githubId = 2512008;
+     name = "Even Brenden";
+   };
++  everettjf = {
++    github = "everettjf";
++    githubId = 1665109;
++    name = "Everett Jia";
++  };
+   evey = {
+     email = "nix@lubdub.nl";
+     github = "lub-dub";
+diff --git a/pkgs/by-name/mi/microclaw/package.nix b/pkgs/by-name/mi/microclaw/package.nix
+new file mode 100644
+index 000000000000..7f2485e96921
+--- /dev/null
++++ b/pkgs/by-name/mi/microclaw/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  npmHooks,
++  nodejs,
++  pkg-config,
++  openssl,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "microclaw";
++  version = "0.9.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "microclaw";
++    repo = "microclaw";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-hFk9J7dtReUD9e/ZDgMLOzCPLZFdIoZXHRH/JPEtsN8=";
++  };
++
++  # The workspace lockfile pins Git revisions of GPUI/Zed crates used by the
++  # optional desktop app. fetchCargoVendor vendors them behind this one hash.
++  cargoHash = "sha256-IA4/7pE4bJed4SnNcG4mli1CgaSOa03+8yINa9ffwWo=";
++
++  # Only the server binary is packaged; skip the GPUI desktop crates.
++  cargoBuildFlags = [
++    "--package"
++    "microclaw"
++  ];
++
++  npmDeps = fetchNpmDeps {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
++    src = "${finalAttrs.src}/web";
++    hash = "sha256-4FxmBQnr9YlU/zjE3U1bBYwMtNdB/0ElEqGUoNCSt8k=";
++  };
++  npmRoot = "web";
++
++  nativeBuildInputs = [
++    pkg-config
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++
++  # rusqlite and sqlite-vec compile their bundled SQLite; only OpenSSL is linked.
++  buildInputs = [ openssl ];
++
++  buildFeatures = lib.optionals stdenv.hostPlatform.isLinux [
++    "journald"
++    "sqlite-vec"
++  ];
++
++  # build.rs embeds web/dist into the binary. Build the bundle from the
++  # offline npm cache first and stop build.rs from running npm on its own.
++  preBuild = ''
++    npm --prefix web run build
++  '';
++  env.MICROCLAW_SKIP_WEB_BUILD = "1";
++
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++  checkFlags = [
++    # Resolves api.openai.com through DNS; the build sandbox has no network.
++    "--skip=media_client_accepts_public_https"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Multi-channel agent runtime for Telegram, Discord, Slack, Feishu, and Web";
++    homepage = "https://github.com/microclaw/microclaw";
++    changelog = "https://github.com/microclaw/microclaw/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    mainProgram = "microclaw";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = with lib.maintainers; [ everettjf ];
++  };
++})
