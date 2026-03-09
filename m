@@ -1,15 +1,18 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xandikos:_optionally_depend_on_python-systemd_t?= =?utf-8?q?o_support_socket_activ=E2=80=A6?=
-Date: Mon, 23 Feb 2026 23:02:10 +0000
-Message-ID: <429187.c3947825212@nixpkgs.nixlore.dev>
-In-Reply-To: <429187@nixpkgs.nixlore.dev>
-References: <429187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libpcap: enable dbus, rdma, bluetooth features
+Date: Mon, 09 Mar 2026 18:01:17 +0000
+Message-ID: <429225.c4025722792@nixpkgs.nixlore.dev>
+In-Reply-To: <429225@nixpkgs.nixlore.dev>
+References: <429225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429187#issuecomment-3947825212
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429225#issuecomment-4025722792
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There already exists an ancient PR of mine that changes `services.xandikos` to socket activation: <https://github.com/NixOS/nixpkgs/pull/253634>
+splitting this into distinct PRs to make it more manageable; see:
+- <https://github.com/NixOS/nixpkgs/pull/498294>
+- <https://github.com/NixOS/nixpkgs/pull/498298>
+- dbus: may revisit later
