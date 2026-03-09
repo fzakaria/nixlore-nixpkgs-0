@@ -2,14 +2,14 @@ From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pymupdf4llm: 0.0.27 -> 0.2.7
 Date: Mon, 09 Mar 2026 06:12:04 +0000
-Message-ID: <476597.c4021394384@nixpkgs.nixlore.dev>
+Message-ID: <476597.closed.1773036724@nixpkgs.nixlore.dev>
 In-Reply-To: <476597@nixpkgs.nixlore.dev>
 References: <476597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476597#issuecomment-4021394384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476597
 X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated by #482364 to more latest.
+Closed without merging.
