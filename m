@@ -1,80 +1,34 @@
 From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linphonePackages.mkLinphoneDerivation: improve source fetching
-Date: Mon, 09 Mar 2026 10:34:29 +0000
-Message-ID: <498183.patch.9392f7504b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linphonePackages.linphone-sdk: 5.4.48 -> 5.4.85
+Date: Mon, 09 Mar 2026 10:34:30 +0000
+Message-ID: <498183.patch.8c6792a5ba59@nixpkgs.nixlore.dev>
 In-Reply-To: <498183@nixpkgs.nixlore.dev>
 References: <498183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498183/commits/9392f7504b37478afed288e94813c6c713c0b96c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498183/commits/8c6792a5ba59c9410550a0d3ebe38180fb8b999e
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6165f0a591cca68ff6b80a9d03114bace70c71fb)
+(cherry picked from commit 9b6c4f47d0f7e24e6b69be6d3bc5abf4095c9a49)
 ---
- .../mk-linphone-derivation/default.nix        | 39 ++++++++++++++-----
- 1 file changed, 29 insertions(+), 10 deletions(-)
+ .../networking/instant-messengers/linphone/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
-index 8382fef530ac..81b8e9e05279 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
-@@ -1,11 +1,38 @@
- {
-   stdenv,
--  fetchFromGitLab,
-+  fetchFromGitHub,
-   lib,
-   cmake,
-   linphoneSdkVersion,
-   linphoneSdkHash,
- }:
-+let
-+  # linphone-sdk is hosted on BC's Gitlab instance, however since it imposes
-+  # a heavy rate limit / throttling when attempting to fetch submodules, we use their
-+  # GitHub mirror instead.
-+  src = fetchFromGitHub {
-+    owner = "BelledonneCommunications";
-+    repo = "linphone-sdk";
-+    tag = linphoneSdkVersion;
-+    hash = linphoneSdkHash;
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd $out
-+      git remote add origin https://github.com/BelledonneCommunications/linphone-sdk.git
-+      git reset --hard HEAD
-+      # `external` submodules are hardcoded to resolve to BC's Gitlab instance,
-+      # however, since we manually package all required external modules anyway,
-+      # we do not need to also fetch them here.
-+      #
-+      # We also use `--jobs 1` to avoid hitting BC's rate limit for the handful of
-+      # hardcoded submodules that we _do_ need.
-+      for submodule in $(git config --file .gitmodules --get-regexp path | awk '{print $2}' | grep -v '^external/.*$'); do
-+        git submodule update --init --recursive --jobs 1 "$submodule"
-+      done
-+      find "$out" -name .git -type d -print0 | xargs -0 rm -rf
-+    '';
-+  };
-+in
- lib.extendMkDerivation {
-   constructDrv = stdenv.mkDerivation;
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+index 6b6eb8ff58f3..814437cdac2a 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+@@ -8,8 +8,8 @@ makeScopeWithSplicing' {
+   extra = self: {
+     mkLinphoneDerivation = self.mk-linphone-derivation;
  
-@@ -25,15 +52,7 @@ lib.extendMkDerivation {
-     {
-       version = linphoneSdkVersion;
- 
--      src = fetchFromGitLab {
--        domain = "gitlab.linphone.org";
--        owner = "public";
--        group = "BC";
--        repo = "linphone-sdk";
--        tag = linphoneSdkVersion;
--        hash = linphoneSdkHash;
--        fetchSubmodules = true;
--      };
-+      inherit src;
- 
-       nativeBuildInputs = [
-         cmake
+-    linphoneSdkVersion = "5.4.48";
+-    linphoneSdkHash = "sha256-sOkq73YWbhpKJOk1dVc4tkg2+RuGyRK8/t4ckMIVVG8=";
++    linphoneSdkVersion = "5.4.85";
++    linphoneSdkHash = "sha256-mdJDCuCaZlcQ92P6oMgH/8iWgm8hGz8gTVUilC+yaSU=";
+   };
+   f =
+     self:
