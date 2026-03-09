@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fairywren: 0-unstable-2026-02-26 -> 0-unstable-2026-03-08
-Date: Mon, 09 Mar 2026 03:41:55 +0000
-Message-ID: <498110.patch.6cd266ac3ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <498110@nixpkgs.nixlore.dev>
-References: <498110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] air-sdk: init at 51.3.1.2; apm: init at 2.2.0
+Date: Mon, 09 Mar 2026 03:42:05 +0000
+Message-ID: <498098.c4020894064@nixpkgs.nixlore.dev>
+In-Reply-To: <498098@nixpkgs.nixlore.dev>
+References: <498098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498110/commits/6cd266ac3ec39c68d4dd78c3b35c4f2440d3d1c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498098#issuecomment-4020894064
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fairywren/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fairywren/package.nix b/pkgs/by-name/fa/fairywren/package.nix
-index 4cdb65125686..784e24f91d0c 100644
---- a/pkgs/by-name/fa/fairywren/package.nix
-+++ b/pkgs/by-name/fa/fairywren/package.nix
-@@ -22,13 +22,13 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
-   stdenvNoCC.mkDerivation
-   {
-     inherit pname;
--    version = "0-unstable-2026-02-26";
-+    version = "0-unstable-2026-03-08";
- 
-     src = fetchFromGitLab {
-       owner = "aiyahm";
-       repo = "FairyWren-Icons";
--      rev = "fcffa4ea729bd046836d7b5430d112663eee36f5";
--      hash = "sha256-3hAd0Z4f9Gbo+dFv3Ci3j3RRAwVdNobFlD0WtD+Z8gw=";
-+      rev = "07bcdd4e83c4d46a698a4af60b9b8acc422af39f";
-+      hash = "sha256-Gzr3AiVD+IFnJa3X3wp8CAFl6SL/gD3dCrFGMDHDMos=";
-     };
- 
-     propagatedBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498098`
+Commit: [`4d5318b96912479b7a0ae8f23cd1afa09c5a0613`](https://github.com/NixOS/nixpkgs/commit/4d5318b96912479b7a0ae8f23cd1afa09c5a0613) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d5318b96912479b7a0ae8f23cd1afa09c5a0613..pull/498098/head))
+Merge: [`40fcf4c614d6314164726f59a0dfd97a00432adc`](https://github.com/NixOS/nixpkgs/commit/40fcf4c614d6314164726f59a0dfd97a00432adc)
+
+Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/22837270317
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- air-sdk
+- apm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- air-sdk
+- apm
