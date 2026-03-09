@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.triton: add patch to support ROCm gfx906 target
-Date: Mon, 09 Mar 2026 19:56:05 +0000
-Message-ID: <497412.closed.1773086165@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 19:56:07 +0000
+Message-ID: <497412.reopened.1773086167@nixpkgs.nixlore.dev>
 In-Reply-To: <497412@nixpkgs.nixlore.dev>
 References: <497412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
