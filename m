@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.{protoletariat,kicad-python}: fix build
-Date: Mon, 09 Mar 2026 15:04:35 +0000
-Message-ID: <498079.rc2906032597@nixpkgs.nixlore.dev>
-In-Reply-To: <498079.rc2906020551@nixpkgs.nixlore.dev>
-References: <498079@nixpkgs.nixlore.dev> <498079.rc2906020551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo: 14.0.2 -> 14.0.3, forgejo-lts: 11.0.10 -> 11.0.11
+Date: Mon, 09 Mar 2026 15:04:44 +0000
+Message-ID: <498221.merged.1773068684@nixpkgs.nixlore.dev>
+In-Reply-To: <498221@nixpkgs.nixlore.dev>
+References: <498221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498079#discussion_r2906032597
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498221
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kicad-python/default.nix b/pkgs/development/python-modules/kicad-python/default.nix
-> @@ -34,13 +34,13 @@ buildPythonPackage (finalAttrs: {
->    dependencies = [
->      protobuf
->      pynng
-> -    mypy-protobuf
-> +    mypy-protobuf_3_6
-
-According to https://gitlab.com/kicad/code/kicad-python/-/blob/0.5.0/pyproject.toml?ref_type=tags the package isn't needed at runtime though, so you can simply remove it from `dependencies`.
+Merged into release-25.11 as 44bae273f9f82d480273bab26f5c50de3724f52f.
