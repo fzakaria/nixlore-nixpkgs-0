@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freetube: Unable to read file: NotAllowedError: Failed to execute 'getFile' on 'FileSystemFileHandle': The request is not allowed by the user agent or the platform in the current context
-Date: Mon, 09 Mar 2026 11:02:20 +0000
-Message-ID: <491390.closed.1773054140@nixpkgs.nixlore.dev>
-In-Reply-To: <491390@nixpkgs.nixlore.dev>
-References: <491390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-02-03 -> 0-unstable-2026-03-04
+Date: Mon, 09 Mar 2026 11:29:49 +0000
+Message-ID: <491333.r3914749550@nixpkgs.nixlore.dev>
+In-Reply-To: <491333@nixpkgs.nixlore.dev>
+References: <491333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491390
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491333#pullrequestreview-3914749550
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
