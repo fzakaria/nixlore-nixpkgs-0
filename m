@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-gui: 4.14.2 -> 4.15.0
-Date: Mon, 09 Mar 2026 19:14:09 +0000
-Message-ID: <498219.r3917641703@nixpkgs.nixlore.dev>
-In-Reply-To: <498219@nixpkgs.nixlore.dev>
-References: <498219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharkey: 2025.4.4 -> 2025.4.6
+Date: Mon, 09 Mar 2026 19:19:32 +0000
+Message-ID: <498066.c4026155970@nixpkgs.nixlore.dev>
+In-Reply-To: <498066@nixpkgs.nixlore.dev>
+References: <498066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498219#pullrequestreview-3917641703
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498066#issuecomment-4026155970
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+@mweinelt thanks, was just about to look at this but you were faster ^^
