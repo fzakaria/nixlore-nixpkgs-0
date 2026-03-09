@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.requests-hardened: init at 1.2.0
-Date: Mon, 09 Mar 2026 21:42:27 +0000
-Message-ID: <497929.merged.1773092547@nixpkgs.nixlore.dev>
-In-Reply-To: <497929@nixpkgs.nixlore.dev>
-References: <497929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.{pymupdf,pymupdf4llm}, browsr: fix build
+Date: Mon, 09 Mar 2026 21:58:23 +0000
+Message-ID: <497987.merged.1773093503@nixpkgs.nixlore.dev>
+In-Reply-To: <497987@nixpkgs.nixlore.dev>
+References: <497987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497987
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 12dfcb00466aa27cb88fb53a5f96af36aa4e6932.
+Merged into master as 743644663cab232c634de034f1a9f015a905ab67.
