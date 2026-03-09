@@ -1,16 +1,15 @@
-From: "wenjinnn" <wenjinnn@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server: 1.56.0 -> 1.57.0
-Date: Mon, 09 Mar 2026 13:47:57 +0000
-Message-ID: <496183.c4023920313@nixpkgs.nixlore.dev>
-In-Reply-To: <496183@nixpkgs.nixlore.dev>
-References: <496183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readeck: 0.21.5 -> 0.22.2
+Date: Mon, 09 Mar 2026 13:48:21 +0000
+Message-ID: <496524.c4023923200@nixpkgs.nixlore.dev>
+In-Reply-To: <496524@nixpkgs.nixlore.dev>
+References: <496524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496183#issuecomment-4023920313
-X-GitHub-Login: wenjinnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496524#issuecomment-4023923200
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested.
-@NixOS/nixpkgs-merge-bot merge
+You're fast too! Thanks! Will try to test it today.
