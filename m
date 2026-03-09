@@ -1,31 +1,39 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] kssd: hardcode finalAttrs.pname
-Date: Mon, 09 Mar 2026 01:51:42 +0000
-Message-ID: <498095.patch.fe8a28c3a13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libfontenc: hardcode finalAttrs.pname
+Date: Mon, 09 Mar 2026 01:51:43 +0000
+Message-ID: <498095.patch.9addf8290c92@nixpkgs.nixlore.dev>
 In-Reply-To: <498095@nixpkgs.nixlore.dev>
 References: <498095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/fe8a28c3a13efdb2bcc2081e7aadc78fda6692fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/9addf8290c92b300fee23a82677523bab87b006d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ks/kssd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libfontenc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ks/kssd/package.nix b/pkgs/by-name/ks/kssd/package.nix
-index 158a5dbace64..662e7738402a 100644
---- a/pkgs/by-name/ks/kssd/package.nix
-+++ b/pkgs/by-name/ks/kssd/package.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+diff --git a/pkgs/by-name/li/libfontenc/package.nix b/pkgs/by-name/li/libfontenc/package.nix
+index 3e3409ced6ae..cc5af18097cc 100644
+--- a/pkgs/by-name/li/libfontenc/package.nix
++++ b/pkgs/by-name/li/libfontenc/package.nix
+@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   passthru.tests = {
--    simple = runCommand "${finalAttrs.pname}-test" { } ''
-+    simple = runCommand "kssd-test" { } ''
-       mkdir $out
-       ${lib.getExe kssd} dist -L ${kssd.src}/shuf_file/L3K10.shuf -r ${kssd.src}/test_fna/seqs1 -o $out/reference
-       ${lib.getExe kssd} dist -L ${kssd.src}/shuf_file/L3K10.shuf -o $out/query ${kssd.src}/test_fna/seqs2
+   passthru = {
+-    updateScript = writeScript "update-${finalAttrs.pname}" ''
++    updateScript = writeScript "update-libfontenc" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p common-updater-scripts
+-      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++      version="$(list-directory-versions --pname libfontenc \
+         --url https://xorg.freedesktop.org/releases/individual/lib/ \
+         | sort -V | tail -n1)"
+-      update-source-version ${finalAttrs.pname} "$version"
++      update-source-version libfontenc "$version"
+     '';
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
