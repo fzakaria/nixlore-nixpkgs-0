@@ -1,27 +1,17 @@
-From: "samemrecebi" <samemrecebi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bws: 1.0.0 -> 2.0.0
-Date: Mon, 09 Mar 2026 17:00:34 +0000
-Message-ID: <488151.c4025291679@nixpkgs.nixlore.dev>
-In-Reply-To: <488151@nixpkgs.nixlore.dev>
-References: <488151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnum4: 1.4.20 -> 1.4.21
+Date: Mon, 09 Mar 2026 21:29:57 +0000
+Message-ID: <488262.c4027042302@nixpkgs.nixlore.dev>
+In-Reply-To: <488262@nixpkgs.nixlore.dev>
+References: <488262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488151#issuecomment-4025291679
-X-GitHub-Login: samemrecebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488262#issuecomment-4027042302
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488151`
-Commit: `ce93383d2f65804b5fa027cde81e6baaf9408c7f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bws
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6532
