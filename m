@@ -1,16 +1,18 @@
-From: "MayurSaxena" <MayurSaxena@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrobblex: init at 1.5.1
+Subject: [PATCH 0/2] forgejo: 14.0.2 -> 14.0.3, forgejo-lts: 11.0.10 -> 11.0.11
 Date: Mon, 09 Mar 2026 10:25:29 +0000
-Message-ID: <498179@nixpkgs.nixlore.dev>
+Message-ID: <498180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498179
-X-GitHub-Login: MayurSaxena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498180
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [scrobblex](https://github.com/ryck/scrobblex) — a self-hosted Node.js application that listens for Plex (or Tautulli) webhooks and scrobbles watched media to Trakt. Also supports pushing Plex ratings back to Trakt.
+Security updates:
+https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/14.0.3.md
+https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/11.0.11.md
 
 ## Things done
 
@@ -18,9 +20,9 @@ Adds [scrobblex](https://github.com/ryck/scrobblex) — a self-hosted Node.js ap
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -30,7 +32,7 @@ Adds [scrobblex](https://github.com/ryck/scrobblex) — a self-hosted Node.js ap
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -44,5 +46,5 @@ Adds [scrobblex](https://github.com/ryck/scrobblex) — a self-hosted Node.js ap
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498179
-base-commit: 35c32770044671c5a3c7690ee220f1908e427be5
+GitHub: https://github.com/NixOS/nixpkgs/pull/498180
+base-commit: 9867d243d79866fc15f942f17c6efbbcf5886e17
