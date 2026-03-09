@@ -1,26 +1,23 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] android-studio: Refactor files to handle new API
-Date: Mon, 09 Mar 2026 17:14:48 +0000
-Message-ID: <497513.rc2906839827@nixpkgs.nixlore.dev>
-In-Reply-To: <497513.rc2899959186@nixpkgs.nixlore.dev>
-References: <497513@nixpkgs.nixlore.dev> <497513.rc2899959186@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 17:15:16 +0000
+Message-ID: <497513.rc2906842640@nixpkgs.nixlore.dev>
+In-Reply-To: <497513.patch.f31788b40bd4@nixpkgs.nixlore.dev>
+References: <497513@nixpkgs.nixlore.dev> <497513.patch.f31788b40bd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497513#discussion_r2906839827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497513#discussion_r2906842640
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-> @@ -16,16 +16,19 @@ let
->        inherit tiling_wm;
->      };
->    stableVersion = {
-> -    version = "2025.2.3.9"; # "Android Studio Otter 3 Feature Drop | 2025.2.3"
-> -    sha256Hash = "sha256-mG6myss22nI/LIVQzM19jNPouLe7JEbTqL85u6+Rq8E=";
-> +    version = "2025.3.2.6"; # "Android Studio Panda 2 | 2025.3.2"
-> +    sha256Hash = "sha256-MpQtjNdogZLPPNB78oL7EgA1ub2bVubxPFVA5tOYB+k=";
-> +    url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2025.3.2.6/android-studio-panda2-linux.tar.gz";
+> diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+> @@ -88,7 +89,7 @@ let
+>      inherit version;
+>  
+>      src = fetchurl {
+> -      url = "https://dl.google.com/dl/android/studio/ide-zips/${version}/${filename}";
+> +      url = url;
 
-Cool. Yeah, I'm fine with this.
+`inherit url`
