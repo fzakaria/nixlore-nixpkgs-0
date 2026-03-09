@@ -1,8 +1,8 @@
 From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/radicle: cannot interact with running radicle-node service
-Date: Mon, 09 Mar 2026 19:38:33 +0000
-Message-ID: <498293.closed.1773085113@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 19:39:53 +0000
+Message-ID: <498293.reopened.1773085193@nixpkgs.nixlore.dev>
 In-Reply-To: <498293@nixpkgs.nixlore.dev>
 References: <498293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
