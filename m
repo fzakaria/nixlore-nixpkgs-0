@@ -1,15 +1,27 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ngrok:_Update_download_refs_for_ngrok,_no_longe?= =?utf-8?q?r_use_equinox.io_and_i=E2=80=A6?=
-Date: Mon, 09 Mar 2026 19:22:50 +0000
-Message-ID: <486782.r3917671105@nixpkgs.nixlore.dev>
-In-Reply-To: <486782@nixpkgs.nixlore.dev>
-References: <486782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polysh: init at 1.0.4
+Date: Mon, 09 Mar 2026 22:47:55 +0000
+Message-ID: <486570.rc2908334316@nixpkgs.nixlore.dev>
+In-Reply-To: <486570.patch.495330d3dec4@nixpkgs.nixlore.dev>
+References: <486570@nixpkgs.nixlore.dev> <486570.patch.495330d3dec4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486782#pullrequestreview-3917671105
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486570#discussion_r2908334316
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! The update script works locally as well :+1: The new bin URLs are just not used.
+> diff --git a/pkgs/by-name/po/polysh/package.nix b/pkgs/by-name/po/polysh/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  lib,
+> +  python311Packages,
+> +  fetchFromGitHub,
+> +}:
+> +python311Packages.buildPythonApplication {
+
+```suggestion
+python3Packages.buildPythonApplication {
+```
+If it really requires python 3.11, we cannot accept it again, sorry.
