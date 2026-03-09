@@ -1,28 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] open-webui: 0.8.8-> 0.8.9
-Date: Mon, 09 Mar 2026 03:30:19 +0000
-Message-ID: <497966.c4020865728@nixpkgs.nixlore.dev>
-In-Reply-To: <497966@nixpkgs.nixlore.dev>
-References: <497966@nixpkgs.nixlore.dev>
+Subject: Re: rWrapper: makeWrapper too slow for many packages
+Date: Mon, 09 Mar 2026 03:30:26 +0000
+Message-ID: <497990.c4020866017@nixpkgs.nixlore.dev>
+In-Reply-To: <497990@nixpkgs.nixlore.dev>
+References: <497990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497966#issuecomment-4020865728
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497990#issuecomment-4020866017
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codgician wants to merge this PR.
+This seems to disproportionately affect macos, e.g., on my nixos machine using your package list:
+```
+; time ./result/bin/R --version > /dev/null
+1.63user 0.01system 0:01.64elapsed 99%CPU (0avgtext+0avgdata 11816maxresident)k
+0inputs+0outputs (0major+7659minor)pagefaults 0swaps
+```
+and on my mac:
+```
+% time ./result/bin/R --version > /dev/null
+./result/bin/R --version > /dev/null  14.78s user 0.05s system 97% cpu 15.180 total
+```
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: codgician is a maintainer of all touched packages.
+> Disclaimer: AI assisted me in writing the above nix config. It looks sensible to me, and works, but I'm not sure if this is the appropriate way to override makeWrapper.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+I'd just:
+```
+rWrapper.override {packages = ...; makeWrapper = pkgs.makeBinaryWrapper;}
+```
