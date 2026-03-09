@@ -1,48 +1,24 @@
-From: "ajs124" <git@ajs124.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claws-mail: 4.3.1 -> 4.4.0
-Date: Mon, 09 Mar 2026 19:21:44 +0000
-Message-ID: <498316.patch.ae4a2e92f483@nixpkgs.nixlore.dev>
-In-Reply-To: <498316@nixpkgs.nixlore.dev>
-References: <498316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sharkey: 2025.4.4 -> 2025.4.6
+Date: Mon, 09 Mar 2026 19:21:45 +0000
+Message-ID: <498317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498316/commits/ae4a2e92f4834d77d9a6a4a6e405a2bc0d0a0971
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claws-mail/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #498066.
 
-diff --git a/pkgs/by-name/cl/claws-mail/package.nix b/pkgs/by-name/cl/claws-mail/package.nix
-index 9f67995955e5..63b146f3a33b 100644
---- a/pkgs/by-name/cl/claws-mail/package.nix
-+++ b/pkgs/by-name/cl/claws-mail/package.nix
-@@ -275,11 +275,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "claws-mail";
--  version = "4.3.1";
-+  version = "4.4.0";
- 
-   src = fetchurl {
-     url = "https://claws-mail.org/download.php?file=releases/claws-mail-${finalAttrs.version}.tar.xz";
--    hash = "sha256-2K3yEMdnq1glLfxas8aeYD1//bcoGh4zQNLYYGL0aKY=";
-+    hash = "sha256-A+BUnV8PzXpZgEGGUkEF0F67XlNNQqS4apqQ9ynKJVs=";
-   };
- 
-   outputs = [
-@@ -300,9 +300,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace configure.ac \
--      --replace 'm4_esyscmd([./get-git-version])' '${finalAttrs.version}'
-+      --replace-fail 'm4_esyscmd([./get-git-version])' '${finalAttrs.version}'
-     substituteInPlace src/procmime.c \
--        --subst-var-by MIMEROOTDIR ${shared-mime-info}/share
-+      --subst-var-by MIMEROOTDIR ${shared-mime-info}/share
-   '';
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498317
+base-commit: 7f8b8875bdb38a70c7b5ceb9ba6a6a8d69859e16
