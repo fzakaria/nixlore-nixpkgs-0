@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NilaTheDragon" <nilathedragon@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] flatpak: 1.16.2 -> 1.16.3
-Date: Mon, 09 Mar 2026 12:34:51 +0000
-Message-ID: <498210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: 1.16.2 -> 1.16.3
+Date: Mon, 09 Mar 2026 12:34:52 +0000
+Message-ID: <498210.patch.4b993a36f3e4@nixpkgs.nixlore.dev>
+In-Reply-To: <498210@nixpkgs.nixlore.dev>
+References: <498210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498210/commits/4b993a36f3e4c264a7cf6917899eaefa0001a5da
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #490271.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 719c0c76fdadab54edb5704bbf9b939570cabbfb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498210
-base-commit: d41dd1701e603a4bbd129f2e2bc3bd26039942fb
+ pkgs/by-name/fl/flatpak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+index e1bf5f0e0b1c..342fa5c19582 100644
+--- a/pkgs/by-name/fl/flatpak/package.nix
++++ b/pkgs/by-name/fl/flatpak/package.nix
+@@ -80,7 +80,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flatpak";
+-  version = "1.16.2";
++  version = "1.16.3";
+ 
+   # TODO: split out lib once we figure out what to do with triggerdir
+   outputs = [
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-aRctGw2Fxo+B5t3wEV+OGwXXOxsBD+qNnssDvIrYQ+s=";
++    hash = "sha256-PWvT9fiUDoDAhyhso+QhgvxjDXgIlFNlEfzSz/wSz1s=";
+   };
+ 
+   patches = [
