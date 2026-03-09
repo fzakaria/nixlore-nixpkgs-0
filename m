@@ -1,67 +1,58 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-api-core: 4.14.3 -> 4.16.0
-Date: Mon, 09 Mar 2026 21:56:47 +0000
-Message-ID: <498362.c4027161749@nixpkgs.nixlore.dev>
-In-Reply-To: <498362@nixpkgs.nixlore.dev>
-References: <498362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging-next] onnxruntime: fix build with protobuf 34
+Date: Mon, 09 Mar 2026 21:57:28 +0000
+Message-ID: <498363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498362#issuecomment-4027161749
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498363
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+...and downgrade unused variable errors to warnings.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Protobuf 34 introduces `[[nodiscard]]` on many functions which leads to compilation errors due to `-Werror`. Accordingly, we patch in some checks to make sure the result of Protobuf serialization calls is `true` (as this signifies success). This patch isn't particularly pretty, but when I took a glance, I couldn't find changes from upstream or other distros with similar fixes. Alternatives: pass `-Wno-error` for this, downgrade to `protobuf_33`.
 
-Command: `nixpkgs-review pr 498362`
-Commit: [`8ddd9b083f3867e3a7e013863f19b14fa2f440f3`](https://github.com/NixOS/nixpkgs/commit/8ddd9b083f3867e3a7e013863f19b14fa2f440f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ddd9b083f3867e3a7e013863f19b14fa2f440f3..pull/498362/head))
-Merge: [`2e4be94b70027bd867db14485fd97d55daa188de`](https://github.com/NixOS/nixpkgs/commit/2e4be94b70027bd867db14485fd97d55daa188de)
+Additionally, several build failures have appeared as a result of `-Werror=unused-variable`, which is rather useless to Nixpkgs as a downstream of onnxruntime. We downgrade them to non-fatal warnings accordingly. Alternative: patch them out instead of just ignoring.
 
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/22876473875
+I'm no expert on this ecosystem, C++, or basically anything else involved; this is just my attempt at fixing these build failures I encountered. From what I can tell, an update to the latest release would still not resolve these issues. If there are better approaches, please feel free to let me know / take that alternative in another PR. :)
 
----
-### `x86_64-linux`
+Failing Hydra builds (Darwin has not yet built due to OpenBLAS failures):
+- x86_64-linux: https://hydra.nixos.org/build/323743839
+- aarch64-linux: https://hydra.nixos.org/build/323743837
 
-  :white_check_mark: 12 packages built:
+## Things done
 
-- proton-vpn-cli
-- proton-vpn-cli.dist
-- protonvpn-gui
-- protonvpn-gui.dist
-- python313Packages.proton-vpn-api-core
-- python313Packages.proton-vpn-api-core.dist
-- python313Packages.proton-vpn-daemon
-- python313Packages.proton-vpn-daemon.dist
-- python314Packages.proton-vpn-api-core
-- python314Packages.proton-vpn-api-core.dist
-- python314Packages.proton-vpn-daemon
-- python314Packages.proton-vpn-daemon.dist
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `aarch64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 12 packages built:
-
-- proton-vpn-cli
-- proton-vpn-cli.dist
-- protonvpn-gui
-- protonvpn-gui.dist
-- python313Packages.proton-vpn-api-core
-- python313Packages.proton-vpn-api-core.dist
-- python313Packages.proton-vpn-daemon
-- python313Packages.proton-vpn-daemon.dist
-- python314Packages.proton-vpn-api-core
-- python314Packages.proton-vpn-api-core.dist
-- python314Packages.proton-vpn-daemon
-- python314Packages.proton-vpn-daemon.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/498363
+base-commit: 28a1816c417202bd0f4d7955a925f00627b52c67
