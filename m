@@ -1,61 +1,49 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] feishin: 1.0.2 -> 1.1.0
-Date: Mon, 09 Mar 2026 15:19:33 +0000
-Message-ID: <498264.patch.1ba84f8ae576@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] feishin: add mpv to path
+Date: Mon, 09 Mar 2026 15:19:34 +0000
+Message-ID: <498264.patch.1a57e0995201@nixpkgs.nixlore.dev>
 In-Reply-To: <498264@nixpkgs.nixlore.dev>
 References: <498264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498264/commits/1ba84f8ae576b12a99744b4f41f72174f6a95f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498264/commits/1a57e09952015c65b6547be7497154e8b95d49c0
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 07321702122ea9c03ec01250605033ab71cd4274)
+Add `mpv` to path, as `mpv` is used in Feishin and serves as a replacement for the web player.
+
+(cherry picked from commit 4b4d81ae84277c0959dc261874cd4176942973ac)
 ---
- pkgs/by-name/fe/feishin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/fe/feishin/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index bd387db9a229..fc2c1ec2beed 100644
+index fc2c1ec2beed..2b7b565f222d 100644
 --- a/pkgs/by-name/fe/feishin/package.nix
 +++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildNpmPackage,
+@@ -5,6 +5,7 @@
    fetchFromGitHub,
--  electron_38,
-+  electron_39,
+   electron_39,
    dart-sass,
++  mpv,
    fetchPnpmDeps,
    pnpmConfigHook,
-@@ -14,16 +14,16 @@
- }:
- let
-   pname = "feishin";
--  version = "1.0.2";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeffvli";
-     repo = "feishin";
-     tag = "v${version}";
--    hash = "sha256-otobV3bpANbhrAiscDxV1IGJ36i/37aPei6wdo5SDSw=";
-+    hash = "sha256-Fz50mpwBc8a7XRo0CLPppPdb1pWwi4Dnr+COlBszsPc=";
-   };
- 
--  electron = electron_38;
-+  electron = electron_39;
- in
- buildNpmPackage {
-   inherit pname version;
-@@ -40,7 +40,7 @@ buildNpmPackage {
-       src
-       ;
-     fetcherVersion = 2;
--    hash = "sha256-iZs2YtB0U8RpZXrIYHBc/cgFISDF/4tz+D13/+HlszU=";
-+    hash = "sha256-cIHwCZg7sf4phEZMCX4Y/4CGnGEPvL1spNt4GgEVLPw=";
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+   pnpm,
+@@ -97,6 +98,7 @@ buildNpmPackage {
+     mkdir -p $out/{Applications,bin}
+     cp -r dist/**/Feishin.app $out/Applications/
+     makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin \
++      --prefix PATH : "${lib.makeBinPath [ mpv ]}" \
+       --set DISABLE_AUTO_UPDATES 1
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+@@ -110,6 +112,7 @@ buildNpmPackage {
+     # Set ELECTRON_FORCE_IS_PACKAGED=1.
+     # https://github.com/electron/electron/issues/35153#issuecomment-1202718531
+     makeWrapper ${lib.getExe electron} $out/bin/feishin \
++      --prefix PATH : "${lib.makeBinPath [ mpv ]}" \
+       --add-flags $out/share/feishin/resources/app.asar \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --set ELECTRON_FORCE_IS_PACKAGED 1 \
