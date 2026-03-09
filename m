@@ -1,132 +1,176 @@
-From: "Konstantin Alekseev" <konstantin@kotify.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] playwright: use binaries for ubuntu24.04
-Date: Mon, 09 Mar 2026 06:46:42 +0000
-Message-ID: <498142.patch.f445a8f8b9f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.playwright: cleanup
+Date: Mon, 09 Mar 2026 06:46:43 +0000
+Message-ID: <498142.patch.3bd96aa63b45@nixpkgs.nixlore.dev>
 In-Reply-To: <498142@nixpkgs.nixlore.dev>
 References: <498142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498142/commits/f445a8f8b9f5d94af222755c06a823ba9c345d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498142/commits/3bd96aa63b458043e861a7318166fe97ab78e595
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web/playwright/browser-downloads-test.js  |  4 ++--
- .../web/playwright/browser-downloads.nix      |  8 +++----
- pkgs/development/web/playwright/firefox.nix   |  4 ++--
- pkgs/development/web/playwright/webkit.nix    | 24 ++++---------------
- 4 files changed, 13 insertions(+), 27 deletions(-)
+ .../python-modules/playwright/default.nix     | 72 +++++++++----------
+ .../playwright/driver-location.patch          |  4 +-
+ 2 files changed, 38 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/web/playwright/browser-downloads-test.js b/pkgs/development/web/playwright/browser-downloads-test.js
-index eac7f57ef585..5f4ec96259c0 100644
---- a/pkgs/development/web/playwright/browser-downloads-test.js
-+++ b/pkgs/development/web/playwright/browser-downloads-test.js
-@@ -13,8 +13,8 @@ const browserDownloads = JSON.parse(fs.readFileSync(expectedConfigPath, "utf8"))
- const browserNames = Object.keys(browserDownloads);
+diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+index 50989eddc3e9..7e5f9082a9ed 100644
+--- a/pkgs/development/python-modules/playwright/default.nix
++++ b/pkgs/development/python-modules/playwright/default.nix
+@@ -2,33 +2,42 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # patches
++  replaceVars,
++  nodejs,
++  playwright-driver,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # nativeBuildInputs
+   gitMinimal,
++  writableTmpDirAsHomeHook,
++
++  # dependencies
+   greenlet,
+-  fetchFromGitHub,
+   pyee,
++
+   python,
+-  pythonOlder,
+-  setuptools,
+-  setuptools-scm,
+-  playwright-driver,
+   nixosTests,
+-  nodejs,
+ }:
  
- const hostPlatformBySystem = {
--  "x86_64-linux": "ubuntu22.04-x64",
--  "aarch64-linux": "ubuntu22.04-arm64",
-+  "x86_64-linux": "ubuntu24.04-x64",
-+  "aarch64-linux": "ubuntu24.04-arm64",
-   "x86_64-darwin": "mac15",
-   "aarch64-darwin": "mac15-arm64",
- };
-diff --git a/pkgs/development/web/playwright/browser-downloads.nix b/pkgs/development/web/playwright/browser-downloads.nix
-index 4d83892e0531..f399b582672f 100644
---- a/pkgs/development/web/playwright/browser-downloads.nix
-+++ b/pkgs/development/web/playwright/browser-downloads.nix
-@@ -33,15 +33,15 @@ in
+ let
+   driver = playwright-driver;
+ in
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "playwright";
+   # run ./pkgs/development/web/playwright/update.sh to update
+   version = "1.58.0";
+   pyproject = true;
+-  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "playwright-python";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-gK19pjB8TDy/kK+fb4pjwlGZlUyY26p+CNxunvIMrrY=";
    };
  
-   firefox = {
--    x86_64-linux = mk (registryUrl "firefox" "firefox-ubuntu-22.04.zip") true;
--    aarch64-linux = mk (registryUrl "firefox" "firefox-ubuntu-22.04-arm64.zip") true;
-+    x86_64-linux = mk (registryUrl "firefox" "firefox-ubuntu-24.04.zip") true;
-+    aarch64-linux = mk (registryUrl "firefox" "firefox-ubuntu-24.04-arm64.zip") true;
-     x86_64-darwin = mk (registryUrl "firefox" "firefox-mac.zip") false;
-     aarch64-darwin = mk (registryUrl "firefox" "firefox-mac-arm64.zip") false;
-   };
+@@ -38,42 +47,39 @@ buildPythonPackage rec {
+     # - The setup script, which would try to download the driver package from
+     #   a CDN and patch wheels so that they include it. We don't want this
+     #   we have our own driver build.
+-    ./driver-location.patch
++    (replaceVars ./driver-location.patch {
++      driver = "${driver}/cli.js";
++      nodejs = lib.getExe nodejs;
++    })
+   ];
  
-   webkit = {
--    x86_64-linux = mk (registryUrl "webkit" "webkit-ubuntu-22.04.zip") false;
--    aarch64-linux = mk (registryUrl "webkit" "webkit-ubuntu-22.04-arm64.zip") false;
-+    x86_64-linux = mk (registryUrl "webkit" "webkit-ubuntu-24.04.zip") false;
-+    aarch64-linux = mk (registryUrl "webkit" "webkit-ubuntu-24.04-arm64.zip") false;
-     x86_64-darwin = mk (registryUrl "webkit" "webkit-mac-15.zip") false;
-     aarch64-darwin = mk (registryUrl "webkit" "webkit-mac-15-arm64.zip") false;
-   };
-diff --git a/pkgs/development/web/playwright/firefox.nix b/pkgs/development/web/playwright/firefox.nix
-index bde369168cf0..a9a1f840fc89 100644
---- a/pkgs/development/web/playwright/firefox.nix
-+++ b/pkgs/development/web/playwright/firefox.nix
-@@ -19,8 +19,8 @@ let
-       inherit (download) url stripRoot;
-       hash =
-         {
--          x86_64-linux = "sha256-HBmCV6AFdQ2qTuCIa7WaCiSHU8Am7S+xhpmEWU6DL/U=";
--          aarch64-linux = "sha256-peP032z4GOoUp1WAszvzyeXnROw6RwRffG+KRe1Qf9k=";
-+          x86_64-linux = "sha256-+mwhR8QQ9fs7hD3C4Xn9xcL8LRU+rt2JO8Gcg/KjqRU=";
-+          aarch64-linux = "sha256-drL8jduYK0rnmLYW9jzSTKHb0pKaezMnpER5kLikEvY=";
-         }
-         .${system} or throwSystem;
-     };
-diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
-index 6ba1f52cb216..17ddcf5c3d83 100644
---- a/pkgs/development/web/playwright/webkit.nix
-+++ b/pkgs/development/web/playwright/webkit.nix
-@@ -19,7 +19,7 @@
-   gst_all_1,
-   harfbuzz,
-   harfbuzzFull,
--  icu70,
-+  icu74,
-   lcms,
-   libavif,
-   libdrm,
-@@ -67,20 +67,6 @@ let
-       };
-     }
-   );
--  libavif' = libavif.overrideAttrs (
--    finalAttrs: previousAttrs: {
--      version = "0.9.3";
--      src = fetchFromGitHub {
--        owner = "AOMediaCodec";
--        repo = finalAttrs.pname;
--        rev = "v${finalAttrs.version}";
--        hash = "sha256-ME/mkaHhFeHajTbc7zhg9vtf/8XgkgSRu9I/mlQXnds=";
--      };
--      postPatch = "";
--      patches = [ ];
--    }
--  );
+   postPatch = ''
+-    # if setuptools_scm is not listing files via git almost all python files are excluded
+-    export HOME=$(mktemp -d)
+-    git init .
+-    git add -A .
+-    git config --global user.email "nixpkgs"
+-    git config --global user.name "nixpkgs"
+-    git commit -m "workaround setuptools-scm"
 -
-   libjxl' = libjxl.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       version = "0.8.2";
-@@ -133,8 +119,8 @@ let
-       inherit (download) url stripRoot;
-       hash =
-         {
--          x86_64-linux = "sha256-h9dM6RR5WhUPHdZgn5yiJlM7QrhlDVaivnaHQCEZbXQ=";
--          aarch64-linux = "sha256-sOtPdOBmPLqApGGVhgH51OW3aoTv1Y40RfCSax7CyC4=";
-+          x86_64-linux = "sha256-Ei08TuR+WedVAfKRSeRQq7ZhULgxXQIV0bQPcNFYhr4=";
-+          aarch64-linux = "sha256-/+tven7ksYhXQxPYfazyZhNsgvE8rr3A28fZPwL4c9s=";
-         }
-         .${system} or throwSystem;
-     };
-@@ -158,9 +144,9 @@ let
-       gst_all_1.gstreamer
-       harfbuzz
-       harfbuzzFull
--      icu70
-+      icu74
-       lcms
--      libavif'
-+      libavif
-       libdrm
-       libepoxy
-       libevent
+-    sed -i -e 's/requires = \["setuptools==.*", "setuptools-scm==.*", "wheel==.*", "auditwheel==.*"\]/requires = ["setuptools", "setuptools-scm", "wheel"]/' pyproject.toml
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "auditwheel==6.2.0"' "" \
++      --replace-fail "setuptools-scm==8.3.1" "setuptools-scm" \
++      --replace-fail "setuptools==80.9.0" "setuptools" \
++      --replace-fail "wheel==0.45.1" "wheel"
+ 
+     # setup.py downloads and extracts the driver.
+     # This is done manually in postInstall instead.
+     rm setup.py
+-
+-    # Set the correct driver path with the help of a patch in patches
+-    substituteInPlace playwright/_impl/_driver.py \
+-      --replace-fail "@node@" "${lib.getExe nodejs}" \
+-      --replace-fail "@driver@" "${driver}/cli.js"
+   '';
+ 
+-  nativeBuildInputs = [
+-    gitMinimal
++  build-system = [
+     setuptools-scm
+     setuptools
+   ];
+ 
++  nativeBuildInputs = [
++    gitMinimal
++    writableTmpDirAsHomeHook
++  ];
++
+   pythonRelaxDeps = [
+     "greenlet"
+     "pyee"
+   ];
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     greenlet
+     pyee
+   ];
+@@ -90,7 +96,7 @@ buildPythonPackage rec {
+   passthru = {
+     inherit driver;
+     tests = {
+-      driver = playwright-driver;
++      inherit driver;
+       browsers = playwright-driver.browsers;
+     }
+     // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+@@ -111,11 +117,5 @@ buildPythonPackage rec {
+       yrd
+       kalekseev
+     ];
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "x86_64-darwin"
+-      "aarch64-darwin"
+-    ];
+   };
+-}
++})
+diff --git a/pkgs/development/python-modules/playwright/driver-location.patch b/pkgs/development/python-modules/playwright/driver-location.patch
+index 66a574e2f9fd..f32d16186feb 100644
+--- a/pkgs/development/python-modules/playwright/driver-location.patch
++++ b/pkgs/development/python-modules/playwright/driver-location.patch
+@@ -1,5 +1,5 @@
+ diff --git a/playwright/_impl/_driver.py b/playwright/_impl/_driver.py
+-index 22b53b8..2d86626 100644
++index 22b53b8..43fdbd5 100644
+ --- a/playwright/_impl/_driver.py
+ +++ b/playwright/_impl/_driver.py
+ @@ -23,14 +23,7 @@ from playwright._repo_version import version
+@@ -14,7 +14,7 @@ index 22b53b8..2d86626 100644
+ -            cli_path,
+ -        )
+ -    return (os.getenv("PLAYWRIGHT_NODEJS_PATH", str(driver_path / "node")), cli_path)
+-+    return "@node@", "@driver@"
+++    return "@nodejs@", "@driver@"
+  
+  
+  def get_driver_env() -> dict:
