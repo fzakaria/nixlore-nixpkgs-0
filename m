@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Noah765" <Noah765@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sysdiglabs_sysdig: 3.4.3 -> 3.5.0
-Date: Mon, 09 Mar 2026 13:23:31 +0000
-Message-ID: <498176.merged.1773062611@nixpkgs.nixlore.dev>
-In-Reply-To: <498176@nixpkgs.nixlore.dev>
-References: <498176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rinf_cli: 8.9.1 -> 8.10.0
+Date: Mon, 09 Mar 2026 13:24:35 +0000
+Message-ID: <498223.c4023773178@nixpkgs.nixlore.dev>
+In-Reply-To: <498223@nixpkgs.nixlore.dev>
+References: <498223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498176
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498223#issuecomment-4023773178
+X-GitHub-Login: Noah765
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 004e09513ca485f1b8fca71802f0534bf459b51a.
+This release does not change the CLI.
