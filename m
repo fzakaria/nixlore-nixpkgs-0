@@ -1,31 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] gpaste: hardcode finalAttrs.pname
-Date: Mon, 09 Mar 2026 01:51:22 +0000
-Message-ID: <498095.patch.ffe83c68f9ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] gpsd: hardcode finalAttrs.pname
+Date: Mon, 09 Mar 2026 01:51:23 +0000
+Message-ID: <498095.patch.b542a2169bbb@nixpkgs.nixlore.dev>
 In-Reply-To: <498095@nixpkgs.nixlore.dev>
 References: <498095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/ffe83c68f9ac075b2235a36cbffef4860993d7df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/b542a2169bbbc60af6223e843a0ca6dbbde7111b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gpaste/package.nix | 2 +-
+ pkgs/by-name/gp/gpsd/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
-index f71819236b18..61c2f3270759 100644
---- a/pkgs/by-name/gp/gpaste/package.nix
-+++ b/pkgs/by-name/gp/gpaste/package.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # https://github.com/NixOS/nix/issues/1846
-   postPatch = ''
-     substituteInPlace src/libgpaste/gpaste/gpaste-settings.c \
--      --subst-var-by gschemasCompiled ${glib.makeSchemaPath (placeholder "out") "${finalAttrs.pname}-${finalAttrs.version}"}
-+      --subst-var-by gschemasCompiled ${glib.makeSchemaPath (placeholder "out") "gpaste-${finalAttrs.version}"}
+diff --git a/pkgs/by-name/gp/gpsd/package.nix b/pkgs/by-name/gp/gpsd/package.nix
+index 7de5ff821643..a592ec1f1468 100644
+--- a/pkgs/by-name/gp/gpsd/package.nix
++++ b/pkgs/by-name/gp/gpsd/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "3.27.5";
  
-     substituteInPlace src/gnome-shell/metadata.json.in --replace-fail \
-       '"shell-version": [ "45", "46", "47", "48" ],' \
+   src = fetchurl {
+-    url = "mirror://savannah/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    url = "mirror://savannah/gpsd/gpsd-${finalAttrs.version}.tar.gz";
+     hash = "sha256-QJhz9QSEYu8axBOlGrNcqotQsxvmKzNHvuHMKZTnxkk=";
+   };
+ 
