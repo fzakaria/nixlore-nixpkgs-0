@@ -1,139 +1,150 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blueberry: Remove
-Date: Mon, 09 Mar 2026 14:50:23 +0000
-Message-ID: <498250.patch.6c727b177b6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnome-bluetooth_1_0: Remove
+Date: Mon, 09 Mar 2026 14:50:24 +0000
+Message-ID: <498250.patch.e1b4d6baab58@nixpkgs.nixlore.dev>
 In-Reply-To: <498250@nixpkgs.nixlore.dev>
 References: <498250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498250/commits/6c727b177b6c37d34671af354809887a8676cb79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498250/commits/e1b4d6baab58d14f9832972a5d36c9d83cefce0e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux Mint itself no longer ships this.
+Unmaintained.
 ---
- pkgs/by-name/bl/blueberry/package.nix | 100 --------------------------
- pkgs/top-level/aliases.nix            |   1 +
- 2 files changed, 1 insertion(+), 100 deletions(-)
- delete mode 100644 pkgs/by-name/bl/blueberry/package.nix
+ .../gn/gnome-bluetooth_1_0/package.nix        | 111 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ 2 files changed, 1 insertion(+), 111 deletions(-)
+ delete mode 100644 pkgs/by-name/gn/gnome-bluetooth_1_0/package.nix
 
-diff --git a/pkgs/by-name/bl/blueberry/package.nix b/pkgs/by-name/bl/blueberry/package.nix
+diff --git a/pkgs/by-name/gn/gnome-bluetooth_1_0/package.nix b/pkgs/by-name/gn/gnome-bluetooth_1_0/package.nix
 deleted file mode 100644
-index f8c1bdedce49..000000000000
---- a/pkgs/by-name/bl/blueberry/package.nix
+index 94eee2951a81..000000000000
+--- a/pkgs/by-name/gn/gnome-bluetooth_1_0/package.nix
 +++ /dev/null
-@@ -1,100 +0,0 @@
+@@ -1,111 +0,0 @@
 -{
 -  stdenv,
 -  lib,
--  fetchFromGitHub,
--  bluez-tools,
--  gnome-bluetooth_1_0,
--  gobject-introspection,
--  libnotify,
--  pavucontrol,
--  python3Packages,
--  util-linux,
+-  fetchurl,
+-  fetchpatch,
+-  gnome,
+-  adwaita-icon-theme,
+-  meson,
+-  mesonEmulatorHook,
+-  ninja,
+-  pkg-config,
+-  gtk3,
+-  gettext,
+-  glib,
+-  udev,
+-  itstool,
+-  libxml2,
 -  wrapGAppsHook3,
--  xapp,
+-  libnotify,
+-  libcanberra-gtk3,
+-  gobject-introspection,
+-  gtk-doc,
+-  docbook-xsl-nons,
+-  docbook_xml_dtd_43,
+-  python3,
+-  gsettings-desktop-schemas,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "blueberry";
--  version = "1.4.8";
--  pyproject = false;
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gnome-bluetooth";
+-  version = "3.34.5";
 -
--  src = fetchFromGitHub {
--    owner = "linuxmint";
--    repo = "blueberry";
--    tag = version;
--    sha256 = "sha256-MyIjcTyKn1aC2th6fCOw4cIqrRKatk2s4QD5R9cm83A=";
+-  # TODO: split out "lib"
+-  outputs = [
+-    "out"
+-    "dev"
+-    "devdoc"
+-    "man"
+-  ];
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/gnome-bluetooth/${lib.versions.majorMinor finalAttrs.version}/gnome-bluetooth-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-bJSeUsi+zCBU2qzWBJAfZs5c9wml+pHEu3ysyTm1Pqk=";
 -  };
 -
+-  patches = [
+-    # Fix build with meson 0.61.
+-    # sendto/meson.build:24:5: ERROR: Function does not take positional arguments.
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gnome-bluetooth/-/commit/755fd758f866d3a3f7ca482942beee749f13a91e.patch";
+-      hash = "sha256-N0MJ0pYO411o2CTNZHWmEoG2m5TGUjR6YW6HSXHTR/A=";
+-    })
+-  ];
+-
 -  nativeBuildInputs = [
--    gobject-introspection
+-    meson
+-    ninja
+-    gettext
+-    itstool
+-    pkg-config
+-    libxml2
 -    wrapGAppsHook3
+-    gobject-introspection
+-    gtk-doc
+-    docbook-xsl-nons
+-    docbook_xml_dtd_43
+-    python3
+-  ]
+-  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    mesonEmulatorHook
 -  ];
 -
 -  buildInputs = [
--    bluez-tools
--    gnome-bluetooth_1_0
+-    glib
+-    gtk3
+-    udev
 -    libnotify
--    util-linux
--    xapp
+-    libcanberra-gtk3
+-    adwaita-icon-theme
+-    gsettings-desktop-schemas
 -  ];
 -
--  pythonPath = with python3Packages; [
--    dbus-python
--    pygobject3
--    setproctitle
+-  mesonFlags = [
+-    "-Dicon_update=false"
+-    "-Dgtk_doc=true"
 -  ];
 -
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp -a etc usr/* $out
--
--    # Fix paths
--    substituteInPlace $out/bin/blueberry \
--      --replace-fail /usr/lib/blueberry $out/lib/blueberry
--    substituteInPlace $out/bin/blueberry-tray \
--      --replace-fail /usr/lib/blueberry $out/lib/blueberry
--    substituteInPlace $out/etc/xdg/autostart/blueberry-obex-agent.desktop \
--      --replace-fail /usr/lib/blueberry $out/lib/blueberry
--    substituteInPlace $out/etc/xdg/autostart/blueberry-tray.desktop \
--      --replace-fail Exec=blueberry-tray Exec=$out/bin/blueberry-tray
--    substituteInPlace $out/lib/blueberry/blueberry-obex-agent.py \
--      --replace-fail /usr/share $out/share
--    substituteInPlace $out/lib/blueberry/blueberry-tray.py \
--      --replace-fail /usr/share $out/share
--    substituteInPlace $out/lib/blueberry/blueberry.py \
--      --replace-fail '"bt-adapter"' '"${bluez-tools}/bin/bt-adapter"' \
--      --replace-fail /usr/bin/pavucontrol ${pavucontrol}/bin/pavucontrol \
--      --replace-fail /usr/lib/blueberry $out/lib/blueberry \
--      --replace-fail /usr/share $out/share
--    substituteInPlace $out/lib/blueberry/rfkillMagic.py \
--      --replace-fail /usr/bin/rfkill ${util-linux}/bin/rfkill \
--      --replace-fail /usr/sbin/rfkill ${util-linux}/bin/rfkill \
--      --replace-fail /usr/lib/blueberry $out/lib/blueberry
--    substituteInPlace $out/share/applications/blueberry.desktop \
--      --replace-fail Exec=blueberry Exec=$out/bin/blueberry
--
--    glib-compile-schemas --strict $out/share/glib-2.0/schemas
--
--    runHook postInstall
+-  postPatch = ''
+-    chmod +x meson_post_install.py # patchShebangs requires executable file
+-    patchShebangs meson_post_install.py
 -  '';
 -
--  dontWrapGApps = true;
+-  strictDeps = true;
 -
--  postFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
--    wrapPythonProgramsIn $out/lib "$out ''${pythonPath[*]}"
--  '';
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "gnome-bluetooth";
+-      attrPath = "gnome-bluetooth_1_0";
+-      freeze = true;
+-    };
+-  };
 -
 -  meta = {
--    description = "Bluetooth configuration tool";
--    homepage = "https://github.com/linuxmint/blueberry";
--    license = lib.licenses.gpl3Plus;
+-    homepage = "https://help.gnome.org/users/gnome-bluetooth/stable/index.html.en";
+-    description = "Application that let you manage Bluetooth in the GNOME destkop";
+-    mainProgram = "bluetooth-sendto";
+-    maintainers = [ ];
+-    license = lib.licenses.gpl2Plus;
 -    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      bobby285271
--      romildo
--    ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index eb2f7f1580fa..45d3f6e2af74 100644
+index 45d3f6e2af74..5c5471090604 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -390,6 +390,7 @@ mapAliases {
-   blender-with-packages = throw "blender-with-packages is deprecated in in favor of blender.withPackages, e.g. `blender.withPackages(ps: [ ps.foobar ])`"; # Converted to throw 2025-10-26
-   blockbench-electron = throw "'blockbench-electron' has been renamed to/replaced by 'blockbench'"; # Converted to throw 2025-10-27
-   bloomeetunes = throw "bloomeetunes is unmaintained and has been removed"; # Added 2025-08-26
-+  blueberry = throw "'blueberry' has been removed as it is unmaintained upstream. Consider using blueman instead"; # Added 2026-03-09
-   bmap-tools = throw "'bmap-tools' has been renamed to/replaced by 'bmaptool'"; # Converted to throw 2025-10-27
-   bob = throw "'bob' has been removed as it is unmaintained upstream and has vulnerable dependencies."; # Added 2025-12-29
-   botan2 = throw "botan2 has been removed as it is EOL"; # Added 2025-10-20
+@@ -838,6 +838,7 @@ mapAliases {
+   gnatcoll-xref = throw "'gnatcoll-xref' has been renamed to/replaced by 'gnatPackages.gnatcoll-xref'"; # Converted to throw 2025-10-27
+   gnatcoll-zlib = throw "'gnatcoll-zlib' has been renamed to/replaced by 'gnatPackages.gnatcoll-zlib'"; # Converted to throw 2025-10-27
+   gnatinspect = throw "'gnatinspect' has been renamed to/replaced by 'gnatPackages.gnatinspect'"; # Converted to throw 2025-10-27
++  gnome-bluetooth_1_0 = throw "'gnome-bluetooth_1_0' has been removed as it is unmaintained upstream"; # Added 2026-03-09
+   gnome-firmware-updater = throw "'gnome-firmware-updater' has been renamed to/replaced by 'gnome-firmware'"; # Converted to throw 2025-10-27
+   gnome-passwordsafe = throw "'gnome-passwordsafe' has been renamed to/replaced by 'gnome-secrets'"; # Converted to throw 2025-10-27
+   gnome-recipes = throw "'gnome-recipes' has been removed due to lack of upstream maintenance and dependency on insecure libraries"; # Added 2025-09-06
