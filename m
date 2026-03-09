@@ -1,12 +1,12 @@
 From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] various: use installFonts hook
-Date: Mon, 09 Mar 2026 08:06:10 +0000
-Message-ID: <495715.r3913560542@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 08:31:16 +0000
+Message-ID: <495715.r3913702301@nixpkgs.nixlore.dev>
 In-Reply-To: <495715@nixpkgs.nixlore.dev>
 References: <495715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#pullrequestreview-3913560542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#pullrequestreview-3913702301
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,142 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-I could not built `font-awesome_4`, `font-awesome_5`, nor `font-awesome_6`.
+- `helvetica-neue-lt-std`:
+  `share/fonts/opentype/` contains extraneous files starting with `._` (for example, `share/fonts/opentype/._HelveticaNeueLTStd-Bd.otf`).
+  It seems to be macOS things.
 
-I can built `font-awesome_7` successfully, and I can built `font-awesome_4`, `font-awesome_5`, `font-awesome_6`, and `font-awesome_7` on `master` branch (315ea999ee60f3bfb9122ccdbe3827a104b525a6).
+- `vollkorn`:
+  Missing `share/doc/`, `*.woff`, and `*.woff2`.
 
-Script to reproduce:
+I made a small script to check regressions:
+```bash
+FONT_PACKAGES="amiri helvetica-neue-lt-std hermit khmeros league-gothic league-spartan liberastika liberation-sans-narrow libre-franklin linja-pi-pu-lukin penna rounded-mgenplus shabnam-fonts ubuntu-classic vollkorn font-awesome_4 font-awesome_5 font-awesome_6 font-awesome_7 nerd-fonts._0xproto nerd-fonts._3270 nerd-fonts.adwaita-mono nerd-fonts.agave nerd-fonts.anonymice nerd-fonts.arimo nerd-fonts.atkynson-mono nerd-fonts.aurulent-sans-mono nerd-fonts.bigblue-terminal nerd-fonts.bitstream-vera-sans-mono nerd-fonts.blex-mono nerd-fonts.caskaydia-cove nerd-fonts.caskaydia-mono nerd-fonts.code-new-roman nerd-fonts.comic-shanns-mono nerd-fonts.commit-mono nerd-fonts.cousine nerd-fonts.d2coding nerd-fonts.daddy-time-mono nerd-fonts.dejavu-sans-mono nerd-fonts.departure-mono nerd-fonts.droid-sans-mono nerd-fonts.envy-code-r nerd-fonts.fantasque-sans-mono nerd-fonts.fira-code nerd-fonts.fira-mono nerd-fonts.geist-mono nerd-fonts.go-mono nerd-fonts.gohufont nerd-fonts.hack nerd-fonts.hasklug nerd-fonts.heavy-data nerd-fonts.hurmit nerd-fonts.im-writing nerd-fonts.inconsolata nerd-fonts.inconsolata-go nerd-fonts.inconsolata-lgc nerd-fonts.intone-mono nerd-fonts.iosevka nerd-fonts.iosevka-term nerd-fonts.iosevka-term-slab nerd-fonts.jetbrains-mono nerd-fonts.lekton nerd-fonts.liberation nerd-fonts.lilex nerd-fonts.martian-mono nerd-fonts.meslo-lg nerd-fonts.monaspace nerd-fonts.monofur nerd-fonts.monoid nerd-fonts.mononoki nerd-fonts.m+ nerd-fonts.noto nerd-fonts.open-dyslexic nerd-fonts.overpass nerd-fonts.profont nerd-fonts.proggy-clean-tt nerd-fonts.recursive-mono nerd-fonts.roboto-mono nerd-fonts.shure-tech-mono nerd-fonts.sauce-code-pro nerd-fonts.space-mono nerd-fonts.symbols-only nerd-fonts.terminess-ttf nerd-fonts.tinos nerd-fonts.ubuntu nerd-fonts.ubuntu-mono nerd-fonts.ubuntu-sans nerd-fonts.victor-mono nerd-fonts.zed-mono source-han-sans source-han-serif source-han-mono source-han-sans-vf-otf source-han-sans-vf-ttf source-han-serif-vf-otf source-han-serif-vf-ttf"
 
-```
-# on `installfonts-hook` branch
+mkdir -p results_master results_pr
 
-for i in font-awesome_4 font-awesome_5 font-awesome_6
+gh pr checkout 495715
+
+for i in $FONT_PACKAGES
 do
-  nix-build -I nixpkgs=. --keep-failed --keep-going --show-trace -o "$i" -A pkgs."$i"
+  nix-build -I nixpkgs=. --keep-failed --keep-going --show-trace -o results_pr/"$i" -A pkgs."$i"
+done
+
+git checkout master
+
+for i in $FONT_PACKAGES
+do
+  nix-build -I nixpkgs=. --keep-failed --keep-going --show-trace -o results_master/"$i" -A pkgs."$i"
+done
+
+for i in $FONT_PACKAGES
+do
+  echo "$i"
+  GIT_PAGER= git diff --no-index --word-diff --word-diff-regex='[-a-zA-Z0-9._]+' <(cd results_master; find -L "$i" -type f | sort) <(cd results_pr; find -L "$i" -type f | sort)
   echo
 done
-```
-
-Result:
-
-```
-this derivation will be built:
-  /nix/store/lkdxdnaqagmwq4cm3s313qhnigfk4b98-font-awesome-4.7.0.drv
-building '/nix/store/lkdxdnaqagmwq4cm3s313qhnigfk4b98-font-awesome-4.7.0.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/xa61c71hbcd6wfwa8l5qzfz5lwnzc1k3-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-no Makefile or custom installPhase, doing nothing
-install: will not overwrite just-created '/nix/store/lb6vbyv013px1mnp62lh1cyh9ylhd6n8-font-awesome-4.7.0/share/fonts/truetype/fontawesome-webfont.ttf' with './src/3.2.1/assets/font-awesome/font/fontawesome-webfont.ttf'
-install: will not overwrite just-created '/nix/store/lb6vbyv013px1mnp62lh1cyh9ylhd6n8-font-awesome-4.7.0/share/fonts/truetype/fontawesome-webfont.ttf' with './src/assets/font-awesome/fonts/fontawesome-webfont.ttf'
-note: keeping build directory '/nix/var/nix/builds/nix-73627-3614113840/build'
-error: Cannot build '/nix/store/lkdxdnaqagmwq4cm3s313qhnigfk4b98-font-awesome-4.7.0.drv'.
-       Reason: builder failed with exit code 123.
-       Output paths:
-         /nix/store/lb6vbyv013px1mnp62lh1cyh9ylhd6n8-font-awesome-4.7.0
-       Last 13 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/xa61c71hbcd6wfwa8l5qzfz5lwnzc1k3-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: installPhase
-       > no Makefile or custom installPhase, doing nothing
-       > install: will not overwrite just-created '/nix/store/lb6vbyv013px1mnp62lh1cyh9ylhd6n8-font-awesome-4.7.0/share/fonts/truetype/fontawesome-webfont.ttf' with './src/3.2.1/assets/font-awesome/font/fontawesome-webfont.ttf'
-       > install: will not overwrite just-created '/nix/store/lb6vbyv013px1mnp62lh1cyh9ylhd6n8-font-awesome-4.7.0/share/fonts/truetype/fontawesome-webfont.ttf' with './src/assets/font-awesome/fonts/fontawesome-webfont.ttf'
-       For full logs, run:
-         nix-store -l /nix/store/lkdxdnaqagmwq4cm3s313qhnigfk4b98-font-awesome-4.7.0.drv
-
-this derivation will be built:
-  /nix/store/1fzgd97l97l26zf5hv73bj3vy1s4x2wx-font-awesome-5.15.4.drv
-building '/nix/store/1fzgd97l97l26zf5hv73bj3vy1s4x2wx-font-awesome-5.15.4.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/chf36v3x7sgcfgy3g4jf1iz3za8h3a24-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-no Makefile or custom installPhase, doing nothing
-install: will not overwrite just-created '/nix/store/5wir3w36ch1yxdzkrxykn3sphqs21s0s-font-awesome-5.15.4/share/fonts/truetype/fa-brands-400.ttf' with './webfonts/fa-brands-400.ttf'
-install: will not overwrite just-created '/nix/store/5wir3w36ch1yxdzkrxykn3sphqs21s0s-font-awesome-5.15.4/share/fonts/truetype/fa-solid-900.ttf' with './webfonts/fa-solid-900.ttf'
-install: will not overwrite just-created '/nix/store/5wir3w36ch1yxdzkrxykn3sphqs21s0s-font-awesome-5.15.4/share/fonts/truetype/fa-regular-400.ttf' with './webfonts/fa-regular-400.ttf'
-note: keeping build directory '/nix/var/nix/builds/nix-73720-4036373450/build'
-error: Cannot build '/nix/store/1fzgd97l97l26zf5hv73bj3vy1s4x2wx-font-awesome-5.15.4.drv'.
-       Reason: builder failed with exit code 123.
-       Output paths:
-         /nix/store/5wir3w36ch1yxdzkrxykn3sphqs21s0s-font-awesome-5.15.4
-       Last 14 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/chf36v3x7sgcfgy3g4jf1iz3za8h3a24-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: installPhase
-       > no Makefile or custom installPhase, doing nothing
-       > install: will not overwrite just-created '/nix/store/5wir3w36ch1yxdzkrxykn3sphqs21s0s-font-awesome-5.15.4/share/fonts/truetype/fa-brands-400.ttf' with './webfonts/fa-brands-400.ttf'
-       > install: will not overwrite just-created '/nix/store/5wir3w36ch1yxdzkrxykn3sphqs21s0s-font-awesome-5.15.4/share/fonts/truetype/fa-solid-900.ttf' with './webfonts/fa-solid-900.ttf'
-       > install: will not overwrite just-created '/nix/store/5wir3w36ch1yxdzkrxykn3sphqs21s0s-font-awesome-5.15.4/share/fonts/truetype/fa-regular-400.ttf' with './webfonts/fa-regular-400.ttf'
-       For full logs, run:
-         nix-store -l /nix/store/1fzgd97l97l26zf5hv73bj3vy1s4x2wx-font-awesome-5.15.4.drv
-
-this derivation will be built:
-  /nix/store/kfvfizkbv9p0jpj2yx8wa6g6axdp290k-font-awesome-6.7.2.drv
-building '/nix/store/kfvfizkbv9p0jpj2yx8wa6g6axdp290k-font-awesome-6.7.2.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/60jlwpffwgihjp5vln35z14p150sbki1-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-no Makefile or custom installPhase, doing nothing
-install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-brands-400.ttf' with './webfonts/fa-brands-400.ttf'
-install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-solid-900.ttf' with './webfonts/fa-solid-900.ttf'
-install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-v4compatibility.ttf' with './webfonts/fa-v4compatibility.ttf'
-install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-regular-400.ttf' with './webfonts/fa-regular-400.ttf'
-note: keeping build directory '/nix/var/nix/builds/nix-73813-4286227166/build'
-error: Cannot build '/nix/store/kfvfizkbv9p0jpj2yx8wa6g6axdp290k-font-awesome-6.7.2.drv'.
-       Reason: builder failed with exit code 123.
-       Output paths:
-         /nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2
-       Last 15 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/60jlwpffwgihjp5vln35z14p150sbki1-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: installPhase
-       > no Makefile or custom installPhase, doing nothing
-       > install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-brands-400.ttf' with './webfonts/fa-brands-400.ttf'
-       > install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-solid-900.ttf' with './webfonts/fa-solid-900.ttf'
-       > install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-v4compatibility.ttf' with './webfonts/fa-v4compatibility.ttf'
-       > install: will not overwrite just-created '/nix/store/zcka2hkz1q1djm1s1qmhz63xzw4svdfk-font-awesome-6.7.2/share/fonts/truetype/fa-regular-400.ttf' with './webfonts/fa-regular-400.ttf'
-       For full logs, run:
-         nix-store -l /nix/store/kfvfizkbv9p0jpj2yx8wa6g6axdp290k-font-awesome-6.7.2.drv
 ```
