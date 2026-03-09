@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openai: 2.21.0 -> 2.24.0
-Date: Mon, 09 Mar 2026 12:48:06 +0000
-Message-ID: <496323.merged.1773060486@nixpkgs.nixlore.dev>
-In-Reply-To: <496323@nixpkgs.nixlore.dev>
-References: <496323@nixpkgs.nixlore.dev>
+Subject: Re: weston: sddm not starting up with wayland following 15.0.0 update
+Date: Mon, 09 Mar 2026 13:03:13 +0000
+Message-ID: <496361.c4023608814@nixpkgs.nixlore.dev>
+In-Reply-To: <496361@nixpkgs.nixlore.dev>
+References: <496361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496323
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496361#issuecomment-4023608814
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 8a599df42fb4aa0d82dd90a03c38dad8309af7a3.
+Sounds good to me.  Could you make a PR?
