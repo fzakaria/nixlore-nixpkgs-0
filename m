@@ -1,15 +1,32 @@
-From: "an1nf" <an1nf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a-peirogon to maintainer list
-Date: Mon, 09 Mar 2026 04:38:13 +0000
-Message-ID: <498104.c4021042315@nixpkgs.nixlore.dev>
-In-Reply-To: <498104@nixpkgs.nixlore.dev>
-References: <498104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.obstore: unvendor Cargo.lock
+Date: Mon, 09 Mar 2026 04:41:42 +0000
+Message-ID: <498086.c4021051902@nixpkgs.nixlore.dev>
+In-Reply-To: <498086@nixpkgs.nixlore.dev>
+References: <498086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498104#issuecomment-4021042315
-X-GitHub-Login: an1nf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498086#issuecomment-4021051902
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally fixed!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498086`
+Commit: `a613f730c7e560edc7a529366a895372d0e86bb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
+- python313Packages.obstore
+- python313Packages.obstore.dist
+- python314Packages.obstore
+- python314Packages.obstore.dist
