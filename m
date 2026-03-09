@@ -1,50 +1,40 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-25.11] python3Packages.langgraph*: security fixes
-Date: Mon, 09 Mar 2026 01:35:44 +0000
-Message-ID: <498090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.langgraph-prebuilt: 1.0.7 -> 1.0.8
+Date: Mon, 09 Mar 2026 01:35:45 +0000
+Message-ID: <498090.patch.5078057d5138@nixpkgs.nixlore.dev>
+In-Reply-To: <498090@nixpkgs.nixlore.dev>
+References: <498090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498090/commits/5078057d51387c85932770aff3f602c6f5227ce8
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports https://github.com/NixOS/nixpkgs/pull/493459 and https://github.com/NixOS/nixpkgs/pull/497668 to fix [CVE-2026-27794](https://nvd.nist.gov/vuln/detail/CVE-2026-27794) and [CVE-2026-28277](https://nvd.nist.gov/vuln/detail/CVE-2026-28277)
-
-Supersedes #496007
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 3103baf3889472c75c0001cfd6e0fc3c44c1d764)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498090
-base-commit: 7f8b8875bdb38a70c7b5ceb9ba6a6a8d69859e16
+ .../development/python-modules/langgraph-prebuilt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
+index 246ccccb5f2b..7701e28f4b2d 100644
+--- a/pkgs/development/python-modules/langgraph-prebuilt/default.nix
++++ b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
+@@ -31,14 +31,14 @@
+ # It exists so the langgraph team can iterate on it without having to rebuild langgraph.
+ buildPythonPackage rec {
+   pname = "langgraph-prebuilt";
+-  version = "1.0.5";
++  version = "1.0.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langgraph";
+     tag = "prebuilt==${version}";
+-    hash = "sha256-Vytt5c1GZyQAILs09Z40n80XDoSKXyAb+cFwjK5JySY=";
++    hash = "sha256-Gsh2bCcity0zf9A+FENxwktK5j3WhQOG/jZmhJ18KVE=";
+   };
+ 
+   sourceRoot = "${src.name}/libs/prebuilt";
