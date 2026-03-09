@@ -1,47 +1,48 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] claws-mail: 4.3.1 -> 4.4.0
-Date: Mon, 09 Mar 2026 19:21:43 +0000
-Message-ID: <498316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claws-mail: 4.3.1 -> 4.4.0
+Date: Mon, 09 Mar 2026 19:21:44 +0000
+Message-ID: <498316.patch.ae4a2e92f483@nixpkgs.nixlore.dev>
+In-Reply-To: <498316@nixpkgs.nixlore.dev>
+References: <498316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498316/commits/ae4a2e92f4834d77d9a6a4a6e405a2bc0d0a0971
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.claws-mail.org/news.php
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498316
-base-commit: 0a9288c4f7cf2b9e7dcdcfcd89cd54814e39929e
+ pkgs/by-name/cl/claws-mail/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claws-mail/package.nix b/pkgs/by-name/cl/claws-mail/package.nix
+index 9f67995955e5..63b146f3a33b 100644
+--- a/pkgs/by-name/cl/claws-mail/package.nix
++++ b/pkgs/by-name/cl/claws-mail/package.nix
+@@ -275,11 +275,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "claws-mail";
+-  version = "4.3.1";
++  version = "4.4.0";
+ 
+   src = fetchurl {
+     url = "https://claws-mail.org/download.php?file=releases/claws-mail-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-2K3yEMdnq1glLfxas8aeYD1//bcoGh4zQNLYYGL0aKY=";
++    hash = "sha256-A+BUnV8PzXpZgEGGUkEF0F67XlNNQqS4apqQ9ynKJVs=";
+   };
+ 
+   outputs = [
+@@ -300,9 +300,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace configure.ac \
+-      --replace 'm4_esyscmd([./get-git-version])' '${finalAttrs.version}'
++      --replace-fail 'm4_esyscmd([./get-git-version])' '${finalAttrs.version}'
+     substituteInPlace src/procmime.c \
+-        --subst-var-by MIMEROOTDIR ${shared-mime-info}/share
++      --subst-var-by MIMEROOTDIR ${shared-mime-info}/share
+   '';
+ 
+   nativeBuildInputs = [
