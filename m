@@ -1,31 +1,38 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] libtree: hardcode finalAttrs.pname
-Date: Mon, 09 Mar 2026 01:51:51 +0000
-Message-ID: <498095.patch.86d250434790@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] libwindowswm: hardcode finalAttrs.pname
+Date: Mon, 09 Mar 2026 01:51:52 +0000
+Message-ID: <498095.patch.775a2ee48484@nixpkgs.nixlore.dev>
 In-Reply-To: <498095@nixpkgs.nixlore.dev>
 References: <498095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/86d2504347903693787ec1a57efe9efcb1ac6d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/775a2ee484848aa39e9efaaa1515000da89cb58a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtree/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libwindowswm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtree/package.nix b/pkgs/by-name/li/libtree/package.nix
-index 6ad5681d5ddf..0f180a66e848 100644
---- a/pkgs/by-name/li/libtree/package.nix
-+++ b/pkgs/by-name/li/libtree/package.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-       version = finalAttrs.version;
-     };
-     checkCoreUtils =
--      runCommand "${finalAttrs.pname}-ls-test"
-+      runCommand "libtree-ls-test"
-         {
-           nativeBuildInputs = [
-             finalAttrs.finalPackage
+diff --git a/pkgs/by-name/li/libwindowswm/package.nix b/pkgs/by-name/li/libwindowswm/package.nix
+index f195e4bbd76b..e35ff1fa83be 100644
+--- a/pkgs/by-name/li/libwindowswm/package.nix
++++ b/pkgs/by-name/li/libwindowswm/package.nix
+@@ -33,13 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ) "--enable-malloc0returnsnull";
+ 
+   passthru = {
+-    updateScript = writeScript "update-${finalAttrs.pname}" ''
++    updateScript = writeScript "update-libwindowswm" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p common-updater-scripts
+       version="$(list-directory-versions --pname libWindowsWM \
+         --url https://xorg.freedesktop.org/releases/individual/lib/ \
+         | sort -V | tail -n1)"
+-      update-source-version ${finalAttrs.pname} "$version"
++      update-source-version libwindowswm "$version"
+     '';
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
