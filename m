@@ -1,89 +1,172 @@
-From: "kruziikrel13" <dev@michaelpetersen.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] grayjay: 17 -> 18
-Date: Mon, 09 Mar 2026 13:06:14 +0000
-Message-ID: <498220.patch.4ea1de3cc38a@nixpkgs.nixlore.dev>
-In-Reply-To: <498220@nixpkgs.nixlore.dev>
-References: <498220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.94.0 -> 0.96.0
+Date: Mon, 09 Mar 2026 13:06:15 +0000
+Message-ID: <498162.c4023634345@nixpkgs.nixlore.dev>
+In-Reply-To: <498162@nixpkgs.nixlore.dev>
+References: <498162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498220/commits/4ea1de3cc38a8fa7a250fb386a5fc5bceb15587b
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498162#issuecomment-4023634345
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-original authorship by paczek654321
----
- pkgs/by-name/gr/grayjay/package.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
-index b769e9feb836..c3a24ae3ccd7 100644
---- a/pkgs/by-name/gr/grayjay/package.nix
-+++ b/pkgs/by-name/gr/grayjay/package.nix
-@@ -1,6 +1,7 @@
- {
-   buildDotnetModule,
-   fetchFromGitLab,
-+  fetchurl,
-   dotnetCorePackages,
-   lib,
-   ffmpeg,
-@@ -44,21 +45,26 @@
-   _experimental-update-script-combinators,
-   grayjay-frontend,
-   grayjay-libcurlshim,
-+  unzip,
- }:
- let
--  version = "17";
-+  version = "18";
-   src = fetchFromGitLab {
-     domain = "gitlab.futo.org";
-     owner = "videostreaming";
-     repo = "Grayjay.Desktop";
-     tag = version;
--    hash = "sha256-/oeoLXKewjYkCO7naZNOzauWm1OYDKnsxXY9EkI7fTM=";
-+    hash = "sha256-dhXUjj9x8v1bfHLPxNtcysj/eKeT3kkSeVuX6PKoykE=";
-     fetchSubmodules = true;
-     fetchLFS = true;
-   };
-   getLibrary =
-     pkg: libnm:
-     "${lib.getLib pkg}/lib/lib${libnm}${pkg.drvAttrs.stdenv.hostPlatform.extensions.sharedLibrary}";
-+  justcefNative = fetchurl {
-+    url = "https://static.grayjay.app/justcef/1/JustCefNative-linux-x64.zip";
-+    hash = "sha256-LXOp+QZZcWBd8eP+BpK++AMBo9303+aIDEEYNVWekhE=";
-+  };
- in
- buildDotnetModule (finalAttrs: {
-   pname = "grayjay";
-@@ -88,6 +94,7 @@ buildDotnetModule (finalAttrs: {
-     autoPatchelfHook
-     wrapGAppsHook3
-     copyDesktopItems
-+    unzip
-   ];
- 
-   dontWrapGApps = true;
-@@ -108,7 +115,7 @@ buildDotnetModule (finalAttrs: {
-     "Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj"
-     "Grayjay.Desktop.CEF/Grayjay.Desktop.CEF.csproj"
-     "FUTO.MDNS/FUTO.MDNS/FUTO.MDNS.csproj"
--    "JustCef/DotCef.csproj"
-+    "JustCef/JustCef.csproj"
-   ];
- 
-   testProjectFile = [
-@@ -134,6 +141,11 @@ buildDotnetModule (finalAttrs: {
-   preBuild = ''
-     rm -r Grayjay.ClientServer/wwwroot/web
-     cp -r ${grayjay-frontend} Grayjay.ClientServer/wwwroot/web
-+
-+
-+    mkdir -p JustCef/obj/justcef/net8.0/1/linux-x64
-+    cp ${justcefNative} \
-+      JustCef/obj/justcef/net8.0/1/linux-x64/JustCefNative-linux-x64.zip
-   '';
- 
-   postInstall = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498162`
+Commit: `928290276292c8c00e330934885a80f8f09a4331`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- dbx
+- dbx.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
+
+  :white_check_mark: 20 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- dbx
+- dbx.dist
+
+  :white_check_mark: 20 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- dbx
+- dbx.dist
+
+  :white_check_mark: 20 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- dbx
+- dbx.dist
+
+  :white_check_mark: 20 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.executorch
+<pre>/build/executorch/../executorch/runtime/core/exec_aten/util/scalar_type_util.h:957:3: note: in expansion of macro ‘ET_INTERNAL_SWITCH_CASE_INT_TYPES’
+  957 |   ET_INTERNAL_SWITCH_CASE_INT_TYPES(CTYPE_ALIAS, __VA_ARGS__) \
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/executorch/../executorch/runtime/core/exec_aten/util/scalar_type_util.h:1128:7: note: in expansion of macro ‘ET_INTERNAL_SWITCH_CASE_REAL_TYPES’
+ 1128 |       ET_INTERNAL_SWITCH_CASE_REAL_TYPES(CTYPE_ALIAS, __VA_ARGS__))
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/executorch/kernels/portable/cpu/op_sub.cpp:57:3: note: in expansion of macro ‘ET_SWITCH_REAL_TYPES’
+   57 |   ET_SWITCH_REAL_TYPES(compute_type, ctx, op_name, CTYPE_COMPUTE, [&amp;]() {
+      |   ^~~~~~~~~~~~~~~~~~~~
+[ 98%] Building CXX object kernels/portable/CMakeFiles/optimized_portable_kernels.dir/cpu/util/stack_util.cpp.o
+[ 98%] Building CXX object kernels/portable/CMakeFiles/optimized_portable_kernels.dir/cpu/util/upsample_util.cpp.o
+[ 98%] Linking CXX static library libeigen_blas.a
+[ 98%] Built target eigen_blas
+[ 98%] Linking CXX static library liboptimized_portable_kernels.a
+[ 98%] Built target optimized_portable_kernels
+make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
+make: *** [Makefile:221: portable_lib] Error 2
+error: command &#x27;/nix/store/csry57ibd85gpfl0w73kgpakyjc4i23p-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
