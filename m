@@ -1,41 +1,55 @@
-From: "Shiven Garia" <shivengaria@gmail.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: set kexec-path meson option
-Date: Mon, 09 Mar 2026 08:46:41 +0000
-Message-ID: <498170.patch.ffe0111b604f@nixpkgs.nixlore.dev>
-In-Reply-To: <498170@nixpkgs.nixlore.dev>
-References: <498170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-python-client: 0.28.2 -> 0.28.3
+Date: Mon, 09 Mar 2026 08:47:01 +0000
+Message-ID: <498074.c4022114628@nixpkgs.nixlore.dev>
+In-Reply-To: <498074@nixpkgs.nixlore.dev>
+References: <498074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498170/commits/ffe0111b604fa8b40cde278c0df920c09be1c6dc
-X-GitHub-Login: Shiven0504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498074#issuecomment-4022114628
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since systemd/systemd@c3f32b9, meson no longer probes $PATH to
-locate kexec and instead hardcodes /usr/bin/kexec unless the
--Dkexec-path option is explicitly set.
+## `nixpkgs-review` result
 
-kexec has probably only ever worked on NixOS because of the
-fallback codepath in shutdown.c that reboots via RB_KEXEC when
-the kexec binary isn't found.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Fixes #498149
+Command: `nixpkgs-review pr 498074`
+Commit: [`e0be49277346ff66d3a248ebdd5daa11aabfaa52`](https://github.com/NixOS/nixpkgs/commit/e0be49277346ff66d3a248ebdd5daa11aabfaa52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0be49277346ff66d3a248ebdd5daa11aabfaa52..pull/498074/head))
+Merge: [`cf9e39ce1571dc8e546eaee0fafbd66a67dcfd0d`](https://github.com/NixOS/nixpkgs/commit/cf9e39ce1571dc8e546eaee0fafbd66a67dcfd0d)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/22845176723
+
 ---
- pkgs/os-specific/linux/systemd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 77d8b4666219..b1cf61f349a5 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -560,6 +560,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
-     (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
-   ]
-+  ++ lib.optionals withKexectools [
-+    (lib.mesonOption "kexec-path" "${kexec-tools}/bin/kexec")
-+  ]
-   ++ lib.optionals withKmod [
-     (lib.mesonOption "kmod-path" "${kmod}/bin/kmod")
-   ]
+  :white_check_mark: 2 packages built:
+
+- openapi-python-client
+- openapi-python-client.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openapi-python-client
+- openapi-python-client.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- openapi-python-client
+- openapi-python-client.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- openapi-python-client
+- openapi-python-client.dist
