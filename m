@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.twisted: disable flaky test on Darwin
-Date: Mon, 09 Mar 2026 01:10:11 +0000
-Message-ID: <498084.closed.1773018611@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 01:10:13 +0000
+Message-ID: <498084.reopened.1773018613@nixpkgs.nixlore.dev>
 In-Reply-To: <498084@nixpkgs.nixlore.dev>
 References: <498084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
