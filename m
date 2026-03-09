@@ -1,42 +1,34 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lightningcss:_1.31.0_=E2=86=92_1.32.0?=
-Date: Mon, 09 Mar 2026 07:36:33 +0000
-Message-ID: <498153.patch.efcbaae7d04e@nixpkgs.nixlore.dev>
-In-Reply-To: <498153@nixpkgs.nixlore.dev>
-References: <498153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.manga-reader: 0-unstable-2026-01-16 -> 0-unstable-2026-03-03
+Date: Mon, 09 Mar 2026 07:37:37 +0000
+Message-ID: <498131.c4021763215@nixpkgs.nixlore.dev>
+In-Reply-To: <498131@nixpkgs.nixlore.dev>
+References: <498131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498153/commits/efcbaae7d04ece817b968e725d57e7cf2d7a6378
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498131#issuecomment-4021763215
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightningcss/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@idlip wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/lightningcss/package.nix b/pkgs/by-name/li/lightningcss/package.nix
-index 398bc7030a18..0710b97c23fe 100644
---- a/pkgs/by-name/li/lightningcss/package.nix
-+++ b/pkgs/by-name/li/lightningcss/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lightningcss";
--  version = "1.31.0";
-+  version = "1.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "parcel-bundler";
-     repo = "lightningcss";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K5NgIUYKQVUTQUpoHIrLOobyBkAwNgd3ehzpOOoiFQQ=";
-+    hash = "sha256-JqAzBPYbJq52exCpVTdhd90BQGsbfMOx68PD1xUripg=";
-   };
- 
--  cargoHash = "sha256-aL8qrv+ff2tGMLwq9dncTV74DiZLWChHaSS4WhWUj4Q=";
-+  cargoHash = "sha256-zndBkOJ/U6lLaOJn273TabMAPbz96hQeWs4cPKFDGro=";
- 
-   patches = [
-     # Backport fix for build error for lightningcss-napi
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: idlip is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: idlip is a maintainer of all touched packages.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - fpletz
+> - SchweGELBin
+> - uninsane
+
+:x: Pull Request could not be merged (#305350)
