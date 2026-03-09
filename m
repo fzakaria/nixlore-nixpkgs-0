@@ -1,38 +1,22 @@
-From: "sophronesis" <oleksandr.buzynnyi@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treefmt: format ultimate-doom-builder package
-Date: Mon, 09 Mar 2026 01:07:02 +0000
-Message-ID: <498085.patch.3635afe7d7fd@nixpkgs.nixlore.dev>
-In-Reply-To: <498085@nixpkgs.nixlore.dev>
-References: <498085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: disable flaky test on Darwin
+Date: Mon, 09 Mar 2026 01:10:10 +0000
+Message-ID: <498084.r3912366583@nixpkgs.nixlore.dev>
+In-Reply-To: <498084@nixpkgs.nixlore.dev>
+References: <498084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498085/commits/3635afe7d7fd7f2f9fa74a973d6f195dc8fe26dc
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498084#pullrequestreview-3912366583
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ul/ultimate-doom-builder/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ul/ultimate-doom-builder/package.nix b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-index 6aba629d3472..f9fd4de287af 100644
---- a/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-+++ b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-@@ -94,7 +94,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # GTK, OpenGL, and other libraries are loaded dynamically by Mono at runtime
-     wrapProgram $out/opt/UltimateDoomBuilder/builder \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk2-x11 libGL libpng libx11 ]}"
-+      --prefix LD_LIBRARY_PATH : "${
-+        lib.makeLibraryPath [
-+          gtk2-x11
-+          libGL
-+          libpng
-+          libx11
-+        ]
-+      }"
- 
-     ln -s $out/opt/UltimateDoomBuilder/builder $out/bin/ultimate-doom-builder
- 
+The PR's base branch is set to `master`, but 697 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto f7f03dc67634247eb6787f664a6987c288b2da08 3edb7208f00926db55f50cae796fb465924f2d36
+  git push --force-with-lease
+  ```
