@@ -1,50 +1,56 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feishin: 1.6.0 -> 1.7.0
-Date: Mon, 09 Mar 2026 12:48:45 +0000
-Message-ID: <498213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feishin: 1.6.0 -> 1.7.0
+Date: Mon, 09 Mar 2026 12:48:46 +0000
+Message-ID: <498213.patch.9eda65842a61@nixpkgs.nixlore.dev>
+In-Reply-To: <498213@nixpkgs.nixlore.dev>
+References: <498213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498213/commits/9eda65842a61e2b5d8883dd486a0ac5b08123a1f
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jeffvli/feishin/releases/tag/v1.7.0
-Minor update
-Package copies metainfo to package output now
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498213
-base-commit: c6973c70515b5c53e11b1eb28591974c5121def5
+ pkgs/by-name/fe/feishin/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+index 4e82c1f72f48..0b319f7449c9 100644
+--- a/pkgs/by-name/fe/feishin/package.nix
++++ b/pkgs/by-name/fe/feishin/package.nix
+@@ -16,13 +16,13 @@
+ }:
+ let
+   pname = "feishin";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jeffvli";
+     repo = "feishin";
+     tag = "v${version}";
+-    hash = "sha256-PICVNItpMALffpJvQQXLlHcYu1yDtEUclGYjO25f6ew=";
++    hash = "sha256-DVlZ1ucCr8nP/TMvS2GBxjimdm8cie155vWoYMx7gbM=";
+   };
+ 
+   electron = electron_39;
+@@ -42,7 +42,7 @@ buildNpmPackage {
+       src
+       ;
+     fetcherVersion = 3;
+-    hash = "sha256-K9mwEJA0fZXI2OnVo5y4Zmox3mwO8qLvgLiBaoyYAkg=";
++    hash = "sha256-LeoOksMWZjhVkEjTn5sS2xuX3QxGX8O7iC/3suVwiug=";
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+@@ -120,6 +120,8 @@ buildNpmPackage {
+       --set DISABLE_AUTO_UPDATES 1 \
+       --inherit-argv0
+ 
++    install -Dm644 org.jeffvli.feishin.metainfo.xml $out/share/metainfo/org.jeffvli.feishin.metainfo.xml
++
+     for size in 32 64 128 256 512 1024; do
+       mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+       ln -s \
