@@ -1,44 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqlgen: 0.17.87 -> 0.17.88
-Date: Mon, 09 Mar 2026 02:24:33 +0000
-Message-ID: <498099.patch.663eec8e0c29@nixpkgs.nixlore.dev>
-In-Reply-To: <498099@nixpkgs.nixlore.dev>
-References: <498099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocoon: 0.8.5 -> 0.9.0
+Date: Mon, 09 Mar 2026 02:27:29 +0000
+Message-ID: <498088.r3912531575@nixpkgs.nixlore.dev>
+In-Reply-To: <498088@nixpkgs.nixlore.dev>
+References: <498088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498099/commits/663eec8e0c29459ac7c05265e2360900f76296d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498088#pullrequestreview-3912531575
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gq/gqlgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gq/gqlgen/package.nix b/pkgs/by-name/gq/gqlgen/package.nix
-index 8c0cc9697bf4..bcde338d745c 100644
---- a/pkgs/by-name/gq/gqlgen/package.nix
-+++ b/pkgs/by-name/gq/gqlgen/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "0.17.87";
-+  version = "0.17.88";
- in
- buildGoModule {
-   pname = "gqlgen";
-@@ -16,10 +16,10 @@ buildGoModule {
-     owner = "99designs";
-     repo = "gqlgen";
-     tag = "v${version}";
--    hash = "sha256-e5YWX9+1b6bQtaeWcLMX5LxjbZrbGOcjoQTe5T8n1Kk=";
-+    hash = "sha256-AUQUQfxLO595e2ySBMzCt13nD7eiP8Et6kRe+GmCWyU=";
-   };
- 
--  vendorHash = "sha256-vbOzKcrdjNsddvwN7PeyFixnQbdT2nGMZN5nFbwhcMI=";
-+  vendorHash = "sha256-Wqk0QVsvr70deuBbwKA/9aYdL+DuWWZ9wqgz3MFvjXI=";
- 
-   subPackages = [ "." ];
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498088`
+Commit: `8f38681ad80f19ee6c638532b92afb0f0fb782d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cocoon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cocoon
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cocoon
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
