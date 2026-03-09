@@ -1,29 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11docker: 7.6.0-unstable-2024-04-04 -> 7.8.0
-Date: Mon, 09 Mar 2026 22:15:01 +0000
-Message-ID: <497617.rc2908215177@nixpkgs.nixlore.dev>
-In-Reply-To: <497617.patch.64fccee9ae3d@nixpkgs.nixlore.dev>
-References: <497617@nixpkgs.nixlore.dev> <497617.patch.64fccee9ae3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonargparse: cleanup, skip failing tests
+Date: Mon, 09 Mar 2026 23:06:31 +0000
+Message-ID: <497970.c4027496348@nixpkgs.nixlore.dev>
+In-Reply-To: <497970@nixpkgs.nixlore.dev>
+References: <497970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497617#discussion_r2908215177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497970#issuecomment-4027496348
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/x1/x11docker/package.nix b/pkgs/by-name/x1/x11docker/package.nix
-> @@ -25,14 +25,14 @@
-> [...]
-> +  version = "7.8.0";
->    src = fetchFromGitHub {
->      owner = "mviereck";
->      repo = "x11docker";
-> -    rev = "cb29a996597839239e482409b895353b1097ce3b";
-> -    sha256 = "sha256-NYMr2XZ4m6uvuIGO+nzX2ksxtVLJL4zy/JebxeAvqD4=";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-mOxPNT6psRBTuTrMgASBTBr3dZzCSxanSkHKF84lmO8=";
+## `nixpkgs-review` result
 
-```suggestion
-    hash = "sha256-mOxPNT6psRBTuTrMgASBTBr3dZzCSxanSkHKF84lmO8=";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497970 --package python314Packages.jsonargparse --package python3Packages.jsonargparse`
+Commit: `2f5a948513aac2b0c2c396ec83290e686b6ca586`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.jsonargparse
+- python314Packages.jsonargparse.dist (python314Packages.jsonargparse.dist.dist)
+- python3Packages.jsonargparse
+- python3Packages.jsonargparse.dist (python3Packages.jsonargparse.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.jsonargparse
+- python314Packages.jsonargparse.dist (python314Packages.jsonargparse.dist.dist)
+- python3Packages.jsonargparse
+- python3Packages.jsonargparse.dist (python3Packages.jsonargparse.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.jsonargparse
+- python314Packages.jsonargparse.dist (python314Packages.jsonargparse.dist.dist)
+- python3Packages.jsonargparse
+- python3Packages.jsonargparse.dist (python3Packages.jsonargparse.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.jsonargparse
+- python314Packages.jsonargparse.dist (python314Packages.jsonargparse.dist.dist)
+- python3Packages.jsonargparse
+- python3Packages.jsonargparse.dist (python3Packages.jsonargparse.dist.dist)
