@@ -1,15 +1,83 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hicolor-icon-theme: add patch to support 1024x1024 resolution
-Date: Mon, 09 Mar 2026 17:23:10 +0000
-Message-ID: <497432.c4025464830@nixpkgs.nixlore.dev>
-In-Reply-To: <497432@nixpkgs.nixlore.dev>
-References: <497432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.identify: 2.6.16 -> 2.6.17
+Date: Mon, 09 Mar 2026 17:28:38 +0000
+Message-ID: <497345.c4025503537@nixpkgs.nixlore.dev>
+In-Reply-To: <497345@nixpkgs.nixlore.dev>
+References: <497345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497432#issuecomment-4025464830
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497345#issuecomment-4025503537
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do agree, I'm just not sure if we can reasonably expect anything to come of it, there's been an open issue about adding it [since 2016](https://gitlab.freedesktop.org/xdg/default-icon-theme/-/issues/3). I'd be happy to create the upstream PR, but we'd still be vendoring it for now, right?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497345`
+Commit: `d1980bcd6b4d3c58f1b04c814defe706be18c961`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+
+  :white_check_mark: 25 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- check-jsonschema
+- check-jsonschema.dist
+- jj-pre-push
+- jj-pre-push.dist
+- pre-commit
+- pre-commit.dist
+- python313Packages.identify
+- python313Packages.identify.dist
+- python313Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python314Packages.identify
+- python314Packages.identify.dist
+- python314Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
+- tmuxPlugins.tmux-which-key
+
+---
+
+Error logs: `x86_64-linux`
+
+tt-smi
+<pre>adding &#x27;tt_smi/log.py&#x27;
+adding &#x27;tt_smi/tt_smi.py&#x27;
+adding &#x27;tt_smi/tt_smi_backend.py&#x27;
+adding &#x27;tt_smi/tt_smi_style.css&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE_understanding.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/METADATA&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/WHEEL&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/entry_points.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/top_level.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built tt_smi-3.0.30-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for tt_smi-3.0.30-py3-none-any.whl
+  - tt-tools-common==1.4.28 not satisfied by version 1.6.0</pre>
