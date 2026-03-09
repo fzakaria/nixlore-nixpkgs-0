@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix_required_mounts.py::symlink_parents returns non-existent paths
-Date: Mon, 09 Mar 2026 05:57:03 +0000
-Message-ID: <497824.c4021344644@nixpkgs.nixlore.dev>
-In-Reply-To: <497824@nixpkgs.nixlore.dev>
-References: <497824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_6_19.virtualbox: fix build
+Date: Mon, 09 Mar 2026 06:09:35 +0000
+Message-ID: <497995.c4021386907@nixpkgs.nixlore.dev>
+In-Reply-To: <497995@nixpkgs.nixlore.dev>
+References: <497995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497824#issuecomment-4021344644
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497995#issuecomment-4021386907
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jfly oof, shame on me; Just glancing over, but I think this is meant to recursively resolve a symlink, and return a trace of all intermediate symlinks. Not sure why I'm checking for `is_relative_to` instead of `!is_absolute`. "Parent" as equivalent/dual to "target", probably better renamed
+Thanks for the PR. As far as I can remember, VirtualBox 7.2.6 just had initial support for linux 6.19 and the VirtualBox Guest Additions. Not for the host part. Hence, this PR would add a new "feature". Instead of merging this PR, I would prefer to just wait for the next VirtualBox release.
