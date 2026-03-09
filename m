@@ -1,48 +1,65 @@
-From: "punsii" <punsii@users.noreply.github.com>
+From: "Paul Menhart" <paul@menhart.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbomqs: init at 2.1.3
-Date: Mon, 09 Mar 2026 12:51:16 +0000
-Message-ID: <498215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbomqs: init at 2.1.3
+Date: Mon, 09 Mar 2026 12:51:17 +0000
+Message-ID: <498215.patch.58a6bdf9abd7@nixpkgs.nixlore.dev>
+In-Reply-To: <498215@nixpkgs.nixlore.dev>
+References: <498215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498215/commits/58a6bdf9abd74ebcff9987de771ed4c7f4fdbb6e
 X-GitHub-Login: punsii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [sbomqs](https://github.com/interlynk-io/sbomqs), a tool for validating the quality and compliance of SBOMs.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498215
-base-commit: 560a0e606ce5c65a221aa5271c5d46cd16ed9bbc
+ pkgs/by-name/sb/sbomqs/package.nix | 40 ++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/sb/sbomqs/package.nix
+
+diff --git a/pkgs/by-name/sb/sbomqs/package.nix b/pkgs/by-name/sb/sbomqs/package.nix
+new file mode 100644
+index 000000000000..a19f8c84aa7d
+--- /dev/null
++++ b/pkgs/by-name/sb/sbomqs/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "sbomqs";
++  version = "2.1.3";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "interlynk-io";
++    repo = "sbomqs";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-I3KxHXcAqLD94/pt2aE/V21xIN5OBVkVp5LWeIuf+iA=";
++  };
++
++  vendorHash = "sha256-yEIY5qaXiT1TNoj/t3S0CG8SR5dMr/uDEFfgdoLdSSs=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X sigs.k8s.io/release-utils/version.gitVersion=v${finalAttrs.version}"
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++
++  meta = with lib; {
++    description = "A comprehensive SBOM quality and compliance tool";
++    homepage = "https://github.com/interlynk-io/sbomqs";
++    license = licenses.asl20;
++    maintainers = [ ];
++    mainProgram = "sbomqs";
++  };
++})
