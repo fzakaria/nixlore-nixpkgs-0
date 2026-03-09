@@ -1,47 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.numpy: 2.4.2 -> 2.4.3
-Date: Mon, 09 Mar 2026 18:07:57 +0000
-Message-ID: <498302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.numpy: 2.4.2 -> 2.4.3
+Date: Mon, 09 Mar 2026 18:07:58 +0000
+Message-ID: <498302.patch.589dbec25ffd@nixpkgs.nixlore.dev>
+In-Reply-To: <498302@nixpkgs.nixlore.dev>
+References: <498302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498302/commits/589dbec25ffdded748c9917458dcc7d35c7e10e6
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/numpy/numpy/compare/v2.4.2...v2.4.3
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/numpy/numpy/releases/tag/v2.4.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498302
-base-commit: bf295325918aeaa171d44f5c995f1a91e241fdca
+ pkgs/development/python-modules/numpy/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+index 681b659d3f01..4586642e4219 100644
+--- a/pkgs/development/python-modules/numpy/2.nix
++++ b/pkgs/development/python-modules/numpy/2.nix
+@@ -35,7 +35,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "numpy";
+-  version = "2.4.2";
++  version = "2.4.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "numpy";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-HFNa7siXRIBBjWrkqQd8QAPWQQsTrYFXNq2DRzVmkQk=";
++    hash = "sha256-S/mP/K4GSAmqks2UbOa2Y4f1oT5RJBg3RLlA7WsVOOU=";
+   };
+ 
+   patches = lib.optionals python.hasDistutilsCxxPatch [
