@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.triton: add patch to support ROCm gfx906 target
-Date: Mon, 09 Mar 2026 22:59:57 +0000
-Message-ID: <497412.r3918715017@nixpkgs.nixlore.dev>
-In-Reply-To: <497412@nixpkgs.nixlore.dev>
-References: <497412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qss-m: init at 1.6.5
+Date: Mon, 09 Mar 2026 23:33:40 +0000
+Message-ID: <497090.rc2908499927@nixpkgs.nixlore.dev>
+In-Reply-To: <497090.patch.b9cd7502b0f0@nixpkgs.nixlore.dev>
+References: <497090@nixpkgs.nixlore.dev> <497090.patch.b9cd7502b0f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497412#pullrequestreview-3918715017
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497090#discussion_r2908499927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/qs/qss-m/package.nix b/pkgs/by-name/qs/qss-m/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    zlib
+> +    gnutls
+> +    libx11
+> +  ];
+> +
+> +  buildFlags = [
+> +    "DO_USERDIRS=1"
+> +    # Makefile defaults
 
-(Needs some minimal testing)
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Do we really need to repeat the defaults?
