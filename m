@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pywerview: 0.7.5 -> 0.7.6
-Date: Mon, 09 Mar 2026 20:30:08 +0000
-Message-ID: <498141.c4026712200@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 20:30:59 +0000
+Message-ID: <498141.c4026716406@nixpkgs.nixlore.dev>
 In-Reply-To: <498141@nixpkgs.nixlore.dev>
 References: <498141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498141#issuecomment-4026712200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498141#issuecomment-4026716406
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
