@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.69.1 -> 0.69.3
+Subject: Re: [PATCH 0/1] mini-calc: 4.0.3 -> 4.0.4
 Date: Mon, 09 Mar 2026 17:43:21 +0000
-Message-ID: <498059.merged.1773078201@nixpkgs.nixlore.dev>
-In-Reply-To: <498059@nixpkgs.nixlore.dev>
-References: <498059@nixpkgs.nixlore.dev>
+Message-ID: <498233.merged.1773078201@nixpkgs.nixlore.dev>
+In-Reply-To: <498233@nixpkgs.nixlore.dev>
+References: <498233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498059
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498233
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06f7a66a918eca601529d20451383d555106a25b.
+Merged into master as 6b3f83f9e62ab9baba038d7172835e2cfc6a4007.
