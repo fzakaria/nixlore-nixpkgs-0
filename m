@@ -2,11 +2,11 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/53] home-assistant: 2026.2.3 -> 2026.3.1
 Date: Mon, 09 Mar 2026 01:33:53 +0000
-Message-ID: <496442.c4020557430@nixpkgs.nixlore.dev>
+Message-ID: <496442.c4020557442@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442#issuecomment-4020557430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442#issuecomment-4020557442
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 496442 --additional-package home-assistant.tests`
-Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
+Commit: `772fa381c74975141914f99c902bec6b28fec99e`
 
 ---
 ### `x86_64-linux`
@@ -46,7 +46,7 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
-  :x: 105 packages failed to build:
+  :x: 110 packages failed to build:
 
 - alpaca
 - certbot-full
@@ -83,6 +83,7 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - home-assistant.tests.components.sonos (tests.home-assistant-component-tests.sonos)
 - home-assistant.tests.components.switch (tests.home-assistant-component-tests.switch)
 - home-assistant.tests.components.switch_as_x (tests.home-assistant-component-tests.switch_as_x)
+- home-assistant.tests.components.syncthru (tests.home-assistant-component-tests.syncthru)
 - home-assistant.tests.components.synology_dsm (tests.home-assistant-component-tests.synology_dsm)
 - home-assistant.tests.components.systemmonitor (tests.home-assistant-component-tests.systemmonitor)
 - home-assistant.tests.components.tami4 (tests.home-assistant-component-tests.tami4)
@@ -117,6 +118,8 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - python313Packages.misaki.dist
 - python313Packages.pyinsteon
 - python313Packages.pyinsteon.dist
+- python313Packages.pysyncthru
+- python313Packages.pysyncthru.dist
 - python313Packages.segments
 - python313Packages.segments.dist
 - python313Packages.smpclient
@@ -139,6 +142,8 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - python314Packages.phonemizer.dist
 - python314Packages.pyinsteon
 - python314Packages.pyinsteon.dist
+- python314Packages.pysyncthru
+- python314Packages.pysyncthru.dist
 - python314Packages.segments
 - python314Packages.segments.dist
 - python314Packages.smpclient
@@ -154,7 +159,7 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - visidata
 - visidata.dist
 
-  :white_check_mark: 1677 packages built:
+  :white_check_mark: 1672 packages built:
 
 - ble-serial (python313Packages.ble-serial)
 - ble-serial.dist (python313Packages.ble-serial.dist)
@@ -1076,7 +1081,6 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - home-assistant.tests.components.switchbot_cloud (tests.home-assistant-component-tests.switchbot_cloud)
 - home-assistant.tests.components.switcher_kis (tests.home-assistant-component-tests.switcher_kis)
 - home-assistant.tests.components.syncthing (tests.home-assistant-component-tests.syncthing)
-- home-assistant.tests.components.syncthru (tests.home-assistant-component-tests.syncthru)
 - home-assistant.tests.components.system_bridge (tests.home-assistant-component-tests.system_bridge)
 - home-assistant.tests.components.system_health (tests.home-assistant-component-tests.system_health)
 - home-assistant.tests.components.system_log (tests.home-assistant-component-tests.system_log)
@@ -1449,8 +1453,6 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - python313Packages.pyswitchbot.dist
 - python313Packages.pyswitchmate
 - python313Packages.pyswitchmate.dist
-- python313Packages.pysyncthru
-- python313Packages.pysyncthru.dist
 - python313Packages.python-bsblan
 - python313Packages.python-bsblan.dist
 - python313Packages.python-matter-server
@@ -1741,8 +1743,6 @@ Commit: `200315e1f1755a72fb05dc2e639754ddc172ab87`
 - python314Packages.pyswitchbot.dist
 - python314Packages.pyswitchmate
 - python314Packages.pyswitchmate.dist
-- python314Packages.pysyncthru
-- python314Packages.pysyncthru.dist
 - python314Packages.python-bsblan
 - python314Packages.python-bsblan.dist
 - python314Packages.python-matter-server
