@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hf-xet: 1.2.0 -> 1.3.2
-Date: Mon, 09 Mar 2026 23:19:39 +0000
-Message-ID: <498073.merged.1773098379@nixpkgs.nixlore.dev>
-In-Reply-To: <498073@nixpkgs.nixlore.dev>
-References: <498073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] python3Packages.langgraph*: security fixes
+Date: Mon, 09 Mar 2026 23:27:26 +0000
+Message-ID: <498090.c4027588130@nixpkgs.nixlore.dev>
+In-Reply-To: <498090@nixpkgs.nixlore.dev>
+References: <498090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498073
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498090#issuecomment-4027588130
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9183e1dc9268e6599e82f7f44fd306f3b18e6713.
+Darwin is a little concerning, but we can investigate it in more detail after this is fixed.
