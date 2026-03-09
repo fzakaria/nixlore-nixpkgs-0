@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openasar: 0-unstable-2026-02-23 -> 0-unstable-2026-03-04
-Date: Mon, 09 Mar 2026 15:45:30 +0000
-Message-ID: <498271.patch.5d5382e47bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <498271@nixpkgs.nixlore.dev>
-References: <498271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] discord: 0.0.125 -> 0.0.127
+Date: Mon, 09 Mar 2026 15:45:31 +0000
+Message-ID: <498272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498271/commits/5d5382e47bb7b987261ed01c6f2765bd27045bd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498272
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13a682f08cdc27a28e7f4f5b8e07166e3b73d75d)
----
- pkgs/by-name/op/openasar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #495429.
 
-diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
-index ab9fddf48cef..bd940595d8cf 100644
---- a/pkgs/by-name/op/openasar/package.nix
-+++ b/pkgs/by-name/op/openasar/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openasar";
--  version = "0-unstable-2026-02-23";
-+  version = "0-unstable-2026-03-04";
- 
-   src = fetchFromGitHub {
-     owner = "GooseMod";
-     repo = "OpenAsar";
--    rev = "31dfb7bcc0dfecc9e4ef62b65fbc5dcbc34d04fc";
--    hash = "sha256-/Uc5u7YT2LxRkUtPyZ9Y9MQvKDmwQUSmexQFby9MWzI=";
-+    rev = "a75870297df907d43ac6565385b0af4a781cf6fe";
-+    hash = "sha256-tEKt2Qfk29HP448keMb7JR4+iTR3AXCho7PdkF0D1i0=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498272
+base-commit: 424ed4eb865412f1207362687f64492880688b81
