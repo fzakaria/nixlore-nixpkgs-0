@@ -1,46 +1,31 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] errands: fix dependencies for version 46.2.10
-Date: Mon, 09 Mar 2026 07:56:56 +0000
-Message-ID: <498159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] errands: fix dependencies for version 46.2.10
+Date: Mon, 09 Mar 2026 07:56:57 +0000
+Message-ID: <498159.patch.d83d38c7d6e5@nixpkgs.nixlore.dev>
+In-Reply-To: <498159@nixpkgs.nixlore.dev>
+References: <498159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498159/commits/d83d38c7d6e59a2f22440aa500712eadccb357f7
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added urllib3 and requests to `propagatedBuildInputs`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498159
-base-commit: 3cae590b876f5fafeb948c30a7a6d1d80b4f0ef5
+ pkgs/by-name/er/errands/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/er/errands/package.nix b/pkgs/by-name/er/errands/package.nix
+index 2f7c2161415a..c6c68ff8c83a 100644
+--- a/pkgs/by-name/er/errands/package.nix
++++ b/pkgs/by-name/er/errands/package.nix
+@@ -52,6 +52,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     lxml
+     caldav
+     pycryptodomex
++    urllib3
++    requests
+   ];
+ 
+   dontWrapGApps = true;
