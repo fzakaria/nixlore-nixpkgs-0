@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau-lsp: 1.62.0 -> 1.64.1
-Date: Mon, 09 Mar 2026 07:48:02 +0000
-Message-ID: <498155.patch.186f10a64c14@nixpkgs.nixlore.dev>
-In-Reply-To: <498155@nixpkgs.nixlore.dev>
-References: <498155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu-cli: 1.7.0 -> 1.8.0
+Date: Mon, 09 Mar 2026 07:50:04 +0000
+Message-ID: <498146.c4021820097@nixpkgs.nixlore.dev>
+In-Reply-To: <498146@nixpkgs.nixlore.dev>
+References: <498146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498155/commits/186f10a64c1469928bf13a7a3995be2ea727b79f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498146#issuecomment-4021820097
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau-lsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-index ed127baf3744..9beba0519052 100644
---- a/pkgs/by-name/lu/luau-lsp/package.nix
-+++ b/pkgs/by-name/lu/luau-lsp/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau-lsp";
--  version = "1.62.0";
-+  version = "1.64.1";
- 
-   src = fetchFromGitHub {
-     owner = "JohnnyMorganz";
-     repo = "luau-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-dbuya7mjS0tZUX0nHHDoM7TXS/n9wAfXgcSBsfNW94M=";
-+    hash = "sha256-8vUFPs+8SjeXxtNkLCepv27tLekBunqsrPj/IWONUVA=";
-     fetchSubmodules = true;
-   };
- 
+@NixOS/nixpkgs-merge-bot merge
