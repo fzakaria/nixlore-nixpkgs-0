@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffnav: fix cross
-Date: Mon, 09 Mar 2026 13:55:17 +0000
-Message-ID: <498174.c4023968543@nixpkgs.nixlore.dev>
-In-Reply-To: <498174@nixpkgs.nixlore.dev>
-References: <498174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rpp-opencl: drop as OpenCL variant is broken and unmaintained
+Date: Mon, 09 Mar 2026 13:59:41 +0000
+Message-ID: <498102.r3915616086@nixpkgs.nixlore.dev>
+In-Reply-To: <498102@nixpkgs.nixlore.dev>
+References: <498102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498174#issuecomment-4023968543
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498102#pullrequestreview-3915616086
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
