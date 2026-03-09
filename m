@@ -1,48 +1,72 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntfy-sh: 2.17.0 -> 2.18.0
-Date: Mon, 09 Mar 2026 04:05:42 +0000
-Message-ID: <498116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntfy-sh: 2.17.0 -> 2.18.0
+Date: Mon, 09 Mar 2026 04:05:43 +0000
+Message-ID: <498116.patch.e1748cf44172@nixpkgs.nixlore.dev>
+In-Reply-To: <498116@nixpkgs.nixlore.dev>
+References: <498116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498116/commits/e1748cf44172abd5447dd5f48953e144cdb75250
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/binwiederhier/ntfy/releases/tag/v2.18.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498116
-base-commit: 44ed92959f63dc7533649e42e9a6303e7833a2aa
+ pkgs/by-name/nt/ntfy-sh/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
+index 4a9bacb82a19..ecc98205b095 100644
+--- a/pkgs/by-name/nt/ntfy-sh/package.nix
++++ b/pkgs/by-name/nt/ntfy-sh/package.nix
+@@ -17,7 +17,7 @@ buildGoModule (
+     ui = buildNpmPackage {
+       inherit (finalAttrs) src version;
+       pname = "ntfy-sh-ui";
+-      npmDepsHash = "sha256-d73rymqCKalsjAwHSJshEovmUHJStfGt8wcZYN49sHY=";
++      npmDepsHash = "sha256-eBGtw3R0mm26kQcxs7ODNpdAQGaBlRxn9ERn48zwuag=";
+ 
+       prePatch = ''
+         cd web/
+@@ -37,16 +37,16 @@ buildGoModule (
+   in
+   {
+     pname = "ntfy-sh";
+-    version = "2.17.0";
++    version = "2.18.0";
+ 
+     src = fetchFromGitHub {
+       owner = "binwiederhier";
+       repo = "ntfy";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-/dxILAkye1HwYcybnx1WrMRK2jXZMrxal2ZKm6y2bWc=";
++      hash = "sha256-QyApZObrCVcTD2ZFKJdv7Ghr0lYote4L6VELnL13KAc=";
+     };
+ 
+-    vendorHash = "sha256-/mQ+UwBYz78mPVVwYgsSYatE00ce2AKXJdx+nl6oT8E=";
++    vendorHash = "sha256-mX7o1nXKhzzbSwJ4xmhg9ZQn4l5fIJDgIszxrgxPUKc=";
+ 
+     doCheck = false;
+ 
+@@ -56,6 +56,11 @@ buildGoModule (
+       "-X main.version=${finalAttrs.version}"
+     ];
+ 
++    excludedPackages = [
++      # main module (heckel.io/ntfy/v2) does not contain package heckel.io/ntfy/v2/tools/loadtest
++      "tools/loadtest"
++    ];
++
+     nativeBuildInputs = [
+       debianutils
+       mkdocs
+@@ -81,6 +86,7 @@ buildGoModule (
+     meta = {
+       description = "Send push notifications to your phone or desktop via PUT/POST";
+       homepage = "https://ntfy.sh";
++      changelog = "https://github.com/binwiederhier/ntfy/releases/tag/v${finalAttrs.version}";
+       license = lib.licenses.asl20;
+       maintainers = with lib.maintainers; [
+         arjan-s
