@@ -1,10 +1,12 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpcap: allow building with RDMA protocol support
-Date: Mon, 09 Mar 2026 17:53:40 +0000
-Message-ID: <498298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpcap: allow building with RDMA protocol support
+Date: Mon, 09 Mar 2026 17:53:41 +0000
+Message-ID: <498298.patch.8abcd1fb0447@nixpkgs.nixlore.dev>
+In-Reply-To: <498298@nixpkgs.nixlore.dev>
+References: <498298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498298/commits/8abcd1fb0447850aabb2aaf7e882b76abafdaf38
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 disabled by default for a couple reasons:
 1. enabling would cause a mass-rebuild.
-2. libpcap is an indirect input to rdma-core, hence a circular dependency. but rdma-core doesn't actually use libpcap: this loop will be removed by <https://github.com/NixOS/nixpkgs/pull/498294>.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+2. libpcap is an indirect input to rdma-core, hence a circular
+   dependency. but rdma-core doesn't actually use libpcap: this loop
+   will be removed by <https://github.com/NixOS/nixpkgs/pull/498294>.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498298
-base-commit: 099fe3bc4928816f3d72e871f3e229f3837f0fc4
+ pkgs/by-name/li/libpcap/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/li/libpcap/package.nix b/pkgs/by-name/li/libpcap/package.nix
+index 057d3e08e4dc..fefde4c82aa9 100644
+--- a/pkgs/by-name/li/libpcap/package.nix
++++ b/pkgs/by-name/li/libpcap/package.nix
+@@ -10,7 +10,9 @@
+   libnl,
+   libxcrypt,
+   pkg-config,
++  rdma-core,
+   withBluez ? false,
++  withRdma ? false,
+   withRemote ? false,
+ 
+   # for passthru.tests
+@@ -46,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     bash
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ libnl ]
++  ++ lib.optionals withRdma [ rdma-core ]
+   ++ lib.optionals withRemote [ libxcrypt ]
+   ++ lib.optionals withBluez [ bluez ];
+ 
+@@ -63,6 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "--disable-universal"
+   ]
++  ++ lib.optionals withRdma [
++    "--enable-rdma"
++  ]
+   ++ lib.optionals withRemote [
+     "--enable-remote"
+   ]
