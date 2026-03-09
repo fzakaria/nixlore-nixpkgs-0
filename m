@@ -1,38 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fabric-ai: 1.4.425 -> 1.4.433
-Date: Mon, 09 Mar 2026 05:06:16 +0000
-Message-ID: <498125.patch.4117a28eb7be@nixpkgs.nixlore.dev>
-In-Reply-To: <498125@nixpkgs.nixlore.dev>
-References: <498125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.65.0 -> 1.66.0
+Date: Mon, 09 Mar 2026 05:06:18 +0000
+Message-ID: <498124.c4021150322@nixpkgs.nixlore.dev>
+In-Reply-To: <498124@nixpkgs.nixlore.dev>
+References: <498124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498125/commits/4117a28eb7bed16a06a5645c4f49a6cab3a29267
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498124#issuecomment-4021150322
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fabric-ai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
-index eda54754aafa..4dd5f3bcf7da 100644
---- a/pkgs/by-name/fa/fabric-ai/package.nix
-+++ b/pkgs/by-name/fa/fabric-ai/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fabric-ai";
--  version = "1.4.425";
-+  version = "1.4.433";
- 
-   src = fetchFromGitHub {
-     owner = "danielmiessler";
-     repo = "fabric";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QYfRO0vjONZ1DqsW+Rnh0KycDTzSs5uetEFEaFY1i4M=";
-+    hash = "sha256-PsAG5qmlviae+4xuHa1pOHYEIqYvNX3yY57bWcgjA2s=";
-   };
- 
-   vendorHash = "sha256-aE2b6Pe3v+2kT7nSHrmW3Vd/0ky6SQMag6ndsWuYSqs=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498124`
+Commit: `664429400761d8fbeebde8222349466f99d4b802`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- vllm (python313Packages.vllm)
+- vllm.dist (python313Packages.vllm.dist)
+
+  :white_check_mark: 29 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- frigate
+- gpt-cli
+- gpt-cli.dist
+- newelle
+- open-webui
+- open-webui.dist
+- python313Packages.chatlas
+- python313Packages.chatlas.dist
+- python313Packages.google-genai
+- python313Packages.google-genai.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-google-genai.dist
+- python313Packages.outlines
+- python313Packages.outlines.dist
+- python314Packages.chatlas
+- python314Packages.chatlas.dist
+- python314Packages.google-genai
+- python314Packages.google-genai.dist
+- python314Packages.instructor
+- python314Packages.instructor.dist
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-google-genai.dist
+- shell-gpt
+- shell-gpt.dist
+- tests.home-assistant-component-tests.google_generative_ai_conversation
+
+---
+
+Error logs: `x86_64-linux`
+
+vllm
+<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/f3xi0pwk0lsqv918iwzzs6pph9c2s83n-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
+    super().run_command(command)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/f3xi0pwk0lsqv918iwzzs6pph9c2s83n-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
+    cmd_obj.run()
+    ~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 370, in run
+  File &quot;/nix/store/f3xi0pwk0lsqv918iwzzs6pph9c2s83n-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
+    _build_ext.run(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File &quot;/nix/store/f3xi0pwk0lsqv918iwzzs6pph9c2s83n-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
+    self.build_extensions()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
+  File &quot;/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=8&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
