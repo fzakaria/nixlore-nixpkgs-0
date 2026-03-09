@@ -1,15 +1,17 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "petrkozorezov" <petrkozorezov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wal-g: version update and major refactoring to allow handling of other databases
-Date: Mon, 09 Mar 2026 08:37:18 +0000
-Message-ID: <497414.c4022066765@nixpkgs.nixlore.dev>
-In-Reply-To: <497414@nixpkgs.nixlore.dev>
-References: <497414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] couchbase-shell: 1.1.0 -> 1.2.0
+Date: Mon, 09 Mar 2026 08:43:54 +0000
+Message-ID: <497371.r3913765002@nixpkgs.nixlore.dev>
+In-Reply-To: <497371@nixpkgs.nixlore.dev>
+References: <497371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497414#issuecomment-4022066765
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497371#pullrequestreview-3913765002
+X-GitHub-Login: petrkozorezov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you do still need to provide `wal-g` as a package and phase that out in a later step, but maybe @NixOS/nixpkgs-vet know how to deal with this situation
+Approved.
+
+Reviewed-by: petrkozorezov <petrkozorezov@users.noreply.github.com>
