@@ -1,33 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.julialang.language-julia: 1.187.2 -> 1.189.2
-Date: Mon, 09 Mar 2026 11:10:30 +0000
-Message-ID: <498192.patch.07b37a138d3b@nixpkgs.nixlore.dev>
-In-Reply-To: <498192@nixpkgs.nixlore.dev>
-References: <498192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 14.0.2 -> 14.0.3, forgejo-lts: 11.0.10 -> 11.0.11
+Date: Mon, 09 Mar 2026 11:11:04 +0000
+Message-ID: <498180.r3914651195@nixpkgs.nixlore.dev>
+In-Reply-To: <498180@nixpkgs.nixlore.dev>
+References: <498180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498192/commits/07b37a138d3b4b140b17e335528acd0b2b1be157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498180#pullrequestreview-3914651195
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1f3de6bb4a33..1d598ad9eb45 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2615,8 +2615,8 @@ let
-         mktplcRef = {
-           name = "language-julia";
-           publisher = "julialang";
--          version = "1.187.2";
--          hash = "sha256-LYpcccJy+asBicetU6WD4yIvMDQTbg4b9GY20+TYsnc=";
-+          version = "1.189.2";
-+          hash = "sha256-ydnE34xD2u5cwPOJezXtSbC/JXrGz4j1QL26YaWjfoU=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/julialang.language-julia/changelog";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498180 --additional-package forgejo-lts.tests --additional-package forgejo.tests`
+Commit: `800bfd5bbc86ca9435074a7916305a480944e80d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.data
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
