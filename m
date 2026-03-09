@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] docker: 29.2.1 -> 29.3.0
-Date: Mon, 09 Mar 2026 20:55:36 +0000
-Message-ID: <498352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: 29.2.1 -> 29.3.0
+Date: Mon, 09 Mar 2026 20:55:37 +0000
+Message-ID: <498352.patch.37e85a645de8@nixpkgs.nixlore.dev>
+In-Reply-To: <498352@nixpkgs.nixlore.dev>
+References: <498352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498352/commits/37e85a645de871c2b895a42fb7d56b85b76b169d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #496961.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 78d93ccec0250bbf31bd6978caf6102c3a89430e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498352
-base-commit: 0854421cd17e4793b8571dd7020472a471705c51
+ pkgs/applications/virtualization/docker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 3f6667009939..d20a98e1c60c 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -434,14 +434,14 @@ in
+ 
+   docker_29 =
+     let
+-      version = "29.2.1";
++      version = "29.3.0";
+     in
+     callPackage dockerGen {
+       inherit version;
+       cliRev = "v${version}";
+-      cliHash = "sha256-9foA1MThtq1sQnwki+cxPuU1dZbukOgdMg99Z1EElxk=";
++      cliHash = "sha256-h4GyKwAbeF5y971iH4zRmfnvx/PxbttPBWc12u5IYvQ=";
+       mobyRev = "docker-v${version}";
+-      mobyHash = "sha256-LN/IVgKdBwpTR2fUq2Syi6zWP4YN7DQS4bfJVk8Agtg=";
++      mobyHash = "sha256-CYkZ9geZPQdWMqFc3MOT9aA0GVBtsoRVzxZU801DKlA=";
+       runcRev = "v1.3.4";
+       runcHash = "sha256-1IfY08sBoDpbLrwz1AKBRSTuCZyOgQzYPHTDUI6fOZ8=";
+       containerdRev = "v2.2.1";
