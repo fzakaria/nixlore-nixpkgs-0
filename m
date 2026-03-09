@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl3-shadercross: 0-unstable-2025-12-30 -> 0-unstable-2026-03-01
-Date: Mon, 09 Mar 2026 10:33:36 +0000
-Message-ID: <498182.patch.e1b5b75fd876@nixpkgs.nixlore.dev>
-In-Reply-To: <498182@nixpkgs.nixlore.dev>
-References: <498182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] linphonePackages: fix source fetching, linphone-sdk: 5.4.47 -> 5.4.85, linphone-desktop: 5.3.1 -> 5.3.3
+Date: Mon, 09 Mar 2026 10:34:28 +0000
+Message-ID: <498183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498182/commits/e1b5b75fd876c88199575ef4003f6aa47df0e39f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498183
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl3-shadercross/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Waited a bit to see whether the derivation breaks _again_, but looks good fortunately. Although 25.04 is basically right around the corner, I think it's still worth backporting this part to enable users to patch the derivation and/or build without having to rely on the binary
 
-diff --git a/pkgs/by-name/sd/sdl3-shadercross/package.nix b/pkgs/by-name/sd/sdl3-shadercross/package.nix
-index 03cf32663093..72f8134ca376 100644
---- a/pkgs/by-name/sd/sdl3-shadercross/package.nix
-+++ b/pkgs/by-name/sd/sdl3-shadercross/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl3-shadercross";
--  version = "0-unstable-2025-12-30";
-+  version = "0-unstable-2026-03-01";
- 
-   outputs = [
-     "out"
-@@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL_shadercross";
--    rev = "7b7365a86611b2a7b6462e521cf1c43a037d0970";
--    hash = "sha256-4HAdX2+yqk5a+UfpCdAaF0o0Dxv2PTtxPU7I205KfXk=";
-+    rev = "3a314481ede01f5d966f0e834019942e34c02b82";
-+    hash = "sha256-ngJymfBU9YzVEHmNpAlkHQ3Q3UDN6OCq/2kuZIHQjcw=";
-   };
- 
-   strictDeps = true;
+For the original PR, see https://github.com/NixOS/nixpkgs/pull/487626
+
+This PR also updates Linphone from 5.3.2 to 5.3.3.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498183
+base-commit: 397b2b93739ce0944a5dd912894ec51c3b090d3d
