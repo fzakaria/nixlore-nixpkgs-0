@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-tailscale-exporter: 0.3.0 -> 0.4.0
-Date: Mon, 09 Mar 2026 19:31:05 +0000
-Message-ID: <497901.merged.1773084665@nixpkgs.nixlore.dev>
-In-Reply-To: <497901@nixpkgs.nixlore.dev>
-References: <497901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grocy: 4.5.0 -> 4.6.0
+Date: Mon, 09 Mar 2026 19:32:18 +0000
+Message-ID: <497612.rc2907511962@nixpkgs.nixlore.dev>
+In-Reply-To: <497612.rc2904417835@nixpkgs.nixlore.dev>
+References: <497612@nixpkgs.nixlore.dev> <497612.rc2904417835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497612#discussion_r2907511962
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10ae84076cdff55a631d3892879dd7f117d3f50d.
+> diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
+
+I can update it later tonight.
