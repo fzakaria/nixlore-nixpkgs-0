@@ -1,85 +1,50 @@
-From: "Morgan Jones" <me@numin.it>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkcs11-provider: 1.1 -> 1.2.0
-Date: Mon, 09 Mar 2026 07:35:02 +0000
-Message-ID: <498152.patch.ce4ff91c9119@nixpkgs.nixlore.dev>
-In-Reply-To: <498152@nixpkgs.nixlore.dev>
-References: <498152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lightningcss:_1.31.0_=E2=86=92_1.32.0?=
+Date: Mon, 09 Mar 2026 07:36:32 +0000
+Message-ID: <498153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498152/commits/ce4ff91c9119b1296461bf5a0076f42963029469
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498153
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pk/pkcs11-provider/package.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pk/pkcs11-provider/package.nix b/pkgs/by-name/pk/pkcs11-provider/package.nix
-index 15b0f2aea972..c59149e3af43 100644
---- a/pkgs/by-name/pk/pkcs11-provider/package.nix
-+++ b/pkgs/by-name/pk/pkcs11-provider/package.nix
-@@ -24,14 +24,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pkcs11-provider";
--  version = "1.1";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
--    owner = "latchset";
-+    owner = "openssl-projects";
-     repo = "pkcs11-provider";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-QXEwDl6pk8G5ba8lD4uYw2QuD3qS/sgd1od8crHct2s=";
-+    hash = "sha256-rymH/0otZ553lKqfdTRR5ttNsom9A3ObNNxptqB/eno=";
-   };
- 
-   buildInputs = [
-@@ -54,9 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
-     gnutls
-     openssl.bin
-     expect
--    valgrind
-     pkcs11ProviderPython3
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    valgrind
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-     # softokn and kryoptic are OK; softhsm is pretty flaky.
-     # This fails with a `pkcs11-provider:softhsm / tls - FAIL - exit status 1`.
-@@ -69,12 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
-     KRYOPTIC = "${lib.getLib kryoptic}/lib";
-   };
- 
--  # Fix a typo in the Kryoptic test (remove this in v1.2).
-+  # Need to search $KRYOPTIC for the path to the actual Kryoptic library.
-   postPatch = ''
-     patchShebangs --build .
-     substituteInPlace tests/kryoptic-init.sh \
--      --replace-fail /usr/local/lib/kryoptic "\\''${KRYOPTIC}" \
--      --replace-fail "libkryoptic_pkcs11so" libkryoptic_pkcs11.so
-+      --replace-fail /usr/local/lib/kryoptic "\\''${KRYOPTIC}"
-   '';
- 
-   preInstall = ''
-@@ -92,12 +93,15 @@ stdenv.mkDerivation (finalAttrs: {
-   # Frequently fails due to a race condition.
-   enableParallelInstalling = false;
- 
-+  # Tests bind to localhost.
-+  __darwinAllowLocalNetworking = true;
-+
-   doCheck = true;
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
--      "v(\\d\\.\\d)"
-+      "v(\\d+\\.\\d+\\.\\d+)"
-     ];
-   };
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498153
+base-commit: 315ea999ee60f3bfb9122ccdbe3827a104b525a6
