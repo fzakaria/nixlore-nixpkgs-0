@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnum4: 1.4.20 -> 1.4.21
+Subject: Re: [PATCH 0/1] binutils-unwrapped: 2.44 -> 2.46
 Date: Mon, 09 Mar 2026 21:29:57 +0000
-Message-ID: <488262.c4027042302@nixpkgs.nixlore.dev>
-In-Reply-To: <488262@nixpkgs.nixlore.dev>
-References: <488262@nixpkgs.nixlore.dev>
+Message-ID: <488426.c4027042335@nixpkgs.nixlore.dev>
+In-Reply-To: <488426@nixpkgs.nixlore.dev>
+References: <488426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488262#issuecomment-4027042302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488426#issuecomment-4027042335
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
