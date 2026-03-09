@@ -1,17 +1,28 @@
-From: "DanNixon" <DanNixon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrs: 0.7.2 -> 0.7.3
-Date: Mon, 09 Mar 2026 10:00:24 +0000
-Message-ID: <497772.r3914255696@nixpkgs.nixlore.dev>
-In-Reply-To: <497772@nixpkgs.nixlore.dev>
-References: <497772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.156 -> 0.3.157
+Date: Mon, 09 Mar 2026 10:00:31 +0000
+Message-ID: <497750.c4022575559@nixpkgs.nixlore.dev>
+In-Reply-To: <497750@nixpkgs.nixlore.dev>
+References: <497750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497772#pullrequestreview-3914255696
-X-GitHub-Login: DanNixon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497750#issuecomment-4022575559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@DanNixon wants to merge this PR.
 
-Reviewed-by: DanNixon <DanNixon@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: DanNixon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DanNixon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
