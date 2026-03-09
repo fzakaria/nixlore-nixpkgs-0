@@ -1,15 +1,15 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 4.1.1 -> 5.2.0
-Date: Mon, 09 Mar 2026 15:06:54 +0000
-Message-ID: <495208.closed.1773068814@nixpkgs.nixlore.dev>
-In-Reply-To: <495208@nixpkgs.nixlore.dev>
-References: <495208@nixpkgs.nixlore.dev>
+Subject: Re: calibre Vulnerable to HTTP Response Header Injection
+Date: Mon, 09 Mar 2026 15:30:12 +0000
+Message-ID: <495148.c4024622367@nixpkgs.nixlore.dev>
+In-Reply-To: <495148@nixpkgs.nixlore.dev>
+References: <495148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495208
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495148#issuecomment-4024622367
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by https://github.com/NixOS/nixpkgs/pull/496499
