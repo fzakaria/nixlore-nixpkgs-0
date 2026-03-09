@@ -1,46 +1,83 @@
-From: "MementoMortes" <6509254+MementoMortes@users.noreply.github.com>
+From: "rokokol" <rokokol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weston: fix assertion error on weston 15.0
-Date: Mon, 09 Mar 2026 15:41:47 +0000
-Message-ID: <498269.patch.010841e4c882@nixpkgs.nixlore.dev>
-In-Reply-To: <498269@nixpkgs.nixlore.dev>
-References: <498269@nixpkgs.nixlore.dev>
+Subject: nixos/amnezia-vpn: incorrect icon path
+Date: Mon, 09 Mar 2026 15:42:46 +0000
+Message-ID: <498270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498269/commits/010841e4c882f0be946c3502159c6ea8cbc90502
-X-GitHub-Login: MementoMortes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498270
+X-GitHub-Login: rokokol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weston/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
-index c6d103f0fbe1..0a552ce1b95c 100644
---- a/pkgs/by-name/we/weston/package.nix
-+++ b/pkgs/by-name/we/weston/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
-+  fetchpatch, # Added for applying patch
-   meson,
-   ninja,
-   nix-update-script,
-@@ -65,6 +66,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-7FbQkXazsf6FkkNbE+Q6ilKACFa/CoOL2Q1oXHuaVX8=";
-   };
- 
-+  # Backport for https://gitlab.freedesktop.org/wayland/weston/-/issues/1100
-+  patches = [
-+    (fetchpatch {
-+      name = "weston-upstream-assertion-fix.patch";
-+      url = "https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1993.patch";
-+      hash = "sha256-705GIM7drTzv0N5Hk5dO18LWBnhhi1VoX8sfITHRYc4=";
-+    })
-+  ];
-+
-   depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
-     meson
+- Unstable (26.05)
+
+### Describe the bug
+
+The `.desktop` file for the `amnezia-vpn` package contains an invalid, hardcoded path for the `Icon` key.
+
+Currently, it points to a non-existent `pixmaps` directory in the Nix store:
+`Icon=/nix/store/<hash>-amnezia-vpn-<version>/share/pixmaps/AmneziaVPN.png`
+
+However, the icon is actually installed in the standard hicolor directory:
+`$out/share/icons/hicolor/512x512/apps/AmneziaVPN.png`
+
+Because of this path mismatch, standard application launchers (like Rofi, Wofi, or standard DE menus) fail to find and display the application icon.
+
+### Steps to reproduce
+
+1. Install `amnezia-vpn` (e.g., via `environment.systemPackages` or `programs.amnezia-vpn.enable`).
+2. Read the generated desktop file: `cat /run/current-system/sw/share/applications/AmneziaVPN.desktop | grep "Icon="`
+3. Observe that the path points to a non-existent `share/pixmaps/AmneziaVPN.png` file.
+4. Open an application launcher (e.g., Rofi) and search for Amnezia VPN; observe that the icon is completely missing.
+
+### Expected behaviour
+
+The `.desktop` file should follow the Freedesktop standard and simply use the icon name without an absolute path or extension.  I suppose it should be: `Icon=AmneziaVPN`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+I use Hyprland and install the client via `programs.amnezia-vpn.enable`
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.16, NixOS, 26.05 (Yarara), 26.05.20260306.aca4d95`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/3x925rhb3gjikmqkyqigjcdfqm1hsn6a-source`
+
+### Notify maintainers
+
+@kaeeraa @s0me1newithhand7s
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/498270
