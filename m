@@ -1,40 +1,29 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.ignite: unbreak
-Date: Mon, 09 Mar 2026 01:48:53 +0000
-Message-ID: <498094.patch.fc7cfc1cd7fa@nixpkgs.nixlore.dev>
-In-Reply-To: <498094@nixpkgs.nixlore.dev>
-References: <498094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{protoletariat,kicad-python}: fix build
+Date: Mon, 09 Mar 2026 01:49:42 +0000
+Message-ID: <498079.rc2902807262@nixpkgs.nixlore.dev>
+In-Reply-To: <498079.patch.fa311c3ba40d@nixpkgs.nixlore.dev>
+References: <498079@nixpkgs.nixlore.dev> <498079.patch.fa311c3ba40d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498094/commits/fc7cfc1cd7fafbb48b0dba91c1a15cfd88f66fc7
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498079#discussion_r2902807262
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ignite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mypy-protobuf_3_6/default.nix b/pkgs/development/python-modules/mypy-protobuf_3_6/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  pythonImportsCheck = [ "mypy_protobuf" ];
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/nipunn1313/mypy-protobuf/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
 
-diff --git a/pkgs/development/python-modules/ignite/default.nix b/pkgs/development/python-modules/ignite/default.nix
-index 3cbfff2c1d21..2ed3b6d2bc5b 100644
---- a/pkgs/development/python-modules/ignite/default.nix
-+++ b/pkgs/development/python-modules/ignite/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
-+  hatchling,
-   pytestCheckHook,
-   pytest-xdist,
-   torchvision,
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     hash = "sha256-0lQe5fWR4t3uAJVfGVebkxiWHx8TvgNQzJylKNmjjo0=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     packaging
+```suggestion
+    changelog = "https://github.com/nipunn1313/mypy-protobuf/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+```
