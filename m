@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.stella: 0-unstable-2026-02-25 -> 0-unstable-2026-03-02
-Date: Mon, 09 Mar 2026 14:48:48 +0000
-Message-ID: <498249.patch.59bd04b6140e@nixpkgs.nixlore.dev>
-In-Reply-To: <498249@nixpkgs.nixlore.dev>
-References: <498249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome-bluetooth_1_0: Remove
+Date: Mon, 09 Mar 2026 14:50:22 +0000
+Message-ID: <498250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498249/commits/59bd04b6140e907895e1a8a7a84d5df6f7d1c0e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498250
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/stella.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+budgie-control-center removed the bluetooth panel in https://github.com/NixOS/nixpkgs/commit/a7e0f3040b9df5bad2e84f3cd03f1f04e7fd73e9 so this is now possible.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/stella.nix b/pkgs/applications/emulators/libretro/cores/stella.nix
-index 79334d888b07..bc0bab396b0d 100644
---- a/pkgs/applications/emulators/libretro/cores/stella.nix
-+++ b/pkgs/applications/emulators/libretro/cores/stella.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "stella";
--  version = "0-unstable-2026-02-25";
-+  version = "0-unstable-2026-03-02";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
--    rev = "e0e8857f986bce1200881928193629a2105ae65d";
--    hash = "sha256-Nw+G8VMS7YWfzgssvk5U2M506vVkgkA4Bnym0wpyfbw=";
-+    rev = "b89c2fecb2a00449c484f47ff8437bce2db1b5b9";
-+    hash = "sha256-/cWHUlr9msupT6acfUub1Jr7LCPlasFD7ZCrS9kvCnI=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498250
+base-commit: 3d1cc3e4c2373c31ef015fe62d1902797b006b76
