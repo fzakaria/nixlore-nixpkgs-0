@@ -1,15 +1,34 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] snpguest, snphost, uplosi, envoy-bin: add charludo as maintainer
-Date: Mon, 09 Mar 2026 14:56:46 +0000
-Message-ID: <498247.merged.1773068206@nixpkgs.nixlore.dev>
-In-Reply-To: <498247@nixpkgs.nixlore.dev>
-References: <498247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki: simplify runCommand, avoid passAsFile, use finalAttrs
+Date: Mon, 09 Mar 2026 14:57:42 +0000
+Message-ID: <498248.c4024383155@nixpkgs.nixlore.dev>
+In-Reply-To: <498248@nixpkgs.nixlore.dev>
+References: <498248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498247
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498248#issuecomment-4024383155
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d201bfe1441f15287ebc9c70972991ffd14be6c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498248`
+Commit: `75dd3c3b3fc21671e58a5c816eced5cfcdf72e71`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
