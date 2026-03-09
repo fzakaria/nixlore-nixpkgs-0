@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
-Date: Sun, 08 Mar 2026 23:17:13 +0000
-Message-ID: <491148.rc2902582780@nixpkgs.nixlore.dev>
-In-Reply-To: <491148.rc2900682904@nixpkgs.nixlore.dev>
-References: <491148@nixpkgs.nixlore.dev> <491148.rc2900682904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffnav: 0.9.0 -> 0.10.0
+Date: Mon, 09 Mar 2026 07:19:37 +0000
+Message-ID: <491135.c4021683896@nixpkgs.nixlore.dev>
+In-Reply-To: <491135@nixpkgs.nixlore.dev>
+References: <491135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#discussion_r2902582780
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491135#issuecomment-4021683896
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llr/package.nix b/pkgs/by-name/ll/llr/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    maintainers = with lib.maintainers; [ dstremur ];
-> +    license = lib.licenses.unfree;
-> +    # LLR links against gwnum.a which is part of the proprietary gwnum library,
-> +    # making the resulting binary unfree even though the LLR source code itself
-> +    # may have different licensing terms.
-> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-> +    platforms = [ "x86_64-linux" ];
-> +    mainProgram = "llr";
+## `nixpkgs-review` result
 
-Indeed that's not worth it. Thanks for trying though :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491135`
+Commit: `94cb2b5ebe7902c90c8e00c84917963d0b563cf4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diffnav
