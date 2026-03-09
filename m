@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "insipx" <insipx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
-Date: Mon, 09 Mar 2026 15:50:01 +0000
-Message-ID: <496325.c4024774204@nixpkgs.nixlore.dev>
-In-Reply-To: <496325@nixpkgs.nixlore.dev>
-References: <496325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasm-bindgen-cli_0_2_114: init at 0.2.114
+Date: Mon, 09 Mar 2026 15:51:50 +0000
+Message-ID: <496279.r3916398419@nixpkgs.nixlore.dev>
+In-Reply-To: <496279@nixpkgs.nixlore.dev>
+References: <496279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#issuecomment-4024774204
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496279#pullrequestreview-3916398419
+X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is looking pretty good to me here in nixpkgs. I still need to test this with my local exec runner to see if the hardening is ok.
+Approved.
+
+Reviewed-by: insipx <insipx@users.noreply.github.com>
