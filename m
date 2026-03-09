@@ -1,27 +1,42 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.21.8 -> 0.21.13
-Date: Mon, 09 Mar 2026 13:23:42 +0000
-Message-ID: <497712.rc2905403742@nixpkgs.nixlore.dev>
-In-Reply-To: <497712.patch.b489c676467d@nixpkgs.nixlore.dev>
-References: <497712@nixpkgs.nixlore.dev> <497712.patch.b489c676467d@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 13:23:51 +0000
+Message-ID: <497712.r3915388114@nixpkgs.nixlore.dev>
+In-Reply-To: <497712@nixpkgs.nixlore.dev>
+References: <497712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497712#discussion_r2905403742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497712#pullrequestreview-3915388114
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
-> @@ -50,16 +50,16 @@ let
-> [...]
-> +  version = "0.21.13";
->  
->    src = fetchFromGitHub {
->      owner = "paradedb";
->      repo = "paradedb";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-gvQOfyFU8SVtAJTGw0EuRatfDVZRqpv7WhIqYYZYbgc=";
-> +    hash = "sha256-URV3/N3Q4Pc6FWLnfkVSs4OfE35xKAb0ew0lrrogH+4=";
+## `nixpkgs-review` result
 
-I get a different hash here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497712`
+Commit: `02373f4250e31bdce5b0f26d124cc92dcd80aca3`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- postgresql14Packages.pg_search
+- postgresql15Packages.pg_search
+- postgresql16Packages.pg_search
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresql18Packages.pg_search
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- postgresql14Packages.pg_search
+- postgresql15Packages.pg_search
+- postgresql16Packages.pg_search
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresql18Packages.pg_search
