@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] readeck: 0.21.5 -> 0.22.2
-Date: Mon, 09 Mar 2026 13:22:06 +0000
-Message-ID: <496524.c4023758801@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 13:47:46 +0000
+Message-ID: <496524.c4023919224@nixpkgs.nixlore.dev>
 In-Reply-To: <496524@nixpkgs.nixlore.dev>
 References: <496524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496524#issuecomment-4023758801
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496524#issuecomment-4023919224
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, the dev is so fast. :))
+Yeah and really nice too :)
