@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: remove Plasma 5 kwallet
-Date: Mon, 09 Mar 2026 12:21:57 +0000
-Message-ID: <497021.c4023372909@nixpkgs.nixlore.dev>
-In-Reply-To: <497021@nixpkgs.nixlore.dev>
-References: <497021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: init at 0.29.0
+Date: Mon, 09 Mar 2026 12:51:52 +0000
+Message-ID: <496607.c4023536955@nixpkgs.nixlore.dev>
+In-Reply-To: <496607@nixpkgs.nixlore.dev>
+References: <496607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497021#issuecomment-4023372909
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496607#issuecomment-4023536955
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras @melsigl @ryantm can you please take a look?
+Upstream has released [v0.29.0](https://github.com/max-sixty/worktrunk/releases/tag/v0.29.0) — updated the package.
