@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-obsidian-bridge: init at 1.3.1
-Date: Mon, 09 Mar 2026 08:41:57 +0000
-Message-ID: <496915.merged.1773045717@nixpkgs.nixlore.dev>
-In-Reply-To: <496915@nixpkgs.nixlore.dev>
-References: <496915@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
+Date: Mon, 09 Mar 2026 08:43:48 +0000
+Message-ID: <496822.c4022098342@nixpkgs.nixlore.dev>
+In-Reply-To: <496822@nixpkgs.nixlore.dev>
+References: <496822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496915
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4022098342
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e19ed33925a747b9590e10c3cb115151b482102.
+> If you distribute default numpy in NixOS, then the problem is that numpy nowadays assumes SSE4.2, while my machine only has SSE4a.
+
+BTW What happens if you run on your machine:
+
+```
+nix build --rebuild nixpkgs#python3.pkgs.numpy
+```
+
+? Do you get a different output?
+
+> build it according to the existing CPU features if a certain baseline is not met:
+> 
+> [numpy.org/devdocs//building/cpu_simd.html](https://numpy.org/devdocs//building/cpu_simd.html)
+
+I'm sorry I'd really like to help you but I'm not familiar with this subject at all to guess what mesonFlags would help you while not degrading anyone else's Numpy performance.
