@@ -1,15 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: don't vendor Python dependencies
-Date: Mon, 09 Mar 2026 16:58:56 +0000
-Message-ID: <498089.c4025276378@nixpkgs.nixlore.dev>
-In-Reply-To: <498089@nixpkgs.nixlore.dev>
-References: <498089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.manga-reader: 0-unstable-2026-01-16 -> 0-unstable-2026-03-03
+Date: Mon, 09 Mar 2026 17:07:39 +0000
+Message-ID: <498131.c4025352565@nixpkgs.nixlore.dev>
+In-Reply-To: <498131@nixpkgs.nixlore.dev>
+References: <498131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498089#issuecomment-4025276378
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498131#issuecomment-4025352565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although I understand what this PR attempts to achieve and why, merging it as-is breaks Anki, which isn't good. Unless you're also willing to do the Python package-set migration yourself, I suggest creating an issue, instead, for better discussion and coordination with maintainers.
+@SchweGELBin wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: SchweGELBin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SchweGELBin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
