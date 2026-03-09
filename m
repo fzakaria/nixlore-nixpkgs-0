@@ -1,17 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: 3.45.0 -> 3.51.1
-Date: Sun, 08 Mar 2026 18:52:22 +0000
-Message-ID: <492303.r3911889404@nixpkgs.nixlore.dev>
-In-Reply-To: <492303@nixpkgs.nixlore.dev>
-References: <492303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
+Date: Mon, 09 Mar 2026 14:57:30 +0000
+Message-ID: <492490.c4024381561@nixpkgs.nixlore.dev>
+In-Reply-To: <492490@nixpkgs.nixlore.dev>
+References: <492490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492303#pullrequestreview-3911889404
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#issuecomment-4024381561
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+This was fixed by #495959
