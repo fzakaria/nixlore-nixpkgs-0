@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: 2.17.0 -> 2.18.0
-Date: Mon, 09 Mar 2026 08:48:50 +0000
-Message-ID: <498116.c4022124446@nixpkgs.nixlore.dev>
-In-Reply-To: <498116@nixpkgs.nixlore.dev>
-References: <498116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monkeys-audio: 12.36 -> 12.50
+Date: Mon, 09 Mar 2026 08:49:28 +0000
+Message-ID: <498111.merged.1773046168@nixpkgs.nixlore.dev>
+In-Reply-To: <498111@nixpkgs.nixlore.dev>
+References: <498111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498116#issuecomment-4022124446
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498111
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 13e8c8581492e3fc7f3c96ce68165b6e4131df14.
