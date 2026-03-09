@@ -1,15 +1,28 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpsxdec: move icon to spec-compliant location
-Date: Mon, 09 Mar 2026 21:20:08 +0000
-Message-ID: <498356.c4026983189@nixpkgs.nixlore.dev>
-In-Reply-To: <498356@nixpkgs.nixlore.dev>
-References: <498356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: fixup leftover pixmaps references
+Date: Mon, 09 Mar 2026 21:21:41 +0000
+Message-ID: <498325.c4026992551@nixpkgs.nixlore.dev>
+In-Reply-To: <498325@nixpkgs.nixlore.dev>
+References: <498325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498356#issuecomment-4026983189
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498325#issuecomment-4026992551
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just realized this is `lib.platforms.all`, but I'm not sure that hicolor folders work on darwin.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498325`
+Commit: `d51c5b2a6e5175e9baf8d8e1da43583da2a8243a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- filen-desktop
+- gpsprune
