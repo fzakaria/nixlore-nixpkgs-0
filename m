@@ -1,15 +1,17 @@
-From: "jcs090218" <jcs090218@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eask-cli: 0.12.9 -> 0.12.10
-Date: Sun, 08 Mar 2026 23:48:57 +0000
-Message-ID: <497892.c4020289735@nixpkgs.nixlore.dev>
-In-Reply-To: <497892@nixpkgs.nixlore.dev>
-References: <497892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.langgraph*: fixes
+Date: Mon, 09 Mar 2026 00:09:56 +0000
+Message-ID: <497668.r3912249255@nixpkgs.nixlore.dev>
+In-Reply-To: <497668@nixpkgs.nixlore.dev>
+References: <497668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497892#issuecomment-4020289735
-X-GitHub-Login: jcs090218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497668#pullrequestreview-3912249255
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for fixing this! :D
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
