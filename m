@@ -1,42 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] hdr10plus_tool: hardcode finalAttrs.pname
-Date: Mon, 09 Mar 2026 01:51:28 +0000
-Message-ID: <498095.patch.e78f4e854690@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] httraqt: hardcode finalAttrs.pname
+Date: Mon, 09 Mar 2026 01:51:29 +0000
+Message-ID: <498095.patch.ee1075ad1b16@nixpkgs.nixlore.dev>
 In-Reply-To: <498095@nixpkgs.nixlore.dev>
 References: <498095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/e78f4e85469001fd05450382455bd8e59642dae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/ee1075ad1b1681daa89a0b1e8944d4c2b9d5bae2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hd/hdr10plus_tool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ht/httraqt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/hd/hdr10plus_tool/package.nix b/pkgs/by-name/hd/hdr10plus_tool/package.nix
-index 912776b6c5dc..8658b1c63fb9 100644
---- a/pkgs/by-name/hd/hdr10plus_tool/package.nix
-+++ b/pkgs/by-name/hd/hdr10plus_tool/package.nix
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
+diff --git a/pkgs/by-name/ht/httraqt/package.nix b/pkgs/by-name/ht/httraqt/package.nix
+index 4accd79bbaf8..2fa8c35f1194 100644
+--- a/pkgs/by-name/ht/httraqt/package.nix
++++ b/pkgs/by-name/ht/httraqt/package.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "1.4.11";
  
-   passthru.updateScript = lib.getExe (writeShellApplication {
--    name = "update-${finalAttrs.pname}";
-+    name = "update-hdr10plus_tool";
-     runtimeInputs = [
-       nixVersions.latest
-       nix-update
-@@ -43,8 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ];
+   src = fetchurl {
+-    url = "mirror://sourceforge/httraqt/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    url = "mirror://sourceforge/httraqt/httraqt-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-HfnUlJifpzWiP1rb+Kn3I/H6nYBeEB6cXVI5pu28K5E=";
+   };
  
-     text = ''
--      nix-update ${finalAttrs.pname}
--      src="$(nix eval -f . --raw ${finalAttrs.pname}.src)"
-+      nix-update hdr10plus_tool
-+      src="$(nix eval -f . --raw hdr10plus_tool.src)"
-       libver="$(tq -f "$src/hdr10plus/Cargo.toml" package.version)"
-       nix-update ${hdr10plus.pname} --version "$libver"
-     '';
