@@ -1,38 +1,29 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] libxfixes: hardcode finalAttrs.pname
-Date: Mon, 09 Mar 2026 01:52:10 +0000
-Message-ID: <498095.patch.9dcb68a43e31@nixpkgs.nixlore.dev>
-In-Reply-To: <498095@nixpkgs.nixlore.dev>
-References: <498095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparkle: 1.26.2 -> pre-release
+Date: Mon, 09 Mar 2026 01:57:14 +0000
+Message-ID: <498083.r3912468168@nixpkgs.nixlore.dev>
+In-Reply-To: <498083@nixpkgs.nixlore.dev>
+References: <498083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/9dcb68a43e31b062d9f99c6a180380e17e38705c
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498083#pullrequestreview-3912468168
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxfixes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/li/libxfixes/package.nix b/pkgs/by-name/li/libxfixes/package.nix
-index 995e1632509c..c91c4398d84a 100644
---- a/pkgs/by-name/li/libxfixes/package.nix
-+++ b/pkgs/by-name/li/libxfixes/package.nix
-@@ -32,13 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   passthru = {
--    updateScript = writeScript "update-${finalAttrs.pname}" ''
-+    updateScript = writeScript "update-libxfixes" ''
-       #!/usr/bin/env nix-shell
-       #!nix-shell -i bash -p common-updater-scripts
-       version="$(list-directory-versions --pname libXfixes \
-         --url https://xorg.freedesktop.org/releases/individual/lib/ \
-         | sort -V | tail -n1)"
--      update-source-version ${finalAttrs.pname} "$version"
-+      update-source-version libxfixes "$version"
-     '';
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
+Is this the expected behavior of nix-update?
+
+- version from `https://api.github.com/repos/xishang0128/sparkle/releases/latest`: 1.26.0
+
+```sh
+curl -sL https://api.github.com/repos/xishang0128/sparkle/releases/latest | jq -r .tag_name
+```
+
+- version from the first of `https://api.github.com/repos/xishang0128/sparkle/releases` or `https://github.com/xishang0128/sparkle/releases.atom`: pre-release
+
+```sh
+curl -sL https://api.github.com/repos/xishang0128/sparkle/releases | jq 'first' | jq -r .tag_name
+```
