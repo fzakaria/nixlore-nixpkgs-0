@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.homematicip_local: 2.3.2 -> 2.4.0
-Date: Mon, 09 Mar 2026 01:23:00 +0000
-Message-ID: <497940.closed.1773019380@nixpkgs.nixlore.dev>
-In-Reply-To: <497940@nixpkgs.nixlore.dev>
-References: <497940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.{pymupdf,pymupdf4llm}, browsr: fix build
+Date: Mon, 09 Mar 2026 02:06:23 +0000
+Message-ID: <497987.r3912485258@nixpkgs.nixlore.dev>
+In-Reply-To: <497987@nixpkgs.nixlore.dev>
+References: <497987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497940
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497987#pullrequestreview-3912485258
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ryota2357 <ryota2357@users.noreply.github.com>
