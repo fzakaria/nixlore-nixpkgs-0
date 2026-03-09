@@ -1,15 +1,15 @@
-From: "0x2B-bin" <0x2B-bin@users.noreply.github.com>
+From: "nobbele" <nobbele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add maintainer 0x2B to the maintainer list
-Date: Mon, 09 Mar 2026 06:46:18 +0000
-Message-ID: <498045.closed.1773038778@nixpkgs.nixlore.dev>
-In-Reply-To: <498045@nixpkgs.nixlore.dev>
-References: <498045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mymake: 2.4.2 -> 2.4.3
+Date: Mon, 09 Mar 2026 06:48:58 +0000
+Message-ID: <498035.c4021530830@nixpkgs.nixlore.dev>
+In-Reply-To: <498035@nixpkgs.nixlore.dev>
+References: <498035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498045
-X-GitHub-Login: 0x2B-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498035#issuecomment-4021530830
+X-GitHub-Login: nobbele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
