@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.countryinfo: 1.0.0 -> 1.0.1
-Date: Mon, 09 Mar 2026 06:01:13 +0000
-Message-ID: <498136.patch.629034b0cd1b@nixpkgs.nixlore.dev>
-In-Reply-To: <498136@nixpkgs.nixlore.dev>
-References: <498136@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tamarin-prover:_1.10.0_=E2=86=92_1.12.0?=
+Date: Mon, 09 Mar 2026 06:07:08 +0000
+Message-ID: <498137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498136/commits/629034b0cd1bf3b9e6857760dc0e0693184c8857
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498137
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/countryinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes & improvement: https://github.com/tamarin-prover/tamarin-prover/releases/tag/1.12.0
 
-diff --git a/pkgs/development/python-modules/countryinfo/default.nix b/pkgs/development/python-modules/countryinfo/default.nix
-index 0db9aead3932..574e41ec04d7 100644
---- a/pkgs/development/python-modules/countryinfo/default.nix
-+++ b/pkgs/development/python-modules/countryinfo/default.nix
-@@ -9,14 +9,14 @@
- }:
- buildPythonPackage rec {
-   pname = "countryinfo";
--  version = "1.0.0";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "porimol";
-     repo = "countryinfo";
-     tag = "v${version}";
--    hash = "sha256-Y4nJnjXg8raJx2f00DFMktdcWoLO09wqTFK6Fc8RKSI=";
-+    hash = "sha256-PE9XiVH6XE+OSySL5Lo0MPWyIEX8xgeHQB7MttMfmz8=";
-   };
- 
-   build-system = [ poetry-core ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498137
+base-commit: 28e14644efb5b0b4f8957f6540bdd1b10c2fe60e
