@@ -1,27 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia-shell: 4.5.0 -> 4.6.7, noctalia-qs: init at 0.0.9
-Date: Mon, 09 Mar 2026 23:16:37 +0000
-Message-ID: <495434.rc2908430157@nixpkgs.nixlore.dev>
-In-Reply-To: <495434.patch.1c5d82dd3276@nixpkgs.nixlore.dev>
-References: <495434@nixpkgs.nixlore.dev> <495434.patch.1c5d82dd3276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlitebrowser: add .app bundle for darwin
+Date: Mon, 09 Mar 2026 23:38:29 +0000
+Message-ID: <495064.c4027636347@nixpkgs.nixlore.dev>
+In-Reply-To: <495064@nixpkgs.nixlore.dev>
+References: <495064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#discussion_r2908430157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495064#issuecomment-4027636347
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noctalia-qs/package.nix b/pkgs/by-name/no/noctalia-qs/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    (lib.cmakeBool "DISTRIBUTOR_DEBUGINFO_AVAILABLE" true)
-> +    (lib.cmakeFeature "INSTALL_QML_PREFIX" qt6.qtbase.qtQmlPrefix)
-> +    (lib.cmakeFeature "GIT_REVISION" "tag-v${finalAttrs.version}")
-> +  ];
-> +
-> +  cmakeBuildType = "RelWithDebInfo";
-> +  separateDebugInfo = true;
-> +  dontStrip = false;
+## `nixpkgs-review` result
 
-Why not strip? Does that remove the debug infos completely?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495064`
+Commit: [`d76b8cbd0307b59ce389e93c88a205968c6925ad`](https://github.com/NixOS/nixpkgs/commit/d76b8cbd0307b59ce389e93c88a205968c6925ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d76b8cbd0307b59ce389e93c88a205968c6925ad..pull/495064/head))
+Merge: [`ff303a2e952cd5024b39eefced979e0b86ebd20d`](https://github.com/NixOS/nixpkgs/commit/ff303a2e952cd5024b39eefced979e0b86ebd20d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22879697706
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sqlitebrowser
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sqlitebrowser
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sqlitebrowser
