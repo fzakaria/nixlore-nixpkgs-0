@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slepc4py: 3.24.2 -> 3.24.3
-Date: Mon, 09 Mar 2026 13:29:04 +0000
-Message-ID: <498229.patch.f3ab0f83ed9e@nixpkgs.nixlore.dev>
-In-Reply-To: <498229@nixpkgs.nixlore.dev>
-References: <498229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2026-02-20 -> latest-unstable-2026-03-07
+Date: Mon, 09 Mar 2026 13:30:59 +0000
+Message-ID: <498211.merged.1773063059@nixpkgs.nixlore.dev>
+In-Reply-To: <498211@nixpkgs.nixlore.dev>
+References: <498211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498229/commits/f3ab0f83ed9e03315f292571014192fbb7290b86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slepc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sl/slepc/package.nix b/pkgs/by-name/sl/slepc/package.nix
-index cd43ee1b9d9c..90a5bfabc95f 100644
---- a/pkgs/by-name/sl/slepc/package.nix
-+++ b/pkgs/by-name/sl/slepc/package.nix
-@@ -21,13 +21,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "slepc";
--  version = "3.24.2";
-+  version = "3.24.3";
- 
-   src = fetchFromGitLab {
-     owner = "slepc";
-     repo = "slepc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P6UjCvlXelEGp+ReNGbolcVIV9eQTmcOJDLjmJOZJeQ=";
-+    hash = "sha256-eCCdADdhatarzordwPKpJPIQbFWYngMlJvMBoVcTOWk=";
-   };
- 
-   postPatch = ''
+Merged into master as c6cebc3a910694c99cb8023a8a35485913c98611.
