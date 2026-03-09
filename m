@@ -1,48 +1,50 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.calibre-web: fix test failure
-Date: Mon, 09 Mar 2026 20:41:19 +0000
-Message-ID: <498349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.calibre-web: fix test failure with PrivateTmp hardening
+Date: Mon, 09 Mar 2026 20:41:20 +0000
+Message-ID: <498349.patch.da3181c20cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <498349@nixpkgs.nixlore.dev>
+References: <498349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498349/commits/da3181c20cc707e5a89a99cc58f0276a9660bf30
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The service was hardened by adding PrivateTmp=true in a previous commit 048661b. This broke the test that relied on using a /tmp path created by another process.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The service hardening added PrivateTmp=true, which conflicts with the
+test library path under /tmp. Move the library to /var/lib/test-books.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498349
-base-commit: 74910905fdb4955cf3fd3c6d91f507d08dd39304
+ nixos/tests/calibre-web.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/calibre-web.nix b/nixos/tests/calibre-web.nix
+index cf66ed1f1921..27080e5626ba 100644
+--- a/nixos/tests/calibre-web.nix
++++ b/nixos/tests/calibre-web.nix
+@@ -3,6 +3,7 @@
+ let
+   port = 3142;
+   defaultPort = 8083;
++  libraryPath = "/var/lib/test-books";
+ in
+ {
+   name = "calibre-web";
+@@ -16,7 +17,7 @@ in
+           enable = true;
+           listen.port = port;
+           options = {
+-            calibreLibrary = "/tmp/books";
++            calibreLibrary = libraryPath;
+             reverseProxyAuth = {
+               enable = true;
+               header = "X-User";
+@@ -30,7 +31,7 @@ in
+     start_all()
+ 
+     customized.succeed(
+-        "mkdir /tmp/books && calibredb --library-path /tmp/books add -e --title test-book"
++        "mkdir -p ${libraryPath} && calibredb --library-path ${libraryPath} add -e --title test-book"
+     )
+     customized.succeed("systemctl restart calibre-web")
+     customized.wait_for_unit("calibre-web.service")
