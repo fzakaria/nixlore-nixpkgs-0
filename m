@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-completions: 0.35.0 -> 0.36.0
-Date: Mon, 09 Mar 2026 18:54:05 +0000
-Message-ID: <498309.patch.19ebbbe2517f@nixpkgs.nixlore.dev>
-In-Reply-To: <498309@nixpkgs.nixlore.dev>
-References: <498309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: 1.2.60 -> 1.2.61
+Date: Mon, 09 Mar 2026 18:57:18 +0000
+Message-ID: <498279.c4026039641@nixpkgs.nixlore.dev>
+In-Reply-To: <498279@nixpkgs.nixlore.dev>
+References: <498279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498309/commits/19ebbbe2517f2801b643f75cb959b0e621f21f0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498279#issuecomment-4026039641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-completions/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jfchevrette wants to merge this PR.
 
-diff --git a/pkgs/by-name/zs/zsh-completions/package.nix b/pkgs/by-name/zs/zsh-completions/package.nix
-index 6be2806c2c5a..dc3623af96ce 100644
---- a/pkgs/by-name/zs/zsh-completions/package.nix
-+++ b/pkgs/by-name/zs/zsh-completions/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zsh-completions";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "zsh-users";
-     repo = "zsh-completions";
-     rev = finalAttrs.version;
--    sha256 = "sha256-GFHlZjIHUWwyeVoCpszgn4AmLPSSE8UVNfRmisnhkpg=";
-+    sha256 = "sha256-XCSC7DyhfnxzKjtbdsu7/pyw8eoVLPdthEoFZ8rBAyo=";
-   };
- 
-   strictDeps = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: jfchevrette is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jfchevrette is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
