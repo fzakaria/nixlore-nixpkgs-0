@@ -1,52 +1,80 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] linphonePackages: fix source fetching, linphone-sdk: 5.4.47 -> 5.4.85, linphone-desktop: 5.3.1 -> 5.3.3
-Date: Mon, 09 Mar 2026 10:34:28 +0000
-Message-ID: <498183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linphonePackages.mkLinphoneDerivation: improve source fetching
+Date: Mon, 09 Mar 2026 10:34:29 +0000
+Message-ID: <498183.patch.9392f7504b37@nixpkgs.nixlore.dev>
+In-Reply-To: <498183@nixpkgs.nixlore.dev>
+References: <498183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498183/commits/9392f7504b37478afed288e94813c6c713c0b96c
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waited a bit to see whether the derivation breaks _again_, but looks good fortunately. Although 25.04 is basically right around the corner, I think it's still worth backporting this part to enable users to patch the derivation and/or build without having to rely on the binary
-
-For the original PR, see https://github.com/NixOS/nixpkgs/pull/487626
-
-This PR also updates Linphone from 5.3.2 to 5.3.3.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 6165f0a591cca68ff6b80a9d03114bace70c71fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498183
-base-commit: 397b2b93739ce0944a5dd912894ec51c3b090d3d
+ .../mk-linphone-derivation/default.nix        | 39 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
+index 8382fef530ac..81b8e9e05279 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
+@@ -1,11 +1,38 @@
+ {
+   stdenv,
+-  fetchFromGitLab,
++  fetchFromGitHub,
+   lib,
+   cmake,
+   linphoneSdkVersion,
+   linphoneSdkHash,
+ }:
++let
++  # linphone-sdk is hosted on BC's Gitlab instance, however since it imposes
++  # a heavy rate limit / throttling when attempting to fetch submodules, we use their
++  # GitHub mirror instead.
++  src = fetchFromGitHub {
++    owner = "BelledonneCommunications";
++    repo = "linphone-sdk";
++    tag = linphoneSdkVersion;
++    hash = linphoneSdkHash;
++    leaveDotGit = true;
++    postFetch = ''
++      cd $out
++      git remote add origin https://github.com/BelledonneCommunications/linphone-sdk.git
++      git reset --hard HEAD
++      # `external` submodules are hardcoded to resolve to BC's Gitlab instance,
++      # however, since we manually package all required external modules anyway,
++      # we do not need to also fetch them here.
++      #
++      # We also use `--jobs 1` to avoid hitting BC's rate limit for the handful of
++      # hardcoded submodules that we _do_ need.
++      for submodule in $(git config --file .gitmodules --get-regexp path | awk '{print $2}' | grep -v '^external/.*$'); do
++        git submodule update --init --recursive --jobs 1 "$submodule"
++      done
++      find "$out" -name .git -type d -print0 | xargs -0 rm -rf
++    '';
++  };
++in
+ lib.extendMkDerivation {
+   constructDrv = stdenv.mkDerivation;
+ 
+@@ -25,15 +52,7 @@ lib.extendMkDerivation {
+     {
+       version = linphoneSdkVersion;
+ 
+-      src = fetchFromGitLab {
+-        domain = "gitlab.linphone.org";
+-        owner = "public";
+-        group = "BC";
+-        repo = "linphone-sdk";
+-        tag = linphoneSdkVersion;
+-        hash = linphoneSdkHash;
+-        fetchSubmodules = true;
+-      };
++      inherit src;
+ 
+       nativeBuildInputs = [
+         cmake
