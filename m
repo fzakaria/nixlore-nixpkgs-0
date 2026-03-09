@@ -1,71 +1,24 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hypre: enable complex support
-Date: Mon, 09 Mar 2026 17:05:04 +0000
-Message-ID: <498288.patch.59dcb41c13b5@nixpkgs.nixlore.dev>
-In-Reply-To: <498288@nixpkgs.nixlore.dev>
-References: <498288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rectangle: 0.92 -> 0.93
+Date: Mon, 09 Mar 2026 17:06:34 +0000
+Message-ID: <498289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498288/commits/59dcb41c13b5554dfbb6085fa48f250ebbfa5c27
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hypre/package.nix | 7 +++++++
- pkgs/by-name/pe/petsc/package.nix | 4 ++++
- 2 files changed, 11 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #477778.
 
-diff --git a/pkgs/by-name/hy/hypre/package.nix b/pkgs/by-name/hy/hypre/package.nix
-index 24acd5d594f5..a196beb0c6fb 100644
---- a/pkgs/by-name/hy/hypre/package.nix
-+++ b/pkgs/by-name/hy/hypre/package.nix
-@@ -13,11 +13,17 @@
-   mpiCheckPhaseHook,
-   isILP64 ? false,
-   mpiSupport ? true,
-+  scalarType ? "real",
-   precision ? "double",
-   testers,
-   hypre,
- }:
- 
-+assert lib.elem scalarType [
-+  "real"
-+  "complex"
-+];
-+
- assert lib.elem precision [
-   "single"
-   "double"
-@@ -75,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "HYPRE_ENABLE_HYPRE_LAPACK" false)
-     (lib.cmakeBool "HYPRE_ENABLE_FORTRAN" true)
-     (lib.cmakeBool "HYPRE_ENABLE_BIGINT" isILP64)
-+    (lib.cmakeBool "HYPRE_ENABLE_COMPLEX" (scalarType == "complex"))
-     (lib.cmakeBool "HYPRE_ENABLE_SINGLE" (precision == "single"))
-     (lib.cmakeBool "HYPRE_ENABLE_LONG_DOUBLE" (precision == "long-double"))
-     (lib.cmakeBool "HYPRE_ENABLE_OPENMP" true)
-diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-index ea2825e06ddd..f07f4c593f2d 100644
---- a/pkgs/by-name/pe/petsc/package.nix
-+++ b/pkgs/by-name/pe/petsc/package.nix
-@@ -83,6 +83,7 @@ let
-       fortranSupport
-       pythonSupport
-       precision
-+      scalarType
-       withPtScotch
-       ;
-     enableMpi = self.mpiSupport;
-@@ -269,6 +270,9 @@ stdenv.mkDerivation (finalAttrs: {
-       serial = petsc.override {
-         mpiSupport = false;
-       };
-+      complex = petsc.override {
-+        scalarType = "complex";
-+      };
-     }
-     // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-       fullDeps = petsc.override {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498289
+base-commit: 20a4d4b0cf4cb2061ac961335705306ec187c60c
