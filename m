@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_5.12.21_=E2=86=92_5.13.17?=
-Date: Mon, 09 Mar 2026 15:05:45 +0000
-Message-ID: <498193.c4024433863@nixpkgs.nixlore.dev>
-In-Reply-To: <498193@nixpkgs.nixlore.dev>
-References: <498193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] go_1_24: bootstrap 1.24.11 -> 1.24.13
+Date: Mon, 09 Mar 2026 15:05:46 +0000
+Message-ID: <498255.r3916091929@nixpkgs.nixlore.dev>
+In-Reply-To: <498255@nixpkgs.nixlore.dev>
+References: <498255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498193#issuecomment-4024433863
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498255#pullrequestreview-3916091929
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498193`
-Commit: `30e0448b053771a8c8828b2ec07abc772e37cbe7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nchat
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
