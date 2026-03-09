@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.amd-quark: init at 0.11.1
-Date: Mon, 09 Mar 2026 00:51:29 +0000
-Message-ID: <498069.c4020443700@nixpkgs.nixlore.dev>
-In-Reply-To: <498069@nixpkgs.nixlore.dev>
-References: <498069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hf-xet: 1.2.0 -> 1.3.2
+Date: Mon, 09 Mar 2026 00:53:03 +0000
+Message-ID: <498073.c4020447606@nixpkgs.nixlore.dev>
+In-Reply-To: <498073@nixpkgs.nixlore.dev>
+References: <498073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498069#issuecomment-4020443700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498073#issuecomment-4020447606
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,45 +16,45 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 498069`
-Commit: `4019a7b8e41650143f92824743e9e6b4352a89b6`
+Command: `nixpkgs-review pr 498073 --package python3Packages.transformers --package python314Packages.transformers`
+Commit: `a0157fe2c481a301799af386e0525af46d8d4f79`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.amd-quark
-- python313Packages.amd-quark.dist
-- python314Packages.amd-quark
-- python314Packages.amd-quark.dist
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.amd-quark
-- python313Packages.amd-quark.dist
-- python314Packages.amd-quark
-- python314Packages.amd-quark.dist
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.amd-quark
-- python313Packages.amd-quark.dist
-- python314Packages.amd-quark
-- python314Packages.amd-quark.dist
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.amd-quark
-- python313Packages.amd-quark.dist
-- python314Packages.amd-quark
-- python314Packages.amd-quark.dist
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
