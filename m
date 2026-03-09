@@ -1,31 +1,39 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] ida-free: hardcode finalAttrs.pname
-Date: Mon, 09 Mar 2026 01:51:31 +0000
-Message-ID: <498095.patch.f543cd90795c@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] imake: hardcode finalAttrs.pname
+Date: Mon, 09 Mar 2026 01:51:32 +0000
+Message-ID: <498095.patch.6174c86e9216@nixpkgs.nixlore.dev>
 In-Reply-To: <498095@nixpkgs.nixlore.dev>
 References: <498095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/f543cd90795c5654be087b0263764f5cdb159402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/6174c86e9216e8879caff3fc7ab100783fbb9a20
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/id/ida-free/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/im/imake/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
-index e07daa88bb21..2f15554ee6d1 100644
---- a/pkgs/by-name/id/ida-free/package.nix
-+++ b/pkgs/by-name/id/ida-free/package.nix
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/im/imake/package.nix b/pkgs/by-name/im/imake/package.nix
+index e53e9d9af4a3..08613bf8e736 100644
+--- a/pkgs/by-name/im/imake/package.nix
++++ b/pkgs/by-name/im/imake/package.nix
+@@ -65,13 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
-     # IDA depends on quite some things extracted by the runfile, so first extract everything
-     # into $out/opt, then remove the unnecessary files and directories.
--    IDADIR=$out/opt/${finalAttrs.pname}-${finalAttrs.version}
-+    IDADIR=$out/opt/ida-free-${finalAttrs.version}
+   passthru = {
+-    updateScript = writeScript "update-${finalAttrs.pname}" ''
++    updateScript = writeScript "update-imake" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p common-updater-scripts
+-      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++      version="$(list-directory-versions --pname imake \
+         --url https://xorg.freedesktop.org/releases/individual/util/ \
+         | sort -V | tail -n1)"
+-      update-source-version ${finalAttrs.pname} "$version"
++      update-source-version imake "$version"
+     '';
+   };
  
-     # The installer doesn't honor `--prefix` in all places,
-     # thus needing to set `HOME` here.
