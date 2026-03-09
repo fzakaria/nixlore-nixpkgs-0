@@ -1,19 +1,15 @@
-From: "joey-commits" <joey-commits@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Calamares FileSystemType Chooser
-Date: Sun, 08 Mar 2026 01:15:38 +0000
-Message-ID: <457135.c4017850335@nixpkgs.nixlore.dev>
-In-Reply-To: <457135@nixpkgs.nixlore.dev>
-References: <457135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoraise: 5.3 -> 5.5
+Date: Mon, 09 Mar 2026 13:10:16 +0000
+Message-ID: <457097.c4023669451@nixpkgs.nixlore.dev>
+In-Reply-To: <457097@nixpkgs.nixlore.dev>
+References: <457097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457135#issuecomment-4017850335
-X-GitHub-Login: joey-commits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457097#issuecomment-4023669451
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After looking through the partition module, I can't see a way forward to retain:
-- a boot partition in bios mode at /boot
-- an efi partition that is also mounted at /boot, while avoiding an empty ext4 partition in efi mode
-
-with existing tooling in Calamares. I think the way forward may be to create two copies of partition.conf and write a script that copies the correct one into the configuration based on whether bios or efi system is booted. If you have any better ideas, please let me know, as I really hope that I am missing something here.
+Could you update this to bumping this to version [5.6](https://github.com/sbmpost/AutoRaise/releases/tag/v5.6). Thanks (otherwise I can do a PR separately)
