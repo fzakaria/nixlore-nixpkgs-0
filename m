@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conceal: 0.6.2 -> 0.7.0
-Date: Mon, 09 Mar 2026 03:35:20 +0000
-Message-ID: <497826.merged.1773027320@nixpkgs.nixlore.dev>
-In-Reply-To: <497826@nixpkgs.nixlore.dev>
-References: <497826@nixpkgs.nixlore.dev>
+Subject: Re: nix_required_mounts.py::symlink_parents returns non-existent paths
+Date: Mon, 09 Mar 2026 05:57:03 +0000
+Message-ID: <497824.c4021344644@nixpkgs.nixlore.dev>
+In-Reply-To: <497824@nixpkgs.nixlore.dev>
+References: <497824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497826
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497824#issuecomment-4021344644
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a07c6070516c087d593033a80874a884d590670e.
+@jfly oof, shame on me; Just glancing over, but I think this is meant to recursively resolve a symlink, and return a trace of all intermediate symlinks. Not sure why I'm checking for `is_relative_to` instead of `!is_absolute`. "Parent" as equivalent/dual to "target", probably better renamed
