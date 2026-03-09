@@ -1,232 +1,326 @@
 From: "Thibaut Smith" <thibaut.smith@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lemonade-ai: init at 10.8.1
-Date: Mon, 09 Mar 2026 19:14:59 +0000
-Message-ID: <498314.patch.935a9f7c319c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/lemonade-ai: init
+Date: Mon, 09 Mar 2026 19:15:00 +0000
+Message-ID: <498314.patch.0c15af94747e@nixpkgs.nixlore.dev>
 In-Reply-To: <498314@nixpkgs.nixlore.dev>
 References: <498314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498314/commits/935a9f7c319c0b0b402d9923fc2e955aa7b41061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498314/commits/0c15af94747e8c15388b70b0c2b9b3767b55f54d
 X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lemonade-sdk/lemonade/releases/tag/v10.8.1
 ---
- .../le/lemonade-ai/cmake_no_write.patch       |  17 ++
- pkgs/by-name/le/lemonade-ai/package.nix       | 181 ++++++++++++++++++
- 2 files changed, 198 insertions(+)
- create mode 100644 pkgs/by-name/le/lemonade-ai/cmake_no_write.patch
- create mode 100644 pkgs/by-name/le/lemonade-ai/package.nix
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/misc/lemonade-ai.nix | 288 ++++++++++++++++++++
+ 2 files changed, 289 insertions(+)
+ create mode 100644 nixos/modules/services/misc/lemonade-ai.nix
 
-diff --git a/pkgs/by-name/le/lemonade-ai/cmake_no_write.patch b/pkgs/by-name/le/lemonade-ai/cmake_no_write.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2d6baa7ef0db..9e1721f2c22b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -902,6 +902,7 @@
+   ./services/misc/klipper.nix
+   ./services/misc/languagetool.nix
+   ./services/misc/leaps.nix
++  ./services/misc/lemonade-ai.nix
+   ./services/misc/lifecycled.nix
+   ./services/misc/linux-enable-ir-emitter.nix
+   ./services/misc/litellm.nix
+diff --git a/nixos/modules/services/misc/lemonade-ai.nix b/nixos/modules/services/misc/lemonade-ai.nix
 new file mode 100644
-index 000000000000..2e2cd39e0766
+index 000000000000..e83ff4cd8e33
 --- /dev/null
-+++ b/pkgs/by-name/le/lemonade-ai/cmake_no_write.patch
-@@ -0,0 +1,17 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 70c3bf35..dcf56843 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -374,10 +374,10 @@ if(NOT USE_SYSTEM_LWS)
-+     # Patch the CMakeLists.txt files to remove -Werror
-+     file(READ "${libwebsockets_SOURCE_DIR}/CMakeLists.txt" LWS_CMAKE_MAIN)
-+     string(REPLACE "-Werror" "" LWS_CMAKE_MAIN "${LWS_CMAKE_MAIN}")
-+-    file(WRITE "${libwebsockets_SOURCE_DIR}/CMakeLists.txt" "${LWS_CMAKE_MAIN}")
-++    # file(WRITE "${libwebsockets_SOURCE_DIR}/CMakeLists.txt" "${LWS_CMAKE_MAIN}")
-+     file(READ "${libwebsockets_SOURCE_DIR}/lib/CMakeLists.txt" LWS_CMAKE_LIB)
-+     string(REPLACE "-Werror" "" LWS_CMAKE_LIB "${LWS_CMAKE_LIB}")
-+-    file(WRITE "${libwebsockets_SOURCE_DIR}/lib/CMakeLists.txt" "${LWS_CMAKE_LIB}")
-++    # file(WRITE "${libwebsockets_SOURCE_DIR}/lib/CMakeLists.txt" "${LWS_CMAKE_LIB}")
-+     # Now add the subdirectory
-+     add_subdirectory(${libwebsockets_SOURCE_DIR} ${libwebsockets_BINARY_DIR})
-+     message(STATUS "libwebsockets will be fetched (v${MIN_LWS_VERSION})")
-diff --git a/pkgs/by-name/le/lemonade-ai/package.nix b/pkgs/by-name/le/lemonade-ai/package.nix
-new file mode 100644
-index 000000000000..4c31d8797961
---- /dev/null
-+++ b/pkgs/by-name/le/lemonade-ai/package.nix
-@@ -0,0 +1,181 @@
++++ b/nixos/modules/services/misc/lemonade-ai.nix
+@@ -0,0 +1,288 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
-+  libdrm,
-+  pkg-config,
-+  curl,
-+  nlohmann_json,
-+  openssl,
-+  zstd,
-+  cli11,
-+  buildNpmPackage,
-+  libnotify,
-+  libappindicator-gtk3,
-+  nix-update-script,
-+  libsysprof-capture,
-+  pcre2,
-+  libdeflate,
-+  lerc,
-+  xz,
-+  libwebp,
-+  util-linux,
-+  python314,
-+  mbedtls,
-+  libselinux,
-+  libsepol,
-+  libthai,
-+  libdatrie,
-+  libxdmcp,
-+  libxkbcommon,
-+  libepoxy,
-+  systemd,
-+  libxtst,
++  ...
 +}:
 +let
-+  version = "10.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "lemonade-sdk";
-+    repo = "lemonade";
-+    rev = "v${version}";
-+    hash = "sha256-gmYvjvz0ZBHexqLUrfwpIJxl5OCroF61/9wdCB9aBik=";
-+  };
-+
-+  httplib-src = fetchFromGitHub {
-+    owner = "yhirose";
-+    repo = "cpp-httplib";
-+    rev = "v0.26.0";
-+    hash = "sha256-+VPebnFMGNyChM20q4Z+kVOyI/qDLQjRsaGS0vo8kDM=";
-+  };
-+
-+  httplib-local = stdenv.mkDerivation {
-+    pname = "cpp-httplib";
-+    version = "0.26.0";
-+    src = httplib-src;
-+    nativeBuildInputs = [ cmake ];
-+  };
-+
-+  lws-src = fetchFromGitHub {
-+    owner = "warmcat";
-+    repo = "libwebsockets";
-+    rev = "v4.5.8";
-+    hash = "sha256-0pLBxOSKaxboHd9L27RKKqSJ9lVH4wPgKSyXEoJMal4=";
-+  };
-+
-+  web-app = buildNpmPackage {
-+    pname = "web-app";
-+    inherit version src;
-+    sourceRoot = "${src.name}/src/web-app";
-+
-+    npmDepsHash = "sha256-PqcaNNEt+V318GKhS6UIHaRF8DHPfM46RgVvAi4HaDU=";
-+    postInstall = ''
-+      mkdir $out/resources
-+      cp -r dist/renderer/ $out/resources/web-app/
-+    '';
-+  };
++  inherit (lib) mkOption types mkIf;
++  cfg = config.services.lemonade-ai;
++  boolToLemonadeBool = b: if b then "1" else "0";
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lemonade-ai";
-+  inherit version src;
++{
++  options = {
++    services.lemonade-ai = {
++      enable = lib.mkEnableOption "Lemonade AI server";
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++      package = lib.mkPackageOption pkgs "lemonade-ai" { };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    python314
-+  ];
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "lemonade";
++        description = "User account under which lemonade-server runs";
++      };
 +
-+  buildInputs = [
-+    curl
-+    nlohmann_json
-+    openssl
-+    zstd
-+    cli11
-+    libdrm
-+    libnotify
-+    libappindicator-gtk3
-+    libsysprof-capture
-+    pcre2
-+    libdeflate
-+    lerc
-+    xz # lzma
-+    mbedtls
-+    libwebp
-+    util-linux
-+    libselinux
-+    libsepol
-+    libthai
-+    libdatrie
-+    libxdmcp
-+    libxkbcommon
-+    libepoxy
-+    systemd
-+    libxtst
-+  ];
++      host = mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        description = "The host address the lemonade server should listen on.";
++      };
 +
-+  patches = [
-+    ./cmake_no_write.patch
-+  ];
++      port = mkOption {
++        type = types.port;
++        default = 8000;
++        description = "The port the lemonade server should listen on.";
++      };
 +
-+  cmakeFlags = [
-+    "-DUSE_SYSTEM_JSON=ON"
-+    "-DUSE_SYSTEM_CLI11=ON"
-+    "-DUSE_SYSTEM_CURL=ON"
-+    "-DUSE_SYSTEM_ZSTD=ON"
-+    "-DUSE_SYSTEM_HTTPLIB=OFF"
-+    "-DFETCHCONTENT_SOURCE_DIR_HTTPLIB=${httplib-src}"
-+    "-DFETCHCONTENT_SOURCE_DIR_LIBWEBSOCKETS=${lws-src}"
-+    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-+  ];
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Open ports in the firewall for the lemonade server.";
++      };
 +
-+  env = {
-+    NIX_LDFLAGS = "-lssl -lcrypto";
++      logLevel = mkOption {
++        type = types.enum [
++          "trace"
++          "debug"
++          "info"
++          "warning"
++          "error"
++          "critical"
++        ];
++        default = "info";
++
++        description = "Logging level.";
++      };
++
++      llamaCppBackend = mkOption {
++        type = types.nullOr (
++          types.enum [
++            "vulkan"
++            "rocm"
++            "cpu"
++            "system"
++          ]
++        );
++        default = "system";
++        description = "Default LlamaCpp backend.";
++      };
++
++      whisperCppBackend = mkOption {
++        type = types.nullOr (
++          types.enum [
++            "cpu"
++            "vulkan"
++          ]
++        );
++        default = null;
++        description = "Default WhisperCpp backend (cpu or vulkan on Linux).";
++      };
++
++      contextSize = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        description = "Default context size for models.";
++      };
++
++      llamaCppArgs = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Custom arguments for llama-server.";
++      };
++
++      flmArgs = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Custom arguments for FLM server.";
++      };
++
++      extraModelsDir = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Secondary directory for GGUF model files.";
++      };
++
++      maxLoadedModels = mkOption {
++        type = types.int;
++        default = 1;
++        description = "Maximum number of models to keep loaded per type. -1 for unlimited.";
++      };
++
++      disableModelFiltering = mkOption {
++        type = types.nullOr types.bool;
++        default = null;
++        description = "Disable hardware-based model filtering.";
++      };
++
++      enableDGPUGTT = mkOption {
++        type = types.nullOr types.bool;
++        default = null;
++        description = "Include GTT for hardware-based model filtering.";
++      };
++
++      globalTimeout = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        description = "Global timeout for HTTP requests and inference.";
++      };
++
++      llamaCppRocmBin = lib.mkPackageOption pkgs "llama-cpp-rocm" {
++        nullable = true;
++        extraDescription = ''
++          Custom path to llama-server binary with ROCm support.
++        '';
++      };
++
++      llamaCppVulkanBin = lib.mkPackageOption pkgs "llama-cpp-vulkan" {
++        nullable = true;
++        extraDescription = ''
++          Custom path to llama-server binary with Vulkan support.
++        '';
++      };
++
++      llamaCppCpuBin = lib.mkPackageOption pkgs "llama-cpp" {
++        nullable = true;
++        extraDescription = ''
++          Custom path to llama-server binary with CPU support.
++        '';
++      };
++
++      whisperCppCpuBin = lib.mkPackageOption pkgs "whisper-cpp" {
++        nullable = true;
++        extraDescription = ''
++          Custom path to whisper-server binary with CPU support.
++        '';
++      };
++
++      whisperCppNpuBin = lib.mkPackageOption pkgs "whisper-cpp" {
++        nullable = true;
++        extraDescription = ''
++          Custom path to whisper-server binary with NPU support.
++        '';
++      };
++
++      ryzenAIServerBin = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Custom path to ryzenai-server binary.";
++      };
++
++      apiKeyFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        example = "/run/keys/lemonade-api-key";
++        description = ''
++          A file containing the API key.
++
++          If you expose your server over a network you can use this config
++          option to set an API key (use a random long string) that will be
++          required to execute any request.
++
++          The API key will be expected as HTTP Bearer authentication, which is
++          compatible with the OpenAI API.
++        '';
++      };
++    };
 +  };
 +
-+  postPatch = ''
-+    # Prevent CMake from trying to create symlinks in /usr/bin and /usr/lib
-+    substituteInPlace src/cpp/tray/CMakeLists.txt \
-+      --replace-warn 'if(NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr")' 'if(FALSE)' \
-+      --replace-warn 'if(UNIX AND NOT APPLE AND NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr")' 'if(FALSE)'
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+    substituteInPlace src/cpp/cli/CMakeLists.txt \
-+      --replace-warn 'if(UNIX AND NOT APPLE AND NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr")' 'if(FALSE)'
++    users.users = lib.mkIf (cfg.user == "lemonade") {
++      lemonade = {
++        isSystemUser = true;
++        group = "lemonade";
++        description = "Lemonade server daemon user";
++      };
++    };
 +
-+    substituteInPlace CMakeLists.txt \
-+      --replace-warn 'if(NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr")' 'if(FALSE)'
++    users.groups = lib.mkIf (cfg.user == "lemonade") { lemonade = { }; };
 +
-+    # Prevent CMake from touching /etc
-+    substituteInPlace CMakeLists.txt \
-+      --replace-warn 'DESTINATION /etc/lemonade' 'DESTINATION ''${CMAKE_INSTALL_PREFIX}/etc/lemonade'
-+  '';
++    systemd.services.lemonade-ai = {
++      description = "Lemonade Server";
++      wants = [ "network-online.target" ];
++      after = [
++        "network-online.target"
++      ];
 +
-+  postInstall = ''
-+    mkdir -p $out/bin/resources/web-app
-+    cp -r $src/src/cpp/resources/* $out/bin/resources
-+    chmod -R +w $out/bin/resources/
-+    cp -r ${web-app}/resources/web-app/* $out/bin/resources/web-app/
-+  '';
++      path = with pkgs; [
++        gnutar
++        procps
++      ];
 +
-+  preFixup = ''
-+    substituteInPlace $out/lib/pkgconfig/libwebsockets_static.pc --replace-fail "//" "/"
-+    substituteInPlace $out/lib/pkgconfig/libwebsockets.pc --replace-fail "//" "/"
-+  '';
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/lemond";
++        User = "${cfg.user}";
 +
-+  passthru.updateScript = nix-update-script { };
++        KillSignal = "SIGINT";
++        LimitMEMLOCK = "infinity";
 +
-+  meta = {
-+    description = "Lemonade helps users discover and run local AI apps by serving optimized LLMs right from their own GPUs and NPUs";
-+    homepage = "https://github.com/lemonade-sdk/lemonade/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ videl ];
-+    mainProgram = "lemonade-server";
-+    platforms = lib.platforms.all;
-+    broken = stdenv.hostPlatform.isDarwin;
++        PrivateTmp = true;
++        NoNewPrivileges = true;
++        ProtectSystem = "full";
++        ProtectHome = true;
++        RestrictRealtime = true;
++        RestrictNamespaces = true;
++        LockPersonality = true;
++        LoadCredential = lib.optionalString (cfg.apiKeyFile != null) "LEMONADE_API_KEY:${cfg.apiKeyFile}";
++        StateDirectory = "lemonade-ai";
++        RuntimeDirectory = "lemonade-ai";
++        RuntimeDirectoryMode = "0755";
++      };
++
++      environment = {
++        HOME = "/var/lib/lemonade-ai";
++        LEMONADE_HOST = cfg.host;
++        LEMONADE_PORT = toString cfg.port;
++        LEMONADE_LOG_LEVEL = cfg.logLevel;
++      }
++      // lib.optionalAttrs (cfg.llamaCppBackend != null) { LEMONADE_LLAMACPP = cfg.llamaCppBackend; }
++      // lib.optionalAttrs (cfg.whisperCppBackend != null) {
++        LEMONADE_WHISPERCPP = cfg.whisperCppBackend;
++      }
++      // lib.optionalAttrs (cfg.contextSize != null) { LEMONADE_CTX_SIZE = toString cfg.contextSize; }
++      // lib.optionalAttrs (cfg.llamaCppArgs != null) { LEMONADE_LLAMACPP_ARGS = cfg.llamaCppArgs; }
++      // lib.optionalAttrs (cfg.flmArgs != null) { LEMONADE_FLM_ARGS = cfg.flmArgs; }
++      // lib.optionalAttrs (cfg.extraModelsDir != null) {
++        LEMONADE_EXTRA_MODELS_DIR = cfg.extraModelsDir;
++      }
++      // lib.optionalAttrs (cfg.maxLoadedModels != null) {
++        LEMONADE_MAX_LOADED_MODELS = toString cfg.maxLoadedModels;
++      }
++      // lib.optionalAttrs (cfg.disableModelFiltering != null) {
++        LEMONADE_DISABLE_MODEL_FILTERING = boolToLemonadeBool cfg.disableModelFiltering;
++      }
++      // lib.optionalAttrs (cfg.enableDGPUGTT != null) {
++        LEMONADE_ENABLE_DGPU_GTT = boolToLemonadeBool cfg.enableDGPUGTT;
++      }
++      // lib.optionalAttrs (cfg.globalTimeout != null) {
++        LEMONADE_GLOBAL_TIMEOUT = toString cfg.globalTimeout;
++      }
++      // lib.optionalAttrs (cfg.globalTimeout != null) {
++        LEMONADE_GLOBAL_TIMEOUT = toString cfg.globalTimeout;
++      }
++      // lib.optionalAttrs (cfg.llamaCppRocmBin != null) {
++        LEMONADE_LLAMACPP_ROCM_BIN = "${cfg.llamaCppRocmBin}/bin/llama-server";
++      }
++      // lib.optionalAttrs (cfg.llamaCppVulkanBin != null) {
++        LEMONADE_LLAMACPP_VULKAN_BIN = "${cfg.llamaCppVulkanBin}/bin/llama-server";
++      }
++      // lib.optionalAttrs (cfg.llamaCppCpuBin != null) {
++        LEMONADE_LLAMACPP_CPU_BIN = "${cfg.llamaCppCpuBin}/bin/llama-server";
++      }
++      // lib.optionalAttrs (cfg.whisperCppCpuBin != null) {
++        LEMONADE_WHISPERCPP_CPU_BIN = "${cfg.whisperCppCpuBin}/bin/whisper-server";
++      }
++      // lib.optionalAttrs (cfg.whisperCppNpuBin != null) {
++        LEMONADE_WHISPERCPP_NPU_BIN = "${cfg.whisperCppNpuBin}/bin/whisper-server";
++      }
++      // lib.optionalAttrs (cfg.ryzenAIServerBin != null) {
++        LEMONADE_RYZENAI_SERVER_BIN = cfg.ryzenAIServerBin;
++      };
++    };
++
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ videl ];
++}
