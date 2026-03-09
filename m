@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kdePackages: Plasma 6.5.5 -> 6.6
-Date: Sun, 08 Mar 2026 16:42:05 +0000
-Message-ID: <479797.c4019480974@nixpkgs.nixlore.dev>
-In-Reply-To: <479797@nixpkgs.nixlore.dev>
-References: <479797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 1.3.33 -> 1.3.37
+Date: Mon, 09 Mar 2026 13:00:05 +0000
+Message-ID: <479749.c4023586895@nixpkgs.nixlore.dev>
+In-Reply-To: <479749@nixpkgs.nixlore.dev>
+References: <479749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#issuecomment-4019480974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479749#issuecomment-4023586895
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a good chance to step in and help the plasma maintainers. Such external sources can easily be overlooked. The next time please just update the information. Thanks! :)
+Successfully created backport PR for `release-25.11`:
+- #498217
