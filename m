@@ -1,31 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] garage-webui: hardcode finalAttrs.pname
-Date: Mon, 09 Mar 2026 01:51:13 +0000
-Message-ID: <498095.patch.6b409175daa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] gaugePlugins.makeGaugePlugin: hardcode finalAttrs.pname
+Date: Mon, 09 Mar 2026 01:51:14 +0000
+Message-ID: <498095.patch.0334c0d820c2@nixpkgs.nixlore.dev>
 In-Reply-To: <498095@nixpkgs.nixlore.dev>
 References: <498095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/6b409175daa65fc64328d552f0c280f01b7c5c7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498095/commits/0334c0d820c24cb702672aa5d1cd5edaaaaed6b7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/garage-webui/package.nix | 2 +-
+ pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ga/garage-webui/package.nix b/pkgs/by-name/ga/garage-webui/package.nix
-index a0d4b336b0ec..46cf29c4032a 100644
---- a/pkgs/by-name/ga/garage-webui/package.nix
-+++ b/pkgs/by-name/ga/garage-webui/package.nix
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
-   };
+diff --git a/pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix b/pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix
+index 36025ca24492..a142d0937c69 100644
+--- a/pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix
++++ b/pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix
+@@ -63,7 +63,7 @@ stdenvNoCC.mkDerivation (
  
-   frontend = stdenv.mkDerivation (finalAttrs': {
--    pname = "${finalAttrs.pname}-frontend";
-+    pname = "garage-webui-frontend";
-     inherit (finalAttrs) version src;
+     passthru = {
+       tests.loadPlugin = testGaugePlugins { plugins = [ finalAttrs.finalPackage ]; };
+-      updateScript = writeScript "update-${finalAttrs.pname}" ''
++      updateScript = writeScript "update-gauge-plugin-${pname}" ''
+         #!/usr/bin/env nix-shell
+         #!nix-shell -i bash -p curl nix-prefetch yq-go
  
-     nativeBuildInputs = [
