@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysequoia: 0.1.29 -> 0.1.31
-Date: Mon, 09 Mar 2026 15:56:34 +0000
-Message-ID: <498275.patch.c48712ee562f@nixpkgs.nixlore.dev>
-In-Reply-To: <498275@nixpkgs.nixlore.dev>
-References: <498275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-02-27 -> 0-unstable-2026-03-03
+Date: Mon, 09 Mar 2026 15:56:46 +0000
+Message-ID: <498258.merged.1773071806@nixpkgs.nixlore.dev>
+In-Reply-To: <498258@nixpkgs.nixlore.dev>
+References: <498258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498275/commits/c48712ee562f0faefb2ed609c9f4aaf5272662ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498258
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysequoia/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
-index 6c9a5f421a9b..a5eda7ad0688 100644
---- a/pkgs/development/python-modules/pysequoia/default.nix
-+++ b/pkgs/development/python-modules/pysequoia/default.nix
-@@ -8,17 +8,17 @@
- 
- buildPythonPackage rec {
-   pname = "pysequoia";
--  version = "0.1.29";
-+  version = "0.1.31";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PWzXXBAKrVZaFtZCYOyMHX5DIickqN9eR6DYhDNBoJo=";
-+    hash = "sha256-1qvMoytvivcVkiBFB6wzt4ejxAbxCAOg+ENRtT8LtdE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-sZTbPlfkZLWcRmdOWLBw8k0pIukAjQ53C8Zs9gLEW+I=";
-+    hash = "sha256-kr7Gqj4qQ6x/AOXaMoY4kBqP0q3iXLfpzyLQQDb0b8k=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as bd8d0ec83beae0a10ec443d2e256b9816fb664e9.
