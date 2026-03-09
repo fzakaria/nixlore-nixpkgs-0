@@ -1,17 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: explicitly take glibcLocales for buildPackages
-Date: Mon, 09 Mar 2026 13:14:54 +0000
-Message-ID: <497871.r3915339105@nixpkgs.nixlore.dev>
-In-Reply-To: <497871@nixpkgs.nixlore.dev>
-References: <497871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.21.8 -> 0.21.13
+Date: Mon, 09 Mar 2026 13:23:42 +0000
+Message-ID: <497712.rc2905403742@nixpkgs.nixlore.dev>
+In-Reply-To: <497712.patch.b489c676467d@nixpkgs.nixlore.dev>
+References: <497712@nixpkgs.nixlore.dev> <497712.patch.b489c676467d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497871#pullrequestreview-3915339105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497712#discussion_r2905403742
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
+> @@ -50,16 +50,16 @@ let
+> [...]
+> +  version = "0.21.13";
+>  
+>    src = fetchFromGitHub {
+>      owner = "paradedb";
+>      repo = "paradedb";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-gvQOfyFU8SVtAJTGw0EuRatfDVZRqpv7WhIqYYZYbgc=";
+> +    hash = "sha256-URV3/N3Q4Pc6FWLnfkVSs4OfE35xKAb0ew0lrrogH+4=";
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+I get a different hash here.
