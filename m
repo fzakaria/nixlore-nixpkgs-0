@@ -1,19 +1,24 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-tiler: add optional-dependencies
-Date: Mon, 09 Mar 2026 11:22:11 +0000
-Message-ID: <498189.r3914709767@nixpkgs.nixlore.dev>
-In-Reply-To: <498189@nixpkgs.nixlore.dev>
-References: <498189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rpp-opencl: drop as OpenCL variant is broken and unmaintained
+Date: Mon, 09 Mar 2026 11:23:49 +0000
+Message-ID: <498102.rc2904811589@nixpkgs.nixlore.dev>
+In-Reply-To: <498102.patch.f3ed5bfda58b@nixpkgs.nixlore.dev>
+References: <498102@nixpkgs.nixlore.dev> <498102.patch.f3ed5bfda58b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498189#pullrequestreview-3914709767
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498102#discussion_r2904811589
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/rocm-modules/rpp/default.nix b/pkgs/development/rocm-modules/rpp/default.nix
+> @@ -12,22 +12,12 @@
+>    boost,
+>    python3Packages,
+>    buildDocs ? false, # Needs internet
+> -  useOpenCL ? false,
+>    useCPU ? false,
+>    gpuTargets ? clr.localGpuTargets or [ ],
 
-Looks good! We'll have to remember adding the new `async` optional deps group for next release. Maybe we can add a comment somewhere for that?
-
-Reviewed-by: autra <autra@users.noreply.github.com>
+gpuTargets is now unused, is this expected?
