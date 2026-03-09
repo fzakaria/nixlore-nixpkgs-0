@@ -1,56 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4ever2" <4ever2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.10.8 -> 0.10.9
-Date: Mon, 09 Mar 2026 12:45:03 +0000
-Message-ID: <498064.c4023500089@nixpkgs.nixlore.dev>
-In-Reply-To: <498064@nixpkgs.nixlore.dev>
-References: <498064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocqPackages.stdpp: init at 1.13.0
+Date: Mon, 09 Mar 2026 12:47:13 +0000
+Message-ID: <498212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498064#issuecomment-4023500089
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498212
+X-GitHub-Login: 4ever2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 498064 --package uv --package uv.tests`
-Commit: `f98acb00cbcbb319747e84c367017aee6d57fb2c`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/498212
+base-commit: 7b2594b742644fe77e6f29b6d396a3be17f13f53
