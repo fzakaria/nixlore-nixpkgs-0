@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-containerregistry: 0.21.1 -> 0.21.2
-Date: Tue, 10 Mar 2026 21:27:28 +0000
-Message-ID: <497681.merged.1773178048@nixpkgs.nixlore.dev>
-In-Reply-To: <497681@nixpkgs.nixlore.dev>
-References: <497681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redumper: 699 -> 703
+Date: Tue, 10 Mar 2026 21:28:56 +0000
+Message-ID: <497685.merged.1773178136@nixpkgs.nixlore.dev>
+In-Reply-To: <497685@nixpkgs.nixlore.dev>
+References: <497685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497685
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eafa43b2f53c1d3dc5a07664e49c3d6eba0a26b7.
+Merged into master as b98d9457354c13d04570b44666e4ff66a59c280f.
