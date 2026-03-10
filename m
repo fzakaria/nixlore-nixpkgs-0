@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory-hydra: init at 25.4.0
-Date: Mon, 09 Mar 2026 23:45:18 +0000
-Message-ID: <495436.merged.1773099918@nixpkgs.nixlore.dev>
-In-Reply-To: <495436@nixpkgs.nixlore.dev>
-References: <495436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia-shell: 4.5.0 -> 4.6.7, noctalia-qs: init at 0.0.9
+Date: Tue, 10 Mar 2026 00:36:29 +0000
+Message-ID: <495434.rc2908651531@nixpkgs.nixlore.dev>
+In-Reply-To: <495434.rc2908414813@nixpkgs.nixlore.dev>
+References: <495434@nixpkgs.nixlore.dev> <495434.rc2908414813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495436
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#discussion_r2908651531
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26d646d13abf47bcc272b4e7797a8978438a6f92.
+> diff --git a/pkgs/by-name/no/noctalia-qs/package.nix b/pkgs/by-name/no/noctalia-qs/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/noctalia-dev/noctalia-qs";
+> +    description = "Flexbile QtQuick based desktop shell toolkit";
+> +    license = licenses.lgpl3Only;
+> +    platforms = platforms.linux;
+
+Made the requested change.
