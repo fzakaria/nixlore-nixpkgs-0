@@ -1,17 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] figsoda removed as maintainer -- adopt their packages!
-Date: Thu, 05 Mar 2026 17:18:46 +0000
-Message-ID: <458096.c4006501041@nixpkgs.nixlore.dev>
-In-Reply-To: <458096@nixpkgs.nixlore.dev>
-References: <458096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: init at 24.06.3-unstable-2025-01-28
+Date: Tue, 10 Mar 2026 01:11:06 +0000
+Message-ID: <458360.merged.1773105066@nixpkgs.nixlore.dev>
+In-Reply-To: <458360@nixpkgs.nixlore.dev>
+References: <458360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458096#issuecomment-4006501041
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458360
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, @figsoda [seems to be back](https://github.com/NixOS/nixpkgs/pull/492541) (generally, see GitHub profile activity)
-
-Not to suggest undoing the maintenance removal PR (it actually sounds readonable to diversify package maintenance), but just FYI
+Merged into master as 334a26fd0ef67299248850833f84883a1bc62e75.
