@@ -1,31 +1,15 @@
-From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-semver-checks: remove unecessary skipped tests
-Date: Tue, 10 Mar 2026 15:14:47 +0000
-Message-ID: <498560.patch.2d5014acc3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <498560@nixpkgs.nixlore.dev>
-References: <498560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lix-diff: 1.2.0 -> 1.4.1
+Date: Tue, 10 Mar 2026 15:15:14 +0000
+Message-ID: <498558.merged.1773155714@nixpkgs.nixlore.dev>
+In-Reply-To: <498558@nixpkgs.nixlore.dev>
+References: <498558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498560/commits/2d5014acc3b14b31123a611cece933cc6099e668
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498558
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-semver-checks/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-index 0f624fa9ebea..afac41b6a5c1 100644
---- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
-+++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-@@ -34,8 +34,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # requires internet access
-     "--skip=detects_target_dependencies"
-     "--skip=query::tests_lints::feature_missing"
--    # platform specific tests
--    "--skip=target_feature"
-   ];
- 
-   preCheck = ''
+Merged into release-25.11 as f2135ec68cecd6fb44652ec49dd8a63c4c1b6ff7.
