@@ -1,30 +1,24 @@
-From: "korrat" <korrat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava-portfolio-returns: Fix dependency hash for NPM deps
-Date: Tue, 10 Mar 2026 17:02:25 +0000
-Message-ID: <498586.c4033022503@nixpkgs.nixlore.dev>
-In-Reply-To: <498586@nixpkgs.nixlore.dev>
-References: <498586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.authlib: 1.6.7 -> 1.6.9
+Date: Tue, 10 Mar 2026 17:04:46 +0000
+Message-ID: <498589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498586#issuecomment-4033022503
-X-GitHub-Login: korrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #498003.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 498586`
-Commit: `335d1cefebe8b4978e4005315dd3bfe7e412563a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.fava-portfolio-returns
-- python313Packages.fava-portfolio-returns.dist
-- python314Packages.fava-portfolio-returns
-- python314Packages.fava-portfolio-returns.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/498589
+base-commit: 126ac1265bf8d2e427eb9c2aa1b81d6fe0365a14
