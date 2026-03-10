@@ -1,27 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imagecodecs: 2026.1.14 -> 2026.3.6
-Date: Tue, 10 Mar 2026 03:28:02 +0000
-Message-ID: <498181.c4028366868@nixpkgs.nixlore.dev>
-In-Reply-To: <498181@nixpkgs.nixlore.dev>
-References: <498181@nixpkgs.nixlore.dev>
+Subject: Re: No driver found for AMD GPU after recent drop of amdvlk
+Date: Tue, 10 Mar 2026 03:34:35 +0000
+Message-ID: <498169.c4028404814@nixpkgs.nixlore.dev>
+In-Reply-To: <498169@nixpkgs.nixlore.dev>
+References: <498169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498181#issuecomment-4028366868
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498169#issuecomment-4028404814
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzx9 wants to merge this PR.
+Nothing listed under `systemctl --failed` and I have not yet seen anything suspicious in `dmesg` or `journalctl -b0`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+I noticed that when I add `mesa` to my packages or `environment.systemPackages`, `vulkaninfo` succeeds.
+So here is another `VK_LOADER_DEBUG=driver vulkaninfo --summary` with `mesa` added to `environment.systemPackages`:
+[vulkaninfo_nixpkgs_mesa.txt](https://github.com/user-attachments/files/25858448/vulkaninfo_nixpkgs_mesa.txt)
 
-:x: Pull Request could not be merged (#305350)
+The driver seems to work as well. I can run `vkcube` to see the spinning cube.
+Mesa should be installed either way, yet vkcube and vulkantools fail, when I don't add mesa to my systemPackages / packages.
+However, `/run/opengl-driver/` still doesn't exist and wayland / hyprland still don't start.
