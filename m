@@ -1,46 +1,24 @@
-From: "Alex Kwiatkowski" <alex+git@fremantle.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: sort rupurt entry
-Date: Tue, 10 Mar 2026 15:50:28 +0000
-Message-ID: <498569.patch.b2dfc9744160@nixpkgs.nixlore.dev>
-In-Reply-To: <498569@nixpkgs.nixlore.dev>
-References: <498569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pyrra: 0.9.3 -> 0.9.4
+Date: Tue, 10 Mar 2026 15:50:55 +0000
+Message-ID: <498570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498569/commits/b2dfc97441605d2691e11af69a566998c1900908
-X-GitHub-Login: rupurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #498501.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b4462f76ae1b..9a91bfdb09cf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23431,11 +23431,6 @@
-     githubId = 6445619;
-     name = "Ruben Cano Diaz";
-   };
--  rupurt = {
--    name = "Alex Kwiatkowski";
--    github = "rupurt";
--    githubId = 680789;
--  };
-   RudiOnTheAir = {
-     name = "Rüdiger Schwoon";
-     email = "wolf@schwoon.info";
-@@ -23473,6 +23468,11 @@
-     githubId = 17241154;
-     keys = [ { fingerprint = "5156 0FAB FF32 83EC BC8C  EA13 9344 3660 9397 0138"; } ];
-   };
-+  rupurt = {
-+    name = "Alex Kwiatkowski";
-+    github = "rupurt";
-+    githubId = 680789;
-+  };
-   rushmorem = {
-     email = "rushmore@webenchanter.com";
-     github = "rushmorem";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498570
+base-commit: f2135ec68cecd6fb44652ec49dd8a63c4c1b6ff7
