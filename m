@@ -1,40 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cura-appimage: 5.11.0 -> 5.12.0
-Date: Tue, 10 Mar 2026 05:17:32 +0000
-Message-ID: <498458.patch.c9a0fb9e732b@nixpkgs.nixlore.dev>
-In-Reply-To: <498458@nixpkgs.nixlore.dev>
-References: <498458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.serialx: 0.7.0 -> 0.8.0
+Date: Tue, 10 Mar 2026 05:20:23 +0000
+Message-ID: <498456.c4028766373@nixpkgs.nixlore.dev>
+In-Reply-To: <498456@nixpkgs.nixlore.dev>
+References: <498456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498458/commits/c9a0fb9e732b3168403d089ad900c62c0be1d633
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498456#issuecomment-4028766373
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cura-appimage/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cu/cura-appimage/package.nix b/pkgs/by-name/cu/cura-appimage/package.nix
-index 4ac69a88a9b3..f960de0d712f 100644
---- a/pkgs/by-name/cu/cura-appimage/package.nix
-+++ b/pkgs/by-name/cu/cura-appimage/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "cura-appimage";
--  version = "5.11.0";
-+  version = "5.12.0";
- 
-   # Give some good names so the intermediate packages are easy
-   # to recognise by name in the Nix store.
-@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/Ultimaker/Cura/releases/download/${version}/Ultimaker-Cura-${version}-linux-X64.AppImage";
--    hash = "sha256-us375gxVrGqGem2Et2VNRm6T389JxzPm1TScerlia9k=";
-+    hash = "sha256-0eO7g061SBr78rn+oLqxo9TWyYAFjAy2pjteIjAzaAI=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498456`
+Commit: `ff68c1321e6d0fbc24e586c29a3354b5eb035ab7`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-component-tests.otbr
+
+  :white_check_mark: 11 packages built:
+
+- python313Packages.serialx
+- python313Packages.serialx.dist
+- python314Packages.serialx
+- python314Packages.serialx.dist
+- tests.home-assistant-component-tests.hassio
+- tests.home-assistant-component-tests.homeassistant_connect_zbt2
+- tests.home-assistant-component-tests.homeassistant_green
+- tests.home-assistant-component-tests.homeassistant_hardware
+- tests.home-assistant-component-tests.homeassistant_sky_connect
+- tests.home-assistant-component-tests.homeassistant_yellow
+- tests.home-assistant-component-tests.zha
+
+---
+
+Error logs: `x86_64-linux`
+
+tests.home-assistant-component-tests.otbr
+<pre>    return Task(coro, loop=loop, name=name, eager_start=True)
+Traceback (most recent call last):
+  File &quot;/build/source/homeassistant/helpers/integration_platform.py&quot;, line 122, in _async_process_integration_platforms_for_component
+    await asyncio.gather(*futures)
+  File &quot;/build/source/homeassistant/util/logging.py&quot;, line 179, in _async_wrapper
+    log_exception(format_err, *args)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File &quot;/build/source/homeassistant/util/logging.py&quot;, line 177, in _async_wrapper
+    await async_func(*args)
+  File &quot;/build/source/homeassistant/components/homeassistant_hardware/silabs_multiprotocol_addon.py&quot;, line 160, in _register_multipan_platform
+    channel = await platform.async_get_channel(hass)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/build/source/homeassistant/components/otbr/silabs_multiprotocol.py&quot;, line 53, in async_get_otbr_data_wrapper
+    data = config_entry.runtime_data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: &#x27;ConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
+=========================== short test summary info ============================
+ERROR tests/components/otbr/test_config_flow.py::test_hassio_discovery_flow_router_not_setup - AttributeError: &#x27;ConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
+ERROR tests/components/otbr/test_config_flow.py::test_hassio_discovery_flow_router_not_setup_has_preferred - AttributeError: &#x27;ConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
+======================== 100 passed, 2 errors in 6.99s =========================</pre>
