@@ -1,35 +1,46 @@
-From: "Frank Lanitz" <frank@frank.uvena.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: 5.9.7 -> 5.10 (#498434)
-Date: Tue, 10 Mar 2026 10:56:10 +0000
-Message-ID: <498507.patch.7ecfd60dfbc4@nixpkgs.nixlore.dev>
-In-Reply-To: <498507@nixpkgs.nixlore.dev>
-References: <498507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] json-schema-catalog-rs: use toFile instead of passAsFile
+Date: Tue, 10 Mar 2026 10:58:16 +0000
+Message-ID: <498508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498507/commits/7ecfd60dfbc431fd15e1c0c11c4fbee2cd843320
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498508
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebank/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ho/homebank/package.nix b/pkgs/by-name/ho/homebank/package.nix
-index e91edb61e306..83f62f87bbe9 100644
---- a/pkgs/by-name/ho/homebank/package.nix
-+++ b/pkgs/by-name/ho/homebank/package.nix
-@@ -13,10 +13,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "homebank";
--  version = "5.9.7";
-+  version = "5.10";
-   src = fetchurl {
-     url = "https://www.gethomebank.org/public/sources/homebank-${finalAttrs.version}.tar.gz";
--    hash = "sha256-K4/fUSQpow7XpFfPWvR2dWwM/dyfznYA2rlcfwO+JuQ=";
-+    hash = "sha256-eD/Yuy67oJcT5dfBg9RU9KQ5PoKK9XY/dotIr6vFQ4Y=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498508
+base-commit: c83e71b0e9f8b45ead7c1b79a53fd28527f92977
