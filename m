@@ -1,31 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.types-aiobotocore-*: adjust update script
-Date: Tue, 10 Mar 2026 14:35:44 +0000
-Message-ID: <498553.patch.b4286f1f001a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.types-aiobotocore-*: disable module wil be obsolete soon
+Date: Tue, 10 Mar 2026 14:35:45 +0000
+Message-ID: <498553.patch.e2f940aedc36@nixpkgs.nixlore.dev>
 In-Reply-To: <498553@nixpkgs.nixlore.dev>
 References: <498553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498553/commits/b4286f1f001a3a09090446fa6f7248f635993ca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498553/commits/e2f940aedc367dd7d5aba2b9136fcd6c06dc34dc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-aiobotocore/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/types-aiobotocore/update.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/types-aiobotocore/update.sh b/pkgs/development/python-modules/types-aiobotocore/update.sh
-index 793c4d1f0680..dd4ba1988e91 100755
+index dd4ba1988e91..92926329d1d6 100755
 --- a/pkgs/development/python-modules/types-aiobotocore/update.sh
 +++ b/pkgs/development/python-modules/types-aiobotocore/update.sh
-@@ -5,7 +5,7 @@ set -eu -o pipefail
- 
- source_file=pkgs/development/python-modules/types-aiobotocore-packages/default.nix
- 
--nix-update python314Packages.types-aiobotocore --commit --build
-+#nix-update python3Packages.types-aiobotocore --commit --build
- 
- packages=(
-   types-aiobotocore-accessanalyzer
+@@ -133,7 +133,7 @@ packages=(
+   types-aiobotocore-entityresolution
+   types-aiobotocore-es
+   types-aiobotocore-events
+-  types-aiobotocore-evidently
++  # types-aiobotocore-evidently
+   types-aiobotocore-finspace
+   types-aiobotocore-finspace-data
+   types-aiobotocore-firehose
+@@ -165,7 +165,7 @@ packages=(
+   types-aiobotocore-iot
+   types-aiobotocore-iot-data
+   types-aiobotocore-iot-jobs-data
+-  types-aiobotocore-iotanalytics
++  # types-aiobotocore-iotanalytics
+   types-aiobotocore-iotdeviceadvisor
+   types-aiobotocore-iotevents
+   types-aiobotocore-iotevents-data
