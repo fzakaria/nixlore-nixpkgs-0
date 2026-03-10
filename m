@@ -1,49 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isle-portable: use writeText instead of passAsFile
-Date: Tue, 10 Mar 2026 10:53:38 +0000
-Message-ID: <498506.patch.9b93def3cbd8@nixpkgs.nixlore.dev>
-In-Reply-To: <498506@nixpkgs.nixlore.dev>
-References: <498506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homebank: 5.9.7 -> 5.10
+Date: Tue, 10 Mar 2026 10:56:09 +0000
+Message-ID: <498507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498506/commits/9b93def3cbd850ed60511fc6b879825e6a0046a3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498507
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isle-portable/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Fixes #498434
 
-diff --git a/pkgs/by-name/is/isle-portable/package.nix b/pkgs/by-name/is/isle-portable/package.nix
-index 28b6638c7553..fc8ee37eb859 100644
---- a/pkgs/by-name/is/isle-portable/package.nix
-+++ b/pkgs/by-name/is/isle-portable/package.nix
-@@ -3,6 +3,7 @@
-   callPackage,
-   requireFile,
-   runCommand,
-+  writeText,
-   makeBinaryWrapper,
-   symlinkJoin,
-   isle-portable-unwrapped ? callPackage ./unwrapped.nix { },
-@@ -37,17 +38,7 @@ symlinkJoin (
-     ) iniWithDisk;
- 
-     # Make a config ini file
--    iniFile =
--      runCommand "isle.ini"
--        {
--          passAsFile = [ "iniFile" ];
--
--          # Set the ISO path.
--          iniFile = lib.generators.toINI { } quotedIni;
--        }
--        ''
--          cp "$iniFilePath" "$out"
--        '';
-+    iniFile = writeText "isle.ini" (lib.generators.toINI { } quotedIni);
-   in
-   {
-     inherit (isle-portable-unwrapped) version;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498507
+base-commit: 185618fb8eb1aa7f5720be236205ab91c423867f
