@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.authlib: 1.6.7 -> 1.6.9
-Date: Tue, 10 Mar 2026 17:04:46 +0000
-Message-ID: <498589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.authlib: 1.6.7 -> 1.6.9
+Date: Tue, 10 Mar 2026 17:04:47 +0000
+Message-ID: <498589.patch.bdd03d02d27d@nixpkgs.nixlore.dev>
+In-Reply-To: <498589@nixpkgs.nixlore.dev>
+References: <498589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498589/commits/bdd03d02d27d6e572d26b9864a975dc63a295206
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498003.
+Diff: https://github.com/lepture/authlib/compare/v1.6.7...v1.6.9
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/lepture/authlib/blob/v1.6.8/docs/changelog.rst
+Changelog: https://github.com/lepture/authlib/blob/v1.6.9/docs/changelog.rst
+(cherry picked from commit 13b68395675caf005fac3de561b46a6ead371166)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498589
-base-commit: 126ac1265bf8d2e427eb9c2aa1b81d6fe0365a14
+ pkgs/development/python-modules/authlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+index 773e9eb6fad0..8d985d434688 100644
+--- a/pkgs/development/python-modules/authlib/default.nix
++++ b/pkgs/development/python-modules/authlib/default.nix
+@@ -20,7 +20,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "authlib";
+-  version = "1.6.7";
++  version = "1.6.9";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "lepture";
+     repo = "authlib";
+     tag = "v${version}";
+-    hash = "sha256-Socbm6jZW5sywU7TRiSELnkWSDZ/94g3+XLRTO1ln48=";
++    hash = "sha256-9H9DF3LmxzUv0M0fxYh6FLtdAA9FgRklceMlGdjlp+g=";
+   };
+ 
+   build-system = [ setuptools ];
