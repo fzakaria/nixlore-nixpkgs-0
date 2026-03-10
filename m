@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-postgresqlflexibleservers: 3.0.0b1 -> 3.0.0
-Date: Tue, 10 Mar 2026 15:17:44 +0000
-Message-ID: <498561.patch.6983cadc268e@nixpkgs.nixlore.dev>
-In-Reply-To: <498561@nixpkgs.nixlore.dev>
-References: <498561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] decent-sampler: 1.15.5 -> 1.16.0
+Date: Tue, 10 Mar 2026 15:22:05 +0000
+Message-ID: <498562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498561/commits/6983cadc268e4b623ce98bcbbf8f8b968b6c0e53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498562
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-postgresqlflexibleservers/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+Upstream has changed where binaries are hosted which breaks any pre-existing builds on both unstable & stable.
+Updated from 1.15.5 to 1.16.0 and intend to backport to stable which would fix #497975
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix b/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix
-index 33e545a1d328..fdfeecd40be3 100644
---- a/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-postgresqlflexibleservers";
--  version = "3.0.0b1";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "azure_mgmt_postgresqlflexibleservers";
-     inherit version;
--    hash = "sha256-Vo1/vuxAAgVznCppDZCTygNFAMl5uopc3QbiEeFbLv8=";
-+    hash = "sha256-U9tpQlPhB3xBknvK6WYuTn4E8EWA3e67w3mZ2/LyjdY=";
-   };
- 
-   build-system = [
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498562
+base-commit: 4fcd1622aa8b6ca0d698582114801397d54c109c
