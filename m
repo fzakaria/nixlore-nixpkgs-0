@@ -1,48 +1,277 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] olivetin-3k: init at 3000.11.3, olivetin: update `gen` hash, refactor
-Date: Tue, 10 Mar 2026 19:00:48 +0000
-Message-ID: <498611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] olivetin: inline `gen` and `webui` into main derivation
+Date: Tue, 10 Mar 2026 19:00:49 +0000
+Message-ID: <498611.patch.4193ef0ccde9@nixpkgs.nixlore.dev>
+In-Reply-To: <498611@nixpkgs.nixlore.dev>
+References: <498611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498611/commits/4193ef0ccde98f1c6e36fb57b2c902c312e71554
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `olivetin` package (currently on the 2k release series) contains a number of unpatched security vulnerabilities (#498593, #498868) which have only been fixed in the 3k release series. According to the [documentation](https://docs.olivetin.app/upgrade/2k3k.html) 3k contains some breaking changes, and 2k is still supposed to be supported "until at least 31st December 2028", so this PR adds a new `olivetin-3k` package and makes it the default for the olivetin module starting with NixOS 26.05, but still allows users to go back to the 2k releases series by using the `olivetin` package instead. Due to aforementioned security vulnerabilities this is not recommended at the moment, but will hopefully be possible once the fixes have been backported to 2k.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498611
-base-commit: b442309475987e40b670840495fb133ed00737a7
+ pkgs/by-name/ol/olivetin/package.nix | 225 +++++++++++++--------------
+ 1 file changed, 109 insertions(+), 116 deletions(-)
+
+diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
+index 90b5bb036013..7a1abd1bfd5e 100644
+--- a/pkgs/by-name/ol/olivetin/package.nix
++++ b/pkgs/by-name/ol/olivetin/package.nix
+@@ -14,145 +14,138 @@
+   nixosTests,
+ }:
+ 
+-buildGoModule (
+-  finalAttrs:
++buildGoModule (finalAttrs: {
++  pname = "olivetin";
++  version = "2025.11.25";
+ 
+-  let
+-    gen = stdenvNoCC.mkDerivation {
+-      pname = "olivetin-gen";
+-      inherit (finalAttrs) version src;
++  src = fetchFromGitHub {
++    owner = "OliveTin";
++    repo = "OliveTin";
++    tag = finalAttrs.version;
++    hash = "sha256-HQLInEVXowWpDaSW/4bduUMdYsvQ0Rju1Rl2l9jupYA=";
++  };
+ 
+-      nativeBuildInputs = [
+-        writableTmpDirAsHomeHook
+-        buf
+-        protoc-gen-go
+-        protoc-gen-go-grpc
+-        grpc-gateway
+-      ];
++  patches = [ ./update-go-sum.patch ];
+ 
+-      buildPhase = ''
+-        runHook preBuild
++  modRoot = "service";
+ 
+-        pushd proto
+-        buf generate
+-        popd
++  vendorHash = "sha256-xSroaS6fwHrQ0s09uD3bkBZWWxbIndiOGL2JPvKzC6E=";
+ 
+-        runHook postBuild
+-      '';
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
+ 
+-      installPhase = ''
+-        runHook preInstall
++  __darwinAllowLocalNetworking = true;
+ 
+-        cp -r service/gen $out
++  gen = stdenvNoCC.mkDerivation {
++    pname = "olivetin-gen";
++    inherit (finalAttrs) version src;
+ 
+-        runHook postInstall
+-      '';
+-
+-      postFixup = ''
+-        find $out -type f -name '*.go' -exec \
+-          sed -i -E 's|//.*protoc-gen-go(-grpc)? +v.*$||' {} +
+-      '';
+-
+-      outputHashMode = "recursive";
+-      outputHash = "sha256-wHqXsSV18mF/CfLQ0S4rGtT3QRcLnneYXAa8nXZaHpQ=";
+-    };
+-
+-    webui = buildNpmPackage {
+-      pname = "olivetin-webui";
+-      inherit (finalAttrs) version src;
+-
+-      npmDepsHash = "sha256-a1BBNlGusdMlmDXgclGqkO8AywSd4DTQKkuBVzuzAfE=";
++    nativeBuildInputs = [
++      writableTmpDirAsHomeHook
++      buf
++      protoc-gen-go
++      protoc-gen-go-grpc
++      grpc-gateway
++    ];
+ 
+-      sourceRoot = "${finalAttrs.src.name}/webui.dev";
++    buildPhase = ''
++      runHook preBuild
+ 
+-      buildPhase = ''
+-        runHook preBuild
++      pushd proto
++      buf generate
++      popd
+ 
+-        npx parcel build --public-url "."
++      runHook postBuild
++    '';
+ 
+-        runHook postBuild
+-      '';
++    installPhase = ''
++      runHook preInstall
+ 
+-      installPhase = ''
+-        runHook preInstall
++      cp -r service/gen $out
+ 
+-        cp -r dist $out
+-        cp -r *.png $out
++      runHook postInstall
++    '';
+ 
+-        runHook postInstall
+-      '';
+-    };
+-  in
++    postFixup = ''
++      find $out -type f -name '*.go' -exec \
++        sed -i -E 's|//.*protoc-gen-go(-grpc)? +v.*$||' {} +
++    '';
+ 
+-  {
+-    pname = "olivetin";
+-    version = "2025.11.25";
++    outputHashMode = "recursive";
++    outputHash = "sha256-wHqXsSV18mF/CfLQ0S4rGtT3QRcLnneYXAa8nXZaHpQ=";
++  };
+ 
+-    src = fetchFromGitHub {
+-      owner = "OliveTin";
+-      repo = "OliveTin";
+-      tag = finalAttrs.version;
+-      hash = "sha256-HQLInEVXowWpDaSW/4bduUMdYsvQ0Rju1Rl2l9jupYA=";
+-    };
++  webui = buildNpmPackage {
++    pname = "olivetin-webui";
++    inherit (finalAttrs) version src;
+ 
+-    patches = [ ./update-go-sum.patch ];
++    npmDepsHash = "sha256-a1BBNlGusdMlmDXgclGqkO8AywSd4DTQKkuBVzuzAfE=";
+ 
+-    modRoot = "service";
++    sourceRoot = "${finalAttrs.src.name}/webui.dev";
+ 
+-    vendorHash = "sha256-xSroaS6fwHrQ0s09uD3bkBZWWxbIndiOGL2JPvKzC6E=";
++    buildPhase = ''
++      runHook preBuild
+ 
+-    ldflags = [
+-      "-s"
+-      "-w"
+-      "-X main.version=${finalAttrs.version}"
+-    ];
++      npx parcel build --public-url "."
+ 
+-    __darwinAllowLocalNetworking = true;
++      runHook postBuild
++    '';
+ 
+-    nativeBuildInputs = [ installShellFiles ];
++    installPhase = ''
++      runHook preInstall
+ 
+-    preBuild = ''
+-      ln -s ${gen} gen
+-      substituteInPlace internal/config/config.go \
+-        --replace-fail 'config.WebUIDir = "./webui"' 'config.WebUIDir = "${webui}"'
+-      substituteInPlace internal/httpservers/webuiServer_test.go \
+-        --replace-fail '"../webui/"' '"${webui}"'
+-    '';
++      cp -r dist $out
++      cp -r *.png $out
+ 
+-    postInstall = ''
+-      installManPage ../var/manpage/OliveTin.1.gz
++      runHook postInstall
+     '';
+-
+-    nativeInstallCheckInputs = [ versionCheckHook ];
+-    versionCheckProgram = "${placeholder "out"}/bin/OliveTin";
+-    versionCheckProgramArg = "-version";
+-    doInstallCheck = true;
+-
+-    passthru = {
+-      inherit gen webui;
+-      tests = { inherit (nixosTests) olivetin; };
+-      updateScript = ./update.sh;
+-    };
+-
+-    meta = {
+-      description = "Gives safe and simple access to predefined shell commands from a web interface";
+-      homepage = "https://www.olivetin.app/";
+-      downloadPage = "https://github.com/OliveTin/OliveTin";
+-      changelog = "https://github.com/OliveTin/OliveTin/releases/tag/${finalAttrs.version}";
+-      license = lib.licenses.agpl3Only;
+-      maintainers = with lib.maintainers; [ defelo ];
+-      mainProgram = "OliveTin";
+-      knownVulnerabilities = [
+-        "CVE-2026-27626: OS Command Injection via password argument type and webhook JSON extraction bypasses shell safety checks"
+-        "CVE-2026-28342: Unauthenticated Denial of Service via Memory Exhaustion in PasswordHash API Endpoint"
+-        "CVE-2026-28789: Unauthenticated DoS via concurrent map writes in OAuth2 state handling"
+-        "CVE-2026-28790: Unauthenticated Action Termination via KillAction When Guests Must Login"
+-        "CVE-2026-30223: JWT Audience Validation Bypass in Local Key and HMAC Modes"
+-        "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
+-        "CVE-2026-30225: RestartAction always runs actions as guest"
+-        "CVE-2026-30233: View permission not being checked when returning dashboards"
+-        "CVE-2026-31817: Unsafe parsing of UniqueTrackingId can be used to write files"
+-      ];
+-    };
+-  }
+-)
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  preBuild = ''
++    ln -s ${finalAttrs.gen} gen
++    substituteInPlace internal/config/config.go \
++      --replace-fail 'config.WebUIDir = "./webui"' 'config.WebUIDir = "${finalAttrs.webui}"'
++    substituteInPlace internal/httpservers/webuiServer_test.go \
++      --replace-fail '"../webui/"' '"${finalAttrs.webui}"'
++  '';
++
++  postInstall = ''
++    installManPage ../var/manpage/OliveTin.1.gz
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/OliveTin";
++  versionCheckProgramArg = "-version";
++  doInstallCheck = true;
++
++  passthru = {
++    tests = { inherit (nixosTests) olivetin; };
++    updateScript = ./update.sh;
++  };
++
++  meta = {
++    description = "Gives safe and simple access to predefined shell commands from a web interface";
++    homepage = "https://www.olivetin.app/";
++    downloadPage = "https://github.com/OliveTin/OliveTin";
++    changelog = "https://github.com/OliveTin/OliveTin/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ defelo ];
++    mainProgram = "OliveTin";
++    knownVulnerabilities = [
++      "CVE-2026-27626: OS Command Injection via password argument type and webhook JSON extraction bypasses shell safety checks"
++      "CVE-2026-28342: Unauthenticated Denial of Service via Memory Exhaustion in PasswordHash API Endpoint"
++      "CVE-2026-28789: Unauthenticated DoS via concurrent map writes in OAuth2 state handling"
++      "CVE-2026-28790: Unauthenticated Action Termination via KillAction When Guests Must Login"
++      "CVE-2026-30223: JWT Audience Validation Bypass in Local Key and HMAC Modes"
++      "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
++      "CVE-2026-30225: RestartAction always runs actions as guest"
++      "CVE-2026-30233: View permission not being checked when returning dashboards"
++      "CVE-2026-31817: Unsafe parsing of UniqueTrackingId can be used to write files"
++    ];
++  };
++})
