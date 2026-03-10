@@ -1,279 +1,46 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: use `fetchzip` instead of `fetchurl` for fetching zips?
-Date: Tue, 10 Mar 2026 14:35:39 +0000
-Message-ID: <498552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.types-aiobotocore-*: 3.1.1 -> 3.2.1
+Date: Tue, 10 Mar 2026 14:35:43 +0000
+Message-ID: <498553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498552
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498553
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this removes the need for adding `unzip` to `nativeBuildInputs`
+## Things done
 
-files that use fetchurl for fetching zips
-```
-$ rg -U 'fetchurl \{(\n([^{}]*(\{[^{}]*\})*[^{}]*)*)*(\n *url = ".*\.zip";)(\n([^{}]*(\{[^{}]*\})*[^{}]*)*)*\};' --files-with-matches | sort
-doc/packages/eclipse.section.md
-nixos/modules/services/misc/redmine.nix
-nixos/tests/parsedmarc/default.nix
-nixos/tests/shadps4.nix
-pkgs/applications/audio/espeak/default.nix
-pkgs/applications/audio/espeak/edit.nix
-pkgs/applications/audio/pd-plugins/timbreid/default.nix
-pkgs/applications/editors/eclipse/plugins.nix
-pkgs/applications/editors/pinegrow/default.nix
-pkgs/build-support/dlang/builddubpackage/import-dub-lock.nix
-pkgs/build-support/prefer-remote-fetch/tests.nix
-pkgs/by-name/ad/adminer/package.nix
-pkgs/by-name/al/alcove/package.nix
-pkgs/by-name/al/alephone-durandal/package.nix
-pkgs/by-name/al/alephone-eternal/package.nix
-pkgs/by-name/al/alephone-evil/package.nix
-pkgs/by-name/al/alephone-infinity/package.nix
-pkgs/by-name/al/alephone-marathon/package.nix
-pkgs/by-name/al/alephone-pathways-into-darkness/package.nix
-pkgs/by-name/al/alephone-pheonix/package.nix
-pkgs/by-name/al/alephone-red/package.nix
-pkgs/by-name/al/alephone-rubicon-x/package.nix
-pkgs/by-name/al/alephone-yuge/package.nix
-pkgs/by-name/al/alt-tab-macos/package.nix
-pkgs/by-name/am/amrnb/package.nix
-pkgs/by-name/am/amrwb/package.nix
-pkgs/by-name/an/angelscript/package.nix
-pkgs/by-name/ap/appcleaner/package.nix
-pkgs/by-name/ar/arma3-unix-launcher/package.nix
-pkgs/by-name/as/asciidoc/package.nix
-pkgs/by-name/as/astrolabe-generator/package.nix
-pkgs/by-name/av/avocode/package.nix
-pkgs/by-name/av/avrdudess/package.nix
-pkgs/by-name/ax/axis2/package.nix
-pkgs/by-name/az/azure-functions-core-tools/package.nix
-pkgs/by-name/ba/bayescan/package.nix
-pkgs/by-name/ba/bazel_7/package.nix
-pkgs/by-name/bc/bcompare/package.nix
-pkgs/by-name/be/betaflight-configurator/package.nix
-pkgs/by-name/bi/binaryninja-free/package.nix
-pkgs/by-name/bl/bliss/package.nix
-pkgs/by-name/bl/blobs_gg/package.nix
-pkgs/by-name/bl/bloodhound-ce/package.nix
-pkgs/by-name/bl/bluesnooze/package.nix
-pkgs/by-name/bl/bluetility/package.nix
-pkgs/by-name/bu/bun/package.nix
-pkgs/by-name/bw/bwbasic/package.nix
-pkgs/by-name/ca/cargo-risczero/package.nix
-pkgs/by-name/cc/ccsymbols/package.nix
-pkgs/by-name/ch/chntpw/package.nix
-pkgs/by-name/cl/clightning/package.nix
-pkgs/by-name/cl/clipper/package.nix
-pkgs/by-name/cr/crowdin-cli/package.nix
-pkgs/by-name/cr/cryptpad/package.nix
-pkgs/by-name/cu/curl-impersonate/deps.nix
-pkgs/by-name/cu/curl-impersonate/update.sh
-pkgs/by-name/cy/cyberduck/package.nix
-pkgs/by-name/de/dex2jar/package.nix
-pkgs/by-name/di/diylc/package.nix
-pkgs/by-name/do/docbook5/package.nix
-pkgs/by-name/do/dolbybcsoftwaredecode/package.nix
-pkgs/by-name/du/duckstation/package.nix
-pkgs/by-name/ec/ec2-ami-tools/package.nix
-pkgs/by-name/ec/ec2-api-tools/package.nix
-pkgs/by-name/ec/eclipse-mat/package.nix
-pkgs/by-name/em/emma/package.nix
-pkgs/by-name/em/emuflight-configurator/package.nix
-pkgs/by-name/en/endgame-singularity/package.nix
-pkgs/by-name/en/ent/package.nix
-pkgs/by-name/fa/fastmail-desktop/sources.nix
-pkgs/by-name/fg/fgallery/package.nix
-pkgs/by-name/fi/fiji/package.nix
-pkgs/by-name/fl/fltrator/package.nix
-pkgs/by-name/fl/flywheel-cli/package.nix
-pkgs/by-name/fr/freefilesync/package.nix
-pkgs/by-name/ft/fte/package.nix
-pkgs/by-name/fu/funambol/package.nix
-pkgs/by-name/ga/galen/package.nix
-pkgs/by-name/gd/gdevelop/darwin.nix
-pkgs/by-name/ge/geoipjava/package.nix
-pkgs/by-name/ge/geoserver/package.nix
-pkgs/by-name/gl/glucose/package.nix
-pkgs/by-name/go/goattracker/package.nix
-pkgs/by-name/go/gocd-agent/package.nix
-pkgs/by-name/go/gocd-server/package.nix
-pkgs/by-name/go/goku/package.nix
-pkgs/by-name/gr/groovy/package.nix
-pkgs/by-name/gs/gsoap/package.nix
-pkgs/by-name/he/helmholtz/package.nix
-pkgs/by-name/hs/hsqldb/package.nix
-pkgs/by-name/ht/httpunit/package.nix
-pkgs/by-name/hu/hunspell/dictionaries.nix
-pkgs/by-name/ic/ice-bar/package.nix
-pkgs/by-name/ic/icestudio/package.nix
-pkgs/by-name/ij/ijhttp/package.nix
-pkgs/by-name/im/imagej/package.nix
-pkgs/by-name/in/inav-configurator/package.nix
-pkgs/by-name/in/inchi/package.nix
-pkgs/by-name/io/iosevka-bin/package.nix
-pkgs/by-name/is/istat-menus/package.nix
-pkgs/by-name/ja/ja2-stracciatella/package.nix
-pkgs/by-name/ja/jama/package.nix
-pkgs/by-name/ja/jasmin/package.nix
-pkgs/by-name/jc/jconvolver/package.nix
-pkgs/by-name/jo/josm/package.nix
-pkgs/by-name/jq/jquake/package.nix
-pkgs/by-name/kd/kdoctor/package.nix
-pkgs/by-name/ke/keepass/package.nix
-pkgs/by-name/ke/keycastr/package.nix
-pkgs/by-name/ks/kshutdown/package.nix
-pkgs/by-name/la/labelife-label-printer/package.nix
-pkgs/by-name/lc/lc3tools/package.nix
-pkgs/by-name/ld/ldtk/package.nix
-pkgs/by-name/le/leocad/package.nix
-pkgs/by-name/li/lib3ds/package.nix
-pkgs/by-name/li/libf2c/package.nix
-pkgs/by-name/li/libjson/package.nix
-pkgs/by-name/li/liblangtag/package.nix
-pkgs/by-name/li/lilex/package.nix
-pkgs/by-name/li/line-awesome/package.nix
-pkgs/by-name/lk/lkproof/package.nix
-pkgs/by-name/lo/loopwm/package.nix
-pkgs/by-name/ma/maccy/package.nix
-pkgs/by-name/ma/mactracker/package.nix
-pkgs/by-name/ma/maestro/package.nix
-pkgs/by-name/ma/mailspring/darwin.nix
-pkgs/by-name/me/meslo-lg/package.nix
-pkgs/by-name/mi/mission-planner/package.nix
-pkgs/by-name/mi/mistral-rs/package.nix
-pkgs/by-name/mo/monodraw/package.nix
-pkgs/by-name/mo/moproxy/package.nix
-pkgs/by-name/mo/mountain-duck/package.nix
-pkgs/by-name/mp/mp3gain/package.nix
-pkgs/by-name/mr/mricron/package.nix
-pkgs/by-name/ms/msbuild/package.nix
-pkgs/by-name/ms/msgviewer/package.nix
-pkgs/by-name/my/mysql_jdbc/package.nix
-pkgs/by-name/ne/net-news-wire/package.nix
-pkgs/by-name/ne/netbeans/package.nix
-pkgs/by-name/ne/nexuiz/package.nix
-pkgs/by-name/ne/nexusmods-app/game-hashes/default.nix
-pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix
-pkgs/by-name/ny/nym/package.nix
-pkgs/by-name/ob/objconv/package.nix
-pkgs/by-name/om/omegat/package.nix
-pkgs/by-name/op/openjump/package.nix
-pkgs/by-name/op/openobserve/package.nix
-pkgs/by-name/op/openomf/package.nix
-pkgs/by-name/op/openrct2/package.nix
-pkgs/by-name/op/openspades/package.nix
-pkgs/by-name/or/orthanc-plugin-dicomweb/package.nix
-pkgs/by-name/pc/pcsc-scm-scl011/package.nix
-pkgs/by-name/pe/perseus/package.nix
-pkgs/by-name/ph/phoenixd/package.nix
-pkgs/by-name/pi/pixel2svg/package.nix
-pkgs/by-name/pm/pmd/package.nix
-pkgs/by-name/po/popcorntime/package.nix
-pkgs/by-name/pr/processing/package.nix
-pkgs/by-name/pr/protege-distribution/package.nix
-pkgs/by-name/pu/puremapping/package.nix
-pkgs/by-name/r0/r0vm/package.nix
-pkgs/by-name/ra/rainbowcrack/package.nix
-pkgs/by-name/ra/randoop/package.nix
-pkgs/by-name/ra/rapidapi/package.nix
-pkgs/by-name/ra/rapidxml/package.nix
-pkgs/by-name/re/react-native-debugger/package.nix
-pkgs/by-name/re/realm-studio/package.nix
-pkgs/by-name/ri/rigsofrods-bin/package.nix
-pkgs/by-name/ro/roboto-serif/package.nix
-pkgs/by-name/sa/saleae-logic/package.nix
-pkgs/by-name/sa/sarasa-gothic/package.nix
-pkgs/by-name/sa/sauce-connect/package.nix
-pkgs/by-name/sc/sc2-headless/package.nix
-pkgs/by-name/sc/scimark/package.nix
-pkgs/by-name/sc/scriptaculous/package.nix
-pkgs/by-name/sc/scroll-reverser/package.nix
-pkgs/by-name/sc/scummvm/games.nix
-pkgs/by-name/se/selfoss/package.nix
-pkgs/by-name/sh/sherpa-onnx/package.nix
-pkgs/by-name/sh/shortcat/package.nix
-pkgs/by-name/si/simutrans/package.nix
-pkgs/by-name/sl/sloth-app/package.nix
-pkgs/by-name/so/soundsource/package.nix
-pkgs/by-name/sp/speakeasy-cli/package.nix
-pkgs/by-name/sq/sqlcl/package.nix
-pkgs/by-name/st/stract/package.nix
-pkgs/by-name/su/subgit/package.nix
-pkgs/by-name/su/subler/package.nix
-pkgs/by-name/sw/swift-quit/package.nix
-pkgs/by-name/sw/swiftlint/package.nix
-pkgs/by-name/sw/swingsane/package.nix
-pkgs/by-name/ta/tabnine/package.nix
-pkgs/by-name/te/terraria-server/package.nix
-pkgs/by-name/ti/tidgi/package.nix
-pkgs/by-name/ti/timeline/package.nix
-pkgs/by-name/tl/tlaplus-toolbox/package.nix
-pkgs/by-name/tn/tnt/package.nix
-pkgs/by-name/tu/tuist/package.nix
-pkgs/by-name/ud/udig/package.nix
-pkgs/by-name/ui/uif2iso/package.nix
-pkgs/by-name/um/umlet/package.nix
-pkgs/by-name/un/unicode-character-database/package.nix
-pkgs/by-name/un/unihan-database/package.nix
-pkgs/by-name/up/upscayl/package.nix
-pkgs/by-name/va/vanillatd/passthru-packages.nix
-pkgs/by-name/vc/vcsh/package.nix
-pkgs/by-name/vv/vvvvvv/package.nix
-pkgs/by-name/wa/wargus/package.nix
-pkgs/by-name/wa/waveterm/package.nix
-pkgs/by-name/we/weka/package.nix
-pkgs/by-name/wi/win-spice/package.nix
-pkgs/by-name/wi/winbox4/build-from-zip.nix
-pkgs/by-name/wi/windterm/package.nix
-pkgs/by-name/xc/xcbeautify/package.nix
-pkgs/by-name/xl/xlslib/package.nix
-pkgs/by-name/xm/xmage/package.nix
-pkgs/by-name/ya/yasashisa-gothic/package.nix
-pkgs/by-name/ye/yeswiki/package.nix
-pkgs/by-name/zg/zgrviewer/package.nix
-pkgs/by-name/zp/zpaqd/package.nix
-pkgs/data/fonts/maple-font/default.nix
-pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix
-pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix
-pkgs/development/compilers/djgpp/sources.nix
-pkgs/development/compilers/factor-lang/0.100.nix
-pkgs/development/compilers/factor-lang/0.101.nix
-pkgs/development/compilers/factor-lang/0.99.nix
-pkgs/development/compilers/factor-lang/factor99.nix
-pkgs/development/compilers/gwt/2.4.0.nix
-pkgs/development/compilers/kotlin/default.nix
-pkgs/development/compilers/mozart/default.nix
-pkgs/development/compilers/zulu/common.nix
-pkgs/development/embedded/arduino/arduino-core/downloads.nix
-pkgs/development/interpreters/acl2/libipasirglucose4/default.nix
-pkgs/development/libraries/java/saxon/default.nix
-pkgs/development/libraries/slib/default.nix
-pkgs/development/libraries/sqlite/default.nix
-pkgs/development/libraries/sqlite/tools.nix
-pkgs/development/libraries/tinyxml/2.6.2.nix
-pkgs/development/misc/msp430/mspds/binary.nix
-pkgs/development/misc/msp430/mspds/default.nix
-pkgs/development/ocaml-modules/bap/default.nix
-pkgs/development/ocaml-modules/ocaml-cairo/default.nix
-pkgs/development/python-modules/chromadb/default.nix
-pkgs/development/python-modules/grammalecte/default.nix
-pkgs/development/tools/build-managers/gradle/default.nix
-pkgs/development/tools/database/squirrel-sql/default.nix
-pkgs/development/tools/electron/binary/generic.nix
-pkgs/development/tools/electron/chromedriver/generic.nix
-pkgs/development/tools/misc/premake/default.nix
-pkgs/development/web/grails/default.nix
-pkgs/games/openloco/default.nix
-pkgs/games/xonotic/default.nix
-pkgs/kde/gear/koko/default.nix
-pkgs/servers/search/elasticsearch/plugins.nix
-pkgs/servers/sql/mssql/jdbc/jtds.nix
-pkgs/tools/security/bmrsa/11.nix
-pkgs/top-level/perl-packages.nix
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/498552
+GitHub: https://github.com/NixOS/nixpkgs/pull/498553
+base-commit: b210bb1ccc0ff20d6c4143074b808f9178586af0
