@@ -1,59 +1,28 @@
-From: "Inarizxc" <veprevmaksim08@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rawst: init at 0.8.1
-Date: Tue, 10 Mar 2026 15:58:29 +0000
-Message-ID: <498573.patch.dee9dea59ae5@nixpkgs.nixlore.dev>
-In-Reply-To: <498573@nixpkgs.nixlore.dev>
-References: <498573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsbck: 1.0.1 -> 1.0.2
+Date: Tue, 10 Mar 2026 15:59:37 +0000
+Message-ID: <498566.c4032598753@nixpkgs.nixlore.dev>
+In-Reply-To: <498566@nixpkgs.nixlore.dev>
+References: <498566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498573/commits/dee9dea59ae5188823f3d2aef8f22021b5a6c32a
-X-GitHub-Login: Inarizxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498566#issuecomment-4032598753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rawst/package.nix | 34 +++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ra/rawst/package.nix
+@beeb wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rawst/package.nix b/pkgs/by-name/ra/rawst/package.nix
-new file mode 100644
-index 000000000000..423ede12b02a
---- /dev/null
-+++ b/pkgs/by-name/ra/rawst/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "rawst";
-+  version = "0.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Jupiee";
-+    repo = "rawst";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-+uhE80XoZyMBV+nmlP+C5DfoB+z4tyK69XGsuALxROs=";
-+  };
-+
-+  cargoHash = "sha256-wS1dR6r3/4sg4DCMR8QZjbHgiSEhuu/v4MqJ6LxEKtY=";
-+  env.RUSTC_BOOTSTRAP = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Cli downloader, written in rust";
-+    homepage = "https://github.com/Jupiee/rawst";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ Inarizxc ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "rawst";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: beeb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: beeb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
