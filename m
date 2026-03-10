@@ -1,15 +1,17 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] digikam: 8.8.0 -> 9.0.0, add update script, add self as maintainer
-Date: Tue, 10 Mar 2026 20:11:31 +0000
-Message-ID: <498303.c4034151845@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 20:12:39 +0000
+Message-ID: <498303.c4034157771@nixpkgs.nixlore.dev>
 In-Reply-To: <498303@nixpkgs.nixlore.dev>
 References: <498303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498303#issuecomment-4034151845
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498303#issuecomment-4034157771
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic functionality works.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2851
