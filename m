@@ -1,28 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.24.0 -> 0.25.0
-Date: Tue, 10 Mar 2026 14:14:46 +0000
-Message-ID: <498539.c4031705612@nixpkgs.nixlore.dev>
-In-Reply-To: <498539@nixpkgs.nixlore.dev>
-References: <498539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix-diff: 1.2.0 -> 1.4.1
+Date: Tue, 10 Mar 2026 14:16:15 +0000
+Message-ID: <498259.c4031718136@nixpkgs.nixlore.dev>
+In-Reply-To: <498259@nixpkgs.nixlore.dev>
+References: <498259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498539#issuecomment-4031705612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498259#issuecomment-4031718136
+X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+wait, is the tag `v1.4.0` on `lix-diff` not being `main`/`d7ed019`/`feat: return_code` intended? i don't get it ;-; every other tag in the repo is a commit in `main` except this one
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+this is the diff between them (`git diff main v1.4.0`):
+```diff
+diff --git a/src/diff.rs b/src/diff.rs
+index 76bd44b..986f2c6 100644
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -14,6 +14,11 @@ pub struct PackageExtra {
+     base_package: Package,
+ }
+ 
++#[derive(Debug)]
++pub struct PackageListDiffBuilder {
++    all: Vec<PackageExtra>,
++}
++
+ #[derive(Debug)]
+ pub struct PackageListDiff {
+     all: Vec<PackageExtra>,
+```
