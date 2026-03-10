@@ -1,27 +1,27 @@
-From: "ZZBaron" <ZZBaron@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: add C++ modules to godot and godot-mono
-Date: Tue, 10 Mar 2026 03:19:57 +0000
-Message-ID: <497034.rc2909080775@nixpkgs.nixlore.dev>
-In-Reply-To: <497034.rc2906183956@nixpkgs.nixlore.dev>
-References: <497034@nixpkgs.nixlore.dev> <497034.rc2906183956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: remove Plasma 5 kwallet
+Date: Tue, 10 Mar 2026 03:25:34 +0000
+Message-ID: <497021.c4028355545@nixpkgs.nixlore.dev>
+In-Reply-To: <497021@nixpkgs.nixlore.dev>
+References: <497021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497034#discussion_r2909080775
-X-GitHub-Login: ZZBaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497021#issuecomment-4028355545
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-> @@ -401,65 +408,79 @@ let
-> [...]
-> +            echo "Copying custom Godot modules to writable build directory..."
-> +            mkdir -p "$NIX_BUILD_TOP/godot-modules"
-> +            ${lib.concatMapStringsSep "\n" (m: ''
-> +              cp -r --no-preserve=mode \
-> +                ${m}/share/godot/modules/. \
-> +                "$NIX_BUILD_TOP/godot-modules/"
-> +            '') godotModules}
-> +            chmod -R u+w "$NIX_BUILD_TOP/godot-modules"
+## `nixpkgs-review` result
 
-It's writable because some modules (like LimboAI) run Python scripts during their SCsub that write generated source files back into their own module directory (e.g. version headers). SCons would fail trying to write those generated files.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497021`
+Commit: `835012cf970a17877f2c14137bc4205becf89ed5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- remmina
