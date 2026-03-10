@@ -1,39 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olivetin: add known vulnerabilities
-Date: Tue, 10 Mar 2026 17:35:09 +0000
-Message-ID: <498593.patch.cb203e669def@nixpkgs.nixlore.dev>
-In-Reply-To: <498593@nixpkgs.nixlore.dev>
-References: <498593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rioxarray: 0.20.0 -> 0.22.0
+Date: Tue, 10 Mar 2026 17:42:34 +0000
+Message-ID: <498582.c4033290793@nixpkgs.nixlore.dev>
+In-Reply-To: <498582@nixpkgs.nixlore.dev>
+References: <498582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498593/commits/cb203e669def3e03d0006237ff21556e408277f9
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498582#issuecomment-4033290793
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/olivetin/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
-index 764b66fd36fa..6adec86ce479 100644
---- a/pkgs/by-name/ol/olivetin/package.nix
-+++ b/pkgs/by-name/ol/olivetin/package.nix
-@@ -142,6 +142,16 @@ buildGoModule (
-       license = lib.licenses.agpl3Only;
-       maintainers = with lib.maintainers; [ defelo ];
-       mainProgram = "OliveTin";
-+      knownVulnerabilities = [
-+        "CVE-2026-27626: OS Command Injection via password argument type and webhook JSON extraction bypasses shell safety checks"
-+        "CVE-2026-28342: Unauthenticated Denial of Service via Memory Exhaustion in PasswordHash API Endpoint"
-+        "CVE-2026-30223: JWT Audience Validation Bypass in Local Key and HMAC Modes"
-+        "CVE-2026-28789: Unauthenticated DoS via concurrent map writes in OAuth2 state handling"
-+        "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
-+        "CVE-2026-28790: Unauthenticated Action Termination via KillAction When Guests Must Login"
-+        "CVE-2026-30233: View permission not being checked when returning dashboards"
-+        "CVE-2026-30225: RestartAction always runs actions as guest"
-+      ];
-     };
-   }
- )
+x86_64-darwin fail caused by arrow-cpp.
