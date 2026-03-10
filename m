@@ -1,17 +1,27 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inotify-info: 0.0.3 -> 0.0.4
-Date: Tue, 10 Mar 2026 16:04:55 +0000
-Message-ID: <498554.r3923616870@nixpkgs.nixlore.dev>
-In-Reply-To: <498554@nixpkgs.nixlore.dev>
-References: <498554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rocmPackages.{clr,migraphx,miopen,rocm-comgr}: fix runtime hiprtc failures
+Date: Tue, 10 Mar 2026 16:05:17 +0000
+Message-ID: <498395.rc2912843106@nixpkgs.nixlore.dev>
+In-Reply-To: <498395.patch.c1c21ed52282@nixpkgs.nixlore.dev>
+References: <498395@nixpkgs.nixlore.dev> <498395.patch.c1c21ed52282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498554#pullrequestreview-3923616870
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498395#discussion_r2912843106
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/rocm-modules/migraphx/test-migraphx-driver.nix b/pkgs/development/rocm-modules/migraphx/test-migraphx-driver.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    writableTmpDirAsHomeHook
+> +    migraphx
+> +    clr
+> +    rocm-smi
+> +  ];
+> +
+> +  # FIXME(@LunNova): tol values are set too high - was seeing high divergence on iGPU
 
-Reviewed-by: motiejus <motiejus@users.noreply.github.com>
+declaring this to be a future @LunNova problem!
