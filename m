@@ -1,108 +1,80 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] olivetin-3k: init at 3000.11.3, olivetin: update `gen` hash, refactor
-Date: Tue, 10 Mar 2026 20:04:48 +0000
-Message-ID: <498611.c4034112202@nixpkgs.nixlore.dev>
-In-Reply-To: <498611@nixpkgs.nixlore.dev>
-References: <498611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] direwolf: include darwin and BSD deps
+Date: Tue, 10 Mar 2026 20:10:21 +0000
+Message-ID: <498631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498611#issuecomment-4034112202
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498631
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 498611 -a olivetin-3k.tests`
-Commit: [`f6ea1bbf773fa4d9f510f0c14a99d369ef977ef8`](https://github.com/NixOS/nixpkgs/commit/f6ea1bbf773fa4d9f510f0c14a99d369ef977ef8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6ea1bbf773fa4d9f510f0c14a99d369ef977ef8..pull/498611/head))
-Merge: [`6b1bb0ff9036e393c40b5d95e109d692a251de2d`](https://github.com/NixOS/nixpkgs/commit/6b1bb0ff9036e393c40b5d95e109d692a251de2d)
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/22921619902
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-498611-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/gdkx8ij7qyd7158ifzvxqmw249izfwix-olivetin-3000.11.2 \
-  /nix/store/9ypv1ph386jfhl4138gv9l0cg3l0fb05-vm-test-run-olivetin
+This fixes the build of direwolf on darwin:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-498611-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/2cry1nza5hb1f1dx87nx87gb7rd4k8dk-olivetin-3000.11.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-498611-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/swkng4hih98wjhqagrgy1246s0kyrx1z-olivetin-3000.11.2
-```
----
-### `x86_64-linux`
+$ nix build .#direwolf
+...
+       > CMake Error in src/CMakeLists.txt:
+       >   Found relative path while evaluating include directories of "appserver":
+       >
+       >     "HIDAPI_INCLUDE_DIRS-NOTFOUND"
+       >
+       >
+       >
+       > -- Generating done (0.1s)
+       > CMake Warning:
+       >   Manually-specified variables were not used by the project:
+       >
+       >     BUILD_TESTING
+       >     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+       >     CMAKE_INSTALL_BINDIR
+       >     CMAKE_INSTALL_DOCDIR
+       >     CMAKE_INSTALL_INCLUDEDIR
+       >     CMAKE_INSTALL_INFODIR
+       >     CMAKE_INSTALL_LIBDIR
+       >     CMAKE_INSTALL_LIBEXECDIR
+       >     CMAKE_INSTALL_LOCALEDIR
+       >     CMAKE_INSTALL_MANDIR
+       >     CMAKE_INSTALL_SBINDIR
+       >
+       >
+       > CMake Generate step failed.  Build files cannot be regenerated correctly.
+       For full logs, run:
+ ```
+Supersedes: https://github.com/NixOS/nixpkgs/pull/484861
 
-  :fast_forward: 1 package marked as broken and skipped:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- olivetin
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- olivetin-3k
-- olivetin-3k.tests.olivetin
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- olivetin
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- olivetin-3k
-
-  :grey_question: 1 package not supported by the current system:
-
-- olivetin-3k.tests.olivetin
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- olivetin
-
-  :white_check_mark: 1 package built:
-
-- olivetin-3k
-
-  :grey_question: 1 package not supported by the current system:
-
-- olivetin-3k.tests.olivetin
+GitHub: https://github.com/NixOS/nixpkgs/pull/498631
+base-commit: 147ecc6f89655d1ff60380e3356da5b29d0f9da3
