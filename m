@@ -1,15 +1,17 @@
-From: "lveneris" <lveneris@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Tue, 10 Mar 2026 17:34:09 +0000
-Message-ID: <498572.c4033234840@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rioxarray: 0.20.0 -> 0.22.0
+Date: Tue, 10 Mar 2026 17:34:38 +0000
+Message-ID: <498582.r3924213524@nixpkgs.nixlore.dev>
+In-Reply-To: <498582@nixpkgs.nixlore.dev>
+References: <498582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4033234840
-X-GitHub-Login: lveneris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498582#pullrequestreview-3924213524
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails to build at the patch application stage, presumably because helium has now overshot the chromium version used in nixpkgs. Rather than upgrading it here, or pinning helium to a different commit, I will wait for nixpkgs to catch up.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
