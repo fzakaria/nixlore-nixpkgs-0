@@ -1,15 +1,28 @@
-From: "nickthegroot" <nickthegroot@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playball: 3.3.0 -> 3.4.0
-Date: Tue, 10 Mar 2026 05:47:35 +0000
-Message-ID: <497808.c4028863877@nixpkgs.nixlore.dev>
-In-Reply-To: <497808@nixpkgs.nixlore.dev>
-References: <497808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.10.6 -> 0.11.4
+Date: Tue, 10 Mar 2026 05:52:48 +0000
+Message-ID: <497646.c4028881414@nixpkgs.nixlore.dev>
+In-Reply-To: <497646@nixpkgs.nixlore.dev>
+References: <497646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497808#issuecomment-4028863877
-X-GitHub-Login: nickthegroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497646#issuecomment-4028881414
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> 👍 Thanks for that PR (and sorry for not being super active updating appflowy). The app runs and builds nearly flawlessly.
+> 
+> The thing is that as for the previous releases, the audio embed is still broken, and I have mixed feelings about landing an update that doesn't fully work (even though I acknowledge it's been a while since appflowy has been updated in nixpkgs) 🫤. Moreover, the code on their repo has not been updated since roughly the end of Q4 2025, so I'm not sure if we can still maintain the current licence in the meta section of the package 🤷...
+> 
+> Lastly it would be better to just import `libgbm` instead of `mesa`. It is true that `mesa` contains `libgbm`, but it's a bit overkill.
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 497646` Commit: `8945ca62f02ae344410f951cefe423d5d4b519c3`
+> ### `x86_64-linux`
+> ✅ 2 packages built:
+
+thanks, updated
