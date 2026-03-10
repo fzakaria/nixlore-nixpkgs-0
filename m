@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numbleroot" <numbleroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curv: 0.5-unstable-2026-01-30 -> 0.5-unstable-2026-02-26
-Date: Tue, 10 Mar 2026 13:05:32 +0000
-Message-ID: <498531.patch.7601d9017b23@nixpkgs.nixlore.dev>
-In-Reply-To: <498531@nixpkgs.nixlore.dev>
-References: <498531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrra: 0.9.3 -> 0.9.4
+Date: Tue, 10 Mar 2026 13:06:38 +0000
+Message-ID: <498501.c4031255332@nixpkgs.nixlore.dev>
+In-Reply-To: <498501@nixpkgs.nixlore.dev>
+References: <498501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498531/commits/7601d9017b237a17339232c523d64b6715c955d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498501#issuecomment-4031255332
+X-GitHub-Login: numbleroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cu/curv/package.nix b/pkgs/by-name/cu/curv/package.nix
-index 331d6173b7d7..3e3873fd261b 100644
---- a/pkgs/by-name/cu/curv/package.nix
-+++ b/pkgs/by-name/cu/curv/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation {
-   pname = "curv";
--  version = "0.5-unstable-2026-01-30";
-+  version = "0.5-unstable-2026-02-26";
- 
-   src = fetchFromCodeberg {
-     owner = "doug-moen";
-     repo = "curv";
--    rev = "6a157d444e1d50628af6bb36b6c29bd4681451d5";
--    hash = "sha256-y9cfJYhgQrrerU6r7DYHABkw4LQGqcaagVEbSK7AkOg=";
-+    rev = "bf573da133f94efacc6a42c9dc94666bfbfab6bc";
-+    hash = "sha256-5tcF0vEvxd/SgNWM7lgZTujBsIF+v8t0I0g4tykBCPY=";
-     fetchSubmodules = true;
-   };
- 
+@NixOS/nixpkgs-merge-bot merge
