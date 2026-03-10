@@ -1,47 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vl4d1at0r" <vl4d1at0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.41.0 -> 0.41.1
-Date: Tue, 10 Mar 2026 18:30:12 +0000
-Message-ID: <498607.patch.f09564a178cc@nixpkgs.nixlore.dev>
-In-Reply-To: <498607@nixpkgs.nixlore.dev>
-References: <498607@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_msi-ec_0-unstable-2025-09-17_=E2=86=92_0-unstab?= =?utf-8?q?le-2026-03-05?=
+Date: Tue, 10 Mar 2026 18:30:37 +0000
+Message-ID: <498608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498607/commits/f09564a178cc33e3cbf858aad993c50e16a483a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498608
+X-GitHub-Login: vl4d1at0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index 09994cf1ebeb..0cb359915897 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -11,13 +11,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ast-grep";
--  version = "0.41.0";
-+  version = "0.41.1";
- 
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     tag = finalAttrs.version;
--    hash = "sha256-cL7RtGFhIKTlfP7wEjdjT8uTxB/tG2joob+HN5NG1G8=";
-+    hash = "sha256-AijxixgT8X/c1UtMD6l4BFvYGj3Up0C1CtfwCRdxSfw=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm .cargo/config.toml
-   '';
- 
--  cargoHash = "sha256-zPl9fUG+RdddB7r4nWHETHsULf/hDDFpTf8h3xe7UiI=";
-+  cargoHash = "sha256-OIf59YUuu8ohpGXRdeiPaM/xdH4ZaQYoCuBG/NNhZcc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Unstable (26.05)
+
+### Package name
+
+msi-ec
+
+### Upstream version
+
+0-unstable-2026-03-05
+
+### Nixpkgs version
+
+0-unstable-2025-09-17
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@m1dugh 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/498608
