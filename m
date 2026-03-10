@@ -1,13 +1,13 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
-Date: Tue, 10 Mar 2026 03:00:20 +0000
-Message-ID: <498415.rc2909031780@nixpkgs.nixlore.dev>
-In-Reply-To: <498415@nixpkgs.nixlore.dev>
-References: <498415@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 03:10:13 +0000
+Message-ID: <498415.rc2909057522@nixpkgs.nixlore.dev>
+In-Reply-To: <498415.rc2909031780@nixpkgs.nixlore.dev>
+References: <498415@nixpkgs.nixlore.dev> <498415.rc2909031780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#discussion_r2909031780
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#discussion_r2909057522
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-1q1CF6kIWQEcKRa+ah/MVlSZg8524bn/UbRn3IF6M6I=";
 > +    hash = "sha256-UOyhTzejLJ1HnwHtvFe9Mo8nxOkLNANnJL2z/SSRjXs=";
 
-Could you remove the `imagecodecs` related changes from this PR, as they conflict with #498181?
+Yes, but ShineStacker will fail without the latest imagecodecs version.
