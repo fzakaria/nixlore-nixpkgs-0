@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdncheck: 1.2.25 -> 1.2.26
-Date: Tue, 10 Mar 2026 22:49:25 +0000
-Message-ID: <498656.patch.511849ed60f7@nixpkgs.nixlore.dev>
-In-Reply-To: <498656@nixpkgs.nixlore.dev>
-References: <498656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsbck: 1.0.1 -> 1.0.2
+Date: Tue, 10 Mar 2026 22:49:35 +0000
+Message-ID: <498566.c4034957407@nixpkgs.nixlore.dev>
+In-Reply-To: <498566@nixpkgs.nixlore.dev>
+References: <498566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498656/commits/511849ed60f704eda8ef90e01a9dafff465e8cc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498566#issuecomment-4034957407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@beeb wants to merge this PR.
 
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index 48032fe65004..2cdb33275527 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cdncheck";
--  version = "1.2.25";
-+  version = "1.2.26";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WVX6OVgIhwyT4iff0QKiotpo7vVi8yBw0p3PiYCsNpU=";
-+    hash = "sha256-q7AK2v6GsyO4kDYTqpZzexJKxft3DyxmpQ71ji3SiIA=";
-   };
- 
-   vendorHash = "sha256-bYN119IyOkO9w+CWGwnCOXqpo4QHJV6iDuToMnTo0og=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: beeb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: beeb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
