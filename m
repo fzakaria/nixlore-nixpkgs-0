@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-check: 0.20.0 -> 0.21.0
-Date: Tue, 10 Mar 2026 20:03:01 +0000
-Message-ID: <498377.c4034102318@nixpkgs.nixlore.dev>
-In-Reply-To: <498377@nixpkgs.nixlore.dev>
-References: <498377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rawtherapee: move to by-name, refactor, fix #475835
+Date: Tue, 10 Mar 2026 20:05:09 +0000
+Message-ID: <498497.rc2914152795@nixpkgs.nixlore.dev>
+In-Reply-To: <498497.patch.99272b9b227c@nixpkgs.nixlore.dev>
+References: <498497@nixpkgs.nixlore.dev> <498497.patch.99272b9b227c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498377#issuecomment-4034102318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498497#discussion_r2914152795
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrcjkb wants to merge this PR.
+> diff --git a/pkgs/by-name/ra/rawtherapee/package.nix b/pkgs/by-name/ra/rawtherapee/package.nix
+> @@ -39,17 +39,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "RawTherapee";
+> -    repo = "RawTherapee";
+> -    tag = finalAttrs.version;
+> -    hash = "sha256-h8eWnw9I1R0l9WAI/DylsdA241qU9NhYGEPYz+JlE18=";
+> +  src = fetchurl {
+>      # The developers ask not to use the tarball from Github releases, see
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mrcjkb is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+They give no reason there. I wonder why 🤔
