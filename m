@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lerc: 4.0.0 -> 4.1.0
-Date: Tue, 10 Mar 2026 04:48:23 +0000
-Message-ID: <498453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lerc: 4.0.0 -> 4.1.0
+Date: Tue, 10 Mar 2026 04:48:24 +0000
+Message-ID: <498453.patch.8d1fb1fa97e2@nixpkgs.nixlore.dev>
+In-Reply-To: <498453@nixpkgs.nixlore.dev>
+References: <498453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498453/commits/8d1fb1fa97e206f5f4d85fd615ba8b4449ab3741
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,56 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/esri/lerc/compare/v4.0.0...v4.1.0
 
 Changelog: https://github.com/Esri/lerc/blob/v4.1.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498453
-base-commit: b304f33ad0e8543fb810fdde7088eff31c8b3fb4
+ pkgs/by-name/le/lerc/package.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
+index e164c6e00761..9cf5725679dd 100644
+--- a/pkgs/by-name/le/lerc/package.nix
++++ b/pkgs/by-name/le/lerc/package.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lerc";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   outputs = [
+     "out"
+@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "esri";
+     repo = "lerc";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-IHY9QtNYsxPz/ksxRMZGHleT+/bawfTYNVRSTAuYQ7Y=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+X30DQuq2oT/sTe8usUaNK1V+UTNvXJW7IAJVIr8m78=";
+   };
+ 
+   # Required to get the freebsd-ports patch to apply.
+@@ -30,15 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ${buildPackages.dos2unix}/bin/dos2unix src/LercLib/fpl_EsriHuffman.cpp src/LercLib/fpl_Lerc2Ext.cpp
+   '';
+ 
+-  patches = [
+-    # https://github.com/Esri/lerc/pull/227
+-    (fetchpatch {
+-      name = "use-cmake-install-full-dir.patch";
+-      url = "https://github.com/Esri/lerc/commit/5462ca7f7dfb38c65e16f5abfd96873af177a0f8.patch";
+-      hash = "sha256-qaNR3QwLe0AB6vu1nXOh9KhlPdWM3DmgCJj4d0VdOUk=";
+-    })
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
++  patches = lib.optionals stdenv.hostPlatform.isFreeBSD [
+     (fetchpatch {
+       url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/ee9e39ceb1af729ac33854b5f3de652cb5ce0eca/graphics/lerc/files/patch-_assert";
+       hash = "sha256-agvGqgIsKS8v43UZdTVxDRDGbZdj2+AzKoQONvQumB4=";
+@@ -55,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
++    changelog = "https://github.com/Esri/lerc/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "C++ library for Limited Error Raster Compression";
+     homepage = "https://github.com/esri/lerc";
+     license = lib.licenses.asl20;
