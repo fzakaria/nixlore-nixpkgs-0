@@ -1,27 +1,21 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.21.8 -> 0.21.13
-Date: Tue, 10 Mar 2026 18:15:28 +0000
-Message-ID: <497712.rc2913597932@nixpkgs.nixlore.dev>
-In-Reply-To: <497712.rc2905403742@nixpkgs.nixlore.dev>
-References: <497712@nixpkgs.nixlore.dev> <497712.rc2905403742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: don't gzip deps tarball
+Date: Tue, 10 Mar 2026 18:17:31 +0000
+Message-ID: <497817.c4033488375@nixpkgs.nixlore.dev>
+In-Reply-To: <497817@nixpkgs.nixlore.dev>
+References: <497817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497712#discussion_r2913597932
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497817#issuecomment-4033488375
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
-> @@ -50,16 +50,16 @@ let
-> [...]
-> +  version = "0.21.13";
->  
->    src = fetchFromGitHub {
->      owner = "paradedb";
->      repo = "paradedb";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-gvQOfyFU8SVtAJTGw0EuRatfDVZRqpv7WhIqYYZYbgc=";
-> +    hash = "sha256-URV3/N3Q4Pc6FWLnfkVSs4OfE35xKAb0ew0lrrogH+4=";
+> Q: how do I debug what references are in the fixed output derivations ? I am currently trying to see what happens if I update perf_data_converter to latest head (locally patching this PR first), and apparently something is picked up, but the error message by nix-build is
 
-Yeah, my bad, I was a bit distracted with something else when I was poking at this before. All indications are that this should work now.
+Something along the lines of 
+```
+nix-build -A perf_data_converter.deps && strings result | grep -oE '/nix/store/[a-z0-9]{32}-[a-zA-Z0-9_.-]+' | sort -u
+```
+ought to do the trick
