@@ -1,57 +1,26 @@
-From: "Mihai Fufezan" <mihai@fufexan.net>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland: 0.54.1 -> 0.54.2
-Date: Tue, 10 Mar 2026 14:10:26 +0000
-Message-ID: <498549.patch.28c3e5a58292@nixpkgs.nixlore.dev>
-In-Reply-To: <498549@nixpkgs.nixlore.dev>
-References: <498549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ngn-k: update package and allow usage on all architectures on linux and freebsd
+Date: Tue, 10 Mar 2026 14:11:48 +0000
+Message-ID: <498414.rc2912038831@nixpkgs.nixlore.dev>
+In-Reply-To: <498414.rc2910618614@nixpkgs.nixlore.dev>
+References: <498414@nixpkgs.nixlore.dev> <498414.rc2910618614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498549/commits/28c3e5a582924fcb734c7e4b6f0b428607af227a
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498414#discussion_r2912038831
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
- pkgs/by-name/hy/hyprland/package.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
+> @@ -58,9 +58,6 @@ stdenv.mkDerivation {
+>      homepage = "https://codeberg.org/ngn/k";
+>      license = lib.licenses.agpl3Only;
+>      maintainers = [ lib.maintainers.sternenseemann ];
+> -    platforms = [
+> -      "x86_64-linux"
+> -      "x86_64-freebsd"
+> -    ];
+> +    platforms = lib.platforms.all;
 
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index 76ddb792dc70..03459cad5614 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
--  "branch": "v0.54.1-b",
--  "commit_hash": "4b07770b9ef1cceb2e6f56d33538aaffb9186b9c",
--  "commit_message": "[gha] Nix: update inputs",
--  "date": "2026-03-03",
--  "tag": "v0.54.1"
-+  "branch": "v0.54.2-b",
-+  "commit_hash": "59f9f2688ac508a0584d1462151195a6c4992f99",
-+  "commit_message": "version: bump to 0.54.2",
-+  "date": "2026-03-10",
-+  "tag": "v0.54.2"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 6e0e5fcf3644..6a2a3c42932b 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -80,14 +80,14 @@ let
- in
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
--  version = "0.54.1";
-+  version = "0.54.2";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprland";
-     fetchSubmodules = true;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dBp+WAfAGkqavjM77Ki7/wi/Bn23Bg7uHPI06OeHk4c=";
-+    hash = "sha256-YF31zdrg7ctjD2CR+8rzKNsR0luYgoq8lhRkzd6myL8=";
-   };
- 
-   postPatch = ''
+Yeah, I'd rather do it this way. ngn has said that they will not continue maintaining it and I don't want to start maintaining any downstream patches if we can help it.
