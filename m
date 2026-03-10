@@ -1,64 +1,59 @@
-From: "Brian McKenna" <brian@brianmckenna.org>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm/libunwind: support building for WASM targets
-Date: Tue, 10 Mar 2026 09:42:07 +0000
-Message-ID: <498496.patch.a5e869659855@nixpkgs.nixlore.dev>
-In-Reply-To: <498496@nixpkgs.nixlore.dev>
-References: <498496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-03-01 -> 0-unstable-2026-03-09
+Date: Tue, 10 Mar 2026 09:43:09 +0000
+Message-ID: <498396.c4030013619@nixpkgs.nixlore.dev>
+In-Reply-To: <498396@nixpkgs.nixlore.dev>
+References: <498396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498496/commits/a5e869659855d24182dcfa062179d5eae274cb92
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498396#issuecomment-4030013619
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llvm/common/libunwind/default.nix         | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-index bbd33110149f..fd7240ba36c4 100644
---- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-@@ -11,6 +11,7 @@
-   ninja,
-   python3,
-   libcxx,
-+  fetchpatch,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-   doFakeLibgcc ? stdenv.hostPlatform.useLLVM && !stdenv.hostPlatform.isStatic,
-   devExtraCmakeFlags ? [ ],
-@@ -55,8 +56,33 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "LIBUNWIND_ENABLE_SHARED" enableShared)
-     (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libunwind")
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isWasm [
-+    # Required otherwise CMake fails to determine platform
-+    (lib.cmakeBool "UNIX" true)
-+  ]
-   ++ devExtraCmakeFlags;
- 
-+  env = lib.optionalAttrs stdenv.hostPlatform.isWasm {
-+    # New EH model is needed for Unwind-wasm.c
-+    NIX_CFLAGS_COMPILE = "-fwasm-exceptions -mllvm -wasm-use-legacy-eh=false";
-+  };
-+
-+  # https://github.com/llvm/llvm-project/pull/168449
-+  prePatch = lib.optionalString stdenv.hostPlatform.isWasm ''
-+    chmod -R +w ../libunwind/src
-+  '';
-+  patches = lib.optionals stdenv.hostPlatform.isWasm [
-+    (fetchpatch {
-+      url = "https://gist.githubusercontent.com/yamt/b699eb2604d2598810a2876ff2ffc8d8/raw/1bc7d7d7c5cb4b37893415521528ae1c8f77b054/a.diff";
-+      hash = "sha256-Z2wbPs59rFBa0ki6DeoAULQfU/V800QcIxj99jofjLs=";
-+    })
-+  ];
-+  patchFlags = lib.optionals stdenv.hostPlatform.isWasm [
-+    "-p1"
-+    "-d"
-+    ".."
-+  ];
-+
-   postInstall =
-     lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isWindows)
-       ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498396`
+Commit: [`5fec8e7962b49581860e6c5bbe3eab59b2674874`](https://github.com/NixOS/nixpkgs/commit/5fec8e7962b49581860e6c5bbe3eab59b2674874) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fec8e7962b49581860e6c5bbe3eab59b2674874..pull/498396/head))
+Merge: [`280ec18d94a3efe503342e24c755565f09db69dc`](https://github.com/NixOS/nixpkgs/commit/280ec18d94a3efe503342e24c755565f09db69dc)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/22895323817
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
