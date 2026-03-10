@@ -1,45 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] workflows/backport: bump korthout/backport-action from 4.1.0 to 4.2.0
-Date: Tue, 10 Mar 2026 23:55:32 +0000
-Message-ID: <498673.patch.336bf8d99b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] workflows/backport: request review from original PR author
+Date: Tue, 10 Mar 2026 23:55:33 +0000
+Message-ID: <498673.patch.87a695f5c957@nixpkgs.nixlore.dev>
 In-Reply-To: <498673@nixpkgs.nixlore.dev>
 References: <498673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498673/commits/336bf8d99b453af5d0c3330ef9c7bffb5499e9b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498673/commits/87a695f5c95766fc41b3f110b19c8ad65f40019f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 4.1.0 to 4.2.0.
-- [Release notes](https://github.com/korthout/backport-action/releases)
-- [Commits](https://github.com/korthout/backport-action/compare/01619ebc9a6e3f6820274221b9956b3e7365000a...4aaf0e03a94ff0a619c9a511b61aeb42adea5b02)
-
+(cherry picked from commit 4f08fc3c7ef9ca9aa6e7e4acc94ce4078745f3b8)
 ---
-updated-dependencies:
-- dependency-name: korthout/backport-action
-  dependency-version: 4.2.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit b6430f3fa69c574b9521ffe553296e7c5e767f41)
----
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .github/workflows/backport.yml | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 3349b9ab88a1..fb30124ba398 100644
+index fb30124ba398..42e9a8ef635b 100644
 --- a/.github/workflows/backport.yml
 +++ b/.github/workflows/backport.yml
-@@ -49,7 +49,7 @@ jobs:
- 
-       - name: Create backport PRs
-         id: backport
--        uses: korthout/backport-action@01619ebc9a6e3f6820274221b9956b3e7365000a # v4.1.0
-+        uses: korthout/backport-action@4aaf0e03a94ff0a619c9a511b61aeb42adea5b02 # v4.2.0
+@@ -52,6 +52,7 @@ jobs:
+         uses: korthout/backport-action@4aaf0e03a94ff0a619c9a511b61aeb42adea5b02 # v4.2.0
          with:
            # Config README: https://github.com/korthout/backport-action#backport-action
++          add_author_as_reviewer: true
            copy_labels_pattern: 'severity:\ssecurity'
+           github_token: ${{ steps.app-token.outputs.token }}
+           pull_description: |-
