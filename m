@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.92 -> 0.93
-Date: Mon, 09 Mar 2026 17:06:35 +0000
-Message-ID: <477778.c4025344563@nixpkgs.nixlore.dev>
-In-Reply-To: <477778@nixpkgs.nixlore.dev>
-References: <477778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal.buildCrystalPackage: fix installCheckPhase glob pattern
+Date: Tue, 10 Mar 2026 05:04:55 +0000
+Message-ID: <477878.r3919766184@nixpkgs.nixlore.dev>
+In-Reply-To: <477878@nixpkgs.nixlore.dev>
+References: <477878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477778#issuecomment-4025344563
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477878#pullrequestreview-3919766184
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #498289
+Approved.
+
+Reviewed-by: disassembler <disassembler@users.noreply.github.com>
