@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-picnic-api2: 1.3.2 -> 1.3.4
-Date: Tue, 10 Mar 2026 14:01:51 +0000
-Message-ID: <498547.patch.75e6fc6f3f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <498547@nixpkgs.nixlore.dev>
-References: <498547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] vmware-workstation: 17.6.4 -> 25H2u1
+Date: Tue, 10 Mar 2026 14:03:02 +0000
+Message-ID: <498548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498547/commits/75e6fc6f3f9b828d11ec3bdc74b193543172e35c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python-picnic-api2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #495055.
 
-diff --git a/pkgs/development/python-modules/python-picnic-api2/default.nix b/pkgs/development/python-modules/python-picnic-api2/default.nix
-index 83bd486ef516..8ad9b4a740f2 100644
---- a/pkgs/development/python-modules/python-picnic-api2/default.nix
-+++ b/pkgs/development/python-modules/python-picnic-api2/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-picnic-api2";
--  version = "1.3.2";
-+  version = "1.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "codesalatdev";
-     repo = "python-picnic-api";
-     tag = "v${version}";
--    hash = "sha256-GFxs2ZjyGADMG8YWtpy+sAZClLOYt70KtEp5MCgY+7I=";
-+    hash = "sha256-ytzzGr/z0jrsudtCBrcvGITo4DxxC8JCmSmQ8ybeomM=";
-   };
- 
-   build-system = [ hatchling ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498548
+base-commit: edb8e3e0eef236eec0e0607a7ea958424700c295
