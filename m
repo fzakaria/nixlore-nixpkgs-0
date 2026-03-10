@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apprise: 1.9.7 -> 1.9.8
-Date: Mon, 09 Mar 2026 23:53:27 +0000
-Message-ID: <498080.r3918913767@nixpkgs.nixlore.dev>
-In-Reply-To: <498080@nixpkgs.nixlore.dev>
-References: <498080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.youtube: 7.4.1 -> 7.4.1.1
+Date: Tue, 10 Mar 2026 01:01:03 +0000
+Message-ID: <498147.merged.1773104463@nixpkgs.nixlore.dev>
+In-Reply-To: <498147@nixpkgs.nixlore.dev>
+References: <498147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498080#pullrequestreview-3918913767
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498147
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 9ee1c3d8f9f0c8e2e6955699f79982002334dd58.
