@@ -1,38 +1,33 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Tue, 10 Mar 2026 17:49:01 +0000
-Message-ID: <495637.c4033328345@nixpkgs.nixlore.dev>
-In-Reply-To: <495637@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: 2025.20260202 -> 2025-final
+Date: Tue, 10 Mar 2026 18:49:41 +0000
+Message-ID: <495954.rc2913769738@nixpkgs.nixlore.dev>
+In-Reply-To: <495954.patch.aa491a7e8d0a@nixpkgs.nixlore.dev>
+References: <495954@nixpkgs.nixlore.dev> <495954.patch.aa491a7e8d0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#issuecomment-4033328345
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495954#discussion_r2913769738
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+> @@ -684,24 +687,32 @@ rec {
+> [...]
+> +          hash = "sha256-unM6mfyq8MCajo8wtG/ksr4E6mQNK/A03gGIa9Fxeuc=";
+> +        };
+> +
+> +        texContainer = texlive.pkgs.asymptote.tex;
+> +        texdocContainer = texlive.pkgs.asymptote.texdoc;
+> +
+> +        preConfigure = ''
+> +          substituteInPlace Makefile.in --replace-fail '/bin/ls' 'ls'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Had another look at this and managed to find what the issue is. You're overriding `preConfigure` here, which makes the `preConfigure` definition in [`asymptote/package.nix`](https://github.com/NixOS/nixpkgs/blob/ed6c38bce3eee7a7e7b870d52a72eb8370890e50/pkgs/by-name/as/asymptote/package.nix#L132) obsolete. Making sure the old `preConfigure` hook remains being called fixes the issue.
 
-Command: `nixpkgs-review pr 495637`
-Commit: `015e2eca70d8b24620f76df0013167b6c1a1c40c`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 7 packages built:
-
-- devpi-client
-- devpi-client.dist
-- devpi-server
-- python313Packages.devpi-web
-- python313Packages.devpi-web.dist
-- python314Packages.devpi-web
-- python314Packages.devpi-web.dist
+```suggestion
+        preConfigure = ''
+          ${prevAttrs.preConfigure}
+          substituteInPlace Makefile.in --replace-fail '/bin/ls' 'ls'
+```
