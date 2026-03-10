@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FazalAAli" <FazalAAli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vice-x128: 0-unstable-2026-02-28 -> 0-unstable-2026-03-09
-Date: Tue, 10 Mar 2026 23:26:19 +0000
-Message-ID: <498665.patch.7f3c4c96402b@nixpkgs.nixlore.dev>
-In-Reply-To: <498665@nixpkgs.nixlore.dev>
-References: <498665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] surfshark: init
+Date: Tue, 10 Mar 2026 23:30:16 +0000
+Message-ID: <498666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498665/commits/7f3c4c96402bafc399517316daf6e75d2fedecf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498666
+X-GitHub-Login: FazalAAli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/vice.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/applications/emulators/libretro/cores/vice.nix b/pkgs/applications/emulators/libretro/cores/vice.nix
-index 669660cb7d56..ccf7ca01f7bc 100644
---- a/pkgs/applications/emulators/libretro/cores/vice.nix
-+++ b/pkgs/applications/emulators/libretro/cores/vice.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "vice-${type}";
--  version = "0-unstable-2026-02-28";
-+  version = "0-unstable-2026-03-09";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "vice-libretro";
--    rev = "cd9b682b02c4ac3e3516acb4a1b6011bf1676c79";
--    hash = "sha256-7tqzsvbiwA8i1t+IjYuwFvg/BvoOy5WHjESCbzcj9jM=";
-+    rev = "8818c3a39146b9a26df23a1e4880b4420f93a255";
-+    hash = "sha256-Nw+F2hn97F1rKB2UOh/MMNrqmNj87XzRPgEptYoTe7o=";
-   };
- 
-   makefile = "Makefile";
+Adds the [Surfshark VPN client](https://surfshark.com) for Linux.
+
+Surfshark is a proprietary VPN client distributed as a Debian package. It consists of an Electron-based GUI app and two GJS (GNOME JavaScript) daemons that manage VPN tunnels via OpenVPN/WireGuard.
+
+## Structure
+
+- `pkgs/by-name/su/surfshark/package.nix` — unpacks the upstream `.deb`, patches GJS daemon shebangs, installs systemd units with corrected store paths, and wraps the Electron binary
+- `nixos/modules/programs/surfshark.nix` — NixOS module that wires up the system and user daemons, including the `GI_TYPELIB_PATH` needed by the GJS daemon to import NetworkManager typelibs
+
+## Testing
+
+Tested on x86_64-linux (NixOS 25.11):
+- `nix build .#surfshark` builds successfully
+- `services.surfshark.enable = true` activates both `surfsharkd2.service` (system) and `surfsharkd.service` (user)
+- GUI launches and connects successfully
+- Upon connection, external IP changes as expected
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498666
+base-commit: 777943024b8a4e7c1a44d41cdb3bddbabc12994d
