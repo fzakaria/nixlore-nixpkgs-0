@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] top-level/by-name-overlay: set meta.position
-Date: Tue, 10 Mar 2026 10:39:50 +0000
-Message-ID: <498346.rc2910844810@nixpkgs.nixlore.dev>
-In-Reply-To: <498346.rc2908088494@nixpkgs.nixlore.dev>
-References: <498346@nixpkgs.nixlore.dev> <498346.rc2908088494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-resolver-manager_6: include `watchdog`
+Date: Tue, 10 Mar 2026 10:40:48 +0000
+Message-ID: <498379.c4030418401@nixpkgs.nixlore.dev>
+In-Reply-To: <498379@nixpkgs.nixlore.dev>
+References: <498379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498346#discussion_r2910844810
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498379#issuecomment-4030418401
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-> @@ -49,6 +49,16 @@ self: super:
-> [...]
->    # Because at that point the code in ./stage.nix can be changed to not allow definitions in `all-packages.nix` to override ones from `pkgs/by-name` anymore and throw an error if that happens instead.
-> -  _internalCallByNamePackageFile = file: self.callPackage file { };
-> +  _internalCallByNamePackageFile =
-> +    file:
-> +    (self.callPackage file { })
-> +    # Ensure that even a package that is a simple override of another package
-> +    # has a position that points to its own file.
-> +    .overrideAttrs
+Hmm, right.  Sounds OK to me, except that maybe we'd better just include it unconditionally; I'm not sure 🤔   The watching also applies to some policy files, e.g. RPZs, by the way.
 
-It's still about 4% increased memory usage though
+And I personally wouldn't use the parentheses, but that's not important at all.
