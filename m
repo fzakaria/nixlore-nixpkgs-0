@@ -1,17 +1,16 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 9.0 -> 9.2
-Date: Mon, 09 Mar 2026 22:23:30 +0000
-Message-ID: <494059.c4027301308@nixpkgs.nixlore.dev>
-In-Reply-To: <494059@nixpkgs.nixlore.dev>
-References: <494059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2026-02-18 -> 0-unstable-2026-03-04
+Date: Tue, 10 Mar 2026 09:04:19 +0000
+Message-ID: <494113.c4029765017@nixpkgs.nixlore.dev>
+In-Reply-To: <494113@nixpkgs.nixlore.dev>
+References: <494113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494059#issuecomment-4027301308
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494113#issuecomment-4029765017
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 Thanks!
-In my head, that option was only for r-ryantm, but you're right it also works when a comitter approved (or requested) the changes, which you did.
-Thanks!
+Tested on aarch64-darwin, all good.
+@NixOS/nixpkgs-merge-bot merge
