@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firebase-tools: 15.1.0 -> 15.9.1
-Date: Tue, 10 Mar 2026 22:03:13 +0000
-Message-ID: <496997.rc2914728545@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 22:05:13 +0000
+Message-ID: <496997.rc2914739637@nixpkgs.nixlore.dev>
 In-Reply-To: <496997.rc2914701583@nixpkgs.nixlore.dev>
 References: <496997@nixpkgs.nixlore.dev> <496997.rc2914701583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496997#discussion_r2914728545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496997#discussion_r2914739637
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +in
 
-P.S. I already tried overriding the outdated `re2`, etc. but the firebase-tools core code calls things that have been changed in later versions.
+See https://github.com/NixOS/nixpkgs/issues/478586#issuecomment-3975014056
