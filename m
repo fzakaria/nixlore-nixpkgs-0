@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gerbonara: 1.6.1 -> 1.6.2
-Date: Tue, 10 Mar 2026 00:24:17 +0000
-Message-ID: <498391.c4027781636@nixpkgs.nixlore.dev>
-In-Reply-To: <498391@nixpkgs.nixlore.dev>
-References: <498391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.50.0 -> 1.51.0
+Date: Tue, 10 Mar 2026 00:29:03 +0000
+Message-ID: <498366.c4027795498@nixpkgs.nixlore.dev>
+In-Reply-To: <498366@nixpkgs.nixlore.dev>
+References: <498366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498391#issuecomment-4027781636
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498366#issuecomment-4027795498
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't merge this yet, it seems like the update breaks Gerbolyze.
+@NixOS/nixpkgs-merge-bot merge
