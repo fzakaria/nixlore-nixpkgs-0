@@ -1,20 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: use structuredAttrs instead of passAsFile
-Date: Tue, 10 Mar 2026 11:22:24 +0000
-Message-ID: <498304.c4030664937@nixpkgs.nixlore.dev>
-In-Reply-To: <498304@nixpkgs.nixlore.dev>
-References: <498304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qasync: don't propagate pyqt5, use pyqt6 for checks
+Date: Tue, 10 Mar 2026 11:23:15 +0000
+Message-ID: <498437.c4030669436@nixpkgs.nixlore.dev>
+In-Reply-To: <498437@nixpkgs.nixlore.dev>
+References: <498437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498304#issuecomment-4030664937
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498437#issuecomment-4030669436
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498304`
-Commit: `c3f34fb1c57c334ced95675574fb16cf284cf95a`
+Fixed the `orange-canvas-core` build. The `openfreebuds` package have a different issue and should be address in a different PR:
+```
+       > Checking runtime dependencies for openfreebuds-0.17.1-py3-none-any.whl
+       >   - pillow<12.0.0,>=11.0.0 not satisfied by version 12.1.0
+ ```
