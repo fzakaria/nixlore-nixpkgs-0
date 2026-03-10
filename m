@@ -1,76 +1,40 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libsignal-ffi: 0.87.1 -> 0.87.5
-Date: Tue, 10 Mar 2026 22:48:24 +0000
-Message-ID: <498655.patch.093aaa638ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-signal: 26.02 -> 26.02.2
+Date: Tue, 10 Mar 2026 22:48:25 +0000
+Message-ID: <498655.patch.60a60d2e3d33@nixpkgs.nixlore.dev>
 In-Reply-To: <498655@nixpkgs.nixlore.dev>
 References: <498655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498655/commits/093aaa638ae829b00df5cdb07c1dc67359fe8a96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498655/commits/60a60d2e3d33eced6d64b04287c940a03dc8f3cd
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since boring v5.0.2, we can set BORING_BSSL_PATH directly to the boringssl package
-and BORING_BSSL_INCLUDE_PATH to the include directory of the boringssl-dev package
 ---
- pkgs/by-name/li/libsignal-ffi/package.nix | 23 ++++++++---------------
- 1 file changed, 8 insertions(+), 15 deletions(-)
+ pkgs/by-name/ma/mautrix-signal/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-index ccbe6862a525..f21357f2091e 100644
---- a/pkgs/by-name/li/libsignal-ffi/package.nix
-+++ b/pkgs/by-name/li/libsignal-ffi/package.nix
-@@ -3,32 +3,22 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  runCommand,
-   xcodebuild,
-   protobuf,
-   boringssl,
- }:
--let
--  # boring-sys expects the static libraries in build/ instead of lib/
--  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
--    mkdir $out
--    cd $out
--    ln -s ${boringssl.out}/lib build
--    ln -s ${boringssl.dev}/include include
--  '';
--in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "libsignal-ffi";
-   # must match the version used in mautrix-signal
-   # see https://github.com/mautrix/signal/issues/401
--  version = "0.87.1";
-+  version = "0.87.5";
+diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
+index fbdb9cf03a8e..f87029a79b62 100644
+--- a/pkgs/by-name/ma/mautrix-signal/package.nix
++++ b/pkgs/by-name/ma/mautrix-signal/package.nix
+@@ -20,14 +20,14 @@ let
+ in
+ buildGoModule rec {
+   pname = "mautrix-signal";
+-  version = "26.02";
+-  tag = "v0.2602.0";
++  version = "26.02.2";
++  tag = "v0.2602.2";
  
    src = fetchFromGitHub {
-     fetchSubmodules = true;
-     owner = "signalapp";
-     repo = "libsignal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yr2+yM7RmUQ7mNDMCcaM5cCpudof14JuO5J6D944k0U=";
-+    hash = "sha256-xffBXvq1ikesIjw6cXfphnTIiyuMiUcY8h0pzSgfD8U=";
+     owner = "mautrix";
+     repo = "signal";
+     inherit tag;
+-    hash = "sha256-FWFAH+jtPdLG9vJS4QXpFjsGWUzILW17WRFyfdnFlAE=";
++    hash = "sha256-+VhplU/7FR8itvjqsn4wwfUlDiIQZmhXgh8rNm/mjS8=";
    };
  
-   nativeBuildInputs = [
-@@ -37,10 +27,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcodebuild ];
- 
--  env.BORING_BSSL_PATH = "${boringssl-wrapper}";
--  env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
-+  env = {
-+    BORING_BSSL_INCLUDE_PATH = boringssl.dev + "/include";
-+    BORING_BSSL_PATH = boringssl;
-+    NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
-+  };
- 
--  cargoHash = "sha256-rqxp+RZuuT+nFudNeCgA8g04C9KT1Qi59K4b2avL5u4=";
-+  cargoHash = "sha256-MwAtUrLoSi/pjsBWOAd9JoepAueq17hkZCH21q72O3w=";
- 
-   cargoBuildFlags = [
-     "-p"
+   buildInputs =
