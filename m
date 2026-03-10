@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iso4217: 1.15 -> 1.16
-Date: Tue, 10 Mar 2026 21:23:05 +0000
-Message-ID: <497733.merged.1773177785@nixpkgs.nixlore.dev>
-In-Reply-To: <497733@nixpkgs.nixlore.dev>
-References: <497733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litestar: 2.21.0 -> 2.21.1
+Date: Tue, 10 Mar 2026 21:25:04 +0000
+Message-ID: <497749.merged.1773177904@nixpkgs.nixlore.dev>
+In-Reply-To: <497749@nixpkgs.nixlore.dev>
+References: <497749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497749
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3469a82fbd496d9c8e6192bbaf7cf056c6449ff.
+Merged into master as 74cc83aae0f3d2d6e4878dd842ccc6daa1d27d24.
