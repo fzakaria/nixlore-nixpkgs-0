@@ -1,49 +1,34 @@
-From: "K900" <me@0upti.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: 20260221 -> 20260309
-Date: Tue, 10 Mar 2026 06:47:10 +0000
-Message-ID: <498468.patch.f1dbfe56a893@nixpkgs.nixlore.dev>
-In-Reply-To: <498468@nixpkgs.nixlore.dev>
-References: <498468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli: 1.5.0 -> 1.5.1
+Date: Tue, 10 Mar 2026 06:48:16 +0000
+Message-ID: <498428.r3920153237@nixpkgs.nixlore.dev>
+In-Reply-To: <498428@nixpkgs.nixlore.dev>
+References: <498428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498468/commits/f1dbfe56a89358947b097b64bba3dc83dd2006c9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498428#pullrequestreview-3920153237
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-firmware/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
-index ce6ee165a0d4..0ff710016fd6 100644
---- a/pkgs/by-name/li/linux-firmware/package.nix
-+++ b/pkgs/by-name/li/linux-firmware/package.nix
-@@ -23,24 +23,15 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20260221";
-+  version = "20260309";
- 
-   src = fetchFromGitLab {
-     owner = "kernel-firmware";
-     repo = "linux-firmware";
-     tag = version;
--    hash = "sha256-QHoS9+WS9IjRVhTJEFF/X8+4ZKjKwpJAvf7EqsV+qEY=";
-+    hash = "sha256-IG7RN7m+VwFkdGRNv2FZSLumlo0FT47PBE16o8Xahxg=";
-   };
- 
--  patches = [
--    # amdnpu: Restore old NPU firmware for compatibility
--    # https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/935
--    (fetchpatch {
--      url = "https://gitlab.com/kernel-firmware/linux-firmware/-/commit/58cf579b98c0c4878deeda1acb5db70e699875b5.patch";
--      hash = "sha256-2UO9CxGM2Asb/fRAST4zRlMBSVjM+N/87NzSkSoQrQ0=";
--    })
--  ];
--
-   postUnpack = ''
-     patchShebangs .
-   '';
+Looking good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498428`
+Commit: `bf9c48b5f47a55861badde3ba74d63e15e2bbb5c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rekor-cli
+- rekor-server
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
