@@ -1,19 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "krishnans2006" <krishnans2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: 1.4.41 -> 1.4.43
-Date: Tue, 10 Mar 2026 03:49:03 +0000
-Message-ID: <490544.r3919558649@nixpkgs.nixlore.dev>
-In-Reply-To: <490544@nixpkgs.nixlore.dev>
-References: <490544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chipwhisperer: 5.7.0 -> 6.0.0
+Date: Tue, 10 Mar 2026 05:32:32 +0000
+Message-ID: <490216.c4028808999@nixpkgs.nixlore.dev>
+In-Reply-To: <490216@nixpkgs.nixlore.dev>
+References: <490216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490544#pullrequestreview-3919558649
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490216#issuecomment-4028808999
+X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Actually the version should be `6.0.0b` instead of `6.0.0`, right? Otherwise the update script will break again next time.
 
-Builds and runs fine.
+@UlyssesZh I think the `6.0.0b` is a one-time thing (to avoid duplicate tags), and future versions should be `6.0.1`, etc.
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+I'm not too aware of how the update script works - do I still need to match the git tag exactly? For context, the PyPI release is listed as `6.0.0` - it's just the tag on GitHub.
