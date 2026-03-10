@@ -1,33 +1,27 @@
-From: "lucasbergman" <lucasbergman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openarc: init at 1.3.0
-Date: Tue, 10 Mar 2026 15:30:39 +0000
-Message-ID: <479404.rc2912606086@nixpkgs.nixlore.dev>
-In-Reply-To: <479404.rc2908183470@nixpkgs.nixlore.dev>
-References: <479404@nixpkgs.nixlore.dev> <479404.rc2908183470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: default to dynamic renewal days
+Date: Tue, 10 Mar 2026 20:40:19 +0000
+Message-ID: <479209.rc2914349783@nixpkgs.nixlore.dev>
+In-Reply-To: <479209.rc2908208303@nixpkgs.nixlore.dev>
+References: <479209@nixpkgs.nixlore.dev> <479209.rc2908208303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404#discussion_r2912606086
-X-GitHub-Login: lucasbergman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479209#discussion_r2914349783
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openarc/package.nix b/pkgs/by-name/op/openarc/package.nix
-> @@ -0,0 +1,81 @@
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -523,20 +523,42 @@ let
 > [...]
-> +    dkimpy
-> +  ];
-> +
-> +  # The build sandbox breaks these file permission tests
-> +  preCheck = ''
-> +    substituteInPlace test/test_config.py \
-> +      --replace-fail "def test_config_requiresafekeys" "def disabled_test_config_requiresafekeys"
-> +  '';
+> +                  [[ $remaining_days -gt ${toString data.validMinDays} ]]
+> +                ''
+> +              else
+> +                ''
+> +                  # Recreate --dynamic logic from lego
+> +                  if (( total_duration < 864000 )); then
+> +                    # 1/2 for shortlived certificates with total lifetime < 10 days
+> +                    threshold=$(( total_duration // 2))
 
-I fiddled with this a bit, and using `pytestCheckHook` didn't work for me:
-
-```
-error: some outputs of '/nix/store/cknp77wp1y2frkhznp4frdwlm5mzmpa6-openarc-1.3.0.drv' are not valid, so checking is not possible
-```
-
-I wonder if since this is a C project using plain `mkDerivation` if there is some needed context that isn't there. I'm a bit out of my depth. If you have other pointers, I'm all ears.
+Wow, sorry. Good catch. I was probably thinking of integer division in other languages, but bash division does that by default.
