@@ -1,27 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "devnchill" <devnchill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: move to by-name, refactor, fix #475835
-Date: Tue, 10 Mar 2026 20:53:30 +0000
-Message-ID: <498497.rc2914413974@nixpkgs.nixlore.dev>
-In-Reply-To: <498497.rc2914152795@nixpkgs.nixlore.dev>
-References: <498497@nixpkgs.nixlore.dev> <498497.rc2914152795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootdev-cli : 1.24.0 -> 1.26.0
+Date: Tue, 10 Mar 2026 21:00:20 +0000
+Message-ID: <498487.c4034437712@nixpkgs.nixlore.dev>
+In-Reply-To: <498487@nixpkgs.nixlore.dev>
+References: <498487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498497#discussion_r2914413974
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498487#issuecomment-4034437712
+X-GitHub-Login: devnchill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rawtherapee/package.nix b/pkgs/by-name/ra/rawtherapee/package.nix
-> @@ -39,17 +39,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  src = fetchFromGitHub {
-> -    owner = "RawTherapee";
-> -    repo = "RawTherapee";
-> -    tag = finalAttrs.version;
-> -    hash = "sha256-h8eWnw9I1R0l9WAI/DylsdA241qU9NhYGEPYz+JlE18=";
-> +  src = fetchurl {
->      # The developers ask not to use the tarball from Github releases, see
-
-I have no idea, is there any drawback to following their advice?
+yeah space looks rather neat but ig i'll remove it to follow the guideline
