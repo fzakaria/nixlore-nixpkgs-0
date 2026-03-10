@@ -1,28 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xvfb: convert build to meson
-Date: Tue, 10 Mar 2026 12:03:34 +0000
-Message-ID: <491422.c4030891450@nixpkgs.nixlore.dev>
-In-Reply-To: <491422@nixpkgs.nixlore.dev>
-References: <491422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.3.1 -> 1.3.2
+Date: Tue, 10 Mar 2026 12:05:43 +0000
+Message-ID: <491464.c4030903430@nixpkgs.nixlore.dev>
+In-Reply-To: <491464@nixpkgs.nixlore.dev>
+References: <491464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491422#issuecomment-4030891450
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491464#issuecomment-4030903430
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491422 --package xvfb --additional-package pkgsCross.x86_64-freebsd.xvfb`
-Commit: `63ecb09dac8740838b7207bbcd18abc0391b985e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pkgsCross.x86_64-freebsd.xvfb
-- xvfb
+as mentioned in #497549, this release seems to include an unmentioned [breaking change](https://github.com/madler/zlib/commit/7e6f0784cc0c33e8d5fcb368248168c6656f73c8) that requires all minizip dependants to be patched. I'd suggest reverting that change in the meantime (or better yet, supporting both usages to allow transition) at least in stable
