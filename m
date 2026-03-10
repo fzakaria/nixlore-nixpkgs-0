@@ -1,32 +1,93 @@
-From: "Moinak Bhattacharyya" <moinakb001@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-xdist: Disable test_workqueue_ordered_by_input Test fails consistently when building for znver5. So, disable it for now.
-Date: Tue, 10 Mar 2026 01:59:32 +0000
-Message-ID: <498424.patch.e137871b781e@nixpkgs.nixlore.dev>
-In-Reply-To: <498424@nixpkgs.nixlore.dev>
-References: <498424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wasm-bindgen-cli_0_2_114: init at 0.2.114
+Date: Tue, 10 Mar 2026 02:02:58 +0000
+Message-ID: <498416.c4028091854@nixpkgs.nixlore.dev>
+In-Reply-To: <498416@nixpkgs.nixlore.dev>
+References: <498416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498424/commits/e137871b781e78f4addb271b31227289f621e3cf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498416#issuecomment-4028091854
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0787680945b55a7d1ba2b62b9eea207d18ecde9b)
----
- pkgs/development/python-modules/pytest-xdist/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index 55fcd3b06162..39826f6418c5 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -60,6 +60,8 @@ buildPythonPackage rec {
-     "test_internal_errors_propagate_to_controller"
-     # https://github.com/pytest-dev/pytest-xdist/issues/985
-     "test_workqueue_ordered_by_size"
-+    # https://github.com/pytest-dev/pytest-xdist/issues/1248
-+    "test_workqueue_ordered_by_input"
-   ];
- 
-   setupHook = ./setup-hook.sh;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498416`
+Commit: [`9cf68348a96023bf2cf9d8aee6e400a7f91e3dea`](https://github.com/NixOS/nixpkgs/commit/9cf68348a96023bf2cf9d8aee6e400a7f91e3dea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9cf68348a96023bf2cf9d8aee6e400a7f91e3dea..pull/498416/head))
+Merge: [`a4faca0b05b7656637b7888286eeb81fb4b5625a`](https://github.com/NixOS/nixpkgs/commit/a4faca0b05b7656637b7888286eeb81fb4b5625a)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/22883345069
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-498416-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/f3f06fgnl7kshli2n69s09qvasrpi9d7-wasm-bindgen-cli-0.2.114
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-498416-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/kmzvk34hsxbaxf4fdika0zz5x182slpk-wasm-bindgen-cli-0.2.114
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-498416-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/p3ldkv2rhdr13757kwl821papczjlgf6-wasm-bindgen-cli-0.2.114
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-498416-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/cw7778hxinchyhmxzfd5cpjzib85fkps-wasm-bindgen-cli-0.2.114
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-bindgen-cli_0_2_114
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-bindgen-cli_0_2_114
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wasm-bindgen-cli_0_2_114
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wasm-bindgen-cli_0_2_114
