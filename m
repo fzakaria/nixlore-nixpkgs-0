@@ -1,48 +1,43 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kapacitor: use structuredAttrs instead of passAsFile
-Date: Tue, 10 Mar 2026 11:03:13 +0000
-Message-ID: <498510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kapacitor: use structuredAttrs instead of passAsFile
+Date: Tue, 10 Mar 2026 11:03:14 +0000
+Message-ID: <498510.patch.6a5c136b72ee@nixpkgs.nixlore.dev>
+In-Reply-To: <498510@nixpkgs.nixlore.dev>
+References: <498510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498510/commits/6a5c136b72eebe8443b0f8292259d94e0a3b7e1f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build is already broken, but this follows the pattern of https://github.com/NixOS/nixpkgs/pull/498505 .
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498510
-base-commit: ecca25535da10e6ca4c79441d1fe7b3f8cddca82
+ pkgs/by-name/ka/kapacitor/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kapacitor/package.nix b/pkgs/by-name/ka/kapacitor/package.nix
+index e9022122ad72..edc76575327e 100644
+--- a/pkgs/by-name/ka/kapacitor/package.nix
++++ b/pkgs/by-name/ka/kapacitor/package.nix
+@@ -54,16 +54,18 @@ let
+       Cflags: -I/out/include
+       Libs: -L/out/lib -lflux -lpthread
+     '';
+-    passAsFile = [ "pkgcfg" ];
+     postInstall = ''
+       mkdir -p $out/include $out/pkgconfig
+       cp -r $NIX_BUILD_TOP/source/libflux/include/influxdata $out/include
+-      substitute $pkgcfgPath $out/pkgconfig/flux.pc \
++      printf "%s" "$pkgcfg" > $out/pkgconfig/flux.pc
++      substituteInPlace $out/pkgconfig/flux.pc \
+         --replace-fail /out $out
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       install_name_tool -id $out/lib/libflux.dylib $out/lib/libflux.dylib
+     '';
++
++    __structuredAttrs = true;
+   };
+ in
+ buildGoModule rec {
