@@ -1,15 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "adamgrav" <adamgrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rWrapper: makeWrapper too slow for many packages
-Date: Tue, 10 Mar 2026 10:52:36 +0000
-Message-ID: <497990.c4030499532@nixpkgs.nixlore.dev>
-In-Reply-To: <497990@nixpkgs.nixlore.dev>
-References: <497990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.2.20 -> 1.2.24
+Date: Tue, 10 Mar 2026 12:49:01 +0000
+Message-ID: <497696.c4031146705@nixpkgs.nixlore.dev>
+In-Reply-To: <497696@nixpkgs.nixlore.dev>
+References: <497696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497990#issuecomment-4030499532
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497696#issuecomment-4031146705
+X-GitHub-Login: adamgrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So to test this I asked chatgpt to rewrite this config as a default.nix, and starting the shell is very quick, nowhere near 15 seconds (on darwin)
+> Could you update to 1.2.24?
+
+Done, running nixpkgs-review now
