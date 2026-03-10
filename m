@@ -1,15 +1,15 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pianoteq.{stage_9, trial_9}: init at 9.1.2
-Date: Tue, 10 Mar 2026 18:33:05 +0000
-Message-ID: <494080.c4033580650@nixpkgs.nixlore.dev>
-In-Reply-To: <494080@nixpkgs.nixlore.dev>
-References: <494080@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: unknown option `--no-link'
+Date: Tue, 10 Mar 2026 21:02:06 +0000
+Message-ID: <494065.c4034446858@nixpkgs.nixlore.dev>
+In-Reply-To: <494065@nixpkgs.nixlore.dev>
+References: <494065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494080#issuecomment-4033580650
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494065#issuecomment-4034446858
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested a trial version by rebasing on nixos-25.11. Works ok for me. Hash matches.
+@thiagokokada do you think this also fixes `nixos-rebuild build-vm --flake "./#<config-name>" --specialisation <specialisation-name>` ignoring the specialisation, or should I open a separate issue?
