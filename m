@@ -1,15 +1,15 @@
-From: "devnchill" <devnchill@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootdev-cli : 1.24.0 -> 1.26.0
-Date: Tue, 10 Mar 2026 21:00:20 +0000
-Message-ID: <498487.c4034437712@nixpkgs.nixlore.dev>
-In-Reply-To: <498487@nixpkgs.nixlore.dev>
-References: <498487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rawtherapee: move to by-name, refactor, fix #475835
+Date: Tue, 10 Mar 2026 21:03:26 +0000
+Message-ID: <498497.merged.1773176606@nixpkgs.nixlore.dev>
+In-Reply-To: <498497@nixpkgs.nixlore.dev>
+References: <498497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498487#issuecomment-4034437712
-X-GitHub-Login: devnchill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498497
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah space looks rather neat but ig i'll remove it to follow the guideline
+Merged into master as 365c8e8565cda001785c6eef3d5f371c8771248e.
