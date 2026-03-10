@@ -1,324 +1,186 @@
 From: "ashisgreat22" <dev@ashisgreat.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] helium: add helium-linux patches and use browser name for metadata
-Date: Tue, 10 Mar 2026 15:58:10 +0000
-Message-ID: <498572.patch.25855500341b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] helium: add helium sources to update.mjs
+Date: Tue, 10 Mar 2026 15:58:11 +0000
+Message-ID: <498572.patch.cbfb4de9fa66@nixpkgs.nixlore.dev>
 In-Reply-To: <498572@nixpkgs.nixlore.dev>
 References: <498572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572/commits/25855500341b165a915850e678331608e51dbdec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572/commits/cbfb4de9fa66840b85c9f6c18cc46f8288313a9f
 X-GitHub-Login: lveneris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Tyler J. Russell <tyler@kludgecs.com>
 Signed-off-by: Tyler J. Russell <tyler@kludgecs.com>
 ---
- .../networking/browsers/chromium/browser.nix  | 39 +++++++++++++------
- .../networking/browsers/chromium/common.nix   | 22 +++++++++--
- .../networking/browsers/chromium/default.nix  | 30 ++++++++++----
- .../networking/browsers/chromium/info.json    |  6 ++-
- .../chromium/variants/helium/default.nix      | 22 ++++++-----
- 5 files changed, 84 insertions(+), 35 deletions(-)
+ .../networking/browsers/chromium/update.mjs   | 123 ++++++++++++++++--
+ 1 file changed, 112 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index 698fc825cd66..306cc9761aa3 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -6,9 +6,16 @@
-   variant,
- }:
+diff --git a/pkgs/applications/networking/browsers/chromium/update.mjs b/pkgs/applications/networking/browsers/chromium/update.mjs
+index faf2971cdc7f..d6039e99d422 100755
+--- a/pkgs/applications/networking/browsers/chromium/update.mjs
++++ b/pkgs/applications/networking/browsers/chromium/update.mjs
+@@ -32,15 +32,18 @@ const lockfile = new Proxy(structuredClone(lockfile_initial), flush_to_file_prox
+ const ungoogled_rev = argv['ungoogled-chromium-rev']
  
-+let
-+  browserName = if variant == "helium" then "helium" else "chromium";
-+  buildBinaryName = if variant == "helium" then "helium" else "chrome";
-+  crashpadBinaryName =
-+    if variant == "helium" then "helium_crashpad_handler" else "chrome_crashpad_handler";
-+in
-+
- mkChromiumDerivation (base: rec {
-   name = "chromium-browser";
--  packageName = "chromium";
-+  packageName = browserName;
-   buildTargets = [
-     "chrome_sandbox"
-     "chrome"
-@@ -28,8 +35,16 @@ mkChromiumDerivation (base: rec {
-     cp -v "$buildPath/vk_swiftshader_icd.json" "$libExecPath/"
-     cp -v "$buildPath/icudtl.dat" "$libExecPath/"
-     cp -vLR "$buildPath/locales" "$buildPath/resources" "$libExecPath/"
--    cp -v "$buildPath/chrome_crashpad_handler" "$libExecPath/"
--    cp -v "$buildPath/chrome" "$libExecPath/$packageName"
-+    if [ -f "$buildPath/${crashpadBinaryName}" ]; then
-+      cp -v "$buildPath/${crashpadBinaryName}" "$libExecPath/"
-+    else
-+      cat > "$libExecPath/${crashpadBinaryName}" << 'HELIUM_CRASHPAD_STUB'
-+    #!/bin/sh
-+    exit 0
-+    HELIUM_CRASHPAD_STUB
-+      chmod +x "$libExecPath/${crashpadBinaryName}"
-+    fi
-+    cp -v "$buildPath/${buildBinaryName}" "$libExecPath/$packageName"
+ for (const attr_path of Object.keys(lockfile)) {
+-  const ungoogled = attr_path === 'ungoogled-chromium'
++  const ungoogled = attr_path === 'ungoogled'
++  const is_helium = attr_path === 'helium'
  
-     # Swiftshader
-     # See https://stackoverflow.com/a/4264351/263061 for the find invocation.
-@@ -59,24 +74,24 @@ mkChromiumDerivation (base: rec {
+   if (!argv[attr_path] && !(ungoogled && ungoogled_rev)) {
+     console.log(`[${attr_path}] Skipping ${attr_path}. Pass --${attr_path} as argument to update.`)
+     continue
+   }
  
-     # Install Desktop Entry
-     install -D chrome/installer/linux/common/desktop.template \
--      $out/share/applications/chromium-browser.desktop
-+      $out/share/applications/${browserName}-browser.desktop
+-  const version_nixpkgs = !ungoogled ? lockfile[attr_path].version : lockfile[attr_path].deps['ungoogled-patches'].rev
+-  const version_upstream = !ungoogled ? await get_latest_chromium_release('linux') :
++  const version_nixpkgs = (is_helium || ungoogled) ? lockfile[attr_path].deps['ungoogled-patches'].rev :
++    lockfile[attr_path].version
++  const version_upstream = is_helium ? await get_latest_helium_release() :
++    !ungoogled ? await get_latest_chromium_release('linux') :
+     ungoogled_rev ?? await get_latest_ungoogled_release()
  
--    substituteInPlace $out/share/applications/chromium-browser.desktop \
--      --replace-fail "@@MENUNAME" "Chromium" \
-+    substituteInPlace $out/share/applications/${browserName}-browser.desktop \
-+      --replace-fail "@@MENUNAME" "${lib.toSentenceCase browserName}" \
-+      --replace-fail "/usr/bin/@@usr_bin_symlink_name" "${browserName}" \
-       --replace-fail "${
-         if chromiumVersionAtLeast "154" then "@@desktop_icon" else "@@PACKAGE"
--      }" "chromium" \
-+      }" "${browserName}" \
-       --replace-fail "${
-         if chromiumVersionAtLeast "154" then "@@desktop_exec" else "/usr/bin/@@usr_bin_symlink_name"
--      }" "chromium" \
-+      }" "${browserName}" \
-       --replace-fail "@@uri_scheme" "x-scheme-handler/chromium;" \
--      --replace-fail "@@startup_wm_class" "chromium-browser" \
-+      --replace-fail "@@startup_wm_class" "${browserName}-browser" \
-       --replace-fail "@@extra_desktop_entries" ""
--
-   ''
-   + ''
--    if grep -F '@@' $out/share/applications/chromium-browser.desktop ; then
--      echo "error: chromium-browser.desktop contains unsubstituted placeholders" >&2
-+    if grep -F '@@' $out/share/applications/${browserName}-browser.desktop ; then
-+      echo "error: ${browserName}-browser.desktop contains unsubstituted placeholders" >&2
-       exit 1
-     fi
-   '';
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index f3d300ed31d2..a77fee8d3979 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -102,6 +102,7 @@
-   variant ? "chromium", # Can be chromium, ungoogled, or helium
-   ungoogled-chromium,
-   helium,
-+  helium-linux ? null,
-   # Optional dependencies:
-   libgcrypt ? null, # cupsSupport
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-@@ -192,9 +193,14 @@ let
-     inherit helium;
-   };
+   console.log(`[${attr_path}] ${chalk.red(version_nixpkgs)} (nixpkgs)`)
+@@ -50,23 +53,24 @@ for (const attr_path of Object.keys(lockfile)) {
+     console.log(`[${attr_path}] ${chalk.green(version_upstream)} from upstream is newer than our ${chalk.red(version_nixpkgs)}...`)
  
--  ungoogler = ungooglers.${variant} {
--    inherit (upstream-info.deps.ungoogled-patches) rev hash;
--  };
-+  ungoogler = ungooglers.${variant} (
-+    {
-+      inherit (upstream-info.deps.ungoogled-patches) rev hash;
-+    }
-+    // lib.optionalAttrs (variant == "helium") {
-+      inherit helium-linux;
-+    }
-+  );
+     let ungoogled_patches = ungoogled ? await fetch_ungoogled(version_upstream) : undefined
++    let helium_info = is_helium ? await fetch_helium(version_upstream) : undefined
  
-   # There currently isn't a (much) more concise way to get a stdenv
-   # that uses lld as its linker without bootstrapping pkgsLLVM; see
-@@ -1092,8 +1098,16 @@ let
-         ${ungoogler}/utils/domain_substitution.py apply -r ${ungoogler}/domain_regex.list -f ${ungoogler}/domain_substitution.list -c ./ungoogled-domsubcache.tar.gz .
-       ''
-       + lib.optionalString (variant == "helium") ''
-+        # Apply helium-linux patches BEFORE name substitution,
-+        # as the patch context expects "Chromium" not "Helium"
-+        for p in ${ungoogler}/patches/helium/linux/*.patch; do
-+          if [ -f "$p" ]; then
-+            echo "Applying helium-linux patch: $(basename $p)"
-+            patch -Np1 --fuzz=2 --no-backup-if-mismatch < "$p"
-+          fi
-+        done
-         ${ungoogler}/utils/name_substitution.py --sub -t .
--        ${ungoogler}/utils/helium_version.py --tree ${ungoogler} --chromium-tree .
-+        ${ungoogler}/utils/helium_version.py --tree ${ungoogler} --platform-tree ${helium-linux} --chromium-tree .
-         ${ungoogler}/utils/replace_resources.py ${ungoogler}/resources/helium_resources.txt ${ungoogler}/resources .
-       '';
+-    // For ungoogled-chromium we need to remove the patch revision (e.g. 130.0.6723.116-1 -> 130.0.6723.116)
+-    // by just using the chromium_version.txt content from the patches checkout (to also work with commit revs).
+-    const version_chromium = ungoogled_patches?.chromium_version ?? version_upstream
++    // For ungoogled-chromium/helium we need the chromium version from chromium_version.txt.
++    // For pure chromium, we just use the version_upstream directly.
++    const version_chromium = ungoogled_patches?.chromium_version ?? helium_info?.chromium_version ?? version_upstream
  
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index e160c51d00c7..72a378d985fc 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -56,6 +56,7 @@ let
-         proprietaryCodecs
-         cupsSupport
-         variant
-+        helium-linux
-         ;
-       gnChromium = buildPackages.gn.override upstream-info.deps.gn;
-     };
-@@ -71,12 +72,25 @@ let
-     # patched into their shebangs.
-     ungoogled-chromium = pkgsBuildBuild.callPackage ./variants/ungoogled { };
+     const chromium_rev = await chromium_resolve_tag_to_rev(version_chromium)
  
-+    # Helium-linux provides Linux-specific patches applied during build.
-+    helium-linux =
-+      if variant == "helium" then
-+        pkgs.fetchFromGitHub {
-+          owner = "imputnet";
-+          repo = "helium-linux";
-+          inherit (upstream-info.deps.helium-linux) rev hash;
-+        }
-+      else
-+        null;
-+
-     # so is helium.
-     helium = pkgsBuildBuild.callPackage ./variants/helium { };
-   };
- 
-   sandboxExecutableName = chromium.browser.passthru.sandboxExecutableName;
- 
-+  browserName = if variant == "helium" then "helium" else "chromium";
-+
-   # We want users to be able to enableWideVine without rebuilding all of
-   # chromium, so we have a separate derivation here that copies chromium
-   # and adds the unfree WidevineCdm.
-@@ -88,8 +102,8 @@ let
-       runCommand (browser.name + "-wv") { version = browser.version; } ''
-         mkdir -p $out
-         cp -a ${browser}/* $out/
--        chmod u+w $out/libexec/chromium
--        cp -a ${widevine-cdm}/share/google/chrome/WidevineCdm $out/libexec/chromium/
-+        chmod u+w $out/libexec/${browserName}
-+        cp -a ${widevine-cdm}/share/google/chrome/WidevineCdm $out/libexec/${browserName}/
-       ''
-     else
-       browser;
-@@ -125,7 +139,7 @@ stdenv.mkDerivation {
- 
-   buildCommand =
-     let
--      browserBinary = "${chromiumWV}/libexec/chromium/chromium";
-+      browserBinary = "${chromiumWV}/libexec/${browserName}/${browserName}";
-       libPath = lib.makeLibraryPath [
-         libva
-         pipewire
-@@ -134,16 +148,16 @@ stdenv.mkDerivation {
-         gtk4
-         libkrb5
-       ];
--
-+      defaultDataDir = if variant == "helium" then "net.imput.helium" else browserName;
-     in
-     ''
-       mkdir -p "$out/bin"
- 
--      makeWrapper "${browserBinary}" "$out/bin/chromium" \
-+      makeWrapper "${browserBinary}" "$out/bin/${browserName}" \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-         --add-flags ${lib.escapeShellArg commandLineArgs}
- 
--      ed -v -s "$out/bin/chromium" << EOF
-+      ed -v -s "$out/bin/${browserName}" << EOF
-       2i
- 
-       if [ -x "/run/wrappers/bin/${sandboxExecutableName}" ]
-@@ -154,7 +168,7 @@ stdenv.mkDerivation {
-       fi
- 
-       # Make generated desktop shortcuts have a valid executable name.
--      export CHROME_WRAPPER='chromium'
-+      export CHROME_WRAPPER='${browserName}'
- 
-     ''
-     + lib.optionalString (libPath != "") ''
-@@ -182,7 +196,7 @@ stdenv.mkDerivation {
- 
-       ln -sv "${chromium.browser.sandbox}" "$sandbox"
- 
--      ln -s "$out/bin/chromium" "$out/bin/chromium-browser"
-+      ln -s "$out/bin/${browserName}" "$out/bin/${browserName}-browser"
- 
-       mkdir -p "$out/share"
-       for f in '${chromiumWV}'/share/*; do
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 98bbcf667d51..8d98f3020750 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1740,7 +1740,11 @@
-         "rev": "0.20.3",
-         "hash": "sha256-c5L5Hm65m2l2muC6jnnXBy3q6pMu9FnsIrEXtgtPBFo="
+     lockfile[attr_path] = {
+       version: version_chromium,
+-      chromedriver: !ungoogled ? await fetch_chromedriver_binaries(await get_latest_chromium_release('mac')) : undefined,
++      chromedriver: (!ungoogled && !is_helium) ? await fetch_chromedriver_binaries(await get_latest_chromium_release('mac')) : undefined,
+       deps: {
+         depot_tools: {},
+         gn: await fetch_gn(chromium_rev, lockfile_initial[attr_path].deps.gn),
+-        'ungoogled-patches': !ungoogled ? undefined : {
+-          rev: ungoogled_patches.rev,
+-          hash: ungoogled_patches.hash,
+-        },
++        'ungoogled-patches': (ungoogled || is_helium) ? {
++          rev: (ungoogled_patches ?? helium_info).rev,
++          hash: (ungoogled_patches ?? helium_info).hash,
++        } : undefined,
+         npmHash: dummy_hash,
        },
--      "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
-+      "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg=",
-+      "helium-linux": {
-+        "rev": "83027a19267e526f08e25a3af1a30b45ee7e3e2e",
-+        "hash": "sha256-m4tmykXnv+bziDjbSlj1D9P+qnjy2617jxo+ZZEVBwk="
-+      }
-     },
-     "DEPS": {
-       "src": {
-diff --git a/pkgs/applications/networking/browsers/chromium/variants/helium/default.nix b/pkgs/applications/networking/browsers/chromium/variants/helium/default.nix
-index 6c067cce30cf..6e6ed247d711 100644
---- a/pkgs/applications/networking/browsers/chromium/variants/helium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/variants/helium/default.nix
-@@ -3,18 +3,18 @@
-   fetchFromGitHub,
-   python3,
-   makeWrapper,
--  fetchpatch,
-   patch,
-+  lib,
- }:
+       DEPS: {},
+@@ -120,6 +124,33 @@ for (const attr_path of Object.keys(lockfile)) {
  
- {
-   rev,
-   hash,
-+  helium-linux ? null,
- }:
+     lockfile[attr_path].deps.npmHash = await prefetch_FOD('-A', `${attr_path}.browser.passthru.npmDeps`)
  
- stdenv.mkDerivation {
-   pname = "helium";
--
-   version = rev;
- 
-   src = fetchFromGitHub {
-@@ -23,6 +23,8 @@ stdenv.mkDerivation {
-     inherit rev hash;
-   };
- 
-+  inherit helium-linux;
++    if (is_helium) {
++      lockfile[attr_path].deps['helium-linux'] = helium_info.helium_linux
 +
-   buildPhase = ''
-     runHook preBuild
-     python3 ./utils/generate_resources.py ./resources/generate_resources.txt ./resources
-@@ -31,21 +33,21 @@ stdenv.mkDerivation {
-   '';
- 
-   buildInputs = [
--    (python3.withPackages (
--      ps: with ps; [
--        pillow
--      ]
--    ))
-+    (python3.withPackages (ps: with ps; [ pillow ]))
-     patch
-   ];
- 
--  nativeBuildInputs = [
--    makeWrapper
--  ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   installPhase = ''
-     mkdir $out
-     cp -R * $out/
-+  ''
-+  + lib.optionalString (helium-linux != null) ''
-+    mkdir -p $out/patches/helium/linux
-+    cp -r ${helium-linux}/patches/helium/linux/* $out/patches/helium/linux/
-+  ''
-+  + ''
-     wrapProgram $out/utils/patches.py --add-flags "apply" --prefix PATH : "${patch}/bin"
-   '';
++      const hi_deps = helium_info.deps
++
++      const ov = hi_deps?.onboarding?.version
++      if (ov) {
++        const ou = hi_deps.onboarding.url.replaceAll('%(version)s', ov)
++        const oh = await fetch_file_hash(ou, false)
++        lockfile[attr_path].DEPS['src/components/helium_onboarding'] = { url: ou, hash: oh, stripRoot: false }
++      }
++
++      const uv = hi_deps?.ublock_origin?.version
++      if (uv) {
++        const uu = hi_deps.ublock_origin.url.replaceAll('%(version)s', uv)
++        const uh = await fetch_file_hash(uu)
++        lockfile[attr_path].DEPS['src/third_party/ublock'] = { url: uu, hash: uh }
++      }
++
++      const sv = hi_deps?.search_engines_data?.version
++      if (sv) {
++	    const su = hi_deps.search_engines_data.url.replaceAll('%(version)s', sv)
++        const sh = await fetch_file_hash(su, false)
++        lockfile[attr_path].DEPS['src/third_party/search_engines_data/resources_internal'] = { url: su, hash: sh, stripRoot: false }
++      }
++    }
++
+     console.log(chalk.green(`[${attr_path}] Done updating ${attr_path} from ${version_nixpkgs} to ${version_upstream}!`))
+   }
  }
+@@ -280,3 +311,73 @@ async function prefetch_FOD(...args) {
+ 
+   return hash
+ }
++
++
++// Helium release helpers
++async function get_latest_helium_release() {
++  const url = 'https://api.github.com/repos/imputnet/helium/releases/latest'
++  const response = await (await fetch(url)).json()
++  return response.tag_name
++}
++
++async function fetch_helium(version) {
++  const chromiumVersionPath = `https://raw.githubusercontent.com/imputnet/helium/${version}/chromium_version.txt`
++  const chromiumVersion = (await (await fetch(chromiumVersionPath)).text()).trim()
++
++  const depsIniPath = `https://raw.githubusercontent.com/imputnet/helium/${version}/deps.ini`
++  const depsIniText = await (await fetch(depsIniPath)).text()
++  const deps = parse_deps_ini(depsIniText)
++
++  const srcHash = await prefetch_github_source('imputnet', 'helium', version)
++
++  let heliumLinuxHash = null
++  let heliumLinuxCommit = null
++  for (const suffix of ['.1', '.2', '']) {
++    try {
++      const candidate = `${version}${suffix}`
++      heliumLinuxCommit = await resolve_github_commit('imputnet', 'helium-linux', candidate)
++      heliumLinuxHash = await prefetch_github_source('imputnet', 'helium-linux', heliumLinuxCommit)
++      break
++    } catch { /* tag doesn't exist, try next */ }
++  }
++
++  return {
++    rev: version,
++    hash: srcHash,
++    chromium_version: chromiumVersion,
++    deps,
++    helium_linux: { rev: heliumLinuxCommit, hash: heliumLinuxHash },
++  }
++}
++
++function parse_deps_ini(text) {
++  const result = {}
++  let current = null
++  for (const line of text.split('\n')) {
++    const section = line.match(/^\[(\w+)\]/)
++    if (section) { current = section[1]; result[current] = {}; continue }
++    if (!current) continue
++    const kv = line.match(/^(\w+)\s*=\s*(.+)$/)
++    if (kv) result[current][kv[1]] = kv[2].trim()
++  }
++  return result
++}
++
++async function resolve_github_commit(owner, repo, tag) {
++  const url = `https://api.github.com/repos/${owner}/${repo}/git/ref/tags/${tag}`
++  const response = await (await fetch(url)).json()
++  return response.object.sha
++}
++
++async function prefetch_github_source(owner, repo, rev) {
++  const tarball = `https://github.com/${owner}/${repo}/archive/${rev}.tar.gz`
++  const expr = [`(import ./. {}).fetchzip { url = "${tarball}"; hash = ""; }`]
++  const derivation = await $nixpkgs`nix-instantiate --expr ${expr}`
++  return await prefetch_FOD(derivation)
++}
++
++async function fetch_file_hash(url, stripRoot = true) {
++  const expr = [`(import ./. {}).fetchzip { url = "${url}"; hash = ""; stripRoot = ${stripRoot}; }`]
++  const derivation = await $nixpkgs`nix-instantiate --expr ${expr}`
++  return await prefetch_FOD(derivation)
++}
