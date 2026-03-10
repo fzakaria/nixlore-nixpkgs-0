@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: 20260221 -> 20260309
-Date: Tue, 10 Mar 2026 06:57:35 +0000
-Message-ID: <498468.merged.1773125855@nixpkgs.nixlore.dev>
-In-Reply-To: <498468@nixpkgs.nixlore.dev>
-References: <498468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linux-firmware: 20260221 -> 20260309
+Date: Tue, 10 Mar 2026 06:58:11 +0000
+Message-ID: <498469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498468
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be73b5a098ffe55eec06087802d3e44dd08ada2.
+Bot-based backport to `release-25.11`, triggered by a label in #498468.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498469
+base-commit: ae98c98d678b65ef7df20c1a1174e351d476bc2b
