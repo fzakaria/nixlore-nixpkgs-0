@@ -1,123 +1,62 @@
 From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] nixos/nvidia: write module params to modprobe
-Date: Tue, 10 Mar 2026 19:01:09 +0000
-Message-ID: <498612.patch.c647c537e4ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] linuxPackages.nvidiaPackages: respect NVIDIA release branches
+Date: Tue, 10 Mar 2026 19:01:10 +0000
+Message-ID: <498612.patch.75c1afae1d55@nixpkgs.nixlore.dev>
 In-Reply-To: <498612@nixpkgs.nixlore.dev>
 References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612/commits/c647c537e4eae57bfff3b85af69ae8e1a84568aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612/commits/75c1afae1d553ff71f3b794439f16c4abbaf92af
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/video/nvidia.nix | 73 ++++++++++++++++++-------
- 1 file changed, 52 insertions(+), 21 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 2d49a937a277..727b7ba22c6d 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -332,6 +332,20 @@ in
-       videoAcceleration = lib.mkEnableOption "video acceleration (VA-API)" // {
-         default = true;
-       };
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index fa948b224089..ecdc9fd765d2 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -66,6 +66,10 @@ rec {
+   # Policy: use the highest stable version as the default (on our master).
+   stable = if stdenv.hostPlatform.system == "i686-linux" then legacy_390 else production;
+ 
++  latest = selectHighestVersion production new_feature;
 +
-+      moduleParams = lib.mkOption {
-+        type = lib.types.attrsOf (lib.types.attrsOf lib.types.raw);
-+        default = { };
-+        example = ''
-+          {
-+            nvidia = {
-+              NVreg_UsePageAttributeTable = 1;
-+              NVreg_RegistryDwords = "EnableBrightnessControl=1"
-+            };
-+          }
-+        '';
-+        description = "Additional parameters to pass to the NVIDIA kernel module.";
-+      };
-     };
++  bleeding_edge = selectHighestVersion latest beta;
++
+   production = generic {
+     version = "595.58.03";
+     sha256_64bit = "sha256-jA1Plnt5MsSrVxQnKu6BAzkrCnAskq+lVRdtNiBYKfk=";
+@@ -75,7 +79,7 @@ rec {
+     persistencedSha256 = "sha256-AtjM/ml/ngZil8DMYNH+P111ohuk9mWw5t4z7CHjPWw=";
    };
  
-@@ -531,6 +545,17 @@ in
-                 -> (useOpenModules && lib.versionAtLeast nvidia_x11.version "595");
-               message = "NVIDIA driver support for kernel suspend notifiers requires NVIDIA driver version 595 or newer, and the open source kernel modules.";
-             }
-+
-+            {
-+              assertion =
-+                removeAttrs cfg.moduleParams [
-+                  "nvidia"
-+                  "nvidia-drm"
-+                  "nvidia-modeset"
-+                  "nvidia-uvm"
-+                ] == { };
-+              message = "You can only use `hardware.nvidia.moduleParams` to set parameters for the kernel modules of NVIDIA drivers.";
-+            }
-           ];
+-  latest = selectHighestVersion production (generic {
++  new_feature = generic {
+     version = "590.48.01";
+     sha256_64bit = "sha256-ueL4BpN4FDHMh/TNKRCeEz3Oy1ClDWto1LO/LWlr1ok=";
+     sha256_aarch64 = "sha256-FOz7f6pW1NGM2f74kbP6LbNijxKj5ZtZ08bm0aC+/YA=";
+@@ -83,16 +87,16 @@ rec {
+     settingsSha256 = "sha256-NWsqUciPa4f1ZX6f0By3yScz3pqKJV1ei9GvOF8qIEE=";
+     persistencedSha256 = "sha256-wsNeuw7IaY6Qc/i/AzT/4N82lPjkwfrhxidKWUtcwW8=";
+     patchesOpen = [ kernel_6_19_patch ];
+-  });
++  };
  
-           # If Optimus/PRIME is enabled, we:
-@@ -722,6 +747,23 @@ in
-             lib.optional (nvidia_x11.persistenced != null && config.virtualisation.docker.enableNvidia)
-               "L+ /run/nvidia-docker/extras/bin/nvidia-persistenced - - - - ${nvidia_x11.persistenced}/origBin/nvidia-persistenced";
+-  beta = selectHighestVersion latest (generic {
++  beta = generic {
+     version = "595.45.04";
+     sha256_64bit = "sha256-zUllSSRsuio7dSkcbBTuxF+dN12d6jEPE0WgGvVOj14=";
+     sha256_aarch64 = "sha256-jl6lQWsgF6ya22sAhYPpERJ9r+wjnWzbGnINDpUMzsk=";
+     openSha256 = "sha256-uqNfImwTKhK8gncUdP1TPp0D6Gog4MSeIJMZQiJWDoE=";
+     settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
+     persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
+-  });
++  };
  
-+          hardware.nvidia.moduleParams = lib.mkMerge (
-+            lib.optional (offloadCfg.enable || cfg.modesetting.enable) { nvidia-drm.modeset = 1; }
-+            ++ lib.optional (
-+              (offloadCfg.enable || cfg.modesetting.enable) && lib.versionAtLeast nvidia_x11.version "545"
-+            ) { nvidia-drm.fbdev = 1; }
-+            ++ lib.optional (cfg.powerManagement.enable && cfg.powerManagement.kernelSuspendNotifier) {
-+              nvidia.NVreg_UseKernelSuspendNotifiers = 1;
-+            }
-+            ++ lib.optional cfg.powerManagement.enable { nvidia.NVreg_PreserveVideoMemoryAllocations = 1; }
-+            ++ lib.optional (
-+              useOpenModules
-+              && lib.versionAtLeast nvidia_x11.version "515.43.04"
-+              && lib.versionOlder nvidia_x11.version "545.23.06"
-+            ) { nvidia.NVreg_OpenRmEnableUnsupportedGpus = 1; }
-+            ++ lib.optional cfg.powerManagement.finegrained { nvidia.NVreg_DynamicPowerManagement = "0x02"; }
-+          );
-+
-           boot = {
-             extraModulePackages = if useOpenModules then [ nvidia_x11.open ] else [ nvidia_x11.mod ];
-             # nvidia-uvm is required by CUDA applications.
-@@ -731,27 +773,16 @@ in
-               "nvidia_drm"
-             ];
- 
--            # If requested enable modesetting via kernel parameters.
--            kernelParams =
--              lib.optional (offloadCfg.enable || cfg.modesetting.enable) "nvidia-drm.modeset=1"
--              ++ lib.optional (
--                (offloadCfg.enable || cfg.modesetting.enable) && lib.versionAtLeast nvidia_x11.version "545"
--              ) "nvidia-drm.fbdev=1"
--              ++ lib.optional (
--                cfg.powerManagement.enable && cfg.powerManagement.kernelSuspendNotifier
--              ) "nvidia.NVreg_UseKernelSuspendNotifiers=1"
--              ++ lib.optional cfg.powerManagement.enable "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
--              ++ lib.optional (
--                useOpenModules
--                && lib.versionAtLeast nvidia_x11.version "515.43.04"
--                && lib.versionOlder nvidia_x11.version "545.23.06"
--              ) "nvidia.NVreg_OpenRmEnableUnsupportedGpus=1"
--              ++ lib.optional (config.boot.kernelPackages.kernel.kernelAtLeast "6.2" && !ibtSupport) "ibt=off";
--
--            # enable finegrained power management
--            extraModprobeConfig = lib.optionalString cfg.powerManagement.finegrained ''
--              options nvidia "NVreg_DynamicPowerManagement=0x02"
--            '';
-+            kernelParams = lib.optional (
-+              config.boot.kernelPackages.kernel.kernelAtLeast "6.2" && !ibtSupport
-+            ) "ibt=off";
-+
-+            extraModprobeConfig =
-+              let
-+                mergeParams = lib.concatMapAttrsStringSep " " (k: v: "${k}=${toString v}");
-+                genModprobeLine = module: params: "options ${module} ${mergeParams params}";
-+              in
-+              lib.concatMapAttrsStringSep "\n" genModprobeLine cfg.moduleParams;
-           };
-           services.udev.extraRules = lib.optionalString cfg.powerManagement.finegrained (
-             lib.optionalString (lib.versionOlder config.boot.kernelPackages.kernel.version "5.5") ''
+   # Vulkan developer beta driver
+   # See here for more information: https://developer.nvidia.com/vulkan-driver
