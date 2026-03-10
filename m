@@ -1,40 +1,48 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
-Date: Tue, 10 Mar 2026 02:55:29 +0000
-Message-ID: <498415.c4028258163@nixpkgs.nixlore.dev>
-In-Reply-To: <498415@nixpkgs.nixlore.dev>
-References: <498415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/p2pool: init module
+Date: Tue, 10 Mar 2026 02:57:01 +0000
+Message-ID: <498433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#issuecomment-4028258163
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498433
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Creates a module for the pre-existing p2pool package. This is used for decentralized Monero mining.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 498415`
-Commit: `3de568a2f721c9ac36c5ff68e9783b1d4478d44e`
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- python313Packages.imagecodecs
-- python313Packages.imagecodecs.dist
-- python313Packages.psdtags
-- python313Packages.psdtags.dist
-- python313Packages.swcgeom
-- python313Packages.swcgeom.dist
-- python314Packages.imagecodecs
-- python314Packages.imagecodecs.dist
-- python314Packages.psdtags
-- python314Packages.psdtags.dist
-- python314Packages.swcgeom
-- python314Packages.swcgeom.dist
-- shinestacker
-- shinestacker.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/498433
+base-commit: 4fcd1622aa8b6ca0d698582114801397d54c109c
