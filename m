@@ -1,17 +1,17 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: 0.15.1 -> 0.16.0
-Date: Tue, 10 Mar 2026 13:35:49 +0000
-Message-ID: <493317.r3922457329@nixpkgs.nixlore.dev>
-In-Reply-To: <493317@nixpkgs.nixlore.dev>
-References: <493317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakefs: init at 1.79.0
+Date: Tue, 10 Mar 2026 15:26:55 +0000
+Message-ID: <493539.rc2912582478@nixpkgs.nixlore.dev>
+In-Reply-To: <493539.patch.85744ca11da6@nixpkgs.nixlore.dev>
+References: <493539@nixpkgs.nixlore.dev> <493539.patch.85744ca11da6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493317#pullrequestreview-3922457329
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493539#discussion_r2912582478
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/la/lakefs/package.nix b/pkgs/by-name/la/lakefs/package.nix
 
-Reviewed-by: devhell <devhell@users.noreply.github.com>
+As mentioned above, please also inline these two
