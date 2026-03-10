@@ -1,28 +1,28 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jemalloc: default to 64KB page size on ppc64 and add overridable `pageSizeKiB`
-Date: Tue, 10 Mar 2026 06:18:37 +0000
-Message-ID: <498442.rc2909587141@nixpkgs.nixlore.dev>
-In-Reply-To: <498442.patch.e29eca25fc5c@nixpkgs.nixlore.dev>
-References: <498442@nixpkgs.nixlore.dev> <498442.patch.e29eca25fc5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: 4.0.3 -> 4.0.4
+Date: Tue, 10 Mar 2026 06:24:20 +0000
+Message-ID: <498353.c4029003086@nixpkgs.nixlore.dev>
+In-Reply-To: <498353@nixpkgs.nixlore.dev>
+References: <498353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498442#discussion_r2909587141
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498353#issuecomment-4029003086
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
-> @@ -54,12 +66,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      toString
-> +        {
-> +          "4" = 12;
-> +          "16" = 14;
-> +          "64" = 16;
-> +        }
-> +        ."${toString pageSizeKiB}"
-> +
+@sarcasticadmin wants to merge this PR.
 
-```suggestion
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: sarcasticadmin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarcasticadmin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
