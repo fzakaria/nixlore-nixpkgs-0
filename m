@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gvm-tools: 25.4.7 -> 25.4.8
-Date: Tue, 10 Mar 2026 00:45:39 +0000
-Message-ID: <498405.patch.ec7bbf5600ad@nixpkgs.nixlore.dev>
-In-Reply-To: <498405@nixpkgs.nixlore.dev>
-References: <498405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.50.0 -> 1.51.0
+Date: Tue, 10 Mar 2026 00:50:19 +0000
+Message-ID: <498366.c4027861514@nixpkgs.nixlore.dev>
+In-Reply-To: <498366@nixpkgs.nixlore.dev>
+References: <498366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498405/commits/ec7bbf5600add863c572313d1287c6eaaf6fb184
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498366#issuecomment-4027861514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gvm-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/gvm-tools/default.nix b/pkgs/development/python-modules/gvm-tools/default.nix
-index 948958291798..be4bab25400c 100644
---- a/pkgs/development/python-modules/gvm-tools/default.nix
-+++ b/pkgs/development/python-modules/gvm-tools/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gvm-tools";
--  version = "25.4.7";
-+  version = "25.4.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "gvm-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4RcpnQpWTwOXzaUYLToR2S3KVJ9q7Pdecge3s6L8sd8=";
-+    hash = "sha256-tKUaUo9Sr4d9mLdbbmn+OmAgUcEuwWSzCYY4BPJ4UKw=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
