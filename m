@@ -1,17 +1,15 @@
 From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] awsbck: 1.0.1 -> 1.0.2
-Date: Tue, 10 Mar 2026 15:56:15 +0000
-Message-ID: <498566.r3923554510@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 15:56:23 +0000
+Message-ID: <498566.c4032572301@nixpkgs.nixlore.dev>
 In-Reply-To: <498566@nixpkgs.nixlore.dev>
 References: <498566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498566#pullrequestreview-3923554510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498566#issuecomment-4032572301
 X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: beeb <beeb@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
