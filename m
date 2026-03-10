@@ -1,33 +1,17 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: fix ill-defined escape sequence in version regex
-Date: Tue, 10 Mar 2026 12:11:41 +0000
-Message-ID: <498525.patch.b11b437741cf@nixpkgs.nixlore.dev>
-In-Reply-To: <498525@nixpkgs.nixlore.dev>
-References: <498525@nixpkgs.nixlore.dev>
+Subject: Re: nixos/radicle: cannot interact with running radicle-node service
+Date: Tue, 10 Mar 2026 12:13:42 +0000
+Message-ID: <498293.c4030948119@nixpkgs.nixlore.dev>
+In-Reply-To: <498293@nixpkgs.nixlore.dev>
+References: <498293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498525/commits/b11b437741cfbff8f9c6874dc0d72657dccba189
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498293#issuecomment-4030948119
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix warns about \. being an ill-defined escape. Use \\. to properly
-escape the backslash so the regex still matches a literal dot.
----
- pkgs/by-name/op/opensc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/opensc/package.nix b/pkgs/by-name/op/opensc/package.nix
-index 93f3ce21112d..8d8d27d337b8 100644
---- a/pkgs/by-name/op/opensc/package.nix
-+++ b/pkgs/by-name/op/opensc/package.nix
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "completiondir=$(out)/etc"
-   ];
- 
--  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^([0-9\.]+)$" ]; };
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^([0-9\\.]+)$" ]; };
- 
-   meta = {
-     description = "Set of libraries and utilities to access smart cards";
+@giorgiga , thanks for your concern, no worry.
+Yes on second thought I decided to keep the issue open as a reminder that the doc could be improved.
+You suggested great ideas to improve the doc, and have the point of view of a new user of the service much more than I, so, you're much welcome to submit a PR, and I would be much pleased to review it (though I don't have the rights to merge it).
