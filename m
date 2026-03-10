@@ -1,51 +1,27 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: disable installation checks
-Date: Tue, 10 Mar 2026 07:03:52 +0000
-Message-ID: <496548.c4029172672@nixpkgs.nixlore.dev>
-In-Reply-To: <496548@nixpkgs.nixlore.dev>
-References: <496548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
+Date: Tue, 10 Mar 2026 08:36:33 +0000
+Message-ID: <496253.rc2910182123@nixpkgs.nixlore.dev>
+In-Reply-To: <496253.patch.1193a3579f9d@nixpkgs.nixlore.dev>
+References: <496253@nixpkgs.nixlore.dev> <496253.patch.1193a3579f9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496548#issuecomment-4029172672
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2910182123
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/he/helix-unwrapped/package.nix b/pkgs/by-name/he/helix-unwrapped/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      hash = "sha256-RFSzGAcB0mMg/02ykYfTWXzQjLFu2CJ4BkS5HZ/6pBo=";
+> +    };
+> +
+> +    cargoHash = "sha256-Mf0nrgMk1MlZkSyUN6mlM5lmTcrOHn3xBNzmVGtApEU=";
+> +
+> +    patches = [
+> +      # Support mdbook 0.5.x: escape HTML tags in command descriptions
+> +      ./mdbook-0.5-support.patch
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 496548`
-Commit: [`d866a5f122bf5a4d35d1ec30e02134ae18bc8d39`](https://github.com/NixOS/nixpkgs/commit/d866a5f122bf5a4d35d1ec30e02134ae18bc8d39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d866a5f122bf5a4d35d1ec30e02134ae18bc8d39..pull/496548/head))
-Merge: [`1738ea62435b61ba24a6a286fb27e78b716c75f5`](https://github.com/NixOS/nixpkgs/commit/1738ea62435b61ba24a6a286fb27e78b716c75f5)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/22890912505
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-code-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-code-bin
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- claude-code-bin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- claude-code-bin
+is there hope for this patch to be merged upstream ?
