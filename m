@@ -1,49 +1,28 @@
-From: "Nathan Cobb" <pigmated@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] ufbt: formatted package file
-Date: Tue, 10 Mar 2026 01:22:24 +0000
-Message-ID: <498413.patch.ef1f8e835df6@nixpkgs.nixlore.dev>
-In-Reply-To: <498413@nixpkgs.nixlore.dev>
-References: <498413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-tui: 1.10.0 -> 1.11.0
+Date: Tue, 10 Mar 2026 01:29:11 +0000
+Message-ID: <498262.c4027990525@nixpkgs.nixlore.dev>
+In-Reply-To: <498262@nixpkgs.nixlore.dev>
+References: <498262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498413/commits/ef1f8e835df691eae819cc3c701d710495eeda9f
-X-GitHub-Login: Pignated
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498262#issuecomment-4027990525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uf/ufbt/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+@aaronjheng wants to merge this PR.
 
-diff --git a/pkgs/by-name/uf/ufbt/package.nix b/pkgs/by-name/uf/ufbt/package.nix
-index bfe874d4771a..e9c18af72cab 100644
---- a/pkgs/by-name/uf/ufbt/package.nix
-+++ b/pkgs/by-name/uf/ufbt/package.nix
-@@ -79,7 +79,7 @@ python3Packages.buildPythonApplication rec {
-   dontWrapPythonPrograms = true;
-   __structuredAttrs = true;
- 
--postFixup = ''
-+  postFixup = ''
-     wrapProgram "$out/bin/ufbt" \
-       --set FBT_NOENV "1" \
-       --set UFBT_SDK_PATH "${flipper-sdk}" \
-@@ -90,7 +90,16 @@ postFixup = ''
-       --set UFBT_HEATSHRINK "${lib.getBin heatshrink}/bin/heatshrink" \
-       --set UFBT_TOOLCHAIN_BINDIR "${gcc-arm-13-2}/bin" \
-       --prefix PYTHONPATH : "${scons}/lib/python${python3.pythonVersion}/site-packages" \
--      --prefix PATH : "${lib.makeBinPath [ ufbt-python gcc-arm-13-2 dfu-util openocd llvmPackages.clang-unwrapped heatshrink ]}" \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          ufbt-python
-+          gcc-arm-13-2
-+          dfu-util
-+          openocd
-+          llvmPackages.clang-unwrapped
-+          heatshrink
-+        ]
-+      }" \
-       --set UFBT_HOME ".ufbt_state"
-   '';
-   meta = with lib; {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
