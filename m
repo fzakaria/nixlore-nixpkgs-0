@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pgpool: 4.6.4 -> 4.7.1
-Date: Tue, 10 Mar 2026 13:17:12 +0000
-Message-ID: <484902.merged.1773148632@nixpkgs.nixlore.dev>
-In-Reply-To: <484902@nixpkgs.nixlore.dev>
-References: <484902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] direwolf: fix dependency stuff
+Date: Tue, 10 Mar 2026 20:13:29 +0000
+Message-ID: <484861.c4034162593@nixpkgs.nixlore.dev>
+In-Reply-To: <484861@nixpkgs.nixlore.dev>
+References: <484861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484861#issuecomment-4034162593
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8da79c289ee165139257335eab0733d98c4ad458.
+@Pandapip1 can you review: https://github.com/NixOS/nixpkgs/pull/498631 this should work similarly but honor the deps per platform.
