@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.disposable-email-domains: 0.0.165 -> 0.0.168
-Date: Tue, 10 Mar 2026 13:54:52 +0000
-Message-ID: <498545.patch.26f2a48f0d15@nixpkgs.nixlore.dev>
-In-Reply-To: <498545@nixpkgs.nixlore.dev>
-References: <498545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.radicle: Update documentation
+Date: Tue, 10 Mar 2026 13:56:27 +0000
+Message-ID: <498543.c4031569766@nixpkgs.nixlore.dev>
+In-Reply-To: <498543@nixpkgs.nixlore.dev>
+References: <498543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498545/commits/26f2a48f0d15c12214204e1990d17ae011bc9543
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498543#issuecomment-4031569766
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/disposable-email-domains/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't know I'm supposed to test or quality-check modules... I used 
 
-diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
-index 3710c72e89fa..b1b4929bd853 100644
---- a/pkgs/development/python-modules/disposable-email-domains/default.nix
-+++ b/pkgs/development/python-modules/disposable-email-domains/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "disposable-email-domains";
--  version = "0.0.165";
-+  version = "0.0.168";
-   pyproject = true;
- 
-   # No tags on GitHub
-   src = fetchPypi {
-     pname = "disposable_email_domains";
-     inherit (finalAttrs) version;
--    hash = "sha256-mYxdUIbCJIPnrEAJ5xMf8sVvgk0DElrPHcp+emAMNgY=";
-+    hash = "sha256-gI8MtLJ5OKjhSdWq7M1ckRv1Bz156W5fAucGDYwBSlQ=";
-   };
- 
-   build-system = [
+```nix
+disabledModules = [ "services/misc/radicle.nix" ];
+imports         = [ ./modified-radicle.nix ];
+```
+
+and checked that my homelab's configs build, but I'd really want to know if there's a better way (also, a way to preview markdown descriptions as rendered by search.nixos.org wouldn't be bad).
