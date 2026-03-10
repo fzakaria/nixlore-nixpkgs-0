@@ -1,17 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "Chxrryo" <Chxrryo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadcode: init at 0.42.0
-Date: Tue, 10 Mar 2026 09:21:03 +0000
-Message-ID: <495493.r3920934846@nixpkgs.nixlore.dev>
-In-Reply-To: <495493@nixpkgs.nixlore.dev>
-References: <495493@nixpkgs.nixlore.dev>
+Subject: Re: flatapk: Flatpaks starting very slow
+Date: Tue, 10 Mar 2026 10:57:47 +0000
+Message-ID: <495362.c4030532291@nixpkgs.nixlore.dev>
+In-Reply-To: <495362@nixpkgs.nixlore.dev>
+References: <495362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495493#pullrequestreview-3920934846
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495362#issuecomment-4030532291
+X-GitHub-Login: Chxrryo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+The issue was that there was `catppuccin-papirus-folders` installed multiple times with different overrides.
