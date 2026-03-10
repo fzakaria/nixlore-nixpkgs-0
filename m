@@ -1,50 +1,42 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <write@ownrisk.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] talosctl: 1.12.4 -> 1.12.5 (+ maintainership)
-Date: Tue, 10 Mar 2026 08:32:05 +0000
-Message-ID: <498485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] talosctl: 1.12.4 -> 1.12.5
+Date: Tue, 10 Mar 2026 08:32:06 +0000
+Message-ID: <498485.patch.e54781d342f4@nixpkgs.nixlore.dev>
+In-Reply-To: <498485@nixpkgs.nixlore.dev>
+References: <498485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498485/commits/e54781d342f4acfd7dacc8b428dd6c9382e43bf0
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump
-
-.. and added myself as maintainer, since we are using Talos more and more on my dayjob.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498485
-base-commit: 1075022b7574ef1bf9dbdb7e6b1ae73010aa4c2c
+ pkgs/by-name/ta/talosctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
+index bd765e400228..a43f580a7bdb 100644
+--- a/pkgs/by-name/ta/talosctl/package.nix
++++ b/pkgs/by-name/ta/talosctl/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "talosctl";
+-  version = "1.12.4";
++  version = "1.12.5";
+ 
+   src = fetchFromGitHub {
+     owner = "siderolabs";
+     repo = "talos";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-shXNd8Vz5YXpA9J6m4IDsRx8cTR7ZDPDfjm8kVssBqg=";
++    hash = "sha256-mGfaf64he6/eK8JMHOCUSKaAEnsxoceYWDHhsD8WQ9Q=";
+   };
+ 
+-  vendorHash = "sha256-74zQzCiqH9jCdPzgXIQqPHCslcKuD+kLxfiH/CjzhAY=";
++  vendorHash = "sha256-3po3MWqi2w2jEp+OlMQN53XUqMK4YVzv1K132TdV2bc=";
+ 
+   ldflags = [
+     "-s"
