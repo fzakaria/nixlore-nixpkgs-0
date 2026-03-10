@@ -1,36 +1,16 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.31.6 -> 1.31.9
-Date: Tue, 10 Mar 2026 16:05:40 +0000
-Message-ID: <493677.c4032642563@nixpkgs.nixlore.dev>
-In-Reply-To: <493677@nixpkgs.nixlore.dev>
-References: <493677@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: guitarix
+Date: Tue, 10 Mar 2026 16:14:19 +0000
+Message-ID: <493717.c4032697166@nixpkgs.nixlore.dev>
+In-Reply-To: <493717@nixpkgs.nixlore.dev>
+References: <493717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493677#issuecomment-4032642563
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493717#issuecomment-4032697166
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493677`
-Commit: `ea44846dcaff9cc2235062b4433eb498cf64abad`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gallery-dl
-- gallery-dl.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gallery-dl
-- gallery-dl.dist
+~~It _is_ Boost, and Arch folks already made a patch for it: https://gitlab.archlinux.org/archlinux/packaging/packages/guitarix/-/blob/258e779140bea9eb3ece880ebd1f66f3f0e60d39/boost-1.89.patch. But i'm currently reporting this to the upstream (brummer10/guitarix#261), so hopefully downstream patching won't be needed~~
+i'm bloody blind, and it's already present in the upstream: https://github.com/brummer10/guitarix/commit/94b4910896e595d197b989d4017c4a31f39c5e3f
