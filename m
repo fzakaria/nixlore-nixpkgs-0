@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
-Date: Tue, 10 Mar 2026 22:11:12 +0000
-Message-ID: <492341.c4034789042@nixpkgs.nixlore.dev>
-In-Reply-To: <492341@nixpkgs.nixlore.dev>
-References: <492341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serd: 0.32.6 -> 0.32.8
+Date: Tue, 10 Mar 2026 22:15:54 +0000
+Message-ID: <492258.merged.1773180954@nixpkgs.nixlore.dev>
+In-Reply-To: <492258@nixpkgs.nixlore.dev>
+References: <492258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-4034789042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492258
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now tested the following systems for libraop:
-- x86_64-linux
-- cross compilation to aarch64
-- aarch64-darwin
+Merged into staging as 00c5ff9efea8812524a7677d303163c3d57abaf2.
