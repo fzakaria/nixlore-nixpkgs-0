@@ -1,48 +1,28 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.radicle: Update documentation
-Date: Tue, 10 Mar 2026 15:20:34 +0000
-Message-ID: <498543.c4032237516@nixpkgs.nixlore.dev>
-In-Reply-To: <498543@nixpkgs.nixlore.dev>
-References: <498543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: 1.3.53 -> 1.3.54
+Date: Tue, 10 Mar 2026 15:31:20 +0000
+Message-ID: <498512.c4032324376@nixpkgs.nixlore.dev>
+In-Reply-To: <498512@nixpkgs.nixlore.dev>
+References: <498512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498543#issuecomment-4032237516
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498512#issuecomment-4032324376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know I'm supposed to test or quality-check modules... I used
-> 
-> ```nix
-> disabledModules = [ "services/misc/radicle.nix" ];
-> imports         = [ ./modified-radicle.nix ];
-> ```
-> 
-> and checked that my homelab's configs build, but I'd really want to know if there's a better way (also, a way to preview markdown descriptions as rendered by search.nixos.org wouldn't be bad).
+@shymega wants to merge this PR.
 
-To use it in your own repository, you can indeed use `disabledModules`,
-but when it's a temporary test this may be easier to just
-change `nixpkgs`'s location to a local fork, eg with `flake.nix`:
-```
-nix flake update nixpkgs --override-input nixpkgs git+file:///absolute/path/to/your/nixpkgs'?ref=your-branch&shallow=1' --allow-dirty
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shymega is a maintainer of all touched packages.
 
-Just don't forget to refresh whenever you modify `your-branch`.
-If you have multiple PRs in pending, `your-branch` can also be a so-called mega-merge of them.
-For the automatic rebasing of that mega-merge I use `jj` (actually `jjui`'s 'M'-key to (re)set parents, and `jj edit`), because [Git is not yet there wrt. history malleability](https://lwn.net/Articles/1057561/).
-
-To check that the manual is building I use:
-```
-nix -L build -f nixos/release-small.nix nixos.manual.x86_64-linux
-firefox $(realpath result/share/doc/nixos/index.html)
-```
-You can put something alike in your `.git/hooks/pre-push`:
-```
-nix -L build --no-link -f nixos/release-small.nix nixos.manual.x86_64-linux
-```
-
-To test the service is working I use:
-```
-nix -L build -f. nixosTests.radicle
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
