@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kurve: 3.4.0 -> 3.5.0
-Date: Tue, 10 Mar 2026 21:25:53 +0000
-Message-ID: <498001.r3925537187@nixpkgs.nixlore.dev>
-In-Reply-To: <498001@nixpkgs.nixlore.dev>
-References: <498001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stripe: 14.4.0 -> 14.4.1
+Date: Tue, 10 Mar 2026 21:26:22 +0000
+Message-ID: <498004.r3925539360@nixpkgs.nixlore.dev>
+In-Reply-To: <498004@nixpkgs.nixlore.dev>
+References: <498004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498001#pullrequestreview-3925537187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498004#pullrequestreview-3925539360
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
