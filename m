@@ -1,32 +1,39 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 2.0.4 -> 2.2.2
-Date: Tue, 10 Mar 2026 23:13:23 +0000
-Message-ID: <498027.r3925974932@nixpkgs.nixlore.dev>
-In-Reply-To: <498027@nixpkgs.nixlore.dev>
-References: <498027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.requests-ratelimiter: unbreak
+Date: Tue, 10 Mar 2026 23:54:10 +0000
+Message-ID: <497999.c4035211681@nixpkgs.nixlore.dev>
+In-Reply-To: <497999@nixpkgs.nixlore.dev>
+References: <497999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498027#pullrequestreview-3925974932
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497999#issuecomment-4035211681
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 498027 --additional-package firefly-iii-data-importer.tests`
-Commit: `8e921c515c35a0de6f6a680746bad904772bce75`
+Command: `nixpkgs-review pr 497999`
+Commit: `84c66f5421cb9edd33a4a5c06052c9d9e4361828`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- firefly-iii-data-importer
-- firefly-iii-data-importer.tests
+- zerobin
+- zerobin.dist
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+  :white_check_mark: 8 packages built:
+
+- conkeyscan
+- conkeyscan.dist
+- python313Packages.clize
+- python313Packages.clize.dist
+- python314Packages.clize
+- python314Packages.clize.dist
+- sbomnix
+- sbomnix.dist
