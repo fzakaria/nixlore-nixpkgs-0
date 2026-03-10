@@ -1,114 +1,53 @@
 From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/nvidia: add branch option
-Date: Tue, 10 Mar 2026 19:01:11 +0000
-Message-ID: <498612.patch.dd7a67165843@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] doc: add release notes for nvidia module and driver changes
+Date: Tue, 10 Mar 2026 19:01:12 +0000
+Message-ID: <498612.patch.2a8264c7af54@nixpkgs.nixlore.dev>
 In-Reply-To: <498612@nixpkgs.nixlore.dev>
 References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612/commits/dd7a6716584345d27753fe8529087938f86731af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612/commits/2a8264c7af54531517e4856d65503740dbe9b4cb
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/video/nvidia.nix | 64 ++++++++++++++++++++++---
- 1 file changed, 57 insertions(+), 7 deletions(-)
+ doc/release-notes/rl-2605.section.md              | 4 ++++
+ nixos/doc/manual/release-notes/rl-2605.section.md | 8 ++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 727b7ba22c6d..dc3d6cb134f7 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -6,10 +6,12 @@
- }:
- let
-   nvidiaEnabled = lib.elem "nvidia" config.services.xserver.videoDrivers;
--  nvidia_x11 = if nvidiaEnabled || cfg.datacenter.enable then cfg.package else null;
-+  nvidia_x11 = if cfg.enabled then cfg.package else null;
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 40f605b2315d..31cf61770db6 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -278,6 +278,10 @@
  
-   cfg = config.hardware.nvidia;
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-+  inherit (config.boot.kernelPackages) nvidiaPackages;
++- `nvidia-x11` proprietary kernel modules are now provided separately as `nvidia_x11.mod`, while `nvidia_x11.open` remains the open-source kernel module package.
 +
-   useOpenModules = cfg.open == true;
++- `linuxPackages.nvidiaPackages` now follows NVIDIA's official release branches by exposing `production`, `new_feature`, and `beta`. The convenience aliases `latest` (newer of `production` and `new_feature`) and `bleeding_edge` (newer of `latest` and `beta`) are provided; note that `beta` now refers strictly to the beta branch.
++
+ - `balatro` now supports the Google Play and Xbox PC versions of the game.  Pass the `apk` or `Assets.zip` as `balatro.override { src = "…" }`.
  
-   pCfg = cfg.prime;
-@@ -27,7 +29,7 @@ in
-       enabled = lib.mkOption {
-         readOnly = true;
-         type = lib.types.bool;
--        default = nvidia_x11 != null;
-+        default = nvidiaEnabled || cfg.datacenter.enable;
-         defaultText = lib.literalMD "`true` if NVIDIA support is enabled";
-         description = "True if NVIDIA support is enabled";
-       };
-@@ -296,15 +298,63 @@ in
-         It also drastically increases the time the driver needs to clock down after load
-       '';
+ - `uptime-kuma` has been updated to v2, which requires an automated migration that can take a few hours. **A backup is highly recommended.**
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index b57dd6e1fa70..87f491cbebb1 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -331,6 +331,14 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
  
--      package = lib.mkOption {
--        default =
--          config.boot.kernelPackages.nvidiaPackages."${if cfg.datacenter.enable then "dc" else "stable"}";
-+      branch = lib.mkOption {
-+        type =
-+          (lib.types.enum (builtins.attrNames (lib.filterAttrs (_: lib.isDerivation) nvidiaPackages)))
-+          // {
-+            description = "one of the available driver branches in `pkgs/os-specific/linux/nvidia-x11/default.nix`";
-+          };
-+        default = if cfg.datacenter.enable then "dc" else "stable";
-         defaultText = lib.literalExpression ''
--          config.boot.kernelPackages.nvidiaPackages."\$\{if cfg.datacenter.enable then "dc" else "stable"}"
-+          if config.hardware.nvidia.datacenter.enable then "dc" else "stable"
-         '';
--        example = "config.boot.kernelPackages.nvidiaPackages.legacy_470";
-+        example = "bleeding_edge";
-+        description = ''
-+          The branch of the NVIDIA driver to use.
-+
-+          Note: if {option}`hardware.nvidia.package` is set, it overrides this option.
-+
-+          Commonly interesting branches for end users:
-+
-+          - production, new_feature, beta:
-+            NVIDIA's official production / new feature / beta release branches.
-+
-+          - stable:
-+            The default; the highest stable version.
-+
-+          - latest:
-+            Whichever is newer of `production` and `new_feature`.
-+
-+          - bleeding_edge:
-+            Whichever is newer of `latest` and `beta`.
-+
-+          - legacy_580:
-+            The long-lived 580 series (LTSB), for GPUs that newer driver branches
-+            no longer support (often Maxwell through Volta; roughly GeForce GTX 9xx
-+            through 10xx, plus rare Volta cards like TITAN V).
-+
-+          - vulkan_beta:
-+            The Vulkan developer beta driver, for users interested in testing new
-+            Vulkan features.
-+        '';
-+      };
-+
-+      package = lib.mkOption {
-+        type = lib.types.package;
-+        default = nvidiaPackages.${cfg.branch};
-+        defaultText = lib.literalExpression "config.boot.kernelPackages.nvidiaPackages.\${config.hardware.nvidia.branch}";
-+        example = lib.literalExpression "config.boot.kernelPackages.nvidiaPackages.legacy_470";
-         description = ''
-           The NVIDIA driver package to use.
-+
-+          Prefer using {option}`hardware.nvidia.branch` when possible.
-+
-+          If you set this option, it is recommended to pick a package from
-+          `config.boot.kernelPackages.nvidiaPackages` so the driver build matches
-+          your configured kernel.
-+
-+          For custom versions, you can use `nvidiaPackages.mkDriver`; see
-+          `pkgs/os-specific/linux/nvidia-x11/default.nix` for examples.
-         '';
-       };
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
++- [`hardware.nvidia.branch`](#opt-hardware.nvidia.branch) was added to select the NVIDIA driver branch; setting [`hardware.nvidia.package`](#opt-hardware.nvidia.package) overrides this.
++
++- The NixOS NVIDIA module wiring has been updated to match the new `nvidia-x11` output layout.
++
++- `nixos/nvidia` now uses EGL external platform ICD libraries built from source (`egl-gbm`, `egl-wayland`, `egl-wayland2`, `egl-x11`) instead of relying on vendor-provided binaries for these components.
++
++- `hardware.nvidia.moduleParams` was added to configure NVIDIA kernel module parameters declaratively. These parameters are now written to `modprobe` configuration instead of being passed through global kernel command-line parameters.
++
+ - [hardware.xpadneo](#opt-hardware.xpadneo.enable) now supports configuring kernel module parameters via a freeform [settings](#opt-hardware.xpadneo.settings) option, with convenience options for [rumble attenuation](#opt-hardware.xpadneo.rumbleAttenuation) and [controller quirks](#opt-hardware.xpadneo.quirks).
+ 
+ - Wine has been updated to the 11.0 branch. Please check the [upstream announcement](https://gitlab.winehq.org/wine/wine/-/releases/wine-11.0) for more details.
