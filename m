@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 12.23.1 -> 13.0.0
-Date: Tue, 10 Mar 2026 23:15:02 +0000
-Message-ID: <498640.r3925979084@nixpkgs.nixlore.dev>
-In-Reply-To: <498640@nixpkgs.nixlore.dev>
-References: <498640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomore403: 1.1.8 -> 1.2.0
+Date: Tue, 10 Mar 2026 23:15:28 +0000
+Message-ID: <498622.r3925980559@nixpkgs.nixlore.dev>
+In-Reply-To: <498622@nixpkgs.nixlore.dev>
+References: <498622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498640#pullrequestreview-3925979084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498622#pullrequestreview-3925980559
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
