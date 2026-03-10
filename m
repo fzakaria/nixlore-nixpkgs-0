@@ -1,40 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octavePackages.statistics: 1.8.0 -> 1.8.2
-Date: Tue, 10 Mar 2026 14:50:28 +0000
-Message-ID: <498438.c4032018618@nixpkgs.nixlore.dev>
-In-Reply-To: <498438@nixpkgs.nixlore.dev>
-References: <498438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tabbyapi: init module
+Date: Tue, 10 Mar 2026 14:50:56 +0000
+Message-ID: <498281.rc2912340818@nixpkgs.nixlore.dev>
+In-Reply-To: <498281.patch.7bb012784d73@nixpkgs.nixlore.dev>
+References: <498281@nixpkgs.nixlore.dev> <498281.patch.7bb012784d73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498438#issuecomment-4032018618
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498281#discussion_r2912340818
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/tabbyapi.nix b/nixos/modules/services/web-apps/tabbyapi.nix
+> @@ -0,0 +1,222 @@
+> [...]
+> +      description = "Whether to open the firewall for the TabbyAPI port.";
+> +    };
+> +
+> +    settings = lib.mkOption {
+> +      description = ''
+> +        Configuration for TabbyAPI. https://github.com/theroyallab/tabbyAPI/wiki/02.-Server-options
+> +      '';
+> +      default = { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498438`
-Commit: `ca16bfb7447a337850a95b6f7fddd2cbd63c14dc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- octavePackages.datatypes
-- octavePackages.financial
-- octavePackages.ncarray
-- octavePackages.statistics
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- octavePackages.datatypes
-- octavePackages.financial
-- octavePackages.ncarray
-- octavePackages.statistics
+i think that will undo all the options set in the below
+```suggestion
+```
