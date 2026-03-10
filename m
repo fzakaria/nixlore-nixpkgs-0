@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 3.4.5 -> 3.6.1
-Date: Tue, 10 Mar 2026 10:59:45 +0000
-Message-ID: <496861.c4030543444@nixpkgs.nixlore.dev>
-In-Reply-To: <496861@nixpkgs.nixlore.dev>
-References: <496861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: init at 0.29.0
+Date: Tue, 10 Mar 2026 12:30:06 +0000
+Message-ID: <496607.c4031032920@nixpkgs.nixlore.dev>
+In-Reply-To: <496607@nixpkgs.nixlore.dev>
+References: <496607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496861#issuecomment-4030543444
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496607#issuecomment-4031032920
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-496861-to-release-25.11 origin/release-25.11
-cd .worktree/backport-496861-to-release-25.11
-git switch --create backport-496861-to-release-25.11
-git cherry-pick -x 44e8baad9f365f5fb855d7a76cba1c0a5e338e81
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496607`
+Commit: `6db13150360134e6fc328edda6193a5ec5124db8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
