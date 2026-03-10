@@ -1,59 +1,48 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edid-generator: use structuredAttrs instead of passAsFile
-Date: Tue, 10 Mar 2026 16:15:35 +0000
-Message-ID: <498576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edid-generator: use structuredAttrs instead of passAsFile
+Date: Tue, 10 Mar 2026 16:15:36 +0000
+Message-ID: <498576.patch.443bd3da02e0@nixpkgs.nixlore.dev>
+In-Reply-To: <498576@nixpkgs.nixlore.dev>
+References: <498576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498576/commits/443bd3da02e08db79f557b0080e0234492058725
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what is going on here, I tried testing with:
-```
-$ nix-build --expr 'let pkgs = import ./. { }; in pkgs.edid-generator.overrideAttrs { modelines = "Modeline \"PG278Q_60\"      241.50   2560 2608 2640 2720   1440 1443 1448 1481   -hsync +vsync"; }'`
-```
-and on master no extra files are generated, but with this PR applied I get
-```
-Searching for modelines in '/dev/stdin'
--- Found modeline: Modeline "PG278Q_60" 241.50 2560 2608 2640 2720 1440 1443 1448 1481 -hsync +vsync
-```
-and I end up with a `PG278Q_60.bin` file.
-
-Does that mean it was broken before?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498576
-base-commit: e76f0ac3774347be23eb982e8dbbbcd6b241d9e9
+ pkgs/by-name/ed/edid-generator/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edid-generator/package.nix b/pkgs/by-name/ed/edid-generator/package.nix
+index 6eb7f2f594da..0f642829f034 100644
+--- a/pkgs/by-name/ed/edid-generator/package.nix
++++ b/pkgs/by-name/ed/edid-generator/package.nix
+@@ -43,7 +43,6 @@ stdenv.mkDerivation {
+     patchShebangs modeline2edid
+   '';
+ 
+-  passAsFile = [ "modelines" ];
+   clean = false;
+   modelines = "";
+ 
+@@ -51,7 +50,7 @@ stdenv.mkDerivation {
+     runHook preConfigure
+ 
+     test "$clean" != 1 || rm *x*.S
+-    ./modeline2edid - <"$modelinesPath"
++    echo "$modelines" | ./modeline2edid -
+ 
+     for file in *.S ; do
+       echo "--- generated file: $file"
+@@ -78,6 +77,8 @@ stdenv.mkDerivation {
+     install -Dm 444 *.bin -t "$out/lib/firmware/edid"
+   '';
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Hackerswork to generate an EDID blob from given Xorg Modelines";
+     homepage = "https://github.com/akatrevorjay/edid-generator";
