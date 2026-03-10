@@ -1,15 +1,15 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode.extensions.ms-dotnettools.csdevkit: VSCode Debugger not working/available
-Date: Mon, 09 Mar 2026 19:17:52 +0000
-Message-ID: <449679.c4026145549@nixpkgs.nixlore.dev>
-In-Reply-To: <449679@nixpkgs.nixlore.dev>
-References: <449679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.httpie: correctly set mainProgram
+Date: Tue, 10 Mar 2026 00:26:26 +0000
+Message-ID: <450037.c4027788004@nixpkgs.nixlore.dev>
+In-Reply-To: <450037@nixpkgs.nixlore.dev>
+References: <450037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449679#issuecomment-4026145549
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450037#issuecomment-4027788004
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone have any workarounds for this issue?
+@LunNova care to merge this?
