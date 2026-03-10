@@ -1,23 +1,29 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grocy: 4.5.0 -> 4.6.0
-Date: Tue, 10 Mar 2026 01:32:39 +0000
-Message-ID: <497612.rc2908788761@nixpkgs.nixlore.dev>
-In-Reply-To: <497612.rc2908599335@nixpkgs.nixlore.dev>
-References: <497612@nixpkgs.nixlore.dev> <497612.rc2908599335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonargparse: cleanup, skip failing tests
+Date: Tue, 10 Mar 2026 02:16:29 +0000
+Message-ID: <497970.rc2908892735@nixpkgs.nixlore.dev>
+In-Reply-To: <497970.patch.25362189134d@nixpkgs.nixlore.dev>
+References: <497970@nixpkgs.nixlore.dev> <497970.patch.25362189134d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497612#discussion_r2908788761
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497970#discussion_r2908892735
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
-> @@ -129,6 +177,8 @@ in
->        Setting('CURRENCY', '${cfg.settings.currency}');
->        Setting('CALENDAR_FIRST_DAY_OF_WEEK', '${toString cfg.settings.calendar.firstDayOfWeek}');
->        Setting('CALENDAR_SHOW_WEEK_OF_YEAR', ${boolToString cfg.settings.calendar.showWeekNumber});
-> +      Setting('ENTRY_PAGE', '${cfg.settings.entryPage}');
-> +      ${cfg.settings.extraConfig}
+> diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
+> @@ -36,18 +46,18 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> -    ];
+> +  optional-dependencies = lib.fix (self: {
+> +    all =
+> +      self.argcomplete
+> +      ++ self.fsspec
+> +      ++ self.jsonnet
+> +      ++ self.jsonschema
+> +      ++ lib.omegaconf
 
-Yeah sorry started updating earlier but had to step away, forgot to mark as WIP as I hadn't tested it yet, running final test now.
+nix-repl> python3Packages.jsonargparse.optional-dependencies
+{
+  all = «error: attribute 'omegaconf' missing»;
