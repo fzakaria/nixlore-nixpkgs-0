@@ -1,15 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghostty{,-bin}: 1.2.3 -> 1.3.0
-Date: Tue, 10 Mar 2026 18:05:23 +0000
-Message-ID: <498283.c4033421846@nixpkgs.nixlore.dev>
-In-Reply-To: <498283@nixpkgs.nixlore.dev>
-References: <498283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootdev-cli : 1.24.0 -> 1.26.0
+Date: Tue, 10 Mar 2026 18:12:24 +0000
+Message-ID: <498487.c4033460228@nixpkgs.nixlore.dev>
+In-Reply-To: <498487@nixpkgs.nixlore.dev>
+References: <498487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498283#issuecomment-4033421846
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498487#issuecomment-4033460228
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update! Can this PR be backported?
+> @langsjo why does you `nix-review` result , shows build results for all architecture whereas for me,it just shows result for x86-64 architecture ?
+
+Your ran nixpkgs-review, this is nixpkgs-review-gha. It uses github actions runners to build it on the 4 architectures, click the hyperlink `nixpkgs-review-gha` to get to the repo and how to set it up
