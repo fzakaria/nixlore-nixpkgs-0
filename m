@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] linux-firmware: 20260221 -> 20260309
-Date: Tue, 10 Mar 2026 06:58:11 +0000
-Message-ID: <498469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-firmware: 20260221 -> 20260309
+Date: Tue, 10 Mar 2026 06:58:12 +0000
+Message-ID: <498469.patch.78173555c5d1@nixpkgs.nixlore.dev>
+In-Reply-To: <498469@nixpkgs.nixlore.dev>
+References: <498469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498469/commits/78173555c5d16bee8ab97ce9ef1d257d5657b442
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498468.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f1dbfe56a89358947b097b64bba3dc83dd2006c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498469
-base-commit: ae98c98d678b65ef7df20c1a1174e351d476bc2b
+ pkgs/by-name/li/linux-firmware/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
+index da540ba5d41d..cd1a2c2d1994 100644
+--- a/pkgs/by-name/li/linux-firmware/package.nix
++++ b/pkgs/by-name/li/linux-firmware/package.nix
+@@ -23,24 +23,15 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+-  version = "20260221";
++  version = "20260309";
+ 
+   src = fetchFromGitLab {
+     owner = "kernel-firmware";
+     repo = "linux-firmware";
+     tag = version;
+-    hash = "sha256-QHoS9+WS9IjRVhTJEFF/X8+4ZKjKwpJAvf7EqsV+qEY=";
++    hash = "sha256-IG7RN7m+VwFkdGRNv2FZSLumlo0FT47PBE16o8Xahxg=";
+   };
+ 
+-  patches = [
+-    # amdnpu: Restore old NPU firmware for compatibility
+-    # https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/935
+-    (fetchpatch {
+-      url = "https://gitlab.com/kernel-firmware/linux-firmware/-/commit/58cf579b98c0c4878deeda1acb5db70e699875b5.patch";
+-      hash = "sha256-2UO9CxGM2Asb/fRAST4zRlMBSVjM+N/87NzSkSoQrQ0=";
+-    })
+-  ];
+-
+   postUnpack = ''
+     patchShebangs .
+   '';
