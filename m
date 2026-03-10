@@ -1,15 +1,27 @@
-From: "soymadip" <soymadip@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into init-autotitle
-Date: Tue, 10 Mar 2026 16:36:37 +0000
-Message-ID: <498585.patch.c4392c414a83@nixpkgs.nixlore.dev>
-In-Reply-To: <498585@nixpkgs.nixlore.dev>
-References: <498585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: 1.5.0 -> 1.5.1
+Date: Tue, 10 Mar 2026 16:40:08 +0000
+Message-ID: <498577.c4032865188@nixpkgs.nixlore.dev>
+In-Reply-To: <498577@nixpkgs.nixlore.dev>
+References: <498577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498585/commits/c4392c414a830907fedf59473f604e0e8946d843
-X-GitHub-Login: soymadip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498577#issuecomment-4032865188
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c4392c414a830907fedf59473f604e0e8946d843 is a merge and has no patch of its own.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498577`
+Commit: `2a38380d4635879a6bf2381223972655438aa4b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rapidraw
