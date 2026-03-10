@@ -1,50 +1,63 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: add mysql-config dependency
-Date: Tue, 10 Mar 2026 01:46:26 +0000
-Message-ID: <498421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: add mysql-config dependency
+Date: Tue, 10 Mar 2026 01:46:27 +0000
+Message-ID: <498421.patch.6316ae4c30ec@nixpkgs.nixlore.dev>
+In-Reply-To: <498421@nixpkgs.nixlore.dev>
+References: <498421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421/commits/6316ae4c30ec956a32ad8e5b588fbfceabb6f76f
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build of `dovecot` fails if `withMySQL` is set to `true` due to the build time tool `mysql_config` being missing. Thus, this dependency has been added.
-
-Note that the `mysql_config` script is not cross aware, thus a `fake_mysql_config` script is used that uses `pkg-config` to obtain the correct variant of libraries and headers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Required when using `withMySQL` with `strictDeps` set to true.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498421
-base-commit: 8f046a390426b1fd03ae0a86dac4ee22a49a1f88
+ pkgs/by-name/do/dovecot/generic.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/do/dovecot/generic.nix b/pkgs/by-name/do/dovecot/generic.nix
+index 7c6c2768f505..40326745401c 100644
+--- a/pkgs/by-name/do/dovecot/generic.nix
++++ b/pkgs/by-name/do/dovecot/generic.nix
+@@ -7,6 +7,7 @@
+   autoreconfHook,
+   stdenv,
+   lib,
++  buildPackages,
+   fetchzip,
+   flex,
+   bison,
+@@ -54,7 +55,20 @@
+   withLua ? false,
+   lua5_3,
+ }:
+-
++let
++  # The `nativeBuildInputs` version of `mysql_config` emits headers and libraries for
++  # the build platform, not the host platform; `pkg-config` emits the correct versions.
++  fake_mysql_config = buildPackages.writeShellScriptBin "mysql_config" ''
++    if [ "$1" == "--include" ]; then
++      "$PKG_CONFIG" --cflags mysqlclient
++    elif [ "$1" == "--libs" ]; then
++      "$PKG_CONFIG" --libs mysqlclient
++    else
++      echo "fake_mysql_config: unsupported option: $1" >&2
++      exit 1
++    fi
++  '';
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dovecot";
+   inherit version;
+@@ -66,7 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ autoreconfHook ];
++  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ autoreconfHook ]
++  ++ lib.optional (withMySQL && lib.versionOlder version "2.4") fake_mysql_config;
+ 
+   buildInputs = [
+     openssl
