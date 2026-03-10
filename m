@@ -1,23 +1,27 @@
-From: "anki-code" <anki-code@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.20.0 -> 0.22.6
-Date: Tue, 10 Mar 2026 17:17:33 +0000
-Message-ID: <497851.rc2913264984@nixpkgs.nixlore.dev>
-In-Reply-To: <497851.rc2901936154@nixpkgs.nixlore.dev>
-References: <497851@nixpkgs.nixlore.dev> <497851.rc2901936154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.21.8 -> 0.21.13
+Date: Tue, 10 Mar 2026 18:15:28 +0000
+Message-ID: <497712.rc2913597932@nixpkgs.nixlore.dev>
+In-Reply-To: <497712.rc2905403742@nixpkgs.nixlore.dev>
+References: <497712@nixpkgs.nixlore.dev> <497712.rc2905403742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497851#discussion_r2913264984
-X-GitHub-Login: anki-code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497712#discussion_r2913597932
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-> @@ -79,9 +79,13 @@ buildPythonPackage rec {
->      "test_man_completion"
->      "test_vc_get_branch"
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
+> @@ -50,16 +50,16 @@ let
+> [...]
+> +  version = "0.21.13";
 >  
-> +    # fails on python 3.13+
-> +    "test_on_command_not_found_replacement"
+>    src = fetchFromGitHub {
+>      owner = "paradedb";
+>      repo = "paradedb";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-gvQOfyFU8SVtAJTGw0EuRatfDVZRqpv7WhIqYYZYbgc=";
+> +    hash = "sha256-URV3/N3Q4Pc6FWLnfkVSs4OfE35xKAb0ew0lrrogH+4=";
 
-I'm going to fix as much as I can in https://github.com/xonsh/xonsh/pull/6132
+Yeah, my bad, I was a bit distracted with something else when I was poking at this before. All indications are that this should work now.
