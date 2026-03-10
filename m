@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.growattserver: 2.0.0 -> 2.0.1
-Date: Tue, 10 Mar 2026 08:19:58 +0000
-Message-ID: <498481.patch.64f0301b674b@nixpkgs.nixlore.dev>
-In-Reply-To: <498481@nixpkgs.nixlore.dev>
-References: <498481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.pytest-xdist: Disable test_workqueue_ordered_by_input
+Date: Tue, 10 Mar 2026 08:20:08 +0000
+Message-ID: <498425.c4029530681@nixpkgs.nixlore.dev>
+In-Reply-To: <498425@nixpkgs.nixlore.dev>
+References: <498425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498481/commits/64f0301b674b7d6ab63c57d3ee0e279194219140
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498425#issuecomment-4029530681
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/growattserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/growattserver/default.nix b/pkgs/development/python-modules/growattserver/default.nix
-index ce1dc8e38d90..1c64c0b71933 100644
---- a/pkgs/development/python-modules/growattserver/default.nix
-+++ b/pkgs/development/python-modules/growattserver/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "growattserver";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "indykoning";
-     repo = "PyPi_GrowattServer";
-     tag = finalAttrs.version;
--    hash = "sha256-HsBNxE1iHdZbyzGF1rKqiftDXKbOXy8Wf2rQ17kWz6k=";
-+    hash = "sha256-uoOT0DDNJs7acA8kW1hQ8JxYYun28mQKCATHM3jFZ+4=";
-   };
- 
-   build-system = [ setuptools ];
+> > @fsagbuya `nix build nixpkgs/release-25.11#python3Packages.pytest-xdist` builds, do we need to backport ?
+> 
+> Yes. Without the backport it fails in cross-compiling to `armv7l` machines.
+
+```
+ nix build nixpkgs/release-25.11#pkgsCross.armv7l-hf-multiplatform.python3Packages.pytest-xdist --print-out-paths
+/nix/store/7y49zsqy1g06dd64vk3xkrcqc8s1iaaw-python3.13-pytest-xdist-3.8.0-armv7l-unknown-linux-gnueabihf
+```
+
+@fsagbuya can you provide steps to reproduce ?
