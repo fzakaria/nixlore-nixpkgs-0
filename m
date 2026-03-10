@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iivusly" <iivusly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 3.1.10.0 -> 3.1.11.0
-Date: Tue, 10 Mar 2026 03:33:30 +0000
-Message-ID: <495487.merged.1773113610@nixpkgs.nixlore.dev>
-In-Reply-To: <495487@nixpkgs.nixlore.dev>
-References: <495487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2026.2 -> 2026.4
+Date: Tue, 10 Mar 2026 06:56:42 +0000
+Message-ID: <495127.c4029133773@nixpkgs.nixlore.dev>
+In-Reply-To: <495127@nixpkgs.nixlore.dev>
+References: <495127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495127#issuecomment-4029133773
+X-GitHub-Login: iivusly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 492554501bedbbdfded6d4e89896e5be6e399596.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495127`
+Commit: `9d3fe28fbd07cc4f290a75263359e1c1a04b252f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- halloy
