@@ -1,40 +1,60 @@
-From: "WeetHet" <stas.ale66@gmail.com>
+From: "lveneris" <lveneris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-run: fix url
-Date: Tue, 10 Mar 2026 15:57:50 +0000
-Message-ID: <498571.patch.bb6f1a7a4188@nixpkgs.nixlore.dev>
-In-Reply-To: <498571@nixpkgs.nixlore.dev>
-References: <498571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] helium: init at 0.20.3
+Date: Tue, 10 Mar 2026 15:58:06 +0000
+Message-ID: <498572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498571/commits/bb6f1a7a4188bf91b80bb75eac1b01325e24e57e
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572
+X-GitHub-Login: lveneris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-run/nix-run.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Picking up the torch from @AsterisMono in #450560 :)
 
-diff --git a/pkgs/by-name/ni/nix-run/nix-run.nix b/pkgs/by-name/ni/nix-run/nix-run.nix
-index efd371ef09e2..6f4e1f3c9871 100644
---- a/pkgs/by-name/ni/nix-run/nix-run.nix
-+++ b/pkgs/by-name/ni/nix-run/nix-run.nix
-@@ -16,7 +16,7 @@ mkDerivation rec {
-   pname = "nix-run";
-   version = "0.1.0.0-alpha.2";
-   src = fetchgit {
--    url = "https://tangled.org/weethet.bsky.social/nix-run";
-+    url = "https://tangled.org/did:plc:mojgntlezho4qt7uvcfkdndg/nix-run";
-     tag = version;
-     hash = "sha256-vnYD3N32H6eEPLis8eNlglXVY+guP5DDKCf2z7CLzwA=";
-   };
-@@ -34,7 +34,7 @@ mkDerivation rec {
-     unix
-   ];
-   prePatch = "hpack";
--  homepage = "https://tangled.org/@weethet.bsky.social/nix-run";
-+  homepage = "https://tangled.org/weethet.eurosky.social/nix-run";
-   license = lib.licenses.bsd3;
-   mainProgram = "nix-run";
- }
+> This PR experiments with building the Helium browser from source, leveraging the existing Nixpkgs infrastructure used for ungoogled-chromium.
+
+Extra thanks to @dumbmoron for advice on builds and the user data directory, and to @ashisgreat22 for contributing the `update.mjs` modifications and the `helium-linux` patch additions.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## Extras
+
+- [x] uses a different user data directory to chromium's (`net.imput.helium`)
+- [x] version number aligns with helium's
+- [x] update scripts modified to include helium
+
+A [binary cache](https://app.cachix.org/cache/nix-helium) is available for this PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498572
+base-commit: 43e02651c2eebe73662cb69cc2ecd65d7c1c44a5
