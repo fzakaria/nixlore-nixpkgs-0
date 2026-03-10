@@ -1,41 +1,29 @@
-From: "Benjamin Doron" <benjamin.doron@9elements.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgs: linuxPackages.vmware: workstation-17.6.3-20250728 -> workstation-25h2-20251015
-Date: Tue, 10 Mar 2026 14:03:04 +0000
-Message-ID: <498548.patch.a51afcf7af64@nixpkgs.nixlore.dev>
-In-Reply-To: <498548@nixpkgs.nixlore.dev>
-References: <498548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] holo-daemon: 0.8.0 -> 0.9.0; init modular service
+Date: Tue, 10 Mar 2026 14:05:11 +0000
+Message-ID: <498536.rc2911990620@nixpkgs.nixlore.dev>
+In-Reply-To: <498536.patch.9b28471da837@nixpkgs.nixlore.dev>
+References: <498536@nixpkgs.nixlore.dev> <498536.patch.9b28471da837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498548/commits/a51afcf7af642e967977dd14e5c2f4495a398ee2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498536#discussion_r2911990620
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Benjamin Doron <benjamin.doron@9elements.com>
-(cherry picked from commit 4fce4d008099f6f6a2af12cb48269dab2f8bd653)
----
- pkgs/os-specific/linux/vmware/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/holo-daemon-modular.nix b/nixos/tests/holo-daemon-modular.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +      # holo-cli connects to the daemon at startup
+> +      # features a bash-like editing functionality for interactive use
+> +      # uses -c option to execute arguments as commands
+> +
+> +      machine.wait_for_unit("multi-user.target")
+> +
+> +      # TODO: Add systemd service to modular service
+> +      # machine.wait_for_unit("holo-daemon.service")
 
-diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
-index 95c700e7bafa..12cf51154135 100644
---- a/pkgs/os-specific/linux/vmware/default.nix
-+++ b/pkgs/os-specific/linux/vmware/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "vmware-modules";
--  version = "workstation-17.6.3-20250728-${kernel.version}";
-+  version = "workstation-25h2-20251015-${kernel.version}";
- 
-   src = fetchFromGitHub {
-     owner = "philipl";
-     repo = "vmware-host-modules";
--    rev = "6797e552638a28d1fa1e9ebd7ab5d3c628671ba0";
--    hash = "sha256-KCLxAF6UtNIdKcDoANviln2RJuz1Ld8jq5QFW9ONghs=";
-+    rev = "5c80f597017882f76e9c7ffd48a292a4b7c860fe";
-+    hash = "sha256-EFOkzwul1QCaKUBwFqH8uIsIUcvtEmxYVaE/OdoHdZI=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+You've already created one by setting `system.services.holo-daemon`.
+
+If needed you can adjust systemd-specific stuff using `systemd.service.*` where you can define the usual NixOS systemd service options.
