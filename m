@@ -1,33 +1,28 @@
-From: "Johan Thomsen" <write@ownrisk.dk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] talosctl: add johanot as maintainer
-Date: Tue, 10 Mar 2026 08:32:07 +0000
-Message-ID: <498485.patch.69c922eab9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <498485@nixpkgs.nixlore.dev>
-References: <498485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.129 -> 0.9.130
+Date: Tue, 10 Mar 2026 08:32:08 +0000
+Message-ID: <498444.c4029589274@nixpkgs.nixlore.dev>
+In-Reply-To: <498444@nixpkgs.nixlore.dev>
+References: <498444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498485/commits/69c922eab9b2d74d057b9038760c6041d5f7fe68
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498444#issuecomment-4029589274
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talosctl/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index a43f580a7bdb..94e02008cb05 100644
---- a/pkgs/by-name/ta/talosctl/package.nix
-+++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -53,6 +53,9 @@ buildGoModule (finalAttrs: {
-     mainProgram = "talosctl";
-     homepage = "https://www.talos.dev/";
-     license = lib.licenses.mpl20;
--    maintainers = with lib.maintainers; [ flokli ];
-+    maintainers = with lib.maintainers; [
-+      flokli
-+      johanot
-+    ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
