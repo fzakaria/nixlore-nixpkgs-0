@@ -1,16 +1,17 @@
-From: "devnchill" <devnchill@users.noreply.github.com>
+From: "zenitraM" <zenitraM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootdev-cli : 1.24.0 -> 1.26.0
-Date: Tue, 10 Mar 2026 09:13:13 +0000
-Message-ID: <498487.c4029812478@nixpkgs.nixlore.dev>
-In-Reply-To: <498487@nixpkgs.nixlore.dev>
-References: <498487@nixpkgs.nixlore.dev>
+Subject: Re: bitwarden-desktop: binary dumps core on desktop lock
+Date: Tue, 10 Mar 2026 09:14:40 +0000
+Message-ID: <498374.c4029820611@nixpkgs.nixlore.dev>
+In-Reply-To: <498374@nixpkgs.nixlore.dev>
+References: <498374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498487#issuecomment-4029812478
-X-GitHub-Login: devnchill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498374#issuecomment-4029820611
+X-GitHub-Login: zenitraM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to work fine on my system as well
-https://github.com/user-attachments/assets/a0c9ebcb-14ed-4be8-be5a-532cceeb346d
+@yhekma yes, I suspect most distro's packages may be affected if they didn't bring in the `ulimit -c0` from the upstream AppImage wrapper script.
+
+Arch for example seems to be fine: https://gitlab.archlinux.org/archlinux/packaging/packages/bitwarden/-/blob/main/bitwarden.sh?ref_type=heads
