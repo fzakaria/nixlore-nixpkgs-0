@@ -1,15 +1,15 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "devnchill" <devnchill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bootdev-cli : 1.24.0 -> 1.26.0
-Date: Tue, 10 Mar 2026 18:48:33 +0000
-Message-ID: <498487.c4033681324@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 18:51:42 +0000
+Message-ID: <498487.c4033697811@nixpkgs.nixlore.dev>
 In-Reply-To: <498487@nixpkgs.nixlore.dev>
 References: <498487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498487#issuecomment-4033681324
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498487#issuecomment-4033697811
+X-GitHub-Login: devnchill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check https://github.com/Defelo/nixpkgs-review-gha
+looks like too much of work,ig i'll leave it for now
