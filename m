@@ -1,27 +1,60 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
-Date: Tue, 10 Mar 2026 03:15:26 +0000
-Message-ID: <498415.rc2909070214@nixpkgs.nixlore.dev>
-In-Reply-To: <498415.rc2909013824@nixpkgs.nixlore.dev>
-References: <498415@nixpkgs.nixlore.dev> <498415.rc2909013824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_homebank_5.9.7_=E2=86=92_5.10?=
+Date: Tue, 10 Mar 2026 03:16:00 +0000
+Message-ID: <498434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#discussion_r2909070214
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498434
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psdtags/default.nix b/pkgs/development/python-modules/psdtags/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    "psdtags"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Read and write layered TIFF ImageSourceData and ImageResources tags";
-> +    homepage = "https://pypi.org/project/psdtags/";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ ];
+### Nixpkgs version
 
-Done
+- Stable (25.11)
+
+### Package name
+
+homebank
+
+### Upstream version
+
+5.10
+
+### Nixpkgs version
+
+5.9.7
+
+### Changelog
+
+https://gethomebank.org/en/downloads.php#sourcecode
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@pSub @frlan
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/498434
