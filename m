@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] olivetin: add known vulnerabilities
-Date: Tue, 10 Mar 2026 17:55:00 +0000
-Message-ID: <498597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] olivetin: add known vulnerabilities
+Date: Tue, 10 Mar 2026 17:55:01 +0000
+Message-ID: <498597.patch.c689d1bceea6@nixpkgs.nixlore.dev>
+In-Reply-To: <498597@nixpkgs.nixlore.dev>
+References: <498597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498597/commits/c689d1bceea6dfe5189fdb856359fc66861be9d8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498593.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cb203e669def3e03d0006237ff21556e408277f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498597
-base-commit: 126ac1265bf8d2e427eb9c2aa1b81d6fe0365a14
+ pkgs/by-name/ol/olivetin/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
+index 764b66fd36fa..6adec86ce479 100644
+--- a/pkgs/by-name/ol/olivetin/package.nix
++++ b/pkgs/by-name/ol/olivetin/package.nix
+@@ -142,6 +142,16 @@ buildGoModule (
+       license = lib.licenses.agpl3Only;
+       maintainers = with lib.maintainers; [ defelo ];
+       mainProgram = "OliveTin";
++      knownVulnerabilities = [
++        "CVE-2026-27626: OS Command Injection via password argument type and webhook JSON extraction bypasses shell safety checks"
++        "CVE-2026-28342: Unauthenticated Denial of Service via Memory Exhaustion in PasswordHash API Endpoint"
++        "CVE-2026-30223: JWT Audience Validation Bypass in Local Key and HMAC Modes"
++        "CVE-2026-28789: Unauthenticated DoS via concurrent map writes in OAuth2 state handling"
++        "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
++        "CVE-2026-28790: Unauthenticated Action Termination via KillAction When Guests Must Login"
++        "CVE-2026-30233: View permission not being checked when returning dashboards"
++        "CVE-2026-30225: RestartAction always runs actions as guest"
++      ];
+     };
+   }
+ )
