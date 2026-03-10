@@ -1,19 +1,19 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: init at 0.58.3
-Date: Tue, 10 Mar 2026 22:13:27 +0000
-Message-ID: <486230.r3925691416@nixpkgs.nixlore.dev>
-In-Reply-To: <486230@nixpkgs.nixlore.dev>
-References: <486230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] xencelabs: init at 1.3.4-26
+Date: Tue, 10 Mar 2026 22:32:47 +0000
+Message-ID: <486455.c4034896737@nixpkgs.nixlore.dev>
+In-Reply-To: <486455@nixpkgs.nixlore.dev>
+References: <486455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486230#pullrequestreview-3925691416
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486455#issuecomment-4034896737
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think we should add `ripgrep` as a runtime dependency, otherwise it downloads a pre-compiled binary of ripgrep from GitHub. Also the latest version of pi-mono is now 0.57.1.
-
-I tested this PR with 0.57.1 and it seems to work, thank you for the packaging effort!
+Just tried running nixpkgs-review on the PR, and it gave me this:
+```
+error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "xorg" at /home/USER/.cache/nixpkgs-review/pr-486455/nixpkgs/pkgs/by-name/xe/xencelabs/package.nix:8, did you mean "bore", "bork" or "cog"?'
+```
+Which is strange because the xorg build input seems to work fine when i build the package locally.
