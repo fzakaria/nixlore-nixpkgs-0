@@ -1,26 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ngn-k: update package and allow usage on all architectures on linux and freebsd
-Date: Tue, 10 Mar 2026 14:11:48 +0000
-Message-ID: <498414.rc2912038831@nixpkgs.nixlore.dev>
-In-Reply-To: <498414.rc2910618614@nixpkgs.nixlore.dev>
-References: <498414@nixpkgs.nixlore.dev> <498414.rc2910618614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.radicle: Update documentation
+Date: Tue, 10 Mar 2026 14:13:47 +0000
+Message-ID: <498543.c4031698321@nixpkgs.nixlore.dev>
+In-Reply-To: <498543@nixpkgs.nixlore.dev>
+References: <498543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498414#discussion_r2912038831
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498543#issuecomment-4031698321
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
-> @@ -58,9 +58,6 @@ stdenv.mkDerivation {
->      homepage = "https://codeberg.org/ngn/k";
->      license = lib.licenses.agpl3Only;
->      maintainers = [ lib.maintainers.sternenseemann ];
-> -    platforms = [
-> -      "x86_64-linux"
-> -      "x86_64-freebsd"
-> -    ];
-> +    platforms = lib.platforms.all;
+The rationale behind adding `services.radicle.radSystemPackage` is twofold:
 
-Yeah, I'd rather do it this way. ngn has said that they will not continue maintaining it and I don't want to start maintaining any downstream patches if we can help it.
+1. it provides a natural place to document the existence of `rad-system`
+2. it makes it easily available if people want to use it in scripts (eg. right now I'm using `lib.findFirst (p: p.name == "rad-system") (throw "rad-system not found") config.environment.systemPackages` to get a hold on it).
+
+As for the name, I thought "package" would be more easily understood than "derivation": expect us nixos nerds, I guess users don't even know what the difference is (I'd bet most of them don't even know the meaning of derivation).
