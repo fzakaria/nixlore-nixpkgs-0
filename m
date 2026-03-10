@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-02-06 -> 0.99.0-unstable-2026-03-07
-Date: Tue, 10 Mar 2026 19:32:15 +0000
-Message-ID: <492361.merged.1773171135@nixpkgs.nixlore.dev>
-In-Reply-To: <492361@nixpkgs.nixlore.dev>
-References: <492361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
+Date: Tue, 10 Mar 2026 21:46:11 +0000
+Message-ID: <492341.c4034670986@nixpkgs.nixlore.dev>
+In-Reply-To: <492341@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492361
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-4034670986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f475d3b2d816d1f5678689bcec36efa23fbb74a.
+> Can you confirm it's working for you? If so, can you tell us your exact process, using one of the music-assistant test mp3s as the audio file? That seems like a fair target for an integration test...
+
+I've been using it on top of Sonos streaming with IKEA Symfonisk speakers and some random m4a and mp3 from my library, streams from Soundcloud and Jellyfin. Some songs can't be played but I also have that with upnp and I believe sometimes the Symfonisk have problems with certain codecs or files.
+
+I don't own any Apple hardware, so I can just test with 3rd party hardware.
+
+> $ nix run github:SuperSandro2000/nixpkgs/music-assistant-airplay#libraop -- -pair 192.168.1.203
+
+My speakers do not need to be paired. They can "just" play when you are in the network.
+
+---
+
+I am now looking into the build failures.
