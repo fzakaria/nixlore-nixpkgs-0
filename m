@@ -1,12 +1,12 @@
 From: "Pignated" <91336649+Pignated@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] ufbt: Make change to how license is listed
-Date: Tue, 10 Mar 2026 01:22:19 +0000
-Message-ID: <498413.patch.bad215e09e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] ufbt: change how package is described as pyproject
+Date: Tue, 10 Mar 2026 01:22:20 +0000
+Message-ID: <498413.patch.54286a49adc2@nixpkgs.nixlore.dev>
 In-Reply-To: <498413@nixpkgs.nixlore.dev>
 References: <498413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498413/commits/bad215e09e6868df3212cbeab13945a971157005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498413/commits/54286a49adc23dc747b6d199d391c442ba1c18a1
 X-GitHub-Login: Pignated
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 ---
- pkgs/by-name/uf/ufbt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/uf/ufbt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/uf/ufbt/package.nix b/pkgs/by-name/uf/ufbt/package.nix
-index b3675ebd4ee0..529d0d1b5563 100644
+index 529d0d1b5563..22962f80b9d2 100644
 --- a/pkgs/by-name/uf/ufbt/package.nix
 +++ b/pkgs/by-name/uf/ufbt/package.nix
-@@ -105,10 +105,10 @@ python3Packages.buildPythonApplication rec {
-     }"
-     "--set UFBT_HOME .ufbt_state"
-   ];
--  meta = with lib; {
-+  meta = {
-     description = "Micro Flipper Build Tool";
-     homepage = "https://github.com/flipperdevices/flipperzero-ufbt";
--    license = licenses.gpl3Only;
-+    license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ pignated ];
-     platforms = [
-       "x86_64-linux"
+@@ -56,7 +56,7 @@ in
+ python3Packages.buildPythonApplication rec {
+   pname = "ufbt";
+   version = "0.2.6";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
