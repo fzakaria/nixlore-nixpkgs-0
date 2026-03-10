@@ -1,26 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ngn-k: update package and allow usage on all architectures on linux and freebsd
-Date: Tue, 10 Mar 2026 09:59:21 +0000
-Message-ID: <498414.rc2910618614@nixpkgs.nixlore.dev>
-In-Reply-To: <498414.patch.a0ccfca3e3e0@nixpkgs.nixlore.dev>
-References: <498414@nixpkgs.nixlore.dev> <498414.patch.a0ccfca3e3e0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Pour_utiliser_Discover_avec_les_applications,_veuillez_inst?= =?utf-8?q?aller_votre_module_pr=C3=A9f=C3=A9r=C3=A9_dans_la_page_de_Confi?= =?utf-8?q?guration,_en_dessous_de_Moteurs_absents.?=
+Date: Tue, 10 Mar 2026 09:59:58 +0000
+Message-ID: <498445.c4030138411@nixpkgs.nixlore.dev>
+In-Reply-To: <498445@nixpkgs.nixlore.dev>
+References: <498445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498414#discussion_r2910618614
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498445#issuecomment-4030138411
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
-> @@ -58,9 +58,6 @@ stdenv.mkDerivation {
->      homepage = "https://codeberg.org/ngn/k";
->      license = lib.licenses.agpl3Only;
->      maintainers = [ lib.maintainers.sternenseemann ];
-> -    platforms = [
-> -      "x86_64-linux"
-> -      "x86_64-freebsd"
-> -    ];
-> +    platforms = lib.platforms.all;
-
-What did you test? It is not a given that ngn-k works everywhere. It definitely doesn't work on darwin at the moment per its issue tracker.
+Hi,
+Please only open issues in English.
+Could you please also provide details on what the issue you face is, what you try to do, the nixpkgs versions ...
+Please ping the Discover of Plasma team if the problem is Discover-related.
+Does this message come directly from Discover (as it looks like poorly translated English)?
