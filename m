@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: patch cli stub
-Date: Tue, 10 Mar 2026 11:12:09 +0000
-Message-ID: <486253.c4030611879@nixpkgs.nixlore.dev>
-In-Reply-To: <486253@nixpkgs.nixlore.dev>
-References: <486253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex: 0.92.0 -> 0.111.0
+Date: Tue, 10 Mar 2026 13:22:09 +0000
+Message-ID: <486323.c4031349929@nixpkgs.nixlore.dev>
+In-Reply-To: <486323@nixpkgs.nixlore.dev>
+References: <486323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486253#issuecomment-4030611879
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486323#issuecomment-4031349929
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2848
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486323`
+Commit: `3707ee77bca5f0abd78d7a90db485059c2b06e9c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
