@@ -1,28 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kahip: 3.22 -> 3.23
-Date: Tue, 10 Mar 2026 15:59:36 +0000
-Message-ID: <498345.c4032598590@nixpkgs.nixlore.dev>
-In-Reply-To: <498345@nixpkgs.nixlore.dev>
-References: <498345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchItchIo: fix SSL error and improve missing envvar message
+Date: Tue, 10 Mar 2026 16:02:34 +0000
+Message-ID: <498540.rc2912824987@nixpkgs.nixlore.dev>
+In-Reply-To: <498540.rc2912790544@nixpkgs.nixlore.dev>
+References: <498540@nixpkgs.nixlore.dev> <498540.rc2912790544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498345#issuecomment-4032598590
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498540#discussion_r2912824987
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qbisi wants to merge this PR.
+> diff --git a/pkgs/build-support/fetchitchio/default.nix b/pkgs/build-support/fetchitchio/default.nix
+> @@ -102,6 +107,8 @@ lib.extendMkDerivation {
+>            ]
+>            ++ impureEnvVars;
+>  
+> +        "${apiKeyVar}" = builtins.getEnv apiKeyVar;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: qbisi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: qbisi is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+You're right. Removing this line
