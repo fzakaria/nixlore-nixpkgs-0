@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "devnchill" <devnchill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghostty{,-bin}: 1.2.3 -> 1.3.0
-Date: Tue, 10 Mar 2026 18:42:41 +0000
-Message-ID: <498283.c4033648806@nixpkgs.nixlore.dev>
-In-Reply-To: <498283@nixpkgs.nixlore.dev>
-References: <498283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootdev-cli : 1.24.0 -> 1.26.0
+Date: Tue, 10 Mar 2026 18:45:33 +0000
+Message-ID: <498487.c4033664225@nixpkgs.nixlore.dev>
+In-Reply-To: <498487@nixpkgs.nixlore.dev>
+References: <498487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498283#issuecomment-4033648806
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498487#issuecomment-4033664225
+X-GitHub-Login: devnchill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> > @langsjo why does you `nix-review` result , shows build results for all architecture whereas for me,it just shows result for x86-64 architecture ?
+> 
+> Your ran nixpkgs-review, this is nixpkgs-review-gha. It uses github actions runners to build it on the 4 architectures, click the hyperlink `nixpkgs-review-gha` to get to the repo and how to set it up
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-498283-to-release-25.11 origin/release-25.11
-cd .worktree/backport-498283-to-release-25.11
-git switch --create backport-498283-to-release-25.11
-git cherry-pick -x 785be061de10103ceaec08c51a8af7dd36a6f680 313696000a9166b53a81b936449a1136969be6a6 85c85d3c50308c91aac766d7ba897d07d95c533d
-```
+looks like i don't have `nixpkgs-review-gha` in nix-shell. do i have to install it separately ?
