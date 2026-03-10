@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-11-19 -> 2.0.0
-Date: Tue, 10 Mar 2026 02:39:30 +0000
-Message-ID: <497898.c4028209884@nixpkgs.nixlore.dev>
-In-Reply-To: <497898@nixpkgs.nixlore.dev>
-References: <497898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11docker: 7.6.0-unstable-2024-04-04 -> 7.8.0
+Date: Tue, 10 Mar 2026 05:18:01 +0000
+Message-ID: <497617.rc2909402416@nixpkgs.nixlore.dev>
+In-Reply-To: <497617.rc2908214769@nixpkgs.nixlore.dev>
+References: <497617@nixpkgs.nixlore.dev> <497617.rc2908214769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497898#issuecomment-4028209884
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497617#discussion_r2909402416
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the Aarch64 build succeeds, as well.
+> diff --git a/pkgs/by-name/x1/x11docker/package.nix b/pkgs/by-name/x1/x11docker/package.nix
+> @@ -25,14 +25,14 @@
+> [...]
+> -  version = "7.6.0-unstable-2024-04-04";
+> +  version = "7.8.0";
+>    src = fetchFromGitHub {
+>      owner = "mviereck";
+>      repo = "x11docker";
+> -    rev = "cb29a996597839239e482409b895353b1097ce3b";
+> -    sha256 = "sha256-NYMr2XZ4m6uvuIGO+nzX2ksxtVLJL4zy/JebxeAvqD4=";
+> +    rev = "v${finalAttrs.version}";
+
+thanks, updated
