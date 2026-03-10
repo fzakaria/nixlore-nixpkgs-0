@@ -1,48 +1,59 @@
-From: "Inarizxc" <Inarizxc@users.noreply.github.com>
+From: "Inarizxc" <veprevmaksim08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rawst: init at 0.8.1
-Date: Tue, 10 Mar 2026 15:58:28 +0000
-Message-ID: <498573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rawst: init at 0.8.1
+Date: Tue, 10 Mar 2026 15:58:29 +0000
+Message-ID: <498573.patch.dee9dea59ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <498573@nixpkgs.nixlore.dev>
+References: <498573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498573/commits/dee9dea59ae5188823f3d2aef8f22021b5a6c32a
 X-GitHub-Login: Inarizxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Rawst](https://github.com/Jupiee/rawst) is cli downloader, written in rust
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498573
-base-commit: 4d3b60c1c2596c5152cf5ebec2c5621e4669389b
+ pkgs/by-name/ra/rawst/package.nix | 34 +++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rawst/package.nix
+
+diff --git a/pkgs/by-name/ra/rawst/package.nix b/pkgs/by-name/ra/rawst/package.nix
+new file mode 100644
+index 000000000000..423ede12b02a
+--- /dev/null
++++ b/pkgs/by-name/ra/rawst/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "rawst";
++  version = "0.8.1";
++
++  src = fetchFromGitHub {
++    owner = "Jupiee";
++    repo = "rawst";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-+uhE80XoZyMBV+nmlP+C5DfoB+z4tyK69XGsuALxROs=";
++  };
++
++  cargoHash = "sha256-wS1dR6r3/4sg4DCMR8QZjbHgiSEhuu/v4MqJ6LxEKtY=";
++  env.RUSTC_BOOTSTRAP = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cli downloader, written in rust";
++    homepage = "https://github.com/Jupiee/rawst";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ Inarizxc ];
++    platforms = lib.platforms.linux;
++    mainProgram = "rawst";
++  };
++})
