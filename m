@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shfmt: 3.12.0 -> 3.13.0
-Date: Tue, 10 Mar 2026 13:27:14 +0000
-Message-ID: <498222.merged.1773149234@nixpkgs.nixlore.dev>
-In-Reply-To: <498222@nixpkgs.nixlore.dev>
-References: <498222@nixpkgs.nixlore.dev>
+Subject: Re: No driver found for AMD GPU after recent drop of amdvlk
+Date: Tue, 10 Mar 2026 13:47:06 +0000
+Message-ID: <498169.c4031505993@nixpkgs.nixlore.dev>
+In-Reply-To: <498169@nixpkgs.nixlore.dev>
+References: <498169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498169#issuecomment-4031505993
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 169f6c987b70e7b308ed4e4c560d054fe5692190.
+This worked for me: https://discourse.nixos.org/t/opengl-breaks-after-25-05-update/65391/31
+
+I had to `sudo chown root:root /` and then ran `sudo systemd-tmpfiles --create --boot`
