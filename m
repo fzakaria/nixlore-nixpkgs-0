@@ -1,8 +1,8 @@
 From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rapidraw: 1.5.0 -> 1.5.1
-Date: Tue, 10 Mar 2026 16:40:15 +0000
-Message-ID: <498577.closed.1773160815@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 16:40:18 +0000
+Message-ID: <498577.reopened.1773160818@nixpkgs.nixlore.dev>
 In-Reply-To: <498577@nixpkgs.nixlore.dev>
 References: <498577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
