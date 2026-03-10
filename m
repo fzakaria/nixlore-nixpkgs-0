@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "numbleroot" <numbleroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tabbyapi: init module
-Date: Tue, 10 Mar 2026 15:31:37 +0000
-Message-ID: <498281.r3923364776@nixpkgs.nixlore.dev>
-In-Reply-To: <498281@nixpkgs.nixlore.dev>
-References: <498281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrra: 0.9.3 -> 0.9.4
+Date: Tue, 10 Mar 2026 15:35:27 +0000
+Message-ID: <498501.c4032367804@nixpkgs.nixlore.dev>
+In-Reply-To: <498501@nixpkgs.nixlore.dev>
+References: <498501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498281#pullrequestreview-3923364776
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498501#issuecomment-4032367804
+X-GitHub-Login: numbleroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+@Scrumplex Hi! Given you've worked with us on getting `pyrra` into `nixpkgs`, would you mind approving this package update I've prepared? I'm not allowed to merge this, but I think you are. Thanks in advance.
