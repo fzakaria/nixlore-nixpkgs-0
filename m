@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bcachefs-6.19-rc1-1.33.2
-Date: Tue, 10 Mar 2026 05:08:52 +0000
-Message-ID: <473443.closed.1773119332@nixpkgs.nixlore.dev>
-In-Reply-To: <473443@nixpkgs.nixlore.dev>
-References: <473443@nixpkgs.nixlore.dev>
+Subject: Re: pkcs11-provider: Fails to build on aarch64-darwin
+Date: Tue, 10 Mar 2026 07:36:48 +0000
+Message-ID: <473552.closed.1773128208@nixpkgs.nixlore.dev>
+In-Reply-To: <473552@nixpkgs.nixlore.dev>
+References: <473552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473443
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473552
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
