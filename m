@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "LouisJalouzot" <LouisJalouzot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apl387: init at 0-unstable-2025-12-13
-Date: Sat, 07 Mar 2026 21:12:20 +0000
-Message-ID: <475296.merged.1772917940@nixpkgs.nixlore.dev>
-In-Reply-To: <475296@nixpkgs.nixlore.dev>
-References: <475296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foldersync-desktop: init at 2.8.5
+Date: Tue, 10 Mar 2026 09:38:06 +0000
+Message-ID: <475273.c4029970359@nixpkgs.nixlore.dev>
+In-Reply-To: <475273@nixpkgs.nixlore.dev>
+References: <475273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475296
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475273#issuecomment-4029970359
+X-GitHub-Login: LouisJalouzot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6d099a93a3b2eed9739db8d36c5f29655973d3d.
+Rebased onto the latest `master` to resolve a conflict in the `maintainers` file and dropped an accidental merge commit. The PR history is now clean and linear again.
