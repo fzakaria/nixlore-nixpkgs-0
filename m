@@ -1,34 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] filebrowser: 2.57.1 -> 2.61.2 [CVE]
-Date: Tue, 10 Mar 2026 01:07:52 +0000
-Message-ID: <498367.c4027923282@nixpkgs.nixlore.dev>
-In-Reply-To: <498367@nixpkgs.nixlore.dev>
-References: <498367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/power-management: only create systemd units when used
+Date: Tue, 10 Mar 2026 01:08:54 +0000
+Message-ID: <498320.c4027926083@nixpkgs.nixlore.dev>
+In-Reply-To: <498320@nixpkgs.nixlore.dev>
+References: <498320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498367#issuecomment-4027923282
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498320#issuecomment-4027926083
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498367`
-Commit: `0378879faa4f62514e5a60baf0cced3677e2e158`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- filebrowser
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- filebrowser
+I'd prefer a derivation that runs `systemd-analyze verify`, unless there's some reason that won't work.
