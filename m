@@ -1,17 +1,29 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "ManUtopiK" <ManUtopiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waydroid: use waydroid-nftables by default also if kernel.version >= 6.17
-Date: Sat, 07 Mar 2026 08:14:24 +0000
-Message-ID: <466473.c4015925563@nixpkgs.nixlore.dev>
-In-Reply-To: <466473@nixpkgs.nixlore.dev>
-References: <466473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] webcamize: init at 2.0.1
+Date: Tue, 10 Mar 2026 16:17:29 +0000
+Message-ID: <466081.rc2912916519@nixpkgs.nixlore.dev>
+In-Reply-To: <466081.rc2837451680@nixpkgs.nixlore.dev>
+References: <466081@nixpkgs.nixlore.dev> <466081.rc2837451680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466473#issuecomment-4015925563
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466081#discussion_r2912916519
+X-GitHub-Login: ManUtopiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will let the iptables users advocate for their own interests.
+> diff --git a/pkgs/by-name/we/webcamize/package.nix b/pkgs/by-name/we/webcamize/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    ffmpeg
+> +    libgphoto2
+> +    kmod
+> +  ];
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
 
-Do they advocate anything?
+It's not set by default.
+`makeFlags = [ "PREFIX=$(out)" ]` is required — without it, the Makefile installs to `/usr/local/bin` and the build fails with install: `cannot create directory '/usr': Permission denied`.
+The Makefile uses PREFIX (uppercase) which is not automatically set by stdenv.
