@@ -1,48 +1,96 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calamares: 3.4.0 -> 3.4.2, make it actually work again
-Date: Tue, 10 Mar 2026 21:03:54 +0000
-Message-ID: <498643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calamares: fix wrapper/polkit shenanigans
+Date: Tue, 10 Mar 2026 21:03:55 +0000
+Message-ID: <498643.patch.2a29261c0241@nixpkgs.nixlore.dev>
+In-Reply-To: <498643@nixpkgs.nixlore.dev>
+References: <498643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498643/commits/2a29261c0241c32555b17b87ee41047a2c68f8e0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*confused screaming*
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+pkexec resolves symlinks now, which makes our job harder. Yay.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498643
-base-commit: 142b550bb7c3deaac319545def13e77b8c7b830f
+ pkgs/by-name/ca/calamares-nixos/package.nix | 33 +++++----------------
+ pkgs/by-name/ca/calamares/package.nix       |  8 ++---
+ 2 files changed, 11 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/by-name/ca/calamares-nixos/package.nix b/pkgs/by-name/ca/calamares-nixos/package.nix
+index bde11446a0e0..b09ace46e8ff 100644
+--- a/pkgs/by-name/ca/calamares-nixos/package.nix
++++ b/pkgs/by-name/ca/calamares-nixos/package.nix
+@@ -1,30 +1,11 @@
+ {
+-  lib,
+-  runCommand,
+-  makeWrapper,
+   calamares,
+   calamares-nixos-extensions,
+ }:
+-runCommand "calamares-wrapped"
+-  {
+-    inherit (calamares) pname version meta;
+-
+-    nativeBuildInputs = [ makeWrapper ];
+-  }
+-  ''
+-    mkdir -p $out/bin
+-
+-    cd ${calamares}
+-
+-    for i in *; do
+-      if [ "$i" == "bin" ]; then
+-        continue
+-      fi
+-      ln -s ${calamares}/$i $out/$i
+-    done
+-
+-    makeWrapper ${lib.getExe calamares} $out/bin/calamares \
+-      --prefix XDG_DATA_DIRS : ${calamares-nixos-extensions}/share \
+-      --prefix XDG_CONFIG_DIRS : ${calamares-nixos-extensions}/etc \
+-      --add-flag --xdg-config
+-  ''
++calamares.override {
++  extraWrapperArgs = [
++      "--prefix XDG_DATA_DIRS : ${calamares-nixos-extensions}/share"
++      "--prefix XDG_CONFIG_DIRS : ${calamares-nixos-extensions}/etc"
++      "--add-flag --xdg-config"
++  ];
++}
+diff --git a/pkgs/by-name/ca/calamares/package.nix b/pkgs/by-name/ca/calamares/package.nix
+index 18f4fc3034f0..262f05c4d4a7 100644
+--- a/pkgs/by-name/ca/calamares/package.nix
++++ b/pkgs/by-name/ca/calamares/package.nix
+@@ -23,6 +23,8 @@
+   os-prober,
+   xkeyboard_config,
+ 
++  extraWrapperArgs ? [],
++
+   # passthru.tests
+   calamares-nixos,
+ }:
+@@ -84,10 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postPatch = ''
+-    # this is called via pkexec, which does not resolve symlinks, so the policy
+-    # needs to point at the symlinked path
+     substituteInPlace io.calamares.calamares.policy \
+-      --replace-fail /usr/bin/calamares /run/current-system/sw/bin/calamares
++      --replace-fail /usr/bin/calamares $out/bin/calamares
+ 
+     substituteInPlace src/modules/locale/SetTimezoneJob.cpp src/libcalamares/locale/TimeZone.cpp \
+       --replace-fail /usr/share/zoneinfo ${tzdata}/share/zoneinfo
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+         xdg-open-nixos
+       ]
+     }"
+-  ];
++  ] ++ extraWrapperArgs;
+ 
+   passthru.tests = {
+     inherit calamares-nixos;
