@@ -1,20 +1,28 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.radicle: Update documentation
-Date: Tue, 10 Mar 2026 14:13:47 +0000
-Message-ID: <498543.c4031698321@nixpkgs.nixlore.dev>
-In-Reply-To: <498543@nixpkgs.nixlore.dev>
-References: <498543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.24.0 -> 0.25.0
+Date: Tue, 10 Mar 2026 14:14:46 +0000
+Message-ID: <498539.c4031705612@nixpkgs.nixlore.dev>
+In-Reply-To: <498539@nixpkgs.nixlore.dev>
+References: <498539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498543#issuecomment-4031698321
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498539#issuecomment-4031705612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rationale behind adding `services.radicle.radSystemPackage` is twofold:
+@konradmalik wants to merge this PR.
 
-1. it provides a natural place to document the existence of `rad-system`
-2. it makes it easily available if people want to use it in scripts (eg. right now I'm using `lib.findFirst (p: p.name == "rad-system") (throw "rad-system not found") config.environment.systemPackages` to get a hold on it).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages.
 
-As for the name, I thought "package" would be more easily understood than "derivation": expect us nixos nerds, I guess users don't even know what the difference is (I'd bet most of them don't even know the meaning of derivation).
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
