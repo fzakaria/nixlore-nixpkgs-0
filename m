@@ -1,15 +1,38 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] vmware-workstation: 17.6.4 -> 25H2u1
+Subject: [PATCH 1/1] inotify-info: 0.0.3 -> 0.0.4
 Date: Tue, 10 Mar 2026 14:37:12 +0000
-Message-ID: <498548.c4031909177@nixpkgs.nixlore.dev>
-In-Reply-To: <498548@nixpkgs.nixlore.dev>
-References: <498548@nixpkgs.nixlore.dev>
+Message-ID: <498554.patch.29306cf8be79@nixpkgs.nixlore.dev>
+In-Reply-To: <498554@nixpkgs.nixlore.dev>
+References: <498554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498548#issuecomment-4031909177
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498554/commits/29306cf8be79c5879c6f084868ed4dcf5bae7301
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+---
+ pkgs/by-name/in/inotify-info/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/in/inotify-info/package.nix b/pkgs/by-name/in/inotify-info/package.nix
+index 23808caf7354..416a3127710d 100644
+--- a/pkgs/by-name/in/inotify-info/package.nix
++++ b/pkgs/by-name/in/inotify-info/package.nix
+@@ -5,13 +5,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "inotify-info";
+-  version = "0.0.3";
++  version = "0.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mikesart";
+     repo = "inotify-info";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mxZpJMmSCgm5uV5/wknVb1PdxRIF/b2k+6rdOh4b8zA=";
++    hash = "sha256-+snfRRdlQ1ODDD74FIDFiau2WPAtAP2fGLjS61GbRcY=";
+   };
+ 
+   buildFlags = [ "INOTIFYINFO_VERSION=v${finalAttrs.version}" ];
