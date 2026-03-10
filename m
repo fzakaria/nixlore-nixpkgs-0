@@ -1,29 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pgpool: 4.6.4 -> 4.7.1
-Date: Mon, 09 Mar 2026 23:41:36 +0000
-Message-ID: <484902.rc2908520329@nixpkgs.nixlore.dev>
-In-Reply-To: <484902.rc2908373134@nixpkgs.nixlore.dev>
-References: <484902@nixpkgs.nixlore.dev> <484902.rc2908373134@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 00:00:49 +0000
+Message-ID: <484902.r3918930591@nixpkgs.nixlore.dev>
+In-Reply-To: <484902@nixpkgs.nixlore.dev>
+References: <484902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484902#discussion_r2908520329
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484902#pullrequestreview-3918930591
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pg/pgpool/package.nix b/pkgs/by-name/pg/pgpool/package.nix
-> @@ -1,58 +1,97 @@
-> [...]
->  
-> +  patches = lib.optionals (stdenv.hostPlatform.isDarwin) [
-> +    # Build checks for strlcpy being available in the system, but doesn't
-> +    # actually exclude its own copy from being built
-> +    ./darwin-strlcpy.patch
-> +    # Fix strchrnul not available on Darwin
-> +    ./darwin-strchrnul.patch
-> +  ];
+Approved.
 
-Thank you for the review!
-
-Good idea, it's better to make them unconditional to use same code for Darwin and Linux, I removed the condition on darwin here.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
