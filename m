@@ -1,38 +1,121 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Limosine" <Limosine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poutine: 1.0.7 -> 1.0.8
-Date: Tue, 10 Mar 2026 00:37:33 +0000
-Message-ID: <498401.patch.ea07a55bad4a@nixpkgs.nixlore.dev>
-In-Reply-To: <498401@nixpkgs.nixlore.dev>
-References: <498401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: fix build
+Date: Tue, 10 Mar 2026 00:40:05 +0000
+Message-ID: <498393.c4027827468@nixpkgs.nixlore.dev>
+In-Reply-To: <498393@nixpkgs.nixlore.dev>
+References: <498393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498401/commits/ea07a55bad4ae3b271dd344352283d63825c3e78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498393#issuecomment-4027827468
+X-GitHub-Login: Limosine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poutine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Pinging reviewers of last PR @piotrkwiecinski @drupol
 
-diff --git a/pkgs/by-name/po/poutine/package.nix b/pkgs/by-name/po/poutine/package.nix
-index d18ce939d2b8..bee4b7c7eb86 100644
---- a/pkgs/by-name/po/poutine/package.nix
-+++ b/pkgs/by-name/po/poutine/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "poutine";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "boostsecurityio";
-     repo = "poutine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cz6EBgCPUtuVTAEv36fNtw+8GTXD0jcCD6x9iVa9V9k=";
-+    hash = "sha256-YctbFSFSbq/LZiS5WDv7a0NYRjDU/He0OMRG6h1gaqE=";
-   };
- 
-   vendorHash = "sha256-qp3Ko+01kk9AH0oCT2Si/si+74gT5KFtPFslwih/IBE=";
+# `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498393`
+Commit: `ed297110fca475596d8d8af659cacb6d3b09a2cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 93 packages built:
+
+- adminer
+- agorakit
+- baikal
+- bookstack
+- composer-require-checker
+- davis
+- deployer
+- drupal
+- engelsystem
+- firefly-iii
+- firefly-iii-data-importer
+- flarum
+- grocy
+- invoiceplane
+- kimai
+- laravel
+- librenms
+- movim
+- n98-magerun2
+- paratest
+- part-db
+- pdepend
+- pest
+- phel
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.psalm
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.psalm
+- phpPackages.castor (php84Packages.castor)
+- phpPackages.composer (php84Packages.composer)
+- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
+- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php84Packages.grumphp)
+- phpPackages.phan (php84Packages.phan)
+- phpPackages.phing (php84Packages.phing)
+- phpPackages.phive (php84Packages.phive)
+- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
+- phpPackages.phpinsights (php84Packages.phpinsights)
+- phpPackages.phpmd (php84Packages.phpmd)
+- phpPackages.psalm (php84Packages.psalm)
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- postfixadmin
+- pretty-php
+- psysh
+- roave-backward-compatibility-check
+- robo
+- snipe-it
+- speedtest-tracker
+- vimPlugins.phpactor
