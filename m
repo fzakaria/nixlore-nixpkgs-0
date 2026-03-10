@@ -1,15 +1,19 @@
-From: "yhekma" <yhekma@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop: binary dumps core on desktop lock
-Date: Tue, 10 Mar 2026 08:58:03 +0000
-Message-ID: <498374.c4029729112@nixpkgs.nixlore.dev>
-In-Reply-To: <498374@nixpkgs.nixlore.dev>
-References: <498374@nixpkgs.nixlore.dev>
+Subject: Re: nixos/radicle: cannot interact with running radicle-node service
+Date: Tue, 10 Mar 2026 08:59:28 +0000
+Message-ID: <498293.c4029736074@nixpkgs.nixlore.dev>
+In-Reply-To: <498293@nixpkgs.nixlore.dev>
+References: <498293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498374#issuecomment-4029729112
-X-GitHub-Login: yhekma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498293#issuecomment-4029736074
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it is worth, I see this same behaviour on my Fedora 43 machine both with the rpm version as well as bitwarden-desktop from nixpkgs
+Sorry @ju1m, I just realized my last note could sound entitled (I hope it didn't).
+
+I implied you were reviewing the doc only because you closed this issue and then re-opened it (given your comment, I thought it was to remind yourself to update the doc).
+
+If you were not gonna do that, please let me know and I'll submit a PR with updated docs (that you may accept or not - again, no entitlement here 😄)
