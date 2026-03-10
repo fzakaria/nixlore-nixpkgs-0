@@ -1,27 +1,104 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.1.0 -> 15.9.1
-Date: Tue, 10 Mar 2026 22:05:13 +0000
-Message-ID: <496997.rc2914739637@nixpkgs.nixlore.dev>
-In-Reply-To: <496997.rc2914701583@nixpkgs.nixlore.dev>
-References: <496997@nixpkgs.nixlore.dev> <496997.rc2914701583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.firebase-admin: 7.1.0 -> 7.2.0; python3Packages.google-cloud-firestore: enable on Python 3.14
+Date: Tue, 10 Mar 2026 22:21:41 +0000
+Message-ID: <497010.c4034844274@nixpkgs.nixlore.dev>
+In-Reply-To: <497010@nixpkgs.nixlore.dev>
+References: <497010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496997#discussion_r2914739637
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497010#issuecomment-4034844274
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-> @@ -3,23 +3,30 @@
-> [...]
->  
-> -buildNpmPackage rec {
-> +let
-> +  # https://github.com/firebase/firebase-tools/issues/9781
-> +  buildNpmPackage' = buildNpmPackage.override {
-> +    nodejs = nodejs_22;
-> +  };
-> +in
+## `nixpkgs-review` result
 
-See https://github.com/NixOS/nixpkgs/issues/478586#issuecomment-3975014056
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497010`
+Commit: `7e22d6446146821246e101ba4e874efcb821e853`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 78 packages built:
+
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python313Packages.dvc.dist)
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- glitchtip
+- lasuite-docs
+- lasuite-docs.dist
+- lasuite-meet
+- lasuite-meet.dist
+- mediagoblin
+- mediagoblin.dist
+- paperless-ngx
+- paperless-ngx.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-batches.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.celery-singleton
+- python313Packages.celery-singleton.dist
+- python313Packages.celery.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-celery-results
+- python313Packages.django-celery-results.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-google-analytics-app
+- python313Packages.django-google-analytics-app.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.django-lasuite
+- python313Packages.django-lasuite.dist
+- python313Packages.django-raster
+- python313Packages.django-raster.dist
+- python313Packages.djmail
+- python313Packages.djmail.dist
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-hdfs.dist
+- python313Packages.dvc-task
+- python313Packages.dvc-task.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+- python313Packages.firebase-admin
+- python313Packages.firebase-admin.dist
+- python313Packages.flower
+- python313Packages.flower.dist
+- python313Packages.google-cloud-firestore
+- python313Packages.google-cloud-firestore.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.opentelemetry-instrumentation-celery.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.tenant-schemas-celery
+- python313Packages.tenant-schemas-celery.dist
+- python314Packages.firebase-admin
+- python314Packages.firebase-admin.dist
+- python314Packages.google-cloud-firestore
+- python314Packages.google-cloud-firestore.dist
+- swh
+- weblate
+- weblate.dist
+- weblate.static
