@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.bpg_proxmox: 0.97.1 -> 0.98.1
-Date: Tue, 10 Mar 2026 10:04:59 +0000
-Message-ID: <498499.patch.55543be5a7ff@nixpkgs.nixlore.dev>
-In-Reply-To: <498499@nixpkgs.nixlore.dev>
-References: <498499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] top-level/by-name-overlay: set meta.position
+Date: Tue, 10 Mar 2026 10:08:03 +0000
+Message-ID: <498346.rc2910668354@nixpkgs.nixlore.dev>
+In-Reply-To: <498346.rc2908088494@nixpkgs.nixlore.dev>
+References: <498346@nixpkgs.nixlore.dev> <498346.rc2908088494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498499/commits/55543be5a7ff717e9167c2cd001820e3554eb3c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498346#discussion_r2910668354
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
+> @@ -49,6 +49,16 @@ self: super:
+> [...]
+>    # Because at that point the code in ./stage.nix can be changed to not allow definitions in `all-packages.nix` to override ones from `pkgs/by-name` anymore and throw an error if that happens instead.
+> -  _internalCallByNamePackageFile = file: self.callPackage file { };
+> +  _internalCallByNamePackageFile =
+> +    file:
+> +    (self.callPackage file { })
+> +    # Ensure that even a package that is a simple override of another package
+> +    # has a position that points to its own file.
+> +    .overrideAttrs
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7d23164cbc2b..247941db5683 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -110,13 +110,13 @@
-     "vendorHash": null
-   },
-   "bpg_proxmox": {
--    "hash": "sha256-pmYBfYmSI0NcClzG25GT+Z5cRQHGgnSsoj7cpAV31Uw=",
-+    "hash": "sha256-1+Wix9BtKXgl4ZRlpdxgn+N+jhlHKKazBg04YN0PBJU=",
-     "homepage": "https://registry.terraform.io/providers/bpg/proxmox",
-     "owner": "bpg",
-     "repo": "terraform-provider-proxmox",
--    "rev": "v0.97.1",
-+    "rev": "v0.98.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-jmjGvBjqetIZpOUk9mymLhmxtMSMRBQHlUnZ2U6vDpg="
-+    "vendorHash": "sha256-bVBfkSGsoffu7auvMuhBLlVXMSR23sWu9P93zmFiASM="
-   },
-   "brightbox_brightbox": {
-     "hash": "sha256-pwFbCP+qDL/4IUfbPRCkddkbsEEeAu7Wp12/mDL0ABA=",
+There was some room for improvement in `overrideAttrs`. Looking at the latest [performance comparison](https://github.com/NixOS/nixpkgs/actions/runs/22893769387?pr=498346), I think we should be all right.
