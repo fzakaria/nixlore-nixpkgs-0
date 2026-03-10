@@ -1,31 +1,48 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ngn-k: re-enable tests
-Date: Tue, 10 Mar 2026 01:30:07 +0000
-Message-ID: <498414.patch.a0ccfca3e3e0@nixpkgs.nixlore.dev>
-In-Reply-To: <498414@nixpkgs.nixlore.dev>
-References: <498414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] shinestacker: init at 1.16.2
+Date: Tue, 10 Mar 2026 01:33:28 +0000
+Message-ID: <498415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498414/commits/a0ccfca3e3e06d83a9a60cf270a4b0cd0cc29ff4
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were accidentally disabled in abf4d32d74782fe0cacaf3003d0f2b7357dc21a0.
----
- pkgs/by-name/ng/ngn-k/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Package shinestacker
 
-diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
-index b6e52bcafff1..92ab2e867624 100644
---- a/pkgs/by-name/ng/ngn-k/package.nix
-+++ b/pkgs/by-name/ng/ngn-k/package.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation {
-     "libk.so"
-   ];
-   checkTarget = "t";
-+  doCheck = true;
- 
-   outputs = [
-     "out"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498415
+base-commit: 90fa521eab785af1d415160f7e241d3dca60ef1d
