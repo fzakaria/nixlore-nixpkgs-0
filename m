@@ -1,67 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.serialx: 0.7.0 -> 0.8.0
-Date: Tue, 10 Mar 2026 05:20:23 +0000
-Message-ID: <498456.c4028766373@nixpkgs.nixlore.dev>
-In-Reply-To: <498456@nixpkgs.nixlore.dev>
-References: <498456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jemalloc: default to 64KB page size on ppc64 and add overridable `pageSizeKiB`
+Date: Tue, 10 Mar 2026 05:27:02 +0000
+Message-ID: <498442.c4028787977@nixpkgs.nixlore.dev>
+In-Reply-To: <498442@nixpkgs.nixlore.dev>
+References: <498442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498456#issuecomment-4028766373
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498442#issuecomment-4028787977
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+FWIW: Debian defaults to 4K page size:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer)> lsb_release -d
+Description:	Debian GNU/Linux forky/sid
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer)> getconf PAGESIZE
+4096
+```
 
-Command: `nixpkgs-review pr 498456`
-Commit: `ff68c1321e6d0fbc24e586c29a3354b5eb035ab7`
+…and so does Adelié:
 
----
-### `x86_64-linux`
+https://git.adelielinux.org/adelie/packages/-/blob/8fa4afa76d2c5a639c1a1e95180a22ea7742b41c/system/easy-kernel/config-ppc64#L544
 
-  :x: 1 package failed to build:
+…and we do too:
 
-- tests.home-assistant-component-tests.otbr
+https://github.com/NixOS/nixpkgs/blob/f3a45b4564c37b5b753139c65540d70de312b3bc/pkgs/os-specific/linux/kernel/common-config.nix#L1578-L1581
 
-  :white_check_mark: 11 packages built:
-
-- python313Packages.serialx
-- python313Packages.serialx.dist
-- python314Packages.serialx
-- python314Packages.serialx.dist
-- tests.home-assistant-component-tests.hassio
-- tests.home-assistant-component-tests.homeassistant_connect_zbt2
-- tests.home-assistant-component-tests.homeassistant_green
-- tests.home-assistant-component-tests.homeassistant_hardware
-- tests.home-assistant-component-tests.homeassistant_sky_connect
-- tests.home-assistant-component-tests.homeassistant_yellow
-- tests.home-assistant-component-tests.zha
+What system are you testing this on?
 
 ---
 
-Error logs: `x86_64-linux`
+Higher `with-lg-page` seems to work on systems with lower `PAGESIZE`, but might result in worse performance. I'm not sure if there's a way a nice way of auto-determining the target linux config's page size in our situation. Could maybe introduce a dependency on `linux.configfile` and grep it for some page size setting, but that might not be a *great* idea I think…
 
-tests.home-assistant-component-tests.otbr
-<pre>    return Task(coro, loop=loop, name=name, eager_start=True)
-Traceback (most recent call last):
-  File &quot;/build/source/homeassistant/helpers/integration_platform.py&quot;, line 122, in _async_process_integration_platforms_for_component
-    await asyncio.gather(*futures)
-  File &quot;/build/source/homeassistant/util/logging.py&quot;, line 179, in _async_wrapper
-    log_exception(format_err, *args)
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/homeassistant/util/logging.py&quot;, line 177, in _async_wrapper
-    await async_func(*args)
-  File &quot;/build/source/homeassistant/components/homeassistant_hardware/silabs_multiprotocol_addon.py&quot;, line 160, in _register_multipan_platform
-    channel = await platform.async_get_channel(hass)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/homeassistant/components/otbr/silabs_multiprotocol.py&quot;, line 53, in async_get_otbr_data_wrapper
-    data = config_entry.runtime_data
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: &#x27;ConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
-=========================== short test summary info ============================
-ERROR tests/components/otbr/test_config_flow.py::test_hassio_discovery_flow_router_not_setup - AttributeError: &#x27;ConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
-ERROR tests/components/otbr/test_config_flow.py::test_hassio_discovery_flow_router_not_setup_has_preferred - AttributeError: &#x27;ConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
-======================== 100 passed, 2 errors in 6.99s =========================</pre>
+Raising the setting to 16 prolly makes sense for better compatibility. Maybe some kind of input to the derivation that allows manual control over the page size would be nice though, so this default could be overridden by users that want to check abit more conveniently what kind of impact this has?
