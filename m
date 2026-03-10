@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkcs11-provider: 1.1 -> 1.2.0; kryoptic: 1.4.0 -> 1.5.0
-Date: Tue, 10 Mar 2026 07:42:36 +0000
-Message-ID: <498152.c4029343653@nixpkgs.nixlore.dev>
-In-Reply-To: <498152@nixpkgs.nixlore.dev>
-References: <498152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.stdpp: init at 1.13.0
+Date: Tue, 10 Mar 2026 07:53:26 +0000
+Message-ID: <498212.rc2909978151@nixpkgs.nixlore.dev>
+In-Reply-To: <498212.patch.18f99b11614c@nixpkgs.nixlore.dev>
+References: <498212@nixpkgs.nixlore.dev> <498212.patch.18f99b11614c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498152#issuecomment-4029343653
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498212#discussion_r2909978151
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/coq-modules/iris/default.nix b/pkgs/development/coq-modules/iris/default.nix
+> @@ -6,50 +6,60 @@
+> [...]
+> +    };
+>    };
+> -}
+> +in
+> +# this is just a wrapper for rocqPackages.iris for Rocq >= 9.0
+> +if coq.rocqPackages ? iris then
+> +  coq.rocqPackages.iris.override {
+> +    inherit version;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-498152-to-release-25.11 origin/release-25.11
-cd .worktree/backport-498152-to-release-25.11
-git switch --create backport-498152-to-release-25.11
-git cherry-pick -x fe92e82ede4b4ba2e90a253e2009b35b13eb0542 ce4ff91c9119b1296461bf5a0076f42963029469
+```suggestion
+    inherit version stdpp;
 ```
