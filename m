@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils-unwrapped: 2.44 -> 2.46
-Date: Mon, 09 Mar 2026 22:04:14 +0000
-Message-ID: <488426.c4027198121@nixpkgs.nixlore.dev>
-In-Reply-To: <488426@nixpkgs.nixlore.dev>
-References: <488426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-android-debloater: add missing dbus dependency
+Date: Tue, 10 Mar 2026 05:26:04 +0000
+Message-ID: <488224.c4028785191@nixpkgs.nixlore.dev>
+In-Reply-To: <488224@nixpkgs.nixlore.dev>
+References: <488224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488426#issuecomment-4027198121
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488224#issuecomment-4028785191
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been testing this PR for two days on different platforms; I suppose I still need a little more time...
+cc @Aleksanaa
