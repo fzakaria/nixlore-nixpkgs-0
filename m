@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mos: 3.5.0 -> 4.0.2
-Date: Tue, 10 Mar 2026 02:04:10 +0000
-Message-ID: <494915.r3919242265@nixpkgs.nixlore.dev>
-In-Reply-To: <494915@nixpkgs.nixlore.dev>
-References: <494915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
+Date: Tue, 10 Mar 2026 05:35:11 +0000
+Message-ID: <494785.rc2909451807@nixpkgs.nixlore.dev>
+In-Reply-To: <494785.rc2904373210@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev> <494785.rc2904373210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494915#pullrequestreview-3919242265
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2909451807
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
+> @@ -2,48 +2,52 @@
+> [...]
+>    ];
+>  
+>    buildPhase = ''
+>      runHook preBuild
+> -    pnpm build
+> +    # First build route metadata using directoryImport (avoids executing
+> +    # module-level code that would trigger network requests)
+> +    BUILD_ROUTES_MODE=1 pnpm run build:routes
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+added patch to align with upstream here: https://github.com/DIYgod/RSSHub/blob/master/flake.nix
