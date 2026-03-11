@@ -1,30 +1,53 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] onnxruntime: add caniko as maintainer
-Date: Wed, 11 Mar 2026 19:35:10 +0000
-Message-ID: <499005.patch.0d0b790a3dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <499005@nixpkgs.nixlore.dev>
-References: <499005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 8.18.0 -> 8.19.0
+Date: Wed, 11 Mar 2026 19:35:15 +0000
+Message-ID: <499006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499005/commits/0d0b790a3dc04f4af226dca77fd3c8578293f91a
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499006
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onnxruntime/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://curl.se/ch/8.19.0.html
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index 67feff7a4b62..291aca1e0bc5 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -403,6 +403,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.unix;
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-+      caniko
-       puffnfresh
-       ck3d
-     ];
+Fixes CVE-2026-3805
+Fixes CVE-2026-3784
+Fixes CVE-2026-3783
+Fixes CVE-2026-1965
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499006
+base-commit: cab44238405f6d8b5c86d505891eb7e3eb48d95e
