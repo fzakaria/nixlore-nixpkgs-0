@@ -1,16 +1,50 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "remi-dupre" <remi-dupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edid-generator: use structuredAttrs instead of passAsFile
-Date: Wed, 11 Mar 2026 10:06:17 +0000
-Message-ID: <498576.c4037997948@nixpkgs.nixlore.dev>
-In-Reply-To: <498576@nixpkgs.nixlore.dev>
-References: <498576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dstask: add shell completion support
+Date: Wed, 11 Mar 2026 10:07:03 +0000
+Message-ID: <498792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498576#issuecomment-4037997948
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498792
+X-GitHub-Login: remi-dupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. doesn't look like the code actualy use the `__structuredAttrs`, it simply writes the envvar using `echo` making it a bit less efficient 
-2. I use the upstream version daily and don't have any issues with it (just checked the `/run/current-system/firmware/edid/`), I'll try to confirm after the nixpkgs update (will build for ~2h because i didn't do it for a while)
+Add shell completions for dstask.
+
+nixpkgs-review doesn't seem to integrate with shell completion scripts, but the completion works fine when I build my configuration over this merge request (fish + darwin).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498792
+base-commit: 6b044e2ae1dff14a360ab2cd42414c0ad1267df3
