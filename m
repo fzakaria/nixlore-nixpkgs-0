@@ -1,31 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgtcalc: 0-unstable-2025-10-11 -> 0.1.0
-Date: Wed, 11 Mar 2026 15:09:37 +0000
-Message-ID: <498904.patch.4481432462c9@nixpkgs.nixlore.dev>
-In-Reply-To: <498904@nixpkgs.nixlore.dev>
-References: <498904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avml: 0.15.0 -> 0.17.0
+Date: Wed, 11 Mar 2026 15:10:22 +0000
+Message-ID: <498892.r3930346156@nixpkgs.nixlore.dev>
+In-Reply-To: <498892@nixpkgs.nixlore.dev>
+References: <498892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498904/commits/4481432462c95c4a46513e93bd2daf591904e59d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498892#pullrequestreview-3930346156
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cg/cgtcalc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/cg/cgtcalc/package.nix b/pkgs/by-name/cg/cgtcalc/package.nix
-index eae6cbd7e32e..4ccf6d607a83 100644
---- a/pkgs/by-name/cg/cgtcalc/package.nix
-+++ b/pkgs/by-name/cg/cgtcalc/package.nix
-@@ -13,7 +13,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cgtcalc";
--  version = "0-unstable-2025-10-11";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattjgalloway";
+Looking good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498892`
+Commit: `cc3dc6be390e66e0b4001fea6adb3c8f55509f86`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- avml
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
