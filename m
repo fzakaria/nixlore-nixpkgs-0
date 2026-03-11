@@ -1,93 +1,73 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.connectorx: init 0.4.5
-Date: Wed, 11 Mar 2026 22:24:04 +0000
-Message-ID: <499057.patch.d3e1411430fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.django-braces: init 1.17.0
+Date: Wed, 11 Mar 2026 22:24:05 +0000
+Message-ID: <499057.patch.8c40726c09c7@nixpkgs.nixlore.dev>
 In-Reply-To: <499057@nixpkgs.nixlore.dev>
 References: <499057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499057/commits/d3e1411430fe0f2c8a1464e252728b77e88942d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499057/commits/8c40726c09c75f8ba5f05b01b56883440fef3056
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/connectorx/default.nix     | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/connectorx/default.nix
+ .../python-modules/django-braces/default.nix  | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-braces/default.nix
 
-diff --git a/pkgs/development/python-modules/connectorx/default.nix b/pkgs/development/python-modules/connectorx/default.nix
+diff --git a/pkgs/development/python-modules/django-braces/default.nix b/pkgs/development/python-modules/django-braces/default.nix
 new file mode 100644
-index 000000000000..77ebe75443e3
+index 000000000000..b972853a574a
 --- /dev/null
-+++ b/pkgs/development/python-modules/connectorx/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/django-braces/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
-+  rustPlatform,
-+  maturin,
-+  pkg-config,
-+  openssl,
-+  krb5-c,
++  setuptools,
++  django,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "connectorx";
-+  version = "0.4.5";
++  pname = "django-braces";
++  version = "1.17.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sfu-db";
-+    repo = "connector-x";
++    owner = "brack3t";
++    repo = "django-braces";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gdd+YwPmm2h11VOVe7ei38mwEEjsdCfK7uTDNeY2UVY=";
++    hash = "sha256-IWw3jBDosxkHCRqEFppNLCnrBH5qu873y38mPBTG56A=";
 +  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src sourceRoot;
-+    hash = "sha256-jYHaVvjAo9MfyWcK3KSrtlSik4K23q4U5UMoPkEKO/E=";
-+  };
-+
-+  sourceRoot = "source/connectorx-python";
-+
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+    bindgenHook
-+    pkg-config
-+    krb5-c.dev
-+  ];
 +
 +  build-system = [
-+    maturin
++    setuptools
 +  ];
 +
-+  OPENSSL_NO_VENDOR = "1";
-+  OPENSSL_DIR = openssl.out;
-+  OPENSSL_INCLUDE_DIR = "${lib.getDev openssl}/include";
-+
-+  NIX_CFLAGS_COMPILE = "-I ${lib.getDev krb5-c}/include";
-+  NIX_CFLAGS_LINK = "-L ${lib.getLib krb5-c}/lib";
++  dependencies = [
++    django
++  ];
 +
 +  meta = {
-+    homepage = "https://github.com/sfu-db/connector-x";
-+    changelog = "https://github.com/sfu-db/connector-x/releases/tag/v${finalAttrs.version}";
++    description = "Reusable, generic mixins for Django";
++    license = lib.licenses.bsd3;
++    homepage = "https://github.com/brack3t/django-braces";
 +    maintainers = with lib.maintainers; [ RossComputerGuy ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02476e5757f0..891cce0e74ab 100644
+index 891cce0e74ab..dd5588afff96 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3150,6 +3150,8 @@ self: super: with self; {
+@@ -4102,6 +4102,8 @@ self: super: with self; {
  
-   connection-pool = callPackage ../development/python-modules/connection-pool { };
+   django-bootstrap5 = callPackage ../development/python-modules/django-bootstrap5 { };
  
-+  connectorx = callPackage ../development/python-modules/connectorx { krb5-c = pkgs.krb5; };
++  django-braces = callPackage ../development/python-modules/django-braces { };
 +
-   connexion = callPackage ../development/python-modules/connexion { };
+   django-cachalot = callPackage ../development/python-modules/django-cachalot { };
  
-   connio = callPackage ../development/python-modules/connio { };
+   django-cache-memoize = callPackage ../development/python-modules/django-cache-memoize { };
