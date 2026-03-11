@@ -1,15 +1,15 @@
-From: "barracuda156" <barracuda156@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: xld 20250302: build from source
-Date: Tue, 10 Mar 2026 19:33:02 +0000
-Message-ID: <482898.c4033931750@nixpkgs.nixlore.dev>
-In-Reply-To: <482898@nixpkgs.nixlore.dev>
-References: <482898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.setuptools-rust: Revert "adjust setupHook inclusion condition"
+Date: Wed, 11 Mar 2026 01:26:05 +0000
+Message-ID: <482866.c4035540585@nixpkgs.nixlore.dev>
+In-Reply-To: <482866@nixpkgs.nixlore.dev>
+References: <482866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482898#issuecomment-4033931750
-X-GitHub-Login: barracuda156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482866#issuecomment-4035540585
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iivusly In principle there is https://github.com/viraptor/ibtool
+@lheckemann I've implemented a workaround in https://github.com/pyproject-nix/pyproject.nix/pull/420. Could you test this and see if it fixes the problem for you?
