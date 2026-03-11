@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "compguy284" <compguy284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipget: 0.12.2 -> 0.13.0
-Date: Wed, 11 Mar 2026 01:37:29 +0000
-Message-ID: <498662.merged.1773193049@nixpkgs.nixlore.dev>
-In-Reply-To: <498662@nixpkgs.nixlore.dev>
-References: <498662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efibootmgr: fix setting boot order with orphaned entries
+Date: Wed, 11 Mar 2026 01:44:59 +0000
+Message-ID: <498696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498662
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498696
+X-GitHub-Login: compguy284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 147eb7e2151ecd98324d12c9cb56c0efef4dbf83.
+## Summary
+Some firmware adds entries to BootOrder that don't have corresponding Boot#### variables. This caused a fatal error when using `efibootmgr -o` to set the boot order. This applies the upstream patch from [rhboot/efibootmgr#228](https://github.com/rhboot/efibootmgr/pull/228) to downgrade the error to a warning, so users can still manage the boot order in this case.
+
+This was needed on my system after #409409 
+
+## Test plan
+- [x] Built the package locally
+- [x] Verified `efibootmgr -o` succeeds with orphaned boot entries in the boot order
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498696
+base-commit: 147eb7e2151ecd98324d12c9cb56c0efef4dbf83
