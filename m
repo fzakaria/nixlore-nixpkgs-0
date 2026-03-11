@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rxvncc" <rxvncc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/merge: log when queuing/enabling merge
-Date: Wed, 11 Mar 2026 04:05:21 +0000
-Message-ID: <498669.c4036133283@nixpkgs.nixlore.dev>
-In-Reply-To: <498669@nixpkgs.nixlore.dev>
-References: <498669@nixpkgs.nixlore.dev>
+Subject: Re: antigravity: orphaned processes persist after application exit
+Date: Wed, 11 Mar 2026 04:07:05 +0000
+Message-ID: <498598.c4036144418@nixpkgs.nixlore.dev>
+In-Reply-To: <498598@nixpkgs.nixlore.dev>
+References: <498598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498669#issuecomment-4036133283
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498598#issuecomment-4036144418
+X-GitHub-Login: rxvncc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #498718
+In antigravity's changelog there is no mention of this issue being fixed https://antigravity.google/changelog. And, the version I'm using in stable branch is also outdated 1.11.14 was launched on Dec 4, 2025.
