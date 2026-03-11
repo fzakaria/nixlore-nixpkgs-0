@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.5.0 -> 1.5.1
-Date: Wed, 11 Mar 2026 11:30:48 +0000
-Message-ID: <498800.c4038578800@nixpkgs.nixlore.dev>
-In-Reply-To: <498800@nixpkgs.nixlore.dev>
-References: <498800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgrest: 14.5 -> 14.6
+Date: Wed, 11 Mar 2026 11:34:42 +0000
+Message-ID: <498805.merged.1773228882@nixpkgs.nixlore.dev>
+In-Reply-To: <498805@nixpkgs.nixlore.dev>
+References: <498805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498800#issuecomment-4038578800
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498805
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see this.  I'll deploy it to my own server now to check that it works and then approve.
+Merged into master as 3600abdf982cdfa1c695063de3c9e7486b7df972.
