@@ -1,15 +1,17 @@
 From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wivrn: remove defaultRuntime
-Date: Wed, 11 Mar 2026 05:22:00 +0000
-Message-ID: <498724.c4036527822@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 05:22:29 +0000
+Message-ID: <498724.r3927009398@nixpkgs.nixlore.dev>
 In-Reply-To: <498724@nixpkgs.nixlore.dev>
 References: <498724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498724#issuecomment-4036527822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498724#pullrequestreview-3927009398
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I meant to remove that a long time ago
+Approved.
+
+Reviewed-by: PassiveLemon <PassiveLemon@users.noreply.github.com>
