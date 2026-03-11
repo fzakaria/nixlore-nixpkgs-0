@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] copyparty: 1.20.11 -> 1.20.12
-Date: Wed, 11 Mar 2026 22:34:03 +0000
-Message-ID: <499032.merged.1773268443@nixpkgs.nixlore.dev>
-In-Reply-To: <499032@nixpkgs.nixlore.dev>
-References: <499032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: let c2hs use GNU17 standard with gcc 15
+Date: Wed, 11 Mar 2026 22:38:51 +0000
+Message-ID: <498799.c4042687800@nixpkgs.nixlore.dev>
+In-Reply-To: <498799@nixpkgs.nixlore.dev>
+References: <498799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499032
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498799#issuecomment-4042687800
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 63ca4f465b79edbaa9ff113ea7ff48fb49ea0db0.
+Of course on the day I implement this change, there's movement on language-c (https://github.com/visq/language-c/commit/8f8481162a4a32b2c642d654bb3f5b31acf4da4e) though it does not support `[nodiscard]` yet which we need for one of the 6 affected packages.
