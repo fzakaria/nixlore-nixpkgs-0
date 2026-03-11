@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-awscrt: 0.31.2 -> 0.31.3
-Date: Wed, 11 Mar 2026 20:50:52 +0000
-Message-ID: <498791.r3932468889@nixpkgs.nixlore.dev>
-In-Reply-To: <498791@nixpkgs.nixlore.dev>
-References: <498791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/node/import-npm-lock: use structuredAttrs instead of passAsFile
+Date: Wed, 11 Mar 2026 20:50:54 +0000
+Message-ID: <498929.rc2920933616@nixpkgs.nixlore.dev>
+In-Reply-To: <498929.patch.e00cfe671f3e@nixpkgs.nixlore.dev>
+References: <498929@nixpkgs.nixlore.dev> <498929.patch.e00cfe671f3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498791#pullrequestreview-3932468889
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498929#discussion_r2920933616
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/node/import-npm-lock/default.nix b/pkgs/build-support/node/import-npm-lock/default.nix
+> @@ -157,18 +157,15 @@ lib.fix (self: {
+> [...]
+>  
+> -        passAsFile = [
+> -          "package"
+> -          "packageLock"
+> -        ];
+> -
+>          package = toJSON packageJSON';
+>          packageLock = toJSON packageLock';
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+What about `builtins.toFile` on these?
