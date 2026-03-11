@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/trivial-builders: use structuredAttrs instead of passAsFile
-Date: Wed, 11 Mar 2026 17:29:56 +0000
-Message-ID: <498935.c4040881611@nixpkgs.nixlore.dev>
-In-Reply-To: <498935@nixpkgs.nixlore.dev>
-References: <498935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onedrive-personal-sdk: 0.1.5 -> 0.1.6
+Date: Wed, 11 Mar 2026 17:30:47 +0000
+Message-ID: <498860.merged.1773250247@nixpkgs.nixlore.dev>
+In-Reply-To: <498860@nixpkgs.nixlore.dev>
+References: <498860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935#issuecomment-4040881611
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498860
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for being noob, but is `passAsFile` not compatible with `__structuredAttrs = true`?
+Merged into master as 89a0cb8a9f6433283f910a8c2d3a23b1174401d6.
