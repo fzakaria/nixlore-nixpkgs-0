@@ -1,55 +1,28 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvz-portable{,-unwrapped}: init at 0.1.19
-Date: Wed, 11 Mar 2026 20:54:20 +0000
-Message-ID: <491173.c4042147659@nixpkgs.nixlore.dev>
-In-Reply-To: <491173@nixpkgs.nixlore.dev>
-References: <491173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland-satellite: 0.8.0 -> 0.8.1
+Date: Wed, 11 Mar 2026 23:16:15 +0000
+Message-ID: <491404.c4042832214@nixpkgs.nixlore.dev>
+In-Reply-To: <491404@nixpkgs.nixlore.dev>
+References: <491404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491173#issuecomment-4042147659
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491404#issuecomment-4042832214
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491173`
-Commit: [`a1a68a172901221dfe2e1fd85d07798c7d5f4652`](https://github.com/NixOS/nixpkgs/commit/a1a68a172901221dfe2e1fd85d07798c7d5f4652) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1a68a172901221dfe2e1fd85d07798c7d5f4652..pull/491173/head))
-Merge: [`2747c8bacbffded1b9e85cf75b511c4f023cfbbf`](https://github.com/NixOS/nixpkgs/commit/2747c8bacbffded1b9e85cf75b511c4f023cfbbf)
-
-Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/22973539982
+Command: `nixpkgs-review pr 491404`
+Commit: `edfd59b795cd752c36d2dae60870cffcd23d3fb1`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- pvz-portable
-- pvz-portable-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pvz-portable
-- pvz-portable-unwrapped
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pvz-portable
-- pvz-portable-unwrapped
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pvz-portable
-- pvz-portable-unwrapped
+- xwayland-satellite
+- xwayland-satellite.man
