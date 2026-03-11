@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins: 2.5.0 -> 2.7.0
-Date: Wed, 11 Mar 2026 22:23:12 +0000
-Message-ID: <498998.c4042623968@nixpkgs.nixlore.dev>
-In-Reply-To: <498998@nixpkgs.nixlore.dev>
-References: <498998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update cameo007
+Date: Wed, 11 Mar 2026 22:24:40 +0000
+Message-ID: <498985.r3932899452@nixpkgs.nixlore.dev>
+In-Reply-To: <498985@nixpkgs.nixlore.dev>
+References: <498985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498998#issuecomment-4042623968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498985#pullrequestreview-3932899452
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #499056
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
