@@ -1,59 +1,93 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-webui: fix self-reference of mariadb
-Date: Wed, 11 Mar 2026 16:49:33 +0000
-Message-ID: <498948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: fix self-reference of mariadb
+Date: Wed, 11 Mar 2026 16:49:34 +0000
+Message-ID: <498948.patch.e3a33cc4b07d@nixpkgs.nixlore.dev>
+In-Reply-To: <498948@nixpkgs.nixlore.dev>
+References: <498948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498948/commits/e3a33cc4b07d9a8d6e98d67b8c490a0688c31b82
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing `rec` in favor of `finalAttrs` in open-webui packaging to fix the infinite recursion of `mariadb` under `optional-dependencies`.
-
-This wasn't caught in the offending PR #498730 because:
-
-* `open-webui` does not have upstream PyTests
-* Existing integration test does not use all optional dependencies
-
-This will be prevented in the future because:
-
-* Updated integration test using overridden package with all dependencies, following the convention of other python packages having unit tests and running them with all dependencies.
-
-Sorry for the trouble caused.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498948
-base-commit: 2a0a56f21f64bdc35cc622c7a0cb613cbce8795b
+ nixos/tests/open-webui.nix             | 11 ++++++++++-
+ pkgs/by-name/op/open-webui/package.nix | 12 ++++++------
+ 2 files changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/open-webui.nix b/nixos/tests/open-webui.nix
+index 91cd52843c11..30af530c9f24 100644
+--- a/nixos/tests/open-webui.nix
++++ b/nixos/tests/open-webui.nix
+@@ -1,4 +1,9 @@
+-{ config, lib, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
+ let
+   mainPort = "8080";
+   webuiName = "NixOS Test";
+@@ -16,6 +21,10 @@ in
+         services.open-webui = {
+           enable = true;
+           host = "";
++          # Use package with all optional dependencies to ensure they are buildable
++          package = pkgs.open-webui.overridePythonAttrs (old: {
++            dependencies = old.dependencies ++ pkgs.open-webui.optional-dependencies.all;
++          });
+           environment = {
+             # Requires network connection
+             RAG_EMBEDDING_MODEL = "";
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 35d7ef7abb35..032b4bbdc126 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -69,7 +69,7 @@ let
+     '';
+   };
+ in
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   inherit pname version src;
+   pyproject = true;
+ 
+@@ -196,7 +196,7 @@ python3Packages.buildPythonApplication rec {
+     ++ pyjwt.optional-dependencies.crypto
+     ++ starsessions.optional-dependencies.redis;
+ 
+-  optional-dependencies = with python3Packages; rec {
++  optional-dependencies = with python3Packages; {
+     postgres = [
+       pgvector
+       psycopg2-binary
+@@ -212,7 +212,6 @@ python3Packages.buildPythonApplication rec {
+       elasticsearch
+       firecrawl-py
+       gcp-storage-emulator
+-      mariadb
+       moto
+       oracledb
+       pinecone-client
+@@ -222,8 +221,9 @@ python3Packages.buildPythonApplication rec {
+       qdrant-client
+       weaviate-client
+     ]
+-    ++ moto.optional-dependencies.s3
+-    ++ postgres;
++    ++ finalAttrs.passthru.optional-dependencies.mariadb
++    ++ finalAttrs.passthru.optional-dependencies.postgres
++    ++ moto.optional-dependencies.s3;
+   };
+ 
+   pythonImportsCheck = [ "open_webui" ];
+@@ -265,4 +265,4 @@ python3Packages.buildPythonApplication rec {
+       codgician
+     ];
+   };
+-}
++})
