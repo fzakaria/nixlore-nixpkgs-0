@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages: allow local networking when using iserv-proxy
-Date: Wed, 11 Mar 2026 11:17:36 +0000
-Message-ID: <497113.rc2917683280@nixpkgs.nixlore.dev>
-In-Reply-To: <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
-References: <497113@nixpkgs.nixlore.dev> <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 11:29:29 +0000
+Message-ID: <497113.rc2917758416@nixpkgs.nixlore.dev>
+In-Reply-To: <497113.rc2917683280@nixpkgs.nixlore.dev>
+References: <497113@nixpkgs.nixlore.dev> <497113.rc2917683280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113#discussion_r2917683280
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113#discussion_r2917758416
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,10 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +      __darwinAllowLocalNetworking = true; # iserv-proxy needs local network access
 > +    }
 
-I think the comment should go to where the condition is formulated actually (where the args are).
-
-```suggestion
-    // optionalAttrs (__darwinAllowLocalNetworking || args ? __darwinLocalNetworking) {
-      inherit __darwinAllowLocalNetworking;
-    }
-```
+`__darwinAllowLocalNetworking || args ? __darwinLocalNetworking`
+Huh? Won't this be `true` when `args.__darwinLocalNetworking == false` ?
