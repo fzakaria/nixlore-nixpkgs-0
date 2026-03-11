@@ -1,15 +1,15 @@
-From: "fcostaoliveira" <fcostaoliveira@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtier-benchmark: 2.2.1 -> 2.2.2
-Date: Wed, 11 Mar 2026 16:00:39 +0000
-Message-ID: <494531.c4040285467@nixpkgs.nixlore.dev>
-In-Reply-To: <494531@nixpkgs.nixlore.dev>
-References: <494531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawk: 5.3.2 -> 5.4.0
+Date: Wed, 11 Mar 2026 16:34:08 +0000
+Message-ID: <494392.closed.1773246848@nixpkgs.nixlore.dev>
+In-Reply-To: <494392@nixpkgs.nixlore.dev>
+References: <494392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494531#issuecomment-4040285467
-X-GitHub-Login: fcostaoliveira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494392
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi there, i'm one of the memtier maintainers. wanted to double check if there's anything missing for this to be updated/merged?
+Closed without merging.
