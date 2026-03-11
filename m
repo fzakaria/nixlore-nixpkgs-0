@@ -1,24 +1,15 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.torchcodec: inherit cudaSupport from torch
-Date: Wed, 11 Mar 2026 06:24:33 +0000
-Message-ID: <498205.c4036814725@nixpkgs.nixlore.dev>
-In-Reply-To: <498205@nixpkgs.nixlore.dev>
-References: <498205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.stdpp: init at 1.13.0
+Date: Wed, 11 Mar 2026 07:14:07 +0000
+Message-ID: <498212.c4037008156@nixpkgs.nixlore.dev>
+In-Reply-To: <498212@nixpkgs.nixlore.dev>
+References: <498212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498205#issuecomment-4036814725
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498212#issuecomment-4037008156
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The motivation is standardization. Currently torch downstream packages are split between `config.cudaSupport` and `torch.cudaSupport`:
-
-**`torch.cudaSupport`**: `torchaudio`, `vllm`, `whisperx`, `bitsandbytes`
-**`config.cudaSupport`**: `torchcodec`, `pytorch3d`, `causal-conv1d`, `mamba-ssm`, `pytorch-metric-learning`
-
-Both groups depend on `torch`; having CUDA without torch CUDA is never useful. `pytorch3d` even adds `assert cudaSupport -> torch.cudaSupport` to enforce this.
-
-I don't share the aesthetic objection to `torch.cudaSupport`, to me it's the natural default for any package whose CUDA support is meaningless without torch's.
-
-Happy to either expand this PR to cover all 5 `config.cudaSupport` holdouts, or shift to creating a PR to standardize on `config.cudaSupport` instead.
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/433
