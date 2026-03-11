@@ -1,46 +1,41 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] moonlight: 2026.3.0 -> 2026.3.1; moonlight: add isabelroses as maintainer
-Date: Wed, 11 Mar 2026 17:08:22 +0000
-Message-ID: <498958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] moonlight: 2026.3.0 -> 2026.3.1
+Date: Wed, 11 Mar 2026 17:08:23 +0000
+Message-ID: <498958.patch.02c315e7641f@nixpkgs.nixlore.dev>
+In-Reply-To: <498958@nixpkgs.nixlore.dev>
+References: <498958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498958/commits/02c315e7641fedb3c6789aecb1b3a7e08da82561
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/moonlight-mod/moonlight/compare/v2026.3.0...v2026.3.1
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://raw.githubusercontent.com/moonlight-mod/moonlight/refs/tags/v2026.3.1/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498958
-base-commit: 2a0a56f21f64bdc35cc622c7a0cb613cbce8795b
+ pkgs/by-name/mo/moonlight/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
+index 11cf3e28b49f..623101663027 100644
+--- a/pkgs/by-name/mo/moonlight/package.nix
++++ b/pkgs/by-name/mo/moonlight/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "moonlight";
+-  version = "2026.3.0";
++  version = "2026.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "moonlight-mod";
+     repo = "moonlight";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Tuv0IFhvZzvmf29EWNtrb5Y6YOCn+lIBzXpt7lfLVS8=";
++    hash = "sha256-v4GAFP5cN9UXzqG+JVGlqnTQBKyXB2/cUXiOvleuFDE=";
+   };
+ 
+   nativeBuildInputs = [
