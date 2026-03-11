@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: allow local networking when using iserv-proxy
-Date: Wed, 11 Mar 2026 13:41:44 +0000
-Message-ID: <497113.merged.1773236504@nixpkgs.nixlore.dev>
-In-Reply-To: <497113@nixpkgs.nixlore.dev>
-References: <497113@nixpkgs.nixlore.dev>
+Subject: Re: alpaca: fails to retrieve added models
+Date: Wed, 11 Mar 2026 13:58:28 +0000
+Message-ID: <497146.c4039412948@nixpkgs.nixlore.dev>
+In-Reply-To: <497146@nixpkgs.nixlore.dev>
+References: <497146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497146#issuecomment-4039412948
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 348337960c42a3aa16ea8847e3bc4ede912e784d.
+Which instance are you currently using? (in the 3 dots menu -> "Manage Instances")
