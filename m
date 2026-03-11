@@ -1,51 +1,42 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: 10.8.6 -> 10.8.7
+Subject: [PATCH 1/1] mark: 15.3.0 -> 15.4.0
 Date: Wed, 11 Mar 2026 19:42:35 +0000
-Message-ID: <498981.c4041725536@nixpkgs.nixlore.dev>
-In-Reply-To: <498981@nixpkgs.nixlore.dev>
-References: <498981@nixpkgs.nixlore.dev>
+Message-ID: <499010.patch.a4f5bbfffc0e@nixpkgs.nixlore.dev>
+In-Reply-To: <499010@nixpkgs.nixlore.dev>
+References: <499010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498981#issuecomment-4041725536
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499010/commits/a4f5bbfffc0e90d3f531c03d6c22d032f9f69eb4
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 498981`
-Commit: [`5f489f9a0ab70cf0225cd8dc8f6bc6e52f5e90b4`](https://github.com/NixOS/nixpkgs/commit/5f489f9a0ab70cf0225cd8dc8f6bc6e52f5e90b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f489f9a0ab70cf0225cd8dc8f6bc6e52f5e90b4..pull/498981/head))
-Merge: [`d6fe52c8b54f784eaebba2cf9be69293efebbba7`](https://github.com/NixOS/nixpkgs/commit/d6fe52c8b54f784eaebba2cf9be69293efebbba7)
-
-Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/22970553438
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ma/mark/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- taterclient-ddnet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- taterclient-ddnet
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- taterclient-ddnet
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- taterclient-ddnet
+diff --git a/pkgs/by-name/ma/mark/package.nix b/pkgs/by-name/ma/mark/package.nix
+index c94374269137..acfc33a4a782 100644
+--- a/pkgs/by-name/ma/mark/package.nix
++++ b/pkgs/by-name/ma/mark/package.nix
+@@ -8,16 +8,16 @@
+ # https://github.com/kovetskiy/mark/pull/581#issuecomment-2797872996
+ buildGoModule (finalAttrs: {
+   pname = "mark";
+-  version = "15.3.0";
++  version = "15.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kovetskiy";
+     repo = "mark";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-tQmoTvZO/Las8QDJqcmW7upAciFEQqVFVKEVx6Zg7Mg=";
++    sha256 = "sha256-s7BQKSr/wP7obryh4tLK8rdgV8hr6U6QeCrJt9EeY3o=";
+   };
+ 
+-  vendorHash = "sha256-Pk56hx2GRq+4NmCVx0S8Mr2Jgnn44aSRNfhtZIH9Lxk=";
++  vendorHash = "sha256-s4+fB5ZkKnbuRfYOc0HWKgXAz38AjLBqU+p91Djgy0w=";
+ 
+   ldflags = [
+     "-s"
