@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pepit: 0.4.0 -> 0.5.0
-Date: Wed, 11 Mar 2026 16:20:40 +0000
-Message-ID: <498939.patch.93c83de2fa28@nixpkgs.nixlore.dev>
-In-Reply-To: <498939@nixpkgs.nixlore.dev>
-References: <498939@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] makeScriptWriter: enable strictDeps, structuredAttrs in case nameOrPath is a name
+Date: Wed, 11 Mar 2026 16:20:41 +0000
+Message-ID: <498938.patch.74280b00c828@nixpkgs.nixlore.dev>
+In-Reply-To: <498938@nixpkgs.nixlore.dev>
+References: <498938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498939/commits/93c83de2fa28236bc77ae3d8090b43cf6b429e13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498938/commits/74280b00c82861ddff9dea1a26527deb3857030d
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pepit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/writers/scripts.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pepit/default.nix b/pkgs/development/python-modules/pepit/default.nix
-index 2a8579500a07..73209de67941 100644
---- a/pkgs/development/python-modules/pepit/default.nix
-+++ b/pkgs/development/python-modules/pepit/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 9b75ff275f29..fc75379e4c47 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -175,9 +175,14 @@ rec {
+     # This breaks the override pattern.
+     # In case this turns out to be a problem, we can still add more magic
+     else
+-      pkgs.runCommandLocal name { } ''
+-        ln -s ${inner}/bin/${name} $out
+-      '';
++      pkgs.runCommandLocal name
++        {
++          strictDeps = true;
++          __structuredAttrs = true;
++        }
++        ''
++          ln -s ${inner}/bin/${name} $out
++        '';
  
- buildPythonPackage rec {
-   pname = "pepit";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PerformanceEstimation";
-     repo = "PEPit";
-     tag = version;
--    hash = "sha256-6HF/BkDFUvui7CaVfOeJUQhl3QLLyE7aabDWcZ4tgXc=";
-+    hash = "sha256-JwJGJhBC7fS10D6cUkQwhwoT932Pi4oPTtNLNwyM3Q4=";
-   };
- 
-   postPatch = ''
+   /**
+     `makeBinWriter` returns a derivation which compiles the given script into an executable format.
