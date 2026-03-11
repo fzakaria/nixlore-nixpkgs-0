@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mprisence: 1.4.1 -> 1.4.2
-Date: Wed, 11 Mar 2026 21:13:54 +0000
-Message-ID: <498781.c4042251297@nixpkgs.nixlore.dev>
-In-Reply-To: <498781@nixpkgs.nixlore.dev>
-References: <498781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyparty: 1.20.11 -> 1.20.12
+Date: Wed, 11 Mar 2026 21:14:53 +0000
+Message-ID: <498751.merged.1773263693@nixpkgs.nixlore.dev>
+In-Reply-To: <498751@nixpkgs.nixlore.dev>
+References: <498751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498781#issuecomment-4042251297
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498751
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-im gonna rerun that, just to make sure it wasnt a freak accident.
+Merged into master as 7f2e329a8242c424e698a00d36cf9530f6162c63.
