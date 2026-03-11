@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-libp2p-daemon: 0.9.1 -> 0.9.2
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.225.0 -> 3.225.1
 Date: Wed, 11 Mar 2026 21:00:00 +0000
-Message-ID: <498384.merged.1773262800@nixpkgs.nixlore.dev>
-In-Reply-To: <498384@nixpkgs.nixlore.dev>
-References: <498384@nixpkgs.nixlore.dev>
+Message-ID: <498488.merged.1773262800@nixpkgs.nixlore.dev>
+In-Reply-To: <498488@nixpkgs.nixlore.dev>
+References: <498488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498488
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 691c906e973f958932d67bf9bf93cf3172a0488c.
+Merged into master as a10b550b39ec40740ac963a9219f849d3d5b7d24.
