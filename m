@@ -1,46 +1,59 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] k2tf: 0.7.0 -> 0.8.0; add install check and update script
-Date: Wed, 11 Mar 2026 03:57:34 +0000
-Message-ID: <498716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] k2tf: 0.7.0 -> 0.8.0
+Date: Wed, 11 Mar 2026 03:57:35 +0000
+Message-ID: <498716.patch.7914f932bc21@nixpkgs.nixlore.dev>
+In-Reply-To: <498716@nixpkgs.nixlore.dev>
+References: <498716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498716/commits/7914f932bc211341c56dfb039308522beffdd4af
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498716
-base-commit: b56913f716fc36c941c56a885ebc40b965cbaed8
+ pkgs/by-name/k2/k2tf/package.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/k2/k2tf/package.nix b/pkgs/by-name/k2/k2tf/package.nix
+index 1eb095f0c664..5978085a74e2 100644
+--- a/pkgs/by-name/k2/k2tf/package.nix
++++ b/pkgs/by-name/k2/k2tf/package.nix
+@@ -2,30 +2,23 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  fetchpatch,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "k2tf";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sl1pm4t";
+     repo = "k2tf";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-zkkRzCTZCvbwBj4oIhTo5d3PvqLMJPzT3zV9jU3PEJs=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LoYlX2kAfzI0GMUbBtvuOinDzvoHABKEaGhipe16FeA=";
+   };
+ 
+-  patches = [
+-    # update dependencies
+-    # https://github.com/sl1pm4t/k2tf/pull/111
+-    (fetchpatch {
+-      url = "https://github.com/sl1pm4t/k2tf/commit/7e7b778eeb80400cb0dadb1cdea4e617b5738147.patch";
+-      hash = "sha256-ZGQUuH7u3aNLml6rvOzOxVwSTlbhZLknXbHKeY4lp00=";
+-    })
+-  ];
++  proxyVendor = true;
++  vendorHash = "sha256-h8ph8K/4luTUCkx5X1iakTubF651HblGDN4G1EtSKeE=";
+ 
+-  vendorHash = "sha256-yGuoE1bgwVHk3ym382OC93me9HPlVoNgGo/3JROVC2E=";
++  subPackages = [ "." ];
+ 
+   ldflags = [
+     "-s"
