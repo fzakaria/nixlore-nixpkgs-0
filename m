@@ -1,27 +1,24 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_microsoft-edge:_145.0.3800.82_=E2=86=92_145.0.3?= =?utf-8?q?800.97?=
-Date: Wed, 11 Mar 2026 14:01:15 +0000
-Message-ID: <498879.c4039430144@nixpkgs.nixlore.dev>
-In-Reply-To: <498879@nixpkgs.nixlore.dev>
-References: <498879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: Respect $CLANGD_FLAGS in wrapper
+Date: Wed, 11 Mar 2026 14:02:00 +0000
+Message-ID: <498874.rc2918571340@nixpkgs.nixlore.dev>
+In-Reply-To: <498874.patch.b9ea8c225689@nixpkgs.nixlore.dev>
+References: <498874@nixpkgs.nixlore.dev> <498874.patch.b9ea8c225689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498879#issuecomment-4039430144
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498874#discussion_r2918571340
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -46,6 +46,13 @@ for arg in "$@"; do
+>    fi
+>  done
+>  
+> +# clangd also takes arguments via $CLANGD_FLAGS, so we have to check those too
+> +if [[ $(basename $0) == "clangd" ]]; then
+> +  if [[ $CLANGD_FLAGS == *"--query-driver"* ]]; then
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498879`
-Commit: `806b7ee7595faed2a630e737bfda5766b2f13c3c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-edge
+Shouldn't we loop through like above to avoid matching `example--query-driver`?
