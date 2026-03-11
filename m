@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tarantoj" <tarantoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitlint-rs: 0.2.3 -> 0.2.4
-Date: Wed, 11 Mar 2026 23:08:17 +0000
-Message-ID: <496621.c4042803675@nixpkgs.nixlore.dev>
-In-Reply-To: <496621@nixpkgs.nixlore.dev>
-References: <496621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos-lsp: 0.1.47 -> 0.1.50
+Date: Wed, 11 Mar 2026 23:11:24 +0000
+Message-ID: <496768.c4042815748@nixpkgs.nixlore.dev>
+In-Reply-To: <496768@nixpkgs.nixlore.dev>
+References: <496768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496621#issuecomment-4042803675
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496768#issuecomment-4042815748
+X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-496621-to-release-25.11 origin/release-25.11
-cd .worktree/backport-496621-to-release-25.11
-git switch --create backport-496621-to-release-25.11
-git cherry-pick -x 8a831cc639bbcd9dc6fd703ae875f009a61b743e
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496768`
+Commit: `7cec1fa334e34cc9aa18f9257dbbb655aff3cbb0`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
