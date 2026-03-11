@@ -1,37 +1,28 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/esphome: add state directory to ExecPaths= and ReadWritePaths=
-Date: Wed, 11 Mar 2026 11:29:45 +0000
-Message-ID: <498811.patch.d3e15cd7b18d@nixpkgs.nixlore.dev>
-In-Reply-To: <498811@nixpkgs.nixlore.dev>
-References: <498811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.41.0 -> 0.41.1
+Date: Wed, 11 Mar 2026 11:30:23 +0000
+Message-ID: <498607.c4038575919@nixpkgs.nixlore.dev>
+In-Reply-To: <498607@nixpkgs.nixlore.dev>
+References: <498607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498811/commits/d3e15cd7b18da416ea54c999cb6b49f280462adf
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498607#issuecomment-4038575919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the following issue:
-```
-sh: line 1: /var/lib/esphome/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-g++: Permission denied
-```
+@xiaoxiangmoe wants to merge this PR.
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- nixos/modules/services/home-automation/esphome.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
 
-diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
-index 589c566174b5..7dc8de0f531e 100644
---- a/nixos/modules/services/home-automation/esphome.nix
-+++ b/nixos/modules/services/home-automation/esphome.nix
-@@ -131,6 +131,8 @@ in
-         RuntimeDirectory = mkIf cfg.enableUnixSocket "esphome";
-         RuntimeDirectoryMode = "0750";
-         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-+        ExecPaths = "%S/${stateDir}";
-+        ReadWritePaths = "%S/${stateDir}";
- 
-         # Hardening
-         CapabilityBoundingSet = "";
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
