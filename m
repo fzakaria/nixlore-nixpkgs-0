@@ -1,73 +1,46 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos-rebuild-ng: always use named parameters
-Date: Wed, 11 Mar 2026 10:50:37 +0000
-Message-ID: <498801.patch.98137b9004a2@nixpkgs.nixlore.dev>
-In-Reply-To: <498801@nixpkgs.nixlore.dev>
-References: <498801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wechat: 4.1.0.13 -> 4.1.1.4 on linux
+Date: Wed, 11 Mar 2026 10:53:59 +0000
+Message-ID: <498802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498801/commits/98137b9004a24e8f6407349df8be96c36e184c64
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498802
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nixos-rebuild-ng/src/nixos_rebuild/nix.py | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index 267df213686f..9d86c30d8d29 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -724,11 +724,11 @@ def _run_action_with_systemd(
- 
-     try:
-         _run_action(
--            action,
--            path_to_config,
--            install_bootloader,
--            target_host,
--            sudo,
-+            action=action,
-+            path_to_config=path_to_config,
-+            install_bootloader=install_bootloader,
-+            target_host=target_host,
-+            sudo=sudo,
-             prefix=[*SYSTEMD_RUN_CMD_PREFIX, f"--unit={unique_unit_name}"],
-         )
-     except KeyboardInterrupt:
-@@ -768,11 +768,11 @@ def switch_to_configuration(
- 
-     if _has_systemd(target_host):
-         _run_action_with_systemd(
--            action,
--            path_to_config,
--            install_bootloader,
--            target_host,
--            sudo,
-+            action=action,
-+            path_to_config=path_to_config,
-+            install_bootloader=install_bootloader,
-+            target_host=target_host,
-+            sudo=sudo,
-         )
-     else:
-         logger.debug(
-@@ -780,11 +780,11 @@ def switch_to_configuration(
-             "not working in target host"
-         )
-         _run_action(
--            action,
--            path_to_config,
--            install_bootloader,
--            target_host,
--            sudo,
-+            action=action,
-+            path_to_config=path_to_config,
-+            install_bootloader=install_bootloader,
-+            target_host=target_host,
-+            sudo=sudo,
-         )
- 
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498802
+base-commit: 90262a3a4bde5120a24b8ddbf88ecf42301e8225
