@@ -1,48 +1,38 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] olivetin: add CVE-2026-31817 to `knownVulnerabilities`
-Date: Wed, 11 Mar 2026 13:08:50 +0000
-Message-ID: <498868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] olivetin: sort `knownVulnerabilities`
+Date: Wed, 11 Mar 2026 13:08:51 +0000
+Message-ID: <498868.patch.d22ebf086f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <498868@nixpkgs.nixlore.dev>
+References: <498868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498868/commits/d22ebf086f1b59784796d2d8ab08786b6bee9b1f
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#498857
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498868
-base-commit: a0f2821b48406ae8e34aed85dfc02bf3799e1f79
+ pkgs/by-name/ol/olivetin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
+index 6adec86ce479..6da706e5c1a9 100644
+--- a/pkgs/by-name/ol/olivetin/package.nix
++++ b/pkgs/by-name/ol/olivetin/package.nix
+@@ -145,12 +145,12 @@ buildGoModule (
+       knownVulnerabilities = [
+         "CVE-2026-27626: OS Command Injection via password argument type and webhook JSON extraction bypasses shell safety checks"
+         "CVE-2026-28342: Unauthenticated Denial of Service via Memory Exhaustion in PasswordHash API Endpoint"
+-        "CVE-2026-30223: JWT Audience Validation Bypass in Local Key and HMAC Modes"
+         "CVE-2026-28789: Unauthenticated DoS via concurrent map writes in OAuth2 state handling"
+-        "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
+         "CVE-2026-28790: Unauthenticated Action Termination via KillAction When Guests Must Login"
+-        "CVE-2026-30233: View permission not being checked when returning dashboards"
++        "CVE-2026-30223: JWT Audience Validation Bypass in Local Key and HMAC Modes"
++        "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
+         "CVE-2026-30225: RestartAction always runs actions as guest"
++        "CVE-2026-30233: View permission not being checked when returning dashboards"
+       ];
+     };
+   }
