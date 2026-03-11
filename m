@@ -1,49 +1,15 @@
 From: "ProHaller" <ProHaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Bump font-awesome 7.0.1 -> 7.2.0
-Date: Wed, 11 Mar 2026 10:07:27 +0000
-Message-ID: <498793@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] ytdl-sub: 2026.02.23 -> 2026.03.09.post3 (#498465)
+Date: Wed, 11 Mar 2026 10:07:28 +0000
+Message-ID: <498793.patch.ee14ad441ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <498793@nixpkgs.nixlore.dev>
+References: <498793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/ee14ad441ba37a4a15fbe2fbdd9310eeb972845d
 X-GitHub-Login: ProHaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump font-awesome to 7.2.0
-[Changelog](https://fontawesome.com/changelog) include new icon pack (Graphite) and new brands icons.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/498793
-base-commit: 9dcb002ca1690658be4a04645215baea8b95f31d
+[nixlore: commit ee14ad441ba37a4a15fbe2fbdd9310eeb972845d is a merge and has no patch of its own.]
