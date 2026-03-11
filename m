@@ -1,17 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
-Date: Wed, 11 Mar 2026 10:06:21 +0000
-Message-ID: <498415.r3928393011@nixpkgs.nixlore.dev>
-In-Reply-To: <498415@nixpkgs.nixlore.dev>
-References: <498415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qasync: don't propagate pyqt5, use pyqt6 for checks
+Date: Wed, 11 Mar 2026 10:22:25 +0000
+Message-ID: <498437.r3928489015@nixpkgs.nixlore.dev>
+In-Reply-To: <498437@nixpkgs.nixlore.dev>
+References: <498437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#pullrequestreview-3928393011
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498437#pullrequestreview-3928489015
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
