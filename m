@@ -1,17 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.165 -> 0.0.168
-Date: Wed, 11 Mar 2026 22:40:51 +0000
-Message-ID: <498545.r3932954114@nixpkgs.nixlore.dev>
-In-Reply-To: <498545@nixpkgs.nixlore.dev>
-References: <498545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-resolver-manager_6: include `watchdog`
+Date: Wed, 11 Mar 2026 22:44:20 +0000
+Message-ID: <498379.c4042710838@nixpkgs.nixlore.dev>
+In-Reply-To: <498379@nixpkgs.nixlore.dev>
+References: <498379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498545#pullrequestreview-3932954114
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498379#issuecomment-4042710838
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks!
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+> Hmm, right. Sounds OK to me, except that maybe we'd better just include it unconditionally; I'm not sure 🤔 The watching also applies to some policy files, e.g. RPZs, by the way.
+
+Changed it to unconditional!
+
+> And I personally wouldn't use the parentheses, but that's not important at all.
+
+They're gone :)
