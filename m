@@ -1,19 +1,24 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: intel-oneapi.base
-Date: Wed, 11 Mar 2026 04:31:47 +0000
-Message-ID: <498190.c4036284716@nixpkgs.nixlore.dev>
-In-Reply-To: <498190@nixpkgs.nixlore.dev>
-References: <498190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torchcodec: inherit cudaSupport from torch
+Date: Wed, 11 Mar 2026 06:24:33 +0000
+Message-ID: <498205.c4036814725@nixpkgs.nixlore.dev>
+In-Reply-To: <498205@nixpkgs.nixlore.dev>
+References: <498205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498190#issuecomment-4036284716
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498205#issuecomment-4036814725
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT it got broken by this treewide commit: https://github.com/NixOS/nixpkgs/commit/520e2f27a560e720ed6e12e13d93f3711fffba4a#diff-9825ea8d3a31c90ca595b7034edcde8bd02ac04b76a465274de7d56488fae327
+The motivation is standardization. Currently torch downstream packages are split between `config.cudaSupport` and `torch.cudaSupport`:
 
-The `mesa` dep got dropped, which was providing `libgbm`
+**`torch.cudaSupport`**: `torchaudio`, `vllm`, `whisperx`, `bitsandbytes`
+**`config.cudaSupport`**: `torchcodec`, `pytorch3d`, `causal-conv1d`, `mamba-ssm`, `pytorch-metric-learning`
 
-Opened a PR to add (just) `libgbm` back to the deps in #498719
+Both groups depend on `torch`; having CUDA without torch CUDA is never useful. `pytorch3d` even adds `assert cudaSupport -> torch.cudaSupport` to enforce this.
+
+I don't share the aesthetic objection to `torch.cudaSupport`, to me it's the natural default for any package whose CUDA support is meaningless without torch's.
+
+Happy to either expand this PR to cover all 5 `config.cudaSupport` holdouts, or shift to creating a PR to standardize on `config.cudaSupport` instead.
