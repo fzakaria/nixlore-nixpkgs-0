@@ -1,41 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan Note publish service authorization bypass allows low-privilege users to modify notebook content
-Date: Wed, 11 Mar 2026 12:21:17 +0000
-Message-ID: <498829@nixpkgs.nixlore.dev>
+Subject: SSRF Protection Bypass in vLLM
+Date: Wed, 11 Mar 2026 12:21:25 +0000
+Message-ID: <498830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498830
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-30926](https://nvd.nist.gov/vuln/detail/CVE-2026-30926)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0596)
-- affected package maintainers: cc @TomaSajt, @L-Trump
+- [CVE-2026-25960](https://nvd.nist.gov/vuln/detail/CVE-2026-25960)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0597)
+- affected package maintainers: cc @happysalada, @CertainLach
 
 ## Description
 
-SiYuan is a personal knowledge management system. Prior to 3.5.10, a privilege escalation vulnerability exists in the publish service of SiYuan Note that allows low-privilege publish accounts (RoleReader) to modify notebook content via the /api/block/appendHeadingChildren API endpoint. The endpoint requires only the model.CheckAuth role, which accepts RoleReader sessions, but it does not enforce stricter checks, such as CheckAdminRole or CheckReadonly. This allows remote authenticated publish users with read-only privileges to append new blocks to existing documents, compromising the integrity of stored notes.
+vLLM is an inference and serving engine for large language models (LLMs). The SSRF protection fix for CVE-2026-24779 add in 0.15.1 can be bypassed in the load_from_url_async method due to inconsistent URL parsing behavior between the validation layer and the actual HTTP client. The SSRF fix uses urllib3.util.parse_url() to validate and extract the hostname from user-provided URLs. However, load_from_url_async uses aiohttp for making the actual HTTP requests, and aiohttp internally uses the yarl library for URL parsing. This vulnerability in 0.17.0.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:L
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `siyuan` (3.5.4@nixos-25.11, 3.5.8@nixos-unstable)
+- `vllm` (0.11.2@nixos-25.11, 0.15.1@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/siyuan-note/siyuan/security/advisories/GHSA-f9cq-v43p-v523
+https://github.com/vllm-project/vllm/security/advisories/GHSA-v359-jj2v-j536
+https://github.com/vllm-project/vllm/security/advisories/GHSA-qh4c-xf7m-gxfc
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/498829
+GitHub: https://github.com/NixOS/nixpkgs/issues/498830
