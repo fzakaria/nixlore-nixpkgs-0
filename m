@@ -1,19 +1,59 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_amnezia-vpn_4.8.11.4_=E2=86=92_4.8.12.9?=
-Date: Wed, 11 Mar 2026 06:32:27 +0000
-Message-ID: <495029.c4036847518@nixpkgs.nixlore.dev>
-In-Reply-To: <495029@nixpkgs.nixlore.dev>
-References: <495029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: 0.29.1 -> 0.31.1
+Date: Wed, 11 Mar 2026 07:23:11 +0000
+Message-ID: <494791.c4037047135@nixpkgs.nixlore.dev>
+In-Reply-To: <494791@nixpkgs.nixlore.dev>
+References: <494791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495029#issuecomment-4036847518
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494791#issuecomment-4037047135
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if it's ok to report it here, but xray doesn't work. Downgrading nixpkgs to `6c9cb4ea29d06c706aac0a5ff98d490d27d3bbf7` commit (amnezia-vpn 4.8.11.4) resolved the issue for me.
+@typedrat the builds work on this PR's head, 59804f227a10122171005ba276c2a3092382b5dc
+```console
+$ git fetch origin pull/494791/head
+$ git switch FETCH_HEAD --detach
+$ nix-build -A pkl
+/nix/store/8jrqdw6wcqdkgsqcwidj7z2f4hkvkjc9-pkl-0.31.0
+```
 
-I can't reproduce the issue with fresh server xray setup. Try to reinstall xray on your server.
+same for the PR's merge, 6bf16b5d0baef787c9ba0546c6d23930ca5fe055
+```console
+$ git fetch origin pull/494791/merge
+$ git switch FETCH_HEAD --detach
+$ nix-build -A pkl
+/nix/store/8jrqdw6wcqdkgsqcwidj7z2f4hkvkjc9-pkl-0.31.0
+```
 
-https://github.com/user-attachments/assets/bd214dfb-348e-4733-918d-16d83295e451
+the derivation is the same
+
+which commit did you use?
+
+for reference, this is what I found when looking for `kotlin-dsl` in `deps.json`
+```console
+$ grep -F kotlin-dsl ./pkgs/by-name/pk/pkl/deps.json
+  "org/gradle/kotlin#gradle-kotlin-dsl-plugins/6.5.2": {
+  "org/gradle/kotlin/kotlin-dsl#org.gradle.kotlin.kotlin-dsl.gradle.plugin/6.5.2": {
+```
+
+and this is what changed when I reran `$(nix-build -A pkl.mitmCache.updateScript)`
+```diff
+diff --git a/pkgs/by-name/pk/pkl/deps.json b/pkgs/by-name/pk/pkl/deps.json
+index f1dd7dae7fcd..fea350f97f97 100644
+--- a/pkgs/by-name/pk/pkl/deps.json
++++ b/pkgs/by-name/pk/pkl/deps.json
+@@ -43,8 +43,8 @@
+   "www.jetbrains.com/intellij-repository/snapshots/com/jetbrains/intellij/java/java-compiler-ant-tasks/maven-metadata": {
+    "xml": {
+     "groupId": "com.jetbrains.intellij.java",
+-    "lastUpdated": "20260308123057",
+-    "release": "261.22158.67"
++    "lastUpdated": "20260310162149",
++    "release": "261.22158.85"
+    }
+   }
+  },
+```
