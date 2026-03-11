@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.4.1 -> 1.4.2
-Date: Wed, 11 Mar 2026 09:29:09 +0000
-Message-ID: <498781.patch.18a12a2eac3e@nixpkgs.nixlore.dev>
-In-Reply-To: <498781@nixpkgs.nixlore.dev>
-References: <498781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nemorosa: 0.4.1 -> 0.4.3
+Date: Wed, 11 Mar 2026 09:29:28 +0000
+Message-ID: <498779.c4037760913@nixpkgs.nixlore.dev>
+In-Reply-To: <498779@nixpkgs.nixlore.dev>
+References: <498779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498781/commits/18a12a2eac3e7720b9793bee56c9810ad80c3c1d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498779#issuecomment-4037760913
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c52339abfc7b80f3b52e7a3c7d39a2b93c4fd78)
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 4203109bb1d6..ef0a1703b83d 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0Mty4LZRsjHlS0CLE8Nh6VV/TUSpO5eTlUfSDXgXgwM=";
-+    hash = "sha256-tzxuofwhYq6iRZ+f+T9KkXCV9gIplYc1LdB85D75hBA=";
-   };
- 
--  cargoHash = "sha256-rX7RY5OJnvSDhtjXAEt4XpSZfMu19szdmslMZv5ZTxk=";
-+  cargoHash = "sha256-W4/ppT37h+Ho7oVKA/2KhCjQeZX0NiIqdopQmBWf/Xc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498779`
+Commit: `0d61b7fbc837c38f0612826cf5fed988578be3ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nemorosa
+- nemorosa.dist
