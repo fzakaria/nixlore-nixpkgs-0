@@ -1,159 +1,172 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] shelfmark: init at 1.2.0
-Date: Wed, 11 Mar 2026 16:27:40 +0000
-Message-ID: <498942.patch.a469aa29b0e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/shelfmark: init module
+Date: Wed, 11 Mar 2026 16:27:41 +0000
+Message-ID: <498942.patch.3757b61622b8@nixpkgs.nixlore.dev>
 In-Reply-To: <498942@nixpkgs.nixlore.dev>
 References: <498942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942/commits/a469aa29b0e2bb829ebdcf916a5e39294bb900be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942/commits/3757b61622b8087d7d17198c5ed012f697016e26
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Self-hosted web interface for searching and downloading books and
-audiobooks from multiple sources. This packages the lite variant,
-which relies on an external Cloudflare bypass (e.g. FlareSolverr).
-
-https://github.com/calibrain/shelfmark
+Adds a NixOS service module with DynamicUser, configurable host/port,
+data and ingest directories, environment variable passthrough, and
+systemd hardening (per NixOS/nixpkgs#377827).
 ---
- .../by-name/sh/shelfmark-frontend/package.nix | 25 +++++
- pkgs/by-name/sh/shelfmark/package.nix         | 96 +++++++++++++++++++
- 2 files changed, 121 insertions(+)
- create mode 100644 pkgs/by-name/sh/shelfmark-frontend/package.nix
- create mode 100644 pkgs/by-name/sh/shelfmark/package.nix
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/misc/shelfmark.nix | 131 ++++++++++++++++++++++
+ 2 files changed, 132 insertions(+)
+ create mode 100644 nixos/modules/services/misc/shelfmark.nix
 
-diff --git a/pkgs/by-name/sh/shelfmark-frontend/package.nix b/pkgs/by-name/sh/shelfmark-frontend/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index df81fa95aca2..3347adb1d145 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -957,6 +957,7 @@
+   ./services/misc/servarr/sonarr.nix
+   ./services/misc/servarr/whisparr.nix
+   ./services/misc/serviio.nix
++  ./services/misc/shelfmark.nix
+   ./services/misc/shoko.nix
+   ./services/misc/sickbeard.nix
+   ./services/misc/snapper.nix
+diff --git a/nixos/modules/services/misc/shelfmark.nix b/nixos/modules/services/misc/shelfmark.nix
 new file mode 100644
-index 000000000000..d8f448281fe8
+index 000000000000..ebdaf812dbf1
 --- /dev/null
-+++ b/pkgs/by-name/sh/shelfmark-frontend/package.nix
-@@ -0,0 +1,25 @@
-+{
-+  buildNpmPackage,
-+  shelfmark,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "shelfmark-frontend";
-+  inherit (shelfmark) version src;
-+
-+  sourceRoot = "${finalAttrs.src.name}/src/frontend";
-+
-+  npmDepsHash = "sha256-RAzotFGj0FGpfF7iyB5f2fdKFvMLcpJx142yplRwboU=";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    cp -r dist $out
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Shelfmark frontend";
-+    homepage = "https://github.com/calibrain/shelfmark/tree/main/src/frontend";
-+    inherit (shelfmark.meta) changelog license maintainers;
-+  };
-+})
-diff --git a/pkgs/by-name/sh/shelfmark/package.nix b/pkgs/by-name/sh/shelfmark/package.nix
-new file mode 100644
-index 000000000000..464e4755bef4
---- /dev/null
-+++ b/pkgs/by-name/sh/shelfmark/package.nix
-@@ -0,0 +1,96 @@
++++ b/nixos/modules/services/misc/shelfmark.nix
+@@ -0,0 +1,131 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  python3Packages,
-+  makeWrapper,
-+  nixosTests,
-+  shelfmark-frontend,
-+  unrar-free,
++  pkgs,
++  config,
++  ...
 +}:
-+
 +let
-+  pythonDeps = with python3Packages; [
-+    flask
-+    flask-cors
-+    flask-socketio
-+    python-socketio
-+    requests
-+    pysocks
-+    defusedxml
-+    beautifulsoup4
-+    tqdm
-+    dnspython
-+    gunicorn
-+    gevent
-+    gevent-websocket
-+    psutil
-+    emoji
-+    rarfile
-+    qbittorrent-api
-+    transmission-rpc
-+    authlib
-+    apprise
-+  ];
++  cfg = config.services.shelfmark;
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "shelfmark";
-+  version = "1.2.0";
++{
++  options.services.shelfmark = {
 +
-+  src = fetchFromGitHub {
-+    owner = "calibrain";
-+    repo = "shelfmark";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-t4t7je7Y/aezx/EX7paJIcsCq5qyZeU/+mPLeZ8oTPg=";
++    enable = lib.mkEnableOption "Shelfmark, a self-hosted book and audiobook search and download interface";
++
++    package = lib.mkPackageOption pkgs "shelfmark" { };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Open the appropriate ports in the firewall for Shelfmark.";
++    };
++
++    environment = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = lib.types.attrsOf lib.types.str;
++        options = {
++          FLASK_HOST = lib.mkOption {
++            type = lib.types.str;
++            default = "127.0.0.1";
++            example = "0.0.0.0";
++            description = "The IP address to bind the Shelfmark server to.";
++          };
++
++          FLASK_PORT = lib.mkOption {
++            type = lib.types.port;
++            default = 8084;
++            apply = toString;
++            description = "TCP port for the Shelfmark web interface.";
++          };
++
++          ENABLE_LOGGING = lib.mkOption {
++            type = lib.types.bool;
++            apply = toString;
++            default = false;
++            description = "Whether to enable file logging. Disabled by default since systemd captures console output via journald.";
++          };
++
++          CONFIG_DIR = lib.mkOption {
++            type = lib.types.path;
++            default = "/var/lib/shelfmark";
++            description = "Directory for Shelfmark configuration, database, and artwork cache.";
++          };
++        };
++      };
++      default = { };
++      example = {
++        SEARCH_MODE = "universal";
++        LOG_LEVEL = "DEBUG";
++      };
++      description = ''
++        Environment variables to pass to the Shelfmark service.
++        See <https://github.com/calibrain/shelfmark/blob/main/docs/environment-variables.md>
++        for available options.
++      '';
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    python3Packages.wrapPython
-+    makeWrapper
-+  ];
++  config = lib.mkIf cfg.enable {
 +
-+  pythonPath = pythonDeps;
++    systemd.services.shelfmark = {
++      description = "Shelfmark - book and audiobook search and download interface";
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++      inherit (cfg) environment;
++      serviceConfig = {
++        DynamicUser = true;
++        ExecStart = "${lib.getExe cfg.package} -b ${cfg.environment.FLASK_HOST}:${cfg.environment.FLASK_PORT}";
++        StateDirectory = "shelfmark";
 +
-+  installPhase = ''
-+    runHook preInstall
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        ProtectControlGroups = true;
++        ProtectKernelTunables = true;
++        RestrictSUIDSGID = true;
++        RemoveIPC = true;
++        UMask = "0077";
 +
-+    wrapPythonPrograms
++        CapabilityBoundingSet = [ "" ];
++        NoNewPrivileges = true;
 +
-+    mkdir -p $out/libexec $out/bin
++        ProtectKernelModules = true;
++        ProtectKernelLogs = true;
++        ProtectClock = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++          "~@resources"
++        ];
 +
-+    cp -r shelfmark $out/libexec/shelfmark
-+    cp -r data $out/libexec/data
-+    ln -s ${finalAttrs.passthru.frontend} $out/libexec/frontend-dist
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
 +
-+    makeWrapper ${python3Packages.python.interpreter} $out/bin/shelfmark \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          python3Packages.python
-+          unrar-free
-+        ]
-+      } \
-+      --set PYTHONPATH "$out/libexec:$program_PYTHONPATH" \
-+      --set USING_EXTERNAL_BYPASSER true \
-+      --add-flags "-m gunicorn.app.wsgiapp --worker-class geventwebsocket.gunicorn.workers.GeventWebSocketWorker --workers 1 -t 300 shelfmark.main:app"
++        PrivateUsers = true;
 +
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    frontend = shelfmark-frontend.override {
-+      shelfmark = finalAttrs.finalPackage;
++        LockPersonality = true;
++        ProtectHostname = true;
++        RestrictRealtime = true;
++        RestrictNamespaces = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        DeviceAllow = [ "" ];
++      };
 +    };
-+    tests = {
-+      inherit (nixosTests) shelfmark;
++
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ (lib.toInt cfg.environment.FLASK_PORT) ];
 +    };
 +  };
 +
 +  meta = {
-+    description = "Self-hosted web interface for searching and downloading books and audiobooks";
-+    homepage = "https://github.com/calibrain/shelfmark";
-+    changelog = "https://github.com/calibrain/shelfmark/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+    mainProgram = "shelfmark";
++    maintainers = with lib.maintainers; [ jamiemagee ];
 +  };
-+})
++}
