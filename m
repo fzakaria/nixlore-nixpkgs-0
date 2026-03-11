@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ImageMagick has a Heap Overflow when writing extremely large image profile in the PNG encoder
-Date: Wed, 11 Mar 2026 12:22:11 +0000
-Message-ID: <498838@nixpkgs.nixlore.dev>
+Subject: FreshRSS has an IDOR which allows for viewing feeds of any user and leaking tokens
+Date: Wed, 11 Mar 2026 12:22:18 +0000
+Message-ID: <498839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498839
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-30883](https://nvd.nist.gov/vuln/detail/CVE-2026-30883)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0605)
-- affected package maintainers: cc @faukah, @rhendric, @dotlambda
+- [CVE-2025-62166](https://nvd.nist.gov/vuln/detail/CVE-2025-62166)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0606)
+- affected package maintainers: cc @etu, @Stunkymonkey
 
 ## Description
 
-ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-16 and 6.9.13-41, an extremely large image profile could result in a heap overflow when encoding a PNG image. This vulnerability is fixed in 7.1.2-16 and 6.9.13-41.
+FreshRSS is a free, self-hostable RSS aggregator. Prior 1.28.0, a bug in the auth logic related to master authentication tokens, this restriction is bypassed. Usually only the default user's feed should be viewable if anonymous viewing is enabled, and feeds of other users should be private. This vulnerability is fixed in 1.28.0.
 
-CVSS CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): High (H)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
 Affected packages
-- `imagemagick` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
-- `imagemagickBig` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
-- `imagemagick_light` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
+- `freshrss` (1.27.1@nixos-25.11, 1.28.1@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-qmw5-2p58-xvrc
+https://github.com/NixOS/nixpkgs/pull/473921
+
+Patch not backported
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/498838
+GitHub: https://github.com/NixOS/nixpkgs/issues/498839
