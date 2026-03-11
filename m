@@ -1,19 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.jellyfin: 1.1.1 -> 2.0.0
-Date: Wed, 11 Mar 2026 22:21:36 +0000
-Message-ID: <497417.r3932887643@nixpkgs.nixlore.dev>
-In-Reply-To: <497417@nixpkgs.nixlore.dev>
-References: <497417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drum-machine: 1.5.0 -> 2.2.0
+Date: Wed, 11 Mar 2026 22:39:35 +0000
+Message-ID: <497440.c4042690698@nixpkgs.nixlore.dev>
+In-Reply-To: <497440@nixpkgs.nixlore.dev>
+References: <497440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497417#pullrequestreview-3932887643
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497440#issuecomment-4042690698
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested it for a bit, works fine!
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Superseded by #481715
