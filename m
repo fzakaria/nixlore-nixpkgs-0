@@ -1,15 +1,15 @@
-From: "ProHaller" <ProHaller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nvc: 1.19.2 -> 1.19.3 (#498338)
-Date: Wed, 11 Mar 2026 10:09:07 +0000
-Message-ID: <498793.patch.89d172d85e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <498793@nixpkgs.nixlore.dev>
-References: <498793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.5.8 -> 1.6.0
+Date: Wed, 11 Mar 2026 10:11:07 +0000
+Message-ID: <498773.merged.1773223867@nixpkgs.nixlore.dev>
+In-Reply-To: <498773@nixpkgs.nixlore.dev>
+References: <498773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/89d172d85e7d969dcaaeab2fb8ce027b1a86a376
-X-GitHub-Login: ProHaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 89d172d85e7d969dcaaeab2fb8ce027b1a86a376 is a merge and has no patch of its own.]
+Merged into master as 846ad5c9959614e74d89873fe6835ce677326437.
