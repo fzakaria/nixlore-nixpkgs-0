@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.angular.ng-template: 20.3.0 -> 21.2.2
-Date: Tue, 03 Mar 2026 13:50:02 +0000
-Message-ID: <459980.c3991218359@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 15:51:02 +0000
+Message-ID: <459980.c4040195537@nixpkgs.nixlore.dev>
 In-Reply-To: <459980@nixpkgs.nixlore.dev>
 References: <459980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459980#issuecomment-3991218359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459980#issuecomment-4040195537
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,8 +33,8 @@ meta.changelog for vscode-extensions.angular.ng-template is: https://marketplace
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 21.2.1 with grep in /nix/store/yncknw5nzzxxgvqsg79fsky313a7c1fp-vscode-extension-Angular-ng-template-21.2.1
-- found 21.2.1 in filename of file in /nix/store/yncknw5nzzxxgvqsg79fsky313a7c1fp-vscode-extension-Angular-ng-template-21.2.1
+- found 21.2.2 with grep in /nix/store/r5015ib6i9s47178cr51h5mybc4chmnm-vscode-extension-Angular-ng-template-21.2.2
+- found 21.2.2 in filename of file in /nix/store/r5015ib6i9s47178cr51h5mybc4chmnm-vscode-extension-Angular-ng-template-21.2.2
 
 ---
 
@@ -53,7 +53,7 @@ vscode-extensions.angular.ng-template
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/yncknw5nzzxxgvqsg79fsky313a7c1fp-vscode-extension-Angular-ng-template-21.2.1 \
+nix-store -r /nix/store/r5015ib6i9s47178cr51h5mybc4chmnm-vscode-extension-Angular-ng-template-21.2.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A vscode-extensions.angular.ng-template https://github.com/r-ryantm/nixpkgs/archive/baed226bc0a62f04f5586e8a54dcbd325fbceae2.tar.gz
+nix-build -A vscode-extensions.angular.ng-template https://github.com/r-ryantm/nixpkgs/archive/be28361c093b8892ec505089dd249e73a2ad6f55.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/baed226bc0a62f04f5586e8a54dcbd325fbceae2#vscode-extensions.angular.ng-template
+nix build github:r-ryantm/nixpkgs/be28361c093b8892ec505089dd249e73a2ad6f55#vscode-extensions.angular.ng-template
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/yncknw5nzzxxgvqsg79fsky313a7c1fp-vscode-extension-Angular-ng-template-21.2.1
-ls -la /nix/store/yncknw5nzzxxgvqsg79fsky313a7c1fp-vscode-extension-Angular-ng-template-21.2.1/bin
+ls -la /nix/store/r5015ib6i9s47178cr51h5mybc4chmnm-vscode-extension-Angular-ng-template-21.2.2
+ls -la /nix/store/r5015ib6i9s47178cr51h5mybc4chmnm-vscode-extension-Angular-ng-template-21.2.2/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `baed226bc0a62f04f5586e8a54dcbd325fbceae2`
+Commit: `be28361c093b8892ec505089dd249e73a2ad6f55`
 
 ---
 ### `x86_64-linux`
