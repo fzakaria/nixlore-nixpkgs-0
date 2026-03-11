@@ -1,21 +1,15 @@
-From: "maj0e" <maj0e@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 4.2.0 -> 4.2.1
-Date: Wed, 11 Mar 2026 15:25:56 +0000
-Message-ID: <498804.r3930457149@nixpkgs.nixlore.dev>
-In-Reply-To: <498804@nixpkgs.nixlore.dev>
-References: <498804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc9141.haskell-debugger: test on Hydra
+Date: Wed, 11 Mar 2026 15:26:22 +0000
+Message-ID: <498880.merged.1773242782@nixpkgs.nixlore.dev>
+In-Reply-To: <498880@nixpkgs.nixlore.dev>
+References: <498880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498804#pullrequestreview-3930457149
-X-GitHub-Login: maj0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498880
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: maj0e <maj0e@users.noreply.github.com>
+Merged into haskell-updates as eea038a5de53d15519a32deb7d66e77c8a16c272.
