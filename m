@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.devexcuses-nvim: init at 2026-03-11
-Date: Wed, 11 Mar 2026 22:22:16 +0000
-Message-ID: <499011.c4042619967@nixpkgs.nixlore.dev>
-In-Reply-To: <499011@nixpkgs.nixlore.dev>
-References: <499011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins: 2.5.0 -> 2.7.0
+Date: Wed, 11 Mar 2026 22:23:12 +0000
+Message-ID: <498998.c4042623968@nixpkgs.nixlore.dev>
+In-Reply-To: <498998@nixpkgs.nixlore.dev>
+References: <498998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499011#issuecomment-4042619967
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498998#issuecomment-4042623968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting 429s too. I think GitHub is struggling. Better to try again tomorrow.
+Successfully created backport PR for `release-25.11`:
+- #499056
