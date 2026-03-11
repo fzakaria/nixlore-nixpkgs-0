@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildstream: 2.6.0 -> 2.7.0
-Date: Wed, 11 Mar 2026 16:16:17 +0000
-Message-ID: <498933.patch.8d1471d73f5e@nixpkgs.nixlore.dev>
-In-Reply-To: <498933@nixpkgs.nixlore.dev>
-References: <498933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] pocket-id: fix CVE-2026-28513
+Date: Wed, 11 Mar 2026 16:16:44 +0000
+Message-ID: <498930.c4040390500@nixpkgs.nixlore.dev>
+In-Reply-To: <498930@nixpkgs.nixlore.dev>
+References: <498930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498933/commits/8d1471d73f5ee8a73d46cf7d0acc9358e02e0860
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498930#issuecomment-4040390500
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport to release-25.11, based on #498775.
+## `nixpkgs-review` result
 
-Bot was unable to do this die to a conflict.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit d380a147a6726101fb40ae1ba4d8e2769226c1bf)
+Command: `nixpkgs-review pr 498930 --package nixosTests.pocket-id`
+Commit: `c0ee3e77b5a52455d38f63120c523d37aa81686c`
+
 ---
- pkgs/by-name/bu/buildstream/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-index c7ebd52f2cab..98a63e485909 100644
---- a/pkgs/by-name/bu/buildstream/package.nix
-+++ b/pkgs/by-name/bu/buildstream/package.nix
-@@ -24,14 +24,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "buildstream";
--  version = "2.6.0";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "buildstream";
-     tag = version;
--    hash = "sha256-2Z+s0dQB85MBO06llhIEO3jwWfL53n74S28ENHcbe/Q=";
-+    hash = "sha256-eHZmimuwOo3ZHZw5QF94B6wkso1+QbZIcgpDgsw1hiM=";
-   };
- 
-   build-system = with python3Packages; [
+  :white_check_mark: 1 test built:
+
+- nixosTests.pocket-id
