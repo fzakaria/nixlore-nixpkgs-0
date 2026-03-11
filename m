@@ -1,18 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cudaPackages[_12]: 12.8 -> 12.9
-Date: Wed, 11 Mar 2026 12:32:46 +0000
-Message-ID: <498861.r3929284414@nixpkgs.nixlore.dev>
-In-Reply-To: <498861@nixpkgs.nixlore.dev>
-References: <498861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.54.2 -> 0.54.5
+Date: Wed, 11 Mar 2026 12:33:58 +0000
+Message-ID: <498637.merged.1773232438@nixpkgs.nixlore.dev>
+In-Reply-To: <498637@nixpkgs.nixlore.dev>
+References: <498637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498861#pullrequestreview-3929284414
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 750 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as 7ed21a6abb9c0f90c88fe05f806ac2ea9b85608c.
