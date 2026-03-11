@@ -1,41 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] way-edges: 0.11.1 -> 0.12.0
-Date: Wed, 11 Mar 2026 07:20:07 +0000
-Message-ID: <498749.patch.37b234408d5c@nixpkgs.nixlore.dev>
-In-Reply-To: <498749@nixpkgs.nixlore.dev>
-References: <498749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] open-webui: 0.8.9 -> 0.8.10
+Date: Wed, 11 Mar 2026 07:28:40 +0000
+Message-ID: <498743.c4037073387@nixpkgs.nixlore.dev>
+In-Reply-To: <498743@nixpkgs.nixlore.dev>
+References: <498743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498749/commits/37b234408d5c09f05fdb770de366145700ca3707
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498743#issuecomment-4037073387
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/way-edges/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@codgician wants to merge this PR.
 
-diff --git a/pkgs/by-name/wa/way-edges/package.nix b/pkgs/by-name/wa/way-edges/package.nix
-index 0495e54e8991..bce60671acbd 100644
---- a/pkgs/by-name/wa/way-edges/package.nix
-+++ b/pkgs/by-name/wa/way-edges/package.nix
-@@ -11,15 +11,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "way-edges";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "way-edges";
-     repo = "way-edges";
-     tag = finalAttrs.version;
--    hash = "sha256-1P4iOsoQolxfVGZEe+x0DvcDwB5bdBqR0OsfL+y3qQM=";
-+    hash = "sha256-3EP+Arp2+K1zjdGaQgub67G+AgvoTLlRTSGgFTqMX9k=";
-   };
--  cargoHash = "sha256-RSCBQUZp6mxZcwsvr6OwQeXa5CmEhN8QUezv0By5j/s=";
-+  cargoHash = "sha256-E1MmCUBZSXkV0oEJ7vHiO2YawnTteu24h2+IVgB71fc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
