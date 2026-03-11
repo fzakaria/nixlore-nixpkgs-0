@@ -1,15 +1,17 @@
 From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] morgen: 3.6.19 -> 4.0.4
-Date: Wed, 11 Mar 2026 08:13:05 +0000
-Message-ID: <484568.c4037314987@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 08:15:07 +0000
+Message-ID: <484568.r3927703949@nixpkgs.nixlore.dev>
 In-Reply-To: <484568@nixpkgs.nixlore.dev>
 References: <484568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484568#issuecomment-4037314987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484568#pullrequestreview-3927703949
 X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: justanotherariel <justanotherariel@users.noreply.github.com>
