@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/merge: log when queuing/enabling merge
-Date: Wed, 11 Mar 2026 04:05:19 +0000
-Message-ID: <498718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/merge: log when queuing/enabling merge
+Date: Wed, 11 Mar 2026 04:05:20 +0000
+Message-ID: <498718.patch.ef2d0ea5dfe7@nixpkgs.nixlore.dev>
+In-Reply-To: <498718@nixpkgs.nixlore.dev>
+References: <498718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498718/commits/ef2d0ea5dfe7b6785fd46a66fb0476c5e49f9b1f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498669.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a8fce8701cc31910e83edc57b4fe8b64ea7a2d65)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498718
-base-commit: 4087954104c592856ea5c1dad0692f108faa02dd
+ ci/github-script/merge.js | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+index f0867ab3eae2..964201bc3d9e 100644
+--- a/ci/github-script/merge.js
++++ b/ci/github-script/merge.js
+@@ -194,6 +194,7 @@ async function handleMerge({
+         }`,
+         { node_id: pull_request.node_id, sha: pull_request.head.sha },
+       )
++      log('merge', 'Queued for merge')
+       return [
+         `:heavy_check_mark: [Queued](${resp.enqueuePullRequest.mergeQueueEntry.mergeQueue.url}) for merge (#306934)`,
+       ]
+@@ -215,6 +216,7 @@ async function handleMerge({
+         }`,
+         { node_id: pull_request.node_id, sha: pull_request.head.sha },
+       )
++      log('merge', 'Auto-merge enabled')
+       return [
+         `:heavy_check_mark: Enabled Auto Merge (#306934)`,
+         '',
