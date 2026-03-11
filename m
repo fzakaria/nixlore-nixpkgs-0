@@ -1,39 +1,28 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgrest: 14.5 -> 14.6
-Date: Wed, 11 Mar 2026 11:10:27 +0000
-Message-ID: <498805.patch.68e45f57db23@nixpkgs.nixlore.dev>
-In-Reply-To: <498805@nixpkgs.nixlore.dev>
-References: <498805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idescriptor: 0.2.0 -> 0.3.0
+Date: Wed, 11 Mar 2026 11:10:35 +0000
+Message-ID: <498667.c4038460786@nixpkgs.nixlore.dev>
+In-Reply-To: <498667@nixpkgs.nixlore.dev>
+References: <498667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498805/commits/68e45f57db23ff77f4c8614cf7350d60c1febbb8
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498667#issuecomment-4038460786
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/PostgREST/postgrest/releases/tag/v14.6
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@amadejkastelic wants to merge this PR.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 78cab79157da..49df704d51de 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2740,12 +2740,12 @@ with haskellLib;
-         doJailbreak
-         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
-         (overrideSrc rec {
--          version = "14.5";
-+          version = "14.6";
-           src = pkgs.fetchFromGitHub {
-             owner = "PostgREST";
-             repo = "postgrest";
-             rev = "v${version}";
--            hash = "sha256-qeFBq+d8AjwXp4YleOa0hLnBppI5+Tm1OEgB1QHWqY8=";
-+            hash = "sha256-VGEkb5Skq2u9MCJdz9xGJOoK0Dg22vAxXFRx2Xg9Dv8=";
-           };
-         })
-       ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amadejkastelic is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
