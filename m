@@ -1,28 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.44.0 -> 0.45.0
-Date: Wed, 11 Mar 2026 02:28:15 +0000
-Message-ID: <498635.c4035761385@nixpkgs.nixlore.dev>
-In-Reply-To: <498635@nixpkgs.nixlore.dev>
-References: <498635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcpad: init at version 7.6.2
+Date: Wed, 11 Mar 2026 02:29:46 +0000
+Message-ID: <498674.c4035765944@nixpkgs.nixlore.dev>
+In-Reply-To: <498674@nixpkgs.nixlore.dev>
+References: <498674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498635#issuecomment-4035761385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498674#issuecomment-4035765944
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 498674`
+Commit: [`4d1b8327615fbc915e95d4ca33654cb461dad76b`](https://github.com/NixOS/nixpkgs/commit/4d1b8327615fbc915e95d4ca33654cb461dad76b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d1b8327615fbc915e95d4ca33654cb461dad76b..pull/498674/head))
+Merge: [`e4a662f6355124d2dc57e45142eee9a118e78164`](https://github.com/NixOS/nixpkgs/commit/e4a662f6355124d2dc57e45142eee9a118e78164)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/22933778581
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- calcpad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- calcpad
