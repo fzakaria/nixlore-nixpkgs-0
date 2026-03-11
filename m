@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.20.9 -> 2.20.10
-Date: Wed, 11 Mar 2026 22:16:31 +0000
-Message-ID: <497024.merged.1773267391@nixpkgs.nixlore.dev>
-In-Reply-To: <497024@nixpkgs.nixlore.dev>
-References: <497024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop smironov
+Date: Wed, 11 Mar 2026 22:31:40 +0000
+Message-ID: <496610.rc2921332948@nixpkgs.nixlore.dev>
+In-Reply-To: <496610.patch.2000ec68c53b@nixpkgs.nixlore.dev>
+References: <496610@nixpkgs.nixlore.dev> <496610.patch.2000ec68c53b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497024
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496610#discussion_r2921332948
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56bc9e4bd56bd668a1e6e4b78356f8fec160d534.
+> diff --git a/pkgs/by-name/ya/yandex-disk/package.nix b/pkgs/by-name/ya/yandex-disk/package.nix
+> @@ -69,8 +69,7 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      homepage = "https://help.yandex.com/disk/cli-clients.xml";
+>      description = "Free cloud file storage service";
+> -    maintainers = with lib.maintainers; [
+> -      smironov
+> +    maintainers = [
+>      ];
+
+That's fine with `nix fmt` ? Ugh what i'm confused
