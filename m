@@ -1,113 +1,135 @@
 From: "Steve Roques" <steve.roques@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] minio-cpp: init at 0.3.0
-Date: Wed, 11 Mar 2026 02:58:02 +0000
-Message-ID: <498707.patch.4827df618d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] turingdb: init at 1.22
+Date: Wed, 11 Mar 2026 02:58:03 +0000
+Message-ID: <498707.patch.4d2b52ef6dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <498707@nixpkgs.nixlore.dev>
 References: <498707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498707/commits/4827df618d29ead399a0c350a92b4623db1d52f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498707/commits/4d2b52ef6dc14efc60d4dada81f50733c7416713
 X-GitHub-Login: roquess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/minio-cpp/package.nix | 92 +++++++++++++++++++++++++++
- 1 file changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/mi/minio-cpp/package.nix
+ pkgs/by-name/tu/turingdb/package.nix | 114 +++++++++++++++++++++++++++
+ 1 file changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/tu/turingdb/package.nix
 
-diff --git a/pkgs/by-name/mi/minio-cpp/package.nix b/pkgs/by-name/mi/minio-cpp/package.nix
+diff --git a/pkgs/by-name/tu/turingdb/package.nix b/pkgs/by-name/tu/turingdb/package.nix
 new file mode 100644
-index 000000000000..bb35f243f0fe
+index 000000000000..58e7ef67b7b4
 --- /dev/null
-+++ b/pkgs/by-name/mi/minio-cpp/package.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/by-name/tu/turingdb/package.nix
+@@ -0,0 +1,114 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
 +  pkg-config,
++  gitMinimal,
++  bison,
++  flex,
++  inih,
++  minio-cpp,
 +  curl,
 +  curlpp,
-+  inih,
-+  openssl,
-+  pugixml,
 +  nlohmann_json,
++  openssl,
++  openblas,
++  pugixml,
++  faiss,
 +  zlib,
++  llvmPackages_20,
++  versionCheckHook,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "minio-cpp";
-+  version = "0.3.0";
++let
++  turingstdenv = if stdenv.isDarwin then llvmPackages_20.stdenv else stdenv;
++in
++turingstdenv.mkDerivation (finalAttrs: {
++  pname = "turingdb";
++  version = "1.22";
 +
 +  src = fetchFromGitHub {
-+    owner = "minio";
-+    repo = "minio-cpp";
++    owner = "turing-db";
++    repo = "turingdb";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JKC9SYgb5+nQ3M5C6j6QLfltM+U18oaFrep4gOKPlCI=";
++    hash = "sha256-gG3KzEC90nLbIisBt4xnHXtz6LesqJxaviIkTrcTMG0=";
++
++    fetchSubmodules = true;
++
++    leaveDotGit = true;
++    postFetch = ''
++      git -C $out log -1 --format=%ct > $out/HEAD_COMMIT_TIMESTAMP
++      rm -rf $out/.git
++    '';
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        'find_package(unofficial-curlpp CONFIG REQUIRED)' \
-+        'find_package(PkgConfig REQUIRED)
-+    pkg_check_modules(CURLPP REQUIRED IMPORTED_TARGET curlpp)' \
-+      --replace-fail \
-+        'unofficial::curlpp::curlpp' \
-+        'PkgConfig::CURLPP' \
-+      --replace-fail \
-+        'find_package(unofficial-inih CONFIG REQUIRED)' \
-+        'pkg_check_modules(INIH REQUIRED IMPORTED_TARGET INIReader)' \
-+      --replace-fail \
-+        'unofficial::inih::inireader' \
-+        'PkgConfig::INIH'
-+
-+    substituteInPlace miniocpp-config.cmake.in \
-+      --replace-fail \
-+        'find_package(unofficial-curlpp CONFIG REQUIRED)' \
-+        'find_package(PkgConfig REQUIRED)
-+    pkg_check_modules(CURLPP REQUIRED IMPORTED_TARGET curlpp)' \
-+      --replace-fail \
-+        'find_package(unofficial-inih CONFIG REQUIRED)' \
-+        'pkg_check_modules(INIH REQUIRED IMPORTED_TARGET INIReader)'
-+
-+    substituteInPlace miniocpp.pc.in \
-+      --replace-fail \
-+        'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' \
-+        'libdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
-+      --replace-fail \
-+        'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' \
-+        'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
++    substituteInPlace storage/dump/DumpConfig.h \
++      --replace-fail HEAD_COMMIT_TIMESTAMP "$(cat $src/HEAD_COMMIT_TIMESTAMP)"
 +  '';
 +
 +  strictDeps = true;
++
 +  nativeBuildInputs = [
++    bison
 +    cmake
++    flex
++    gitMinimal
 +    pkg-config
 +  ];
++
 +  buildInputs = [
 +    curl
 +    curlpp
++    faiss
 +    inih
++    minio-cpp
 +    nlohmann_json
++    openblas
 +    openssl
 +    pugixml
 +    zlib
-+  ];
++  ]
++  ++ lib.optionals turingstdenv.isDarwin [ llvmPackages_20.openmp ]
++  ++ lib.optionals stdenv.isLinux [ stdenv.cc.cc.lib ];
 +
 +  cmakeFlags = [
-+    (lib.cmakeBool "MINIO_CPP_TEST" false)
-+    (lib.cmakeBool "MINIO_CPP_MAKE_DOC" false)
++    (lib.cmakeBool "NIX_BUILD" true)
++    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
++    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-fopenmp")
++    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-lgomp")
++    (lib.cmakeFeature "FLEX_INCLUDE_DIR" "${lib.getDev flex}/include")
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    (lib.cmakeFeature "OpenMP_CXX_FLAGS" "-fopenmp")
++    (lib.cmakeFeature "OpenMP_CXX_LIB_NAMES" "omp")
++    (lib.cmakeFeature "OpenMP_omp_LIBRARY" "${lib.getLib llvmPackages_20.openmp}/lib/libomp.dylib")
 +  ];
 +
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  # Upstream tests require running a TuringDB server and performing
++  # network operations, which are incompatible with the Nix build sandbox.
++  doCheck = false;
++
 +  meta = {
-+    description = "MinIO C++ Client SDK for Amazon S3 Compatible Cloud Storage";
-+    homepage = "https://github.com/minio/minio-cpp";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
++    description = "High performance in-memory column-oriented graph database engine";
++    longDescription = ''
++      TuringDB is a high-performance in-memory column-oriented graph
++      database engine designed for analytical and read-intensive workloads.
++    '';
++    homepage = "https://turingdb.ai";
++    changelog = "https://github.com/turing-db/turingdb/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsl11;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-darwin"
++    ];
++    mainProgram = "turingdb";
 +    maintainers = with lib.maintainers; [
 +      cyrusknopf
 +      drupol
