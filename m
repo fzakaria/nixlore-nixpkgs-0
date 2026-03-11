@@ -1,32 +1,27 @@
-From: "Naitrate" <Naitrate@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] xencelabs: init at 1.3.4-26
-Date: Wed, 11 Mar 2026 01:31:28 +0000
-Message-ID: <498693.c4035557003@nixpkgs.nixlore.dev>
-In-Reply-To: <498693@nixpkgs.nixlore.dev>
-References: <498693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] surfshark: init
+Date: Wed, 11 Mar 2026 01:32:12 +0000
+Message-ID: <498676.c4035559252@nixpkgs.nixlore.dev>
+In-Reply-To: <498676@nixpkgs.nixlore.dev>
+References: <498676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693#issuecomment-4035557003
-X-GitHub-Login: Naitrate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676#issuecomment-4035559252
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@FazalAAli wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :x: FazalAAli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 498693`
-Commit: `449a9c39d6e55363ddf8d7bdbf87cd0cfd6ddadb`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- xencelabs
+:x: Pull Request could not be merged (#305350)
