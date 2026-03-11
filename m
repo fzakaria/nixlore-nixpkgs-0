@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jjui: 0.10.0 -> 0.10.1
-Date: Wed, 11 Mar 2026 17:41:09 +0000
-Message-ID: <498965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jjui: 0.10.0 -> 0.10.1
+Date: Wed, 11 Mar 2026 17:41:10 +0000
+Message-ID: <498965.patch.7512c7d23d6f@nixpkgs.nixlore.dev>
+In-Reply-To: <498965@nixpkgs.nixlore.dev>
+References: <498965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498965/commits/7512c7d23d6f691d8399424cccd85e4cee38431f
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/idursun/jjui/releases/tag/v0.10.1
 Diff: https://github.com/idursun/jjui/compare/v0.10.0...v0.10.1
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498965
-base-commit: 88c3f43df17d36671344bdf7e166c05baf3d27ef
+ pkgs/by-name/jj/jjui/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
+index eec9d02b1841..b729e600c38b 100644
+--- a/pkgs/by-name/jj/jjui/package.nix
++++ b/pkgs/by-name/jj/jjui/package.nix
+@@ -1,23 +1,23 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+   nix-update-script,
+   versionCheckHook,
+   stdenv,
+ }:
+-buildGoModule (finalAttrs: {
++buildGo125Module (finalAttrs: {
+   pname = "jjui";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "idursun";
+     repo = "jjui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wGal1aulnbacP6Ovms82XKPMbUvH/rs9Rg/B40E3uls=";
++    hash = "sha256-o648hMSoEa21GqK4VGSa4hf5KP5FVu80Ea5NB2QwII0=";
+   };
+ 
+-  vendorHash = "sha256-egPW+YgRkdOdnzei5J2JmSt/98fpoo1lphsoQIK41Lg=";
++  vendorHash = "sha256-GDYgZI6X7UwnyKXOJVmqXXtm4ulA10uuX5MeqKVTheA=";
+ 
+   ldflags = [ "-X main.Version=${finalAttrs.version}" ];
+ 
