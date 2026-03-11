@@ -1,44 +1,46 @@
-From: "Ulrik Strid" <ulrik@strid.tech>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.Google.gemini-cli-vscode-ide-companion: fix install
-Date: Wed, 11 Mar 2026 16:20:30 +0000
-Message-ID: <498937.patch.1e6600e2e31c@nixpkgs.nixlore.dev>
-In-Reply-To: <498937@nixpkgs.nixlore.dev>
-References: <498937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] makeScriptWriter: use structuredAttrs instead of passAsFile, enable strictDeps
+Date: Wed, 11 Mar 2026 16:20:38 +0000
+Message-ID: <498938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498937/commits/1e6600e2e31c391bd57ec2a9c3ece8483674b00e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498938
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../Google.gemini-cli-vscode-ide-companion/default.nix    | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix b/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
-index 2c9be2011e26..87125c0ed7cb 100644
---- a/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   vscode-utils,
-+  vsce,
-   gemini-cli,
- }:
- vscode-utils.buildVscodeExtension (finalAttrs: {
-@@ -18,7 +19,12 @@ vscode-utils.buildVscodeExtension (finalAttrs: {
-     installPhase = ''
-       runHook preInstall
- 
--      npm --workspace=gemini-cli-vscode-ide-companion run package -- --out $out
-+      npm --workspace=gemini-cli-vscode-ide-companion run prepackage
-+
-+      # the bundled vsce is broken, using our packaged version
-+      pushd packages/vscode-ide-companion
-+      ${vsce}/bin/vsce package --no-dependencies --out $out
-+      popd
- 
-       runHook postInstall
-     '';
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498938
+base-commit: 3c1d3e38e09c2539433985575ca19555f49df25c
