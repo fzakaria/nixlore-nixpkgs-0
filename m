@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.7.0 -> 6.8.0
-Date: Wed, 11 Mar 2026 20:16:14 +0000
-Message-ID: <493053.c4041934572@nixpkgs.nixlore.dev>
-In-Reply-To: <493053@nixpkgs.nixlore.dev>
-References: <493053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geoalchemy2: 0.18.1 -> 0.18.4
+Date: Wed, 11 Mar 2026 23:04:51 +0000
+Message-ID: <492681.r3933022779@nixpkgs.nixlore.dev>
+In-Reply-To: <492681@nixpkgs.nixlore.dev>
+References: <492681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493053#issuecomment-4041934572
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492681#pullrequestreview-3933022779
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR should probably also be backported along with the changes from https://github.com/NixOS/nixpkgs/pull/485761 and https://github.com/NixOS/nixpkgs/pull/488618.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
