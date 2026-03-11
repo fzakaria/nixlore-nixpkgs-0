@@ -1,15 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.9 -> 2.7.10
-Date: Wed, 11 Mar 2026 22:47:08 +0000
-Message-ID: <498114.merged.1773269228@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 22:47:45 +0000
+Message-ID: <498114.c4042725982@nixpkgs.nixlore.dev>
 In-Reply-To: <498114@nixpkgs.nixlore.dev>
 References: <498114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498114
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498114#issuecomment-4042725982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7386b60c462a92ff381941f68ad73e95d3d8373b.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-498114-to-release-25.11 origin/release-25.11
+cd .worktree/backport-498114-to-release-25.11
+git switch --create backport-498114-to-release-25.11
+git cherry-pick -x 0429819150b575535d789f79f694922c8ca7fd4a
+```
