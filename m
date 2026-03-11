@@ -1,32 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ollama: ignore LICENSE collision in cudaToolkit
-Date: Wed, 11 Mar 2026 12:27:46 +0000
-Message-ID: <498861.patch.08ae964b5b40@nixpkgs.nixlore.dev>
-In-Reply-To: <498861@nixpkgs.nixlore.dev>
-References: <498861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.54.2 -> 0.54.5
+Date: Wed, 11 Mar 2026 12:28:02 +0000
+Message-ID: <498637.c4038881157@nixpkgs.nixlore.dev>
+In-Reply-To: <498637@nixpkgs.nixlore.dev>
+References: <498637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498861/commits/08ae964b5b40579be97628b8ce576ae5e5920bab
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498637#issuecomment-4038881157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Adda0 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 2eaba9c0c4f0..772fedf6fd96 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -100,6 +100,9 @@ let
-       (lib.getOutput "static" cudaPackages.cuda_cudart)
-       (lib.getBin (cudaPackages.cuda_nvcc.__spliced.buildHost or cudaPackages.cuda_nvcc))
-     ];
-+
-+    # cuda_ccl and cuda_cudart both have a LICENSE file in their output
-+    ignoreCollisions = true;
-   };
- 
-   cudaPath = lib.removeSuffix "-${cudaMajorVersion}" cudaToolkit;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Adda0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
