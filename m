@@ -1,39 +1,35 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] buildstream: 2.6.0 -> 2.7.0
-Date: Wed, 11 Mar 2026 23:55:56 +0000
-Message-ID: <498933.c4042971878@nixpkgs.nixlore.dev>
-In-Reply-To: <498933@nixpkgs.nixlore.dev>
-References: <498933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_110{,-bin}: 1.10.10 -> 1.10.11
+Date: Wed, 11 Mar 2026 23:57:55 +0000
+Message-ID: <498871.c4042978734@nixpkgs.nixlore.dev>
+In-Reply-To: <498871@nixpkgs.nixlore.dev>
+References: <498871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498933#issuecomment-4042971878
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498871#issuecomment-4042978734
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I got a BLAS test error:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```
+julia>     gc                                              |       50                      50     34.8s                                                                                                                                                                                                                        
+julia>     stress                                          |      118                     118      7.8s                                                                                                                                                                                                                        
+julia>     FAILURE                                                                                                                                                                                                                                                                                                             
+julia>                                                                                                                                                                                                                                                                                                                         
+julia> The global RNG seed was 0x58864f8ed85997df937b9086fc7b5b52.                                                                                                                                                                                                                                                             
+julia>                                                                                                                                                                                                                                                                                                                         
+julia> Error in testset LinearAlgebra/blas:                                                                                                                                                                                                                                                                                    
+julia> Test Failed at /nix/store/22dypsp03zm6421z8ws5n44c10ahs4x8-julia-1.10.11/share/julia/stdlib/v1.10/LinearAlgebra/test/blas.jl:712                                                                                                                                                                                        
+julia>   Expression: BLAS.axpy!(α, a, copy(b)) ≈ α * a + b                                                                                                                                                                                                                                                                     
+julia>    Evaluated: ComplexF64[1.9330187934128453 - 8.970730564994865im, -0.6963896877405945 + 0.8611170231579576im, -0.6963896877405945 + 0.8611170231579576im, -0.6963896877405945 + 0.8611170231579576im, -0.6963896877405945 + 0.8611170231579576im, -0.6963896877405945 + 0.8611170231579576im, -0.6963896877405945 + 0.8
+611170231579576im, -0.6963896877405945 + 0.8611170231579576im, -0.6963896877405945 + 0.8611170231579576im, -0.6963896877405945 + 0.8611170231579576im] ≈ ComplexF64[-0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 
+- 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im, -0.4334488396252506 - 0.12206773565732487im]                         
+julia>                                                                                                                                                                                                                                                                                                                         
+julia> ERROR: LoadError: Test run finished with errors                                                                                                                                                                                                                                                                         
+julia> in expression starting at /nix/store/22dypsp03zm6421z8ws5n44c10ahs4x8-julia-1.10.11/share/julia/test/runtests.jl:95                                                                                                                                                                                                     
+```
 
-Command: `nixpkgs-review pr 498933`
-Commit: [`8d1471d73f5ee8a73d46cf7d0acc9358e02e0860`](https://github.com/NixOS/nixpkgs/commit/8d1471d73f5ee8a73d46cf7d0acc9358e02e0860) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d1471d73f5ee8a73d46cf7d0acc9358e02e0860..pull/498933/head))
-Merge: [`bc0ae9ccc2f355268da6456901f7528881bc125a`](https://github.com/NixOS/nixpkgs/commit/bc0ae9ccc2f355268da6456901f7528881bc125a)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22979849471
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- buildstream
-- buildstream.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- buildstream
-- buildstream.dist
+I've seen this sort of thing be hardware-dependent before. This is on my `Intel i9-13900K`, I'll try on a different machine...
