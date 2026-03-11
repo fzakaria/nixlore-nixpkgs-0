@@ -1,48 +1,38 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theobori@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taterclient-ddnet: 10.8.6 -> 10.8.7
-Date: Wed, 11 Mar 2026 18:23:09 +0000
-Message-ID: <498981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taterclient-ddnet: 10.8.6 -> 10.8.7
+Date: Wed, 11 Mar 2026 18:23:10 +0000
+Message-ID: <498981.patch.5f489f9a0ab7@nixpkgs.nixlore.dev>
+In-Reply-To: <498981@nixpkgs.nixlore.dev>
+References: <498981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498981/commits/5f489f9a0ab70cf0225cd8dc8f6bc6e52f5e90b4
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TaterClient/TClient/compare/V10.8.6...V10.8.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498981
-base-commit: 108d0d4ef6807a6701b7c3317b7437ec1e962d2c
+ pkgs/by-name/ta/taterclient-ddnet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/taterclient-ddnet/package.nix b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+index b73722c26036..bc9075ba6a13 100644
+--- a/pkgs/by-name/ta/taterclient-ddnet/package.nix
++++ b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+@@ -33,13 +33,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taterclient-ddnet";
+-  version = "10.8.6";
++  version = "10.8.7";
+ 
+   src = fetchFromGitHub {
+     owner = "TaterClient";
+     repo = "TClient";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-7NhRJMQjap+9ppGeCYRSGgB+D3H/THmJ/PgZ4mTPls0=";
++    hash = "sha256-jGi0eRKeYVGWes4AAzasKjdSqoYrEalxVHR/dYEzSXo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
