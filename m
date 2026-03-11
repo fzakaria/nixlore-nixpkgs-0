@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd/tpm2: add pcrphase services
-Date: Wed, 11 Mar 2026 14:38:33 +0000
-Message-ID: <491564.c4039688838@nixpkgs.nixlore.dev>
-In-Reply-To: <491564@nixpkgs.nixlore.dev>
-References: <491564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: handle spaces in mount paths
+Date: Wed, 11 Mar 2026 18:30:50 +0000
+Message-ID: <491739.c4041266162@nixpkgs.nixlore.dev>
+In-Reply-To: <491739@nixpkgs.nixlore.dev>
+References: <491739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491564#issuecomment-4039688838
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491739#issuecomment-4041266162
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2853
+Latest force-push is just to bring up to date, but I've also verified the `nixos-install-tools.passthru.tests.nixos-tests.clevis*` tests are now all passing.
