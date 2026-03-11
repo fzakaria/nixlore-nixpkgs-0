@@ -1,18 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-03-07
-Date: Wed, 11 Mar 2026 10:15:02 +0000
-Message-ID: <497493.c4038052079@nixpkgs.nixlore.dev>
-In-Reply-To: <497493@nixpkgs.nixlore.dev>
-References: <497493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: allow local networking when using iserv-proxy
+Date: Wed, 11 Mar 2026 11:17:36 +0000
+Message-ID: <497113.rc2917683280@nixpkgs.nixlore.dev>
+In-Reply-To: <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
+References: <497113@nixpkgs.nixlore.dev> <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493#issuecomment-4038052079
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113#discussion_r2917683280
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `openblas` fails on aarch64-darwin (only), blocking thousands of builds
-  https://hydra.nixos.org/build/323743872
-  maintainer: @ttuegel (but not keeping hopes high in that case)
-  https://github.com/NixOS/nixpkgs/pull/499299
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -1154,5 +1155,8 @@ lib.fix (
+>      // optionalAttrs (disallowedRequisites != [ ] || disallowGhcReference) {
+>        disallowedRequisites = disallowedRequisites ++ (if disallowGhcReference then [ ghc ] else [ ]);
+>      }
+> +    // optionalAttrs __darwinAllowLocalNetworking {
+> +      __darwinAllowLocalNetworking = true; # iserv-proxy needs local network access
+> +    }
+
+I think the comment should go to where the condition is formulated actually (where the args are).
+
+```suggestion
+    // optionalAttrs (__darwinAllowLocalNetworking || args ? __darwinLocalNetworking) {
+      inherit __darwinAllowLocalNetworking;
+    }
+```
