@@ -1,19 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.torchWithRocm / rocmPackages.miopen: ROCm training fails with MIOpen SQLite schema mismatch ("table config has no column named mode")
-Date: Wed, 11 Mar 2026 15:30:34 +0000
-Message-ID: <498893.c4040053419@nixpkgs.nixlore.dev>
-In-Reply-To: <498893@nixpkgs.nixlore.dev>
-References: <498893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: k3s_1_34 -> k3s_1_35
+Date: Wed, 11 Mar 2026 15:30:44 +0000
+Message-ID: <498658.merged.1773243044@nixpkgs.nixlore.dev>
+In-Reply-To: <498658@nixpkgs.nixlore.dev>
+References: <498658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498893#issuecomment-4040053419
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498658
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to repro this issue.
-
-> I also hit earlier MIOpen issues around HIPRTC architecture propagation
-
-That one has a pending fix: https://github.com/NixOS/nixpkgs/pull/498395
+Merged into master as aa0bb4853836d00d5a5f36670e790a4844faccf7.
