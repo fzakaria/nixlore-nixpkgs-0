@@ -1,15 +1,27 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cliamp: init at 1.20.1
-Date: Wed, 11 Mar 2026 17:17:31 +0000
-Message-ID: <497321.c4040796961@nixpkgs.nixlore.dev>
-In-Reply-To: <497321@nixpkgs.nixlore.dev>
-References: <497321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briar-desktop: 0.6.4-beta -> 0.6.5-beta
+Date: Wed, 11 Mar 2026 17:27:46 +0000
+Message-ID: <497317.c4040866081@nixpkgs.nixlore.dev>
+In-Reply-To: <497317@nixpkgs.nixlore.dev>
+References: <497317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497321#issuecomment-4040796961
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497317#issuecomment-4040866081
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera added both, guess it's better to have all functionality built in
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497317 --package briar-desktop`
+Commit: `6783864eba4fc947883da18f7a2e2e360d9b2bba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- briar-desktop
