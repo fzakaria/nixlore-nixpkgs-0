@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.8.3925.74 -> 7.8.3925.76
-Date: Wed, 11 Mar 2026 17:34:59 +0000
-Message-ID: <498946.merged.1773250499@nixpkgs.nixlore.dev>
-In-Reply-To: <498946@nixpkgs.nixlore.dev>
-References: <498946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.clr: drop unmaintained AMD OpenCL test
+Date: Wed, 11 Mar 2026 17:36:03 +0000
+Message-ID: <498583.r3931326777@nixpkgs.nixlore.dev>
+In-Reply-To: <498583@nixpkgs.nixlore.dev>
+References: <498583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498583#pullrequestreview-3931326777
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c1e2996b51184075fbd4f02ba5ff65ddf86b89e4.
+Approved.
+
+Interesting, how did it break?
+
+I think it was already unmaintained when the test was added, but there are not many OpenCL samples, so something old was better than nothing…
+Anyway, removing it is fine with me.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
