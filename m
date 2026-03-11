@@ -1,48 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dump_syms: 2.3.6 -> 2.3.7
-Date: Wed, 11 Mar 2026 14:14:17 +0000
-Message-ID: <498888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dump_syms: 2.3.6 -> 2.3.7
+Date: Wed, 11 Mar 2026 14:14:18 +0000
+Message-ID: <498888.patch.7dd3eb9356d1@nixpkgs.nixlore.dev>
+In-Reply-To: <498888@nixpkgs.nixlore.dev>
+References: <498888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498888/commits/7dd3eb9356d10b96666dfc4a1c089cf5bd268058
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mozilla/dump_syms/blob/v2.3.7/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498888
-base-commit: 78fd69c6d275e8a0e699cb4453903d3ad0ace985
+ pkgs/by-name/du/dump_syms/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/du/dump_syms/package.nix b/pkgs/by-name/du/dump_syms/package.nix
+index 92e047b1b431..fde3b759d734 100644
+--- a/pkgs/by-name/du/dump_syms/package.nix
++++ b/pkgs/by-name/du/dump_syms/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dump_syms";
+-  version = "2.3.6";
++  version = "2.3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "dump_syms";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ABfjLV6WMIiaSiyfR/uxL6+VyO/pO6oZjbJSAxRGXuE=";
++    hash = "sha256-fCplZFp+yONBd2HDDlX/6XcmnQFbsnVmiS5b8fqGOAE=";
+   };
+ 
+-  cargoHash = "sha256-t9xK7epfBp1XgewlAuAnInlKQDQ+3gVNmJoLNcey8YU=";
++  cargoHash = "sha256-guJgkcldcKvi3XWolAqyB5bFzlSMNQQMzri6axGJpLo=";
+ 
+   nativeBuildInputs = [
+     pkg-config
