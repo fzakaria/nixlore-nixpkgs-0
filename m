@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dos2unix: 7.5.2 -> 7.5.4
-Date: Tue, 10 Mar 2026 01:39:31 +0000
-Message-ID: <452112.merged.1773106771@nixpkgs.nixlore.dev>
-In-Reply-To: <452112@nixpkgs.nixlore.dev>
-References: <452112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] haskellPackages: stackage LTS 24.12 -> LTS 24.16
+Date: Wed, 11 Mar 2026 07:53:39 +0000
+Message-ID: <452254.c4037208295@nixpkgs.nixlore.dev>
+In-Reply-To: <452254@nixpkgs.nixlore.dev>
+References: <452254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452112
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254#issuecomment-4037208295
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f3ce683b7534e3ea3216be6e2767a2a7825a068.
+> attoparsec failure is https://github.com/haskell/attoparsec/issues/232, probably succeeds after restarting.
+
+We keep having to restart it repeatedly.  That's frankly quite annoying, as there's no good way of restarting packages failed because of attoparsec (thousands).  Restarting all builds is possible but expensive.
+
+As noone seems to care about this test failing, I guess we simply skip it?
