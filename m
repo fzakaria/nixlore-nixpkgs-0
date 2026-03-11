@@ -1,31 +1,27 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python-ly: add yiyu as maintainer
-Date: Wed, 11 Mar 2026 06:24:51 +0000
-Message-ID: <498736.patch.90e4e9a25bea@nixpkgs.nixlore.dev>
-In-Reply-To: <498736@nixpkgs.nixlore.dev>
-References: <498736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: remove unecessary skipped tests
+Date: Wed, 11 Mar 2026 06:24:56 +0000
+Message-ID: <498560.c4036816047@nixpkgs.nixlore.dev>
+In-Reply-To: <498560@nixpkgs.nixlore.dev>
+References: <498560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498736/commits/90e4e9a25bea89b08bf2a65ff3f98a11be69f5bb
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498560#issuecomment-4036816047
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-ly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-ly/default.nix b/pkgs/development/python-modules/python-ly/default.nix
-index 72b916d6b511..9ba70ff6d9e9 100644
---- a/pkgs/development/python-modules/python-ly/default.nix
-+++ b/pkgs/development/python-modules/python-ly/default.nix
-@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
-     '';
-     homepage = "https://pypi.org/project/python-ly";
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ yiyu ];
-     mainProgram = "ly";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498560`
+Commit: `2d5014acc3b14b31123a611cece933cc6099e668`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-semver-checks
