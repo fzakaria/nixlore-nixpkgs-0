@@ -1,41 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FileBrowser Quantum Incomplete Remediation of CVE-2026-27611: Password-Protected Share Bypass via /public/api/share/info
-Date: Wed, 11 Mar 2026 12:23:52 +0000
-Message-ID: <498855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?SiYuan_has_a_SVG_Sanitizer_Bypass_via_Whitespace_in_`javascript?= =?utf-8?q?:`_URI_=E2=80=94_Unauthenticated_XSS?=
+Date: Wed, 11 Mar 2026 12:23:55 +0000
+Message-ID: <498856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498856
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-30933](https://nvd.nist.gov/vuln/detail/CVE-2026-30933)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0621)
-- affected package maintainers: cc @JocimSus, @Denperidge
+- [CVE-2026-31809](https://nvd.nist.gov/vuln/detail/CVE-2026-31809)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0622)
+- affected package maintainers: cc @TomaSajt, @L-Trump
 
 ## Description
 
-FileBrowser Quantum is a free, self-hosted, web-based file manager. Prior to 1.3.1-beta and 1.2.2-stable, the remediation for CVE-2026-27611 is incomplete. Password protected shares still disclose tokenized downloadURL via /public/api/share/info. This vulnerability is fixed in 1.3.1-beta and 1.2.2-stable.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+SiYuan is a personal knowledge management system. Prior to 3.5.10, SiYuan's SVG sanitizer (SanitizeSVG) checks href attributes for the javascript: prefix using strings.HasPrefix(). However, inserting ASCII tab (&#9;), newline (&#10;), or carriage return (&#13;) characters inside the javascript: string bypasses this prefix check. Browsers strip these characters per the WHATWG URL specification before parsing the URL scheme, so the JavaScript still executes. This allows an attacker to inject executable JavaScript into the unauthenticated /api/icon/getDynamicIcon endpoint, creating a reflected XSS. This is a second bypass of the fix for CVE-2026-29183 (fixed in v3.5.9). This vulnerability is fixed in 3.5.10.
 
 Affected packages
-- `filebrowser-quantum` (1.1.0-stable@nixos-unstable)
+- `siyuan` (3.5.4@nixos-25.11, 3.5.8@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/gtsteffaniak/filebrowser/security/advisories/GHSA-525j-95gf-766f
+https://github.com/siyuan-note/siyuan/security/advisories/GHSA-pmc9-f5qr-2pcr
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/498855
+GitHub: https://github.com/NixOS/nixpkgs/issues/498856
