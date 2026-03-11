@@ -1,42 +1,41 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] keepassxc: 2.7.11 -> 2.7.12
-Date: Wed, 11 Mar 2026 01:16:04 +0000
-Message-ID: <498693.patch.d208f3497789@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] jsonschema-cli: 0.44.0 -> 0.45.0
+Date: Wed, 11 Mar 2026 01:16:05 +0000
+Message-ID: <498693.patch.9e0d9e023ca4@nixpkgs.nixlore.dev>
 In-Reply-To: <498693@nixpkgs.nixlore.dev>
 References: <498693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/d208f34977895cc31497d5e28661da8b3f9a960b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/9e0d9e023ca45a4c6c0247de17fea6b7da832183
 X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.12
-Diff:
-https://github.com/keepassxreboot/keepassxc/compare/2.7.11...2.7.12
 ---
- pkgs/by-name/ke/keepassxc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/js/jsonschema-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
-index 54aca4151e4a..8d82df3b9edb 100644
---- a/pkgs/by-name/ke/keepassxc/package.nix
-+++ b/pkgs/by-name/ke/keepassxc/package.nix
-@@ -37,13 +37,13 @@
+diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
+index 5f4dcea86851..65817362a240 100644
+--- a/pkgs/by-name/js/jsonschema-cli/package.nix
++++ b/pkgs/by-name/js/jsonschema-cli/package.nix
+@@ -9,15 +9,15 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keepassxc";
--  version = "2.7.11";
-+  version = "2.7.12";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jsonschema-cli";
+-  version = "0.44.0";
++  version = "0.45.0";
  
-   src = fetchFromGitHub {
-     owner = "keepassxreboot";
-     repo = "keepassxc";
-     tag = finalAttrs.version;
--    hash = "sha256-Hec3RBC/f0GV6ZBniy+BjMAkABlg111mShrQv0aYm6g=";
-+    hash = "sha256-eg8jRaSJdRBpEOHQ8E3jXcdwRzsnyq6r4RLyltdpIB8=";
+   src = fetchCrate {
+     pname = "jsonschema-cli";
+     inherit (finalAttrs) version;
+-    hash = "sha256-rytVrWBvUMaUZvHV4emXSnTUl4eC4uR8HS/1J4j9GwA=";
++    hash = "sha256-9pz07T7i7pxNNOV/YGbneIA45VG9uBzhI+ygwknW07Q=";
    };
  
-   env =
+-  cargoHash = "sha256-P8o0tAcFQPu5ta8qc8basn1+XjHvyjn1aGCW16kuYug=";
++  cargoHash = "sha256-EiLXX0wZi9v8vsMxCeg8/XMfWH9FckuNjqPpLEUK5lc=";
+ 
+   preCheck = ''
+     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
