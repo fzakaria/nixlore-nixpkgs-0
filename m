@@ -1,17 +1,24 @@
-From: "Naitrate" <Naitrate@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] megacmd-bin: init at 2.4.0
-Date: Wed, 11 Mar 2026 00:41:15 +0000
-Message-ID: <463022.c4035401630@nixpkgs.nixlore.dev>
-In-Reply-To: <463022@nixpkgs.nixlore.dev>
-References: <463022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
+Date: Wed, 11 Mar 2026 10:50:58 +0000
+Message-ID: <463029.c4038319075@nixpkgs.nixlore.dev>
+In-Reply-To: <463029@nixpkgs.nixlore.dev>
+References: <463029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463022#issuecomment-4035401630
-X-GitHub-Login: Naitrate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#issuecomment-4038319075
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if this is helpful any, but recently I put together a custom package that wraps around the Arch Linux build of megacmd. Only thing that doesn't seem to work with this is the mega-exec version command. Was able to sign in and get some builds of things uploaded without issue.
+This seems to cause multiple issues:
 
-https://gist.github.com/Naitrate/831b91174d3086652c5acf4514fc1ba9
+1. sudo FIDO PIN and password promps don't function
+1. terminal is left in a weird state after the command finished
+1. activation script output is printed with a lot of extra spacing in between
+
+For the spacing, see this screenshot:
+https://github.com/user-attachments/assets/4a72642d-d61d-48b6-85a5-20b4efa9cb10
+
+I think that I fixed the first two issues in https://github.com/NixOS/nixpkgs/pull/498801 but not the spacing issue.
