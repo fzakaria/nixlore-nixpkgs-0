@@ -1,32 +1,55 @@
-From: "kilyanni" <github@nkilian.org>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] intel-oneapi: replace callPackage with recurseIntoAttrs
-Date: Wed, 11 Mar 2026 04:25:47 +0000
-Message-ID: <498719.patch.aeace2ea6dd3@nixpkgs.nixlore.dev>
-In-Reply-To: <498719@nixpkgs.nixlore.dev>
-References: <498719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] xencelabs: init at 1.3.4-26
+Date: Wed, 11 Mar 2026 04:27:26 +0000
+Message-ID: <498720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498719/commits/aeace2ea6dd38afbc3682226135a62bf12321f68
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498720
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using callPackage on an attrset resulted in the package being invisible to tools like nixpkgs-review and NixOS search
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is an initial commit for the Xencelabs drivers for Linux (x86-64), and my first time submitting a PR for a new package. It is using the Arch Linux tar.gz archive as a base, and at one point I had to reference some PKGBUILD files from the AUR to fix the device configs being missing (hence why I opted towards a custom startup script which copies the necessary files to "~/.local/share/xencelabs" if they don't already exist). I also happened to notice that config files were being copied when I attempted to install the .rpm package on a Fedora LiveUSB to see if it had the same issue with the missing devices in the menu like what happened in NixOS. I'm unsure if any further work will be necessary for the config modules, but from my testing, the package part of this commit is functional.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9722c8d80068..9111075e275c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1635,7 +1635,7 @@ with pkgs;
- 
-   coreboot-configurator = libsForQt5.callPackage ../tools/misc/coreboot-configurator { };
- 
--  intel-oneapi = callPackage ../development/libraries/intel-oneapi { };
-+  intel-oneapi = recurseIntoAttrs (callPackage ../development/libraries/intel-oneapi { });
- 
-   cambrinary = python3Packages.callPackage ../applications/misc/cambrinary { };
- 
+The Xencelabs drivers are necessary piece of software to get their devices like the Xencelabs Quick Keys functional, which currently isn't supported by software like OpenTabletDriver, hence this commit. Fortunately, there's no kernel modules or the sorts being done, it's just dependent on libusb, some udev rules, and some QT5 libraries.
+
+I initially worked on this package on my own system dotfiles using a custom pkg to test things.
+
+Homepage:
+[https://www.xencelabs.com/us/support/download-drivers](https://www.xencelabs.com/us/support/download-drivers)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498720
+base-commit: 4c98385438c97497e55bbd754b193830dd62f6e6
