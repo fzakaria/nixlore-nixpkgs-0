@@ -1,30 +1,48 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.libplasma: Install generated headers
-Date: Wed, 11 Mar 2026 13:10:18 +0000
-Message-ID: <498862.c4039108760@nixpkgs.nixlore.dev>
-In-Reply-To: <498862@nixpkgs.nixlore.dev>
-References: <498862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python315: 3.15.0a6 -> 3.15.0a7
+Date: Wed, 11 Mar 2026 13:11:25 +0000
+Message-ID: <498869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498862#issuecomment-4039108760
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498869
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it locally fails with:
-```
-[994/2435] Building CXX object shell/CMakeFiles/plasmashell_osd.dir/osdwindow.cpp.o
-FAILED: [code=1] shell/CMakeFiles/plasmashell_osd.dir/osdwindow.cpp.o
-/nix/store/kbw2j1vag664b3sj3rjwz9v53cqx87sb-gcc-wrapper-15.2.0/bin/g++ -DKCOREADDONS_LIB -DKF_DEPRECATED_WARNINGS_SINCE=0x60000 -DKF_DISABLE_DEPRECATED_BEFORE_AND_AT=0x56200 -DPLASMA_DEPRECATED="" -DQT_CORE_LIB -DQT_DEPRECATED_WARNINGS -DQT_DEPRECATED_WARNINGS_SINCE=0x60000 -DQT_DIS>
-In file included from /nix/store/l6zf53xzf48hkwipxd8i03bkaivwi85f-libplasma-6.6.2-dev/include/PlasmaQuick/PlasmaQuick/PlasmaShellWaylandIntegration:1,
-                 from /build/plasma-workspace-6.6.2/shell/osdwindow.cpp:10:
-/nix/store/l6zf53xzf48hkwipxd8i03bkaivwi85f-libplasma-6.6.2-dev/include/PlasmaQuick/plasmaquick/plasmashellwaylandintegration.h:14:10: fatal error: qwayland-plasma-shell.h: No such file or directory
-   14 | #include "qwayland-plasma-shell.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-```
+https://docs.python.org/3.15/whatsnew/changelog.html#python-3-15-0-alpha-7
 
-Commit: `90262a3a4bde5120a24b8ddbf88ecf42301e8225`
+## Things done
 
-It just downloaded the build for `plasma-workspace` for me (which it did not do before). When rebuilding my system, it still fails, probably because I have some custom `plasma-pa` patch that changes the hash of `plasma-workspace`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498869
+base-commit: a0f2821b48406ae8e34aed85dfc02bf3799e1f79
