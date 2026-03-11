@@ -1,15 +1,21 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Envoy HTTP: filter chain execution on reset streams causing UAF crash
-Date: Wed, 11 Mar 2026 16:13:06 +0000
-Message-ID: <498816.closed.1773245586@nixpkgs.nixlore.dev>
-In-Reply-To: <498816@nixpkgs.nixlore.dev>
-References: <498816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init autotitle
+Date: Wed, 11 Mar 2026 16:13:07 +0000
+Message-ID: <498585.r3930798390@nixpkgs.nixlore.dev>
+In-Reply-To: <498585@nixpkgs.nixlore.dev>
+References: <498585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498816
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498585#pullrequestreview-3930798390
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+Please rebase/clean up your commit history. The PR should consist of exactly two commits:
+- one commit adding yourself to the maintainer list, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer
+- one commit to introduce the package
+
+As you have already released v1.16.0 of this tool, please bump the version in this PR.
