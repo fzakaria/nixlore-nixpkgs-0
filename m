@@ -1,15 +1,15 @@
 From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] keepassxc: 2.7.11 -> 2.7.12 (#498605)
-Date: Wed, 11 Mar 2026 01:16:13 +0000
-Message-ID: <498693.patch.17dfb423c22e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] elephant: 2.20.0 -> 2.20.2 (#498657)
+Date: Wed, 11 Mar 2026 01:16:14 +0000
+Message-ID: <498693.patch.170c377a6ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <498693@nixpkgs.nixlore.dev>
 References: <498693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/17dfb423c22e05917501bae79d343269b28140d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/170c377a6ed09cda097f6c39278184e042a7e56d
 X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 17dfb423c22e05917501bae79d343269b28140d8 is a merge and has no patch of its own.]
+[nixlore: commit 170c377a6ed09cda097f6c39278184e042a7e56d is a merge and has no patch of its own.]
