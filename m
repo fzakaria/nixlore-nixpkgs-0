@@ -1,41 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] jsonschema-cli: 0.44.0 -> 0.45.0
-Date: Wed, 11 Mar 2026 01:16:05 +0000
-Message-ID: <498693.patch.9e0d9e023ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] elephant: 2.20.0 -> 2.20.2
+Date: Wed, 11 Mar 2026 01:16:06 +0000
+Message-ID: <498693.patch.b13f7476fb39@nixpkgs.nixlore.dev>
 In-Reply-To: <498693@nixpkgs.nixlore.dev>
 References: <498693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/9e0d9e023ca45a4c6c0247de17fea6b7da832183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/b13f7476fb39d68c853405d656808e27fbd94ca1
 X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/js/jsonschema-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/elephant/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
-index 5f4dcea86851..65817362a240 100644
---- a/pkgs/by-name/js/jsonschema-cli/package.nix
-+++ b/pkgs/by-name/js/jsonschema-cli/package.nix
-@@ -9,15 +9,15 @@
+diff --git a/pkgs/by-name/el/elephant/package.nix b/pkgs/by-name/el/elephant/package.nix
+index e6368776df91..aad099a93348 100644
+--- a/pkgs/by-name/el/elephant/package.nix
++++ b/pkgs/by-name/el/elephant/package.nix
+@@ -74,13 +74,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "elephant";
+-  version = "2.20.0";
++  version = "2.20.2";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jsonschema-cli";
--  version = "0.44.0";
-+  version = "0.45.0";
- 
-   src = fetchCrate {
-     pname = "jsonschema-cli";
-     inherit (finalAttrs) version;
--    hash = "sha256-rytVrWBvUMaUZvHV4emXSnTUl4eC4uR8HS/1J4j9GwA=";
-+    hash = "sha256-9pz07T7i7pxNNOV/YGbneIA45VG9uBzhI+ygwknW07Q=";
+   src = fetchFromGitHub {
+     owner = "abenz1267";
+     repo = "elephant";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-r2ucLztXQFRu70VrGtNcL3PONyazxDPwq/hSn7opD+I=";
++    hash = "sha256-RvCzINnVISBT3d0F1DoIcQFbQsbRJISW9qZeKTzmNaA=";
    };
  
--  cargoHash = "sha256-P8o0tAcFQPu5ta8qc8basn1+XjHvyjn1aGCW16kuYug=";
-+  cargoHash = "sha256-EiLXX0wZi9v8vsMxCeg8/XMfWH9FckuNjqPpLEUK5lc=";
- 
-   preCheck = ''
-     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+   vendorHash = "sha256-tO+5x2FIY1UBvWl9x3ZSpHwTWUlw1VNDTi9+2uY7xdU=";
