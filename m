@@ -1,63 +1,29 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-netgear-plus: init at 0.4.7
-Date: Wed, 11 Mar 2026 18:47:50 +0000
-Message-ID: <496282.r3931686012@nixpkgs.nixlore.dev>
-In-Reply-To: <496282@nixpkgs.nixlore.dev>
-References: <496282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc902Binary: fix evaluation of package set
+Date: Wed, 11 Mar 2026 18:49:07 +0000
+Message-ID: <496292.rc2920304556@nixpkgs.nixlore.dev>
+In-Reply-To: <496292.rc2919041154@nixpkgs.nixlore.dev>
+References: <496292@nixpkgs.nixlore.dev> <496292.rc2919041154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496282#pullrequestreview-3931686012
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496292#discussion_r2920304556
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#496282](https://github.com/NixOS/nixpkgs/pull/496282)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+> @@ -37,4 +37,17 @@ self: super: {
+> [...]
+> +  # or Hackage released version for (though they may not build).
+> +  Cabal-syntax = self.Cabal-syntax_3_6_0_0;
+> +  semaphore-compat = self.semaphore-compat_1_0_0;
+> +  os-string = self.os-string_2_0_10;
+> +
+> +  # core pkgs on later GHCs we can't provide at all
+> +  system-cxx-std-lib = null;
+> +  ghc-experimental = null;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+So, do I understand correctly that we should technically add this for every `configuration-ghc-xxx` file?
 
-Command: `nixpkgs-review pr 496282`
-Commit: [`19d719d7c96f874dfacab1c67313b2f74702e607`](https://github.com/NixOS/nixpkgs/commit/19d719d7c96f874dfacab1c67313b2f74702e607) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19d719d7c96f874dfacab1c67313b2f74702e607..pull/496282/head))
-Merge: [`8487d76fa6982c7fa52edd01dd0845b7b533e3eb`](https://github.com/NixOS/nixpkgs/commit/8487d76fa6982c7fa52edd01dd0845b7b533e3eb)
-
-Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/22968728274
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.py-netgear-plus
-- python313Packages.py-netgear-plus.dist
-- python314Packages.py-netgear-plus
-- python314Packages.py-netgear-plus.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.py-netgear-plus
-- python313Packages.py-netgear-plus.dist
-- python314Packages.py-netgear-plus
-- python314Packages.py-netgear-plus.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.py-netgear-plus
-- python313Packages.py-netgear-plus.dist
-- python314Packages.py-netgear-plus
-- python314Packages.py-netgear-plus.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.py-netgear-plus
-- python313Packages.py-netgear-plus.dist
-- python314Packages.py-netgear-plus
-- python314Packages.py-netgear-plus.dist
+And if the answer is yes: Why do we add these things in `configuration-ghc-xxx` in the first place, and not in something like `-common`?
