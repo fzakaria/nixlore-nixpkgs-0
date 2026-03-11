@@ -1,48 +1,30 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 8.18.0 -> 8.19.0
-Date: Wed, 11 Mar 2026 19:35:16 +0000
-Message-ID: <499006.patch.df6cab7c1282@nixpkgs.nixlore.dev>
-In-Reply-To: <499006@nixpkgs.nixlore.dev>
-References: <499006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moe: adds myself as maintainer, and package update
+Date: Wed, 11 Mar 2026 19:35:31 +0000
+Message-ID: <499002.c4041675200@nixpkgs.nixlore.dev>
+In-Reply-To: <499002@nixpkgs.nixlore.dev>
+References: <499002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499006/commits/df6cab7c12820f42c8b586be4ad87d900475b0be
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499002#issuecomment-4041675200
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/ch/8.19.0.html
+## `nixpkgs-review` result
 
-Fixes CVE-2026-3805
-Fixes CVE-2026-3784
-Fixes CVE-2026-3783
-Fixes CVE-2026-1965
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Command: `nixpkgs-review pr 499002`
+Commit: [`3da757976b64e20e17eaccb4ae0f7f9e56a3451c`](https://github.com/NixOS/nixpkgs/commit/3da757976b64e20e17eaccb4ae0f7f9e56a3451c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3da757976b64e20e17eaccb4ae0f7f9e56a3451c..pull/499002/head))
+Merge: [`222630a2a2b6766be1f2413a7792cb78f90806df`](https://github.com/NixOS/nixpkgs/commit/222630a2a2b6766be1f2413a7792cb78f90806df)
+
+Logs: https://github.com/Videl/nixpkgs-review-gha/actions/runs/22970825482
+
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 57b03c5f33a5..934ad3ef85c8 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -87,7 +87,7 @@ assert
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.18.0";
-+  version = "8.19.0";
- 
-   src = fetchurl {
-     urls = [
-@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-QN95Fm50qiAUk2XhHuTHmKRq1Xw05PaP0TEA4smpGUY=";
-+    hash = "sha256-TrQUiXkNGeGQ16x+GOgoV83Wivj05mspLO1WLTM/Ed8=";
-   };
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+  :white_check_mark: 1 package built:
+
+- moe
