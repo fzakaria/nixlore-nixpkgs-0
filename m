@@ -1,55 +1,25 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "Toboi" <Toboi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
-Date: Wed, 11 Mar 2026 14:28:21 +0000
-Message-ID: <498877.c4039613133@nixpkgs.nixlore.dev>
-In-Reply-To: <498877@nixpkgs.nixlore.dev>
-References: <498877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: Respect $CLANGD_FLAGS in wrapper
+Date: Wed, 11 Mar 2026 14:28:37 +0000
+Message-ID: <498874.rc2918744519@nixpkgs.nixlore.dev>
+In-Reply-To: <498874.rc2918571340@nixpkgs.nixlore.dev>
+References: <498874@nixpkgs.nixlore.dev> <498874.rc2918571340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498877#issuecomment-4039613133
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498874#discussion_r2918744519
+X-GitHub-Login: Toboi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#498877](https://github.com/NixOS/nixpkgs/pull/498877)
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -46,6 +46,13 @@ for arg in "$@"; do
+>    fi
+>  done
+>  
+> +# clangd also takes arguments via $CLANGD_FLAGS, so we have to check those too
+> +if [[ $(basename $0) == "clangd" ]]; then
+> +  if [[ $CLANGD_FLAGS == *"--query-driver"* ]]; then
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 498877`
-Commit: [`0586c6b66f4299a838d9d10157a7985b07d41883`](https://github.com/NixOS/nixpkgs/commit/0586c6b66f4299a838d9d10157a7985b07d41883) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0586c6b66f4299a838d9d10157a7985b07d41883..pull/498877/head))
-Merge: [`4354993248e65503be24c6471fb2a841683823bd`](https://github.com/NixOS/nixpkgs/commit/4354993248e65503be24c6471fb2a841683823bd)
-
-Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/22956005453
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
+At first I tried this, but it got somewhat complex to cleanly handle edge cases with whitespaces inside of arguments, e.g. `CLANGD_FLAGS='--some-arg="example --query-driver"'`.
+I assumed that the current approximation would be good enough. Do you think splitting the variable on whitespaces would suffice?
