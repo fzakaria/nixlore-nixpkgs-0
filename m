@@ -1,28 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-tube: 1.5.8 -> 1.6.0
-Date: Wed, 11 Mar 2026 10:05:35 +0000
-Message-ID: <498773.c4037993262@nixpkgs.nixlore.dev>
-In-Reply-To: <498773@nixpkgs.nixlore.dev>
-References: <498773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edid-generator: use structuredAttrs instead of passAsFile
+Date: Wed, 11 Mar 2026 10:06:17 +0000
+Message-ID: <498576.c4037997948@nixpkgs.nixlore.dev>
+In-Reply-To: <498576@nixpkgs.nixlore.dev>
+References: <498576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498773#issuecomment-4037993262
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498576#issuecomment-4037997948
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theCapypara wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: theCapypara is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+1. doesn't look like the code actualy use the `__structuredAttrs`, it simply writes the envvar using `echo` making it a bit less efficient 
+2. I use the upstream version daily and don't have any issues with it (just checked the `/run/current-system/firmware/edid/`), I'll try to confirm after the nixpkgs update (will build for ~2h because i didn't do it for a while)
