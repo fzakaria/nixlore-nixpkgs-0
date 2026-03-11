@@ -1,43 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ImageMagick has a heap-based buffer overflow in UHDR encoder
-Date: Wed, 11 Mar 2026 12:22:40 +0000
-Message-ID: <498844@nixpkgs.nixlore.dev>
+Subject: SiYuan has a Path Traversal in /export Endpoint Allows Arbitrary File Read and Secret Leakage
+Date: Wed, 11 Mar 2026 12:22:43 +0000
+Message-ID: <498845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498845
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-30931](https://nvd.nist.gov/vuln/detail/CVE-2026-30931)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0611)
-- affected package maintainers: cc @faukah, @rhendric, @dotlambda
+- [CVE-2026-30869](https://nvd.nist.gov/vuln/detail/CVE-2026-30869)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0612)
+- affected package maintainers: cc @TomaSajt, @L-Trump
 
 ## Description
 
-ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-16, a heap-based buffer overflow in the UHDR encoder can happen due to truncation of a value and it would allow an out of bounds write. This vulnerability is fixed in 7.1.2-16.
+SiYuan is a personal knowledge management system. Prior to 3.5.10, a path traversal vulnerability in the /export endpoint allows an attacker to read arbitrary files from the server filesystem. By exploiting double‑encoded traversal sequences, an attacker can access sensitive files such as conf/conf.json, which contains secrets including the API token, cookie signing key, and workspace access authentication code. Leaking these secrets may enable administrative access to the SiYuan kernel API, and in certain deployment scenarios could potentially be chained into remote code execution (RCE). This vulnerability is fixed in 3.5.10.
 
-CVSS CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): High (H)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `imagemagick` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
-- `imagemagickBig` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
-- `imagemagick_light` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
+- `siyuan` (3.5.4@nixos-25.11, 3.5.8@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-h95r-c8c7-mrwx
+https://github.com/siyuan-note/siyuan/security/advisories/GHSA-2h2p-mvfx-868w
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/498844
+GitHub: https://github.com/NixOS/nixpkgs/issues/498845
