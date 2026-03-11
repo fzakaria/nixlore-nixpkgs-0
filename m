@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.tencentcloud-sdk-python: 3.1.52 -> 3.1.53
-Date: Wed, 11 Mar 2026 20:18:43 +0000
-Message-ID: <499018.patch.f3f155cd5358@nixpkgs.nixlore.dev>
-In-Reply-To: <499018@nixpkgs.nixlore.dev>
-References: <499018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinfoil-cli: 0.12.1 -> 0.12.2
+Date: Wed, 11 Mar 2026 20:21:30 +0000
+Message-ID: <499003.merged.1773260490@nixpkgs.nixlore.dev>
+In-Reply-To: <499003@nixpkgs.nixlore.dev>
+References: <499003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499018/commits/f3f155cd53583ad98cab969b41bb850c30a2933b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.52...3.1.53
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.53/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 7a6263d9d405..d9e9f69f8572 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.52";
-+  version = "3.1.53";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-CSjZtlkoO74xzKndG3CTQVfPOyjkCKP1U8Qiu1AEV2Q=";
-+    hash = "sha256-46so2haT1Skw9fTtYj9XeJfc5usp5ZnJXAWJX2WJcr0=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as c5f19fa24a64d3c0278e117a140d72c034977a37.
