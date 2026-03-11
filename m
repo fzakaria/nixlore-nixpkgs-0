@@ -1,66 +1,66 @@
 From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.keepkey-agent: remove
-Date: Wed, 11 Mar 2026 21:00:30 +0000
-Message-ID: <499027.patch.2174beba2a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.ledger-agent: remove
+Date: Wed, 11 Mar 2026 21:00:31 +0000
+Message-ID: <499027.patch.6dbf46c0023a@nixpkgs.nixlore.dev>
 In-Reply-To: <499027@nixpkgs.nixlore.dev>
 References: <499027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499027/commits/2174beba2a84c61a4620372fe03507b9df8df490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499027/commits/6dbf46c0023a2bad8cdba641792d32b77dcb2139
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dropped KeepKey support in libagent 0.16.0.
+Upstream dropped Ledger support in libagent 0.16.0.
 ---
- .../python-modules/keepkey-agent/default.nix  | 42 -------------------
+ .../python-modules/ledger-agent/default.nix   | 43 -------------------
  pkgs/top-level/aliases.nix                    |  3 +-
  pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-aliases.nix             |  3 +-
  pkgs/top-level/python-packages.nix            |  2 -
- 5 files changed, 4 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/development/python-modules/keepkey-agent/default.nix
+ 5 files changed, 4 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/ledger-agent/default.nix
 
-diff --git a/pkgs/development/python-modules/keepkey-agent/default.nix b/pkgs/development/python-modules/keepkey-agent/default.nix
+diff --git a/pkgs/development/python-modules/ledger-agent/default.nix b/pkgs/development/python-modules/ledger-agent/default.nix
 deleted file mode 100644
-index 96da71f35b7d..000000000000
---- a/pkgs/development/python-modules/keepkey-agent/default.nix
+index 12a16dc0ecad..000000000000
+--- a/pkgs/development/python-modules/ledger-agent/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,43 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  keepkey,
+-  ledgerblue,
 -  setuptools,
 -  libagent,
 -  wheel,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "keepkey-agent";
+-  pname = "ledger-agent";
 -  version = "0.9.0";
 -  format = "setuptools";
 -
 -  src = fetchPypi {
--    pname = "keepkey_agent";
+-    pname = "ledger_agent";
 -    inherit version;
--    sha256 = "03779gvlx70i0nnry98i4pl1d92604ix5x6jgdfkrdgzqbh5vj27";
+-    sha256 = "03zj602m2rln9yvr08dswy56vzkbldp8b074ixwzz525dafblr92";
 -  };
 -
 -  propagatedBuildInputs = [
--    keepkey
+-    ledgerblue
 -    libagent
 -    setuptools
 -    wheel
 -  ];
 -
+-  # no tests
 -  doCheck = false;
--  pythonImportsCheck = [ "keepkey_agent" ];
 -
 -  meta = {
--    description = "Using KeepKey as hardware-based SSH/PGP agent";
+-    description = "Using Ledger as hardware-based SSH/PGP agent";
 -    homepage = "https://github.com/romanz/trezor-agent";
 -    license = lib.licenses.gpl3;
 -    maintainers = with lib.maintainers; [
@@ -68,59 +68,60 @@ index 96da71f35b7d..000000000000
 -      np
 -      mmahut
 -    ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3d4c509b845b..f90d3bc228a6 100644
+index f90d3bc228a6..580b4bebd7ba 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1048,7 +1048,8 @@ mapAliases {
-   kcli = throw "kcli has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
-   kdeltacht = throw "'kdeltachat' has been removed as it depended on EOL qt5 webengine and was unmaintained"; # Added 2026-04-17
-   kdesvn = throw "'kdesvn' has been removed due to outdated KF5 dependencies."; # Added 2026-05-01
--  keepkey_agent = throw "'keepkey_agent' has been renamed to/replaced by 'keepkey-agent'"; # Converted to throw 2025-10-27
-+  keepkey-agent = throw "keepkey-agent has been removed because upstream dropped KeepKey support"; # Added 2026-03-11
-+  keepkey_agent = throw "keepkey-agent has been removed because upstream dropped KeepKey support"; # Added 2026-03-11
-   keydb = throw "'keydb' has been removed as it was broken, vulnerable, and unmaintained upstream"; # Added 2025-11-08
-   kgraphviewer = throw "'kgraphviewer' has been removed due to outdated KF5 dependencies."; # Added 2026-05-01
-   kgx = throw "'kgx' has been renamed to/replaced by 'gnome-console'"; # Converted to throw 2025-10-27
+@@ -1096,7 +1096,8 @@ mapAliases {
+   layan-kde = throw "'layan-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   lazarus-qt = throw "'lazarus-qt' has been renamed to/replaced by 'lazarus-qt5'"; # Converted to throw 2025-10-27
+   leaf = throw "'leaf' has been removed as it is unmaintained. Consider using 'fastfetch' instead"; # Added 2026-04-24
+-  ledger_agent = throw "'ledger_agent' has been renamed to/replaced by 'ledger-agent'"; # Converted to throw 2025-10-27
++  ledger-agent = throw "ledger-agent has been removed because upstream dropped Ledger support"; # Added 2026-03-11
++  ledger_agent = throw "ledger-agent has been removed because upstream dropped Ledger support"; # Added 2026-03-11
+   lesstif = throw "'lesstif' has been removed due to its being broken and unmaintained upstream. Consider using 'motif' instead."; # Added 2025-06-09
+   lexical = throw "'lexical' has been removed because it was deprecated and archived upstream. Consider using 'beamPackages.expert' instead"; # Added 2026-02-24
+   lfs = throw "'lfs' has been renamed to/replaced by 'dysk'"; # Converted to throw 2025-10-27
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6372c205ee79..2e03b9f6bd42 100644
+index 2e03b9f6bd42..b9619a0ad816 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2556,8 +2556,6 @@ with pkgs;
+@@ -10427,8 +10427,6 @@ with pkgs;
+     withGui = false;
    };
-   kakouneUtils = callPackage ../applications/editors/kakoune/plugins/kakoune-utils.nix { };
  
--  keepkey-agent = with python3Packages; toPythonApplication keepkey-agent;
+-  ledger-agent = with python3Packages; toPythonApplication ledger-agent;
 -
-   keybase = callPackage ../tools/security/keybase { };
+   napari = with python312Packages; toPythonApplication napari;
  
-   kbfs = callPackage ../tools/security/keybase/kbfs.nix { };
+   pycoin = with python3Packages; toPythonApplication pycoin;
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9a32045bd131..cab9f0304b63 100644
+index cab9f0304b63..7350b189341f 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -293,7 +293,8 @@ mapAliases {
-   jupyterlab_server = throw "'jupyterlab_server' has been renamed to/replaced by 'jupyterlab-server'"; # Converted to throw 2025-10-29
-   kafka-python = throw "'kafka-python' has been renamed to/replaced by 'kafka-python-ng'"; # Converted to throw 2025-10-29
-   Kajiki = throw "'Kajiki' has been renamed to/replaced by 'kajiki'"; # Converted to throw 2025-10-29
--  keepkey_agent = throw "'keepkey_agent' has been renamed to/replaced by 'keepkey-agent'"; # Converted to throw 2025-10-29
-+  keepkey-agent = throw "keepkey-agent has been removed because upstream dropped KeepKey support"; # Added 2026-03-11
-+  keepkey_agent = throw "keepkey-agent has been removed because upstream dropped KeepKey support"; # Added 2026-03-11
-   Keras = throw "'Keras' has been renamed to/replaced by 'keras'"; # Converted to throw 2025-10-29
-   keyrings-passwordstore = throw "keyrings-passwordstore has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
-   kivy-garden-modernmenu = throw "kivy-garden-modernmenu has been removed as it's abandoned since 2019"; # added 2025-05-25
+@@ -306,7 +306,8 @@ mapAliases {
+   lazy_imports = throw "'lazy_imports' has been renamed to/replaced by 'lazy-imports'"; # Converted to throw 2025-10-29
+   lcov_cobertura = throw "'lcov_cobertura' has been renamed to/replaced by 'lcov-cobertura'"; # Converted to throw 2025-10-29
+   ldap = throw "'ldap' has been renamed to/replaced by 'python-ldap'"; # Converted to throw 2025-10-29
+-  ledger_agent = throw "'ledger_agent' has been renamed to/replaced by 'ledger-agent'"; # Converted to throw 2025-10-29
++  ledger-agent = throw "ledger-agent has been removed because upstream dropped Ledger support"; # Added 2026-03-11
++  ledger_agent = throw "ledger-agent has been removed because upstream dropped Ledger support"; # Added 2026-03-11
+   libarcus = throw "'libarcus' has been removed, as it was unmaintained in nixpkgs"; # Added 2026-05-22
+   libgpiod = gpiod; # added 2026-03-30
+   libpyfoscam = throw "libpyfoscam was removed because Home Assistant switched to libpyfoscamcgi"; # added 2025-07-03
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cdd6de621e08..9ec209a65225 100644
+index 9ec209a65225..207f461fcd1f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8378,8 +8378,6 @@ self: super: with self; {
+@@ -8726,8 +8726,6 @@ self: super: with self; {
+       }
+     )).py;
  
-   keepkey = callPackage ../development/python-modules/keepkey { };
- 
--  keepkey-agent = callPackage ../development/python-modules/keepkey-agent { };
+-  ledger-agent = callPackage ../development/python-modules/ledger-agent { };
 -
-   kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
+   ledger-bitcoin = callPackage ../development/python-modules/ledger-bitcoin { };
  
-   keke = callPackage ../development/python-modules/keke { };
+   ledgerblue = callPackage ../development/python-modules/ledgerblue { };
