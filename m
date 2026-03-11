@@ -1,55 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine-staging: 11.1 -> 11.5
-Date: Wed, 11 Mar 2026 03:27:59 +0000
-Message-ID: <498710.patch.ca5631ef7581@nixpkgs.nixlore.dev>
-In-Reply-To: <498710@nixpkgs.nixlore.dev>
-References: <498710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.50.0 -> 0.51.0
+Date: Wed, 11 Mar 2026 03:28:29 +0000
+Message-ID: <498564.c4035974488@nixpkgs.nixlore.dev>
+In-Reply-To: <498564@nixpkgs.nixlore.dev>
+References: <498564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498710/commits/ca5631ef7581b9bece88910702f2e9e70d7dc2b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498564#issuecomment-4035974488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/sources.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@kivikakk wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index ad87839f6fe5..562f0cd2dede 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -142,9 +142,9 @@ rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the hash for staging as well.
--    version = "11.1";
-+    version = "11.5";
-     url = "https://dl.winehq.org/wine/source/11.x/wine-${version}.tar.xz";
--    hash = "sha256-v0x8j7XYwfZW8wor6pOHDIXxP/gxGrL2Hd75AOsoy48=";
-+    hash = "sha256-ETcLV+pdVIpU2Syc1l0LpjX08cPq2s4J7RxBn3BeGdE=";
- 
-     patches = [
-       # Also look for root certificates at $NIX_SSL_CERT_FILE
-@@ -154,7 +154,7 @@ rec {
-     # see https://gitlab.winehq.org/wine/wine-staging
-     staging = fetchFromGitLab {
-       inherit version;
--      hash = "sha256-KBiESkLVEEWyUPzv1I7j8U9zjqfYdF+FL6wRCcIE290=";
-+      hash = "sha256-tkx1LB/iZoFvarMvc9QofuQLrZwZyaoL0FUh3nsvYjs=";
-       domain = "gitlab.winehq.org";
-       owner = "wine";
-       repo = "wine-staging";
-@@ -177,9 +177,9 @@ rec {
- 
-     ## see http://wiki.winehq.org/Mono
-     mono = fetchurl rec {
--      version = "10.3.0";
-+      version = "11.0.0";
-       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
--      hash = "sha256-zs5cYxgAlN/98B0PvjYqS2BuUoC5jN/RuFaM35tXL5g=";
-+      hash = "sha256-1+/t4Lm9z1ITT4zWztWdn+zpdvcLEaQAvbR7hkVpzSc=";
-     };
- 
-     updateScript = writeShellScript "update-wine-unstable" ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: kivikakk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kivikakk is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
