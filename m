@@ -1,58 +1,51 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] home-assistant-custom-components.openplantbook: ini at 1.3.3
-Date: Wed, 11 Mar 2026 00:47:38 +0000
-Message-ID: <498684.patch.b15d753ca326@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] home-assistant-custom-components.plant: init at 2026.2.1
+Date: Wed, 11 Mar 2026 00:47:39 +0000
+Message-ID: <498684.patch.4bf1c34fac38@nixpkgs.nixlore.dev>
 In-Reply-To: <498684@nixpkgs.nixlore.dev>
 References: <498684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498684/commits/b15d753ca32657593a87e2ac384a6875b1799a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498684/commits/4bf1c34fac38050630b2ff897e76a2c4ca644a73
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openplantbook/package.nix                 | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/openplantbook/package.nix
+ .../custom-components/plant/package.nix       | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/plant/package.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-components/openplantbook/package.nix b/pkgs/servers/home-assistant/custom-components/openplantbook/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/plant/package.nix b/pkgs/servers/home-assistant/custom-components/plant/package.nix
 new file mode 100644
-index 000000000000..59a98e805ddf
+index 000000000000..46a6c3e5e30b
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/openplantbook/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/servers/home-assistant/custom-components/plant/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
++  async-timeout,
 +  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+  json-timeseries,
-+  openplantbook-sdk,
 +  pytest-homeassistant-custom-component,
 +  pytestCheckHook,
 +}:
 +
 +buildHomeAssistantComponent rec {
 +  owner = "olen";
-+  domain = "openplantbook";
-+  version = "1.3.3";
++  domain = "plant";
++  version = "2026.2.1";
 +
 +  src = fetchFromGitHub {
 +    inherit owner;
-+    repo = "home-assistant-openplantbook";
++    repo = "homeassistant-plant";
 +    tag = "v${version}";
-+    hash = "sha256-t4ZyY6zodCRJZTIqu7Rcfr7sRUmo5QarZU8y0lCKmWE=";
++    hash = "sha256-nWZFywMTw3seEAERekzMeLRPceqMl1s7VXujNz0+6zI=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace custom_components/openplantbook/manifest.json \
-+      --replace-fail "==" ">="
-+  '';
-+
 +  dependencies = [
-+    json-timeseries
-+    openplantbook-sdk
++    async-timeout
 +  ];
 +
 +  nativeCheckInputs = [
@@ -61,10 +54,10 @@ index 000000000000..59a98e805ddf
 +  ];
 +
 +  meta = {
-+    description = "Integration to search and fetch data from Openplantbook.io";
-+    homepage = "https://github.com/Olen/home-assistant-openplantbook";
-+    changelog = "https://github.com/Olen/home-assistant-openplantbook/releases/tag/${src.tag}";
++    description = "Alternative Plant component of home assistant";
++    homepage = "https://github.com/Olen/homeassistant-plant";
++    changelog = "https://github.com/Olen/homeassistant-plant/releases/tag/${src.tag}";
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+    license = lib.licenses.gpl3Only;
++    license = lib.licenses.mit;
 +  };
 +}
