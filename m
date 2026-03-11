@@ -1,31 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioairq: 0.4.7 -> 0.4.8
-Date: Wed, 11 Mar 2026 21:04:13 +0000
-Message-ID: <499000.c4042202507@nixpkgs.nixlore.dev>
-In-Reply-To: <499000@nixpkgs.nixlore.dev>
-References: <499000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.1 -> 0.12.2
+Date: Wed, 11 Mar 2026 21:05:19 +0000
+Message-ID: <498957.c4042208730@nixpkgs.nixlore.dev>
+In-Reply-To: <498957@nixpkgs.nixlore.dev>
+References: <498957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499000#issuecomment-4042202507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498957#issuecomment-4042208730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@phanirithvij wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 499000`
-Commit: `b80e84780fec26b97be35c9654360276c22bbd31`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.aioairq
-- python313Packages.aioairq.dist
-- python314Packages.aioairq
-- python314Packages.aioairq.dist
-- tests.home-assistant-component-tests.airq
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
