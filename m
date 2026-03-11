@@ -1,103 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/node/import-npm-lock: use structuredAttrs instead of passAsFile
-Date: Wed, 11 Mar 2026 16:13:18 +0000
-Message-ID: <498929.patch.e00cfe671f3e@nixpkgs.nixlore.dev>
-In-Reply-To: <498929@nixpkgs.nixlore.dev>
-References: <498929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nelm: 1.19.1 -> 1.20.1
+Date: Wed, 11 Mar 2026 16:14:01 +0000
+Message-ID: <498623.c4040372877@nixpkgs.nixlore.dev>
+In-Reply-To: <498623@nixpkgs.nixlore.dev>
+References: <498623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498929/commits/e00cfe671f3ef227d4206718c760b60dbbadfe61
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498623#issuecomment-4040372877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node/import-npm-lock/default.nix          | 45 ++++++++++++-------
- 1 file changed, 30 insertions(+), 15 deletions(-)
+@azahi wants to merge this PR.
 
-diff --git a/pkgs/build-support/node/import-npm-lock/default.nix b/pkgs/build-support/node/import-npm-lock/default.nix
-index c299ca46928d..409ab3999134 100644
---- a/pkgs/build-support/node/import-npm-lock/default.nix
-+++ b/pkgs/build-support/node/import-npm-lock/default.nix
-@@ -12,6 +12,7 @@ let
-     match
-     elemAt
-     toJSON
-+    toFile
-     removeAttrs
-     ;
-   inherit (lib) importJSON mapAttrs;
-@@ -157,18 +158,15 @@ lib.fix (self: {
-       {
-         inherit pname version;
- 
--        passAsFile = [
--          "package"
--          "packageLock"
--        ];
-+        package = toFile (toJSON packageJSON');
-+        packageLock = toFile (toJSON packageLock');
- 
--        package = toJSON packageJSON';
--        packageLock = toJSON packageLock';
-+        __structuredAttrs = true;
-       }
-       ''
-         mkdir $out
--        cp "$packagePath" $out/package.json
--        cp "$packageLockPath" $out/package-lock.json
-+        cp "${package}" > $out/package.json
-+        cp "${packageLock}" > $out/package-lock.json
-       '';
- 
-   # Build node modules from package.json & package-lock.json
-@@ -180,6 +178,11 @@ lib.fix (self: {
-       nodejs,
-       derivationArgs ? { },
-     }:
-+    let
-+      # Backwards compatibility: if derivationArgs contains passAsFile,
-+      # we can't force structuredAttrs here yet.
-+      __structuredAttrs = !(derivationArgs ? passAsFile);
-+    in
-     stdenv.mkDerivation (
-       {
-         pname = derivationArgs.pname or "${getName package}-node-modules";
-@@ -213,17 +216,29 @@ lib.fix (self: {
-         ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ]
-         ++ derivationArgs.nativeBuildInputs or [ ];
- 
-+        postPatch =
-+          (
-+            if __structuredAttrs then
-+              ''
-+                echo -n "$package" > package.json
-+                echo -n "$packageLock" > package-lock.json
-+              ''
-+            else
-+              ''
-+                cp --no-preserve=mode "$packagePath" package.json
-+                cp --no-preserve=mode "$packageLockPath" package-lock.json
-+              ''
-+          )
-+          + derivationArgs.postPatch or "";
-+
-+        inherit __structuredAttrs;
-+      }
-+      // lib.optionalAttrs (!__structuredAttrs) {
-         passAsFile = [
-           "package"
-           "packageLock"
-         ]
--        ++ derivationArgs.passAsFile or [ ];
--
--        postPatch = ''
--          cp --no-preserve=mode "$packagePath" package.json
--          cp --no-preserve=mode "$packageLockPath" package-lock.json
--        ''
--        + derivationArgs.postPatch or "";
-+        ++ derivationArgs.passAsFile;
-       }
-     );
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: azahi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: azahi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
