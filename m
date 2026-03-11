@@ -1,17 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop smironov
-Date: Wed, 11 Mar 2026 22:38:03 +0000
-Message-ID: <496610.c4042684803@nixpkgs.nixlore.dev>
-In-Reply-To: <496610@nixpkgs.nixlore.dev>
-References: <496610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitlint-rs: 0.2.3 -> 0.2.4
+Date: Wed, 11 Mar 2026 23:01:23 +0000
+Message-ID: <496621.c4042777588@nixpkgs.nixlore.dev>
+In-Reply-To: <496621@nixpkgs.nixlore.dev>
+References: <496621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496610#issuecomment-4042684803
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496621#issuecomment-4042777588
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Artturin sergei-mironov has been requested last week on `March 4, 2026 17:36 GMT +1`
+## `nixpkgs-review` result
 
-Oh I didn't check the pr date, I only saw that I got requested for review and checked that it was through viewnior and thought this pr was created today. Oops
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496621`
+Commit: `8a831cc639bbcd9dc6fd703ae875f009a61b743e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- commitlint-rs
