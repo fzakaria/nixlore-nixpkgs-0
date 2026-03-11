@@ -1,24 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Wed, 11 Mar 2026 11:41:31 +0000
-Message-ID: <489526.c4038638541@nixpkgs.nixlore.dev>
-In-Reply-To: <489526@nixpkgs.nixlore.dev>
-References: <489526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_8: Add crucial packages to the standard shell environment
+Date: Wed, 11 Mar 2026 17:45:03 +0000
+Message-ID: <489519.c4040978117@nixpkgs.nixlore.dev>
+In-Reply-To: <489519@nixpkgs.nixlore.dev>
+References: <489519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-4038638541
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489519#issuecomment-4040978117
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed on my large arch box, nix daemon with sandbox.
-Worked just now on my slightly smaller nixos builder.
-
-I'm happy to get this merged
-
-cc @ofalvai 
-
----
-
-Edit: I would want the commits squashed though. And I might have 1 or 2 nix nits, I'll take another quick scan
+Adding @samuela as we need someone who has the merge bit, and you were recently involved in other bazel-related merges.
