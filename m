@@ -1,19 +1,19 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.10.0 -> 0.10.1
-Date: Wed, 11 Mar 2026 18:22:35 +0000
-Message-ID: <498965.r3931579485@nixpkgs.nixlore.dev>
-In-Reply-To: <498965@nixpkgs.nixlore.dev>
-References: <498965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.google-cloud-*: unpin protobuf
+Date: Wed, 11 Mar 2026 18:22:47 +0000
+Message-ID: <498976.r3931580753@nixpkgs.nixlore.dev>
+In-Reply-To: <498976@nixpkgs.nixlore.dev>
+References: <498976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498965#pullrequestreview-3931579485
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498976#pullrequestreview-3931580753
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Thanks.
+LGTM
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
