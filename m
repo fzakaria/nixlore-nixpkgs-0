@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: fix self-reference of mariadb
-Date: Wed, 11 Mar 2026 21:44:11 +0000
-Message-ID: <498948.c4042421228@nixpkgs.nixlore.dev>
-In-Reply-To: <498948@nixpkgs.nixlore.dev>
-References: <498948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civo: 1.4.7 -> 1.5.0
+Date: Wed, 11 Mar 2026 21:44:54 +0000
+Message-ID: <498970.merged.1773265494@nixpkgs.nixlore.dev>
+In-Reply-To: <498970@nixpkgs.nixlore.dev>
+References: <498970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498948#issuecomment-4042421228
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498970
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #499042
+Merged into master as c01ea88aa8d3280d74599becd0be4c97dba20494.
