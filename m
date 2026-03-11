@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: Refactor files to handle new API
-Date: Wed, 11 Mar 2026 05:25:03 +0000
-Message-ID: <497513.merged.1773206703@nixpkgs.nixlore.dev>
-In-Reply-To: <497513@nixpkgs.nixlore.dev>
-References: <497513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fuse3: define alias on Darwin
+Date: Wed, 11 Mar 2026 08:04:04 +0000
+Message-ID: <497429.c4037267035@nixpkgs.nixlore.dev>
+In-Reply-To: <497429@nixpkgs.nixlore.dev>
+References: <497429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497513
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497429#issuecomment-4037267035
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f58f16f786cb15a7ba6bf4e15a8a3a6b3faa379.
+I see. However, the bot suggested rebasing on [staging-nixos](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-nixos-tests) instead of staging, and since you don't have mass rebuilds, staging-nixos is indeed more appropriate...
