@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyparty: 1.20.11 -> 1.20.12
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202603101 -> 0.1.202603111
 Date: Wed, 11 Mar 2026 21:14:53 +0000
-Message-ID: <498751.merged.1773263693@nixpkgs.nixlore.dev>
-In-Reply-To: <498751@nixpkgs.nixlore.dev>
-References: <498751@nixpkgs.nixlore.dev>
+Message-ID: <498753.merged.1773263693@nixpkgs.nixlore.dev>
+In-Reply-To: <498753@nixpkgs.nixlore.dev>
+References: <498753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498753
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f2e329a8242c424e698a00d36cf9530f6162c63.
+Merged into master as c19d5ac749c0e366f0f77e87fb45c7e17f1388de.
