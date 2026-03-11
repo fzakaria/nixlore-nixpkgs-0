@@ -1,62 +1,20 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Tue, 10 Mar 2026 15:15:59 +0000
-Message-ID: <478109.rc2912511147@nixpkgs.nixlore.dev>
-In-Reply-To: <478109.rc2903910770@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev> <478109.rc2903910770@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 17:27:59 +0000
+Message-ID: <478109.c4040867617@nixpkgs.nixlore.dev>
+In-Reply-To: <478109@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2912511147
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#issuecomment-4040867617
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-> @@ -64,29 +64,42 @@ let
-> [...]
-> +              hostnames =
-> +                optionalString (
-> +                  remoteConfig.networking.domain != null
-> +                ) "${remoteConfig.networking.hostName}.${remoteConfig.networking.domain} "
-> +                + "${remoteConfig.networking.hostName}\n";
-> +            in
-> +            builtins.concatStringsSep "" (map (ip: "${ip} ${hostnames}") sharedIps)
-> +          ) testModuleArgs.config.allMachines;
+@kmein:
+> > @KiaraGrouwstra one use-case i found this currently broke is abusing `environment.variables.<name>` to use `"$(cat my-secret)"` - which using `containers` errored like: `/nix/store/*-set-environment: line 6: cat: command not found`, implying for VMs `set-environment` got loaded with `pkgs.coreutils` in scope, yet not for containers. whether that should work is maybe another question entirely, but i've yet to find out why this fails using containers.
+>
+> For the current implementation of test containers this fails because commands are executed in the containers [by using `nsenter`](https://github.com/applicative-systems/nixpkgs/blob/78100f9077ab50604ab9c9514e442bbc7ac7ca5b/nixos/lib/test-driver/src/test_driver/machine/__init__.py#L1495). `PATH` is initially empty and is only set by sourcing `/etc/profile` which in turn pulls in `/nix/store/*-set-environment`. So you're trying to use things from `PATH` inside something that's initialized together with (i.e. at the same time or possibly later than) the `PATH` itself.
 
-I ran all tests that use multiple VLANS
-
-```console
-$ nix shell nixpkgs#pcre --command pcregrep -lrM "virtualisation\.vlans\s*=\s*\[([^\]]*?\d){2,}" nixos/tests
-nixos/tests/tayga.nix
-nixos/tests/systemd-networkd-vrf.nix
-nixos/tests/networking/router.nix
-nixos/tests/networking/networkd-and-scripted.nix
-nixos/tests/tinc/default.nix
-nixos/tests/initrd-network-openvpn/default.nix
-nixos/tests/bittorrent.nix
-nixos/tests/openssh.nix
-nixos/tests/libreswan-nat.nix
-nixos/tests/nat.nix
-nixos/tests/jool.nix
-nixos/tests/wireguard/dynamic-refresh.nix
-nixos/tests/strongswan-swanctl.nix
-nixos/tests/upnp.nix
-nixos/tests/libreswan.nix
-nixos/tests/clatd.nix
-nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-nixos/tests/squid.nix
-nixos/tests/easytier.nix
-nixos/tests/babeld.nix
-nixos/tests/frr.nix
-nixos/tests/iscsi-multipath-root.nix
-nixos/tests/nixos-test-driver/containers.nix
-nixos/tests/firezone/firezone.nix
-nixos/tests/dublin-traceroute.nix
-nixos/tests/test-containers-bittorrent.nix
-```
-
-The ones that were broken by my fix were: `systemd-networkd-vrf`, `strongswan-swanctl`, `dublin-traceroute`, `frr`, `jool`.
-My commit removed machines from `/etc/hosts` if there wasn't a VLAN in common with them. This caused some of these tests to fail, because even though the routing protocol in question, e.g. FRR, established a connection between the two VLANs, they did not know the machines on the other network.
-
-I committed a workaround that re-adds each machine's primary IPv{4,6} address to each machine's `/etc/hosts`.
+looks like qualifying `cat` like `environment.variables.<name> = "$(${pkgs.coreutils}/bin/cat my-secret)";` works. thanks!
