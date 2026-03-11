@@ -1,21 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "chojs23" <chojs23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] xencelabs: init at 1.3.4-26
-Date: Wed, 11 Mar 2026 02:37:10 +0000
-Message-ID: <498693.rc2915516248@nixpkgs.nixlore.dev>
-In-Reply-To: <498693.patch.869432141104@nixpkgs.nixlore.dev>
-References: <498693@nixpkgs.nixlore.dev> <498693.patch.869432141104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ec: 0.2.0 -> 0.3.1
+Date: Wed, 11 Mar 2026 02:40:10 +0000
+Message-ID: <498703.c4035796352@nixpkgs.nixlore.dev>
+In-Reply-To: <498703@nixpkgs.nixlore.dev>
+References: <498703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693#discussion_r2915516248
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498703#issuecomment-4035796352
+X-GitHub-Login: chojs23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+## `nixpkgs-review` result
 
-Please split the addition of yourself as a maintainer into a separate commit that is the first one you make.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The commit message format should be `maintainers: add <handle>`, where  `<handle>` is your handle.
+Command: `nixpkgs-review pr 498703`
+Commit: `f106b92667ffdff3b9173ad933f8ca730de2a644`
 
-See https://github.com/NixOS/nixpkgs/blob/9687731fb44387256d16668be8ed0c08a8a495a4/pkgs/README.md?plain=1#L147
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ec
