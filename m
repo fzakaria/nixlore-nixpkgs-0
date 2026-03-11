@@ -1,15 +1,15 @@
-From: "rxvncc" <rxvncc@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: antigravity: orphaned processes persist after application exit
-Date: Wed, 11 Mar 2026 04:07:05 +0000
-Message-ID: <498598.c4036144418@nixpkgs.nixlore.dev>
-In-Reply-To: <498598@nixpkgs.nixlore.dev>
-References: <498598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 10.4.1 -> 10.4.2
+Date: Wed, 11 Mar 2026 04:07:56 +0000
+Message-ID: <498715.merged.1773202076@nixpkgs.nixlore.dev>
+In-Reply-To: <498715@nixpkgs.nixlore.dev>
+References: <498715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498598#issuecomment-4036144418
-X-GitHub-Login: rxvncc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498715
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In antigravity's changelog there is no mention of this issue being fixed https://antigravity.google/changelog. And, the version I'm using in stable branch is also outdated 1.11.14 was launched on Dec 4, 2025.
+Merged into master as af2ecfa858c8a19b25db7b4b270913ed95a3402c.
