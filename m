@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix shared dependencies
-Date: Wed, 11 Mar 2026 21:36:57 +0000
-Message-ID: <498967.merged.1773265017@nixpkgs.nixlore.dev>
-In-Reply-To: <498967@nixpkgs.nixlore.dev>
-References: <498967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins: 2.5.0 -> 2.7.0
+Date: Wed, 11 Mar 2026 21:37:21 +0000
+Message-ID: <498998.merged.1773265041@nixpkgs.nixlore.dev>
+In-Reply-To: <498998@nixpkgs.nixlore.dev>
+References: <498998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498967
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b0d86362163d5cc19a0df244af5cc8c31ad94336.
+Merged into master as 33e06b4ef957206409d0ee49ed2b142f130de26e.
