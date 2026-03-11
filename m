@@ -1,27 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turingdb: init at 1.22
-Date: Wed, 11 Mar 2026 13:38:18 +0000
-Message-ID: <498707.rc2918432124@nixpkgs.nixlore.dev>
-In-Reply-To: <498707.patch.4d2b52ef6dc1@nixpkgs.nixlore.dev>
-References: <498707@nixpkgs.nixlore.dev> <498707.patch.4d2b52ef6dc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.5.0 -> 1.5.1
+Date: Wed, 11 Mar 2026 13:38:53 +0000
+Message-ID: <498800.c4039290508@nixpkgs.nixlore.dev>
+In-Reply-To: <498800@nixpkgs.nixlore.dev>
+References: <498800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498707#discussion_r2918432124
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498800#issuecomment-4039290508
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turingdb/package.nix b/pkgs/by-name/tu/turingdb/package.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +
-> +      Key features:
-> +        - 0.1–50 ms query latency for analytical queries on 10 M+ node graphs
-> +        - Zero-lock concurrency model (Snapshot Isolation)
-> +        - Git-like versioning system for graphs (commit, branch, merge)
-> +        - OpenCypher query language support
-> +        - S3 connectivity (CONNECT / PUSH / PULL)
-> +        - Python SDK with comprehensive API
+@scvalex wants to merge this PR.
 
-Nit: I don't believe key features are meant to be here. The first line is IMO, more than enough for a long description.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: scvalex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: scvalex is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
