@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwdsphinx: 2.0.3 -> 2.0.4
-Date: Wed, 11 Mar 2026 17:32:56 +0000
-Message-ID: <497312.merged.1773250376@nixpkgs.nixlore.dev>
-In-Reply-To: <497312@nixpkgs.nixlore.dev>
-References: <497312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briar-desktop: 0.6.4-beta -> 0.6.5-beta
+Date: Wed, 11 Mar 2026 17:33:12 +0000
+Message-ID: <497317.merged.1773250392@nixpkgs.nixlore.dev>
+In-Reply-To: <497317@nixpkgs.nixlore.dev>
+References: <497317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497317
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60208405ce126157da4d1e5b1690190077cc7d99.
+Merged into master as 6806ec49de6e01c0ba42bd6ea0362efcda349025.
