@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefoxpwa: missing gsettings schema wrapping
-Date: Wed, 11 Mar 2026 16:56:44 +0000
-Message-ID: <494628.c4040665123@nixpkgs.nixlore.dev>
-In-Reply-To: <494628@nixpkgs.nixlore.dev>
-References: <494628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa: wrap using wrapFirefox
+Date: Wed, 11 Mar 2026 16:57:05 +0000
+Message-ID: <494646.c4040668122@nixpkgs.nixlore.dev>
+In-Reply-To: <494646@nixpkgs.nixlore.dev>
+References: <494646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494628#issuecomment-4040665123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494646#issuecomment-4040668122
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
 https://discourse.nixos.org/t/prs-ready-for-review/3032/6539
