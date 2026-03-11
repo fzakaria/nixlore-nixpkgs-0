@@ -1,61 +1,28 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shelfmark: init at 1.2.0, add NixOS module and test
-Date: Wed, 11 Mar 2026 16:35:58 +0000
-Message-ID: <498942.c4040516694@nixpkgs.nixlore.dev>
-In-Reply-To: <498942@nixpkgs.nixlore.dev>
-References: <498942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.8.3925.74 -> 7.8.3925.76
+Date: Wed, 11 Mar 2026 16:36:45 +0000
+Message-ID: <498900.c4040521648@nixpkgs.nixlore.dev>
+In-Reply-To: <498900@nixpkgs.nixlore.dev>
+References: <498900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#issuecomment-4040516694
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498900#issuecomment-4040521648
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@max06 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 498942`
-Commit: [`a2481b44dd38051ef1672c077e977303354f7ccb`](https://github.com/NixOS/nixpkgs/commit/a2481b44dd38051ef1672c077e977303354f7ccb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a2481b44dd38051ef1672c077e977303354f7ccb..pull/498942/head))
-Merge: [`67ead3c947c8d75a4fb76fde6c8561f154109971`](https://github.com/NixOS/nixpkgs/commit/67ead3c947c8d75a4fb76fde6c8561f154109971)
-
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/22963107424
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- shelfmark
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- shelfmark
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- shelfmark
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- shelfmark
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
