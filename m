@@ -1,46 +1,78 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.horizon-card: init at 1.4.0
-Date: Wed, 11 Mar 2026 01:12:38 +0000
-Message-ID: <498692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.horizon-card: init at 1.4.0
+Date: Wed, 11 Mar 2026 01:12:39 +0000
+Message-ID: <498692.patch.c20928c6919a@nixpkgs.nixlore.dev>
+In-Reply-To: <498692@nixpkgs.nixlore.dev>
+References: <498692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498692/commits/c20928c6919a318203fb7dce5dd5e53e10121611
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498692
-base-commit: ce35376e739404653ccbdd304fa81aff564e59b8
+ .../horizon-card/package.nix                  | 53 +++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/horizon-card/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/horizon-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/horizon-card/package.nix
+new file mode 100644
+index 000000000000..15555be3ee4b
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/horizon-card/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  yarn-berry,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "horizon-card";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "rejuvenate";
++    repo = "lovelace-horizon-card";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-z2cJ6BIhNnzUo9nIFxVyrPBVWSKf35fyLXK72pE8TJw=";
++  };
++
++  nativeBuildInputs = [
++    yarn-berry
++    yarn-berry.yarnBerryConfigHook
++  ];
++
++  offlineCache = yarn-berry.fetchYarnBerryDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-LYPHBnDRcGeXo2btx1A4/e7fr7MYg/2G5GkuG/xDG+I=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install dist/lovelace-horizon-card.js -Dt $out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Sun Card successor: Visualize the position of the Sun over the horizon";
++    homepage = "https://github.com/rejuvenate/lovelace-horizon-card";
++    changelog = "https://github.com/rejuvenate/lovelace-horizon-card/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ SuperSandro2000 ];
++    platforms = lib.platforms.all;
++  };
++})
