@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma6: install skanlite & skanpage if SANE is enabled
-Date: Wed, 11 Mar 2026 13:20:12 +0000
-Message-ID: <493086.c4039167139@nixpkgs.nixlore.dev>
-In-Reply-To: <493086@nixpkgs.nixlore.dev>
-References: <493086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.*: fix build with Darwin sandbox enabled
+Date: Wed, 11 Mar 2026 13:45:09 +0000
+Message-ID: <493203.c4039329234@nixpkgs.nixlore.dev>
+In-Reply-To: <493203@nixpkgs.nixlore.dev>
+References: <493203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493086#issuecomment-4039167139
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493203#issuecomment-4039329234
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please just tag KDE team on this kind of stuff. skanlite and skanpage are two separate apps, for historical reasons, and now everyone who's enabled scanning gets two slightly different scanning apps.
+> Should be able to verify with nix-build -A haskellPackages.foo --check --option sandbox false
+
+Huh, this sentence confuses even me. I meant that one can
+1. build with sandbox disabled to get all the deps sorted out
+2. build with sandbox enabled to reproduce the error (with `--check`)
+3. build with sandbox enabled and this commit
