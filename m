@@ -1,29 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.8.12 -> 2.8.15
-Date: Wed, 11 Mar 2026 22:38:53 +0000
-Message-ID: <496547.c4042687929@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 22:39:25 +0000
+Message-ID: <496547.c4042690031@nixpkgs.nixlore.dev>
 In-Reply-To: <496547@nixpkgs.nixlore.dev>
 References: <496547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496547#issuecomment-4042687929
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496547#issuecomment-4042690031
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496547 --package perses --package turbo`
-Commit: `cc8b6700b9c26de555668c6aabcf83b1c1c9347a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- perses
-- perses.cue (perses.cue.cue)
-- turbo
+Weird https://github.com/vercel/turborepo/releases/tag/v2.8.16 is the latest now but upstream hasn't marked it as such yet. They also seem to have re-released `v.2.8.14`.
