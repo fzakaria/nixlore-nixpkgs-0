@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zettlr: 4.2.0 -> 4.2.1
-Date: Wed, 11 Mar 2026 11:07:30 +0000
-Message-ID: <498804.patch.ad0e41a014a6@nixpkgs.nixlore.dev>
-In-Reply-To: <498804@nixpkgs.nixlore.dev>
-References: <498804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: fix terminal corruption from background journalctl
+Date: Wed, 11 Mar 2026 11:07:58 +0000
+Message-ID: <498801.c4038443845@nixpkgs.nixlore.dev>
+In-Reply-To: <498801@nixpkgs.nixlore.dev>
+References: <498801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498804/commits/ad0e41a014a6b19e83afa1ba85f8a58ffd8e2aaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498801#issuecomment-4038443845
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zettlr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Seems like this doesn't fix the FIDO input, there must be another issue still.
 
-diff --git a/pkgs/by-name/ze/zettlr/package.nix b/pkgs/by-name/ze/zettlr/package.nix
-index 1d63c7e4f438..b5cc73403da5 100644
---- a/pkgs/by-name/ze/zettlr/package.nix
-+++ b/pkgs/by-name/ze/zettlr/package.nix
-@@ -9,11 +9,11 @@
- # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
- let
-   pname = "zettlr";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   src = fetchurl {
-     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
--    hash = "sha256-csGQcOhV/NaFgAqfH2ZFP7ZOYIHKBnvscZ4Sy6GJuvc=";
-+    hash = "sha256-/gRAfZhnYeHrZvpB/7bDuOxuwOphFLJOmn+HRBf0arQ=";
-   };
-   appimageContents = appimageTools.extractType2 {
-     inherit pname version src;
+Can you run `nixos-rebuild-ng` with `--debug` for me to understand where exactly it is asking for the FIDO input?
