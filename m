@@ -1,44 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pocket ID: OIDC authorization code validation uses AND instead of OR, allowing cross-client token exchange
-Date: Wed, 11 Mar 2026 12:21:44 +0000
-Message-ID: <498833@nixpkgs.nixlore.dev>
+Subject: ImageMagick has an integer overflow in DIB coder can result in out of bounds read or write
+Date: Wed, 11 Mar 2026 12:21:50 +0000
+Message-ID: <498834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498834
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28513](https://nvd.nist.gov/vuln/detail/CVE-2026-28513)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0600)
-- affected package maintainers: cc @marcusramberg, @gepbird, @ymstnt
+- [CVE-2026-28693](https://nvd.nist.gov/vuln/detail/CVE-2026-28693)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0601)
+- affected package maintainers: cc @faukah, @rhendric, @dotlambda
 
 ## Description
 
-Pocket ID is an OIDC provider that allows users to authenticate with their passkeys to your services. Prior to 2.4.0, the OIDC token endpoint rejects an authorization code only when both the client ID is wrong and the code is expired. This allows cross-client code exchange and expired code reuse. This vulnerability is fixed in 2.4.0.
+ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-16 and 6.9.13-41, an integer overflow in DIB coder can result in out of bounds read or write. This vulnerability is fixed in 7.1.2-16 and 6.9.13-41.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N
+CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
+- Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `pocket-id` (1.15.0@nixos-25.11, 2.3.0@nixos-unstable)
+- `imagemagick` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
+- `imagemagickBig` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
+- `imagemagick_light` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/pocket-id/pocket-id/security/advisories/GHSA-qh6q-598w-w6m2
-
-NixOS Unstable: https://github.com/NixOS/nixpkgs/pull/497928
-NixOS 25.11: Unfixed
+https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-hffp-q43q-qq76
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/498833
+GitHub: https://github.com/NixOS/nixpkgs/issues/498834
