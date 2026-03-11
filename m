@@ -1,46 +1,17 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc9141.haskell-debugger: test on Hydra
-Date: Wed, 11 Mar 2026 13:55:26 +0000
-Message-ID: <498880.patch.00367277d504@nixpkgs.nixlore.dev>
-In-Reply-To: <498880@nixpkgs.nixlore.dev>
-References: <498880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.9.1 -> 18.9.2
+Date: Wed, 11 Mar 2026 13:57:56 +0000
+Message-ID: <498848.r3929802476@nixpkgs.nixlore.dev>
+In-Reply-To: <498848@nixpkgs.nixlore.dev>
+References: <498848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498880/commits/00367277d504210b6d26ccf7d04e9399d20c045f
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498848#pullrequestreview-3929802476
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 2 +-
- pkgs/top-level/release-haskell.nix                            | 3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index c49601539418..9f0841d5820e 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -134,7 +134,7 @@ with haskellLib;
- 
-   # haskell-debugger only works with ghc 9.14+
-   haskell-debugger-view = doDistribute (unmarkBroken super.haskell-debugger-view);
--  haskell-debugger = doJailbreak super.haskell-debugger; # hie-bios < 0.18, random >=1.3.1
-+  haskell-debugger = doDistribute (doJailbreak super.haskell-debugger); # hie-bios < 0.18, random >=1.3.1
- 
-   ghc-exactprint_1_14_0_0 = addBuildDepends [
-     # cabal2nix drops conditional block: impl (ghc >= 9.14)
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index b1a09f083b0b..42a1c1d4e6a7 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -535,6 +535,9 @@ let
-       cabal2nix = released;
-       cabal2nix-unstable = released;
-       funcmp = released;
-+      haskell-debugger = [
-+        compilerNames.ghc9141
-+      ];
-       haskell-language-server = released;
-       hoogle = released;
-       hlint = lib.subtractLists [
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
