@@ -1,52 +1,28 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <info@kchr.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.libplasma: Install generated headers
-Date: Wed, 11 Mar 2026 12:28:03 +0000
-Message-ID: <498862.patch.1795cb90723d@nixpkgs.nixlore.dev>
-In-Reply-To: <498862@nixpkgs.nixlore.dev>
-References: <498862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.23.10 -> 1.24.0
+Date: Wed, 11 Mar 2026 12:28:04 +0000
+Message-ID: <498796.c4038881335@nixpkgs.nixlore.dev>
+In-Reply-To: <498796@nixpkgs.nixlore.dev>
+References: <498796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498862/commits/1795cb90723dc3e7a2f54bad56932266e1e96fc3
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498796#issuecomment-4038881335
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`plasmashellwaylandintegration.h` includes generated headers and thus, these generated headers "leak" into downstream dependencies e.g. plasma-workspace. To fix this, the headers are put into the dev output.
----
- pkgs/kde/plasma/libplasma/default.nix               |  1 +
- .../plasma/libplasma/install-wayland-headers.patch  | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/kde/plasma/libplasma/install-wayland-headers.patch
+@chewblacka wants to merge this PR.
 
-diff --git a/pkgs/kde/plasma/libplasma/default.nix b/pkgs/kde/plasma/libplasma/default.nix
-index 453c9d328f9e..99197335c1d9 100644
---- a/pkgs/kde/plasma/libplasma/default.nix
-+++ b/pkgs/kde/plasma/libplasma/default.nix
-@@ -11,6 +11,7 @@ mkKdeDerivation {
-   patches = [
-     # https://invent.kde.org/plasma/libplasma/-/merge_requests/1406
-     ./rb-extracomponents.patch
-+    ./install-wayland-headers.patch
-   ];
- 
-   extraNativeBuildInputs = [ pkg-config ];
-diff --git a/pkgs/kde/plasma/libplasma/install-wayland-headers.patch b/pkgs/kde/plasma/libplasma/install-wayland-headers.patch
-new file mode 100644
-index 000000000000..958d1c62c87d
---- /dev/null
-+++ b/pkgs/kde/plasma/libplasma/install-wayland-headers.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/plasmaquick/CMakeLists.txt b/src/plasmaquick/CMakeLists.txt
-+index 1f1ad3172..19bd8a713 100644
-+--- a/src/plasmaquick/CMakeLists.txt
-++++ b/src/plasmaquick/CMakeLists.txt
-+@@ -157,6 +157,8 @@ ecm_generate_export_header(PlasmaQuick
-+ 
-+ set(plasmaquick_LIB_INCLUDES
-+     ${CMAKE_CURRENT_BINARY_DIR}/plasmaquick_export.h
-++    ${CMAKE_CURRENT_BINARY_DIR}/qwayland-plasma-shell.h
-++    ${CMAKE_CURRENT_BINARY_DIR}/wayland-plasma-shell-client-protocol.h
-+ )
-+ 
-+ ecm_generate_headers(PlasmaQuick_CamelCase_HEADERS
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chewblacka is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
