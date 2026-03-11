@@ -1,19 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.10.0 -> 0.10.1
-Date: Wed, 11 Mar 2026 17:51:53 +0000
-Message-ID: <498965.r3931409032@nixpkgs.nixlore.dev>
-In-Reply-To: <498965@nixpkgs.nixlore.dev>
-References: <498965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.clr: drop unmaintained AMD OpenCL test
+Date: Wed, 11 Mar 2026 17:53:41 +0000
+Message-ID: <498583.merged.1773251621@nixpkgs.nixlore.dev>
+In-Reply-To: <498583@nixpkgs.nixlore.dev>
+References: <498583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498965#pullrequestreview-3931409032
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498583
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs fine, thanks!
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Merged into master as 28f73fb63e59db005b585f921d94697f6297db78.
