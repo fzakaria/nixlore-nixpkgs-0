@@ -1,27 +1,53 @@
-From: "DB8LE" <DB8LE@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sextractor: init at unstable-2026-03-11
-Date: Wed, 11 Mar 2026 17:14:42 +0000
-Message-ID: <498950.c4040780109@nixpkgs.nixlore.dev>
-In-Reply-To: <498950@nixpkgs.nixlore.dev>
-References: <498950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: Respect $CLANGD_FLAGS in wrapper
+Date: Wed, 11 Mar 2026 17:15:46 +0000
+Message-ID: <498874.rc2919804396@nixpkgs.nixlore.dev>
+In-Reply-To: <498874.rc2918571340@nixpkgs.nixlore.dev>
+References: <498874@nixpkgs.nixlore.dev> <498874.rc2918571340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498950#issuecomment-4040780109
-X-GitHub-Login: DB8LE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498874#discussion_r2919804396
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -46,6 +46,13 @@ for arg in "$@"; do
+>    fi
+>  done
+>  
+> +# clangd also takes arguments via $CLANGD_FLAGS, so we have to check those too
+> +if [[ $(basename $0) == "clangd" ]]; then
+> +  if [[ $CLANGD_FLAGS == *"--query-driver"* ]]; then
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498950`
-Commit: `966ecfc9bbe28d719ad176eec6d56150179afcb7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sextractor
+I think we can reuse the loop we already have:
+```bash
+for arg in "$@" "${CLANG_FLAGS:=}"; do
+```
+Otherwise it's easy to get a false positive, e.g. this succeeds but shouldn't:
+```patch
+diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+index 6d666088c95e..22f6a13193c2 100644
+--- a/pkgs/development/compilers/llvm/common/clang-tools/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests.environmentErr =
+     let
+-      src = writeText "main.cpp" ''
++      src = writeText "test--query-driver.cpp" ''
+         #include <iostream>
+ 
+         int main() {
+@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     in
+     runCommand "clang-tools-test-environment-err" { } ''
+-       (CLANGD_FLAGS="--query-driver='**'" ${finalAttrs.finalPackage}/bin/clangd --check=${src} 2>&1 || true) \
++       (CLANGD_FLAGS='--check=${src}' ${finalAttrs.finalPackage}/bin/clangd 2>&1 || true) \
+           | grep 'use of undeclared identifier'
+ 
+       touch $out
+```
+... and I'm afraid it will bamboozle someone sooner or later 😅
