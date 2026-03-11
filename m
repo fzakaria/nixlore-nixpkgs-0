@@ -1,733 +1,309 @@
 From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] buildFHSEnv: support finalAttrs
-Date: Wed, 11 Mar 2026 11:13:26 +0000
-Message-ID: <498806.patch.47b6451999e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] appimageTools: support finalAttrs
+Date: Wed, 11 Mar 2026 11:13:27 +0000
+Message-ID: <498806.patch.2e8c34b71a62@nixpkgs.nixlore.dev>
 In-Reply-To: <498806@nixpkgs.nixlore.dev>
 References: <498806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806/commits/47b6451999e2ef29df336994f729b5061b11f908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806/commits/2e8c34b71a62b304386917efa10dabd4b4ad35b7
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this commit removes the usage of runCommandLocal in favor of a normal
-mkDerivation that does the exact same thing, with the added benefit of
-using extendMkDerivation
+Replaces function invocation with lib.extendMkDerivation.
+Warning: wrapAppImage now takes a `contents` argument instead of `src`,
+to avoid shadowing the original AppImage file (eg. when using wrapType2)
+The extracted archive can be accessed in derivations via `finalAttrs.contents`
 ---
- .../build-fhsenv-bubblewrap/default.nix       | 664 +++++++++---------
- 1 file changed, 330 insertions(+), 334 deletions(-)
+ .../images/appimagetools.section.md           | 52 ++++-------
+ doc/release-notes/rl-2611.section.md          |  2 +
+ pkgs/build-support/appimage/default.nix       | 91 +++++++++----------
+ 3 files changed, 65 insertions(+), 80 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-index d1151b2befa2..efa20e5343ad 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  stdenvNoCC,
-   callPackage,
-   runCommandLocal,
-   writeShellScript,
-@@ -11,30 +12,6 @@
-   bubblewrap,
+diff --git a/doc/build-helpers/images/appimagetools.section.md b/doc/build-helpers/images/appimagetools.section.md
+index 2a9ac9a2b7b7..ec34ce36265d 100644
+--- a/doc/build-helpers/images/appimagetools.section.md
++++ b/doc/build-helpers/images/appimagetools.section.md
+@@ -28,7 +28,7 @@ However, [those were unified early 2020](https://github.com/NixOS/nixpkgs/pull/8
+ 
+ ```nix
+ { appimageTools, fetchurl }:
+-let
++appimageTools.wrapType2 {
+   pname = "nuclear";
+   version = "0.6.30";
+ 
+@@ -36,8 +36,7 @@ let
+     url = "https://github.com/nukeop/nuclear/releases/download/v${version}/nuclear-v${version}.AppImage";
+     hash = "sha256-he1uGC1M/nFcKpMM9JKY4oeexJcnzV0ZRxhTjtJz6xw=";
+   };
+-in
+-appimageTools.wrapType2 { inherit pname version src; }
++}
+ ```
+ 
+ :::
+@@ -56,7 +55,7 @@ There are a few ways to learn which dependencies an application needs:
+ 
+ ```nix
+ { appimageTools, fetchurl }:
+-let
++appimageTools.wrapType2 {
+   pname = "irccloud";
+   version = "0.16.0";
+ 
+@@ -64,9 +63,7 @@ let
+     url = "https://github.com/irccloud/irccloud-desktop/releases/download/v${version}/IRCCloud-${version}-linux-x86_64.AppImage";
+     hash = "sha256-/hMPvYdnVB1XjKgU2v47HnVvW4+uC3rhRjbucqin4iI=";
+   };
+-in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
++
+   extraPkgs = pkgs: [ pkgs.at-spi2-core ];
+ }
+ ```
+@@ -88,12 +85,12 @@ However, [those were unified early 2020](https://github.com/NixOS/nixpkgs/pull/8
+ 
+ # Extracting an AppImage to install extra files
+ 
+-This example was adapted from a real package in Nixpkgs to show how `extract` is usually used in combination with `wrapType2`.
+-Note how `appimageContents` is used in `extraInstallCommands` to install additional files that were extracted from the AppImage.
++`wrapType2` automatically extracts the AppImage for you and makes it available via the `contents` attribute.
++Note how `finalAttrs.contents` is used in `extraInstallCommands` to install additional files that were extracted from the AppImage.
+ 
+ ```nix
+ { appimageTools, fetchurl }:
+-let
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "irccloud";
+   version = "0.16.0";
+ 
+@@ -102,27 +99,24 @@ let
+     hash = "sha256-/hMPvYdnVB1XjKgU2v47HnVvW4+uC3rhRjbucqin4iI=";
+   };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
+-in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
+-
+   extraPkgs = pkgs: [ pkgs.at-spi2-core ];
+ 
+   extraInstallCommands = ''
+     mv $out/bin/irccloud-${version} $out/bin/irccloud
+-    install -m 444 -D ${appimageContents}/irccloud.desktop $out/share/applications/irccloud.desktop
+-    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/irccloud.png \
++    install -m 444 -D ${finalAttrs.contents}/irccloud.desktop $out/share/applications/irccloud.desktop
++    install -m 444 -D ${finalAttrs.contents}/usr/share/icons/hicolor/512x512/apps/irccloud.png \
+       $out/share/icons/hicolor/512x512/apps/irccloud.png
+     substituteInPlace $out/share/applications/irccloud.desktop \
+       --replace-fail 'Exec=AppRun' 'Exec=irccloud'
+   '';
+-}
++})
+ ```
+ 
+ :::
+ 
+-The argument passed to `extract` can also contain a `postExtract` attribute, which allows you to execute additional commands after the files are extracted from the AppImage.
++`appimageTools` also exposes the `extract` function should you need to do it manually, requiring `pname`, `version`, and `src` arguments (`src` being the AppImage file to extract).
++
++The arguments passed to `extract` can also contain a `postExtract` attribute, which allows you to execute additional commands after the files are extracted from the AppImage.
+ `postExtract` must be a string with commands to run.
+ 
+ :::{.warning}
+@@ -138,7 +132,7 @@ This is a rewrite of [](#ex-extracting-appimage) to use `postExtract` and `wrapA
+ 
+ ```nix
+ { appimageTools, fetchurl }:
+-let
++appimageTools.wrapAppImage (finalAttrs: {
+   pname = "irccloud";
+   version = "0.16.0";
+ 
+@@ -147,30 +141,22 @@ let
+     hash = "sha256-/hMPvYdnVB1XjKgU2v47HnVvW4+uC3rhRjbucqin4iI=";
+   };
+ 
+-  appimageContents = appimageTools.extract {
+-    inherit pname version src;
++  contents = appimageTools.extract {
++    inherit (finalAttrs) pname version src;
+     postExtract = ''
+       substituteInPlace $out/irccloud.desktop --replace-fail 'Exec=AppRun' 'Exec=irccloud'
+     '';
+   };
+-in
+-appimageTools.wrapAppImage {
+-  inherit pname version;
+-
+-  src = appimageContents;
+ 
+   extraPkgs = pkgs: [ pkgs.at-spi2-core ];
+ 
+   extraInstallCommands = ''
+     mv $out/bin/irccloud-${version} $out/bin/irccloud
+-    install -m 444 -D ${appimageContents}/irccloud.desktop $out/share/applications/irccloud.desktop
+-    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/irccloud.png \
++    install -m 444 -D ${finalAttrs.contents}/irccloud.desktop $out/share/applications/irccloud.desktop
++    install -m 444 -D ${finalAttrs.contents}/usr/share/icons/hicolor/512x512/apps/irccloud.png \
+       $out/share/icons/hicolor/512x512/apps/irccloud.png
+   '';
+-
+-  # specify src archive for nix-update
+-  passthru.src = src;
+-}
++})
+ ```
+ 
+ :::
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 3c11e848a37f..177671d046e3 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -129,6 +129,8 @@
+ 
+ - `super-productivity` has been updated. The binary has been renamed from `super-productivity` to `superproductivity`. A symlink from the old name is provided for backward compatibility.
+ 
++- `buildFHSEnv`, `appimageTools.wrapAppImage`, and `appimageTools.wrapType2` now support the `finalAttrs` pattern. When using `wrapAppImage`, it is now recommended to pass the extracted AppImage to the `contents` attribute (instead of `src`), to avoid shadowing `src`. Passing the extracted contents to `src` is now deprecated and will be removed in a future release.
++
+ - Package-URL (PURL, https://github.com/package-url/purl-spec) metadata identifier has been added for `fetchgit`, `fetchpypi` and `fetchFromGithub` fetchers.
+   `mkDerivation` has been adjusted to reuse this information.
+   Package-URLs allow reliably identifying and locating software packages.
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+index 9e6931d4d788..f32b9ca5592e 100644
+--- a/pkgs/build-support/appimage/default.nix
++++ b/pkgs/build-support/appimage/default.nix
+@@ -8,16 +8,18 @@
+   pv,
+   squashfsTools,
+   buildFHSEnv,
+-  pkgs,
++  replaceVarsWith,
++  runtimeShell,
++  runCommand,
  }:
  
--{
--  pname ? throw "You must provide either `name` or `pname`",
--  version ? throw "You must provide either `name` or `version`",
--  name ? "${pname}-${version}",
--  runScript ? "bash",
--  nativeBuildInputs ? [ ],
--  extraInstallCommands ? "",
--  executableName ? args.pname or name,
--  meta ? { },
--  passthru ? { },
--  extraPreBwrapCmds ? "",
--  extraBwrapArgs ? [ ],
--  unshareUser ? false,
--  unshareIpc ? false,
--  unsharePid ? false,
--  unshareNet ? false,
--  unshareUts ? false,
--  unshareCgroup ? false,
--  privateTmp ? false,
--  chdirToPwd ? true,
--  dieWithParent ? true,
--  ...
--}@args:
--
- # NOTE:
- # `pname` and `version` will throw if they were not provided.
- # Use `name` instead of directly evaluating `pname` or `version`.
-@@ -42,339 +19,358 @@
- # If you need `pname` or `version` specifically, use `args` instead:
- # e.g. `args.pname or ...`.
+ rec {
+-  appimage-exec = pkgs.replaceVarsWith {
++  appimage-exec = replaceVarsWith {
+     src = ./appimage-exec.sh;
+     isExecutable = true;
+     dir = "bin";
+     replacements = {
+-      inherit (pkgs) runtimeShell;
++      inherit runtimeShell;
+       path = lib.makeBinPath [
+         bash
+         binutils-unwrapped
+@@ -42,7 +44,7 @@ rec {
+     assert
+       name == null
+       || throw "The `name` argument is deprecated. Use `pname` and `version` instead to construct the name.";
+-    pkgs.runCommand "${pname}-${version}-extracted"
++    runCommand "${pname}-${version}-extracted"
+       {
+         nativeBuildInputs = [ appimage-exec ];
+         strictDeps = true;
+@@ -57,60 +59,55 @@ rec {
+   extractType2 = extract;
+   wrapType1 = wrapType2;
  
--let
--  inherit (lib)
--    concatLines
--    concatStringsSep
--    escapeShellArgs
--    filter
--    optionalString
--    splitString
--    ;
-+lib.makeOverridable (
-+  lib.extendMkDerivation {
-+    constructDrv = stdenvNoCC.mkDerivation;
-+    excludeDrvArgNames = [
-+      "multiPkgs"
-+      "targetPkgs"
-+      "runScript"
-+    ];
+-  wrapAppImage =
+-    args@{
+-      src,
+-      extraPkgs ? pkgs: [ ],
+-      meta ? { },
+-      ...
+-    }:
+-    buildFHSEnv (
++  wrapAppImage = lib.extendMkDerivation {
++    constructDrv = buildFHSEnv;
++    excludeDrvArgNames = [ "extraPkgs" ];
 +    extendDrvArgs =
 +      finalAttrs:
-+      {
-+        pname ? throw "You must provide either `name` or `pname`",
-+        version ? throw "You must provide either `name` or `version`",
-+        name ? "${pname}-${version}",
-+        runScript ? "bash",
-+        executableName ? args.pname or name,
++      prev@{
++        contents ? prev.src,
++        extraPkgs ? pkgs: [ ],
 +        meta ? { },
-+        passthru ? { },
-+        unshareUser ? false,
-+        unshareIpc ? false,
-+        unsharePid ? false,
-+        unshareNet ? false,
-+        unshareUts ? false,
-+        unshareCgroup ? false,
-+        privateTmp ? false,
-+        chdirToPwd ? true,
-+        dieWithParent ? true,
 +        ...
-+      }@args:
-+      let
-+        inherit (lib)
-+          concatLines
-+          concatStringsSep
-+          escapeShellArgs
-+          filter
-+          optionalString
-+          splitString
-+          removeAttrs
-+          ;
++      }:
+       defaultFhsEnvArgs
+       // {
+         targetPkgs = pkgs: [ appimage-exec ] ++ defaultFhsEnvArgs.targetPkgs pkgs ++ extraPkgs pkgs;
  
--  inherit (lib.attrsets) removeAttrs;
-+        # The splicing code does not handle `pkgsi686Linux` well, so we have to be
-+        # explicit about which package set it's coming from.
-+        inherit (pkgsHostTarget) pkgsi686Linux;
+-        runScript = "appimage-exec.sh -w ${src} --";
++        runScript = "appimage-exec.sh -w ${finalAttrs.contents or prev.src} --";
  
--  # The splicing code does not handle `pkgsi686Linux` well, so we have to be
--  # explicit about which package set it's coming from.
--  inherit (pkgsHostTarget) pkgsi686Linux;
-+        buildFHSEnv = callPackage ./buildFHSEnv.nix { };
- 
--  # we don't know which have been supplied, and want to avoid defaulting missing attrs to null. Passed into runCommandLocal
--  nameAttrs = lib.filterAttrs (
--    key: value:
--    builtins.elem key [
--      "name"
--      "pname"
--      "version"
--    ]
--  ) args;
-+        fhsenv = buildFHSEnv (
-+          removeAttrs args [
-+            "runScript"
-+            "extraInstallCommands"
-+            "meta"
-+            "passthru"
-+            "extraPreBwrapCmds"
-+            "extraBwrapArgs"
-+            "dieWithParent"
-+            "unshareUser"
-+            "unshareCgroup"
-+            "unshareUts"
-+            "unshareNet"
-+            "unsharePid"
-+            "unshareIpc"
-+            "privateTmp"
-+          ]
-+        );
- 
--  buildFHSEnv = callPackage ./buildFHSEnv.nix { };
-+        etcBindEntries =
-+          let
-+            files = [
-+              # NixOS Compatibility
-+              "static"
-+              "nix" # mainly for nixVersions.git users, but also for access to nix/netrc
-+              # Shells
-+              "shells"
-+              "bashrc"
-+              "zshenv"
-+              "zshrc"
-+              "zinputrc"
-+              "zprofile"
-+              # Users, Groups, NSS
-+              "passwd"
-+              "group"
-+              "shadow"
-+              "hosts"
-+              "resolv.conf"
-+              "nsswitch.conf"
-+              # User profiles
-+              "profiles"
-+              # Sudo & Su
-+              "login.defs"
-+              "sudoers"
-+              "sudoers.d"
-+              # Time
-+              "localtime"
-+              "zoneinfo"
-+              # Other Core Stuff
-+              "machine-id"
-+              "os-release"
-+              # PAM
-+              "pam.d"
-+              # Fonts
-+              "fonts"
-+              # ALSA
-+              "alsa"
-+              "asound.conf"
-+              # SSL
-+              "ssl/certs"
-+              "ca-certificates"
-+              "pki"
-+              # Custom dconf profiles
-+              "dconf"
-+            ];
-+          in
-+          map (path: "/etc/${path}") files;
- 
--  fhsenv = buildFHSEnv (
--    removeAttrs args [
--      "runScript"
--      "extraInstallCommands"
--      "meta"
--      "passthru"
--      "extraPreBwrapCmds"
--      "extraBwrapArgs"
--      "dieWithParent"
--      "unshareUser"
--      "unshareCgroup"
--      "unshareUts"
--      "unshareNet"
--      "unsharePid"
--      "unshareIpc"
--      "privateTmp"
--    ]
--  );
--
--  etcBindEntries =
--    let
--      files = [
--        # NixOS Compatibility
--        "static"
--        "nix" # mainly for nixVersions.git users, but also for access to nix/netrc
--        # Shells
--        "shells"
--        "bashrc"
--        "zshenv"
--        "zshrc"
--        "zinputrc"
--        "zprofile"
--        # Users, Groups, NSS
--        "passwd"
--        "group"
--        "shadow"
--        "hosts"
--        "resolv.conf"
--        "nsswitch.conf"
--        # User profiles
--        "profiles"
--        # Sudo & Su
--        "login.defs"
--        "sudoers"
--        "sudoers.d"
--        # Time
--        "localtime"
--        "zoneinfo"
--        # Other Core Stuff
--        "machine-id"
--        "os-release"
--        # PAM
--        "pam.d"
--        # Fonts
--        "fonts"
--        # ALSA
--        "alsa"
--        "asound.conf"
--        # SSL
--        "ssl/certs"
--        "ca-certificates"
--        "pki"
--        # Custom dconf profiles
--        "dconf"
--      ];
--    in
--    map (path: "/etc/${path}") files;
-+        # Here's the problem case:
-+        # - we need to run bash to run the init script
-+        # - LD_PRELOAD may be set to another dynamic library, requiring us to discover its dependencies
-+        # - oops! ldconfig is part of the init script, and it hasn't run yet
-+        # - everything explodes
-+        #
-+        # In particular, this happens with fhsenvs in fhsenvs, e.g. when running
-+        # a wrapped game from Steam.
-+        #
-+        # So, instead of doing that, we build a tiny static (important!) shim
-+        # that executes ldconfig in a completely clean environment to generate
-+        # the initial cache, and then execs into the "real" init, which is the
-+        # first time we see anything dynamically linked at all.
-+        #
-+        # Also, the real init is placed strategically at /init, so we don't
-+        # have to recompile this every time.
-+        containerInit =
-+          runCommandCC "container-init"
-+            {
-+              buildInputs = [ stdenv.cc.libc.static or null ];
-+            }
-+            ''
-+              $CXX -static -s -o $out ${./container-init.cc}
-+            '';
- 
--  # Here's the problem case:
--  # - we need to run bash to run the init script
--  # - LD_PRELOAD may be set to another dynamic library, requiring us to discover its dependencies
--  # - oops! ldconfig is part of the init script, and it hasn't run yet
--  # - everything explodes
--  #
--  # In particular, this happens with fhsenvs in fhsenvs, e.g. when running
--  # a wrapped game from Steam.
--  #
--  # So, instead of doing that, we build a tiny static (important!) shim
--  # that executes ldconfig in a completely clean environment to generate
--  # the initial cache, and then execs into the "real" init, which is the
--  # first time we see anything dynamically linked at all.
--  #
--  # Also, the real init is placed strategically at /init, so we don't
--  # have to recompile this every time.
--  containerInit =
--    runCommandCC "container-init"
--      {
--        buildInputs = [ stdenv.cc.libc.static or null ];
+         meta = {
+           sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+         }
+         // meta;
 -      }
--      ''
--        $CXX -static -s -o $out ${./container-init.cc}
--      '';
-+        realInit =
-+          run:
-+          writeShellScript "${name}-init" ''
-+            source /etc/profile
-+            exec ${run} "$@"
-+          '';
- 
--  realInit =
--    run:
--    writeShellScript "${name}-init" ''
--      source /etc/profile
--      exec ${run} "$@"
--    '';
-+        indentLines = str: concatLines (map (s: "  " + s) (filter (s: s != "") (splitString "\n" str)));
-+        bwrapCmd =
-+          {
-+            initArgs ? "",
-+          }:
-+          ''
-+            ignored=(/nix /dev /proc /etc ${optionalString privateTmp "/tmp"})
-+            ro_mounts=()
-+            symlinks=()
-+            etc_ignored=()
- 
--  indentLines = str: concatLines (map (s: "  " + s) (filter (s: s != "") (splitString "\n" str)));
--  bwrapCmd =
--    {
--      initArgs ? "",
--    }:
--    ''
--      ignored=(/nix /dev /proc /etc ${optionalString privateTmp "/tmp"})
--      ro_mounts=()
--      symlinks=()
--      etc_ignored=()
-+            ${finalAttrs.extraPreBwrapCmds or ""}
- 
--      ${extraPreBwrapCmds}
-+            # loop through all entries of root in the fhs environment, except its /etc.
-+            for i in ${fhsenv}/*; do
-+              path="/''${i##*/}"
-+              if [[ $path == '/etc' ]]; then
-+                :
-+              elif [[ -L $i ]]; then
-+                symlinks+=(--symlink "$(${coreutils}/bin/readlink "$i")" "$path")
-+                ignored+=("$path")
-+              else
-+                ro_mounts+=(--ro-bind "$i" "$path")
-+                ignored+=("$path")
-+              fi
-+            done
- 
--      # loop through all entries of root in the fhs environment, except its /etc.
--      for i in ${fhsenv}/*; do
--        path="/''${i##*/}"
--        if [[ $path == '/etc' ]]; then
--          :
--        elif [[ -L $i ]]; then
--          symlinks+=(--symlink "$(${coreutils}/bin/readlink "$i")" "$path")
--          ignored+=("$path")
--        else
--          ro_mounts+=(--ro-bind "$i" "$path")
--          ignored+=("$path")
--        fi
--      done
-+            # loop through the entries of /etc in the fhs environment.
-+            if [[ -d ${fhsenv}/etc ]]; then
-+              for i in ${fhsenv}/etc/*; do
-+                path="/''${i##*/}"
-+                # NOTE: we're binding /etc/fonts and /etc/ssl/certs from the host so we
-+                # don't want to override it with a path from the FHS environment.
-+                if [[ $path == '/fonts' || $path == '/ssl' ]]; then
-+                  continue
-+                fi
-+                if [[ -L $i ]]; then
-+                  symlinks+=(--symlink "$i" "/etc$path")
-+                else
-+                  ro_mounts+=(--ro-bind "$i" "/etc$path")
-+                fi
-+                etc_ignored+=("/etc$path")
-+              done
-+            fi
- 
--      # loop through the entries of /etc in the fhs environment.
--      if [[ -d ${fhsenv}/etc ]]; then
--        for i in ${fhsenv}/etc/*; do
--          path="/''${i##*/}"
--          # NOTE: we're binding /etc/fonts and /etc/ssl/certs from the host so we
--          # don't want to override it with a path from the FHS environment.
--          if [[ $path == '/fonts' || $path == '/ssl' ]]; then
--            continue
--          fi
--          if [[ -L $i ]]; then
--            symlinks+=(--symlink "$i" "/etc$path")
--          else
--            ro_mounts+=(--ro-bind "$i" "/etc$path")
--          fi
--          etc_ignored+=("/etc$path")
--        done
--      fi
-+            # propagate /etc from the actual host if nested
-+            if [[ -e /.host-etc ]]; then
-+              ro_mounts+=(--ro-bind /.host-etc /.host-etc)
-+            else
-+              ro_mounts+=(--ro-bind /etc /.host-etc)
-+            fi
- 
--      # propagate /etc from the actual host if nested
--      if [[ -e /.host-etc ]]; then
--        ro_mounts+=(--ro-bind /.host-etc /.host-etc)
--      else
--        ro_mounts+=(--ro-bind /etc /.host-etc)
--      fi
-+            declare -A etc_ignored_set
-+            for ign in "''${etc_ignored[@]}"; do
-+              etc_ignored_set[$ign]=1
-+            done
- 
--      declare -A etc_ignored_set
--      for ign in "''${etc_ignored[@]}"; do
--        etc_ignored_set[$ign]=1
--      done
-+            # link selected etc entries from the actual root
-+            for i in ${escapeShellArgs etcBindEntries}; do
-+              if [[ -n "''${etc_ignored_set[$i]:-}" ]]; then
-+                continue
-+              fi
-+              if [[ -e $i ]]; then
-+                symlinks+=(--symlink "/.host-etc/''${i#/etc/}" "$i")
-+              fi
-+            done
- 
--      # link selected etc entries from the actual root
--      for i in ${escapeShellArgs etcBindEntries}; do
--        if [[ -n "''${etc_ignored_set[$i]:-}" ]]; then
--          continue
--        fi
--        if [[ -e $i ]]; then
--          symlinks+=(--symlink "/.host-etc/''${i#/etc/}" "$i")
--        fi
--      done
-+            declare -A ignored_set
-+            for ign in "''${ignored[@]}"; do
-+              ignored_set[$ign]=1
-+            done
- 
--      declare -A ignored_set
--      for ign in "''${ignored[@]}"; do
--        ignored_set[$ign]=1
--      done
-+            declare -a auto_mounts
-+            # loop through all directories in the root
-+            for dir in /*; do
-+              # if it is a directory and not already provided by the FHS env or
-+              # explicitly ignored, bind-mount it into the chroot. Use exact match
-+              # via associative array because regex substring matching incorrectly
-+              # skips prefixes (e.g. /sb would match /sbin and never get mounted,
-+              # breaking --chdir when CWD is on a custom mount like /sb/project).
-+              # https://github.com/NixOS/nixpkgs/issues/241151
-+              if [[ -d "$dir" ]] && [[ -z "''${ignored_set[$dir]:-}" ]]; then
-+                # add it to the mount list
-+                auto_mounts+=(--bind "$dir" "$dir")
-+              fi
-+            done
- 
--      declare -a auto_mounts
--      # loop through all directories in the root
--      for dir in /*; do
--        # if it is a directory and not already provided by the FHS env or
--        # explicitly ignored, bind-mount it into the chroot. Use exact match
--        # via associative array because regex substring matching incorrectly
--        # skips prefixes (e.g. /sb would match /sbin and never get mounted,
--        # breaking --chdir when CWD is on a custom mount like /sb/project).
--        # https://github.com/NixOS/nixpkgs/issues/241151
--        if [[ -d "$dir" ]] && [[ -z "''${ignored_set[$dir]:-}" ]]; then
--          # add it to the mount list
--          auto_mounts+=(--bind "$dir" "$dir")
--        fi
--      done
-+            declare -a x11_args
-+            # Always mount a tmpfs on /tmp/.X11-unix
-+            # Rationale: https://github.com/flatpak/flatpak/blob/be2de97e862e5ca223da40a895e54e7bf24dbfb9/common/flatpak-run.c#L277
-+            x11_args+=(--tmpfs /tmp/.X11-unix)
- 
--      declare -a x11_args
--      # Always mount a tmpfs on /tmp/.X11-unix
--      # Rationale: https://github.com/flatpak/flatpak/blob/be2de97e862e5ca223da40a895e54e7bf24dbfb9/common/flatpak-run.c#L277
--      x11_args+=(--tmpfs /tmp/.X11-unix)
-+            # Try to guess X socket path. This doesn't cover _everything_, but it covers some things.
-+            if [[ "$DISPLAY" == *:* ]]; then
-+              # recover display number from $DISPLAY formatted [host]:num[.screen]
-+              display_nr=''${DISPLAY/#*:} # strip host
-+              display_nr=''${display_nr/%.*} # strip screen
-+              local_socket=/tmp/.X11-unix/X$display_nr
-+              x11_args+=(--ro-bind-try "$local_socket" "$local_socket")
-+            fi
- 
--      # Try to guess X socket path. This doesn't cover _everything_, but it covers some things.
--      if [[ "$DISPLAY" == *:* ]]; then
--        # recover display number from $DISPLAY formatted [host]:num[.screen]
--        display_nr=''${DISPLAY/#*:} # strip host
--        display_nr=''${display_nr/%.*} # strip screen
--        local_socket=/tmp/.X11-unix/X$display_nr
--        x11_args+=(--ro-bind-try "$local_socket" "$local_socket")
--      fi
-+            ${optionalString privateTmp ''
-+              # sddm places XAUTHORITY in /tmp
-+              if [[ "$XAUTHORITY" == /tmp/* ]]; then
-+                x11_args+=(--ro-bind-try "$XAUTHORITY" "$XAUTHORITY")
-+              fi
- 
--      ${optionalString privateTmp ''
--        # sddm places XAUTHORITY in /tmp
--        if [[ "$XAUTHORITY" == /tmp/* ]]; then
--          x11_args+=(--ro-bind-try "$XAUTHORITY" "$XAUTHORITY")
--        fi
-+              # dbus-run-session puts the socket in /tmp
-+              IFS=";" read -ra addrs <<<"$DBUS_SESSION_BUS_ADDRESS"
-+              for addr in "''${addrs[@]}"; do
-+                [[ "$addr" == unix:* ]] || continue
-+                IFS="," read -ra parts <<<"''${addr#unix:}"
-+                for part in "''${parts[@]}"; do
-+                  printf -v part '%s' "''${part//\\/\\\\}"
-+                  printf -v part '%b' "''${part//%/\\x}"
-+                  [[ "$part" == path=/tmp/* ]] || continue
-+                  x11_args+=(--ro-bind-try "''${part#path=}" "''${part#path=}")
-+                done
-+              done
-+            ''}
- 
--        # dbus-run-session puts the socket in /tmp
--        IFS=";" read -ra addrs <<<"$DBUS_SESSION_BUS_ADDRESS"
--        for addr in "''${addrs[@]}"; do
--          [[ "$addr" == unix:* ]] || continue
--          IFS="," read -ra parts <<<"''${addr#unix:}"
--          for part in "''${parts[@]}"; do
--            printf -v part '%s' "''${part//\\/\\\\}"
--            printf -v part '%b' "''${part//%/\\x}"
--            [[ "$part" == path=/tmp/* ]] || continue
--            x11_args+=(--ro-bind-try "''${part#path=}" "''${part#path=}")
--          done
--        done
--      ''}
-+            cmd=(
-+              ${bubblewrap}/bin/bwrap
-+              --dev-bind /dev /dev
-+              --proc /proc
-+              ${optionalString chdirToPwd ''--chdir "$(pwd)"''}
-+              ${optionalString unshareUser "--unshare-user"}
-+              ${optionalString unshareIpc "--unshare-ipc"}
-+              ${optionalString unsharePid "--unshare-pid"}
-+              ${optionalString unshareNet "--unshare-net"}
-+              ${optionalString unshareUts "--unshare-uts"}
-+              ${optionalString unshareCgroup "--unshare-cgroup"}
-+              ${optionalString dieWithParent "--die-with-parent"}
-+              --bind /nix /nix
-+              ${optionalString privateTmp "--tmpfs /tmp"}
-+              # Our glibc will look for the cache in its own path in `/nix/store`.
-+              # As such, we need a cache to exist there, because pressure-vessel
-+              # depends on the existence of an ld cache. However, adding one
-+              # globally proved to be a bad idea (see #100655), the solution we
-+              # settled on being mounting one via bwrap.
-+              # Also, the cache needs to go to both 32 and 64 bit glibcs, for games
-+              # of both architectures to work.
-+              --tmpfs ${glibc}/etc \
-+              --tmpfs /etc \
-+              --symlink /etc/ld.so.conf ${glibc}/etc/ld.so.conf \
-+              --symlink /etc/ld.so.cache ${glibc}/etc/ld.so.cache \
-+              --ro-bind ${glibc}/etc/rpc ${glibc}/etc/rpc \
-+              --remount-ro ${glibc}/etc \
-+              --symlink ${realInit runScript} /init \
-+          ''
-+          + optionalString fhsenv.isMultiBuild (indentLines ''
-+            --tmpfs ${pkgsi686Linux.glibc}/etc \
-+            --symlink /etc/ld.so.conf ${pkgsi686Linux.glibc}/etc/ld.so.conf \
-+            --symlink /etc/ld.so.cache ${pkgsi686Linux.glibc}/etc/ld.so.cache \
-+            --ro-bind ${pkgsi686Linux.glibc}/etc/rpc ${pkgsi686Linux.glibc}/etc/rpc \
-+            --remount-ro ${pkgsi686Linux.glibc}/etc \
-+          '')
-+          + ''
-+              "''${ro_mounts[@]}"
-+              "''${symlinks[@]}"
-+              "''${auto_mounts[@]}"
-+              "''${x11_args[@]}"
-+              ${concatStringsSep "\n  " (finalAttrs.extraBwrapArgs or [ ])}
-+              ${containerInit} ${initArgs}
-+            )
-+            exec "''${cmd[@]}"
-+          '';
- 
--      cmd=(
--        ${bubblewrap}/bin/bwrap
--        --dev-bind /dev /dev
--        --proc /proc
--        ${optionalString chdirToPwd ''--chdir "$(pwd)"''}
--        ${optionalString unshareUser "--unshare-user"}
--        ${optionalString unshareIpc "--unshare-ipc"}
--        ${optionalString unsharePid "--unshare-pid"}
--        ${optionalString unshareNet "--unshare-net"}
--        ${optionalString unshareUts "--unshare-uts"}
--        ${optionalString unshareCgroup "--unshare-cgroup"}
--        ${optionalString dieWithParent "--die-with-parent"}
--        --bind /nix /nix
--        ${optionalString privateTmp "--tmpfs /tmp"}
--        # Our glibc will look for the cache in its own path in `/nix/store`.
--        # As such, we need a cache to exist there, because pressure-vessel
--        # depends on the existence of an ld cache. However, adding one
--        # globally proved to be a bad idea (see #100655), the solution we
--        # settled on being mounting one via bwrap.
--        # Also, the cache needs to go to both 32 and 64 bit glibcs, for games
--        # of both architectures to work.
--        --tmpfs ${glibc}/etc \
--        --tmpfs /etc \
--        --symlink /etc/ld.so.conf ${glibc}/etc/ld.so.conf \
--        --symlink /etc/ld.so.cache ${glibc}/etc/ld.so.cache \
--        --ro-bind ${glibc}/etc/rpc ${glibc}/etc/rpc \
--        --remount-ro ${glibc}/etc \
--        --symlink ${realInit runScript} /init \
--    ''
--    + optionalString fhsenv.isMultiBuild (indentLines ''
--      --tmpfs ${pkgsi686Linux.glibc}/etc \
--      --symlink /etc/ld.so.conf ${pkgsi686Linux.glibc}/etc/ld.so.conf \
--      --symlink /etc/ld.so.cache ${pkgsi686Linux.glibc}/etc/ld.so.cache \
--      --ro-bind ${pkgsi686Linux.glibc}/etc/rpc ${pkgsi686Linux.glibc}/etc/rpc \
--      --remount-ro ${pkgsi686Linux.glibc}/etc \
--    '')
--    + ''
--        "''${ro_mounts[@]}"
--        "''${symlinks[@]}"
--        "''${auto_mounts[@]}"
--        "''${x11_args[@]}"
--        ${concatStringsSep "\n  " extraBwrapArgs}
--        ${containerInit} ${initArgs}
--      )
--      exec "''${cmd[@]}"
--    '';
-+        bin = writeShellScript "${name}-bwrap" (bwrapCmd {
-+          initArgs = ''"$@"'';
-+        });
-+      in
-+      {
-+        buildCommand = ''
-+          mkdir -p $out/bin
-+          ln -s ${bin} $out/bin/${executableName}
- 
--  bin = writeShellScript "${name}-bwrap" (bwrapCmd {
--    initArgs = ''"$@"'';
--  });
--in
--runCommandLocal name
--  (
--    nameAttrs
--    // {
--      inherit nativeBuildInputs;
-+          ${finalAttrs.extraInstallCommands or ""}
-+        '';
- 
--      __structuredAttrs = true;
--      strictDeps = true;
-+        __structuredAttrs = true;
-+        strictDeps = true;
- 
--      passthru = passthru // {
--        env =
--          runCommandLocal "${name}-shell-env"
--            {
--              shellHook = bwrapCmd { };
--            }
--            ''
--              echo >&2 ""
--              echo >&2 "*** User chroot 'env' attributes are intended for interactive nix-shell sessions, not for building! ***"
--              echo >&2 ""
--              exit 1
--            '';
--        inherit args fhsenv;
--      };
-+        enableParallelBuilding = true;
-+        preferLocalBuild = true;
-+        allowSubstitutes = false;
- 
--      meta = {
--        mainProgram = executableName;
--      }
--      // meta;
--    }
--  )
--  ''
--    mkdir -p $out/bin
--    ln -s ${bin} $out/bin/${executableName}
-+        passthru = passthru // {
-+          env =
-+            runCommandLocal "${name}-shell-env"
-+              {
-+                shellHook = bwrapCmd { };
-+              }
-+              ''
-+                echo >&2 ""
-+                echo >&2 "*** User chroot 'env' attributes are intended for interactive nix-shell sessions, not for building! ***"
-+                echo >&2 ""
-+                exit 1
-+              '';
-+          inherit args fhsenv;
-+        };
- 
--    ${extraInstallCommands}
--  ''
-+        meta = {
-+          mainProgram = executableName;
-+        }
-+        // meta;
+-      // (removeAttrs args (builtins.attrNames (builtins.functionArgs wrapAppImage)))
+-    );
 +      };
-+  }
-+)
++  };
+ 
+-  wrapType2 =
+-    args@{
+-      src,
+-      extraPkgs ? pkgs: [ ],
+-      ...
+-    }:
+-    wrapAppImage (
+-      args
+-      // {
+-        inherit extraPkgs;
+-        src = extract (
+-          lib.filterAttrs (
+-            key: value:
+-            builtins.elem key [
+-              "pname"
+-              "version"
+-              "src"
+-            ]
+-          ) args
+-        );
+-
+-        # passthru src to make nix-update work
+-        # hack to keep the origin position (unsafeGetAttrPos)
+-        passthru =
+-          lib.pipe args [
+-            lib.attrNames
+-            (lib.remove "src")
+-            (removeAttrs args)
++  wrapType2 = lib.extendMkDerivation {
++    constructDrv = wrapAppImage;
++    extendDrvArgs = finalAttrs: args: {
++      contents = extract (
++        lib.filterAttrs (
++          key: value:
++          builtins.elem key [
++            "pname"
++            "version"
++            "src"
+           ]
+-          // args.passthru or { };
+-      }
+-    );
++        ) finalAttrs
++      );
++
++      # passthru src to make nix-update work
++      # hack to keep the origin position (unsafeGetAttrPos)
++      passthru =
++        lib.pipe finalAttrs [
++          lib.attrNames
++          (lib.remove "src")
++          (removeAttrs finalAttrs)
++        ]
++        // args.passthru or { };
++    };
++  };
+ 
+   defaultFhsEnvArgs = {
+     # Most of the packages were taken from the Steam chroot
