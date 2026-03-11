@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merve: 1.0.1 -> 1.2.0
-Date: Wed, 11 Mar 2026 10:03:53 +0000
-Message-ID: <498786.reopened.1773223433@nixpkgs.nixlore.dev>
-In-Reply-To: <498786@nixpkgs.nixlore.dev>
-References: <498786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.attoparsec: skip flaky t_iter test
+Date: Wed, 11 Mar 2026 10:05:25 +0000
+Message-ID: <498774.merged.1773223525@nixpkgs.nixlore.dev>
+In-Reply-To: <498774@nixpkgs.nixlore.dev>
+References: <498774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498786
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498774
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging-next as a9878d993de8cc3bed52a782d423885755293c4f.
