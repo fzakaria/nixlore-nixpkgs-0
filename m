@@ -1,33 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.google-cloud-os-config: unpin protobuf
-Date: Wed, 11 Mar 2026 17:59:38 +0000
-Message-ID: <498976.patch.dd0c11737ded@nixpkgs.nixlore.dev>
-In-Reply-To: <498976@nixpkgs.nixlore.dev>
-References: <498976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.jupyter-ui-poll: unbreak
+Date: Wed, 11 Mar 2026 17:59:39 +0000
+Message-ID: <498968.c4041065986@nixpkgs.nixlore.dev>
+In-Reply-To: <498968@nixpkgs.nixlore.dev>
+References: <498968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498976/commits/dd0c11737dedf1ba9601a2549d91b7ec6a05198f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498968#issuecomment-4041065986
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-os-config/default.nix         | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-index 78aef666177c..e2b1348506a7 100644
---- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "protobuf"
-+  ];
-+
-   dependencies = [
-     google-api-core
-     proto-plus
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498968`
+Commit: `a21c1eb768f48a3a1a0c0d345e8d13f04d811d84`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.jupyter-ui-poll
+- python313Packages.jupyter-ui-poll.dist
+- python314Packages.jupyter-ui-poll
+- python314Packages.jupyter-ui-poll.dist
