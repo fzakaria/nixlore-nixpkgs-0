@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delve: 1.26.0 -> 1.26.1
-Date: Wed, 11 Mar 2026 19:14:45 +0000
-Message-ID: <496942.c4041557658@nixpkgs.nixlore.dev>
-In-Reply-To: <496942@nixpkgs.nixlore.dev>
-References: <496942@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.92.5_=E2=86=92_1.94.2?=
+Date: Wed, 11 Mar 2026 19:14:49 +0000
+Message-ID: <496579.c4041558270@nixpkgs.nixlore.dev>
+In-Reply-To: <496579@nixpkgs.nixlore.dev>
+References: <496579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496942#issuecomment-4041557658
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496579#issuecomment-4041558270
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vdemeester is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Er, I suppose I meant minor version technically. But Tailscale's minor version changes add a lot of new stuff and chance defaults and things. So I'm not certain it makes sense to add them to stable.
