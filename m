@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaze: 7.2.2 -> 7.2.3
-Date: Wed, 11 Mar 2026 00:30:07 +0000
-Message-ID: <498680.patch.e137580c8548@nixpkgs.nixlore.dev>
-In-Reply-To: <498680@nixpkgs.nixlore.dev>
-References: <498680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cuda_nvcc: fix host_defines.h `__noinline__` conflict under clang
+Date: Wed, 11 Mar 2026 00:33:48 +0000
+Message-ID: <498681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498680/commits/e137580c8548ca3f0fb65ec5c0c3ff0fde326f7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498681
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index 020f408f79d3..34bf839136aa 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glaze";
--  version = "7.2.2";
-+  version = "7.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E92oxXOcmA4d3s2k0D+DppnHt0Ks900+3W0XoGbbcG4=";
-+    hash = "sha256-rqObV/yaGTI9JCyMZxbT4UXeDzYmcEuc/3V+s07Ucxs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+`host_defines.h` redefines `__noinline__` as `__attribute__((noinline))`. When clang compiles CUDA code against libstdc++ >=12, which uses `__attribute__((__noinline__))`, the macro causes the invalid expansion `__attribute__((__attribute__((noinline))))`. Clang natively understands `__noinline__` as an attribute, so the macro is unnecessary — this patch skips it when clang is the compiler.
+
+This is relevant when using clang as the CUDA device compiler (e.g. XLA's hermetic build configuration). It may not affect the default nvcc-based compilation paths.
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498681
+base-commit: 4ee46f65286df51761a238bb0f024f8d696ac683
