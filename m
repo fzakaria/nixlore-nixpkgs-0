@@ -1,37 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] python3Packages.rst2pdf: 0.104 -> 0.105
-Date: Wed, 11 Mar 2026 01:16:07 +0000
-Message-ID: <498693.patch.ca3725752414@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] ipget: 0.12.2 -> 0.13.0
+Date: Wed, 11 Mar 2026 01:16:08 +0000
+Message-ID: <498693.patch.e11e320f3a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <498693@nixpkgs.nixlore.dev>
 References: <498693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/ca37257524141de65b6f3279ce3e80c5935156dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/e11e320f3a5e13e72ba10af559cc2f63b142c123
 X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rst2pdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ip/ipget/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rst2pdf/default.nix b/pkgs/development/python-modules/rst2pdf/default.nix
-index 46f424537385..a78ff5378701 100644
---- a/pkgs/development/python-modules/rst2pdf/default.nix
-+++ b/pkgs/development/python-modules/rst2pdf/default.nix
-@@ -22,12 +22,12 @@
+diff --git a/pkgs/by-name/ip/ipget/package.nix b/pkgs/by-name/ip/ipget/package.nix
+index 42feba5f77d2..4043549abd34 100644
+--- a/pkgs/by-name/ip/ipget/package.nix
++++ b/pkgs/by-name/ip/ipget/package.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "rst2pdf";
--  version = "0.104";
-+  version = "0.105";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "ipget";
+-  version = "0.12.2";
++  version = "0.13.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1o6MchhB6T0eJRuNi8nnZqQnWM+7+ZRpYlEoxLsElbM=";
-+    hash = "sha256-hX6HQQFOxQFfegCq+13Mu1Y3jvTB2lWoKNRLz1/zrNs=";
+   src = fetchFromGitHub {
+     owner = "ipfs";
+     repo = "ipget";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-j8CRJTqZZtZMeGEq8l4YBBXAwhX+EfO2aFMXS8/6Ek4=";
++    hash = "sha256-mOZdoOl+eVMNOy5gfxeqmzOUAnc39WNJYr1l5IVId8U=";
    };
  
-   pythonRelaxDeps = [ "packaging" ];
+-  vendorHash = "sha256-vOuQVISXOpRsZLuJ89Lk3wQHtnt0l5PhnLiDcjGKbhs=";
++  vendorHash = "sha256-oB6XWs649Aj6MYIhWBWXNgJkycsx/kGw9iEVy3nG9iw=";
+ 
+   postPatch = ''
+     # main module (github.com/ipfs/ipget) does not contain package github.com/ipfs/ipget/sharness/dependencies
