@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtier-benchmark: 2.2.1 -> 2.2.2
-Date: Wed, 11 Mar 2026 22:35:56 +0000
-Message-ID: <494531.c4042676850@nixpkgs.nixlore.dev>
-In-Reply-To: <494531@nixpkgs.nixlore.dev>
-References: <494531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-podman: 121 -> 122
+Date: Wed, 11 Mar 2026 23:41:14 +0000
+Message-ID: <494300.merged.1773272474@nixpkgs.nixlore.dev>
+In-Reply-To: <494300@nixpkgs.nixlore.dev>
+References: <494300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494531#issuecomment-4042676850
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494300
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/499060
+Merged into master as e6f0a6bac0b514ae564a69a8d487e85d0f03d2df.
