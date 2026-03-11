@@ -1,24 +1,69 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] open-webui: 0.8.9 -> 0.8.10
-Date: Wed, 11 Mar 2026 06:50:26 +0000
-Message-ID: <498743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: 0.8.9 -> 0.8.10
+Date: Wed, 11 Mar 2026 06:50:27 +0000
+Message-ID: <498743.patch.c76a63d73dce@nixpkgs.nixlore.dev>
+In-Reply-To: <498743@nixpkgs.nixlore.dev>
+References: <498743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498743/commits/c76a63d73dce49c61692a92dfa2a2caf406ce876
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498730.
+Diff: https://github.com/open-webui/open-webui/compare/v0.8.9...v0.8.10
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/open-webui/open-webui/blob/v0.8.10/CHANGELOG.md
+(cherry picked from commit 7f95e35619a48257a58c626ecccb974ade0b633f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498743
-base-commit: 4087954104c592856ea5c1dad0692f108faa02dd
+ pkgs/by-name/op/open-webui/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 2b669c3d134c..35d7ef7abb35 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.8.9";
++  version = "0.8.10";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-RNVmPg2//z/djARWgbTbKbdYmDwAcTSYjiSuZHV88vM=";
++    hash = "sha256-wXkU3j0Bzpd2H5aVkqmKyUHxukRamBYQh8HBXB8tLpM=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -32,7 +32,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-W3AquYTXffAW9T5R2Nn9Idpbh/EPDpJNIB7D0yFWezU=";
++    npmDepsHash = "sha256-ZiIEGeKee/qEhe44SGlPTDhwP+vL9K8RkFEOeUdzUI8=";
+ 
+     # See https://github.com/open-webui/open-webui/issues/15880
+     npmFlags = [
+@@ -202,12 +202,17 @@ python3Packages.buildPythonApplication rec {
+       psycopg2-binary
+     ];
+ 
++    mariadb = [
++      mariadb
++    ];
++
+     all = [
+       azure-search-documents
+       colbert-ai
+       elasticsearch
+       firecrawl-py
+       gcp-storage-emulator
++      mariadb
+       moto
+       oracledb
+       pinecone-client
