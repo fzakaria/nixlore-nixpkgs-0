@@ -1,17 +1,28 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/power-management: ensure that the power management scripts are never empty
-Date: Wed, 11 Mar 2026 05:44:19 +0000
-Message-ID: <498592.r3927096667@nixpkgs.nixlore.dev>
-In-Reply-To: <498592@nixpkgs.nixlore.dev>
-References: <498592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.15.10 -> 1.16.2
+Date: Wed, 11 Mar 2026 05:57:23 +0000
+Message-ID: <498717.c4036704212@nixpkgs.nixlore.dev>
+In-Reply-To: <498717@nixpkgs.nixlore.dev>
+References: <498717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498592#pullrequestreview-3927096667
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498717#issuecomment-4036704212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gets a general LGTM from me, however take that with some salt given that I only had a superficial glance at the diff.
+@RoGreat wants to merge this PR.
 
-However in terms of testing [my hydra has built](https://hydra.cloud.bsocat.net/eval/855771) my infra [using this PR](https://git.shell.bsocat.net/infra/commit/?h=57511570aefe3f4f32191771262012569ff9fb40). An [older eval](https://hydra.cloud.bsocat.net/eval/846486) with [failures due to the `systemd-analyze` errors](https://hydra.cloud.bsocat.net/build/951416/nixlog/20) can be [used for comparison](https://hydra.cloud.bsocat.net/eval/855771?compare=846486).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
