@@ -1,46 +1,39 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/lib/make-options-doc: use structuredAttrs instead of passAsFile
-Date: Wed, 11 Mar 2026 16:15:58 +0000
-Message-ID: <498932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/lib/make-options-doc: use structuredAttrs instead of passAsFile
+Date: Wed, 11 Mar 2026 16:15:59 +0000
+Message-ID: <498932.patch.3ccf62efdcf7@nixpkgs.nixlore.dev>
+In-Reply-To: <498932@nixpkgs.nixlore.dev>
+References: <498932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498932/commits/3ccf62efdcf71932087cb54aa213165d8311c3a7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498932
-base-commit: cf0cf5469f49c121b8121c0e3c12ca751b777dd8
+ nixos/lib/make-options-doc/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index d92d18957a94..0547ac2980e8 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -214,13 +214,15 @@ rec {
+           pkgs.brotli
+           pkgs.python3
+         ];
+-        passAsFile = [ "options" ];
+         options = builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix);
+         # merge with an empty set if baseOptionsJSON is null to run markdown
+         # processing on the input options
+         baseJSON = if baseOptionsJSON == null then builtins.toFile "base.json" "{}" else baseOptionsJSON;
++        __structuredAttrs = true;
+       }
+       ''
++          optionsPath=$TMPDIR/options
++          printf "%s" "$options" > "$optionsPath"
+           # Export list of options in different format.
+           dst=$out/share/doc/nixos
+           mkdir -p $dst
