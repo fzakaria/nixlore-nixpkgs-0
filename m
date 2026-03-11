@@ -1,54 +1,73 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/esphome: add environment options and fix permission denied error
-Date: Wed, 11 Mar 2026 11:29:42 +0000
-Message-ID: <498811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/esphome: add options for setting environment variables
+Date: Wed, 11 Mar 2026 11:29:43 +0000
+Message-ID: <498811.patch.135badcfa2a4@nixpkgs.nixlore.dev>
+In-Reply-To: <498811@nixpkgs.nixlore.dev>
+References: <498811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498811/commits/135badcfa2a4ba62810ef4f37e5b9d950c3418db
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These commits introduce two new options:
- - `services.esphome.environment`
- - `services.esphome.environmentFile`
+This will allow users to easily set secrets and other environment
+variables.
 
-These options can be used to set a password for the dashboard.
-
-This change also fixes a permission denied error during firmware compilation by setting ExecPaths= and ReadWritePaths= to the state directory. (https://github.com/NixOS/nixpkgs/issues/339557#issuecomment-3619059612)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498811
-base-commit: 0d2e8a14233a3abab916c1326c644c142d8dd8bf
+ .../services/home-automation/esphome.nix      | 26 ++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
+index 7a66b8ec19f2..b308b2ae4eb6 100644
+--- a/nixos/modules/services/home-automation/esphome.nix
++++ b/nixos/modules/services/home-automation/esphome.nix
+@@ -79,6 +79,28 @@ in
+       type = types.bool;
+       description = "Use ping to check online status of devices instead of mDNS";
+     };
++
++    environment = mkOption {
++      default = { };
++      type = types.attrsOf types.str;
++      description = ''
++        Extra environment variables to pass to ESPHome. Secrets should be passed
++        using the {option}`services.esphome.environmentFile` option.
++      '';
++      example = {
++        USERNAME = "reimu";
++        PASSWORD = "gensokyo9";
++      };
++    };
++
++    environmentFile = mkOption {
++      default = null;
++      type = types.nullOr types.path;
++      description = ''
++        Path to an environment file.
++        Use this option for setting the dashboard password.
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -94,7 +116,8 @@ in
+         # platformio fails to determine the home directory when using DynamicUser
+         PLATFORMIO_CORE_DIR = "${stateDir}/.platformio";
+       }
+-      // lib.optionalAttrs cfg.usePing { ESPHOME_DASHBOARD_USE_PING = "true"; };
++      // lib.optionalAttrs cfg.usePing { ESPHOME_DASHBOARD_USE_PING = "true"; }
++      // cfg.environment;
+ 
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/esphome dashboard ${esphomeParams} ${stateDir}";
+@@ -107,6 +130,7 @@ in
+         Restart = "on-failure";
+         RuntimeDirectory = mkIf cfg.enableUnixSocket "esphome";
+         RuntimeDirectoryMode = "0750";
++        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+ 
+         # Hardening
+         CapabilityBoundingSet = "";
