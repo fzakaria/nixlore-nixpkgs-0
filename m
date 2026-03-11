@@ -1,51 +1,318 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubports-click: Modernise
-Date: Wed, 11 Mar 2026 14:06:53 +0000
-Message-ID: <498886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubports-click: Modernise
+Date: Wed, 11 Mar 2026 14:06:54 +0000
+Message-ID: <498886.patch.69da66f29ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <498886@nixpkgs.nixlore.dev>
+References: <498886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498886/commits/69da66f29ad4c4493f7f78b6bc5bad980effd27e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `python3Packages.buildPythonApplication` supports the `finalAttrs` pattern now
-- use `tag` in `fetchFromGitLab`
+- python3Packages.buildPythonApplication supports the finalAttrs pattern now
+- use tag in fetchFromGitLab
 - don't put comments into phases code
-- enable `versionCheck` in `hasPkgConfigModules` test
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- enable versionCheck in hasPkgConfigModules test
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498886
-base-commit: 78fd69c6d275e8a0e699cb4453903d3ad0ace985
+ pkgs/by-name/ub/ubports-click/package.nix | 267 +++++++++++-----------
+ 1 file changed, 133 insertions(+), 134 deletions(-)
+
+diff --git a/pkgs/by-name/ub/ubports-click/package.nix b/pkgs/by-name/ub/ubports-click/package.nix
+index 8f46c2a2581a..b85dc331c31d 100644
+--- a/pkgs/by-name/ub/ubports-click/package.nix
++++ b/pkgs/by-name/ub/ubports-click/package.nix
+@@ -20,158 +20,157 @@
+   python3Packages,
+   vala,
+   wrapGAppsHook3,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-let
+-  self = python3Packages.buildPythonApplication rec {
+-    pname = "click";
+-    version = "0.5.2";
+-    pyproject = false;
+-
+-    src = fetchFromGitLab {
+-      owner = "ubports";
+-      repo = "development/core/click";
+-      rev = version;
+-      hash = "sha256-AV3n6tghvpV/6Ew6Lokf8QAGBIMbHFAnp6G4pefVn+8=";
+-    };
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "click";
++  version = "0.5.2";
++  pyproject = false;
+ 
+-    patches = [
+-      # Remove when version > 0.5.2
+-      (fetchpatch {
+-        name = "0001-click-fix-Wimplicit-function-declaration.patch";
+-        url = "https://gitlab.com/ubports/development/core/click/-/commit/8f654978a12e6f9a0b6ff64296ec5565e3ff5cd0.patch";
+-        hash = "sha256-kio+DdtuagUNYEosyQY3q3H+dJM3cLQRW9wUKUcpUTY=";
+-      })
+-
+-      # Remove when version > 0.5.2
+-      (fetchpatch {
+-        name = "0002-click-Add-uid_t-and-gid_t-to-the-ctypes-_typemap.patch";
+-        url = "https://gitlab.com/ubports/development/core/click/-/commit/cbcd23b08b02fa122434e1edd69c2b3dcb6a8793.patch";
+-        hash = "sha256-QaWRhxO61wAzULVqPLdJrLuBCr3+NhKmQlEPuYq843I=";
+-      })
+-    ];
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/core/click";
++    tag = finalAttrs.version;
++    hash = "sha256-AV3n6tghvpV/6Ew6Lokf8QAGBIMbHFAnp6G4pefVn+8=";
++  };
+ 
+-    postPatch = ''
+-      # These should be proper Requires, using the header needs their headers
++  patches = [
++    # Remove when version > 0.5.2
++    (fetchpatch {
++      name = "0001-click-fix-Wimplicit-function-declaration.patch";
++      url = "https://gitlab.com/ubports/development/core/click/-/commit/8f654978a12e6f9a0b6ff64296ec5565e3ff5cd0.patch";
++      hash = "sha256-kio+DdtuagUNYEosyQY3q3H+dJM3cLQRW9wUKUcpUTY=";
++    })
++
++    # Remove when version > 0.5.2
++    (fetchpatch {
++      name = "0002-click-Add-uid_t-and-gid_t-to-the-ctypes-_typemap.patch";
++      url = "https://gitlab.com/ubports/development/core/click/-/commit/cbcd23b08b02fa122434e1edd69c2b3dcb6a8793.patch";
++      hash = "sha256-QaWRhxO61wAzULVqPLdJrLuBCr3+NhKmQlEPuYq843I=";
++    })
++  ];
++
++  postPatch =
++    # These should be proper Requires, using the header needs their headers
++    ''
+       substituteInPlace lib/click/click-*.pc.in \
+         --replace-fail 'Requires.private' 'Requires'
+-
+-      # Don't completely override PKG_CONFIG_PATH
++    ''
++    # Don't completely override PKG_CONFIG_PATH
++    + ''
+       substituteInPlace click_package/tests/Makefile.am \
+         --replace-fail 'PKG_CONFIG_PATH=$(top_builddir)/lib/click' 'PKG_CONFIG_PATH=$(top_builddir)/lib/click:$(PKG_CONFIG_PATH)'
+-
++    ''
++    + ''
+       patchShebangs bin/click
+     '';
+ 
+-    strictDeps = true;
+-
+-    pkgsBuildBuild = [
+-      pkg-config
+-    ];
+-
+-    nativeBuildInputs = [
+-      autoreconfHook
+-      dbus-test-runner # Always checking for this
+-      getopt
+-      gobject-introspection
+-      perl
+-      pkg-config
+-      vala
+-      wrapGAppsHook3
+-    ];
+-
+-    buildInputs = [
+-      glib
+-      json-glib
+-      libgee
+-      properties-cpp
+-    ];
+-
+-    propagatedBuildInputs = with python3Packages; [
+-      python-debian
+-      chardet
+-      pygobject3
+-      setuptools
+-    ];
+-
+-    nativeCheckInputs = [
+-      dbus
+-      dpkg
+-      python3Packages.unittestCheckHook
+-    ];
+-
+-    checkInputs = with python3Packages; [
+-      python-apt
+-      six
+-    ];
+-
+-    preConfigure = ''
+-      export click_cv_perl_vendorlib=$out/${perl.libPrefix}
+-      export PYTHON_INSTALL_FLAGS="--prefix=$out"
+-    '';
+-
+-    configureFlags = [
+-      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+-      "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
+-    ];
+-
+-    enableParallelBuilding = true;
+-
+-    doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+-
+-    disabledTestPaths = [
+-      # From apt: Unable to determine a suitable packaging system type
+-      "click_package/tests/integration/test_signatures.py"
+-      "click_package/tests/test_build.py"
+-      "click_package/tests/test_install.py"
+-      "click_package/tests/test_scripts.py"
+-    ];
+-
+-    preCheck = ''
+-      export HOME=$TMP
+-
+-      # tests recompile some files for loaded predefines, doesn't use any optimisation level for it
+-      # makes test output harder to read, so make the warning go away
++  strictDeps = true;
++
++  pkgsBuildBuild = [
++    pkg-config
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    dbus-test-runner # Always checking for this
++    getopt
++    gobject-introspection
++    perl
++    pkg-config
++    vala
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    glib
++    json-glib
++    libgee
++    properties-cpp
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    python-debian
++    chardet
++    pygobject3
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    dbus
++    dpkg
++    python3Packages.unittestCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  checkInputs = with python3Packages; [
++    python-apt
++    six
++  ];
++
++  preConfigure = ''
++    export click_cv_perl_vendorlib=$out/${perl.libPrefix}
++    export PYTHON_INSTALL_FLAGS="--prefix=$out"
++  '';
++
++  configureFlags = [
++    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
++    "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
++  ];
++
++  enableParallelBuilding = true;
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  disabledTestPaths = [
++    # From apt: Unable to determine a suitable packaging system type
++    "click_package/tests/integration/test_signatures.py"
++    "click_package/tests/test_build.py"
++    "click_package/tests/test_install.py"
++    "click_package/tests/test_scripts.py"
++  ];
++
++  preCheck =
++    # tests recompile some files for loaded predefines, doesn't use any optimisation level for it
++    # makes test output harder to read, so make the warning go away
++    ''
+       export NIX_CFLAGS_COMPILE+=" -U_FORTIFY_SOURCE"
+-
+-      # Haven'tbeen able to get them excluded via disabledTest{s,Paths}, just deleting them
++    ''
++    # Haven't been able to get them excluded via disabledTest{s,Paths}, just deleting them
++    + ''
+       for path in $disabledTestPaths; do
+         rm -v $path
+       done
+     '';
+ 
+-    preFixup = ''
+-      makeWrapperArgs+=(
+-        --prefix LD_LIBRARY_PATH : "$out/lib"
+-      )
+-    '';
+-
+-    passthru = {
+-      updateScript = gitUpdater { };
+-    };
++  preFixup = ''
++    makeWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : "$out/lib"
++    )
++  '';
+ 
+-    meta = {
+-      description = "Tool to build click packages, mainly used for Ubuntu Touch";
+-      homepage = "https://gitlab.com/ubports/development/core/click";
+-      changelog = "https://gitlab.com/ubports/development/core/click/-/blob/${version}/ChangeLog";
+-      license = lib.licenses.gpl3Only;
+-      mainProgram = "click";
+-      maintainers = with lib.maintainers; [
+-        ilyakooo0
+-      ];
+-      teams = [ lib.teams.lomiri ];
+-      platforms = lib.platforms.linux;
+-      pkgConfigModules = [
+-        "click-0.4"
+-      ];
+-    };
+-  };
+-in
+-self
+-// {
+-  passthru = self.passthru // {
++  passthru = {
+     tests.pkg-config = testers.hasPkgConfigModules {
+-      package = self;
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
+     };
++    updateScript = gitUpdater { };
++  };
++
++  meta = {
++    description = "Tool to build click packages, mainly used for Ubuntu Touch";
++    homepage = "https://gitlab.com/ubports/development/core/click";
++    changelog = "https://gitlab.com/ubports/development/core/click/-/blob/${finalAttrs.version}/ChangeLog";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "click";
++    maintainers = with lib.maintainers; [
++      ilyakooo0
++    ];
++    teams = [ lib.teams.lomiri ];
++    platforms = lib.platforms.linux;
++    pkgConfigModules = [
++      "click-0.4"
++    ];
+   };
+-}
++})
