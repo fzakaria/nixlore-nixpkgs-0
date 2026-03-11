@@ -1,26 +1,26 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.google-cloud-automl: unpin protobuf
-Date: Wed, 11 Mar 2026 17:59:42 +0000
-Message-ID: <498976.patch.c193937a0b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.google-cloud-run: unpin protobuf
+Date: Wed, 11 Mar 2026 17:59:43 +0000
+Message-ID: <498976.patch.20f5789c49ec@nixpkgs.nixlore.dev>
 In-Reply-To: <498976@nixpkgs.nixlore.dev>
 References: <498976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498976/commits/c193937a0b900f58bfbddb509f73bf352a475c46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498976/commits/20f5789c49ec5c1424d99c0fa7016feecf17a609
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-automl/default.nix            | 4 ++++
+ pkgs/development/python-modules/google-cloud-run/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/google-cloud-automl/default.nix b/pkgs/development/python-modules/google-cloud-automl/default.nix
-index 497aa28becd0..484c54ebf3d9 100644
---- a/pkgs/development/python-modules/google-cloud-automl/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-automl/default.nix
-@@ -28,6 +28,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/google-cloud-run/default.nix b/pkgs/development/python-modules/google-cloud-run/default.nix
+index 94e152fbdc93..0bee0cc87a80 100644
+--- a/pkgs/development/python-modules/google-cloud-run/default.nix
++++ b/pkgs/development/python-modules/google-cloud-run/default.nix
+@@ -24,6 +24,10 @@ buildPythonPackage (finalAttrs: {
  
    build-system = [ setuptools ];
  
@@ -30,4 +30,4 @@ index 497aa28becd0..484c54ebf3d9 100644
 +
    dependencies = [
      google-api-core
-     proto-plus
+     google-auth
