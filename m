@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-03-10
-Date: Wed, 11 Mar 2026 21:37:59 +0000
-Message-ID: <498947.rc2921130025@nixpkgs.nixlore.dev>
-In-Reply-To: <498947.rc2921095757@nixpkgs.nixlore.dev>
-References: <498947@nixpkgs.nixlore.dev> <498947.rc2921095757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.json-schema-to-pydantic: 0.4.9 -> 0.4.11
+Date: Wed, 11 Mar 2026 21:38:30 +0000
+Message-ID: <498807.r3932687489@nixpkgs.nixlore.dev>
+In-Reply-To: <498807@nixpkgs.nixlore.dev>
+References: <498807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498947#discussion_r2921130025
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498807#pullrequestreview-3932687489
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/plugins/rsync/default.nix b/pkgs/by-name/ya/yazi/plugins/rsync/default.nix
+Approved.
 
-np, just saw you try to remove self from PR review request and didn't know if you were annoyed by these updates pinging you.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
