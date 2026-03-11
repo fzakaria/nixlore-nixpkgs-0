@@ -1,31 +1,52 @@
 From: "Thibaut Smith" <thibaut.smith@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] moe: add maintainer videl
-Date: Wed, 11 Mar 2026 19:29:36 +0000
-Message-ID: <499002.patch.0346c36ebc04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] moe: 1.15 -> 1.16
+Date: Wed, 11 Mar 2026 19:29:37 +0000
+Message-ID: <499002.patch.3da757976b64@nixpkgs.nixlore.dev>
 In-Reply-To: <499002@nixpkgs.nixlore.dev>
 References: <499002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499002/commits/0346c36ebc0458e4ee489f01408ce87c5da0aabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499002/commits/3da757976b64e20e17eaccb4ae0f7f9e56a3451c
 X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/moe/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/mo/moe/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/mo/moe/package.nix b/pkgs/by-name/mo/moe/package.nix
-index 329bec821eb3..e6f5c79bd312 100644
+index e6f5c79bd312..011e4f69afe7 100644
 --- a/pkgs/by-name/mo/moe/package.nix
 +++ b/pkgs/by-name/mo/moe/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-       delimiter matching, text conversion from/to UTF-8, romanization, etc.
-     '';
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ videl ];
-     platforms = lib.platforms.unix;
+@@ -5,22 +5,15 @@
+   lzip,
+   ncurses,
+ }:
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "moe";
+-  version = "1.15";
++  version = "1.16";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/moe/moe-${finalAttrs.version}.tar.lz";
+-    hash = "sha256-QfjIsJnOMEeUXKTgl6YNkkPpxz+7JowZShLaiw2fCmY=";
++    hash = "sha256-TCXNeJGScq6+wKf4wSYBG7Wktdh0IoB6NCMhbwoXqGg=";
+   };
+ 
+-  prePatch = ''
+-    substituteInPlace window_vector.cc --replace \
+-      "insert( 0U, 1," \
+-      "insert( 0U, 1U,"
+-  '';
+-
+   nativeBuildInputs = [
+     lzip
+   ];
+@@ -49,4 +42,3 @@ stdenv.mkDerivation (finalAttrs: {
      mainProgram = "moe";
    };
+ })
+-# TODO: a configurable, global moerc file
