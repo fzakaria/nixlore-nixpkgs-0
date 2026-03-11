@@ -1,47 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] orchard: 0.47.0 -> 0.52.0
-Date: Wed, 11 Mar 2026 10:08:24 +0000
-Message-ID: <498793.patch.3a9baff1a222@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] olivetin: add known vulnerabilities
+Date: Wed, 11 Mar 2026 10:08:25 +0000
+Message-ID: <498793.patch.cb203e669def@nixpkgs.nixlore.dev>
 In-Reply-To: <498793@nixpkgs.nixlore.dev>
 References: <498793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/3a9baff1a22294b66ee18c120f288b98c2ab19b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/cb203e669def3e03d0006237ff21556e408277f9
 X-GitHub-Login: ProHaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orchard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ol/olivetin/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/or/orchard/package.nix b/pkgs/by-name/or/orchard/package.nix
-index 0f5bd5471f5a..06b802336b53 100644
---- a/pkgs/by-name/or/orchard/package.nix
-+++ b/pkgs/by-name/or/orchard/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "orchard";
--  version = "0.47.0";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = "orchard";
-     rev = version;
--    hash = "sha256-I1lddSSFQybCJqcMIAIOV8/jtgxRxrM5NWYtqJ3niGs=";
-+    hash = "sha256-0TkgPmQq7PGelIvpAuDkwjhNOQlGpvVDNn6uT8UkFKw=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -25,7 +25,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-IXVVgHFDgOcKZSGqvZpO3FNxoxOShk/694RcpKUCjKY=";
-+  vendorHash = "sha256-3NW62OgZ19uUajNqoKxOBxYLCP+V78Mw7La8+GGeAPY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
+index 764b66fd36fa..6adec86ce479 100644
+--- a/pkgs/by-name/ol/olivetin/package.nix
++++ b/pkgs/by-name/ol/olivetin/package.nix
+@@ -142,6 +142,16 @@ buildGoModule (
+       license = lib.licenses.agpl3Only;
+       maintainers = with lib.maintainers; [ defelo ];
+       mainProgram = "OliveTin";
++      knownVulnerabilities = [
++        "CVE-2026-27626: OS Command Injection via password argument type and webhook JSON extraction bypasses shell safety checks"
++        "CVE-2026-28342: Unauthenticated Denial of Service via Memory Exhaustion in PasswordHash API Endpoint"
++        "CVE-2026-30223: JWT Audience Validation Bypass in Local Key and HMAC Modes"
++        "CVE-2026-28789: Unauthenticated DoS via concurrent map writes in OAuth2 state handling"
++        "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
++        "CVE-2026-28790: Unauthenticated Action Termination via KillAction When Guests Must Login"
++        "CVE-2026-30233: View permission not being checked when returning dashboards"
++        "CVE-2026-30225: RestartAction always runs actions as guest"
++      ];
+     };
+   }
+ )
