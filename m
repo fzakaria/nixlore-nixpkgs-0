@@ -1,111 +1,48 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ida-free: Unfortunately, we cannot download file ida-free-pc_92_x64linux.run automatically.
-Date: Wed, 11 Mar 2026 23:01:12 +0000
-Message-ID: <499068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marvin: move icon to spec-compliant location
+Date: Wed, 11 Mar 2026 23:01:32 +0000
+Message-ID: <499069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499068
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499069
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Part of #428824
 
-- Unstable (26.05)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-nix run nixpkgs#ida-free --impure
-error: builder for '/nix/store/iwxbvq9s3mj5gmaygq0m9lcdrx6dvymq-ida-free-pc_92_x64linux.run.drv' failed with exit code 1;
-       last 11 log lines:
-       >
-       > ***
-       > Unfortunately, we cannot download file ida-free-pc_92_x64linux.run automatically.
-       > Please go to https://my.hex-rays.com/dashboard/download-center/installers/release/9.2/ida-free to download it yourself, and add it to the Nix store
-       > using either
-       >   nix-store --add-fixed sha256 ida-free-pc_92_x64linux.run
-       > or
-       >   nix-prefetch-url --type sha256 file:///path/to/ida-free-pc_92_x64linux.run
-       >
-       > ***
-       >
-       For full logs, run:
-        nix log /nix/store/iwxbvq9s3mj5gmaygq0m9lcdrx6dvymq-ida-free-pc_92_x64linux.run.drv
-error: 1 dependencies of derivation '/nix/store/3nwndf2zg2bimn9may9zdi4s9wb5d2a8-ida-free-9.2.drv' failed to build
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-```
-nix run nixpkgs#ida-free
-```
-
-### Expected behaviour
-
-Just run ida-pro
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-***
-Unfortunately, we cannot download file ida-free-pc_92_x64linux.run automatically.
-Please go to https://my.hex-rays.com/dashboard/download-center/installers/release/9.2/ida-free to download it yourself, and add it to the Nix store
-using either
-  nix-store --add-fixed sha256 ida-free-pc_92_x64linux.run
-or
-  nix-prefetch-url --type sha256 file:///path/to/ida-free-pc_92_x64linux.run
-
-***
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.13-zen1, NixOS, 26.05 (Yarara), 26.05.20260306.aca4d95`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.0
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/restranger/.config/nix/nix.conf:/nix/store/fv8g661xjff7swvpx5dzhg01rd76rp5v-stylix-kde-config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/restranger/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/restranger/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/restranger/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/42kiqk538fx15zbdh6g8g5r0xcxqnz9c-lix-2.94.0/share`
- - nixpkgs: `/nix/store/3x925rhb3gjikmqkyqigjcdfqm1hsn6a-source`
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/499068
+GitHub: https://github.com/NixOS/nixpkgs/pull/499069
+base-commit: 9b852694e0aaac5ec36cf7eccf3df939ff7e3b0f
