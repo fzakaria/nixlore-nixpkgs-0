@@ -1,65 +1,125 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.django-extra-views: init 0.7.1
-Date: Wed, 11 Mar 2026 22:24:06 +0000
-Message-ID: <499057.patch.48d338dcd09e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] trapper: init 1.7.4
+Date: Wed, 11 Mar 2026 22:24:07 +0000
+Message-ID: <499057.patch.cf2f6a3f9342@nixpkgs.nixlore.dev>
 In-Reply-To: <499057@nixpkgs.nixlore.dev>
 References: <499057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499057/commits/48d338dcd09e5535e6d1c4e09e6f3565a6e928ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499057/commits/cf2f6a3f934247d05f4671f470b075534c73603d
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-extra-views/default.nix            | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-extra-views/default.nix
+ pkgs/by-name/tr/trapper/package.nix | 100 ++++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trapper/package.nix
 
-diff --git a/pkgs/development/python-modules/django-extra-views/default.nix b/pkgs/development/python-modules/django-extra-views/default.nix
+diff --git a/pkgs/by-name/tr/trapper/package.nix b/pkgs/by-name/tr/trapper/package.nix
 new file mode 100644
-index 000000000000..dcdbe3f0c929
+index 000000000000..6f552231ea33
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-extra-views/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/by-name/tr/trapper/package.nix
+@@ -0,0 +1,100 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  setuptools,
++  fetchFromGitLab,
++  python3Packages,
 +}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-extra-views";
-+  version = "0.7.1";
-+  format = "setuptools";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "trapper";
++  version = "1.7.4";
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "AndrewIngram";
-+    repo = "django-extra-views";
-+    tag = finalAttrs.version;
-+    hash = "sha256-MvZpnpusg3DVayunMxr/DwFCQvsOd5+QkI/SPdCl99c=";
++  src = fetchFromGitLab {
++    owner = "trapper-project";
++    repo = "trapper";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-t9oun9hEofU2JO6oDTHL++/7CzeFYOKn8kXvL+9En6U=";
 +  };
++
++  sourceRoot = "source/trapper";
++
++  build-system = with python3Packages; [
++    hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    aiofiles
++    azure-storage-blob
++    blake3
++    boto3
++    cairosvg
++    camtrap-package
++    celery
++    connectorx
++    dacite
++    dataclasses-json
++    django-allauth
++    django-auth-ldap
++    django-braces
++    django-celery-beat
++    django-celery-results
++    django-crispy-forms
++    django-debug-toolbar
++    django-extensions
++    django-extra-views
++    django-filter
++    django-formtools
++    django-grappelli
++    django-import-export
++    django-mptt
++    django-oauth-toolkit
++    django-polymorphic
++    django-recaptcha
++    django-silk
++    django-solo
++    django-storages
++    django-taggit
++    django-timezone-field
++    django-tinymce
++    django
++    djangorestframework-gis
++    djangorestframework
++    docutils
++    drf-yasg
++    fastapi
++    ffmpeg-python
++    frictionless
++    gpxpy
++    gunicorn
++    ipython
++    jsonschema
++    lxml
++    mock
++    numpy
++    pandas
++    pillow
++    polars
++    psycopg2-binary
++    pyarrow
++    pykwalify
++    pylibmc
++    python-dateutil
++    python-dotenv
++    pytz
++    pyyaml
++    requests
++    rest-pandas
++    sentry-sdk
++    sphinx
++    timezonefinder
++    umap-project
++    uvicorn
++    watchdog
++  ];
 +
 +  meta = {
-+    description = "Django package which introduces additional class-based views in order to simplify common design patterns such as those found in the Django admin interface";
-+    homepage = "https://github.com/AndrewIngram/django-extra-views";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ RossComputerGuy ];
++    description = "AI driven open source web application for managing camera trapping projects";
++license = lib.licenses.gpl3Only;
++    homepage = "https://gitlab.com/trapper-project/trapper";
++    changelog = "https://gitlab.com/trapper-project/trapper/-/blob/v${finalAttrs.version}/CHANGELOG.md";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd5588afff96..481b07545726 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4174,6 +4174,8 @@ self: super: with self; {
- 
-   django-extensions = callPackage ../development/python-modules/django-extensions { };
- 
-+  django-extra-views = callPackage ../development/python-modules/django-extra-views { };
-+
-   django-filer = callPackage ../development/python-modules/django-filer { };
- 
-   django-filingcabinet = callPackage ../development/python-modules/django-filingcabinet { };
