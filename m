@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.arviz-stats: 0.8.0 -> 1.0.0
-Date: Wed, 11 Mar 2026 05:28:54 +0000
-Message-ID: <498729.patch.d72717031c15@nixpkgs.nixlore.dev>
-In-Reply-To: <498729@nixpkgs.nixlore.dev>
-References: <498729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.15.10 -> 1.16.2
+Date: Wed, 11 Mar 2026 05:29:36 +0000
+Message-ID: <498717.c4036562604@nixpkgs.nixlore.dev>
+In-Reply-To: <498717@nixpkgs.nixlore.dev>
+References: <498717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498729/commits/d72717031c15fec231a6b08b3374d2454f20c605
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498717#issuecomment-4036562604
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arviz-stats/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/arviz-stats/default.nix b/pkgs/development/python-modules/arviz-stats/default.nix
-index f3627df9b35d..698af3a1c592 100644
---- a/pkgs/development/python-modules/arviz-stats/default.nix
-+++ b/pkgs/development/python-modules/arviz-stats/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "arviz-stats";
--  version = "0.8.0";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "arviz-devs";
-     repo = "arviz-stats";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FAZXnKxNb/DPkcpIRJRIzSbthS8Djf75hd5WMxegdhY=";
-+    hash = "sha256-/Us9avnD8OTluRWHDvOZKmQVLywaxP4qxS8el4BcNrM=";
-   };
- 
-   build-system = [
+@NixOS/nixpkgs-merge-bot merge
