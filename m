@@ -1,15 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/autossh-ng: init: autossh without autossh
-Date: Tue, 10 Mar 2026 17:28:58 +0000
-Message-ID: <490769.merged.1773163738@nixpkgs.nixlore.dev>
-In-Reply-To: <490769@nixpkgs.nixlore.dev>
-References: <490769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Wed, 11 Mar 2026 09:50:14 +0000
+Message-ID: <490985.rc2917172905@nixpkgs.nixlore.dev>
+In-Reply-To: <490985.rc2859117641@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev> <490985.rc2859117641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490769
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2917172905
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd3ad86c7b6c8356598cc5a3c4e497acbe1df3b0.
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -1,168 +1,540 @@
+> [...]
+> +          ::: {.note}
+> +          You cannot use this option alongside the declarative configuration options.
+> +          :::
+> +        '';
+> +      };
+> +      dir = mkOption {
+> +        default = if cfg.dynamic.file == opt.dynamic.file.default then "/var/lib/traefik/dynamic" else null;
+> +        defaultText = literalExpression "if cfg.dynamic.file == opt.dynamic.file.default then '/var/lib/traefik/dynamic' else null";
+
+lol, the assertion catches this easily
