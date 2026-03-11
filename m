@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decent-sampler: 1.15.5 -> 1.16.0
-Date: Wed, 11 Mar 2026 20:49:20 +0000
-Message-ID: <498562.c4042121687@nixpkgs.nixlore.dev>
-In-Reply-To: <498562@nixpkgs.nixlore.dev>
-References: <498562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.9.4 -> 0.9.5
+Date: Wed, 11 Mar 2026 20:49:40 +0000
+Message-ID: <498756.rc2920927833@nixpkgs.nixlore.dev>
+In-Reply-To: <498756.patch.0f365fdff1f7@nixpkgs.nixlore.dev>
+References: <498756@nixpkgs.nixlore.dev> <498756.patch.0f365fdff1f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498562#issuecomment-4042121687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498756#discussion_r2920927833
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+> @@ -10,16 +10,16 @@
+> [...]
+> -    hash = "sha256-WtNnBw0/eAz/uO/dlD2yRZHW38CXIT8zhh4lZ3HaIFs=";
+> +    hash = "sha256-ymxT6AGBDTfiMbpU4Ou/SwAnUZF3vKvtt/BgWRtQTJc=";
+>    };
+>  
+> -  cargoHash = "sha256-8SLBsYtO6qVihc/C9R3ZptHCKgl2iXiQrOWqgDBXdTc=";
+> +  cargoHash = "sha256-G1RLUFnQVX6tbLIF6ql6RDGZUwGPGFBHgx15KT3/tNQ=";
+>  
+>    cargoPatches = [ ./Cargo.patch ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-498562-to-release-25.11 origin/release-25.11
-cd .worktree/backport-498562-to-release-25.11
-git switch --create backport-498562-to-release-25.11
-git cherry-pick -x 5efde86201fc2885c4f5c0c389a1c9da13aac690
-```
+What's wrong with upstream Cargo.lock?
