@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.1.0 -> 8.2.0
-Date: Wed, 11 Mar 2026 22:27:53 +0000
-Message-ID: <499052.c4042644217@nixpkgs.nixlore.dev>
-In-Reply-To: <499052@nixpkgs.nixlore.dev>
-References: <499052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty-themes: 0-unstable-2026-02-01 -> 0-unstable-2026-03-09
+Date: Wed, 11 Mar 2026 22:28:08 +0000
+Message-ID: <499004.merged.1773268088@nixpkgs.nixlore.dev>
+In-Reply-To: <499004@nixpkgs.nixlore.dev>
+References: <499004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499052#issuecomment-4042644217
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499004
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same crypto issue as in #498655.
-
-> Update: I can confirm that boring v5.0.2 is the issue, using the parent commit of https://github.com/signalapp/libsignal/commit/38514bdc8acaaffbccd5c96515c68deb2019abe0 works fine. So the issue should be here: https://github.com/signalapp/boring/commit/2c157897feea0c54f5eca93407a157fa90703b5f.
+Merged into master as fb6fb84fed199d86486496f65e2f7f7b9a74cdce.
