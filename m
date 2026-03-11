@@ -1,41 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nuexq" <nuexq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuned: 2.26.0 -> 2.27.0
-Date: Wed, 11 Mar 2026 23:14:51 +0000
-Message-ID: <499079.patch.582ef454ec68@nixpkgs.nixlore.dev>
-In-Reply-To: <499079@nixpkgs.nixlore.dev>
-References: <499079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ioskeley-mono: init at v2.0.0-beta.1
+Date: Wed, 11 Mar 2026 23:16:52 +0000
+Message-ID: <499080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499079/commits/582ef454ec688acc48f01d6f7bb812bc3e469d6e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499080
+X-GitHub-Login: nuexq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3475f364f82bb886ef78e6bacd2549e4db2136b7)
----
- pkgs/by-name/tu/tuned/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR introduces `ioskeley-mono`, an Iosevka configuration designed to mimic the look and feel of Berkeley Mono as closely as possible.
 
-diff --git a/pkgs/by-name/tu/tuned/package.nix b/pkgs/by-name/tu/tuned/package.nix
-index 7d672f7cb888..53dcd7d20ea1 100644
---- a/pkgs/by-name/tu/tuned/package.nix
-+++ b/pkgs/by-name/tu/tuned/package.nix
-@@ -26,7 +26,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tuned";
--  version = "2.26.0";
-+  version = "2.27.0";
- 
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "redhat-performance";
-     repo = "tuned";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tqr8o4rRhN75hXCdsIhFedfWvicmlIFuZjBNKLQgimQ=";
-+    hash = "sha256-PlF2T+EpveFkKPMU/6ZMXDO0q8Efzol4HJ4CX0wsBoY=";
-   };
- 
-   patches = [
+I am also adding myself (`nuexq`) to the maintainers list as this is my first contribution.
+
+**Homepage:** https://github.com/ahatem/IoskeleyMono
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499080
+base-commit: 65dc67b5aa3c9e169984f2895ef02f657e1f9578
