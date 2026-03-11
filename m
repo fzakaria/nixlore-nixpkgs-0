@@ -1,17 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nim: huge refactor of packages
-Date: Wed, 11 Mar 2026 01:49:17 +0000
-Message-ID: <496960.c4035615211@nixpkgs.nixlore.dev>
-In-Reply-To: <496960@nixpkgs.nixlore.dev>
-References: <496960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 15.1.0 -> 15.9.1
+Date: Wed, 11 Mar 2026 01:59:16 +0000
+Message-ID: <496997.rc2915425064@nixpkgs.nixlore.dev>
+In-Reply-To: <496997.rc2914701583@nixpkgs.nixlore.dev>
+References: <496997@nixpkgs.nixlore.dev> <496997.rc2914701583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#issuecomment-4035615211
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496997#discussion_r2915425064
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like you'll need to add a patch for `nim_lk` for the comparison error with 2.2.8
+> diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
+> @@ -3,23 +3,30 @@
+> [...]
+>  
+> -buildNpmPackage rec {
+> +let
+> +  # https://github.com/firebase/firebase-tools/issues/9781
+> +  buildNpmPackage' = buildNpmPackage.override {
+> +    nodejs = nodejs_22;
+> +  };
+> +in
 
-I will sort this out this weekend as I am busy with co-curricular activity's (school and non-school) and school.
+Done. Sorry about missing that line in the diffs; your explanation helped.
