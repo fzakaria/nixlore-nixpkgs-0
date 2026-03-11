@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drum-machine: 1.5.0 -> 2.2.0
-Date: Wed, 11 Mar 2026 22:39:35 +0000
-Message-ID: <497440.closed.1773268775@nixpkgs.nixlore.dev>
-In-Reply-To: <497440@nixpkgs.nixlore.dev>
-References: <497440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbip-{asn,country,city}-lite: 2026-02 -> 2026-03
+Date: Wed, 11 Mar 2026 22:56:38 +0000
+Message-ID: <497382.merged.1773269798@nixpkgs.nixlore.dev>
+In-Reply-To: <497382@nixpkgs.nixlore.dev>
+References: <497382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497440
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497382
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a4871e2ac78f911d6ee93282a6ee08bee0647d9e.
