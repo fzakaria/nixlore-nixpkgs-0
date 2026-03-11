@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsLLVM.sqlite: fix build
-Date: Wed, 11 Mar 2026 15:45:10 +0000
-Message-ID: <498913.closed.1773243910@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 15:45:12 +0000
+Message-ID: <498913.reopened.1773243912@nixpkgs.nixlore.dev>
 In-Reply-To: <498913@nixpkgs.nixlore.dev>
 References: <498913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
