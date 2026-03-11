@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Fri, 06 Mar 2026 20:49:02 +0000
-Message-ID: <463029.merged.1772830142@nixpkgs.nixlore.dev>
-In-Reply-To: <463029@nixpkgs.nixlore.dev>
-References: <463029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] megacmd-bin: init at 2.4.0
+Date: Wed, 11 Mar 2026 00:41:15 +0000
+Message-ID: <463022.c4035401630@nixpkgs.nixlore.dev>
+In-Reply-To: <463022@nixpkgs.nixlore.dev>
+References: <463022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463022#issuecomment-4035401630
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 09d50e1ea6a05fad3e64371dd1f8aa550783a41a.
+I don't know if this is helpful any, but recently I put together a custom package that wraps around the Arch Linux build of megacmd. Only thing that doesn't seem to work with this is the mega-exec version command. Was able to sign in and get some builds of things uploaded without issue.
+
+https://gist.github.com/Naitrate/831b91174d3086652c5acf4514fc1ba9
