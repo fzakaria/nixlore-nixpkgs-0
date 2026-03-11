@@ -1,15 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "Srylax" <Srylax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] direwolf: fix dependency stuff
-Date: Tue, 10 Mar 2026 20:13:29 +0000
-Message-ID: <484861.c4034162593@nixpkgs.nixlore.dev>
-In-Reply-To: <484861@nixpkgs.nixlore.dev>
-References: <484861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 3.6.19 -> 4.0.4
+Date: Wed, 11 Mar 2026 05:32:26 +0000
+Message-ID: <484568.c4036576575@nixpkgs.nixlore.dev>
+In-Reply-To: <484568@nixpkgs.nixlore.dev>
+References: <484568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484861#issuecomment-4034162593
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484568#issuecomment-4036576575
+X-GitHub-Login: Srylax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 can you review: https://github.com/NixOS/nixpkgs/pull/498631 this should work similarly but honor the deps per platform.
+@justanotherariel tested on NixOS 25.11 - works. can you approve the merge?
