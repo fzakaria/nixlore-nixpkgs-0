@@ -1,48 +1,46 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clevis: add missing dependency, remove unnecessary global dep
-Date: Wed, 11 Mar 2026 06:12:45 +0000
-Message-ID: <498734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clevis: add missing dependency, remove unnecessary global dep
+Date: Wed, 11 Mar 2026 06:12:46 +0000
+Message-ID: <498734.patch.c6a1ae5e1286@nixpkgs.nixlore.dev>
+In-Reply-To: <498734@nixpkgs.nixlore.dev>
+References: <498734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498734/commits/c6a1ae5e12869a0725883414ecb11e34afaa9735
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`clevis` depends on `curl`. In practice, this worked in initrd because we added `curl` as a "global" dependency. While that worked, it feels less "correct" to me than the approach here.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+`clevis` depends on `curl`. In practice, this worked in initrd because
+we added `curl` as a "global" dependency. While that worked, it feels
+less "correct" to me than the approach here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498734
-base-commit: fff3518dcc055b281bc60d9a9c4311e250c17969
+ nixos/modules/system/boot/clevis.nix | 1 -
+ pkgs/by-name/cl/clevis/package.nix   | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/clevis.nix b/nixos/modules/system/boot/clevis.nix
+index 9ac8496297f2..be6615bbc439 100644
+--- a/nixos/modules/system/boot/clevis.nix
++++ b/nixos/modules/system/boot/clevis.nix
+@@ -106,7 +106,6 @@ in
+       systemd = {
+         extraBin = lib.mkIf systemd.enable {
+           clevis = "${cfg.package}/bin/clevis";
+-          curl = "${pkgs.curl}/bin/curl";
+         };
+ 
+         storePaths = lib.mkIf systemd.enable [
+diff --git a/pkgs/by-name/cl/clevis/package.nix b/pkgs/by-name/cl/clevis/package.nix
+index 5bb66c74b6c5..a24f17a01612 100644
+--- a/pkgs/by-name/cl/clevis/package.nix
++++ b/pkgs/by-name/cl/clevis/package.nix
+@@ -87,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+       includeIntoPath = [
+         coreutils
+         cryptsetup
++        curl
+         gnugrep
+         gnused
+         jose
