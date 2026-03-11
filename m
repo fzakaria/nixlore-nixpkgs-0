@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "outfoxxed" <outfoxxed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchmetrics: 1.8.2 -> 1.9.0
-Date: Wed, 11 Mar 2026 05:41:35 +0000
-Message-ID: <497894.merged.1773207695@nixpkgs.nixlore.dev>
-In-Reply-To: <497894@nixpkgs.nixlore.dev>
-References: <497894@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hyprlandPlugins.hy3
+Date: Wed, 11 Mar 2026 05:48:25 +0000
+Message-ID: <497832.c4036664565@nixpkgs.nixlore.dev>
+In-Reply-To: <497832@nixpkgs.nixlore.dev>
+References: <497832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497894
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497832#issuecomment-4036664565
+X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c45d41675e5072a56002f2ff5608908c413fc575.
+Hyprland 0.54.2 was tagged as well as Hy3.
