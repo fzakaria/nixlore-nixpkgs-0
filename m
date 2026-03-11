@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_microsoft-edge:_145.0.3800?= =?utf-8?q?.82_=E2=86=92_145.0.3800.97?=
-Date: Wed, 11 Mar 2026 18:53:27 +0000
-Message-ID: <498989@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_microsoft-edge:_145.0.3800.82_=E2=86=92_145.0.3800.?= =?utf-8?q?97?=
+Date: Wed, 11 Mar 2026 18:53:28 +0000
+Message-ID: <498989.patch.ef60fdd882d3@nixpkgs.nixlore.dev>
+In-Reply-To: <498989@nixpkgs.nixlore.dev>
+References: <498989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498989/commits/ef60fdd882d327c0c7e2e921c56b59e13d14c829
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498879.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 806b7ee7595faed2a630e737bfda5766b2f13c3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498989
-base-commit: c1e2996b51184075fbd4f02ba5ff65ddf86b89e4
+ pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index 3a7a88681041..708975c36639 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -170,11 +170,11 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "microsoft-edge";
+-  version = "145.0.3800.82";
++  version = "145.0.3800.97";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-KejSggcs88eY5STNG9F7TueZgvBnmxesoNbtUNjSrfk=";
++    hash = "sha256-Zih/MOiE1AptZBOtR5V7IRd50JVokzzXQb1V6pUK0VI=";
+   };
+ 
+   # With strictDeps on, some shebangs were not being patched correctly
