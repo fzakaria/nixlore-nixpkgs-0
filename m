@@ -1,15 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.23.10 -> 1.24.0
-Date: Wed, 11 Mar 2026 12:07:42 +0000
-Message-ID: <498796.c4038774675@nixpkgs.nixlore.dev>
-In-Reply-To: <498796@nixpkgs.nixlore.dev>
-References: <498796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsvlite: 16.1.0 -> 17.0.0
+Date: Wed, 11 Mar 2026 12:08:41 +0000
+Message-ID: <498675.c4038779753@nixpkgs.nixlore.dev>
+In-Reply-To: <498675@nixpkgs.nixlore.dev>
+References: <498675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498796#issuecomment-4038774675
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498675#issuecomment-4038779753
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+https://github.com/NixOS/nixpkgs/pull/498679
