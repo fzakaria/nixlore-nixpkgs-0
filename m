@@ -1,13 +1,13 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.torchcodec: inherit cudaSupport from torch
-Date: Wed, 11 Mar 2026 00:09:54 +0000
-Message-ID: <498205.rc2915157147@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 00:12:22 +0000
+Message-ID: <498205.rc2915170193@nixpkgs.nixlore.dev>
 In-Reply-To: <498205.rc2913628404@nixpkgs.nixlore.dev>
 References: <498205@nixpkgs.nixlore.dev> <498205.rc2913628404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498205#discussion_r2915157147
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498205#discussion_r2915170193
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +  cudaSupport ? torch.cudaSupport,
 > +  cudaPackages,
 
-It's... ugh. I mean it's fine, but it's not great. It doesn't make sense to have it when `torch` doesn't have it and it doesn't make sense that `torch` wouldn't have it but `torchcodec` would.
+I agree.
+Actually, what was your initial motivation for this change @caniko? Did you encounter an issue when using those packages?
