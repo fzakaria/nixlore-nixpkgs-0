@@ -1,27 +1,15 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: move to by-name, refactor, fix #475835
-Date: Wed, 11 Mar 2026 21:24:59 +0000
-Message-ID: <498497.rc2921077456@nixpkgs.nixlore.dev>
-In-Reply-To: <498497.rc2914152795@nixpkgs.nixlore.dev>
-References: <498497@nixpkgs.nixlore.dev> <498497.rc2914152795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replace-secret: migrate to by-name
+Date: Wed, 11 Mar 2026 21:25:33 +0000
+Message-ID: <498284.merged.1773264333@nixpkgs.nixlore.dev>
+In-Reply-To: <498284@nixpkgs.nixlore.dev>
+References: <498284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498497#discussion_r2921077456
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498284
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rawtherapee/package.nix b/pkgs/by-name/ra/rawtherapee/package.nix
-> @@ -39,17 +39,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  src = fetchFromGitHub {
-> -    owner = "RawTherapee";
-> -    repo = "RawTherapee";
-> -    tag = finalAttrs.version;
-> -    hash = "sha256-h8eWnw9I1R0l9WAI/DylsdA241qU9NhYGEPYz+JlE18=";
-> +  src = fetchurl {
->      # The developers ask not to use the tarball from Github releases, see
-
-Hi, why are Sandro's concerns being ignored here? Does nobody remember the xz hack?
+Merged into master as 88f9c643846c4cfac267bcca409f74a451cfb351.
