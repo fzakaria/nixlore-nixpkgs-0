@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-02-27 -> 0-unstable-2026-03-01
-Date: Wed, 11 Mar 2026 20:18:25 +0000
-Message-ID: <498167.r3932307871@nixpkgs.nixlore.dev>
-In-Reply-To: <498167@nixpkgs.nixlore.dev>
-References: <498167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-tabulate: 0.9.0.20241207 -> 0.10.0.20260308
+Date: Wed, 11 Mar 2026 20:18:43 +0000
+Message-ID: <498178.r3932310281@nixpkgs.nixlore.dev>
+In-Reply-To: <498178@nixpkgs.nixlore.dev>
+References: <498178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498167#pullrequestreview-3932307871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498178#pullrequestreview-3932310281
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
