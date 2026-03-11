@@ -1,27 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Xarianne" <Xarianne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc902Binary: fix evaluation of package set
-Date: Wed, 11 Mar 2026 15:19:19 +0000
-Message-ID: <496292.rc2919096764@nixpkgs.nixlore.dev>
-In-Reply-To: <496292.rc2919041154@nixpkgs.nixlore.dev>
-References: <496292@nixpkgs.nixlore.dev> <496292.rc2919041154@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_zen: 6.19.5 introduces severe AMD IOMMU boot regression
+Date: Wed, 11 Mar 2026 16:46:04 +0000
+Message-ID: <496329.c4040594735@nixpkgs.nixlore.dev>
+In-Reply-To: <496329@nixpkgs.nixlore.dev>
+References: <496329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496292#discussion_r2919096764
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496329#issuecomment-4040594735
+X-GitHub-Login: Xarianne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-> @@ -37,4 +37,17 @@ self: super: {
-> [...]
-> +  # or Hackage released version for (though they may not build).
-> +  Cabal-syntax = self.Cabal-syntax_3_6_0_0;
-> +  semaphore-compat = self.semaphore-compat_1_0_0;
-> +  os-string = self.os-string_2_0_10;
-> +
-> +  # core pkgs on later GHCs we can't provide at all
-> +  system-cxx-std-lib = null;
-> +  ghc-experimental = null;
+> [@thiagokokada](https://github.com/thiagokokada), sorry to bother you, but https://github.com/zen-kernel/zen-kernel/releases/tag/v6.19.6-zen1 is out. So far, there are no reports of a severe regression on the vanilla 6.19.6 release, so 🤞🤞🤞 it might be stable. Highly recommend manually testing the 6.19.x-zen releases for now, since upstream vanilla was seeing an unusually high number of regressions.
+> 
+> **TL;DR**: 6.19.6 seems stable now, but we still probably shouldn't _YOLO_ it into unstable given the absolute history of 6.19.0 - 6.19.5.
 
-Ah, nothing depends on ghc-experimental as of right now, so it is not strictly necessary to add, but may be in the future.
+Actually I reported the vanilla kernel to both Arch and Fedora with this regression, don't know if it was fixed for NixOS. It's not a Linux Zen thing, there is a patch but it hasn't been merged yet upstream.
+
+I also saw two people on the NixOS Reddit reporting this issue on vanilla kernel but that was for 6.19.2.
