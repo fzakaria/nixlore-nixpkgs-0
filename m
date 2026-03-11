@@ -1,48 +1,56 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unrar_6: drop
-Date: Wed, 11 Mar 2026 17:38:25 +0000
-Message-ID: <498963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unrar_6: drop
+Date: Wed, 11 Mar 2026 17:38:26 +0000
+Message-ID: <498963.patch.cc59d5a991d8@nixpkgs.nixlore.dev>
+In-Reply-To: <498963@nixpkgs.nixlore.dev>
+References: <498963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498963/commits/cc59d5a991d82b73fed9c599f431d3da0494ae4b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As RAR 7 has been out for a while now...
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498963
-base-commit: 88c3f43df17d36671344bdf7e166c05baf3d27ef
+ pkgs/by-name/un/unrar_6/package.nix | 18 ------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 18 deletions(-)
+ delete mode 100644 pkgs/by-name/un/unrar_6/package.nix
+
+diff --git a/pkgs/by-name/un/unrar_6/package.nix b/pkgs/by-name/un/unrar_6/package.nix
+deleted file mode 100644
+index 7df1d865d9cd..000000000000
+--- a/pkgs/by-name/un/unrar_6/package.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{
+-  unrar,
+-  fetchzip,
+-}:
+-
+-unrar.overrideAttrs (
+-  finalAttrs: _: {
+-    version = "6.2.12";
+-
+-    src = fetchzip {
+-      url = "https://www.rarlab.com/rar/unrarsrc-${finalAttrs.version}.tar.gz";
+-      stripRoot = false;
+-      hash = "sha256-VAL3o9JGmkAcEssa/P/SL9nyxnigb7dX9YZBHrG9f0A=";
+-    };
+-
+-    sourceRoot = finalAttrs.src.name;
+-  }
+-)
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 01ed4ae0138a..82fad1376129 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1972,6 +1972,7 @@ mapAliases {
+   ue4demos = throw "'ue4demos' has been removed because it is unmaintained"; # Added 2026-02-07
+   unicap = throw "'unicap' has been removed because it is unmaintained"; # Added 2025-05-17
+   unifi-poller = throw "'unifi-poller' has been renamed to/replaced by 'unpoller'"; # Converted to throw 2025-10-27
++  unrar_6 = throw "'unrar_6' has been renamed to/replaced by 'unrar'"; # Added 2026-03-11
+   unzoo = throw "'unzoo' has been removed since it is unmaintained upstream and doesn't compile with newer versions of GCC anymore"; # Removed 2025-05-24
+   usync = throw "'usync' has been removed as it is unused and unmaintained upstream"; # Added 2025-12-18
+   util-linuxCurses = throw "'util-linuxCurses' has been renamed to/replaced by 'util-linux'"; # Converted to throw 2025-10-27
