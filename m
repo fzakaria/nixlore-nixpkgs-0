@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8.1-unstable-2026-01-08 -> 1.8.1-unstable-2026-03-09
-Date: Wed, 11 Mar 2026 15:56:43 +0000
-Message-ID: <498471.merged.1773244603@nixpkgs.nixlore.dev>
-In-Reply-To: <498471@nixpkgs.nixlore.dev>
-References: <498471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: disable coredumps
+Date: Wed, 11 Mar 2026 16:08:55 +0000
+Message-ID: <498376.r3930773570@nixpkgs.nixlore.dev>
+In-Reply-To: <498376@nixpkgs.nixlore.dev>
+References: <498376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498471
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498376#pullrequestreview-3930773570
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e975b10003fe77dcf7de6ff008d0c8f8e1eec0f1.
+Approved.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
