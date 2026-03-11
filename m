@@ -1,22 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: fix terminal corruption from background journalctl
-Date: Wed, 11 Mar 2026 10:58:30 +0000
-Message-ID: <498801.r3928718304@nixpkgs.nixlore.dev>
-In-Reply-To: <498801@nixpkgs.nixlore.dev>
-References: <498801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: 4.1.0.13 -> 4.1.1.4 on linux
+Date: Wed, 11 Mar 2026 11:02:35 +0000
+Message-ID: <498802.c4038409325@nixpkgs.nixlore.dev>
+In-Reply-To: <498802@nixpkgs.nixlore.dev>
+References: <498802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498801#pullrequestreview-3928718304
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498802#issuecomment-4038409325
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 68 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto fff3518dcc055b281bc60d9a9c4311e250c17969 846ad5c9959614e74d89873fe6835ce677326437
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498802`
+Commit: [`ff9a6ac15bd418e5c58b8b4d0b88c24f78f83610`](https://github.com/NixOS/nixpkgs/commit/ff9a6ac15bd418e5c58b8b4d0b88c24f78f83610) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff9a6ac15bd418e5c58b8b4d0b88c24f78f83610..pull/498802/head))
+Merge: [`391f7519107c6cec97f3bd23f18f832da06e6df2`](https://github.com/NixOS/nixpkgs/commit/391f7519107c6cec97f3bd23f18f832da06e6df2)
+
+Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/22949272566
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wechat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wechat
