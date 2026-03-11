@@ -1,49 +1,41 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpdris2-rs: 1.0.2 -> 1.1.0
-Date: Wed, 11 Mar 2026 15:52:24 +0000
-Message-ID: <498917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpdris2-rs: 1.0.2 -> 1.1.0
+Date: Wed, 11 Mar 2026 15:52:25 +0000
+Message-ID: <498917.patch.3453b8591b52@nixpkgs.nixlore.dev>
+In-Reply-To: <498917@nixpkgs.nixlore.dev>
+References: <498917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498917/commits/3453b8591b52d75291bb97580f74ba7c212ebabf
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/szclsya/mpdris2-rs/blob/trunk/Changes.md#110---2026-03-09
-Diff: https://github.com/szclsya/mpdris2-rs/compare/v1.0.2...v1.1.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498917
-base-commit: b5062102c31e146a6281763cd7ee207aea432014
+ pkgs/by-name/mp/mpdris2-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mp/mpdris2-rs/package.nix b/pkgs/by-name/mp/mpdris2-rs/package.nix
+index 96f7beee7611..069e7e4bc96b 100644
+--- a/pkgs/by-name/mp/mpdris2-rs/package.nix
++++ b/pkgs/by-name/mp/mpdris2-rs/package.nix
+@@ -6,15 +6,15 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mpdris2-rs";
+-  version = "1.0.2";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "szclsya";
+     repo = "mpdris2-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-E9H6bjmWZx35fZo/ZPvJL1w/YQ34pJ7z81YbB5fUZSU=";
++    hash = "sha256-OiD6nVyy8vkwTwA2aKmZN+kxYvygI0tfVFuKdy+32hQ=";
+   };
+-  cargoHash = "sha256-rA/za8fc2RiURaiijc49y+2QBcS6cDavZQFjVh+7Iow=";
++  cargoHash = "sha256-bPZUKpbWNUa6/XIaWB6Eel9iQo248POxY1yQybBAR8M=";
+ 
+   postPatch = ''
+     substituteInPlace misc/mpdris2-rs.service --replace-fail "/usr/local" "$out"
