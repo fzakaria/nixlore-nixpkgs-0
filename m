@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KirilMihaylov" <KirilMihaylov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faugus-launcher: 1.15.10 -> 1.16.2
-Date: Wed, 11 Mar 2026 04:02:58 +0000
-Message-ID: <498717.patch.59bd5444f223@nixpkgs.nixlore.dev>
-In-Reply-To: <498717@nixpkgs.nixlore.dev>
-References: <498717@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/virtualisation/docker-rootless.nix: Docker fails to start in rootless mode
+Date: Wed, 11 Mar 2026 04:03:40 +0000
+Message-ID: <498639.c4036126016@nixpkgs.nixlore.dev>
+In-Reply-To: <498639@nixpkgs.nixlore.dev>
+References: <498639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498717/commits/59bd5444f223451fc24a376631055d1675b5f934
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498639#issuecomment-4036126016
+X-GitHub-Login: KirilMihaylov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faugus-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I was using up to date nixos-unstable and now I tried this with SDDM on ~~both stable (25.11) and~~ master branch (26.05; had to because of a SDDM fix) and it too gives that error just for `sddm`.
 
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index 86e08e921b96..5e812d5d8e76 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -18,14 +18,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
--  version = "1.15.10";
-+  version = "1.16.2";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-     repo = "faugus-launcher";
-     tag = finalAttrs.version;
--    hash = "sha256-lt9pdGtWCZoiH6/dNtfEtt84qT0xcqumP19IxcyMoEw=";
-+    hash = "sha256-ikTVvCsCRk+HZYoUUGf+e78mciv0aga8oxxn7k3tOHg=";
-   };
- 
-   nativeBuildInputs = [
+I checked and the `sddm` user is marked as system one. Will try to use subuid ranges now.
+
+Update:
+Marking `gdm-greeter` as system user didn't seem to do anything.
+I was able to run the docker service when I added subuid and subgid ranges to `sddm`/`gdm-greeter`, respectively. I am not sure about the validity of the solution though. ~~It used to work on stable, so I'm unsure why it stopped.~~
+
+Update 2: It works on stable. Continuing to bisect.
