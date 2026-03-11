@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-linter: 0.8.2 -> 0.8.3
-Date: Wed, 11 Mar 2026 20:34:00 +0000
-Message-ID: <498551.r3932387149@nixpkgs.nixlore.dev>
-In-Reply-To: <498551@nixpkgs.nixlore.dev>
-References: <498551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inotify-info: 0.0.3 -> 0.0.4
+Date: Wed, 11 Mar 2026 20:34:27 +0000
+Message-ID: <498554.r3932390274@nixpkgs.nixlore.dev>
+In-Reply-To: <498554@nixpkgs.nixlore.dev>
+References: <498554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498551#pullrequestreview-3932387149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498554#pullrequestreview-3932390274
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
