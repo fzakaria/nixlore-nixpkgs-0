@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guitarix: move to by-name and refactor
-Date: Tue, 10 Mar 2026 19:00:46 +0000
-Message-ID: <470920.r3924708658@nixpkgs.nixlore.dev>
-In-Reply-To: <470920@nixpkgs.nixlore.dev>
-References: <470920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: upgrade to Tauri 2
+Date: Wed, 11 Mar 2026 11:53:08 +0000
+Message-ID: <470975.closed.1773229988@nixpkgs.nixlore.dev>
+In-Reply-To: <470975@nixpkgs.nixlore.dev>
+References: <470975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470920#pullrequestreview-3924708658
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470975
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Closed without merging.
