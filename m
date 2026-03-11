@@ -1,51 +1,126 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim: set provider configuration to initrc
-Date: Wed, 11 Mar 2026 00:55:55 +0000
-Message-ID: <498687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovim: move provider configuration to initrc
+Date: Wed, 11 Mar 2026 00:55:56 +0000
+Message-ID: <498687.patch.9a25c8c85efd@nixpkgs.nixlore.dev>
+In-Reply-To: <498687@nixpkgs.nixlore.dev>
+References: <498687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498687/commits/9a25c8c85efd6733406d311690cb4db4ab17e27d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resubmission of https://github.com/NixOS/nixpkgs/pull/487390
-with https://github.com/NixOS/nixpkgs/pull/492159/  already applied
+instead of wrapping arguments when possible.
 
-if you are using home-manager, you will need https://github.com/nix-community/home-manager/pull/8734 once this hits unstable.
+As an attempt to simplify configuration: instead of having wrapping arguments + an optional neovim configuration
+let's always generate a neovim configuration.
 
-## Things done
+The change should be transparent for most users, and require
+intervention for users that fulfill both conditions:
+- using remote plugins (rare already)
+- that set `wrapRc = false` in wrapNeovimUnstable without loading later
+  the generated luaRcContent
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+The fix is then to pass as wrapping arguments the wrapper's generated config via
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(wrapNeovimUnstable neovim-unwrapped { } ).overrideAttrs(oa: { wrapperArgs = oa.wrapperArgs ++ [ ''--cmd "lua dofile('${writeText "init.lua" oa.luaRcContent}')"'' ]; })
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498687
-base-commit: ea5f21f20569fc4782f78e0b0dfea028fa7404dc
+ doc/release-notes/rl-2605.section.md         |  2 +
+ pkgs/applications/editors/neovim/wrapper.nix | 48 ++++++++++----------
+ 2 files changed, 25 insertions(+), 25 deletions(-)
+
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 91cf656d2938..8e6eaccf150f 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -242,6 +242,8 @@
+ - `openrgb` was updated to 1.0rc2, which now uses Plugin API version 4.
+   Some existing OpenRGB plugins may be incompatible or require updates.
+ 
++- the `neovim` wrapper sets provider-related configuration in its generated config rather than as wrapper arguments. It should not affect configuration unless you set `wrapRc` to false.
++
+ - We now use the upstream wrapper script for Gradle, supporting both the `JAVA_HOME` and `GRADLE_OPTS` environment variables.
+ 
+ - the `autossh-ng` NixOS module was introduced as a simpler alternative to the existing `autossh` module.
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 5fba635a2c48..f76410f6aa50 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -105,13 +105,16 @@ let
+         packpathDirs.myNeovimPackages = vimPackageInfo.vimPackage;
+         finalPackdir = neovimUtils.packDir packpathDirs;
+ 
+-        rcContent = ''
+-          ${luaRcContent}
+-        ''
+-        + lib.optionalString (neovimRcContent' != "") ''
+-          vim.cmd.source "${writeText "init.vim" neovimRcContent'}"
+-        ''
+-        + lib.optionalString autoconfigure (lib.concatStringsSep "\n" vimPackageInfo.pluginAdvisedLua);
++        rcContent = lib.concatStringsSep "\n" (
++          [
++            providerLuaRc
++          ]
++          ++ lib.optional (luaRcContent != "") luaRcContent
++          ++ lib.optional (neovimRcContent' != "") ''
++            vim.cmd.source "${writeText "init.vim" neovimRcContent'}"
++          ''
++          ++ lib.optionals autoconfigure vimPackageInfo.pluginAdvisedLua
++        );
+ 
+         python3Env =
+           lib.warnIf (attrs ? python3Env)
+@@ -126,12 +129,7 @@ let
+ 
+         wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
+ 
+-        generatedWrapperArgs = [
+-          # vim accepts a limited number of commands so we join all the provider ones
+-          "--add-flags"
+-          ''--cmd "lua ${providerLuaRc}"''
+-        ]
+-        ++
++        generatedWrapperArgs =
+           lib.optionals
+             (
+               finalAttrs.packpathDirs.myNeovimPackages.start != [ ]
+@@ -143,17 +141,17 @@ let
+               "--add-flags"
+               ''--cmd "set rtp^=${finalPackdir}"''
+             ]
+-        ++ lib.optionals finalAttrs.withRuby [
+-          "--set"
+-          "GEM_HOME"
+-          "${rubyEnv}/${rubyEnv.ruby.gemPath}"
+-        ]
+-        ++ lib.optionals (finalAttrs.runtimeDeps != [ ]) [
+-          "--suffix"
+-          "PATH"
+-          ":"
+-          (lib.makeBinPath finalAttrs.runtimeDeps)
+-        ];
++          ++ lib.optionals finalAttrs.withRuby [
++            "--set"
++            "GEM_HOME"
++            "${rubyEnv}/${rubyEnv.ruby.gemPath}"
++          ]
++          ++ lib.optionals (finalAttrs.runtimeDeps != [ ]) [
++            "--suffix"
++            "PATH"
++            ":"
++            (lib.makeBinPath finalAttrs.runtimeDeps)
++          ];
+ 
+         providerLuaRc =
+           let
+@@ -201,7 +199,7 @@ let
+         ++ lib.optionals finalAttrs.wrapRc [
+           "--set-default"
+           "VIMINIT"
+-          "lua dofile('${writeText "init.lua" rcContent}')"
++          "lua dofile('${writeText "init.lua" finalAttrs.luaRcContent}')"
+         ]
+         ++ finalAttrs.generatedWrapperArgs;
+ 
