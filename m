@@ -1,26 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: allow local networking when using iserv-proxy
-Date: Wed, 11 Mar 2026 11:55:50 +0000
-Message-ID: <497113.rc2917897159@nixpkgs.nixlore.dev>
-In-Reply-To: <497113.rc2917683280@nixpkgs.nixlore.dev>
-References: <497113@nixpkgs.nixlore.dev> <497113.rc2917683280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-arc: init at 0.2.0
+Date: Wed, 11 Mar 2026 12:58:04 +0000
+Message-ID: <497273.c4039040296@nixpkgs.nixlore.dev>
+In-Reply-To: <497273@nixpkgs.nixlore.dev>
+References: <497273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113#discussion_r2917897159
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497273#issuecomment-4039040296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -1154,5 +1155,8 @@ lib.fix (
->      // optionalAttrs (disallowedRequisites != [ ] || disallowGhcReference) {
->        disallowedRequisites = disallowedRequisites ++ (if disallowGhcReference then [ ghc ] else [ ]);
->      }
-> +    // optionalAttrs __darwinAllowLocalNetworking {
-> +      __darwinAllowLocalNetworking = true; # iserv-proxy needs local network access
-> +    }
+@matthiasbeyer wants to merge this PR.
 
-If it is given explicitly by the user which we'd want to respect.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: matthiasbeyer is a maintainer of all touched packages.
 
-The current logic is only correct if the default value of `__darwinLocalNetworking == false` which may change in the future. For our chosen default based on `enableExternalInterpreter` the default changing wouldn't matter, but if anyone was to set it to `false`, it would.
+:x: Pull Request could not be merged (#305350)
