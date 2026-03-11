@@ -1,24 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: move NIX_CFLAGS_LINK into env by default for makeStaticBinaries
-Date: Wed, 11 Mar 2026 20:52:49 +0000
-Message-ID: <498046.rc2920942532@nixpkgs.nixlore.dev>
-In-Reply-To: <498046.patch.71003837ddbc@nixpkgs.nixlore.dev>
-References: <498046@nixpkgs.nixlore.dev> <498046.patch.71003837ddbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
+Date: Wed, 11 Mar 2026 22:15:59 +0000
+Message-ID: <498040.c4042591617@nixpkgs.nixlore.dev>
+In-Reply-To: <498040@nixpkgs.nixlore.dev>
+References: <498040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498046#discussion_r2920942532
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4042591617
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -92,16 +92,16 @@ rec {
->              (mkDerivationSuper args).overrideAttrs (
->                args:
->                (
-> -                if (args.__structuredAttrs or false) || (args ? env.NIX_CFLAGS_LINK) then
-> +                if (args ? NIX_CFLAGS_LINK) then
-> +                  lib.warn "NIX_CFLAGS_LINK is an environment variable and should be defined inside `env`" {
+> Happy to help with aiter if you get stuck
 
-maybe include the name of the offending derivation to make the warning actionable?
+Seems like it has no useful kernels for use with strix halo and Qwen3.5, so I don't need it/can't test it. The current version builds, but I don't know if it works.
+
+If you want to pick this up - go ahead
+
+It also has nasty flydsl dependency, which is optional, but might be useful for some
