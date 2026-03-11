@@ -1,19 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cuda_nvcc: also patch math_functions.hpp for glibc 2.42
-Date: Wed, 11 Mar 2026 23:52:01 +0000
-Message-ID: <498678.r3933148646@nixpkgs.nixlore.dev>
-In-Reply-To: <498678@nixpkgs.nixlore.dev>
-References: <498678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starc: 0.8.0 -> 0.8.2
+Date: Wed, 11 Mar 2026 23:54:11 +0000
+Message-ID: <498912.r3933153538@nixpkgs.nixlore.dev>
+In-Reply-To: <498912@nixpkgs.nixlore.dev>
+References: <498912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498678#pullrequestreview-3933148646
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498912#pullrequestreview-3933153538
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-@GaetanLepage so long as torch/vllm build like we discussed, this is good to merge!
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+tried to close this before but it reopened so requesting changes to block this: there's severe regressions in the layout while editing that cause text to run off the page and become unreadable until save and reopening the file, this should not be merged
