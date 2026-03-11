@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tuned: 2.26.0 -> 2.27.0
-Date: Wed, 11 Mar 2026 23:14:50 +0000
-Message-ID: <499079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuned: 2.26.0 -> 2.27.0
+Date: Wed, 11 Mar 2026 23:14:51 +0000
+Message-ID: <499079.patch.582ef454ec68@nixpkgs.nixlore.dev>
+In-Reply-To: <499079@nixpkgs.nixlore.dev>
+References: <499079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499079/commits/582ef454ec688acc48f01d6f7bb812bc3e469d6e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #495724.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3475f364f82bb886ef78e6bacd2549e4db2136b7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499079
-base-commit: 2d6045347c2eda1e60b0157d3a3cee28aa95495d
+ pkgs/by-name/tu/tuned/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tuned/package.nix b/pkgs/by-name/tu/tuned/package.nix
+index 7d672f7cb888..53dcd7d20ea1 100644
+--- a/pkgs/by-name/tu/tuned/package.nix
++++ b/pkgs/by-name/tu/tuned/package.nix
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tuned";
+-  version = "2.26.0";
++  version = "2.27.0";
+ 
+   outputs = [
+     "out"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "redhat-performance";
+     repo = "tuned";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tqr8o4rRhN75hXCdsIhFedfWvicmlIFuZjBNKLQgimQ=";
++    hash = "sha256-PlF2T+EpveFkKPMU/6ZMXDO0q8Efzol4HJ4CX0wsBoY=";
+   };
+ 
+   patches = [
