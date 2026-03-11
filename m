@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worktrunk: init at 0.29.0
-Date: Wed, 11 Mar 2026 08:07:40 +0000
-Message-ID: <496607.merged.1773216460@nixpkgs.nixlore.dev>
-In-Reply-To: <496607@nixpkgs.nixlore.dev>
-References: <496607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetype: 2.13.3 -> 2.14.2
+Date: Wed, 11 Mar 2026 09:54:53 +0000
+Message-ID: <496897.c4037923229@nixpkgs.nixlore.dev>
+In-Reply-To: <496897@nixpkgs.nixlore.dev>
+References: <496897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496607
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496897#issuecomment-4037923229
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ed2016c8d3e8cbc6bb9e3c8753862ab5e6a106.
+`freetype.tests` passed for me (x86_64-linux, this atop staging-next).
