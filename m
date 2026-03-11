@@ -1,55 +1,55 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtier-benchmark: update repo owner, drop outdated patchPhase
-Date: Wed, 11 Mar 2026 22:35:45 +0000
-Message-ID: <499060.patch.b0c2a86dd4be@nixpkgs.nixlore.dev>
-In-Reply-To: <499060@nixpkgs.nixlore.dev>
-References: <499060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.buildstream-plugins: 2.5.0 -> 2.7.0
+Date: Wed, 11 Mar 2026 22:36:09 +0000
+Message-ID: <499056.c4042677634@nixpkgs.nixlore.dev>
+In-Reply-To: <499056@nixpkgs.nixlore.dev>
+References: <499056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499060/commits/b0c2a86dd4beaa994392c1eb96a104d3bfa868d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499056#issuecomment-4042677634
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memtier-benchmark/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result for [#499056](https://github.com/NixOS/nixpkgs/pull/499056)
 
-diff --git a/pkgs/by-name/me/memtier-benchmark/package.nix b/pkgs/by-name/me/memtier-benchmark/package.nix
-index ff39333aca45..87e8c190b6bb 100644
---- a/pkgs/by-name/me/memtier-benchmark/package.nix
-+++ b/pkgs/by-name/me/memtier-benchmark/package.nix
-@@ -15,21 +15,17 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "2.2.2";
- 
-   src = fetchFromGitHub {
--    owner = "redislabs";
-+    owner = "redis";
-     repo = "memtier_benchmark";
-     tag = finalAttrs.version;
-     hash = "sha256-/t7OY3N9VBa9o2amOFb2/MUr5Y4ep4HGUil8OtwKkng=";
-   };
- 
--  patchPhase = ''
--    substituteInPlace ./configure.ac \
--      --replace '1.2.8' '${finalAttrs.version}'
--  '';
--
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-   ];
-+
-   buildInputs = [
-     libevent
-     pcre
-@@ -39,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Redis and Memcached traffic generation and benchmarking tool";
--    homepage = "https://github.com/redislabs/memtier_benchmark";
-+    homepage = "https://github.com/redis/memtier_benchmark";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ thoughtpolice ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499056`
+Commit: [`ec57a6c7e71eae219a6c31715c16d58f23edbd9f`](https://github.com/NixOS/nixpkgs/commit/ec57a6c7e71eae219a6c31715c16d58f23edbd9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec57a6c7e71eae219a6c31715c16d58f23edbd9f..pull/499056/head))
+Merge: [`96f801d97557f8b6555bc8deaaac253453136c5e`](https://github.com/NixOS/nixpkgs/commit/96f801d97557f8b6555bc8deaaac253453136c5e)
+
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/22977415897
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- buildstream
+- buildstream.dist
+- python312Packages.buildstream-plugins
+- python312Packages.buildstream-plugins.dist
+- python313Packages.buildstream-plugins
+- python313Packages.buildstream-plugins.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- buildstream
+- buildstream.dist
+- python312Packages.buildstream-plugins
+- python312Packages.buildstream-plugins.dist
+- python313Packages.buildstream-plugins
+- python313Packages.buildstream-plugins.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
