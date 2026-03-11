@@ -1,19 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpipe1: init at version 1.4.0
-Date: Fri, 06 Mar 2026 16:56:16 +0000
-Message-ID: <458819.r3904882117@nixpkgs.nixlore.dev>
-In-Reply-To: <458819@nixpkgs.nixlore.dev>
-References: <458819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
+Date: Wed, 11 Mar 2026 19:38:24 +0000
+Message-ID: <458881.c4041694177@nixpkgs.nixlore.dev>
+In-Reply-To: <458881@nixpkgs.nixlore.dev>
+References: <458881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#pullrequestreview-3904882117
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#issuecomment-4041694177
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Fixed merge conflict
