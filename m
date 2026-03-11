@@ -1,34 +1,55 @@
 From: "lenny" <me@lenny.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] licenses: add liliq-p-1.1
-Date: Wed, 11 Mar 2026 20:14:53 +0000
-Message-ID: <499017.patch.877bfea9884f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] convoyeur: init at 0.1.1
+Date: Wed, 11 Mar 2026 20:14:54 +0000
+Message-ID: <499017.patch.fe9ae53f0dbf@nixpkgs.nixlore.dev>
 In-Reply-To: <499017@nixpkgs.nixlore.dev>
 References: <499017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499017/commits/877bfea9884f1ecd45e95e66936eaa85497c96d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499017/commits/fe9ae53f0dbfd49b9378028257277db51267fba7
 X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/co/convoyeur/package.nix | 30 +++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/co/convoyeur/package.nix
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 9ca884c690cc..8bb363155995 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -970,6 +970,11 @@ lib.mapAttrs mkLicense (
-       fullName = "libtiff License";
-     };
- 
-+    liliq-p-11 = {
-+      spdxId = "LiLiQ-P-1.1";
-+      fullName = "Licence Libre du Québec – Permissive version 1.1";
-+    };
+diff --git a/pkgs/by-name/co/convoyeur/package.nix b/pkgs/by-name/co/convoyeur/package.nix
+new file mode 100644
+index 000000000000..f9406551c0f5
+--- /dev/null
++++ b/pkgs/by-name/co/convoyeur/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromCodeberg,
++  nix-update-script,
++}:
 +
-     llgpl21 = {
-       fullName = "Lisp LGPL; GNU Lesser General Public License version 2.1 with Franz Inc. preamble for clarification of LGPL terms in context of Lisp";
-       url = "https://opensource.franz.com/preamble.html";
++rustPlatform.buildRustPackage rec {
++  pname = "convoyeur";
++  version = "0.1.1";
++
++  src = fetchFromCodeberg {
++    owner = "classabbyamp";
++    repo = "convoyeur";
++    tag = "v${version}";
++    hash = "sha256-gfOmi3yyGEjGPooWocCBIO5wR5hKgz4HmbJBiIMh4RE=";
++  };
++
++  cargoHash = "sha256-rMRKTaKleO5QNeLM0jAOJ2kCKGfJxQWACWTqU8A8wt8=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "IRCv3 FILEHOST extension adapter to external file upload services";
++    homepage = "https://codeberg.org/classabbyamp/convoyeur";
++    mainProgram = "convoyeur";
++    license = lib.licenses.liliq-p-11;
++    maintainers = with lib.maintainers; [ lenny ];
++  };
++}
