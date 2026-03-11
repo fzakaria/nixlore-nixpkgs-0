@@ -1,16 +1,22 @@
-From: "nikp123" <nikp123@users.noreply.github.com>
+From: "averagelevel" <averagelevel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.kernels.linux_zen
-Date: Wed, 11 Mar 2026 06:44:56 +0000
-Message-ID: <498620.c4036894155@nixpkgs.nixlore.dev>
-In-Reply-To: <498620@nixpkgs.nixlore.dev>
-References: <498620@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sing-box: `services.sing-box.package` tight coupling with service itself may break service functionality
+Date: Wed, 11 Mar 2026 06:46:20 +0000
+Message-ID: <498735.c4036899652@nixpkgs.nixlore.dev>
+In-Reply-To: <498735@nixpkgs.nixlore.dev>
+References: <498735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498620#issuecomment-4036894155
-X-GitHub-Login: nikp123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498735#issuecomment-4036899652
+X-GitHub-Login: averagelevel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This failure also exists on the non-zen variant of the kernel due to the same PREEMPT issue.~~
-Nevermind, its not the same issue, its something else.
+> I'm not sure if we can detect whether a file exists in the package. What changes would you propose?
+
+Perhaps defining it directly within the module would be better? I've defined the entire systemd service in my fork to try and fix this issue, and the current module's dependency on dbus config of package could perhaps be handled the same way.
+
+If you welcome this change, I can submit a pr later. And I'm willing to continue maintaining it :-)
+
+Here is the [link](
+https://github.com/averagelevel/nixpkgs/blob/9a1cdb556806033d6185627295e2e4402d3c3e2f/nixos/modules/services/networking/sing-box.nix) of my fork.
