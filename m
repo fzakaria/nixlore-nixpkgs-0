@@ -1,48 +1,38 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update cameo007
-Date: Wed, 11 Mar 2026 18:44:13 +0000
-Message-ID: <498985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update cameo007
+Date: Wed, 11 Mar 2026 18:44:14 +0000
+Message-ID: <498985.patch.c8630807c3cd@nixpkgs.nixlore.dev>
+In-Reply-To: <498985@nixpkgs.nixlore.dev>
+References: <498985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498985/commits/c8630807c3cdeb864e7be3b2103c38a8eb006a01
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just got a new email and want to use it on GitHub and also here at nixpkgs. I also added my new GPG key but kept the old one to preserve old signatures.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498985
-base-commit: 0955da478ceb3f79f3b3adb22c30a8c6ede41b7a
+ maintainers/maintainer-list.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 86f8e604f14d..dc0d14cd4145 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4287,11 +4287,14 @@
+   };
+   Cameo007 = {
+     name = "Pascal Dietrich";
+-    email = "pascal.1.dietrich@hotmail.com";
++    email = "cameo007@mintux.de";
+     matrix = "@cameo007:mintux.de";
+     github = "Cameo007";
+     githubId = 80521473;
+     keys = [
++      {
++        fingerprint = "C107 4FF4 7ECD 5AE7 E273 DEB4 13E6 8F5E 518C 3FF5";
++      }
+       {
+         fingerprint = "2D62 24B9 1250 86AF E318 12A0 F1D1 5228 0511 FB91";
+       }
