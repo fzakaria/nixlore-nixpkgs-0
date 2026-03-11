@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream: 2.6.0 -> 2.7.0
-Date: Wed, 11 Mar 2026 15:44:00 +0000
-Message-ID: <498775.c4040146447@nixpkgs.nixlore.dev>
-In-Reply-To: <498775@nixpkgs.nixlore.dev>
-References: <498775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsLLVM.sqlite: fix build
+Date: Wed, 11 Mar 2026 15:45:10 +0000
+Message-ID: <498913.closed.1773243910@nixpkgs.nixlore.dev>
+In-Reply-To: <498913@nixpkgs.nixlore.dev>
+References: <498913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498775#issuecomment-4040146447
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
