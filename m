@@ -1,62 +1,103 @@
-From: "BenZuckier" <ben.zuckier@anterior.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] static-web-server: handle files from nix store epoch+1
-Date: Wed, 11 Mar 2026 14:29:37 +0000
-Message-ID: <498890.patch.9103ac269ec0@nixpkgs.nixlore.dev>
-In-Reply-To: <498890@nixpkgs.nixlore.dev>
-References: <498890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: 1.105.4 -> 1.110
+Date: Wed, 11 Mar 2026 14:31:09 +0000
+Message-ID: <498881.c4039634943@nixpkgs.nixlore.dev>
+In-Reply-To: <498881@nixpkgs.nixlore.dev>
+References: <498881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498890/commits/9103ac269ec04a99045c75bbf3dca7e57d1606c0
-X-GitHub-Login: BenZuckier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498881#issuecomment-4039634943
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-files served from the nix store have time of epoch+1 and static-web-server assumes they're old unchanged files and doesn't send partial updates or refresh the file when it changes. It already has special handling for files with the unix epoch, but the nix store time is epoch+1s; add that special case.
----
- .../include-unix-time-plus-one.diff                 | 13 +++++++++++++
- pkgs/by-name/st/static-web-server/package.nix       | 11 ++++++++---
- 2 files changed, 21 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/st/static-web-server/include-unix-time-plus-one.diff
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/static-web-server/include-unix-time-plus-one.diff b/pkgs/by-name/st/static-web-server/include-unix-time-plus-one.diff
-new file mode 100644
-index 000000000000..a99c2081f51b
---- /dev/null
-+++ b/pkgs/by-name/st/static-web-server/include-unix-time-plus-one.diff
-@@ -0,0 +1,13 @@
-+diff --git a/src/response.rs b/src/response.rs
-+index 25da3d3..92d6203 100644
-+--- a/src/response.rs
-++++ b/src/response.rs
-+@@ -42,7 +42,7 @@ pub(crate) fn response_body(
-+     let modified = meta
-+         .modified()
-+         .ok()
-+-        .filter(|&t| t != std::time::UNIX_EPOCH)
-++        .filter(|&t| t > (std::time::UNIX_EPOCH + std::time::Duration::from_secs(1)))
-+         .map(LastModified::from);
-+ 
-+     match conditionals.check(modified) {
-diff --git a/pkgs/by-name/st/static-web-server/package.nix b/pkgs/by-name/st/static-web-server/package.nix
-index da749e0757ca..7b08734fbdf2 100644
---- a/pkgs/by-name/st/static-web-server/package.nix
-+++ b/pkgs/by-name/st/static-web-server/package.nix
-@@ -18,9 +18,14 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-rNrGlgUvPezX7RnKhprRjl9DiJ/Crt4phmxnfY9tNXA=";
- 
--  # Some tests rely on timestamps newer than 18 Nov 1974 00:00:00
--  preCheck = ''
--    find docker/public -exec touch -m {} \;
-+  # static-web-server already has special handling for files with modification
-+  # time = unix epoch, but the nix store is unix epoch + 1 second.
-+  patches = [ ./include-unix-time-plus-one.diff ];
-+
-+  # Some tests which implicitly relied on the above behavior now break.  Force
-+  # an mtime update to fix.
-+  postUnpack = ''
-+    find . -exec touch -m {} +
-   '';
- 
-   # Need to copy in the systemd units for systemd.packages to discover them
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498881`
+Commit: [`25fc92caa41403b1ea5386d681999c6380e807ee`](https://github.com/NixOS/nixpkgs/commit/25fc92caa41403b1ea5386d681999c6380e807ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25fc92caa41403b1ea5386d681999c6380e807ee..pull/498881/head))
+Merge: [`4496defed93edca55e312a66eb7fbe3dadf64b80`](https://github.com/NixOS/nixpkgs/commit/4496defed93edca55e312a66eb7fbe3dadf64b80)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/22957019632
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- koboldcpp
+
+---
+
+Error logs: `x86_64-linux`
+
+koboldcpp
+<pre>ggml/src/ggml-vulkan/ggml-vulkan.cpp:4673:104: error: &#x27;conv2d_dw_whcn_f16_f32_len&#x27; was not declared in this scope
+ 4673 |     ggml_vk_create_pipeline(device, device-&gt;pipeline_conv2d_dw_whcn_f16_f32, &quot;conv2d_dw_whcn_f16_f32&quot;, conv2d_dw_whcn_f16_f32_len, conv2d_dw_whcn_f16_f32_data, &quot;main&quot;, 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
+      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4673:132: error: &#x27;conv2d_dw_whcn_f16_f32_data&#x27; was not declared in this scope
+ 4673 |     ggml_vk_create_pipeline(device, device-&gt;pipeline_conv2d_dw_whcn_f16_f32, &quot;conv2d_dw_whcn_f16_f32&quot;, conv2d_dw_whcn_f16_f32_len, conv2d_dw_whcn_f16_f32_data, &quot;main&quot;, 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
+      |                                                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4674:104: error: &#x27;conv2d_dw_cwhn_f16_f32_len&#x27; was not declared in this scope
+ 4674 |     ggml_vk_create_pipeline(device, device-&gt;pipeline_conv2d_dw_cwhn_f16_f32, &quot;conv2d_dw_cwhn_f16_f32&quot;, conv2d_dw_cwhn_f16_f32_len, conv2d_dw_cwhn_f16_f32_data, &quot;main&quot;, 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
+      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4674:132: error: &#x27;conv2d_dw_cwhn_f16_f32_data&#x27; was not declared in this scope
+ 4674 |     ggml_vk_create_pipeline(device, device-&gt;pipeline_conv2d_dw_cwhn_f16_f32, &quot;conv2d_dw_cwhn_f16_f32&quot;, conv2d_dw_cwhn_f16_f32_len, conv2d_dw_cwhn_f16_f32_data, &quot;main&quot;, 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
+      |                                                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4678:121: error: &#x27;topk_moe_f32_len&#x27; was not declared in this scope; did you mean &#x27;topk_moe_mode&#x27;?
+ 4678 |             ggml_vk_create_pipeline2(device, device-&gt;pipeline_topk_moe[i][use_push], &quot;topk_moe_f32_&quot;+std::to_string(i), topk_moe_f32_len, topk_moe_f32_data, &quot;main&quot;, 4, sizeof(vk_op_topk_moe_push_constants), {1, 1, 1}, {device-&gt;subgroup_size, 1u&lt;&lt;i, use_push}, 1, true, true, device-&gt;subgroup_size);
+      |                                                                                                                         ^~~~~~~~~~~~~~~~
+      |                                                                                                                         topk_moe_mode
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4678:139: error: &#x27;topk_moe_f32_data&#x27; was not declared in this scope
+ 4678 |             ggml_vk_create_pipeline2(device, device-&gt;pipeline_topk_moe[i][use_push], &quot;topk_moe_f32_&quot;+std::to_string(i), topk_moe_f32_len, topk_moe_f32_data, &quot;main&quot;, 4, sizeof(vk_op_topk_moe_push_constants), {1, 1, 1}, {device-&gt;subgroup_size, 1u&lt;&lt;i, use_push}, 1, true, true, device-&gt;subgroup_size);
+      |                                                                                                                                           ^~~~~~~~~~~~~~~~~
+make: *** [Makefile:654: ggml-vulkan.o] Error 1</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- koboldcpp
+
+---
+
+Error logs: `aarch64-linux`
+
+koboldcpp
+<pre>      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4673:132: error: &#x27;conv2d_dw_whcn_f16_f32_data&#x27; was not declared in this scope
+ 4673 |     ggml_vk_create_pipeline(device, device-&gt;pipeline_conv2d_dw_whcn_f16_f32, &quot;conv2d_dw_whcn_f16_f32&quot;, conv2d_dw_whcn_f16_f32_len, conv2d_dw_whcn_f16_f32_data, &quot;main&quot;, 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
+      |                                                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4674:104: error: &#x27;conv2d_dw_cwhn_f16_f32_len&#x27; was not declared in this scope; did you mean &#x27;contig_cpy_f16_f32_len&#x27;?
+ 4674 |     ggml_vk_create_pipeline(device, device-&gt;pipeline_conv2d_dw_cwhn_f16_f32, &quot;conv2d_dw_cwhn_f16_f32&quot;, conv2d_dw_cwhn_f16_f32_len, conv2d_dw_cwhn_f16_f32_data, &quot;main&quot;, 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
+      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                        contig_cpy_f16_f32_len
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4674:132: error: &#x27;conv2d_dw_cwhn_f16_f32_data&#x27; was not declared in this scope; did you mean &#x27;contig_cpy_f16_f32_data&#x27;?
+ 4674 |     ggml_vk_create_pipeline(device, device-&gt;pipeline_conv2d_dw_cwhn_f16_f32, &quot;conv2d_dw_cwhn_f16_f32&quot;, conv2d_dw_cwhn_f16_f32_len, conv2d_dw_cwhn_f16_f32_data, &quot;main&quot;, 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
+      |                                                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                    contig_cpy_f16_f32_data
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4678:121: error: &#x27;topk_moe_f32_len&#x27; was not declared in this scope
+ 4678 |             ggml_vk_create_pipeline2(device, device-&gt;pipeline_topk_moe[i][use_push], &quot;topk_moe_f32_&quot;+std::to_string(i), topk_moe_f32_len, topk_moe_f32_data, &quot;main&quot;, 4, sizeof(vk_op_topk_moe_push_constants), {1, 1, 1}, {device-&gt;subgroup_size, 1u&lt;&lt;i, use_push}, 1, true, true, device-&gt;subgroup_size);
+      |                                                                                                                         ^~~~~~~~~~~~~~~~
+ggml/src/ggml-vulkan/ggml-vulkan.cpp:4678:139: error: &#x27;topk_moe_f32_data&#x27; was not declared in this scope
+ 4678 |             ggml_vk_create_pipeline2(device, device-&gt;pipeline_topk_moe[i][use_push], &quot;topk_moe_f32_&quot;+std::to_string(i), topk_moe_f32_len, topk_moe_f32_data, &quot;main&quot;, 4, sizeof(vk_op_topk_moe_push_constants), {1, 1, 1}, {device-&gt;subgroup_size, 1u&lt;&lt;i, use_push}, 1, true, true, device-&gt;subgroup_size);
+      |                                                                                                                                           ^~~~~~~~~~~~~~~~~
+make: *** [Makefile:654: ggml-vulkan.o] Error 1
+make: *** Waiting for unfinished jobs....</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
