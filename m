@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Shiven0504" <Shiven0504@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{torch,torchaudio}: DRY shared ROCm infrastructure
-Date: Wed, 11 Mar 2026 12:26:56 +0000
-Message-ID: <498204.r3929250922@nixpkgs.nixlore.dev>
-In-Reply-To: <498204@nixpkgs.nixlore.dev>
-References: <498204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: set kexec-path meson option
+Date: Wed, 11 Mar 2026 12:29:09 +0000
+Message-ID: <498170.c4038886860@nixpkgs.nixlore.dev>
+In-Reply-To: <498170@nixpkgs.nixlore.dev>
+References: <498170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498204#pullrequestreview-3929250922
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498170#issuecomment-4038886860
+X-GitHub-Login: Shiven0504
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+yup i've updated the PR description
