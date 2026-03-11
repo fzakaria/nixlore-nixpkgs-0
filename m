@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.29 -> LTS 24.32
-Date: Wed, 11 Mar 2026 13:10:54 +0000
-Message-ID: <493468.c4039111958@nixpkgs.nixlore.dev>
-In-Reply-To: <493468@nixpkgs.nixlore.dev>
-References: <493468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakefs: init at 1.79.0
+Date: Wed, 11 Mar 2026 14:04:05 +0000
+Message-ID: <493539.c4039448398@nixpkgs.nixlore.dev>
+In-Reply-To: <493539@nixpkgs.nixlore.dev>
+References: <493539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468#issuecomment-4039111958
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493539#issuecomment-4039448398
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About 400 queued jobs, after https://github.com/NixOS/nixpkgs/pull/493468/commits/e28bd58b3e602d8e88ce93d4dfddaecc6feb9683 we will probably discover some broken packages (that were previously transitively broken), but overall this should be ready.
+I'm sorry, I missed a few more things in my previous review. Also the GitHub UI seems to be really broken at the moment (at least for me), so I pushed some more suggestions as `REVIEW` commits to your branch, please feel free to squash them into your commit.
+
+After this is done, and assuming everything builds correctly, I think this should be good to merge!
