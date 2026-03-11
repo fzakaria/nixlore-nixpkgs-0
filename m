@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] terraform-providers.checkly_checkly: 1.18.0 -> 1.19.0
-Date: Wed, 11 Mar 2026 10:08:47 +0000
-Message-ID: <498793.patch.33c379c2b162@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nomore403: 1.1.8 -> 1.2.0
+Date: Wed, 11 Mar 2026 10:08:48 +0000
+Message-ID: <498793.patch.156865a99214@nixpkgs.nixlore.dev>
 In-Reply-To: <498793@nixpkgs.nixlore.dev>
 References: <498793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/33c379c2b162e3e2c6f7fc4f3261b35b8c35bdcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/156865a9921499e027e51bfa526a66588ff3406d
 X-GitHub-Login: ProHaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ pkgs/by-name/no/nomore403/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b3088538965a..da9c5673231a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -155,13 +155,13 @@
-     "vendorHash": "sha256-iEQdSvQOCwvxhqh+veQ59uDVoXjCxsysxzkF4DHAf1E="
-   },
-   "checkly_checkly": {
--    "hash": "sha256-L0S/j+Rp3hOr7zKtP8P7zUk42/igdcJSwFxvMiPfKEc=",
-+    "hash": "sha256-g4nFW+fNHkJO4ZbUM80KxWWt59Adx2eeHuUvD5FjwLI=",
-     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
-     "owner": "checkly",
-     "repo": "terraform-provider-checkly",
--    "rev": "v1.18.0",
-+    "rev": "v1.19.0",
-     "spdx": null,
--    "vendorHash": "sha256-RCvHX9AVCL/dRuNeIbFL4jLKUbj8ombGBJZHvHiKdq0="
-+    "vendorHash": "sha256-R8VO1nmGXcqV12AeHaCFL0CA6OgAAcXR455oXDLAQbc="
-   },
-   "ciscodevnet_aci": {
-     "hash": "sha256-MxcHtbuU2tMJpF8seEDqmsnamm58Lugi3Hw+l9wAcOU=",
+diff --git a/pkgs/by-name/no/nomore403/package.nix b/pkgs/by-name/no/nomore403/package.nix
+index 0e34e433ee9e..425ca2ddda3b 100644
+--- a/pkgs/by-name/no/nomore403/package.nix
++++ b/pkgs/by-name/no/nomore403/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "nomore403";
+-  version = "1.1.8";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "devploit";
+     repo = "nomore403";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hbhVpk6Zn7FMbsNnUbHdE8Ox5EzpIeB78MBvudpkabI=";
++    hash = "sha256-5jZgX8Cj+K2XHnSqmyq0/AQ295XHO9aI94niLNdxwuc=";
+   };
+ 
+-  vendorHash = "sha256-17bXTAXntWlaT4nCrqovW/bowml6KUJDlgjq0b9jmWA=";
++  vendorHash = "sha256-SGme/lJ/QZz4LEe3HJYGSmowDqekKIwXEJzZAgrvUGU=";
+ 
+   ldflags = [
+     "-s"
