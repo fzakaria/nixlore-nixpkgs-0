@@ -1,48 +1,72 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastermind: init at 1.0.0
-Date: Wed, 11 Mar 2026 21:56:21 +0000
-Message-ID: <499048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastermind: init at 1.0.0
+Date: Wed, 11 Mar 2026 21:56:22 +0000
+Message-ID: <499048.patch.7d17acd217cc@nixpkgs.nixlore.dev>
+In-Reply-To: <499048@nixpkgs.nixlore.dev>
+References: <499048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499048/commits/7d17acd217cc6574b2280bfe387551b13f452c2f
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [mastermind](https://github.com/mahyarmirrashed/mastermind), a game of cunning and logic. It's nice to have more games in the nixpkgs :)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499048
-base-commit: 56bc9e4bd56bd668a1e6e4b78356f8fec160d534
+ pkgs/by-name/ma/mastermind/package.nix | 47 ++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mastermind/package.nix
+
+diff --git a/pkgs/by-name/ma/mastermind/package.nix b/pkgs/by-name/ma/mastermind/package.nix
+new file mode 100644
+index 000000000000..1604cbb64406
+--- /dev/null
++++ b/pkgs/by-name/ma/mastermind/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++
++  # nativeBuildInputs
++  installShellFiles,
++  scdoc,
++
++  # nativeInstallCheckInputs
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mastermind";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "mahyarmirrashed";
++    repo = "mastermind";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WWM3OnPJm5BvD2l5KnKrlfKqvMcyrpStcji1joq28hg=";
++  };
++
++  cargoHash = "sha256-N6zjgcaJRwRdmvIXzwFeiW1YCpRV6P2P7uj7D2EK0IQ=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    scdoc
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  postInstall = ''
++    scdoc < doc/mastermind.6.scd > mastermind.6
++    installManPage mastermind.6
++  '';
++
++  meta = {
++    description = "A game of cunning and logic";
++    homepage = "https://github.com/mahyarmirrashed/mastermind";
++    license = lib.licenses.mit;
++    mainProgram = "mastermind";
++    maintainers = with lib.maintainers; [ mahyarmirrashed ];
++  };
++})
