@@ -1,61 +1,63 @@
-From: "FazalAAli" <fazal.ali.contact@gmail.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] surfshark: remove redundant autoPatchelfHook lines
-Date: Wed, 11 Mar 2026 00:14:25 +0000
-Message-ID: <498676.patch.a54244d311db@nixpkgs.nixlore.dev>
-In-Reply-To: <498676@nixpkgs.nixlore.dev>
-References: <498676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcpad: init at version 7.6.2
+Date: Wed, 11 Mar 2026 00:19:14 +0000
+Message-ID: <498674.c4035324273@nixpkgs.nixlore.dev>
+In-Reply-To: <498674@nixpkgs.nixlore.dev>
+References: <498674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676/commits/a54244d311db93e5c6efa5559724c9bbb23bebb0
-X-GitHub-Login: FazalAAli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498674#issuecomment-4035324273
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/surfshark/package.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/surfshark/package.nix b/pkgs/by-name/su/surfshark/package.nix
-index 2ae6ddae8cca..336a3d2037cb 100644
---- a/pkgs/by-name/su/surfshark/package.nix
-+++ b/pkgs/by-name/su/surfshark/package.nix
-@@ -65,7 +65,6 @@ let
-     libxtst
-   ];
- 
--  libPath = lib.makeLibraryPath (deps ++ [ (lib.getLib systemd) ]);
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "surfshark";
-@@ -85,8 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = deps;
- 
--  runtimeDependencies = [ (lib.getLib systemd) ];
--
-   dontConfigure = true;
-   dontBuild = true;
- 
-@@ -121,13 +118,6 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace $out/share/applications/surfshark.desktop \
-       --replace-fail "Exec=/opt/Surfshark/surfshark" "Exec=$out/bin/surfshark"
- 
--    # Vulkan loader symlink (so bundled ANGLE finds libvulkan)
--    ln -sf ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 \
--      $out/share/surfshark/libvulkan.so.1
--
--    # Patch bundled GL libs rpath
--    patchelf $out/share/surfshark/lib*GL* --set-rpath ${libPath} || true
--
-     makeBinaryWrapper $out/share/surfshark/surfshark $out/bin/surfshark \
-       --add-flags "--no-sandbox" \
-       --prefix PATH : ${
-@@ -138,7 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
-           iputils
-         ]
-       } \
--      --prefix LD_LIBRARY_PATH : ${libPath}
- 
-     runHook postInstall
-   '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498674`
+Commit: [`be70aa826b99dd167edc7358115d758f009ec8c4`](https://github.com/NixOS/nixpkgs/commit/be70aa826b99dd167edc7358115d758f009ec8c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be70aa826b99dd167edc7358115d758f009ec8c4..pull/498674/head))
+Merge: [`31e29cd7d97c8f8c68e53c3e6e8d12c28842daaa`](https://github.com/NixOS/nixpkgs/commit/31e29cd7d97c8f8c68e53c3e6e8d12c28842daaa)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/22930264700
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- calcpad
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- calcpad
+
+---
+
+Error logs: `aarch64-linux`
+
+calcpad
+<pre>  Passed Calcpad.Tests.HPUpperTriangularMatrixComparison.HPUpperTriangularMatrixOrderRows [14 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixCondE [391 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixAcsc [24 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixTransp [35 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixCondI [348 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixLu [32 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixAtan [30 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixScalarModulo [39 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixAtanh [18 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixMnormi [6 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixSvd [690 ms]
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixRSortRows [18 ms]
+[xUnit.net 00:02:42.68]   Finished:    Calcpad.Tests
+  Passed Calcpad.Tests.HPMatrixComparison.HPMatrixMnorm2 [670 ms]
+
+Test Run Failed.
+Total tests: 4068
+     Passed: 4063
+     Failed: 5
+ Total time: 2.7248 Minutes</pre>
