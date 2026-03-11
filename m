@@ -1,21 +1,27 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
-Date: Wed, 11 Mar 2026 22:15:59 +0000
-Message-ID: <498040.c4042591617@nixpkgs.nixlore.dev>
-In-Reply-To: <498040@nixpkgs.nixlore.dev>
-References: <498040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.0.99 -> 1.1.0
+Date: Wed, 11 Mar 2026 22:42:57 +0000
+Message-ID: <498041.c4042704591@nixpkgs.nixlore.dev>
+In-Reply-To: <498041@nixpkgs.nixlore.dev>
+References: <498041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4042591617
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498041#issuecomment-4042704591
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Happy to help with aiter if you get stuck
+## `nixpkgs-review` result
 
-Seems like it has no useful kernels for use with strix halo and Qwen3.5, so I don't need it/can't test it. The current version builds, but I don't know if it works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If you want to pick this up - go ahead
+Command: `nixpkgs-review pr 498041`
+Commit: `e83fd055337826c439cba7f795b2c0a3593279db`
 
-It also has nasty flydsl dependency, which is optional, but might be useful for some
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- garnet
