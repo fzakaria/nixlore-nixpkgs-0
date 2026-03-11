@@ -1,17 +1,17 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agent-browser: init at 0.23.3
-Date: Wed, 11 Mar 2026 20:34:20 +0000
-Message-ID: <498228.r3932389298@nixpkgs.nixlore.dev>
-In-Reply-To: <498228@nixpkgs.nixlore.dev>
-References: <498228@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_5.12.21_=E2=86=92_5.13.17?=
+Date: Wed, 11 Mar 2026 20:36:29 +0000
+Message-ID: <498193.c4042050240@nixpkgs.nixlore.dev>
+In-Reply-To: <498193@nixpkgs.nixlore.dev>
+References: <498193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498228#pullrequestreview-3932389298
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498193#issuecomment-4042050240
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Atry <Atry@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6540
