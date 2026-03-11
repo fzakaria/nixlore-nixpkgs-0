@@ -1,33 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] writeTextFile: use printf instead of echo
-Date: Wed, 11 Mar 2026 16:18:53 +0000
-Message-ID: <498935.patch.a40068e04254@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] writeCBin: use structuredAttrs instead of passAsFile
+Date: Wed, 11 Mar 2026 16:18:54 +0000
+Message-ID: <498935.patch.3f8bb455ddcc@nixpkgs.nixlore.dev>
 In-Reply-To: <498935@nixpkgs.nixlore.dev>
 References: <498935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935/commits/a40068e04254d14c5215d80e010f00d842e60b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935/commits/3f8bb455ddccf5acb6975d3e4598b8afe954fe89
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is safer in the case of large strings since it doesn't trigger
-"Argument list too long" errors.
 ---
- pkgs/build-support/trivial-builders/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/trivial-builders/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 10ad4ab187e3..04e284ca9652 100644
+index 04e284ca9652..e275aa1982a2 100644
 --- a/pkgs/build-support/trivial-builders/default.nix
 +++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -146,7 +146,7 @@ rec {
-           if [ -e "$textPath" ]; then
-             mv "$textPath" "$target"
-           else
--            echo -n "$text" > "$target"
-+            printf "%s" "$text" > "$target"
-           fi
+@@ -347,10 +347,10 @@ rec {
+       {
+         inherit pname code;
+         executable = true;
+-        passAsFile = [ "code" ];
+         # Pointless to do this on a remote machine.
+         preferLocalBuild = true;
+         allowSubstitutes = false;
++        __structuredAttrs = true;
+         meta = {
+           mainProgram = pname;
+         };
+@@ -358,7 +358,7 @@ rec {
+       ''
+         n=$out/bin/${pname}
+         mkdir -p "$(dirname "$n")"
+-        mv "$codePath" code.c
++        printf "%s" "$code" > code.c
+         $CC -x c code.c -o "$n"
+       '';
  
-           if [ -n "$executable" ]; then
