@@ -1,40 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] makeScriptWriter: enable strictDeps, structuredAttrs in case nameOrPath is a name
-Date: Wed, 11 Mar 2026 16:20:41 +0000
-Message-ID: <498938.patch.74280b00c828@nixpkgs.nixlore.dev>
-In-Reply-To: <498938@nixpkgs.nixlore.dev>
-References: <498938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] engelsystem: 3.6.0 -> 3.7.0
+Date: Wed, 11 Mar 2026 16:21:38 +0000
+Message-ID: <498771.c4040420884@nixpkgs.nixlore.dev>
+In-Reply-To: <498771@nixpkgs.nixlore.dev>
+References: <498771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498938/commits/74280b00c82861ddff9dea1a26527deb3857030d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498771#issuecomment-4040420884
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/scripts.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 9b75ff275f29..fc75379e4c47 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -175,9 +175,14 @@ rec {
-     # This breaks the override pattern.
-     # In case this turns out to be a problem, we can still add more magic
-     else
--      pkgs.runCommandLocal name { } ''
--        ln -s ${inner}/bin/${name} $out
--      '';
-+      pkgs.runCommandLocal name
-+        {
-+          strictDeps = true;
-+          __structuredAttrs = true;
-+        }
-+        ''
-+          ln -s ${inner}/bin/${name} $out
-+        '';
- 
-   /**
-     `makeBinWriter` returns a derivation which compiles the given script into an executable format.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498771`
+Commit: [`5ca11f54fbafd5c2bd9e84e49e2a056f6c65795b`](https://github.com/NixOS/nixpkgs/commit/5ca11f54fbafd5c2bd9e84e49e2a056f6c65795b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ca11f54fbafd5c2bd9e84e49e2a056f6c65795b..pull/498771/head))
+Merge: [`56985ccfba156aa1d50bb8083af715899132bf75`](https://github.com/NixOS/nixpkgs/commit/56985ccfba156aa1d50bb8083af715899132bf75)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/22962325420
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- engelsystem
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- engelsystem
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- engelsystem
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- engelsystem
