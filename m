@@ -1,39 +1,28 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-mcp: 2.12.0 -> 2.14.0
-Date: Wed, 11 Mar 2026 02:26:37 +0000
-Message-ID: <498704.patch.d449fba17765@nixpkgs.nixlore.dev>
-In-Reply-To: <498704@nixpkgs.nixlore.dev>
-References: <498704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.44.0 -> 0.45.0
+Date: Wed, 11 Mar 2026 02:28:15 +0000
+Message-ID: <498635.c4035761385@nixpkgs.nixlore.dev>
+In-Reply-To: <498635@nixpkgs.nixlore.dev>
+References: <498635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498704/commits/d449fba1776582c4a7117710e4a94394d7c5ea71
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498635#issuecomment-4035761385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/goern/forgejo-mcp/src/tag/v2.14.0/CHANGELOG.md
----
- pkgs/by-name/fo/forgejo-mcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
-index d5080563087a..d3a35ad0407f 100644
---- a/pkgs/by-name/fo/forgejo-mcp/package.nix
-+++ b/pkgs/by-name/fo/forgejo-mcp/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "forgejo-mcp";
--  version = "2.12.0";
-+  version = "2.14.0";
- 
-   src = fetchFromCodeberg {
-     owner = "goern";
-     repo = "forgejo-mcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DcxHl+QOpK5C6ZWYJg+94BSyaSSYNV2JZIGgoJUFY5k=";
-+    hash = "sha256-jjwzc9bnuOG5j9frOGmJYv7oOnXRpns8pknonDezHGQ=";
-   };
- 
-   vendorHash = "sha256-j5o/FZBowQvcatw14Fvs/8CTM5ZtQR6kwlroctaeKuM=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
