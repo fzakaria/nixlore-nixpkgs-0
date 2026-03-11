@@ -1,15 +1,41 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.53.0.1 -> 0.54.2
-Date: Wed, 11 Mar 2026 14:56:33 +0000
-Message-ID: <498896.merged.1773240993@nixpkgs.nixlore.dev>
-In-Reply-To: <498896@nixpkgs.nixlore.dev>
-References: <498896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.5 -> 8.12.6
+Date: Wed, 11 Mar 2026 14:56:54 +0000
+Message-ID: <498778.c4039813704@nixpkgs.nixlore.dev>
+In-Reply-To: <498778@nixpkgs.nixlore.dev>
+References: <498778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498896
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498778#issuecomment-4039813704
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eee7dccfc8cb689156682083006cd09df0c7c27.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498778`
+Commit: `226f5940d016eff91d9f300aca67863d9addabd5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
