@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uhooapi: 1.2.7 -> 1.2.8
-Date: Wed, 11 Mar 2026 06:57:37 +0000
-Message-ID: <498746.patch.b36b76c76e43@nixpkgs.nixlore.dev>
-In-Reply-To: <498746@nixpkgs.nixlore.dev>
-References: <498746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-msrv: fix update script and 0.18.4 -> 0.19.2
+Date: Wed, 11 Mar 2026 06:58:07 +0000
+Message-ID: <498556.c4036943604@nixpkgs.nixlore.dev>
+In-Reply-To: <498556@nixpkgs.nixlore.dev>
+References: <498556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498746/commits/b36b76c76e43a212fb86af30af709c318c4c2d44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498556#issuecomment-4036943604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uhooapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/uhooapi/default.nix b/pkgs/development/python-modules/uhooapi/default.nix
-index a6598f54644a..f27c77e646da 100644
---- a/pkgs/development/python-modules/uhooapi/default.nix
-+++ b/pkgs/development/python-modules/uhooapi/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uhooapi";
--  version = "1.2.7";
-+  version = "1.2.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getuhoo";
-     repo = "uhooapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3t9c4KomP5aQlU80AeQ5FK7XtgLWs7PdeDIwscf+k3g=";
-+    hash = "sha256-SsnRHG9ePbcmaGULlXIemfbLaEUo+8x+tBZam/MBWnU=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
