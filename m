@@ -1,8 +1,8 @@
 From: "averagelevel" <averagelevel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/sing-box: `services.sing-box.package` tight coupling with service itself may break service functionality
-Date: Wed, 11 Mar 2026 06:46:20 +0000
-Message-ID: <498735.closed.1773211580@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 06:47:04 +0000
+Message-ID: <498735.reopened.1773211624@nixpkgs.nixlore.dev>
 In-Reply-To: <498735@nixpkgs.nixlore.dev>
 References: <498735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
