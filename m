@@ -1,83 +1,138 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python313Packages.json-timeseries: init at 0.1.7
-Date: Wed, 11 Mar 2026 00:47:36 +0000
-Message-ID: <498684.patch.c26f7ab07798@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.openplantbook-sdk: init at 0.6.1
+Date: Wed, 11 Mar 2026 00:47:37 +0000
+Message-ID: <498684.patch.4e1046f1549f@nixpkgs.nixlore.dev>
 In-Reply-To: <498684@nixpkgs.nixlore.dev>
 References: <498684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498684/commits/c26f7ab07798b9f19021cff321928964f75a9e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498684/commits/4e1046f1549f3d6007400c26c2dc7c021e256c58
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../json-timeseries/default.nix               | 44 +++++++++++++++++++
+ .../openplantbook-sdk/default.nix             | 59 +++++++++++++++++++
+ .../openplantbook-sdk/update-test.patch       | 32 ++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/json-timeseries/default.nix
+ 3 files changed, 93 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openplantbook-sdk/default.nix
+ create mode 100644 pkgs/development/python-modules/openplantbook-sdk/update-test.patch
 
-diff --git a/pkgs/development/python-modules/json-timeseries/default.nix b/pkgs/development/python-modules/json-timeseries/default.nix
+diff --git a/pkgs/development/python-modules/openplantbook-sdk/default.nix b/pkgs/development/python-modules/openplantbook-sdk/default.nix
 new file mode 100644
-index 000000000000..654b3d559933
+index 000000000000..b4c6ae569bd5
 --- /dev/null
-+++ b/pkgs/development/python-modules/json-timeseries/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/openplantbook-sdk/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
++  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  json-timeseries,
++  numpy,
++  pandas,
 +  pytestCheckHook,
-+  python-dateutil,
++  pyyaml,
 +  setuptools,
 +  setuptools-scm,
 +}:
 +
 +buildPythonPackage {
-+  pname = "json-timeseries";
-+  version = "0.1.7";
++  pname = "openplantbook-sdk";
++  version = "0.6.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "slaxor505";
-+    repo = "json-timeseries-py";
-+    # asked upstream for tags
-+    # https://github.com/slaxor505/json-timeseries-py/issues/2
-+    rev = "d5a4f6307ce38f790c2594c3eae0f64bbc7c353e";
-+    hash = "sha256-5+eS+e6d61CBIqBXFaIQta95nenF5XK2mA9pQ+Rj0vQ=";
++    repo = "openplantbook-sdk-py";
++    rev = "097ccfbd5cee6a271c79c923f1761249eca4bda1";
++    hash = "sha256-udzm8Efl3QX2jrvfzA/oCvk2kjQEFFOZCOFqKNzUUu8=";
 +  };
++
++  patches = [
++    # https://github.com/slaxor505/openplantbook-sdk-py/pull/2
++    ./update-test.patch
++  ];
 +
 +  build-system = [
 +    setuptools
 +    setuptools-scm
 +  ];
 +
-+  dependencies = [ python-dateutil ];
++  dependencies = [
++    aiohttp
++    json-timeseries
++  ];
 +
-+  nativeCheckInputs = [
++  nativeBuildInputs = [
++    numpy
++    pandas
++    pyyaml
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "json_timeseries" ];
++  enabledTestPaths = [
++    "tests/offline"
++  ];
 +
 +  meta = {
-+    description = "JSON Time Series (JTS) spec Python library";
-+    homepage = "https://github.com/slaxor505/json-timeseries-py";
++    description = "SDK to integrate with Open Plantbook API";
++    homepage = "https://github.com/slaxor505/openplantbook-sdk-py";
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
 +    license = lib.licenses.mit;
 +  };
 +}
+diff --git a/pkgs/development/python-modules/openplantbook-sdk/update-test.patch b/pkgs/development/python-modules/openplantbook-sdk/update-test.patch
+new file mode 100644
+index 000000000000..0ad2dff91a1c
+--- /dev/null
++++ b/pkgs/development/python-modules/openplantbook-sdk/update-test.patch
+@@ -0,0 +1,32 @@
++commit b5c20736ca6270b6ac20ee24e4788cfc656815cb
++Author: Sandro Jäckel <sandro.jaeckel@gmail.com>
++Date:   Tue, 10 Mar 2026 02:42:27 +0100
++
++    Update tests
++
++diff --git a/tests/offline/test_async_plant_detail_lang.py b/tests/offline/test_async_plant_detail_lang.py
++index 3d460fb..75e4018 100644
++--- a/tests/offline/test_async_plant_detail_lang.py
+++++ b/tests/offline/test_async_plant_detail_lang.py
++@@ -75,7 +75,7 @@ def test_forwards_lang_param_when_provided(self):
++         self.assertIn("Authorization", sess.headers)
++         self.assertTrue(sess.headers["Authorization"].startswith("Bearer "))
++         # Assert that the request URL targets the expected endpoint
++-        self.assertTrue(sess.last_get_url.endswith("/plant/detail/abelia chinensis"))
+++        self.assertTrue(sess.last_get_url.endswith("/plant/detail/abelia chinensis/"))
++         # Critical assertion: 'lang' param is forwarded
++         self.assertEqual(sess.last_get_params, {"lang": "de"})
++ 
++diff --git a/tests/offline/test_pass_through_params.py b/tests/offline/test_pass_through_params.py
++index 62c2443..0ea36a9 100644
++--- a/tests/offline/test_pass_through_params.py
+++++ b/tests/offline/test_pass_through_params.py
++@@ -118,7 +118,7 @@ def test_detail_merges_and_overrides_lang_and_kwargs(self):
++         self.assertIn("Authorization", sess.headers)
++         self.assertTrue(sess.headers["Authorization"].startswith("Bearer "))
++         # Request URL targets the expected endpoint
++-        self.assertTrue(sess.last_get_url.endswith("/plant/detail/abelia chinensis"))
+++        self.assertTrue(sess.last_get_url.endswith("/plant/detail/abelia chinensis/"))
++         # 'lang' from explicit arg overrides value in params; other params are preserved
++         self.assertEqual(sess.last_get_params, {"lang": "de", "page": "2"})
++         # request_kwargs forwarded to session.get
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eff1c6141994..3799af6a409b 100644
+index 3799af6a409b..d14cca86242b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7919,6 +7919,8 @@ self: super: with self; {
+@@ -11574,6 +11574,8 @@ self: super: with self; {
  
-   json-stream-rs-tokenizer = callPackage ../development/python-modules/json-stream-rs-tokenizer { };
+   openpaperwork-gtk = callPackage ../applications/office/paperwork/openpaperwork-gtk.nix { };
  
-+  json-timeseries = callPackage ../development/python-modules/json-timeseries { };
++  openplantbook-sdk = callPackage ../development/python-modules/openplantbook-sdk { };
 +
-   json-tricks = callPackage ../development/python-modules/json-tricks { };
+   openpyxl = callPackage ../development/python-modules/openpyxl { };
  
-   json2html = callPackage ../development/python-modules/json2html { };
+   openrazer = callPackage ../development/python-modules/openrazer/pylib.nix { };
