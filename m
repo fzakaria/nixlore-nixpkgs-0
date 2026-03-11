@@ -1,43 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heaptrack: add rustc-demangle optional dependency
-Date: Wed, 11 Mar 2026 23:38:24 +0000
-Message-ID: <499085.patch.1c66a4557612@nixpkgs.nixlore.dev>
-In-Reply-To: <499085@nixpkgs.nixlore.dev>
-References: <499085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.75.0 -> 0.75.2
+Date: Wed, 11 Mar 2026 23:39:30 +0000
+Message-ID: <499064.merged.1773272370@nixpkgs.nixlore.dev>
+In-Reply-To: <499064@nixpkgs.nixlore.dev>
+References: <499064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499085/commits/1c66a45576120c477efc3717269a6a0e6e9ca9f6
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499064
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will add support for demangling of Rust symbols, which is an
-optional dependency and compiled in if found during build time.
-
-The only other optional demangler dependency is d_demangler, which is
-not packaged in nixpkgs.
----
- pkgs/by-name/he/heaptrack/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/he/heaptrack/package.nix b/pkgs/by-name/he/heaptrack/package.nix
-index e1b45533a019..137654b0d993 100644
---- a/pkgs/by-name/he/heaptrack/package.nix
-+++ b/pkgs/by-name/he/heaptrack/package.nix
-@@ -8,6 +8,7 @@
-   boost,
-   libunwind,
-   elfutils,
-+  rustc-demangle,
-   sparsehash,
-   zstd,
-   kdePackages,
-@@ -41,6 +42,7 @@ stdenv.mkDerivation {
-     zlib
-     boost
-     libunwind
-+    rustc-demangle
-     sparsehash
-     zstd
-   ]
+Merged into master as 9ccf9f836388c7f981d5feedaee7a117c8889be5.
