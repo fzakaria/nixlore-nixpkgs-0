@@ -1,15 +1,15 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.92.5_=E2=86=92_1.94.2?=
-Date: Wed, 11 Mar 2026 19:14:49 +0000
-Message-ID: <496579.c4041558270@nixpkgs.nixlore.dev>
-In-Reply-To: <496579@nixpkgs.nixlore.dev>
-References: <496579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 1.26.0 -> 1.26.1
+Date: Wed, 11 Mar 2026 19:20:11 +0000
+Message-ID: <496942.merged.1773256811@nixpkgs.nixlore.dev>
+In-Reply-To: <496942@nixpkgs.nixlore.dev>
+References: <496942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496579#issuecomment-4041558270
-X-GitHub-Login: skyethepinkcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Er, I suppose I meant minor version technically. But Tailscale's minor version changes add a lot of new stuff and chance defaults and things. So I'm not certain it makes sense to add them to stable.
+Merged into master as 1597d449f5b5e34eccb1b9d70e3c7a35ac7cbe7b.
