@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/power-management: only create systemd units when used
-Date: Wed, 11 Mar 2026 20:11:39 +0000
-Message-ID: <498320.closed.1773259899@nixpkgs.nixlore.dev>
-In-Reply-To: <498320@nixpkgs.nixlore.dev>
-References: <498320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.12.9 -> 0.12.10
+Date: Wed, 11 Mar 2026 20:12:04 +0000
+Message-ID: <498334.merged.1773259924@nixpkgs.nixlore.dev>
+In-Reply-To: <498334@nixpkgs.nixlore.dev>
+References: <498334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498320
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498334
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e9571f8579b83c32ce0ff78a11d2043295b83b4f.
