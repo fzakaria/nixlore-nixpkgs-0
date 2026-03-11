@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xencelabs: init at 1.3.4-26
-Date: Wed, 11 Mar 2026 22:04:07 +0000
-Message-ID: <498720.c4042533164@nixpkgs.nixlore.dev>
-In-Reply-To: <498720@nixpkgs.nixlore.dev>
-References: <498720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastermind: init at 1.0.0
+Date: Wed, 11 Mar 2026 22:06:28 +0000
+Message-ID: <499048.c4042545635@nixpkgs.nixlore.dev>
+In-Reply-To: <499048@nixpkgs.nixlore.dev>
+References: <499048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498720#issuecomment-4042533164
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499048#issuecomment-4042545635
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> LGTM, but how about checking whether a versionCheckHook could be added ?
 
-https://discourse.nixos.org/t/is-it-possible-to-install-xence-labs-drivers-on-nixos/68741/5
+I'll check.
