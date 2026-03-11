@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: 4.5.2 -> 4.5.3
-Date: Wed, 11 Mar 2026 14:39:19 +0000
-Message-ID: <498894.patch.03e5ade9b883@nixpkgs.nixlore.dev>
-In-Reply-To: <498894@nixpkgs.nixlore.dev>
-References: <498894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.5 -> 8.12.6
+Date: Wed, 11 Mar 2026 14:40:05 +0000
+Message-ID: <498778.r3930107627@nixpkgs.nixlore.dev>
+In-Reply-To: <498778@nixpkgs.nixlore.dev>
+References: <498778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498894/commits/03e5ade9b883d245521e0919d41774f53c73b205
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498778#pullrequestreview-3930107627
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/R/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 405e14d8ab42..3df0435e5926 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -46,7 +46,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "R";
--  version = "4.5.2";
-+  version = "4.5.3";
- 
-   src =
-     let
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
--      hash = "sha256-DXH/cQbsac18Z+HpXtGjzuNViAkx8ut4xTABSp43nyA=";
-+      hash = "sha256-qlwe1Ck8cnGsUT1lRnA1asDopq1eQr4BQ2XREVC1uPI=";
-     };
- 
-   outputs = [
+Reviewed-by: bdd <bdd@users.noreply.github.com>
