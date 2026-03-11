@@ -1,42 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SSRF Protection Bypass in vLLM
-Date: Wed, 11 Mar 2026 12:21:25 +0000
-Message-ID: <498830@nixpkgs.nixlore.dev>
+Subject: ImageMagick has a write heap-buffer-overflow in PCL encoder via undersized output buffer
+Date: Wed, 11 Mar 2026 12:21:28 +0000
+Message-ID: <498831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498831
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25960](https://nvd.nist.gov/vuln/detail/CVE-2026-25960)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0597)
-- affected package maintainers: cc @happysalada, @CertainLach
+- [CVE-2026-28686](https://nvd.nist.gov/vuln/detail/CVE-2026-28686)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0598)
+- affected package maintainers: cc @faukah, @rhendric, @dotlambda
 
 ## Description
 
-vLLM is an inference and serving engine for large language models (LLMs). The SSRF protection fix for CVE-2026-24779 add in 0.15.1 can be bypassed in the load_from_url_async method due to inconsistent URL parsing behavior between the validation layer and the actual HTTP client. The SSRF fix uses urllib3.util.parse_url() to validate and extract the hostname from user-provided URLs. However, load_from_url_async uses aiohttp for making the actual HTTP requests, and aiohttp internally uses the yarl library for URL parsing. This vulnerability in 0.17.0.
+ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-16 and 6.9.13-41, A heap-buffer-overflow vulnerability exists in the PCL encode due to an undersized output buffer allocation. This vulnerability is fixed in 7.1.2-16 and 6.9.13-41.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:L
+CVSS CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): High (H)
 
 Affected packages
-- `vllm` (0.11.2@nixos-25.11, 0.15.1@nixos-unstable)
+- `imagemagick` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
+- `imagemagickBig` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
+- `imagemagick_light` (7.1.2-13@nixos-25.11, 7.1.2-13@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/vllm-project/vllm/security/advisories/GHSA-v359-jj2v-j536
-https://github.com/vllm-project/vllm/security/advisories/GHSA-qh4c-xf7m-gxfc
+https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-467j-76j7-5885
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/498830
+GitHub: https://github.com/NixOS/nixpkgs/issues/498831
