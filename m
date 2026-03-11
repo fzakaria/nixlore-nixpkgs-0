@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briar-desktop: 0.6.4-beta -> 0.6.5-beta
-Date: Wed, 11 Mar 2026 17:27:46 +0000
-Message-ID: <497317.c4040866081@nixpkgs.nixlore.dev>
-In-Reply-To: <497317@nixpkgs.nixlore.dev>
-References: <497317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwdsphinx: 2.0.3 -> 2.0.4
+Date: Wed, 11 Mar 2026 17:32:56 +0000
+Message-ID: <497312.merged.1773250376@nixpkgs.nixlore.dev>
+In-Reply-To: <497312@nixpkgs.nixlore.dev>
+References: <497312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497317#issuecomment-4040866081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497312
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497317 --package briar-desktop`
-Commit: `6783864eba4fc947883da18f7a2e2e360d9b2bba`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- briar-desktop
+Merged into master as 60208405ce126157da4d1e5b1690190077cc7d99.
