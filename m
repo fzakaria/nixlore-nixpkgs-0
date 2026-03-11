@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] comrak: 0.50.0 -> 0.51.0
-Date: Wed, 11 Mar 2026 01:16:03 +0000
-Message-ID: <498693.patch.a6a9e6aa074c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] keepassxc: 2.7.11 -> 2.7.12
+Date: Wed, 11 Mar 2026 01:16:04 +0000
+Message-ID: <498693.patch.d208f3497789@nixpkgs.nixlore.dev>
 In-Reply-To: <498693@nixpkgs.nixlore.dev>
 References: <498693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/a6a9e6aa074c020d4d32748d6b46f9ad8ec46c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498693/commits/d208f34977895cc31497d5e28661da8b3f9a960b
 X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.12
+Diff:
+https://github.com/keepassxreboot/keepassxc/compare/2.7.11...2.7.12
 ---
- pkgs/by-name/co/comrak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ke/keepassxc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/comrak/package.nix b/pkgs/by-name/co/comrak/package.nix
-index 4b8af5f53997..3d54692518a1 100644
---- a/pkgs/by-name/co/comrak/package.nix
-+++ b/pkgs/by-name/co/comrak/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
+index 54aca4151e4a..8d82df3b9edb 100644
+--- a/pkgs/by-name/ke/keepassxc/package.nix
++++ b/pkgs/by-name/ke/keepassxc/package.nix
+@@ -37,13 +37,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "comrak";
--  version = "0.50.0";
-+  version = "0.51.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "keepassxc";
+-  version = "2.7.11";
++  version = "2.7.12";
  
    src = fetchFromGitHub {
-     owner = "kivikakk";
-     repo = "comrak";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-OWfNg66ZLorN+PW26v2n695f8vfqT76jO6Bl+M/FNdc=";
-+    sha256 = "sha256-Klux0l0onlkpRIeQPHKZZhLhYB5On2R8CivpByGSgEA=";
+     owner = "keepassxreboot";
+     repo = "keepassxc";
+     tag = finalAttrs.version;
+-    hash = "sha256-Hec3RBC/f0GV6ZBniy+BjMAkABlg111mShrQv0aYm6g=";
++    hash = "sha256-eg8jRaSJdRBpEOHQ8E3jXcdwRzsnyq6r4RLyltdpIB8=";
    };
  
--  cargoHash = "sha256-d4krWEvupTniVka4f7OPvWbJx6YoT0tfzxr7SU46jME=";
-+  cargoHash = "sha256-AB4XcGERw9PmYpwMVV1mTjpEJmL4pV7iyZUhn5GWflc=";
- 
-   meta = {
-     description = "CommonMark-compatible GitHub Flavored Markdown parser and formatter";
+   env =
