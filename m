@@ -1,17 +1,15 @@
-From: "mikaeladev" <mikaeladev@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvibrant: 1.1.0 -> 1.2.0-unstable-595.58.03
-Date: Wed, 11 Mar 2026 21:01:07 +0000
-Message-ID: <498407.c4042185255@nixpkgs.nixlore.dev>
-In-Reply-To: <498407@nixpkgs.nixlore.dev>
-References: <498407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.alarmo: 1.10.15 -> 1.10.16
+Date: Wed, 11 Mar 2026 21:01:43 +0000
+Message-ID: <498386.merged.1773262903@nixpkgs.nixlore.dev>
+In-Reply-To: <498386@nixpkgs.nixlore.dev>
+References: <498386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498407#issuecomment-4042185255
-X-GitHub-Login: mikaeladev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498386
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for reviewing! from the logs it looks like a hash mismatch, i'll fix it next chance i get
-
-edit: here's why https://github.com/NixOS/nixpkgs/issues/100498
+Merged into master as 0584d97554794389df7eb87037ebad0c555fb1c7.
