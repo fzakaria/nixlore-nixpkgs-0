@@ -1,42 +1,131 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "FazalAAli" <fazal.ali.contact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mistral-vibe: 2.4.0 -> 2.4.1
-Date: Wed, 11 Mar 2026 00:14:22 +0000
-Message-ID: <498677.patch.ad8af67dd01c@nixpkgs.nixlore.dev>
-In-Reply-To: <498677@nixpkgs.nixlore.dev>
-References: <498677@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] surfshark: Remove un-necessary comments, combine deps, use shebangs, no sed
+Date: Wed, 11 Mar 2026 00:14:23 +0000
+Message-ID: <498676.patch.f6d3bf38dd7a@nixpkgs.nixlore.dev>
+In-Reply-To: <498676@nixpkgs.nixlore.dev>
+References: <498676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498677/commits/ad8af67dd01c12cf22d0f1b65a5bf1f0abe550c8
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676/commits/f6d3bf38dd7ade348d90924e7dbf8be780ad53fc
+X-GitHub-Login: FazalAAli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mistralai/mistral-vibe/compare/v2.4.0...v2.4.1
-
-Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.4.1/CHANGELOG.md
 ---
- pkgs/by-name/mi/mistral-vibe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/services/networking/surfshark.nix | 11 +-----
+ pkgs/by-name/su/surfshark/package.nix         | 39 ++++++++-----------
+ 2 files changed, 18 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
-index 82d106e5cb0e..8a3b179de1f1 100644
---- a/pkgs/by-name/mi/mistral-vibe/package.nix
-+++ b/pkgs/by-name/mi/mistral-vibe/package.nix
-@@ -12,14 +12,14 @@
+diff --git a/nixos/modules/services/networking/surfshark.nix b/nixos/modules/services/networking/surfshark.nix
+index f201da7be2be..4bf0db8c0b0f 100644
+--- a/nixos/modules/services/networking/surfshark.nix
++++ b/nixos/modules/services/networking/surfshark.nix
+@@ -16,11 +16,10 @@ in
+   config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ cfg.package ];
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mistral-vibe";
--  version = "2.4.0";
-+  version = "2.4.1";
-   pyproject = true;
+-    # Install the systemd units shipped inside the package
+     systemd.packages = [ cfg.package ];
  
-   src = fetchFromGitHub {
-     owner = "mistralai";
-     repo = "mistral-vibe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e5F4NZUQCgEYonQqC62+kWkHRWCJmMv+F2WOu9BRIFk=";
-+    hash = "sha256-iAW+ndHgODTrDOuF5DByiVvk+sHDRj7QTm1gOTSqc2I=";
+-    # surfsharkd2 — system daemon (manages VPN tunnels via openvpn/wireguard)
+     systemd.services.surfsharkd2 = {
++      serviceConfig.Description = "surfsharkd — per-user daemon (IPC bridge between GUI and system daemon)";
+       wantedBy = [ "multi-user.target" ];
+       path = with pkgs; [
+         coreutils
+@@ -30,14 +29,6 @@ in
+       ];
+     };
+ 
+-    # surfsharkd — per-user daemon (IPC bridge between GUI and system daemon)
+-    systemd.user.services.surfsharkd = {
+-      wantedBy = [ "default.target" ];
+-      environment = {
+-        # Required by the GJS daemon to import the NetworkManager typelib
+-        GI_TYPELIB_PATH = "${pkgs.networkmanager}/lib/girepository-1.0";
+-      };
+-    };
    };
  
-   build-system = with python3Packages; [
+   meta.maintainers = with lib.maintainers; [ FazalAAli ];
+diff --git a/pkgs/by-name/su/surfshark/package.nix b/pkgs/by-name/su/surfshark/package.nix
+index 710b8c98bf2e..101eae50e5e0 100644
+--- a/pkgs/by-name/su/surfshark/package.nix
++++ b/pkgs/by-name/su/surfshark/package.nix
+@@ -37,16 +37,6 @@
+   libxtst,
+ }:
+ let
+-  xorgDeps = [
+-    libx11
+-    libxcb
+-    libxcomposite
+-    libxdamage
+-    libxext
+-    libxfixes
+-    libxrandr
+-    libxtst
+-  ];
+ 
+   deps = [
+     glib
+@@ -65,8 +55,15 @@ let
+     libnotify
+     mesa
+     vulkan-loader
+-  ]
+-  ++ xorgDeps;
++    libx11
++    libxcb
++    libxcomposite
++    libxdamage
++    libxext
++    libxfixes
++    libxrandr
++    libxtst
++  ];
+ 
+   libPath = lib.makeLibraryPath (deps ++ [ (lib.getLib systemd) ]);
+   binPath = lib.makeBinPath [
+@@ -88,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     autoPatchelfHook
+     dpkg
++    gjs
+     makeBinaryWrapper
+   ];
+ 
+@@ -97,7 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontConfigure = true;
+   dontBuild = true;
+-  dontStrip = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -120,17 +117,15 @@ stdenv.mkDerivation (finalAttrs: {
+     substitute usr/lib/systemd/user/surfsharkd.service $out/lib/systemd/user/surfsharkd.service \
+       --replace-fail "/opt/Surfshark" "$out/share/surfshark"
+ 
+-    # Patch GJS shebang and make daemon scripts executable
+-    for js in surfsharkd.js surfsharkd2.js; do
+-      daemon="$out/share/surfshark/resources/dist/resources/$js"
+-      substituteInPlace "$daemon" \
+-        --replace-fail "#!/usr/bin/gjs" "#!${gjs}/bin/gjs"
+-      chmod +x "$daemon"
+-    done
++    # Make daemon scripts executable
++    chmod +x $out/share/surfshark/resources/dist/resources/surfsharkd*.js
++
++    # Patch shebangs
++    patchShebangs $out/share/surfshark/resources/dist/resources
+ 
+     # Fix .desktop Exec path
+-    sed -i "s|Exec=/opt/Surfshark/surfshark|Exec=$out/bin/surfshark|" \
+-      $out/share/applications/surfshark.desktop
++    substituteInPlace $out/share/applications/surfshark.desktop \
++      --replace-fail "Exec=/opt/Surfshark/surfshark" "Exec=$out/bin/surfshark"
+ 
+     # Vulkan loader symlink (so bundled ANGLE finds libvulkan)
+     ln -sf ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 \
