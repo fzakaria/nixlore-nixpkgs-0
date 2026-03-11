@@ -1,43 +1,40 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] lix-diff: 1.2.0 -> 1.4.1
-Date: Wed, 11 Mar 2026 10:07:51 +0000
-Message-ID: <498793.patch.3956b937558a@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.types-aiobotocore-*: disable module wil be obsolete soon
+Date: Wed, 11 Mar 2026 10:07:52 +0000
+Message-ID: <498793.patch.e2f940aedc36@nixpkgs.nixlore.dev>
 In-Reply-To: <498793@nixpkgs.nixlore.dev>
 References: <498793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/3956b937558a03b8bf5f397096e580aac2993e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/e2f940aedc367dd7d5aba2b9136fcd6c06dc34dc
 X-GitHub-Login: ProHaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tgirlcloud/lix-diff/compare/v1.2.0...v1.4.1
 ---
- pkgs/by-name/li/lix-diff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/types-aiobotocore/update.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lix-diff/package.nix b/pkgs/by-name/li/lix-diff/package.nix
-index 8653b5ef8264..215b952f39ac 100644
---- a/pkgs/by-name/li/lix-diff/package.nix
-+++ b/pkgs/by-name/li/lix-diff/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lix-diff";
--  version = "1.2.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "tgirlcloud";
-     repo = "lix-diff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ehASke8ZpvHkQI9bCV3/9i1QG67hjSIMoIMQDlbODxU=";
-+    hash = "sha256-aLmCS+Q6B/DU6DZ0U/FfCOovwZTSTAG5vrCGHZ1Xsrk=";
-   };
- 
--  cargoHash = "sha256-ghwCwIg0PDfUfiHnwiUy8kNjPEgVWk92zA5ZnlD8BO8=";
-+  cargoHash = "sha256-g50St9tX2IYaPmnjSE8AeSKqUF5Ou87Y5F0zVBK3Xxo=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+diff --git a/pkgs/development/python-modules/types-aiobotocore/update.sh b/pkgs/development/python-modules/types-aiobotocore/update.sh
+index dd4ba1988e91..92926329d1d6 100755
+--- a/pkgs/development/python-modules/types-aiobotocore/update.sh
++++ b/pkgs/development/python-modules/types-aiobotocore/update.sh
+@@ -133,7 +133,7 @@ packages=(
+   types-aiobotocore-entityresolution
+   types-aiobotocore-es
+   types-aiobotocore-events
+-  types-aiobotocore-evidently
++  # types-aiobotocore-evidently
+   types-aiobotocore-finspace
+   types-aiobotocore-finspace-data
+   types-aiobotocore-firehose
+@@ -165,7 +165,7 @@ packages=(
+   types-aiobotocore-iot
+   types-aiobotocore-iot-data
+   types-aiobotocore-iot-jobs-data
+-  types-aiobotocore-iotanalytics
++  # types-aiobotocore-iotanalytics
+   types-aiobotocore-iotdeviceadvisor
+   types-aiobotocore-iotevents
+   types-aiobotocore-iotevents-data
