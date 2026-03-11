@@ -1,27 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: copy signatures into container
-Date: Sun, 08 Feb 2026 21:11:35 +0000
-Message-ID: <427694.rc2779861371@nixpkgs.nixlore.dev>
-In-Reply-To: <427694.patch.54ad89498af7@nixpkgs.nixlore.dev>
-References: <427694@nixpkgs.nixlore.dev> <427694.patch.54ad89498af7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/p2pool: init module
+Date: Wed, 11 Mar 2026 15:12:42 +0000
+Message-ID: <427723.rc2919054771@nixpkgs.nixlore.dev>
+In-Reply-To: <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
+References: <427723@nixpkgs.nixlore.dev> <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427694#discussion_r2779861371
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2919054771
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-> @@ -598,5 +645,30 @@ in
+> diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
+> @@ -0,0 +1,280 @@
 > [...]
-> +            docker.fail("docker run --rm layered-image-without-sigs:latest ${pkgs.nix}/bin/nix store verify --all --sigs-needed 1")
-> +            docker.succeed("docker image rm layered-image-without-sigs:latest")
-> +
-> +            dockerBuild.fail("nix-build --option sandbox true -A layeredImageWithSigs -o layeredImageWithSigs ${pkgs.path}/nixos/tests/docker-tools-build.nix")
-> +            dockerBuild.succeed("nix-build -A layeredImageWithSigs -o layeredImageWithSigs ${pkgs.path}/nixos/tests/docker-tools-build.nix")
-> +            dockerBuild.succeed("./layeredImageWithSigs | docker load")
-> +            dockerBuild.fail("docker run --rm layered-image-with-sigs:latest ${pkgs.nix}/bin/nix store verify --all --sigs-needed 1")
-> +            dockerBuild.succeed("docker image rm layered-image-with-sigs:latest")
+> +          --host ${cfg.host} \
+> +      ''
+> +      + "--loglevel ${toString cfg.logLevel}"
+> +      + "${lib.optionalString (cfg.sidechain == "mini") " \\\n --mini"}"
+> +      + "${lib.optionalString (cfg.sidechain == "nano") " \\\n --nano"}"
+> +      + "${lib.optionalString cfg.socks5.enable " \\\n--socks5 ${cfg.socks5.ip}:${toString cfg.socks5.port}"}"
+> +      + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
+> +      + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
 
-I don't see a successful `docker run`. Is that intentional?
+```suggestion
+      + lib.optionalString (cfg.extraArgs != [ ]) (" \\\n" + lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
+```
+Currently this doesn't add a space between the wallet address and whatever is in extraArgs!
