@@ -1,17 +1,48 @@
-From: "stupidcomputer" <stupidcomputer@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: antigravity: orphaned processes persist after application exit
-Date: Wed, 11 Mar 2026 01:47:14 +0000
-Message-ID: <498598.c4035608889@nixpkgs.nixlore.dev>
-In-Reply-To: <498598@nixpkgs.nixlore.dev>
-References: <498598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: 12.3.0 -> 13.2.1
+Date: Wed, 11 Mar 2026 01:51:05 +0000
+Message-ID: <498697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498598#issuecomment-4035608889
-X-GitHub-Login: stupidcomputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498697
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like this is an issue in upstream. See [here](https://old.reddit.com/r/google_antigravity/comments/1pko2zo/apparently_antigravity_doesnt_close_on_linux_it/) and [here](https://old.reddit.com/r/google_antigravity/comments/1qctiw9/antigravity_freezes_my_highend_desktop_on_linux/).
+Major bump from 12.3.0 to 13.2.1
 
-Maintainers, (@xiaoxiangmoe @Zaczero) could we write a little wrapper that kills all processes on exit somehow? Would that be within our purview?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/498697
+base-commit: b5cc7da1e300aea1d30a36e931654d44e02f2582
