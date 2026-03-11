@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avml: 0.15.0 -> 0.17.0
-Date: Wed, 11 Mar 2026 14:34:04 +0000
-Message-ID: <498892.patch.cc3dc6be390e@nixpkgs.nixlore.dev>
-In-Reply-To: <498892@nixpkgs.nixlore.dev>
-References: <498892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: 0.14.17 -> 0.14.18
+Date: Wed, 11 Mar 2026 14:36:48 +0000
+Message-ID: <498810.c4039676257@nixpkgs.nixlore.dev>
+In-Reply-To: <498810@nixpkgs.nixlore.dev>
+References: <498810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498892/commits/cc3dc6be390e66e0b4001fea6adb3c8f55509f86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498810#issuecomment-4039676257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/avml/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@hakan-demirli wants to merge this PR.
 
-diff --git a/pkgs/by-name/av/avml/package.nix b/pkgs/by-name/av/avml/package.nix
-index 06b496066b28..35bbf219cdb2 100644
---- a/pkgs/by-name/av/avml/package.nix
-+++ b/pkgs/by-name/av/avml/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "avml";
--  version = "0.15.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "avml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QN9GLrs0wjlEdkNnN7Q4Uqu1yJlxD7Dx0SnHJnfV/so=";
-+    hash = "sha256-G+0Q4V+7K6GuMc7c1s7DYSrV9l+deu0+KYAWZYdxNU0=";
-   };
- 
--  cargoHash = "sha256-u9oYchTvSvlth/Kn6SYuuP2VDVWQDNqueUsKumPooFU=";
-+  cargoHash = "sha256-a6mCdhi2pBc+YE3iJnjjog37lZh/a2TQRihZc0X0M8g=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: hakan-demirli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hakan-demirli is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
