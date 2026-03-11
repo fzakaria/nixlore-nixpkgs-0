@@ -1,28 +1,19 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Wed, 11 Mar 2026 05:18:32 +0000
-Message-ID: <494583.c4036514937@nixpkgs.nixlore.dev>
-In-Reply-To: <494583@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_amnezia-vpn_4.8.11.4_=E2=86=92_4.8.12.9?=
+Date: Wed, 11 Mar 2026 06:32:27 +0000
+Message-ID: <495029.c4036847518@nixpkgs.nixlore.dev>
+In-Reply-To: <495029@nixpkgs.nixlore.dev>
+References: <495029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-4036514937
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495029#issuecomment-4036847518
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, it looks like your builder is taking a very long time to build it.
+> I'm not sure if it's ok to report it here, but xray doesn't work. Downgrading nixpkgs to `6c9cb4ea29d06c706aac0a5ff98d490d27d3bbf7` commit (amnezia-vpn 4.8.11.4) resolved the issue for me.
 
-Teeny tiny 2c 4g machine, and thanks to prioritisation it's been rebuilding Lix like six times or so.
-Apologies for that ^^"
+I can't reproduce the issue with fresh server xray setup. Try to reinstall xray on your server.
 
-
-> Yeah, looking at the CMake code, it looks like disabling UADK might be the easiest option here, but I don't know what kind of problems can arise.
-
-The builds went through just fine though, so I'll push (incl. a rebase) in a second.
-To be honest I was expecting some sort of failure, which is why I didn't push right away.
-
-> Ideally, there would be a way to provide a preexisting path for the UADK source, but it doesn't look like there is one...
-
-That's one of the confusing bits here, the *ceph/ceph* repo has a bazillion submodules, but that one isn't for whatever reason it seems (didn't check tho), and it's also not part of the tarball from which all of this is built which raises some questions to which I have no satisfying answer :/
+https://github.com/user-attachments/assets/bd214dfb-348e-4733-918d-16d83295e451
