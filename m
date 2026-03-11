@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/networking.ipvlan
-Date: Wed, 11 Mar 2026 12:14:35 +0000
-Message-ID: <482315.closed.1773231275@nixpkgs.nixlore.dev>
-In-Reply-To: <482315@nixpkgs.nixlore.dev>
-References: <482315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soft-serve: 0.11.2 -> 0.11.3
+Date: Wed, 11 Mar 2026 23:19:57 +0000
+Message-ID: <482518.c4042848266@nixpkgs.nixlore.dev>
+In-Reply-To: <482518@nixpkgs.nixlore.dev>
+References: <482518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482315
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482518#issuecomment-4042848266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.11`:
+- #499081
