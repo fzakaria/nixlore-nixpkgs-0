@@ -1,45 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soft-serve: 0.11.3 -> 0.11.5
-Date: Wed, 11 Mar 2026 23:30:12 +0000
-Message-ID: <499083.patch.407b56041009@nixpkgs.nixlore.dev>
-In-Reply-To: <499083@nixpkgs.nixlore.dev>
-References: <499083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.75.0 -> 0.75.2
+Date: Wed, 11 Mar 2026 23:33:06 +0000
+Message-ID: <499064.c4042895252@nixpkgs.nixlore.dev>
+In-Reply-To: <499064@nixpkgs.nixlore.dev>
+References: <499064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499083/commits/407b56041009c99394a55ae1d67405bc9866d077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499064#issuecomment-4042895252
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb56004ed7bb47113919e64fbe2dbf8d9fa0f259)
----
- pkgs/by-name/so/soft-serve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ShadowApex wants to merge this PR.
 
-diff --git a/pkgs/by-name/so/soft-serve/package.nix b/pkgs/by-name/so/soft-serve/package.nix
-index dc793d78db38..f3d7181f546f 100644
---- a/pkgs/by-name/so/soft-serve/package.nix
-+++ b/pkgs/by-name/so/soft-serve/package.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "0.11.3";
-+  version = "0.11.5";
- in
- buildGoModule {
-   pname = "soft-serve";
-@@ -19,10 +19,10 @@ buildGoModule {
-     owner = "charmbracelet";
-     repo = "soft-serve";
-     rev = "v${version}";
--    hash = "sha256-WugaUfu4X3eEMNKEjIo/um91iI5WeaZmkG/eJ1TPogA=";
-+    hash = "sha256-6ZPb8qL6E2lJp5uNRWNTcTWcVecGfsoXxshfvTP1UBk=";
-   };
- 
--  vendorHash = "sha256-qyOBwDSP+roKqi5Khn0ApmtVIgRc/0wB6FVmjzqaZOY=";
-+  vendorHash = "sha256-BiusDvmXyS0HYx1mTLF1iECmIKPVlkI6B76NVnANEy4=";
- 
-   doCheck = false;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: ShadowApex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ShadowApex is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
