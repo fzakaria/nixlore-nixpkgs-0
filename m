@@ -1,15 +1,17 @@
-From: "ziqolu-cmd" <ziqolu-cmd@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Wed, 11 Mar 2026 08:15:42 +0000
-Message-ID: <480196.c4037328708@nixpkgs.nixlore.dev>
-In-Reply-To: <480196@nixpkgs.nixlore.dev>
-References: <480196@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: thc-secure-delete
+Date: Wed, 11 Mar 2026 10:29:02 +0000
+Message-ID: <480247.c4038153988@nixpkgs.nixlore.dev>
+In-Reply-To: <480247@nixpkgs.nixlore.dev>
+References: <480247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#issuecomment-4037328708
-X-GitHub-Login: ziqolu-cmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480247#issuecomment-4038153988
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no
+Can confirm - problem still exists. 
+
+Hydra can still reproduce the failure: https://hydra.nixos.org/build/322505503
