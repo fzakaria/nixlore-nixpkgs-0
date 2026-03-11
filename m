@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copybara: 20260302 -> 20260309
-Date: Wed, 11 Mar 2026 13:00:22 +0000
-Message-ID: <498867.patch.07b5c021fe02@nixpkgs.nixlore.dev>
-In-Reply-To: <498867@nixpkgs.nixlore.dev>
-References: <498867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.libplasma: Install generated headers
+Date: Wed, 11 Mar 2026 13:01:04 +0000
+Message-ID: <498862.rc2918223459@nixpkgs.nixlore.dev>
+In-Reply-To: <498862.rc2918192895@nixpkgs.nixlore.dev>
+References: <498862@nixpkgs.nixlore.dev> <498862.rc2918192895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498867/commits/07b5c021fe02a026267cf7502dad42966a2a3be5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498862#discussion_r2918223459
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copybara/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/kde/plasma/libplasma/install-wayland-headers.patch b/pkgs/kde/plasma/libplasma/install-wayland-headers.patch
+> @@ -0,0 +1,12 @@
+> +src/plasmaquick/CMakeLists.txt --- CMake
+> +156    )
+> +157    
+> +158    set(plasmaquick_LIB_INCLUDES
+> +159        ${CMAKE_CURRENT_BINARY_DIR}/plasmaquick_export.h
+> +   160     ${CMAKE_CURRENT_BINARY_DIR}/qwayland-plasma-shell.h
 
-diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-index fed1d383db58..8326b86bad45 100644
---- a/pkgs/by-name/co/copybara/package.nix
-+++ b/pkgs/by-name/co/copybara/package.nix
-@@ -13,11 +13,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "copybara";
--  version = "20260302";
-+  version = "20260309";
- 
-   src = fetchurl {
-     url = "https://github.com/google/copybara/releases/download/v${finalAttrs.version}/copybara_deploy.jar";
--    hash = "sha256-hThILMYr9XoTMOvTBEySLivEc0iPTD0Vhmpi8hwl5zY=";
-+    hash = "sha256-rqOIHssDndLdjyCjEjInBIBeYZm0Uvkne/qVRTHhJBg=";
-   };
- 
-   nativeBuildInputs = [
+No :see_no_evil: I already fixed it.
