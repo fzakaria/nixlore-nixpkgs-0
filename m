@@ -1,15 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
-Date: Wed, 11 Mar 2026 14:28:40 +0000
-Message-ID: <498877.c4039615407@nixpkgs.nixlore.dev>
-In-Reply-To: <498877@nixpkgs.nixlore.dev>
-References: <498877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: 0.14.17 -> 0.14.18
+Date: Wed, 11 Mar 2026 14:28:41 +0000
+Message-ID: <498810.r3930022771@nixpkgs.nixlore.dev>
+In-Reply-To: <498810@nixpkgs.nixlore.dev>
+References: <498810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498877#issuecomment-4039615407
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498810#pullrequestreview-3930022771
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@v3rm1n0 it's only -desktop and only contains CI fixes. So probably easiest to skip that.
+Approved.
+
+LGTM
+
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
