@@ -1,55 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] proton-pass-cli: 1.5.2 -> 1.6.1
+Subject: [PATCH 1/1] rime-wanxiang: 15.0.0 -> 15.2.0
 Date: Wed, 11 Mar 2026 10:08:16 +0000
-Message-ID: <498793.patch.bfbee21fd3a8@nixpkgs.nixlore.dev>
-In-Reply-To: <498793@nixpkgs.nixlore.dev>
-References: <498793@nixpkgs.nixlore.dev>
+Message-ID: <498794.patch.e97273f389d2@nixpkgs.nixlore.dev>
+In-Reply-To: <498794@nixpkgs.nixlore.dev>
+References: <498794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498793/commits/bfbee21fd3a8261f244d4bbee4c0f32dfd8e0a74
-X-GitHub-Login: ProHaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498794/commits/e97273f389d2f0ae17fa42a6af9e424e972b0a32
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/proton-pass-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ri/rime-wanxiang/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-index 4e7459037e56..da098da08e9f 100644
---- a/pkgs/by-name/pr/proton-pass-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
+index 45f64c0bc01c..b3cb9f42b4de 100644
+--- a/pkgs/by-name/ri/rime-wanxiang/package.nix
++++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proton-pass-cli";
--  version = "1.5.2";
-+  version = "1.6.1";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "rime-wanxiang";
+-  version = "15.0.0";
++  version = "15.2.0";
  
-   src = finalAttrs.passthru.sources.${stdenv.hostPlatform.system};
+   src = fetchFromGitHub {
+     owner = "amzxyz";
+     repo = "rime_wanxiang";
+     tag = "v" + finalAttrs.version;
+-    hash = "sha256-6IeUpcyi4DsKRJLFjJH0zGHz2ZWqA7qMz4brIJPU8q0=";
++    hash = "sha256-jX3QJO5gi5zk8ZbRTT2GGnevPDXzqs/H0MoxKiFOuJY=";
+   };
  
-@@ -47,19 +47,19 @@ stdenv.mkDerivation (finalAttrs: {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-aarch64";
--        hash = "sha256-8k6stQFVUC8vmytYV/zUJRsJxVRnm2eFeql7HTfCsuc=";
-+        hash = "sha256-xEqD5ET6bi1mr9RscWJ4V2uBRNrjzd08fBet9OCm28I=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-aarch64";
--        hash = "sha256-rIji6/FaR5nFCECMDPgd2RgDE/5FtnlBVn69MMT7rbI=";
-+        hash = "sha256-vmily9b6ukkdRDbnKHRyssn3bvRFhdzxDyYPqIMESs8=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-x86_64";
--        hash = "sha256-z7LAfw/J2P7NSyUIr0uw8g7pylSkF0EjUX1MFzuJmIk=";
-+        hash = "sha256-zKBrZYLJpYKF5x2I3pNMtETWtVH9Mqy77or7aBG3sAg=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-x86_64";
--        hash = "sha256-tuAqx5zuJ3dnAj3aIbbOonbVb9sL+F2W6vAi/2In3rw=";
-+        hash = "sha256-u/S6AVt9N9GUzYSBZJAxqzxNXFTLNttffqLAW3yNKL8=";
-       };
-     };
-     updateScript = writeShellScript "update-proton-pass-cli" ''
+   installPhase = ''
