@@ -1,28 +1,66 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-server: fix service argument escaping
-Date: Wed, 11 Mar 2026 22:14:34 +0000
-Message-ID: <498278.rc2921277217@nixpkgs.nixlore.dev>
-In-Reply-To: <498278.rc2915760413@nixpkgs.nixlore.dev>
-References: <498278@nixpkgs.nixlore.dev> <498278.rc2915760413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.165 -> 0.0.168
+Date: Wed, 11 Mar 2026 22:40:35 +0000
+Message-ID: <498545.c4042694813@nixpkgs.nixlore.dev>
+In-Reply-To: <498545@nixpkgs.nixlore.dev>
+References: <498545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498278#discussion_r2921277217
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498545#issuecomment-4042694813
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/calibre-server.nix b/nixos/modules/services/misc/calibre-server.nix
-> @@ -150,7 +148,9 @@ in
-> [...]
->          Restart = "always";
-> -        ExecStart = "${cfg.package}/bin/calibre-server ${lib.concatStringsSep " " cfg.libraries} ${execFlags}";
-> +        ExecStart = utils.escapeSystemdExecArgs (
-> +          [ "${cfg.package}/bin/calibre-server" ] ++ execFlags ++ [ "--" ] ++ cfg.libraries
-> +        );
->        };
->  
->      };
+## `nixpkgs-review` result
 
-- I needed to ass `utils.escapeSystemdExecArgs` a list of strings instead or a pre-concatenated strings.
-- I took the opportunity to add "--" between the flags and the libraries (moving the flags first) in case any of the library paths started with "-" (which _shouldn't_ be possible, but I like being safe when it comes to paths).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498545`
+Commit: `26f2a48f0d15c12214204e1990d17ae011bc9543`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
