@@ -1,32 +1,45 @@
-From: "Haschwalth00B" <Haschwalth00B@users.noreply.github.com>
+From: "haschwalth00B" <srivatsapoojary@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vegur: use installFonts hook
-Date: Wed, 11 Mar 2026 16:52:27 +0000
-Message-ID: <498949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vegur: use installFonts hook
+Date: Wed, 11 Mar 2026 16:52:28 +0000
+Message-ID: <498949.patch.8b19ddb3e5fe@nixpkgs.nixlore.dev>
+In-Reply-To: <498949@nixpkgs.nixlore.dev>
+References: <498949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498949/commits/8b19ddb3e5feba71c4e7224bde11b97436a742fe
 X-GitHub-Login: Haschwalth00B
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrates `vegur` to use the `installFonts` setup hook instead of a manual `installPhase`.
-
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Tested basic functionality — built with `nix-build -A vegur`, confirmed fonts present in `result/share/fonts/opentype/`.
-  - [ ] Ran `nixpkgs-review` on this PR.
-- Nixpkgs Release Notes
-  - N/A
-- NixOS Release Notes
-  - N/A
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/498949
-base-commit: e15402952b61d4b1bdb6e604b2698e3e697e8840
+ pkgs/by-name/ve/vegur/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vegur/package.nix b/pkgs/by-name/ve/vegur/package.nix
+index caddd6e69efc..92a05470e7cb 100644
+--- a/pkgs/by-name/ve/vegur/package.nix
++++ b/pkgs/by-name/ve/vegur/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -16,13 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     stripRoot = false;
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://dotcolon.net/fonts/vegur/";
