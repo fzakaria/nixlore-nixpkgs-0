@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awakened-poe-trade: 3.27.106 -> 3.28.102
+Subject: Re: [PATCH 0/1] envoy-bin: 1.36.4 -> 1.36.5
 Date: Wed, 11 Mar 2026 15:32:34 +0000
-Message-ID: <498903.merged.1773243154@nixpkgs.nixlore.dev>
-In-Reply-To: <498903@nixpkgs.nixlore.dev>
-References: <498903@nixpkgs.nixlore.dev>
+Message-ID: <498909.c4040068487@nixpkgs.nixlore.dev>
+In-Reply-To: <498909@nixpkgs.nixlore.dev>
+References: <498909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498909#issuecomment-4040068487
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5062102c31e146a6281763cd7ee207aea432014.
+> these commits can optionally be marked with a `Not-cherry-picked-because: <reason>` footer.
