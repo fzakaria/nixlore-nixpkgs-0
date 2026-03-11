@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walker: 2.15.1 -> 2.15.2
-Date: Wed, 11 Mar 2026 21:32:34 +0000
-Message-ID: <498951.r3932651229@nixpkgs.nixlore.dev>
-In-Reply-To: <498951@nixpkgs.nixlore.dev>
-References: <498951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-03-10
+Date: Wed, 11 Mar 2026 21:32:44 +0000
+Message-ID: <498947.rc2921108214@nixpkgs.nixlore.dev>
+In-Reply-To: <498947.rc2921095757@nixpkgs.nixlore.dev>
+References: <498947@nixpkgs.nixlore.dev> <498947.rc2921095757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498951#pullrequestreview-3932651229
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498947#discussion_r2921108214
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ya/yazi/plugins/rsync/default.nix b/pkgs/by-name/ya/yazi/plugins/rsync/default.nix
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+ha forgot I added myself there ^^'' I rarely use it so feel free to self-merge as far as I am concerned.
