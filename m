@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf: fix crash when multiple candidates missing
-Date: Thu, 12 Mar 2026 21:19:08 +0000
-Message-ID: <499374.r3939827725@nixpkgs.nixlore.dev>
-In-Reply-To: <499374@nixpkgs.nixlore.dev>
-References: <499374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyais: 2.15.0 -> 2.20.0
+Date: Thu, 12 Mar 2026 21:19:19 +0000
+Message-ID: <499186.merged.1773350359@nixpkgs.nixlore.dev>
+In-Reply-To: <499186@nixpkgs.nixlore.dev>
+References: <499186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499374#pullrequestreview-3939827725
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499186
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 34829 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as e105ab7a29afdf6a137b2e52993f884d84abbb9b.
