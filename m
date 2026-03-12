@@ -1,23 +1,28 @@
-From: "Toboi" <Toboi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: Respect $CLANGD_FLAGS in wrapper
-Date: Thu, 12 Mar 2026 10:57:56 +0000
-Message-ID: <498874.rc2923818509@nixpkgs.nixlore.dev>
-In-Reply-To: <498874.rc2923414531@nixpkgs.nixlore.dev>
-References: <498874@nixpkgs.nixlore.dev> <498874.rc2923414531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1772531288-g7d96a6 -> 0.0.1773230699-gca2c06
+Date: Thu, 12 Mar 2026 11:09:35 +0000
+Message-ID: <498863.c4045876037@nixpkgs.nixlore.dev>
+In-Reply-To: <498863@nixpkgs.nixlore.dev>
+References: <498863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498874#discussion_r2923818509
-X-GitHub-Login: Toboi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498863#issuecomment-4045876037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-> @@ -40,7 +40,7 @@ buildcpluspath() {
->  # don't want to infect user-specified toolchain and headers with our stuff.
->  extendcpath=true
->  
-> -for arg in "$@"; do
-> +for arg in "$@" "${CLANGD_FLAGS:=}"; do
+@keegancsmith wants to merge this PR.
 
-That already was the intention, but obviously I missed some shell scripting intricacies. I think it is fixed now (and I tested the loop manually in the shell), but please have another look.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
