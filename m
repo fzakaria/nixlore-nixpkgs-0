@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gat: 0.26.2 -> 0.27.0
-Date: Thu, 12 Mar 2026 20:53:24 +0000
-Message-ID: <499222.r3939681818@nixpkgs.nixlore.dev>
-In-Reply-To: <499222@nixpkgs.nixlore.dev>
-References: <499222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redshift-connector: 2.1.11 -> 2.1.12
+Date: Thu, 12 Mar 2026 20:53:47 +0000
+Message-ID: <499307.merged.1773348827@nixpkgs.nixlore.dev>
+In-Reply-To: <499307@nixpkgs.nixlore.dev>
+References: <499307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499222#pullrequestreview-3939681818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499307
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 70629634c667e6b3f590adcf32e507a6c19a3198.
