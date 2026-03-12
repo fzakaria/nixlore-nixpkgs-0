@@ -1,37 +1,17 @@
-From: "crertel" <chris@kedagital.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.4.5.2 -> 0.4.6.1
-Date: Thu, 12 Mar 2026 04:49:53 +0000
-Message-ID: <499148.patch.99adf8defb94@nixpkgs.nixlore.dev>
-In-Reply-To: <499148@nixpkgs.nixlore.dev>
-References: <499148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spandsp: fix url and patch UB on ppc64be
+Date: Thu, 12 Mar 2026 04:52:50 +0000
+Message-ID: <499147.r3933916036@nixpkgs.nixlore.dev>
+In-Reply-To: <499147@nixpkgs.nixlore.dev>
+References: <499147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499148/commits/99adf8defb94e049bde259345147d4999333eda1
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499147#pullrequestreview-3933916036
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 9cfc220a69e2..f60b84bb508d 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -9,10 +9,10 @@ let
- 
-   version_aarch64-linux = "0.4.5-2";
-   hash_aarch64-linux = "sha256-BeF9FNMde9RW2icdq07zkWQafge7ViWKvR+xupRIdjE=";
--  version_aarch64-darwin = "0.4.5-2";
--  hash_aarch64-darwin = "sha256-mSszzDsoXv2D9Ky3K/P2Nn/mixq3HzGMonS1I4mz5+s=";
--  version_x86_64-linux = "0.4.5-2";
--  hash_x86_64-linux = "sha256-G+swwY9ff0Mqbdu8ZRbgm5KHrPhnOAaOYvH3dEVZ1+A=";
-+  version_aarch64-darwin = "0.4.6-1";
-+  hash_aarch64-darwin = "sha256-CpeBUXpBAOJPEZAb3neY5pWRSGNcy4Usgsm6qyI5PVA=";
-+  version_x86_64-linux = "0.4.6-1";
-+  hash_x86_64-linux = "sha256-FHZ64zmnqHrQyX4ift/lVUzW+HiCVkXpWVa4hkssX/k=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+The PR's base branch is set to `master`, but this PR causes 5312 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
