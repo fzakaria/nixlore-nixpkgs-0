@@ -1,40 +1,38 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] apidog: modernize
-Date: Thu, 12 Mar 2026 13:20:26 +0000
-Message-ID: <499258.patch.2ca045758a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] fcitx5-black-simplicity: modernize
+Date: Thu, 12 Mar 2026 13:20:27 +0000
+Message-ID: <499258.patch.16432a62a6e6@nixpkgs.nixlore.dev>
 In-Reply-To: <499258@nixpkgs.nixlore.dev>
 References: <499258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258/commits/2ca045758a8ad8bcc751bf4d9d2848af7b94d14b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258/commits/16432a62a6e65fdb539e41202ea7140096498816
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apidog/package.nix | 8 ++++----
+ pkgs/by-name/fc/fcitx5-black-simplicity/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
-index 5c172f33eead..0e210026bcec 100644
---- a/pkgs/by-name/ap/apidog/package.nix
-+++ b/pkgs/by-name/ap/apidog/package.nix
-@@ -56,13 +56,13 @@ appimageTools.wrapType2 {
+diff --git a/pkgs/by-name/fc/fcitx5-black-simplicity/package.nix b/pkgs/by-name/fc/fcitx5-black-simplicity/package.nix
+index 7aaf641ee0dc..e5a3b42a9e60 100644
+--- a/pkgs/by-name/fc/fcitx5-black-simplicity/package.nix
++++ b/pkgs/by-name/fc/fcitx5-black-simplicity/package.nix
+@@ -29,11 +29,11 @@ stdenvNoCC.mkDerivation {
  
-   desktopItems = [ desktopItem ];
+   passthru.updateScript = unstableGitUpdater { };
  
 -  meta = with lib; {
 +  meta = {
-     description = "All-in-one API design, test, mock and documentation platform";
-     homepage = "https://apidog.com";
+     description = "Monochrome skin that gives a simpler look to fcitx5";
+     homepage = "https://github.com/fuzakebito/fcitx5-Black-Simplicity";
 -    license = licenses.unfree;
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [ alexandrutocar ];
+-    platforms = platforms.all;
 +    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "apidog";
--    maintainers = with maintainers; [ DomagojAlaber ];
-+    maintainers = with lib.maintainers; [ DomagojAlaber ];
++    maintainers = with lib.maintainers; [ alexandrutocar ];
++    platforms = lib.platforms.all;
    };
  }
