@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 2.0.3 -> 2.0.4
-Date: Thu, 12 Mar 2026 13:48:09 +0000
-Message-ID: <499090.c4046915913@nixpkgs.nixlore.dev>
-In-Reply-To: <499090@nixpkgs.nixlore.dev>
-References: <499090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jotta-cli: 0.17.158308 -> 0.17.159692
+Date: Thu, 12 Mar 2026 13:50:10 +0000
+Message-ID: <499269.c4046930537@nixpkgs.nixlore.dev>
+In-Reply-To: <499269@nixpkgs.nixlore.dev>
+References: <499269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499090#issuecomment-4046915913
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499269#issuecomment-4046930537
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/devenv-2-0-a-fresh-interface-to-nix/75910/5
+@NixOS/nixpkgs-merge-bot merge
