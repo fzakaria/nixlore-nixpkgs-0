@@ -1,48 +1,37 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "crertel" <chris@kedagital.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmstudio: 0.4.5.2 -> 0.4.6.1
-Date: Thu, 12 Mar 2026 04:49:52 +0000
-Message-ID: <499148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmstudio: 0.4.5.2 -> 0.4.6.1
+Date: Thu, 12 Mar 2026 04:49:53 +0000
+Message-ID: <499148.patch.99adf8defb94@nixpkgs.nixlore.dev>
+In-Reply-To: <499148@nixpkgs.nixlore.dev>
+References: <499148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499148/commits/99adf8defb94e049bde259345147d4999333eda1
 X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://lmstudio.ai/changelog/lmstudio-v0.4.6)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499148
-base-commit: 1d6063444f7f4a23c7ef85891c5818519b6965b0
+ pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+index 9cfc220a69e2..f60b84bb508d 100644
+--- a/pkgs/by-name/lm/lmstudio/package.nix
++++ b/pkgs/by-name/lm/lmstudio/package.nix
+@@ -9,10 +9,10 @@ let
+ 
+   version_aarch64-linux = "0.4.5-2";
+   hash_aarch64-linux = "sha256-BeF9FNMde9RW2icdq07zkWQafge7ViWKvR+xupRIdjE=";
+-  version_aarch64-darwin = "0.4.5-2";
+-  hash_aarch64-darwin = "sha256-mSszzDsoXv2D9Ky3K/P2Nn/mixq3HzGMonS1I4mz5+s=";
+-  version_x86_64-linux = "0.4.5-2";
+-  hash_x86_64-linux = "sha256-G+swwY9ff0Mqbdu8ZRbgm5KHrPhnOAaOYvH3dEVZ1+A=";
++  version_aarch64-darwin = "0.4.6-1";
++  hash_aarch64-darwin = "sha256-CpeBUXpBAOJPEZAb3neY5pWRSGNcy4Usgsm6qyI5PVA=";
++  version_x86_64-linux = "0.4.6-1";
++  hash_x86_64-linux = "sha256-FHZ64zmnqHrQyX4ift/lVUzW+HiCVkXpWVa4hkssX/k=";
+ 
+   meta = {
+     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
