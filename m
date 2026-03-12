@@ -1,53 +1,472 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "Victor Nova" <lostfreeman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dotnetCorePackages: add .NET 10 Android workload
-Date: Thu, 12 Mar 2026 13:55:21 +0000
-Message-ID: <499272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dotnetCorePackages: add .NET 10 Android workload
+Date: Thu, 12 Mar 2026 13:55:22 +0000
+Message-ID: <499272.patch.ca9c787c6d60@nixpkgs.nixlore.dev>
+In-Reply-To: <499272@nixpkgs.nixlore.dev>
+References: <499272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499272/commits/ca9c787c6d6078a07da3f2c8e4127759e3f39b08
 X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Added `dotnetCorePackages.androidWorkload_10_0`
-- Patched bundled Android workload ELF binaries for NixOS with `autoPatchelfHook`
-- Adjusted `dotnetCorePackages.combinePackages` so combined SDK outputs contain real workload metadata and do not retain `userlocal` workload markers
-
-## Why
-
-On NixOS, installing the .NET 10 Android workload via `dotnet workload install` leaves bundled binaries such as `llc` unusable because they are not patched for the NixOS runtime linker.
-
-This packages the .NET 10 Android workload in nixpkgs and makes it usable through `combinePackages` with `sdk_10_0`, so Android projects can build on NixOS without relying on mutable user-local workload installation.
-
-## Notes
-
-- This packages the upstream workload packs as MIT-licensed binaries from NuGet and marks source provenance accordingly.
-- This change covers the `android` workload for .NET 10. It does not package `maui-android`.
-- We are not running Microsoft’s workload installer inside the derivation. Instead, the manifest and metadata/workloads/... layout that the SDK expects is reconstructed manually. That is based on observed SDK behavior and installed workload state, not on an officially documented packaging interface.
-- In combine-packages.nix:43. The `cp -Lr` plus deleting `*/userlocal` markers is there because the normal combined SDK output leaves workload resolution in a bad state for Nix store packages. The immediate cause: the workload resolver treats those markers as user-local/install-state semantics that do not fit a combined immutable SDK. I do not know  whether this is the best long-term upstream abstraction or just the least invasive fix.
-
-## Testing
-
-Built directly from this tree:
-
-- `nix-build -A dotnetCorePackages.androidWorkload_10_0`
-- `nix-build -E 'let pkgs = import ./. {}; in pkgs.dotnetCorePackages.combinePackages [ pkgs.dotnetCorePackages.sdk_10_0 pkgs.dotnetCorePackages.androidWorkload_10_0 ]'`
-
-Functional validation on NixOS:
-
-- `dotnet workload list` shows `android`
-- `net10.0-android` restore succeeds with a clean `HOME`
-- Built, installed, and launched a minimal `net10.0-android` app on a physical Android device
-- Verified the workload `llc` binary runs on NixOS instead of failing with the loader error
-
-
-## Group of interest
-
-@corngood @mdarocha @kuznero
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499272
-base-commit: 352540d3d45c61a197b26109bbdbb6ae55218828
+ .../compilers/dotnet/android-workload.nix     | 410 ++++++++++++++++++
+ .../compilers/dotnet/combine-packages.nix     |  10 +-
+ pkgs/development/compilers/dotnet/default.nix |   1 +
+ 3 files changed, 419 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/dotnet/android-workload.nix
+
+diff --git a/pkgs/development/compilers/dotnet/android-workload.nix b/pkgs/development/compilers/dotnet/android-workload.nix
+new file mode 100644
+index 000000000000..f35f8caa2cb0
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/android-workload.nix
+@@ -0,0 +1,410 @@
++{
++  lib,
++  fetchurl,
++  stdenvNoCC,
++  autoPatchelfHook,
++  unzip,
++  stdenv,
++  zlib,
++}:
++
++let
++  featureBand = "10.0.100";
++  workloadSetVersion = "10.0.103";
++  androidManifestVersion = "36.1.30";
++  runtimeVersion = "10.0.3";
++
++  androidManifest = builtins.toFile "dotnet-android-workload-manifest.json" ''
++    {
++      "version": "${androidManifestVersion}",
++      "workloads": {
++        "android": {
++          "description": ".NET SDK Workload for building Android applications.",
++          "packs": [
++            "Microsoft.Android.Sdk.net10",
++            "Microsoft.Android.Ref.36",
++            "Microsoft.Android.Runtime.36.android",
++            "Microsoft.Android.Runtime.Mono.36.android-arm",
++            "Microsoft.Android.Runtime.Mono.36.android-arm64",
++            "Microsoft.Android.Runtime.Mono.36.android-x86",
++            "Microsoft.Android.Runtime.Mono.36.android-x64",
++            "Microsoft.Android.Runtime.CoreCLR.36.android-arm64",
++            "Microsoft.Android.Runtime.CoreCLR.36.android-x64",
++            "Microsoft.Android.Runtime.NativeAOT.36.android-arm64",
++            "Microsoft.Android.Runtime.NativeAOT.36.android-x64"
++          ],
++          "platforms": [ "win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64" ],
++          "extends": [
++            "microsoft-net-runtime-android",
++            "microsoft-net-runtime-android-aot"
++          ]
++        }
++      },
++      "packs": {
++        "Microsoft.Android.Sdk.net10": {
++          "kind": "sdk",
++          "version": "${androidManifestVersion}",
++          "alias-to": {
++            "osx-x64": "Microsoft.Android.Sdk.Darwin",
++            "osx-arm64": "Microsoft.Android.Sdk.Darwin",
++            "win-x86": "Microsoft.Android.Sdk.Windows",
++            "win-x64": "Microsoft.Android.Sdk.Windows",
++            "win-arm64": "Microsoft.Android.Sdk.Windows",
++            "linux-x64": "Microsoft.Android.Sdk.Linux",
++            "linux-arm64": "Microsoft.Android.Sdk.Linux"
++          }
++        },
++        "Microsoft.Android.Ref.36": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.36.android": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.Mono.36.android-arm": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.Mono.36.android-arm64": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.Mono.36.android-x86": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.Mono.36.android-x64": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.CoreCLR.36.android-arm64": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.CoreCLR.36.android-x64": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.NativeAOT.36.android-arm64": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        },
++        "Microsoft.Android.Runtime.NativeAOT.36.android-x64": {
++          "kind": "framework",
++          "version": "${androidManifestVersion}"
++        }
++      }
++    }
++  '';
++
++  androidManifestTargets = builtins.toFile "dotnet-android-workload-manifest.targets" ''
++    <Project>
++      <ImportGroup Condition=" '$(TargetPlatformIdentifier)' == 'android' ">
++        <Import Project="Sdk.targets" Sdk="Microsoft.Android.Sdk.net10"
++            Condition=" $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '10.0')) " />
++        <Import Project="Eol.targets" Sdk="Microsoft.Android.Sdk.net10"
++            Condition=" $([MSBuild]::VersionLessThanOrEquals($(TargetFrameworkVersion), '9.0')) " />
++      </ImportGroup>
++
++      <ItemGroup Condition=" '$(TargetFrameworkIdentifier)' == '.NETCoreApp' and $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '10.0')) ">
++        <SdkSupportedTargetPlatformIdentifier Include="android" DisplayName="Android" />
++      </ItemGroup>
++    </Project>
++  '';
++
++  androidWorkloadDependencies = builtins.toFile "dotnet-android-workload-dependencies.json" ''
++    {
++      "microsoft.net.sdk.android": {
++        "workload": {
++          "alias": [
++            "android"
++          ],
++          "version": "${androidManifestVersion}"
++        },
++        "jdk": {
++          "version": "[17.0,22.0)",
++          "recommendedVersion": "17.0.14"
++        }
++      }
++    }
++  '';
++
++  workloadSet = builtins.toFile "dotnet-android-workloadset.json" ''
++    {
++      "Microsoft.NET.Workload.Emscripten.Current": "${workloadSetVersion}/${featureBand}",
++      "Microsoft.NET.Sdk.Android": "${androidManifestVersion}/${featureBand}",
++      "Microsoft.NET.Workload.Mono.ToolChain.Current": "${workloadSetVersion}/${featureBand}"
++    }
++  '';
++
++  installState = builtins.toFile "dotnet-android-install-state.json" ''
++    {
++      "useWorkloadSets": true,
++      "workloadVersion": "${workloadSetVersion}"
++    }
++  '';
++
++  fetchNupkg =
++    {
++      pname,
++      version,
++      hash,
++    }:
++    fetchurl {
++      name = "${pname}.${version}.nupkg";
++      url = "https://www.nuget.org/api/v2/package/${pname}/${version}";
++      inherit hash;
++    };
++
++  packSpecs = [
++    {
++      logicalId = "Microsoft.Android.Sdk.net10";
++      resolvedId = "Microsoft.Android.Sdk.Linux";
++      version = androidManifestVersion;
++      kind = 0;
++      hash = "sha256-nvGU8GhpLQqGNRTOv+aqmOt9/KJDpRFfSyIE1Mc49nY=";
++    }
++    {
++      logicalId = "Microsoft.Android.Ref.36";
++      resolvedId = "Microsoft.Android.Ref.36";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-KtP0rxFugbr5xE8vTxR89+lrPylExpWgHRBF9KgNgDQ=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.36.android";
++      resolvedId = "Microsoft.Android.Runtime.36.android";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-2PuuGyKgJcGBodfL9lmJFZ9QItzPsYmLDrxRVSHEYzA=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.Mono.36.android-arm";
++      resolvedId = "Microsoft.Android.Runtime.Mono.36.android-arm";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-1IO+RbduocWf6GzPy4GDc0kBlYDxC+zFxNnbiIx+sEs=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.Mono.36.android-arm64";
++      resolvedId = "Microsoft.Android.Runtime.Mono.36.android-arm64";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-JvaERNgGGRE7VLpb2jC2bgyICTVngsoG5V/v4pOenKE=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.Mono.36.android-x86";
++      resolvedId = "Microsoft.Android.Runtime.Mono.36.android-x86";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-CJgHxC3Nl2p6lhrYO1RQxd3f/4xIbmozwbmBoBd3ycs=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.Mono.36.android-x64";
++      resolvedId = "Microsoft.Android.Runtime.Mono.36.android-x64";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-j4122Ssi8HZvDoTlHsednKSSO3xAoOajdzasSG/lJGc=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.CoreCLR.36.android-arm64";
++      resolvedId = "Microsoft.Android.Runtime.CoreCLR.36.android-arm64";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-g4cUtHbhz5By8OPVS9xEcuN/2H2pjwz3VKDonjYHFPo=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.CoreCLR.36.android-x64";
++      resolvedId = "Microsoft.Android.Runtime.CoreCLR.36.android-x64";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-TamEzHRbpUq2dDPSpb5PQ4MQsQec677HFt6Jsz/JOBk=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.NativeAOT.36.android-arm64";
++      resolvedId = "Microsoft.Android.Runtime.NativeAOT.36.android-arm64";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-ElgM3q15ZBMPA2xtS3NC5ckPHKwPNQ9P24BAUxMiz3s=";
++    }
++    {
++      logicalId = "Microsoft.Android.Runtime.NativeAOT.36.android-x64";
++      resolvedId = "Microsoft.Android.Runtime.NativeAOT.36.android-x64";
++      version = androidManifestVersion;
++      kind = 1;
++      hash = "sha256-hxRvHVRk27M5wcmKZz3sK/kP8qvyTkK65i3H90W1UlQ=";
++    }
++    {
++      logicalId = "Microsoft.NET.Runtime.MonoAOTCompiler.Task.net10";
++      resolvedId = "Microsoft.NET.Runtime.MonoAOTCompiler.Task";
++      version = runtimeVersion;
++      kind = 0;
++      hash = "sha256-A/VmHVb/JYDJXMXAnuRpUxFmocW0JFZzZoJz3856Vi8=";
++    }
++    {
++      logicalId = "Microsoft.NET.Runtime.MonoTargets.Sdk.net10";
++      resolvedId = "Microsoft.NET.Runtime.MonoTargets.Sdk";
++      version = runtimeVersion;
++      kind = 0;
++      hash = "sha256-tv+lJhvfYbvKz5RheJGrRqs65eDJuIJTZc8MIyz2Y+g=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.Mono.net10.android-arm";
++      resolvedId = "Microsoft.NETCore.App.Runtime.Mono.android-arm";
++      version = runtimeVersion;
++      kind = 1;
++      hash = "sha256-viOz/k5+W1UBeomQgHuO8k5KgE4P0vjBFpyIeKZhgco=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.Mono.net10.android-arm64";
++      resolvedId = "Microsoft.NETCore.App.Runtime.Mono.android-arm64";
++      version = runtimeVersion;
++      kind = 1;
++      hash = "sha256-odtd9+1OgyFFGFZ3f8zwR5IO6LDKTqwoGDbuMxJxim8=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.Mono.net10.android-x86";
++      resolvedId = "Microsoft.NETCore.App.Runtime.Mono.android-x86";
++      version = runtimeVersion;
++      kind = 1;
++      hash = "sha256-/0f+rM9dhUIjB7IM00mhGXOogrPLXyF0N2N2oHarJTQ=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.Mono.net10.android-x64";
++      resolvedId = "Microsoft.NETCore.App.Runtime.Mono.android-x64";
++      version = runtimeVersion;
++      kind = 1;
++      hash = "sha256-3SHcqQa2vT1Uhztrub/bXlo3+AUSv9esOD6q+EwF6HM=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.AOT.Cross.net10.android-arm";
++      resolvedId = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm";
++      version = runtimeVersion;
++      kind = 0;
++      hash = "sha256-3cs37s4VuTs13JbKatDlutpXiignTe2rNFNT7QVTuC0=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.AOT.Cross.net10.android-arm64";
++      resolvedId = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm64";
++      version = runtimeVersion;
++      kind = 0;
++      hash = "sha256-cKXLVFVrkw1TQLx2C7a1GfPH+CKhGmEhoXYxtgt5Pqc=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.AOT.Cross.net10.android-x86";
++      resolvedId = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x86";
++      version = runtimeVersion;
++      kind = 0;
++      hash = "sha256-WsNG1GytyhoFQ1xItm9GPb6TOBBeQyLSdcl7ujUswhI=";
++    }
++    {
++      logicalId = "Microsoft.NETCore.App.Runtime.AOT.Cross.net10.android-x64";
++      resolvedId = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x64";
++      version = runtimeVersion;
++      kind = 0;
++      hash = "sha256-HrhgQsBakBu/7Pwnuxr+jaE63ITMFoCxYiM1avjAxRw=";
++    }
++  ];
++
++  packs = map (
++    spec:
++    spec
++    // {
++      src = fetchNupkg {
++        pname = spec.resolvedId;
++        inherit (spec)
++          version
++          hash
++          ;
++      };
++    }
++  ) packSpecs;
++in
++stdenvNoCC.mkDerivation {
++  pname = "dotnet-android-workload";
++  version = "${workloadSetVersion}-${androidManifestVersion}";
++
++  dontUnpack = true;
++  dontAutoPatchelf = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    unzip
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++    zlib
++  ];
++
++  installPhase =
++    ''
++      runHook preInstall
++
++      mkdir -p "$out/share/dotnet/packs"
++      mkdir -p "$out/share/dotnet/sdk-manifests/${featureBand}/microsoft.net.sdk.android/${androidManifestVersion}"
++      cp ${androidManifest} "$out/share/dotnet/sdk-manifests/${featureBand}/microsoft.net.sdk.android/${androidManifestVersion}/WorkloadManifest.json"
++      cp ${androidManifestTargets} "$out/share/dotnet/sdk-manifests/${featureBand}/microsoft.net.sdk.android/${androidManifestVersion}/WorkloadManifest.targets"
++      cp ${androidWorkloadDependencies} "$out/share/dotnet/sdk-manifests/${featureBand}/microsoft.net.sdk.android/${androidManifestVersion}/WorkloadDependencies.json"
++      mkdir -p "$out/share/dotnet/sdk-manifests/${featureBand}/workloadsets/${workloadSetVersion}"
++      cp ${workloadSet} "$out/share/dotnet/sdk-manifests/${featureBand}/workloadsets/${workloadSetVersion}/microsoft.net.workloads.workloadset.json"
++
++      mkdir -p "$out/share/dotnet/metadata/workloads/${featureBand}/InstalledWorkloads"
++      : > "$out/share/dotnet/metadata/workloads/${featureBand}/InstalledWorkloads/android"
++      mkdir -p "$out/share/dotnet/metadata/workloads/X64/${featureBand}/InstallState"
++      cp ${installState} "$out/share/dotnet/metadata/workloads/X64/${featureBand}/InstallState/default.json"
++
++      mkdir -p "$out/share/dotnet/metadata/workloads/InstalledManifests/v1/microsoft.net.sdk.android/${androidManifestVersion}/${featureBand}"
++      : > "$out/share/dotnet/metadata/workloads/InstalledManifests/v1/microsoft.net.sdk.android/${androidManifestVersion}/${featureBand}/${featureBand}"
++
++      mkdir -p "$out/share/dotnet/metadata/workloads/InstalledManifests/v1/microsoft.net.workload.mono.toolchain.current/${workloadSetVersion}/${featureBand}"
++      : > "$out/share/dotnet/metadata/workloads/InstalledManifests/v1/microsoft.net.workload.mono.toolchain.current/${workloadSetVersion}/${featureBand}/${featureBand}"
++
++      mkdir -p "$out/share/dotnet/metadata/workloads/InstalledWorkloadSets/v1/${workloadSetVersion}/${featureBand}"
++      : > "$out/share/dotnet/metadata/workloads/InstalledWorkloadSets/v1/${workloadSetVersion}/${featureBand}/${featureBand}"
++    ''
++    + lib.concatMapStrings (
++      spec: ''
++        packDir="$out/share/dotnet/packs/${spec.resolvedId}/${spec.version}"
++        mkdir -p "$packDir"
++        unzip -qq ${spec.src} -d "$packDir"
++        rm -f "$packDir/.signature.p7s"
++        if [ -d "$packDir/tools" ]; then
++          find "$packDir/tools" -type f -exec chmod +x {} +
++        fi
++
++        mkdir -p "$out/share/dotnet/metadata/workloads/InstalledPacks/v1/${spec.resolvedId}/${spec.version}"
++        cat > "$out/share/dotnet/metadata/workloads/InstalledPacks/v1/${spec.resolvedId}/${spec.version}/${featureBand}" <<EOF
++{"Id":"${spec.logicalId}","Version":"${spec.version}","Kind":${toString spec.kind},"ResolvedPackageId":"${spec.resolvedId}","Path":"$packDir","IsStillPacked":true}
++EOF
++      ''
++    ) packs
++    + ''
++      runHook postInstall
++    '';
++
++  postFixup = ''
++    addAutoPatchelfSearchPath "$out/share/dotnet/packs/Microsoft.Android.Sdk.Linux/${androidManifestVersion}/tools/Linux/binutils/lib"
++    autoPatchelf -- \
++      "$out/share/dotnet/packs/Microsoft.Android.Sdk.Linux/${androidManifestVersion}/tools/Linux" \
++      "$out/share/dotnet/packs/Microsoft.Android.Sdk.Linux/${androidManifestVersion}/tools/libMono.Unix.so" \
++      "$out/share/dotnet/packs/Microsoft.Android.Sdk.Linux/${androidManifestVersion}/tools/libZipSharpNative-3-3.so"
++
++    for dir in "$out"/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-*/${runtimeVersion}/tools; do
++      addAutoPatchelfSearchPath "$dir"
++      autoPatchelf -- "$dir"
++    done
++  '';
++
++  meta = {
++    description = ".NET SDK 10 Android workload packs for NixOS";
++    homepage = "https://github.com/dotnet/android";
++    license = lib.licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [
++      binaryBytecode
++      binaryNativeCode
++    ];
++  };
++}
+diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
+index 1b08615b56e8..01fc24c5d609 100644
+--- a/pkgs/development/compilers/dotnet/combine-packages.nix
++++ b/pkgs/development/compilers/dotnet/combine-packages.nix
+@@ -37,10 +37,16 @@ mkWrapper "sdk" (
+     nativeBuildInputs = [ makeWrapper ];
+     postBuild = ''
+       mkdir -p "$out"/share/dotnet
+-      cp "${cli}"/share/dotnet/dotnet $out/share/dotnet
++      cp "${cli}"/share/dotnet/dotnet "$out"/share/dotnet/dotnet
+       cp -R "${cli}"/nix-support "$out"/
+       mkdir "$out"/bin
+-      ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
++      mv "$out"/share/dotnet{,~}
++      cp -Lr "$out"/share/dotnet{~,}
++      rm -r "$out"/share/dotnet~
++      if [ -e "$out/share/dotnet/metadata/workloads/X64" ]; then
++        find "$out/share/dotnet/metadata/workloads" -path '*/userlocal' -delete
++      fi
++      makeWrapper "$out"/share/dotnet/dotnet "$out"/bin/dotnet
+     ''
+     + lib.optionalString (cli ? man) ''
+       ln -s ${cli.man} $man
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index 00cd79f56c67..ea112a7e22bf 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -87,6 +87,7 @@ let
+ 
+         buildDotnetModule = callPackage ../../../build-support/dotnet/build-dotnet-module { };
+         buildDotnetGlobalTool = callPackage ../../../build-support/dotnet/build-dotnet-global-tool { };
++        androidWorkload_10_0 = callPackage ./android-workload.nix { };
+ 
+         mkNugetSource = callPackage ../../../build-support/dotnet/make-nuget-source { };
+         mkNugetDeps = callPackage ../../../build-support/dotnet/make-nuget-deps { };
