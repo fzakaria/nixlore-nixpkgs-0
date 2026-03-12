@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 12.7.1 -> 12.7.2
-Date: Thu, 12 Mar 2026 08:05:12 +0000
-Message-ID: <499175.patch.2ff43b1d5336@nixpkgs.nixlore.dev>
-In-Reply-To: <499175@nixpkgs.nixlore.dev>
-References: <499175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares-nixos-extensions: Remove BIOS boot partition
+Date: Thu, 12 Mar 2026 08:07:39 +0000
+Message-ID: <499070.c4044781167@nixpkgs.nixlore.dev>
+In-Reply-To: <499070@nixpkgs.nixlore.dev>
+References: <499070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499175/commits/2ff43b1d533641116f1740158d121013036a7f74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499070#issuecomment-4044781167
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+If we want `/boot` on legacy boot, we should move the ESP to `/efi` for new installs, and use FAT32 for an unconditional `/boot`, because e.g. Limine deliberately only supports FAT and ISO9660 and `systemd-boot` expects a FAT XBOOTLDR `/boot` on UEFI systems. That will work with Calamares and matches systemd upstream’s recommendations.
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index b662edf2b944..209eb9becfd3 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -49,17 +49,17 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "12.7.1";
-+  version = "12.7.2";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-agPlx+bBBqFZnoxxedVvKcAZ7QP09YqaY3TfOunDBOM=";
-+    hash = "sha256-ySqvSh2ZdFVCQfKJbz5h2eRYj8BzFEFXoY6peXOzsIE=";
-   };
- 
--  vendorHash = "sha256-wGCOcrQRxe+1P7deuPwox8yo2GXhI9GgXuMTY81TFKo=";
-+  vendorHash = "sha256-lMBRu7RxF4btWBn4NzlnaTAaEC6txx8iQTJxkzQKQh0=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Adding an ext4 `/boot` will further our coupling with the headache that is GRUB and is surely a revert‐worthy regression if it ends up present and unused on the common case of new UEFI installations.
