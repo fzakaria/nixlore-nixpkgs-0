@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] codespell: 2.4.1 -> 2.4.2
-Date: Thu, 12 Mar 2026 11:47:18 +0000
-Message-ID: <499231.patch.b99fd2024613@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] troubadix: unpin codespell
+Date: Thu, 12 Mar 2026 11:47:19 +0000
+Message-ID: <499231.patch.1ff35a8b36d8@nixpkgs.nixlore.dev>
 In-Reply-To: <499231@nixpkgs.nixlore.dev>
 References: <499231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499231/commits/b99fd20246130462caed945730aa3bcfb0ce9fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499231/commits/1ff35a8b36d890ad9137adeee48b12bb20b5153f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codespell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/troubadix/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/co/codespell/package.nix b/pkgs/by-name/co/codespell/package.nix
-index 99f0d1300498..d033c7beb9f7 100644
---- a/pkgs/by-name/co/codespell/package.nix
-+++ b/pkgs/by-name/co/codespell/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "codespell";
--  version = "2.4.1";
-+  version = "2.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "codespell-project";
-     repo = "codespell";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-9hr/QZcBESLukujzNKNjWGG3nXx+wkvQvoUYmYgtXv0=";
-+    sha256 = "sha256-OMnkTXt6ok3ll9ocZMY4jdpYl3PlI2ZZtLuiMYrCRNI=";
+diff --git a/pkgs/by-name/tr/troubadix/package.nix b/pkgs/by-name/tr/troubadix/package.nix
+index 9fc1e7d8ee20..1e4743fb91a4 100644
+--- a/pkgs/by-name/tr/troubadix/package.nix
++++ b/pkgs/by-name/tr/troubadix/package.nix
+@@ -18,6 +18,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
    };
  
-   nativeBuildInputs = with python3.pkgs; [
+   pythonRelaxDeps = [
++    "codespell"
+     "pontos"
+     "validators"
+   ];
