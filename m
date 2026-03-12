@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.4.5.2 -> 0.4.6.1
-Date: Thu, 12 Mar 2026 06:14:26 +0000
-Message-ID: <499148.merged.1773296066@nixpkgs.nixlore.dev>
-In-Reply-To: <499148@nixpkgs.nixlore.dev>
-References: <499148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smpclient: remove upstreamed patch
+Date: Thu, 12 Mar 2026 06:14:42 +0000
+Message-ID: <499154.merged.1773296082@nixpkgs.nixlore.dev>
+In-Reply-To: <499154@nixpkgs.nixlore.dev>
+References: <499154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499148
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499154
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8242a78ca1c2fad6758353709a009c5b92443e5b.
+Merged into master as 205a4a03746e1e6bdbd36d9fffc1efff9df81d0b.
