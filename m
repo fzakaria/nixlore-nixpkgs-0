@@ -1,52 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.beautysh: migrate to finalAttrs
-Date: Thu, 12 Mar 2026 12:45:58 +0000
-Message-ID: <499248.patch.441dc2b5f7df@nixpkgs.nixlore.dev>
-In-Reply-To: <499248@nixpkgs.nixlore.dev>
-References: <499248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-ldap3: 0.3.0 -> 0.4.0
+Date: Thu, 12 Mar 2026 12:46:06 +0000
+Message-ID: <499249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499248/commits/441dc2b5f7df8b054ccfb64c6976d077429c3e85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beautysh/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/matrix-org/matrix-synapse-ldap3/compare/v0.3.0...v0.4.0
 
-diff --git a/pkgs/development/python-modules/beautysh/default.nix b/pkgs/development/python-modules/beautysh/default.nix
-index bb8ef5a34be4..5059eff357a5 100644
---- a/pkgs/development/python-modules/beautysh/default.nix
-+++ b/pkgs/development/python-modules/beautysh/default.nix
-@@ -11,7 +11,7 @@
-   types-colorama,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "beautysh";
-   version = "6.4.3";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "lovesegfault";
-     repo = "beautysh";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-P2oF6Sb7CBsZGSOXifxgCtJdY50YUJF3tKihp3v1cK4=";
-   };
- 
-@@ -42,9 +42,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Tool for beautifying Bash scripts";
-     homepage = "https://github.com/lovesegfault/beautysh";
--    changelog = "https://github.com/lovesegfault/beautysh/releases/tag/${src.tag}";
-+    changelog = "https://github.com/lovesegfault/beautysh/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "beautysh";
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499249
+base-commit: c42c1b9d97cf909660734383a0ca5d81003d3f3a
