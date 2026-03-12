@@ -1,38 +1,175 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi-esc: 0.22.0 -> 0.23.0
-Date: Thu, 12 Mar 2026 19:16:12 +0000
-Message-ID: <499350.patch.edda2ce52cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <499350@nixpkgs.nixlore.dev>
-References: <499350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.granian: 2.6.1 -> 2.7.2
+Date: Thu, 12 Mar 2026 19:17:18 +0000
+Message-ID: <499209.c4049378780@nixpkgs.nixlore.dev>
+In-Reply-To: <499209@nixpkgs.nixlore.dev>
+References: <499209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499350/commits/edda2ce52cb0d146541231c35517438c88190cbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499209#issuecomment-4049378780
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulumi-esc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pu/pulumi-esc/package.nix b/pkgs/by-name/pu/pulumi-esc/package.nix
-index bb481f4a6e1e..bae9aad2bf05 100644
---- a/pkgs/by-name/pu/pulumi-esc/package.nix
-+++ b/pkgs/by-name/pu/pulumi-esc/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pulumi-esc";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "esc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ogLlcF8KJAhyaRJGv6BMxmwTfy6okFGaD3h825bJ7ls=";
-+    hash = "sha256-0CjlnSGpSJbiQalc22T+cMWjmFfC4dwo29M5m0wqebQ=";
-   };
- 
-   subPackages = "cmd/esc";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499209`
+Commit: [`9c14f16f36fa687feae312dacb3c59fd36239b43`](https://github.com/NixOS/nixpkgs/commit/9c14f16f36fa687feae312dacb3c59fd36239b43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c14f16f36fa687feae312dacb3c59fd36239b43..pull/499209/head))
+Merge: [`6c19ed74ceed9430cd5b0f9a9c104d174242e382`](https://github.com/NixOS/nixpkgs/commit/6c19ed74ceed9430cd5b0f9a9c104d174242e382)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/23017183552
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
+
+  :white_check_mark: 10 packages built:
+
+- glitchtip
+- granian (python313Packages.granian)
+- granian.dist (python313Packages.granian.dist)
+- paperless-ngx
+- paperless-ngx.dist
+- python314Packages.granian
+- python314Packages.granian.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.reflex
+<pre>    and hasattr(cls.__fields__[field_name], &quot;annotation&quot;)
+
+tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:383: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    and not isinstance(cls.__fields__[field_name].annotation, (str, ForwardRef))
+
+tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:385: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    return cls.__fields__[field_name].annotation
+
+tests/units/test_model.py::test_upcast_event_handler_arg[handler0-payload0]
+  /build/source/reflex/state.py:1917: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    if key in hinted_args.__fields__
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/units/test_state.py::test_state_manager_lock_expire - reflex.utils.exceptions.LockExpiredError: Lock expired for token b4173912-6...
+FAILED tests/units/test_state.py::test_state_manager_lock_expire_contend - reflex.utils.exceptions.LockExpiredError: Lock expired for token c6cef7c8-6...
+FAILED tests/units/test_state.py::test_state_manager_lock_warning_threshold_contend - reflex.utils.exceptions.LockExpiredError: Lock expired for token 42b8927d-4...
+=== 3 failed, 3507 passed, 17 skipped, 31 deselected, 75 warnings in 42.22s ====</pre>
+
+python314Packages.reflex
+<pre>tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:382: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    and hasattr(cls.__fields__[field_name], &quot;annotation&quot;)
+
+tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:383: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    and not isinstance(cls.__fields__[field_name].annotation, (str, ForwardRef))
+
+tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:385: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    return cls.__fields__[field_name].annotation
+
+tests/units/test_model.py::test_upcast_event_handler_arg[handler0-payload0]
+  /build/source/reflex/state.py:1917: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    if key in hinted_args.__fields__
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/units/test_state.py::test_state_manager_lock_warning_threshold_contend - reflex.utils.exceptions.LockExpiredError: Lock expired for token 93bd4d0a-0...
+=== 1 failed, 3509 passed, 17 skipped, 31 deselected, 76 warnings in 43.61s ====</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+
+  :white_check_mark: 14 packages built:
+
+- glitchtip
+- granian (python313Packages.granian)
+- granian.dist (python313Packages.granian.dist)
+- paperless-ngx
+- paperless-ngx.dist
+- python314Packages.granian
+- python314Packages.granian.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+
+Error logs: `aarch64-linux`
+
+python313Packages.reflex
+<pre>tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:382: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    and hasattr(cls.__fields__[field_name], &quot;annotation&quot;)
+
+tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:383: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    and not isinstance(cls.__fields__[field_name].annotation, (str, ForwardRef))
+
+tests/units/test_attribute_access_type.py: 10 warnings
+  /build/source/reflex/utils/types.py:385: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    return cls.__fields__[field_name].annotation
+
+tests/units/test_model.py::test_upcast_event_handler_arg[handler0-payload0]
+  /build/source/reflex/state.py:1917: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use the `model_fields` class property instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    if key in hinted_args.__fields__
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/units/test_state.py::test_state_manager_lock_warning_threshold_contend - reflex.utils.exceptions.LockExpiredError: Lock expired for token c94dec73-f...
+=== 1 failed, 3509 passed, 17 skipped, 31 deselected, 75 warnings in 25.02s ====</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 8 packages failed to build:
+
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
+
+  :white_check_mark: 7 packages built:
+
+- glitchtip
+- granian (python313Packages.granian)
+- granian.dist (python313Packages.granian.dist)
+- paperless-ngx
+- paperless-ngx.dist
+- python314Packages.granian
+- python314Packages.granian.dist
