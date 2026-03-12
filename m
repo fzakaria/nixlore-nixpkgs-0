@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store: 2.21.40 -> 2.21.45
-Date: Thu, 12 Mar 2026 18:59:57 +0000
-Message-ID: <499345.patch.e2778827bcac@nixpkgs.nixlore.dev>
-In-Reply-To: <499345@nixpkgs.nixlore.dev>
-References: <499345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cine: 1.0.9 -> 1.1.0
+Date: Thu, 12 Mar 2026 19:03:37 +0000
+Message-ID: <499095.merged.1773342217@nixpkgs.nixlore.dev>
+In-Reply-To: <499095@nixpkgs.nixlore.dev>
+References: <499095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499345/commits/e2778827bcacbe75822ed5cfde60bf4d8fc6a045
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sub-store/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
-index b6e5b5cdba3d..191282573493 100644
---- a/pkgs/by-name/su/sub-store/package.nix
-+++ b/pkgs/by-name/su/sub-store/package.nix
-@@ -15,13 +15,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store";
--  version = "2.21.40";
-+  version = "2.21.45";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store";
-     tag = finalAttrs.version;
--    hash = "sha256-CAV4by6ijJTyZ5VtWvuM+AVEtKdMfkEheVxS6CmWZvQ=";
-+    hash = "sha256-GjHlz3MicNKDaGYdRE/SJ6Xx5avkLt3oRnoAtVvpqiM=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
+Merged into master as 4f61dda6f5f29d9a52790e46dc21228b3a8da537.
