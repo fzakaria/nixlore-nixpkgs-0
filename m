@@ -1,27 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.111.0 -> 0.114.0
-Date: Thu, 12 Mar 2026 01:52:58 +0000
-Message-ID: <498590.c4043354574@nixpkgs.nixlore.dev>
-In-Reply-To: <498590@nixpkgs.nixlore.dev>
-References: <498590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-rs: 0.2.12 -> 0.2.13
+Date: Thu, 12 Mar 2026 01:53:09 +0000
+Message-ID: <498602.merged.1773280389@nixpkgs.nixlore.dev>
+In-Reply-To: <498602@nixpkgs.nixlore.dev>
+References: <498602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498590#issuecomment-4043354574
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498602
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498590`
-Commit: `232e047dcf0dcef567661f08ec5f8f37b4b4db7e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+Merged into master as 8aefa9df2886af39bac6243e1606eb2634ff7afd.
