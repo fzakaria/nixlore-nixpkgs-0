@@ -1,19 +1,17 @@
-From: "keegancsmith" <keegancsmith@users.noreply.github.com>
+From: "NcamGnrvngu" <NcamGnrvngu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1772531288-g7d96a6 -> 0.0.1773230699-gca2c06
-Date: Thu, 12 Mar 2026 10:51:06 +0000
-Message-ID: <498863.r3935611308@nixpkgs.nixlore.dev>
-In-Reply-To: <498863@nixpkgs.nixlore.dev>
-References: <498863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio6: init at 6.0
+Date: Thu, 12 Mar 2026 10:57:15 +0000
+Message-ID: <498922.c4045800645@nixpkgs.nixlore.dev>
+In-Reply-To: <498922@nixpkgs.nixlore.dev>
+References: <498922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498863#pullrequestreview-3935611308
-X-GitHub-Login: keegancsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498922#issuecomment-4045800645
+X-GitHub-Login: NcamGnrvngu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Shouldn't the existing bitwig-studio package become version 6, and then a new bitwig-studio5 package be created?
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
+If I understand the changes to all-packages.nix correctly that is exactly what this PR does :)
