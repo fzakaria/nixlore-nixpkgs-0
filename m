@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supersonic: 0.20.1 -> 0.21.0
-Date: Thu, 12 Mar 2026 02:37:17 +0000
-Message-ID: <499128.patch.ec31d4ad5d38@nixpkgs.nixlore.dev>
-In-Reply-To: <499128@nixpkgs.nixlore.dev>
-References: <499128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] volatility3: fix read-only symbol/cache paths
+Date: Thu, 12 Mar 2026 02:37:35 +0000
+Message-ID: <499092.c4043499259@nixpkgs.nixlore.dev>
+In-Reply-To: <499092@nixpkgs.nixlore.dev>
+References: <499092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499128/commits/ec31d4ad5d388240a35c478aafc9c168acc56038
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499092#issuecomment-4043499259
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supersonic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
-index ce56073070c6..e9734928b767 100644
---- a/pkgs/by-name/su/supersonic/package.nix
-+++ b/pkgs/by-name/su/supersonic/package.nix
-@@ -24,16 +24,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "supersonic" + lib.optionalString waylandSupport "-wayland";
--  version = "0.20.1";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "dweymouth";
-     repo = "supersonic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q9g59TVo8Y7cKdSnyrsTQEIpB+f/+pcaobBFynnAgwY=";
-+    hash = "sha256-bVY9Q61shftUigCitRhE18GVi3RNULIifGdgwThXlaQ=";
-   };
- 
--  vendorHash = "sha256-x8eq1ZGitBoq+N1QOIYLZRLIta3gbfpn2xZsqkj4cGo=";
-+  vendorHash = "sha256-aSstxlxx22iF86lCMcR9E+Zn83wcS1oSfT2KflNt6Ks=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499092`
+Commit: `4750529e11f1327fa7cf934340cb8c5d2c680f7c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- volatility3
+- volatility3.dist
