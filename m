@@ -1,48 +1,54 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "picnoir" <picnoir@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] system-manager: 1.0.0 -> 1.1.0
-Date: Thu, 12 Mar 2026 12:14:34 +0000
-Message-ID: <499246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] system-manager: 1.0.0 -> 1.1.0
+Date: Thu, 12 Mar 2026 12:14:35 +0000
+Message-ID: <499246.patch.1d90a9a79365@nixpkgs.nixlore.dev>
+In-Reply-To: <499246@nixpkgs.nixlore.dev>
+References: <499246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499246/commits/1d90a9a7936535f3bb19e1929f556dca61dd1af9
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/numtide/system-manager/releases/tag/v1.1.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499246
-base-commit: 562fd641c80a7548866eccb07f29003a869dfe2a
+ pkgs/by-name/sy/system-manager/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sy/system-manager/package.nix b/pkgs/by-name/sy/system-manager/package.nix
+index c8570f7b6f13..be7a6640f84f 100644
+--- a/pkgs/by-name/sy/system-manager/package.nix
++++ b/pkgs/by-name/sy/system-manager/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "system-manager";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "numtide";
+     repo = "system-manager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Jjvn9gPmL6otZcaYjzE4cXLQFyzAEEsnpgwP3OoN8Gk=";
++    hash = "sha256-r0/UDbEeYmVqhtxiuJSUfYhjBjtLKHDWhMScpe1RkOA=";
+   };
+ 
+-  cargoHash = "sha256-A3A1RRx9U43u6wmzPE+yZwi08m7vcD5ccLC89TgDvOg=";
++  cargoHash = "sha256-oJWEP3wmINuhm7BGGRHPO81j4Zwll0OtyBF5WJ9+oQk=";
+ 
+   buildInputs = [ dbus ];
+   nativeBuildInputs = [
+@@ -50,7 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "http://system-manager.net";
+     license = lib.licenses.mit;
+     mainProgram = "system-manager";
+-    maintainers = with lib.maintainers; [ jfroche ];
++    maintainers = with lib.maintainers; [
++      jfroche
++      picnoir
++    ];
+     platforms = lib.platforms.unix;
+   };
+ })
