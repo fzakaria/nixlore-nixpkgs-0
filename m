@@ -1,56 +1,47 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openblas: test pkg-config and cmake module presence
-Date: Thu, 12 Mar 2026 16:07:49 +0000
-Message-ID: <499299.patch.02d96bd27789@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openblas: add flint and R to tests
+Date: Thu, 12 Mar 2026 16:07:50 +0000
+Message-ID: <499299.patch.f0210e2e2762@nixpkgs.nixlore.dev>
 In-Reply-To: <499299@nixpkgs.nixlore.dev>
 References: <499299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499299/commits/02d96bd27789ee782db5d6183cc66de4f5b7feea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499299/commits/f0210e2e2762bd5362d0b8bbecd89987e35263c9
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/openblas/default.nix    | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/libraries/science/math/openblas/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 77af9fe00cbd..89a6e3a4a90b 100644
+index 89a6e3a4a90b..8c18637c811f 100644
 --- a/pkgs/development/libraries/science/math/openblas/default.nix
 +++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -37,6 +37,7 @@
+@@ -32,10 +32,12 @@
+ 
+   # for passthru.tests
+   ceres-solver,
++  flint,
+   giac,
+   octave,
    opencv,
    python3,
++  R,
    openmp ? null,
-+  testers,
+   testers,
  }:
- 
- let
-@@ -334,6 +335,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -331,9 +333,11 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (python3.pkgs) numpy scipy scikit-learn;
+     inherit
+       ceres-solver
++      flint
+       giac
        octave
        opencv
++      R
        ;
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+      moduleNames = [ "OpenBLAS" ];
-+    };
-   };
- 
-   meta = {
-@@ -342,5 +350,11 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/OpenMathLib/OpenBLAS";
-     platforms = lib.attrNames configs;
-     maintainers = with lib.maintainers; [ ttuegel ];
-+    pkgConfigModules = [
-+      "openblas"
-+      "blas"
-+      "cblas"
-+      "lapack"
-+    ];
-   };
- })
+     pkg-config = testers.hasPkgConfigModules {
+       package = finalAttrs.finalPackage;
