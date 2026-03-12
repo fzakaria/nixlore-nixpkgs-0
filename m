@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfcl8690cdw: 1.3.0-0 -> 1.5.0-3
-Date: Thu, 12 Mar 2026 06:20:28 +0000
-Message-ID: <498450.c4044274510@nixpkgs.nixlore.dev>
-In-Reply-To: <498450@nixpkgs.nixlore.dev>
-References: <498450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 25.10 -> 26.2.26
+Date: Thu, 12 Mar 2026 06:54:44 +0000
+Message-ID: <498286.r3934369133@nixpkgs.nixlore.dev>
+In-Reply-To: <498286@nixpkgs.nixlore.dev>
+References: <498286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498450#issuecomment-4044274510
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498286#pullrequestreview-3934369133
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6543
+Reviewed-by: peti <peti@users.noreply.github.com>
