@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inori: 0.2.6 -> 0.3.0
-Date: Thu, 12 Mar 2026 18:28:22 +0000
-Message-ID: <499155.c4049046262@nixpkgs.nixlore.dev>
-In-Reply-To: <499155@nixpkgs.nixlore.dev>
-References: <499155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.3.3 -> 11.3.5
+Date: Thu, 12 Mar 2026 18:28:24 +0000
+Message-ID: <499332.c4049046517@nixpkgs.nixlore.dev>
+In-Reply-To: <499332@nixpkgs.nixlore.dev>
+References: <499332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499155#issuecomment-4049046262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499332#issuecomment-4049046517
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stephen-huan wants to merge this PR.
+@OulipianSummer wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: stephen-huan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: stephen-huan is a maintainer of all touched packages.
+- :white_check_mark: OulipianSummer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: OulipianSummer is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
