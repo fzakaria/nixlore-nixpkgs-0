@@ -1,17 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "zodman" <zodman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers/team-list: lxc: reuse github-teams membership
-Date: Thu, 12 Mar 2026 02:00:21 +0000
-Message-ID: <499119.r3933435451@nixpkgs.nixlore.dev>
-In-Reply-To: <499119@nixpkgs.nixlore.dev>
-References: <499119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nimlsp: 0.4.6 -> 0-unstable-09-02-2026
+Date: Thu, 12 Mar 2026 02:01:39 +0000
+Message-ID: <499120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499119#pullrequestreview-3933435451
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499120
+X-GitHub-Login: zodman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Droping the version to use latest version, nimlsp, requires the latest version of nim with suggest to make functional with nim.
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+cc @xtrayambak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499120
+base-commit: 1f00a74d560d4449e9cfd17b131302b79cee684a
