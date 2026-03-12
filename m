@@ -1,58 +1,50 @@
-From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
+From: "ProHaller" <ProHaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: add an upstream patch to fix CVE-2026-28685
-Date: Thu, 12 Mar 2026 13:51:53 +0000
-Message-ID: <499270.patch.428a71328ef4@nixpkgs.nixlore.dev>
-In-Reply-To: <499270@nixpkgs.nixlore.dev>
-References: <499270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Bump font-awesome from v7.0.1 to v7.2.0
+Date: Thu, 12 Mar 2026 13:52:09 +0000
+Message-ID: <499271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499270/commits/428a71328ef4a46987546d5d9fda87c9c544feb3
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499271
+X-GitHub-Login: ProHaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done instead of bumping Kimai to 2.51.0 because Kimai 2.50.0
-introduces a breaking change in which it "removed support for file://
-urls in Markdown" [^1].
+Bump font-awesome from 7.0.1 to 7.2.0
 
-Fixes https://github.com/NixOS/nixpkgs/issues/497620 for 25.11.
+[Changelogs](https://fontawesome.com/changelog) are available here: new font family and brand icons
 
-[^1]: https://github.com/kimai/kimai/releases/tag/2.50.0
+## Things done
 
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ki/kimai/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index f796c8d104ef..2180500f5406 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -1,6 +1,7 @@
- {
-   php,
-   fetchFromGitHub,
-+  fetchpatch2,
-   lib,
-   nixosTests,
- }:
-@@ -16,6 +17,18 @@ php.buildComposerProject2 (finalAttrs: {
-     hash = "sha256-sZjDl3nQ4i5KVnM2fLVvaQxMlE225q7EBkgFmTn+ugc=";
-   };
- 
-+  patches = [
-+    # https://github.com/kimai/kimai/pull/5849
-+    (fetchpatch2 {
-+      name = "CVE-2026-28685.patch";
-+      url = "https://github.com/kimai/kimai/commit/a0601c8cb28fed1cca19051a8272425069ab758f.patch?full_index=1";
-+      # Kimai specifies `tests export-ignore` in its `.gitattributes`, and
-+      # `fetchFromGitHub` uses export archive from GitHub.
-+      excludes = [ "tests/*" ];
-+      hash = "sha256-LOGyGpkhfDBOy9MojJMm9IIlqqeGqKAejfLVIX6FnJw=";
-+    })
-+  ];
-+
-   php = php.buildEnv {
-     extensions = (
-       { enabled, all }:
+GitHub: https://github.com/NixOS/nixpkgs/pull/499271
+base-commit: 352540d3d45c61a197b26109bbdbb6ae55218828
