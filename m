@@ -1,30 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uqbar: disable failing tests
-Date: Thu, 12 Mar 2026 23:24:16 +0000
-Message-ID: <499403.c4050986586@nixpkgs.nixlore.dev>
-In-Reply-To: <499403@nixpkgs.nixlore.dev>
-References: <499403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isd: 0.6.1 -> 0.6.2
+Date: Thu, 12 Mar 2026 23:25:26 +0000
+Message-ID: <499393.r3940477113@nixpkgs.nixlore.dev>
+In-Reply-To: <499393@nixpkgs.nixlore.dev>
+References: <499393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499403#issuecomment-4050986586
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499393#pullrequestreview-3940477113
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Upstream changes look good, briefly tested the binary.
 
-Command: `nixpkgs-review pr 499403`
-Commit: `834ea6632db30f83227ef3a7b70486c5f70ff14f`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.uqbar
-- python313Packages.uqbar.dist
-- python314Packages.uqbar
-- python314Packages.uqbar.dist
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
