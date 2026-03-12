@@ -1,27 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oldmemo: 2.0.0 -> 2.1.0
-Date: Thu, 12 Mar 2026 09:23:13 +0000
-Message-ID: <485642.c4045200701@nixpkgs.nixlore.dev>
-In-Reply-To: <485642@nixpkgs.nixlore.dev>
-References: <485642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: remove some trailing and leading spaces
+Date: Thu, 12 Mar 2026 09:36:22 +0000
+Message-ID: <485593.merged.1773308182@nixpkgs.nixlore.dev>
+In-Reply-To: <485593@nixpkgs.nixlore.dev>
+References: <485593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485642#issuecomment-4045200701
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485593
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@themadbit wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: themadbit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Merged into staging as 8c8a29182c1fb093c80e13e9c0145479445658fb.
