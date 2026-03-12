@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fuse3: define alias on Darwin
-Date: Thu, 12 Mar 2026 09:13:35 +0000
-Message-ID: <497429.r3935013492@nixpkgs.nixlore.dev>
-In-Reply-To: <497429@nixpkgs.nixlore.dev>
-References: <497429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] public-inbox: 1.9.0 -> 2.1.0
+Date: Thu, 12 Mar 2026 09:42:53 +0000
+Message-ID: <497503.merged.1773308573@nixpkgs.nixlore.dev>
+In-Reply-To: <497503@nixpkgs.nixlore.dev>
+References: <497503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497429#pullrequestreview-3935013492
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497503
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't use darwin, but looks ok and builds on linux.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 9aa8fa66b104a46b7be979192b1fee4a11220d8d.
