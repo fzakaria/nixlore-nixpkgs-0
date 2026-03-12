@@ -1,15 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 3.6.2 -> 4.0.0
-Date: Thu, 12 Mar 2026 06:11:50 +0000
-Message-ID: <499153.reopened.1773295910@nixpkgs.nixlore.dev>
-In-Reply-To: <499153@nixpkgs.nixlore.dev>
-References: <499153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.5.2 -> 0.4.6.1
+Date: Thu, 12 Mar 2026 06:14:26 +0000
+Message-ID: <499148.merged.1773296066@nixpkgs.nixlore.dev>
+In-Reply-To: <499148@nixpkgs.nixlore.dev>
+References: <499148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499153
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499148
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 8242a78ca1c2fad6758353709a009c5b92443e5b.
