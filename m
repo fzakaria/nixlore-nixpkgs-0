@@ -1,50 +1,139 @@
 From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] melos: use finallAttrs instead of let in
-Date: Thu, 12 Mar 2026 15:59:49 +0000
-Message-ID: <499297.patch.60c16a62a23c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] melos: add update script
+Date: Thu, 12 Mar 2026 15:59:50 +0000
+Message-ID: <499297.patch.b5dfa4a06185@nixpkgs.nixlore.dev>
 In-Reply-To: <499297@nixpkgs.nixlore.dev>
 References: <499297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499297/commits/60c16a62a23c0adca67a6a6b61fafe7dedf85fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499297/commits/b5dfa4a061857d7bb210c7511350a2365498d4a0
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/melos/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/me/melos/package.nix | 10 ++++
+ pkgs/by-name/me/melos/update.sh   | 92 +++++++++++++++++++++++++++++++
+ 2 files changed, 102 insertions(+)
+ create mode 100755 pkgs/by-name/me/melos/update.sh
 
 diff --git a/pkgs/by-name/me/melos/package.nix b/pkgs/by-name/me/melos/package.nix
-index 6aad5b405e11..f4b062bc4d72 100644
+index f4b062bc4d72..1d5c2136f63f 100644
 --- a/pkgs/by-name/me/melos/package.nix
 +++ b/pkgs/by-name/me/melos/package.nix
-@@ -3,18 +3,15 @@
-   fetchFromGitHub,
-   buildDartApplication,
- }:
--let
-+buildDartApplication (finalAttrs: {
-+  pname = "melos";
-   version = "7.3.0";
-   src = fetchFromGitHub {
-     owner = "invertase";
-     repo = "melos";
--    tag = "melos-v${version}";
-+    tag = "melos-v${finalAttrs.version}";
-     hash = "sha256-XTEhH8F54BoXJ1QNhUIZszHQoDwP0Za1LPQ6Dv9sR08=";
-   };
--in
--buildDartApplication {
--  pname = "melos";
--  inherit version src;
+@@ -31,6 +31,16 @@ buildDartApplication (finalAttrs: {
+     cp --recursive packages/melos/templates $out/
+   '';
  
-   patches = [
-     # Patch melos entrypoint to bypass cli_launcher which throws because it does not find melos in the "classic" folders eg : .dart_tool or pub cache.
-@@ -41,4 +38,4 @@ buildDartApplication {
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.eymeric ];
-   };
--}
-+})
++  passthru = {
++    updateScript = {
++      command = [
++        ./update.sh
++        ./.
++      ];
++      supportedFeatures = [ "commit" ];
++    };
++  };
++
+   meta = {
+     homepage = "https://github.com/invertase/melos";
+     description = "Tool for managing Dart projects with multiple packages";
+diff --git a/pkgs/by-name/me/melos/update.sh b/pkgs/by-name/me/melos/update.sh
+new file mode 100755
+index 000000000000..dc0514431d57
+--- /dev/null
++++ b/pkgs/by-name/me/melos/update.sh
+@@ -0,0 +1,92 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq dart yq-go nix
++
++set -e
++
++# Get the directory where this script is located
++script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++
++# Fetch the latest tags from GitHub
++echo "Fetching latest tags from GitHub..." >&2
++tags=$(curl -s ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "https://api.github.com/repos/invertase/melos/tags?per_page=20")
++
++if [ -z "$tags" ]; then
++  echo "Error: Failed to fetch tags from GitHub" >&2
++  exit 1
++fi
++
++# Extract the latest stable version tag (skip dev versions)
++latest_release=$(echo "$tags" | jq -r '.[] | select(.name | test("^melos-v[0-9]+\\.[0-9]+\\.[0-9]+$")) | .name' | head -1)
++
++if [ -z "$latest_release" ]; then
++  echo "Error: Could not find any stable release tags" >&2
++  exit 1
++fi
++
++new_version=${latest_release#melos-v}
++
++# Get current version from package.nix
++current_version=$(grep 'version = ' "$script_dir/package.nix" | head -1 | sed 's/.*version = "\(.*\)".*/\1/')
++
++echo "Current version: $current_version" >&2
++echo "Latest version: $new_version" >&2
++
++if [ "$new_version" = "$current_version" ]; then
++  echo "Already at latest version" >&2
++  exit 0
++fi
++
++# Create a temporary directory
++tmpdir=$(mktemp -d)
++trap "rm -rf $tmpdir" EXIT
++
++echo "Downloading melos ${latest_release} from GitHub..." >&2
++archive_url="https://github.com/invertase/melos/archive/refs/tags/${latest_release}.tar.gz"
++archive_path="$tmpdir/melos.tar.gz"
++
++if ! curl -sL -o "$archive_path" "$archive_url"; then
++  echo "Error: Failed to download archive" >&2
++  exit 1
++fi
++
++echo "Extracting archive..." >&2
++tar -xzf "$archive_path" -C "$tmpdir"
++
++extracted_dir=$(tar -tzf "$archive_path" | head -1 | cut -d/ -f1)
++source_dir="$tmpdir/$extracted_dir"
++
++echo "Generating pubspec.lock..." >&2
++cd "$source_dir"
++dart pub get > /dev/null 2>&1
++
++echo "Converting to JSON..." >&2
++yq eval --output-format=json --prettyPrint pubspec.lock > "$tmpdir/pubspec.lock.json"
++
++# Compute the hash from the downloaded archive
++echo "Computing source hash..." >&2
++nix_hash=$(nix-hash --flat --base32 --type sha256 "$archive_path")
++if [ -z "$nix_hash" ]; then
++  echo "Error: Failed to compute source hash" >&2
++  exit 1
++fi
++new_hash="sha256-$(nix-hash --to-sri --type sha256 "$nix_hash")"
++
++cp "$tmpdir/pubspec.lock.json" "$script_dir/pubspec.lock.json"
++echo "Updated pubspec.lock.json" >&2
++
++# Update version in package.nix
++sed -i "s/version = \"[^\"]*\";/version = \"${new_version}\";/" "$script_dir/package.nix"
++echo "Updated version to ${new_version}" >&2
++
++# Update hash in package.nix
++sed -i "s|hash = \"[^\"]*\";|hash = \"${new_hash}\";|" "$script_dir/package.nix"
++echo "Updated hash" >&2
++
++# Output commit message
++printf '{
++  "attrPath": "melos",
++  "oldVersion": "%s",
++  "newVersion": "%s",
++  "files": ["pubspec.lock.json", "package.nix"],
++  "commitMessage": "melos: %s -> %s"
++}' "$current_version" "$new_version" "$current_version" "$new_version"
