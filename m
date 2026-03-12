@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-testing-small: 9.0-2026-02-08 -> 9.0-2026-02-25
-Date: Thu, 12 Mar 2026 10:54:09 +0000
-Message-ID: <491980.merged.1773312849@nixpkgs.nixlore.dev>
-In-Reply-To: <491980@nixpkgs.nixlore.dev>
-References: <491980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prst: init at 13.3
+Date: Thu, 12 Mar 2026 22:14:38 +0000
+Message-ID: <491908.r3940090759@nixpkgs.nixlore.dev>
+In-Reply-To: <491908@nixpkgs.nixlore.dev>
+References: <491908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491980
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491908#pullrequestreview-3940090759
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ed09c607ef93926a01369bfd7b270c55e5efc46.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
