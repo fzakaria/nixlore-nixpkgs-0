@@ -1,37 +1,57 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ghostty-bin: 1.2.3 -> 1.3.0
-Date: Thu, 12 Mar 2026 00:56:47 +0000
-Message-ID: <499099.patch.a6346e195f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ghostty: always build tests in debug mode
+Date: Thu, 12 Mar 2026 00:56:48 +0000
+Message-ID: <499099.patch.0909454c8451@nixpkgs.nixlore.dev>
 In-Reply-To: <499099@nixpkgs.nixlore.dev>
 References: <499099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499099/commits/a6346e195f379e378e7f598e3b29dea99474c8ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499099/commits/0909454c8451c50bf19f4b1086512c4a62473008
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85c85d3c50308c91aac766d7ba897d07d95c533d)
----
- pkgs/by-name/gh/ghostty-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See attached comment in diff.
 
-diff --git a/pkgs/by-name/gh/ghostty-bin/package.nix b/pkgs/by-name/gh/ghostty-bin/package.nix
-index 597e81d8cf4f..63e8666ffbe6 100644
---- a/pkgs/by-name/gh/ghostty-bin/package.nix
-+++ b/pkgs/by-name/gh/ghostty-bin/package.nix
-@@ -8,11 +8,11 @@
+(cherry picked from commit 313696000a9166b53a81b936449a1136969be6a6)
+---
+ pkgs/by-name/gh/ghostty/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+index 8b0b369c35de..a9ae7e24777c 100644
+--- a/pkgs/by-name/gh/ghostty/package.nix
++++ b/pkgs/by-name/gh/ghostty/package.nix
+@@ -34,7 +34,7 @@ let
+   zig = zig_0_15;
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "ghostty-bin";
--  version = "1.2.3";
-+  version = "1.3.0";
+   zig_hook = zig.hook.overrideAttrs {
+-    zig_default_flags = "-Dcpu=baseline -Doptimize=${optimizeLevel} --color off";
++    zig_default_flags = "-Dcpu=baseline --color off";
+   };
+ in
  
-   src = fetchurl {
-     url = "https://release.files.ghostty.org/${finalAttrs.version}/Ghostty.dmg";
--    hash = "sha256-817pHxFuKAJ6ufje9FCYx1dbRLQH/4g6Lc0phcSDIGs=";
-+    hash = "sha256-U/6Y5wmCEYAIwDuf2/XfJlUip/22vfoY630NTNMdDMU=";
+@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+     harfbuzz
+   ];
+ 
+-  zigBuildFlags = [
++  zigCheckFlags = [
+     "--system"
+     "${finalAttrs.deps}"
+     "-Dversion-string=${finalAttrs.version}"
+@@ -104,7 +104,12 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit glslang;
    };
  
-   sourceRoot = ".";
+-  zigCheckFlags = finalAttrs.zigBuildFlags;
++  # Only specify the optimization level for the actual build.
++  # Tests do not work on ReleaseFast as they rely on triggering
++  # specific integrity violations within the internal data structures.
++  zigBuildFlags = finalAttrs.zigCheckFlags ++ [
++    "-Doptimize=${optimizeLevel}"
++  ];
+ 
+   doCheck = true;
+ 
