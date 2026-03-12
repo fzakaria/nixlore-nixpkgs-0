@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.27.1 -> 0.28.0
-Date: Thu, 12 Mar 2026 11:17:56 +0000
-Message-ID: <496495.merged.1773314276@nixpkgs.nixlore.dev>
-In-Reply-To: <496495@nixpkgs.nixlore.dev>
-References: <496495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] home-assistant: 2026.2.3 -> 2026.3.1
+Date: Thu, 12 Mar 2026 12:22:37 +0000
+Message-ID: <496442.c4046332449@nixpkgs.nixlore.dev>
+In-Reply-To: <496442@nixpkgs.nixlore.dev>
+References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496495
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442#issuecomment-4046332449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5acdb37484b88109da01e3f5c1190de8f1d3f60.
+> * home-assistant-custom-components.thewatchman
+
+I could built this locally after the 2nd try. I think debugpy may have not built the first run.
