@@ -1,43 +1,15 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] feishin: Clean up darwin build
-Date: Thu, 12 Mar 2026 16:49:22 +0000
-Message-ID: <499310.patch.6bddb0d6c678@nixpkgs.nixlore.dev>
-In-Reply-To: <499310@nixpkgs.nixlore.dev>
-References: <499310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chhoto-url: 6.5.8 -> 6.5.9
+Date: Thu, 12 Mar 2026 16:49:29 +0000
+Message-ID: <499305.merged.1773334169@nixpkgs.nixlore.dev>
+In-Reply-To: <499305@nixpkgs.nixlore.dev>
+References: <499305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499310/commits/6bddb0d6c678066737b397d05ab646fdfb49ba8a
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499305
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishin/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index f413c35db522..a26a5982c617 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -79,18 +79,14 @@ buildNpmPackage {
-       # electron-builder appears to build directly on top of Electron.app, by overwriting the files in the bundle.
-       cp -r ${electron.dist}/Electron.app ./
-       find ./Electron.app -name 'Info.plist' | xargs -d '\n' chmod +rw
--
--      # Disable code signing during build on macOS.
--      # https://github.com/electron-userland/electron-builder/blob/fa6fc16/docs/code-signing.md#how-to-disable-code-signing-during-the-build-process-on-macos
--      export CSC_IDENTITY_AUTO_DISCOVERY=false
--      sed -i "/afterSign/d" package.json
-     ''
-     + ''
-       npm exec electron-builder -- \
-         --dir \
-         -c.electronDist=${if stdenv.hostPlatform.isDarwin then "./" else electron.dist} \
-         -c.electronVersion=${electron.version} \
--        -c.npmRebuild=false
-+        -c.npmRebuild=false \
-+        ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
-     '';
- 
-   installPhase = ''
+Merged into release-25.11 as dd0dbd293b6775a06f20047f05525e8319068728.
