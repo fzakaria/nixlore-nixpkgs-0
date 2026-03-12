@@ -1,11 +1,11 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "Hezric" <Hezric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_watchman_2026.01.19.00_=E2=86=92_2026.03.09.00?=
-Date: Thu, 12 Mar 2026 12:47:53 +0000
-Message-ID: <499250@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_superfile_1.3.3_=E2=86=92_1.5.0?=
+Date: Thu, 12 Mar 2026 12:48:37 +0000
+Message-ID: <499251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499250
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499251
+X-GitHub-Login: Hezric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-watchman
+superfile
 
 ### Upstream version
 
-2026.03.09.00
+1.5.0
 
 ### Nixpkgs version
 
-2026.01.19.00
+1.3.3
 
 ### Changelog
 
-https://github.com/facebook/watchman/releases
+https://github.com/yorukot/superfile/releases/tag/v1.5.0
 
 ### Additional context
 
@@ -36,8 +36,8 @@ _No response_
 
 ### Notify maintainers
 
-@kylesferrazza @emilazy @techknowlogick @lf-
 
+@momeemt @redyf
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/499250
+GitHub: https://github.com/NixOS/nixpkgs/issues/499251
