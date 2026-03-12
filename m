@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildLuarocksPackage: fix cross compilation wrapping
-Date: Thu, 12 Mar 2026 14:18:07 +0000
-Message-ID: <481511.merged.1773325087@nixpkgs.nixlore.dev>
-In-Reply-To: <481511@nixpkgs.nixlore.dev>
-References: <481511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets-filetote: 1.3.5 -> 1.3.6, migrate to uv-build
+Date: Thu, 12 Mar 2026 18:06:14 +0000
+Message-ID: <481370.c4048875978@nixpkgs.nixlore.dev>
+In-Reply-To: <481370@nixpkgs.nixlore.dev>
+References: <481370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481511
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481370#issuecomment-4048875978
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca45c71bfc183a14047f1d913a08a2dedf3d50e7.
+Hm a ci check is failing https://github.com/NixOS/nixpkgs/actions/runs/22924636258/job/66531835621?pr=481370
