@@ -1,27 +1,52 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "colepearson27" <colepearson27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openblas: swap to CMake build to resolve duplicate symbols on aarch64
-Date: Thu, 12 Mar 2026 17:41:50 +0000
-Message-ID: <499299.rc2926299809@nixpkgs.nixlore.dev>
-In-Reply-To: <499299.rc2925751616@nixpkgs.nixlore.dev>
-References: <499299@nixpkgs.nixlore.dev> <499299.rc2925751616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pathplanner: init at 2026.1.2
+Date: Thu, 12 Mar 2026 17:43:56 +0000
+Message-ID: <499325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499299#discussion_r2926299809
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499325
+X-GitHub-Login: colepearson27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-> @@ -243,51 +233,36 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (lib.cmakeBool "USE_OPENMP" false) # openblas will refuse building with both USE_OPENMP=ON and USE_THREAD=OFF
-> +  ];
->  
->    doCheck = true;
-> -  checkTarget = "tests";
-> +
-> +  # FIXME: possibly needed for compat since the Make build had headers directly in $dev/include
-> +  # (cd $dev/include && ln -sf openblas/*.h .)
+Added package pathplanner.
 
-flint was
+https://github.com/mjansen4857/pathplanner
+
+Pathplanner is a FRC motion profile generator and path editor for robots.
+
+## Things done
+
+- Built on platform:
+  - [ x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499325
+base-commit: 33b380ed71406df3f85e289a8def218da76bbb15
