@@ -1,28 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minijinja: 2.17.0 -> 2.17.1
-Date: Thu, 12 Mar 2026 03:16:48 +0000
-Message-ID: <499126.c4043622349@nixpkgs.nixlore.dev>
-In-Reply-To: <499126@nixpkgs.nixlore.dev>
-References: <499126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sudo-rs: 0.2.12 -> 0.2.13
+Date: Thu, 12 Mar 2026 03:16:59 +0000
+Message-ID: <499117.c4043622825@nixpkgs.nixlore.dev>
+In-Reply-To: <499117@nixpkgs.nixlore.dev>
+References: <499117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499126#issuecomment-4043622349
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499117#issuecomment-4043622825
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@psibi wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: psibi is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 499117 --additional-package sudo-rs.tests`
+Commit: `25e08cc0b921695ca5d6ab2677c61647c1df957e`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- sudo-rs
+- sudo-rs.tests
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- sudo-rs
+- sudo-rs.tests
