@@ -1,13 +1,13 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-rs: 0.9.4 -> 0.9.5
-Date: Thu, 12 Mar 2026 00:36:04 +0000
-Message-ID: <498756.rc2921658006@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2026 00:36:53 +0000
+Message-ID: <498756.rc2921659884@nixpkgs.nixlore.dev>
 In-Reply-To: <498756.rc2920927833@nixpkgs.nixlore.dev>
 References: <498756@nixpkgs.nixlore.dev> <498756.rc2920927833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498756#discussion_r2921658006
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498756#discussion_r2921659884
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    cargoPatches = [ ./Cargo.patch ];
 
-I'm not sure, but it seems there's no problem.
+Then we shall drop the patch?
