@@ -1,31 +1,50 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] lemmy-server: use tag
-Date: Thu, 12 Mar 2026 13:20:37 +0000
-Message-ID: <499258.patch.b94bc0dcc22c@nixpkgs.nixlore.dev>
-In-Reply-To: <499258@nixpkgs.nixlore.dev>
-References: <499258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beamPackages.expert: 0.1.0-rc.5 -> 0.1.0-rc.6
+Date: Thu, 12 Mar 2026 13:21:55 +0000
+Message-ID: <499259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258/commits/b94bc0dcc22c2d66cc040a4de15d0c7c7b30a61d
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499259
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/lemmy/server.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/elixir-lang/expert/compare/v0.1.0-rc.5...v0.1.0-rc.6
 
-diff --git a/pkgs/servers/web-apps/lemmy/server.nix b/pkgs/servers/web-apps/lemmy/server.nix
-index 9c573d048104..04a5583f9ef2 100644
---- a/pkgs/servers/web-apps/lemmy/server.nix
-+++ b/pkgs/servers/web-apps/lemmy/server.nix
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "LemmyNet";
-     repo = "lemmy";
--    rev = version;
-+    tag = version;
-     hash = pinData.serverHash;
-     fetchSubmodules = true;
-   };
+Changelog: https://github.com/elixir-lang/expert/blob/v0.1.0-rc.6/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499259
+base-commit: b32c92dd024ca2ea8edbc4a7bfff3c801a3a2226
