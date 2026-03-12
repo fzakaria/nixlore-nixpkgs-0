@@ -1,40 +1,50 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pgadmin4: 9.11 -> 9.13
-Date: Thu, 12 Mar 2026 20:05:47 +0000
-Message-ID: <499244.c4049672094@nixpkgs.nixlore.dev>
-In-Reply-To: <499244@nixpkgs.nixlore.dev>
-References: <499244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuxbox: 3.0.1 -> 3.1.0
+Date: Thu, 12 Mar 2026 20:07:21 +0000
+Message-ID: <499363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499244#issuecomment-4049672094
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499363
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow up to https://github.com/NixOS/nixpkgs/pull/490382: I forgot to include the `.desktop` file provided by upstream in the package.
 
-Command: `nixpkgs-review pr 499244`
-Commit: `1259332f7d4470a2bd1c7fb8a4abf25ac7ef07af`
+I hope this is the correct way to inlcude the `.desktop` file in the package, but please educate me. The path in the `.desktop` file is correctly updated to point to the nix store.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/499363
+base-commit: 7cdabd17939caafd8c3efe4637ccda12f9a57710
