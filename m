@@ -1,21 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud{32,33}: move to pkgs/by-name
-Date: Thu, 12 Mar 2026 16:26:33 +0000
-Message-ID: <498519.r3938010890@nixpkgs.nixlore.dev>
-In-Reply-To: <498519@nixpkgs.nixlore.dev>
-References: <498519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemonade-ai: init at 10.8.1, nixos/lemonade-ai: init
+Date: Thu, 12 Mar 2026 16:32:32 +0000
+Message-ID: <498314.c4048172747@nixpkgs.nixlore.dev>
+In-Reply-To: <498314@nixpkgs.nixlore.dev>
+References: <498314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498519#pullrequestreview-3938010890
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498314#issuecomment-4048172747
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+If I understand correctly, then having FastFlowLM (FLM) [^1] would add Ryzen AI NPU support to Lemonade if environment variable `LEMONADE_FLM_LINUX_BETA=1` was set [^2].  Would be nice if your module included flags to enable that.  (There is also https://github.com/robcohen/nix-amd-npu with NPU-related pieces.)
 
-DIdn't we have the discussion before? Not very amused this is submited_again_ without comment @onny  .
-
-@NixOS/nixpkgs-ci I'm in particular disappointed that I'm being told repeatedly that by-name is the way to go for everything and whenever it's about versioned attributes, I get the same suggestions as e.g. in https://github.com/NixOS/nixpkgs/pull/481104.
-
-Not only do I question more uses of overrideAttrs in nixpkgs (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#overrideattrs-and-overridepythonattrs), I also question the usefulness of having the code cluttered over four directories. That would be needed if the split was done right by also adding nextcloudPackages fwiw.
+[^1]: https://github.com/NixOS/nixpkgs/pull/494907
+[^2]: https://github.com/lemonade-sdk/lemonade/pull/1244
