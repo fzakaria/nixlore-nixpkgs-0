@@ -1,17 +1,16 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xrt: init at 2.21.75; fastflowlm: init at 0.9.34
-Date: Thu, 12 Mar 2026 16:53:49 +0000
-Message-ID: <494907.c4048361142@nixpkgs.nixlore.dev>
-In-Reply-To: <494907@nixpkgs.nixlore.dev>
-References: <494907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa: wrap using wrapFirefox
+Date: Thu, 12 Mar 2026 18:00:42 +0000
+Message-ID: <494646.c4048829249@nixpkgs.nixlore.dev>
+In-Reply-To: <494646@nixpkgs.nixlore.dev>
+References: <494646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494907#issuecomment-4048361142
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494646#issuecomment-4048829249
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/FastFlowLM/FastFlowLM/releases/tag/v0.9.35 was released yesterday.  They write that "FastFlowLM is officially available natively on Linux!"
-
-Also, https://github.com/NixOS/nixpkgs/pull/498314 to add Lemonade AI Server (an OpenAI-compatible API on top of FastFlowLM and others, as far as I understand) as a NixOS module has appeared.
+> Sorry, I'm a beginner on Nixos. How do I test the fix?
+I ran `gh pr checkout 494646 && nix run '.#firefoxpwa'  site launch `` where the pwa code I got by opening the firefoxpwa sidebar on firefox > right clicking one of the apps > Edit > ID
