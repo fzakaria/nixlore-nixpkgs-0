@@ -1,67 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_34: 2.34.0 -> 2.34.1
-Date: Thu, 12 Mar 2026 19:50:35 +0000
-Message-ID: <499291.c4049588202@nixpkgs.nixlore.dev>
-In-Reply-To: <499291@nixpkgs.nixlore.dev>
-References: <499291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: fix gc-related crashes on macOS
+Date: Thu, 12 Mar 2026 19:51:44 +0000
+Message-ID: <499302.c4049594778@nixpkgs.nixlore.dev>
+In-Reply-To: <499302@nixpkgs.nixlore.dev>
+References: <499302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499291#issuecomment-4049588202
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499302#issuecomment-4049594778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@domenkozar wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: domenkozar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: domenkozar is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 499291`
-Commit: [`3a97ea3eea4876e5d7162e727faa116e58fde06e`](https://github.com/NixOS/nixpkgs/commit/3a97ea3eea4876e5d7162e727faa116e58fde06e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a97ea3eea4876e5d7162e727faa116e58fde06e..pull/499291/head))
-Merge: [`2641bde93328995183325f8a013b830981dc6642`](https://github.com/NixOS/nixpkgs/commit/2641bde93328995183325f8a013b830981dc6642)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23019182717
-
----
-### `x86_64-linux`
-
-  :x: 5 packages failed to build:
-
-- nixVersions.latest (nixVersions.nix_2_34)
-- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
-- nixVersions.latest.man (nixVersions.nix_2_34.man)
-- tests.lib-tests
-
----
-### `aarch64-linux`
-
-  :x: 5 packages failed to build:
-
-- nixVersions.latest (nixVersions.nix_2_34)
-- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
-- nixVersions.latest.man (nixVersions.nix_2_34.man)
-- tests.lib-tests
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- nixVersions.latest (nixVersions.nix_2_34)
-- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
-- nixVersions.latest.man (nixVersions.nix_2_34.man)
-- tests.lib-tests
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- nixVersions.latest (nixVersions.nix_2_34)
-- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
-- nixVersions.latest.man (nixVersions.nix_2_34.man)
-- tests.lib-tests
+:x: Pull Request could not be merged (#305350)
