@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 356 -> 357
-Date: Thu, 12 Mar 2026 03:21:19 +0000
-Message-ID: <497096.merged.1773285679@nixpkgs.nixlore.dev>
-In-Reply-To: <497096@nixpkgs.nixlore.dev>
-References: <497096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-go-grpc: 1.6.0 -> 1.6.1
+Date: Thu, 12 Mar 2026 03:44:58 +0000
+Message-ID: <497065.c4043717374@nixpkgs.nixlore.dev>
+In-Reply-To: <497065@nixpkgs.nixlore.dev>
+References: <497065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497096
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497065#issuecomment-4043717374
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89d2985a4d1ef7f5f1b98221a2a354d1e2a95604.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6542
