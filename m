@@ -1,17 +1,17 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] k3s: update all packages
-Date: Thu, 12 Mar 2026 17:02:52 +0000
-Message-ID: <498764.c4048447833@nixpkgs.nixlore.dev>
-In-Reply-To: <498764@nixpkgs.nixlore.dev>
-References: <498764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psqlodbc: 17.00.0007 -> 17.00.0008
+Date: Thu, 12 Mar 2026 17:04:30 +0000
+Message-ID: <498997.r3938289675@nixpkgs.nixlore.dev>
+In-Reply-To: <498997@nixpkgs.nixlore.dev>
+References: <498997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498764#issuecomment-4048447833
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498997#pullrequestreview-3938289675
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you post the output of `uname -a`?
+Approved.
 
-Linux laptop 6.19.6-xanmod1 #1-NixOS SMP PREEMPT_DYNAMIC Tue Jan  1 00:00:00 UTC 1980 x86_64 GNU/Linux
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
