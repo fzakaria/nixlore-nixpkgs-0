@@ -1,36 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sudo-rs: 0.2.12 -> 0.2.13
-Date: Thu, 12 Mar 2026 03:16:59 +0000
-Message-ID: <499117.c4043622825@nixpkgs.nixlore.dev>
-In-Reply-To: <499117@nixpkgs.nixlore.dev>
-References: <499117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minijinja: 2.17.0 -> 2.17.1
+Date: Thu, 12 Mar 2026 03:22:20 +0000
+Message-ID: <499126.merged.1773285740@nixpkgs.nixlore.dev>
+In-Reply-To: <499126@nixpkgs.nixlore.dev>
+References: <499126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499117#issuecomment-4043622825
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499126
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499117 --additional-package sudo-rs.tests`
-Commit: `25e08cc0b921695ca5d6ab2677c61647c1df957e`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- sudo-rs
-- sudo-rs.tests
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- sudo-rs
-- sudo-rs.tests
+Merged into master as 6cde29a3caec22c60b94be135aa9f202c201fc5c.
