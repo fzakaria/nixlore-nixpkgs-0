@@ -1,15 +1,17 @@
-From: "kekonn" <kekonn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.92.5_=E2=86=92_1.94.2?=
-Date: Thu, 12 Mar 2026 09:16:26 +0000
-Message-ID: <496579.c4045160732@nixpkgs.nixlore.dev>
-In-Reply-To: <496579@nixpkgs.nixlore.dev>
-References: <496579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-tray-bridge: init at 0.1.0-unstable-2026-02-16
+Date: Thu, 12 Mar 2026 09:32:00 +0000
+Message-ID: <496570.c4045249946@nixpkgs.nixlore.dev>
+In-Reply-To: <496570@nixpkgs.nixlore.dev>
+References: <496570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496579#issuecomment-4045160732
-X-GitHub-Login: kekonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496570#issuecomment-4045249946
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair. I was just really hoping to gain access to the new services feature they added to the serve command (and the way to declare them using a json config).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6545
