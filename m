@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] trufflehog: 3.93.7 -> 3.93.8
-Date: Thu, 12 Mar 2026 08:57:02 +0000
-Message-ID: <499184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.twilio: 9.10.2 -> 9.10.3
+Date: Thu, 12 Mar 2026 08:57:11 +0000
+Message-ID: <499185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499185
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trufflesecurity/trufflehog/compare/v3.93.7...v3.93.8
+Diff: https://github.com/twilio/twilio-python/compare/9.10.2...9.10.3
 
-Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.93.8
+Changelog: https://github.com/twilio/twilio-python/blob/9.10.3/CHANGES.md
 
 ## Things done
 
@@ -46,5 +46,5 @@ Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.93.8
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499184
-base-commit: f0b50224844e4fde015b78e700442ef6eab8c9fd
+GitHub: https://github.com/NixOS/nixpkgs/pull/499185
+base-commit: b9637319b2e3b8061ba416b46cde41bd9f8b4442
