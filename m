@@ -1,48 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-bin: 1.21.2 -> 1.21.4
-Date: Thu, 12 Mar 2026 07:58:48 +0000
-Message-ID: <499174.patch.7b61b0654d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <499174@nixpkgs.nixlore.dev>
-References: <499174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares-nixos-extensions: Remove BIOS boot partition
+Date: Thu, 12 Mar 2026 07:59:55 +0000
+Message-ID: <499070.c4044745387@nixpkgs.nixlore.dev>
+In-Reply-To: <499070@nixpkgs.nixlore.dev>
+References: <499070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499174/commits/7b61b0654d0a740b53f74d5c61bc7933efce0649
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499070#issuecomment-4044745387
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> Did you test this considering you made such a rushed change?
 
-diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
-index 4b7af87f6f6d..ecc6e94cd55d 100644
---- a/pkgs/by-name/va/vault-bin/package.nix
-+++ b/pkgs/by-name/va/vault-bin/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.21.2";
-+  version = "1.21.4";
- 
-   src =
-     let
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-nnxORNS+/pII7eB8yOLlZ/XO1bwZavXnlbWW/j367Fs=";
--        aarch64-linux = "sha256-VmJL/wvxDt04SpogYtfg2xRznc4X+uDXAwniv9CITk0=";
--        i686-linux = "sha256-TLSYncDPUWOIkDz8eVNnE66E6YF3b7gmikFDCM6E6AQ=";
--        x86_64-darwin = "sha256-JLIG5GJCWCgHgXJ6BgnMGiDX5C0HqFvmnyVQVMDRd1c=";
--        aarch64-darwin = "sha256-gcKDVW/+jMcv1+J4GtPmSsVYJE53ScJxzFzGURsOxCY=";
-+        x86_64-linux = "sha256-XkCzjKa3krWg/6mPyl+EDflqRUZ7HrmVa5mzrc0EN6Y=";
-+        aarch64-linux = "sha256-/7Eia9CydYgQY1H1fdYJKq4Q8HDd8ZV5Z/e6x9THOmI=";
-+        i686-linux = "sha256-kv+rqGapWJGB3zUB7ccT+aOaWJK/O32NjTr6QBsvRgc=";
-+        x86_64-darwin = "sha256-5dGAQVPM3kBB2jvsbM8m9DUhZrzeXiDpROL0+SY3VY4=";
-+        aarch64-darwin = "sha256-O2+ZyQV8CPAobutM6bu2UtPaf4TIEu6CnS87ywEupv8=";
-       };
-     in
-     fetchzip {
+I don't think you can call it rushed when it was already approved by the package's maintainer, the same one who had approved the previous PR. This is especially considering my background as the ISO maintainer, as I am the main person consistently testing the calamares installer, and have some significant experience fixing it.
+
+And yes, I did test this change substantially by installing and booting with btrfs, ext4, EFI, BIOS, encryption, and no encryption, in each possible configuration, which is what I normally do when testing the calamares installer (except now I had to multiply it for different file systems). I saw no issues.
+
+> This partition was deliberately added in https://github.com/NixOS/nixpkgs/pull/475297 after testing BIOS/GRUB and EFI/systemd-boot across ext4, btrfs, xfs and f2fs in QEMU. It wasn't accidental.
+>
+> It exists to give GRUB a reliable ext4 /boot on BIOS systems. Without it, btrfs installs are prone to failure given the known limitations of GRUB's btrfs support. I didn't reproduce the unused encrypted partition behavior described here in any of those configurations.
+
+I'm not sure how you wouldn't have reproduced it; it's unconditional (not dependent on encryption or anything). I've actually wanted to do some kind of a `/boot` partition in our calamares installer for BIOS+grub installs for a long time now, because I agree it's good if the boot loader only needs to know how to read from simplest possible storage. But we haven't been able to do that because of exactly this limitation in calamares; it doesn't have a  way for us to specify a `/boot` partition for both BIOS and EFI without creating this redundant partition on EFI systems. This is not an acceptable regression, so I never did it.
+
+If there are issues with grub and btrfs, then by all means let's find a way to solve those problems. But my testing with grub+btrfs yielded no issues, so I think we're in a better state now than we were before, given that the overwhelming majority of our users are on EFI. Unfortunately calamares won't let us have the `/boot` partition on BIOS systems like we want (unless anyone's willing to get some changes upstream), and I'd *really* prefer not to have some big chunk of extra logic just for the grub+btrfs use case, so I'm inclined to think the simplest thing for us would be to disallow grub+btrfs at all in the GUI. After all, BIOS is something we only support as much as we *have to*, and users can still perform manual partitioning in the GUI if they want.
