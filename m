@@ -1,19 +1,19 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.421 -> 1.0.4
-Date: Thu, 12 Mar 2026 14:36:27 +0000
-Message-ID: <499180.r3937157186@nixpkgs.nixlore.dev>
-In-Reply-To: <499180@nixpkgs.nixlore.dev>
-References: <499180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] various: remove with lib from meta; hardcoded pname; misc
+Date: Thu, 12 Mar 2026 14:45:11 +0000
+Message-ID: <499258.c4047329097@nixpkgs.nixlore.dev>
+In-Reply-To: <499258@nixpkgs.nixlore.dev>
+References: <499258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499180#pullrequestreview-3937157186
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258#issuecomment-4047329097
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+using `with lib;` for meta attributes is hardly overusing or abusing it. i'd recommend rereading the very first issue you linked to...
 
-@NixOS/nixpkgs-merge-bot merge
+> The nix.dev antipatterns guide warns against using `with` at the top of a Nix file - a reasonable suggestion, but does not mention anything about using `with` in the very predictable/standardised spot of only in `meta`.
 
-Reviewed-by: dbreyfogle <dbreyfogle@users.noreply.github.com>
+as for updating src attributes, this feels better suited to a separate PR.
