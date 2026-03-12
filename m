@@ -1,39 +1,42 @@
 From: "System administrator" <root@jonquille.jonquille>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] jmc2obj: add updatescript
-Date: Thu, 12 Mar 2026 15:59:47 +0000
-Message-ID: <499297.patch.73d44b2631dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] jmc2obj: 126 -> 128
+Date: Thu, 12 Mar 2026 15:59:48 +0000
+Message-ID: <499297.patch.744a1077c9fa@nixpkgs.nixlore.dev>
 In-Reply-To: <499297@nixpkgs.nixlore.dev>
 References: <499297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499297/commits/73d44b2631ddf50ef031caeac5548b8b6e822528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499297/commits/744a1077c9fa4483be03ac107f578a18d77cbd02
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jm/jmc2obj/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/jm/jmc2obj/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/jm/jmc2obj/package.nix b/pkgs/by-name/jm/jmc2obj/package.nix
-index b4abf1aff21c..f9d5aeaddee1 100644
+index f9d5aeaddee1..10e2d0612758 100644
 --- a/pkgs/by-name/jm/jmc2obj/package.nix
 +++ b/pkgs/by-name/jm/jmc2obj/package.nix
-@@ -4,6 +4,7 @@
-   jre,
-   makeWrapper,
-   maven,
-+  nix-update-script,
- }:
+@@ -9,16 +9,16 @@
  
  maven.buildMavenPackage rec {
-@@ -33,6 +34,8 @@ maven.buildMavenPackage rec {
-     runHook postInstall
-   '';
+   pname = "j-mc-2-obj";
+-  version = "126";
++  version = "128";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/jmc2obj/j-mc-2-obj/releases/tag/${version}";
-     description = "Java-based Minecraft-to-OBJ exporter";
+   src = fetchFromGitHub {
+     owner = "jmc2obj";
+     repo = "j-mc-2-obj";
+     rev = version;
+-    hash = "sha256-c0qLryv9Gx9BlKXmwSKkK5/v3Wypny841htNfsNNxpg=";
++    hash = "sha256-3+vH1pGJ6I4oobb2vk+J5GrOQrSLNoCuBIC9OsWYCj0=";
+   };
+ 
+-  mvnHash = "sha256-ya8E/6tOxyW+AO7v9p0dg72qFpQjWwvntZOw+TEKq0k=";
++  mvnHash = "sha256-ZU/5RGujCdmlBuxtHDaBpF/54e8W/Kca+2jtTudMXWo=";
+ 
+   mvnParameters = "-Dmaven.gitcommitid.skip=true";
+ 
