@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.99 -> 1.1.0
-Date: Wed, 11 Mar 2026 22:52:30 +0000
-Message-ID: <498041.merged.1773269550@nixpkgs.nixlore.dev>
-In-Reply-To: <498041@nixpkgs.nixlore.dev>
-References: <498041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilite: 3.5.27 -> 3.5.28
+Date: Thu, 12 Mar 2026 08:26:14 +0000
+Message-ID: <498021.r3934755879@nixpkgs.nixlore.dev>
+In-Reply-To: <498021@nixpkgs.nixlore.dev>
+References: <498021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498041
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498021#pullrequestreview-3934755879
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a78903d31268084c946835c2ccc19441784d8a1.
+Approved.
+
+Tested on x86_64-linux.
+
+Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>
