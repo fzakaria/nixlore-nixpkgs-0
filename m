@@ -1,104 +1,113 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "rprije" <rprije@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: move python3 deps computation to module
-Date: Thu, 12 Mar 2026 00:33:59 +0000
-Message-ID: <499097.patch.754cb66a44af@nixpkgs.nixlore.dev>
-In-Reply-To: <499097@nixpkgs.nixlore.dev>
-References: <499097@nixpkgs.nixlore.dev>
+Subject: chromium,google-chrome,electron: Gets stuck on `Etc/Unknown` (UTC) if `systemd-timedated` sets `/etc/localtime`
+Date: Thu, 12 Mar 2026 00:47:14 +0000
+Message-ID: <499098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499097/commits/754cb66a44afc66468bced3892a8dcb8f3ed895e
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499098
+X-GitHub-Login: rprije
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should be a simple refactor as part of self-documenting neovim
-interface.
-The type of `pluginPython3Packages` might be too restrictive compared to
-how it's used in the while (with null ?). Hopefully it's ok.
----
- pkgs/applications/editors/neovim/module.nix | 17 ++++++++++++++---
- pkgs/applications/editors/neovim/utils.nix  |  9 ++-------
- 2 files changed, 16 insertions(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/neovim/module.nix b/pkgs/applications/editors/neovim/module.nix
-index 41b56b81113d..258352c4e41b 100644
---- a/pkgs/applications/editors/neovim/module.nix
-+++ b/pkgs/applications/editors/neovim/module.nix
-@@ -13,7 +13,7 @@ let
-         optional = false;
-       };
-     in
--    map (x: defaultPlugin // (if (x ? plugin) then x else { plugin = x; })) plugins;
-+    map (x: defaultPlugin // (if x ? plugin then x else { plugin = x; })) plugins;
- 
-   pluginWithConfigType =
-     with lib;
-@@ -78,17 +78,26 @@ in
- 
-     userPluginViml = lib.mkOption {
-       readOnly = true;
--      type = lib.types.listOf (lib.types.lines);
-+      type = lib.types.listOf lib.types.lines;
-       description = ''
-         The viml config set by the user.
-       '';
-     };
- 
-+    pluginPython3Packages = lib.mkOption {
-+      readOnly = true;
-+      type = lib.types.listOf (lib.types.functionTo (lib.types.listOf lib.types.package));
-+      example = lib.literalExpression "[ (ps: [ ps.python-language-server ]) ]";
-+      description = ''
-+        Packages required by the plugins to work with the python3 provider.
-+      '';
-+    };
-+
-   };
- 
-   config =
-     let
--      pluginsNormalized = normalizePlugins config.plugins;
-+      pluginsNormalized = config.plugins;
-     in
-     {
-       pluginAdvisedLua =
-@@ -111,5 +120,7 @@ in
-       userPluginViml = lib.foldl (
-         acc: p: if p.config != null then acc ++ [ p.config ] else acc
-       ) [ ] pluginsNormalized;
-+
-+      pluginPython3Packages = map (plugin: plugin.python3Dependencies or (_: [ ])) pluginsNormalized;
-     };
- }
-diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-index a358b96a3ba2..df9411ca269d 100644
---- a/pkgs/applications/editors/neovim/utils.nix
-+++ b/pkgs/applications/editors/neovim/utils.nix
-@@ -99,24 +99,19 @@ let
-         inherit plugins;
-       };
- 
--      pluginsNormalized = normalizePlugins plugins;
-+      pluginsNormalized = checked_cfg.plugins;
- 
-       vimPackage = normalizedPluginsToVimPackage pluginsNormalized;
- 
--      getDeps = attrname: map (plugin: plugin.${attrname} or (_: [ ]));
--
--      requiredPlugins = vimUtils.requiredPluginsForPackage vimPackage;
--      pluginPython3Packages = getDeps "python3Dependencies" requiredPlugins;
-     in
-     {
--      # plugins' python dependencies
--      inherit pluginPython3Packages;
- 
-       # viml config set by the user along with the plugin
-       inherit (checked_cfg)
-         userPluginViml
-         runtimeDeps
-         pluginAdvisedLua
-+        pluginPython3Packages
-         ;
- 
-       # A Vim "package", see ':h packages'
+- Stable (25.11)
+
+### Describe the bug
+
+I've found since switching from using `time.timeZone` to `services.tzupdate`, that Google Chrome defaults its timezone to UTC. Checking under the developer tools console I see:
+
+```
+Intl.DateTimeFormat().resolvedOptions().timeZone 
+'Etc/Unknown'
+```
+
+This appears to be because Google Chrome gets confused by the relative symlink tzupdate sets `/etc/localtime` to.
+
+I now have an overlay that fixes this for myself, but it seems like something that could be added to the existing google chrome wrapper with no real downside. Perhaps by using `${TZ:-` instead of what I've done here so that users can override it with their own environment:
+
+```
+self: super: {
+
+  # Ensure Google Chrome gets its Timezone updated when tzupdate updates it
+  google-chrome = super.google-chrome.overrideAttrs (old: rec {
+    postFixup = ''
+      ${old.postFixup or ""}
+
+      # Use --run rather than --set because --set insists on wrapping with single quotes
+      # preventing it from being executed at run time.
+      makeWrapper "$out/share/google/chrome/google-chrome" $out/bin/google-chrome-tz \
+        --run "export TZ=\$(${self.coreutils}/bin/test -f /etc/localtime && ${self.coreutils}/bin/readlink /etc/localtime | ${self.gnused}/bin/sed -E 's:.*zoneinfo/::' || echo UTC)"
+
+      # Loop over all .desktop files installed by the package
+      for f in $out/share/applications/com.google.Chrome.desktop $out/share/applications/google-chrome.desktop; do
+        if [ -f "$f" ]; then
+          ${self.gnused}/bin/sed -i -E "s#^Exec=(.*/bin/google-chrome[^ ]*)#Exec=$out/bin/google-chrome-tz#" $f
+        fi
+      done
+    '';
+  });
+}
+```
+
+
+### Steps to reproduce
+
+Using NixOS, remove any `time.timeZone` configuration. Add `services.tzupdate.enable = true;`. Ensure it takes effect. Restart Chrome. Check `Intl.DateTimeFormat().resolvedOptions().timeZone` in the Google Chrome developer console.
+
+### Expected behaviour
+
+Google Chrome's Timezone should reflect what tzupdate updated the system to
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.70, NixOS, 25.11 (Xantusia), 25.11.20260216.fa56d7d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/mkclb2h4khircsldp4ijyx3p8g6xpwqd-source`
+```
+
+### Notify maintainers
+
+@iedame 
+@mdaniels5757 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/499098
