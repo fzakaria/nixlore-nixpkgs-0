@@ -1,13 +1,13 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Wed, 11 Mar 2026 15:12:42 +0000
-Message-ID: <427723.rc2919054771@nixpkgs.nixlore.dev>
-In-Reply-To: <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
-References: <427723@nixpkgs.nixlore.dev> <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2026 06:48:23 +0000
+Message-ID: <427723.rc2922641731@nixpkgs.nixlore.dev>
+In-Reply-To: <427723.rc2919054771@nixpkgs.nixlore.dev>
+References: <427723@nixpkgs.nixlore.dev> <427723.rc2919054771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2919054771
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2922641731
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
 > +      + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
 
-```suggestion
-      + lib.optionalString (cfg.extraArgs != [ ]) (" \\\n" + lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
-```
-Currently this doesn't add a space between the wallet address and whatever is in extraArgs!
+Thank you for pointing that out. I don't know how I missed that...
+I've committed this.
