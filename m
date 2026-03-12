@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
-Date: Thu, 12 Mar 2026 15:23:13 +0000
-Message-ID: <496325.c4047642658@nixpkgs.nixlore.dev>
-In-Reply-To: <496325@nixpkgs.nixlore.dev>
-References: <496325@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_zen: 6.19.5 introduces severe AMD IOMMU boot regression
+Date: Thu, 12 Mar 2026 15:47:01 +0000
+Message-ID: <496329.c4047837053@nixpkgs.nixlore.dev>
+In-Reply-To: <496329@nixpkgs.nixlore.dev>
+References: <496329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#issuecomment-4047642658
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496329#issuecomment-4047837053
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing to consider would be adding support for ephemeral runners, similar to [services.github-runners.<name>.ephemeral](https://search.nixos.org/options?channel=unstable&query=services.github-runners.%3Cname%3E.ephemeral&show=services.github-runners.%3Cname%3E.ephemeral) . They use systemd to wipe the runner directory and re-register on start. The forgejo-runner does support ephmeral runners too. But I'd need to do some research to make sure this is actually valuable. It does add time for runner cycling in my experience with the github runner.
+> Vanilla 6.19 on nixos has been getting patches, as far as I can tell. Linux zen's default stance seems to be to wait for patches to be inherited by the upstream stable build instead of fixing things themselves. This means that if the default kernel from kernel.org has issues, nixos' default 6.19.x will probably patch it while the zen version of the same release will remain broken.
+
+Where do you see these patches? Because I don't know where they would be.
