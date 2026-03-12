@@ -1,13 +1,13 @@
-From: "szympajka" <szympajka@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shira: 1.7.1-unstable-2025-08-31 -> 1.8.2
-Date: Thu, 12 Mar 2026 16:00:12 +0000
-Message-ID: <497114.rc2925699185@nixpkgs.nixlore.dev>
-In-Reply-To: <497114.patch.0b28effa8c26@nixpkgs.nixlore.dev>
-References: <497114@nixpkgs.nixlore.dev> <497114.patch.0b28effa8c26@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2026 16:03:09 +0000
+Message-ID: <497114.rc2925716279@nixpkgs.nixlore.dev>
+In-Reply-To: <497114.rc2925699185@nixpkgs.nixlore.dev>
+References: <497114@nixpkgs.nixlore.dev> <497114.rc2925699185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497114#discussion_r2925699185
-X-GitHub-Login: szympajka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497114#discussion_r2925716279
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    build-system = [
 > -    python3Packages.flit-core
 
-**❔ question:** ‏Is this change expected?
+define expected. the package has been upgraded, and the build system is an internal implementation detail of the project. so no one's workflow can be broken by the substitution for hatchling
