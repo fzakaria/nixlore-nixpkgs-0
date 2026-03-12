@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jotta-cli: 0.17.158308 -> 0.17.159692
-Date: Thu, 12 Mar 2026 13:52:19 +0000
-Message-ID: <499269.c4046946139@nixpkgs.nixlore.dev>
-In-Reply-To: <499269@nixpkgs.nixlore.dev>
-References: <499269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlmap: 1.10.2 -> 1.10.3
+Date: Thu, 12 Mar 2026 13:52:23 +0000
+Message-ID: <499255.c4046946694@nixpkgs.nixlore.dev>
+In-Reply-To: <499255@nixpkgs.nixlore.dev>
+References: <499255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499269#issuecomment-4046946139
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499255#issuecomment-4046946694
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evenbrenden wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: evenbrenden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: evenbrenden is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 499255`
+Commit: `2ae4e428cfcdbea12c40558b9521e2bcc317b5ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- sqlmap (python313Packages.sqlmap)
+- sqlmap.dist (python313Packages.sqlmap.dist)
+- python314Packages.sqlmap
+- python314Packages.sqlmap.dist
