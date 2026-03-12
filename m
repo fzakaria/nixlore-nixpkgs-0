@@ -1,55 +1,44 @@
-From: "amaanq" <amaanq@users.noreply.github.com>
+From: "Amaan Qureshi" <git@amaanq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] spandsp: fix url and patch UB on ppc64be
-Date: Thu, 12 Mar 2026 04:47:37 +0000
-Message-ID: <499147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] spandsp: fix dead source URL, add mirror
+Date: Thu, 12 Mar 2026 04:47:38 +0000
+Message-ID: <499147.patch.10a4220c8ac2@nixpkgs.nixlore.dev>
+In-Reply-To: <499147@nixpkgs.nixlore.dev>
+References: <499147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499147/commits/10a4220c8ac24529241c891f2190edc0b69946e2
 X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Supersedes https://github.com/NixOS/nixpkgs/pull/474087
-
-The upstream source at `soft-switch.org` is permanently down. This PR switches to the Fedora lookaside cache mirror, which should hopefully never go down.
-
-This PR also adds a patch fixing undefined behavior in `bit_operations_tests` where `1U << -1`, which caused spurious test failures on ppc64be. I've submitted the fix upstream as https://github.com/freeswitch/spandsp/pull/116.
-
-Lastly, lpc10_tests is disabled on ppc64, since it compares decoded LPC-10 audio against an x86-generated reference file, and (assumingly) POWER's FPU produces different enough float intermediates that the output diverges after a few hundred frames, even though the codec works correctly.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] ppc64be-linux
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499147
-base-commit: c6798d292d72e7ebaa516d37817b740212356eb7
+ pkgs/development/libraries/spandsp/common.nix  | 2 +-
+ pkgs/development/libraries/spandsp/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/spandsp/common.nix b/pkgs/development/libraries/spandsp/common.nix
+index 1aacb0f1123f..3c320cedd9dd 100644
+--- a/pkgs/development/libraries/spandsp/common.nix
++++ b/pkgs/development/libraries/spandsp/common.nix
+@@ -220,6 +220,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ misuzu ];
+     teams = [ lib.teams.ngi ];
+     license = lib.licenses.gpl2;
+-    downloadPage = "http://www.soft-switch.org/downloads/spandsp/";
++    downloadPage = "https://github.com/freeswitch/spandsp";
+   };
+ })
+diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
+index 0a06b112e4c2..df1b5639bc47 100644
+--- a/pkgs/development/libraries/spandsp/default.nix
++++ b/pkgs/development/libraries/spandsp/default.nix
+@@ -7,7 +7,7 @@
+ (callPackage ./common.nix { }) rec {
+   version = "0.0.6";
+   src = fetchurl {
+-    url = "https://www.soft-switch.org/downloads/spandsp/spandsp-${version}.tar.gz";
++    url = "https://src.fedoraproject.org/lookaside/pkgs/spandsp/spandsp-${version}.tar.gz/897d839516a6d4edb20397d4757a7ca3/spandsp-${version}.tar.gz";
+     sha256 = "0rclrkyspzk575v8fslzjpgp4y2s4x7xk3r55ycvpi4agv33l1fc";
+   };
+   patches = [
