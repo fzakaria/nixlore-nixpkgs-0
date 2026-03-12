@@ -1,21 +1,55 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: Remove BIOS boot partition
-Date: Thu, 12 Mar 2026 04:39:35 +0000
-Message-ID: <499070.c4043916473@nixpkgs.nixlore.dev>
-In-Reply-To: <499070@nixpkgs.nixlore.dev>
-References: <499070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] spandsp: fix url and patch UB on ppc64be
+Date: Thu, 12 Mar 2026 04:47:37 +0000
+Message-ID: <499147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499070#issuecomment-4043916473
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499147
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you test this considering you made such a rushed change?
+## Things done
 
-This partition was deliberately added in #475297 after testing BIOS/GRUB and EFI/systemd-boot across ext4, btrfs, xfs and f2fs in QEMU. It wasn't accidental.
+- Supersedes https://github.com/NixOS/nixpkgs/pull/474087
 
-It exists to give GRUB a reliable ext4 /boot on BIOS systems. Without it, btrfs installs are prone to failure given the known limitations of GRUB's btrfs support. I didn't reproduce the unused encrypted partition behavior described here in any of those configurations.
+The upstream source at `soft-switch.org` is permanently down. This PR switches to the Fedora lookaside cache mirror, which should hopefully never go down.
 
-Removing it unconditionally without reproducing the issue or consulting the author of the original change is premature. If the concern is EFI and encryption specifically, the fix should be scoped there. Not a blanket removal that introduces a regression risk on BIOS/btrfs installs.
+This PR also adds a patch fixing undefined behavior in `bit_operations_tests` where `1U << -1`, which caused spurious test failures on ppc64be. I've submitted the fix upstream as https://github.com/freeswitch/spandsp/pull/116.
+
+Lastly, lpc10_tests is disabled on ppc64, since it compares decoded LPC-10 audio against an x86-generated reference file, and (assumingly) POWER's FPU produces different enough float intermediates that the output diverges after a few hundred frames, even though the codec works correctly.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] ppc64be-linux
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499147
+base-commit: c6798d292d72e7ebaa516d37817b740212356eb7
