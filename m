@@ -1,27 +1,19 @@
-From: "LennyPenny" <LennyPenny@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convoyeur: init at 0.1.1
-Date: Thu, 12 Mar 2026 21:10:43 +0000
-Message-ID: <499017.rc2927416454@nixpkgs.nixlore.dev>
-In-Reply-To: <499017.rc2923436792@nixpkgs.nixlore.dev>
-References: <499017@nixpkgs.nixlore.dev> <499017.rc2923436792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.1.0 -> 8.2.0
+Date: Thu, 12 Mar 2026 21:11:54 +0000
+Message-ID: <499052.r3939791573@nixpkgs.nixlore.dev>
+In-Reply-To: <499052@nixpkgs.nixlore.dev>
+References: <499052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499017#discussion_r2927416454
-X-GitHub-Login: LennyPenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499052#pullrequestreview-3939791573
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/convoyeur/package.nix b/pkgs/by-name/co/convoyeur/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "IRCv3 FILEHOST extension adapter to external file upload services";
-> +    homepage = "https://codeberg.org/classabbyamp/convoyeur";
-> +    mainProgram = "convoyeur";
-> +    license = lib.licenses.liliq-p-11;
-> +    platforms = lib.platforms.linux;
+Approved.
 
-You are right, I think this is basically a pure rust package so it should be fine.
+Tested on aarch64-darwin
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
