@@ -1,64 +1,60 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "zk395" <zk395@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnetCorePackages.combinePackages: fix runtime discovery with SDK 10+
-Date: Thu, 12 Mar 2026 03:01:14 +0000
-Message-ID: <499131.patch.4a306e87068d@nixpkgs.nixlore.dev>
-In-Reply-To: <499131@nixpkgs.nixlore.dev>
-References: <499131@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gargoyle_2023.1_=E2=86=92_2026.1.1?=
+Date: Thu, 12 Mar 2026 03:04:58 +0000
+Message-ID: <499132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499131/commits/4a306e87068d26a8a18446da287827c394098fd8
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499132
+X-GitHub-Login: zk395
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDK 10 finds the muxer by resolving symlinks and walking up from
-sdk/<version>/. In a buildEnv, those symlinks point back to the
-individual SDK store paths, so only one runtime version is visible.
+### Nixpkgs version
 
-Copy through symlinks (cp -Lr) in combinePackages' postBuild, same
-as combineSdk already did. Remove the now-redundant copy from
-combineSdk.
+- Unstable (26.05)
 
-Fixes #464575
+### Package name
+
+gargoyle
+
+### Upstream version
+
+2026.1.1
+
+### Nixpkgs version
+
+2023.1
+
+### Changelog
+
+https://github.com/garglk/garglk/releases/tag/2026.1.1
+
+### Additional context
+
+There was a previous large release with many changes that was also not packaged for Nixpkgs. The changelog for that one is probably more relevant for what packaging changes need to be made. See: https://github.com/garglk/garglk/releases/tag/2026.1
+
+### Notify maintainers
+
+
+
 ---
- pkgs/development/compilers/dotnet/combine-packages.nix | 7 +++++++
- pkgs/development/compilers/dotnet/default.nix          | 7 -------
- 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-index 1b08615b56e8..f11d4ffa2266 100644
---- a/pkgs/development/compilers/dotnet/combine-packages.nix
-+++ b/pkgs/development/compilers/dotnet/combine-packages.nix
-@@ -36,6 +36,13 @@ mkWrapper "sdk" (
-     ignoreCollisions = true;
-     nativeBuildInputs = [ makeWrapper ];
-     postBuild = ''
-+      # resolve symlinks so DOTNET_ROOT is self-contained
-+      # .NET SDK 10+ resolves symlinks when finding the muxer, bypassing
-+      # the combined directory and finding only a single runtime version
-+      mv "$out"/share/dotnet{,~}
-+      cp -Lr "$out"/share/dotnet{~,}
-+      rm -r "$out"/share/dotnet~
-+
-       mkdir -p "$out"/share/dotnet
-       cp "${cli}"/share/dotnet/dotnet $out/share/dotnet
-       cp -R "${cli}"/nix-support "$out"/
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 00cd79f56c67..46c20dd14b1a 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -120,13 +120,6 @@ let
-             ]).unwrapped.overrideAttrs
-               (old: {
-                 name = fallback.unwrapped.name;
--                # resolve symlinks so DOTNET_ROOT is self-contained
--                postBuild = ''
--                  mv "$out"/share/dotnet{,~}
--                  cp -Lr "$out"/share/dotnet{~,}
--                  rm -r "$out"/share/dotnet~
--                ''
--                + old.postBuild;
-                 passthru = old.passthru // {
-                   inherit (base)
-                     runtime
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/499132
