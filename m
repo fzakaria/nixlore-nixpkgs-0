@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.6.9 -> 3.6.10
-Date: Thu, 12 Mar 2026 00:39:24 +0000
-Message-ID: <497377.c4043120253@nixpkgs.nixlore.dev>
-In-Reply-To: <497377@nixpkgs.nixlore.dev>
-References: <497377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts-mod-vault: 1.3.0 -> 2.0.0
+Date: Thu, 12 Mar 2026 00:43:20 +0000
+Message-ID: <497061.rc2921676129@nixpkgs.nixlore.dev>
+In-Reply-To: <497061.patch.51a40077dad0@nixpkgs.nixlore.dev>
+References: <497061@nixpkgs.nixlore.dev> <497061.patch.51a40077dad0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497377#issuecomment-4043120253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497061#discussion_r2921676129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/tt/tts-mod-vault/package.nix b/pkgs/by-name/tt/tts-mod-vault/package.nix
+> @@ -32,10 +37,38 @@ flutter329.buildFlutterApplication rec {
+>  
+>    nativeBuildInputs = [ copyDesktopItems ];
+>  
+> +  preBuild = ''
+> +    cp ${writeText ".env" ''
+> +      SUPABASE_URL=https://pdrmmvvtindfbpxlcdps.supabase.co
+> +      SUPABASE_PUBLISHABLE_KEY=sb_publishable_CF6qzs1W8zd_hcVWHSCdVw__2SRB60p
+> +    ''} .env
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-497377-to-release-25.11 origin/release-25.11
-cd .worktree/backport-497377-to-release-25.11
-git switch --create backport-497377-to-release-25.11
-git cherry-pick -x ec23e8451b5cde3a2a73a1db5f93d81df2cdfd49
+```suggestion
+    echo 'SUPABASE_URL=https://pdrmmvvtindfbpxlcdps.supabase.co
+    SUPABASE_PUBLISHABLE_KEY=sb_publishable_CF6qzs1W8zd_hcVWHSCdVw__2SRB60p' > .env
 ```
