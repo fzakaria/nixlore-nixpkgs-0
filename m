@@ -1,66 +1,24 @@
-From: "Cobalt" <cobalt@cobalt.rocks>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gargoyle: 2023.1 -> 2026.1.1
-Date: Thu, 12 Mar 2026 15:47:44 +0000
-Message-ID: <499294.patch.e392deb9cb94@nixpkgs.nixlore.dev>
-In-Reply-To: <499294@nixpkgs.nixlore.dev>
-References: <499294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.136.0 -> 1.137.0
+Date: Thu, 12 Mar 2026 15:48:05 +0000
+Message-ID: <499295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499294/commits/e392deb9cb94240ef29e69a832d6e8d545d45bd9
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gargoyle/package.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #495877.
 
-diff --git a/pkgs/by-name/ga/gargoyle/package.nix b/pkgs/by-name/ga/gargoyle/package.nix
-index 831fe0ce1e34..3852a29212ad 100644
---- a/pkgs/by-name/ga/gargoyle/package.nix
-+++ b/pkgs/by-name/ga/gargoyle/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchDebianPatch,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   fluidsynth,
-@@ -20,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gargoyle";
--  version = "2023.1";
-+  version = "2026.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "garglk";
-     repo = "garglk";
-     tag = finalAttrs.version;
--    hash = "sha256-XsN5FXWJb3DSOjipxr/HW9R7QS+7iEaITERTrbGEMwA=";
-+    hash = "sha256-cBFsxbXQa2xqCwW6Gd90vupAykkHvRjeM5yjA383doQ=";
-   };
- 
-   patches = [
-@@ -37,17 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
-       patch = "ftbfs_gcc14.patch";
-       hash = "sha256-eMx/RlUpq5Ez+1L8VZo40Y3h2ZKkqiQEmKTlkZRMXnI=";
-     })
--    (fetchpatch {
--      name = "cmake4-fix";
--      url = "https://github.com/garglk/garglk/commit/8d976852e2db0215e9cf4f926e626f1aa766f751.patch?full_index=1";
--      hash = "sha256-lJAuiOErSp3oDmeoqrfCdnHH816VLYiVthIG4U8BJ5E=";
--    })
-   ];
- 
-   postPatch = ''
-     substituteInPlace garglk/garglk.pc.in \
--      --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@" \
--      --replace "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@"
-+      --replace-fail "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@" \
-+      --replace-fail "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@"
-   '';
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499295
+base-commit: 1524d4ef38546649ac6ef175e1aa28676ed67abe
