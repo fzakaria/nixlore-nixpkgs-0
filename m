@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: lxc: reuse github-teams membership
-Date: Thu, 12 Mar 2026 01:58:33 +0000
-Message-ID: <498260.c4043368462@nixpkgs.nixlore.dev>
-In-Reply-To: <498260@nixpkgs.nixlore.dev>
-References: <498260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] top-level/by-name-overlay: set meta.position
+Date: Thu, 12 Mar 2026 02:40:55 +0000
+Message-ID: <498346.rc2921937122@nixpkgs.nixlore.dev>
+In-Reply-To: <498346.rc2908088494@nixpkgs.nixlore.dev>
+References: <498346@nixpkgs.nixlore.dev> <498346.rc2908088494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498260#issuecomment-4043368462
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498346#discussion_r2921937122
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #499119
+> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
+> @@ -49,6 +49,16 @@ self: super:
+> [...]
+>    # Because at that point the code in ./stage.nix can be changed to not allow definitions in `all-packages.nix` to override ones from `pkgs/by-name` anymore and throw an error if that happens instead.
+> -  _internalCallByNamePackageFile = file: self.callPackage file { };
+> +  _internalCallByNamePackageFile =
+> +    file:
+> +    (self.callPackage file { })
+> +    # Ensure that even a package that is a simple override of another package
+> +    # has a position that points to its own file.
+> +    .overrideAttrs
+
+Okay, closing in favor of #499103.
