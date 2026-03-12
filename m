@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 25.10 -> 26.2.26
-Date: Thu, 12 Mar 2026 06:54:44 +0000
-Message-ID: <498286.r3934369133@nixpkgs.nixlore.dev>
-In-Reply-To: <498286@nixpkgs.nixlore.dev>
-References: <498286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.70 -> 2.1.72
+Date: Thu, 12 Mar 2026 07:04:16 +0000
+Message-ID: <498470.c4044459225@nixpkgs.nixlore.dev>
+In-Reply-To: <498470@nixpkgs.nixlore.dev>
+References: <498470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498286#pullrequestreview-3934369133
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498470#issuecomment-4044459225
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: peti <peti@users.noreply.github.com>
+Superseded by #499165 (2.1.70 -> 2.1.74)
