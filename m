@@ -1,50 +1,32 @@
-From: "ProHaller" <ProHaller@users.noreply.github.com>
+From: "Roland Haller" <88140523+ProHaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Bump font-awesome from v7.0.1 to v7.2.0
-Date: Thu, 12 Mar 2026 13:52:09 +0000
-Message-ID: <499271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update font-awesome version from 7.0.1 to 7.2.0
+Date: Thu, 12 Mar 2026 13:52:10 +0000
+Message-ID: <499271.patch.85db168cb45b@nixpkgs.nixlore.dev>
+In-Reply-To: <499271@nixpkgs.nixlore.dev>
+References: <499271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499271/commits/85db168cb45bc6dd1cfaa1f44e660dfe0a24e257
 X-GitHub-Login: ProHaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump font-awesome from 7.0.1 to 7.2.0
-
-[Changelogs](https://fontawesome.com/changelog) are available here: new font family and brand icons
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499271
-base-commit: 352540d3d45c61a197b26109bbdbb6ae55218828
+ pkgs/data/fonts/font-awesome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/font-awesome/default.nix b/pkgs/data/fonts/font-awesome/default.nix
+index 81af752fc3df..5e98e045701e 100644
+--- a/pkgs/data/fonts/font-awesome/default.nix
++++ b/pkgs/data/fonts/font-awesome/default.nix
+@@ -65,7 +65,7 @@ in
+     hash = "sha256-MaJG96kYj8ukJVyqOTDpkHH/eWr/ZlbVKk9AvJM7ub4=";
+   };
+   v7 = font-awesome {
+-    version = "7.0.1";
+-    hash = "sha256-ucKE4euZf7teosY+6X0W1wDOdnlW1SRcZhQdBvvOY1s=";
++    version = "7.2.0";
++    hash = "sha256-BTm78NCZXksCuzoXm2B39/UIB/Sb/wwL1vvaGRVUaio=";
+   };
+ }
