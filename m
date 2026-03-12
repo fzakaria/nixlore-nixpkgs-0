@@ -1,28 +1,19 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ci/github-script/lint-commits: error when conventional commit format is used
-Date: Thu, 12 Mar 2026 07:22:38 +0000
-Message-ID: <495531.rc2922769301@nixpkgs.nixlore.dev>
-In-Reply-To: <495531.patch.58f002f95010@nixpkgs.nixlore.dev>
-References: <495531@nixpkgs.nixlore.dev> <495531.patch.58f002f95010@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2026 07:29:40 +0000
+Message-ID: <495531.r3934515538@nixpkgs.nixlore.dev>
+In-Reply-To: <495531@nixpkgs.nixlore.dev>
+References: <495531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495531#discussion_r2922769301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495531#pullrequestreview-3934515538
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/get-pr-commit-details.js b/ci/github-script/get-pr-commit-details.js
-> @@ -0,0 +1,109 @@
-> [...]
-> +
-> +  return Promise.all(
-> +    shas.map(async (sha) => {
-> +      /* Format of the git output is:
-> +          ```
-> +          commit subject
-> +
-> +          \d+\t\d+\t[file path]
+Approved.
 
-The comment describes --numstat format (\d+\t\d+\t[file path]) but the code uses
- --name-only which outputs just file paths
+Don't have any opinion on the perf impact since I have been not on the calls with the github team. Code looks correct otherwise. Also let some llm run through all the edge cases for the regex. Can be reviewed here: https://gist.github.com/Mic92/81b70ce3e69d40a6c5fcd28b0bc600af
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
