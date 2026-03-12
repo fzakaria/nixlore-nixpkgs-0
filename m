@@ -1,26 +1,15 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tts-mod-vault: 1.3.0 -> 2.0.0
-Date: Thu, 12 Mar 2026 00:50:45 +0000
-Message-ID: <497061.rc2921692938@nixpkgs.nixlore.dev>
-In-Reply-To: <497061.rc2921676129@nixpkgs.nixlore.dev>
-References: <497061@nixpkgs.nixlore.dev> <497061.rc2921676129@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: Build failure: telegram-desktop (zip.h: No such file or directory)
+Date: Thu, 12 Mar 2026 01:14:46 +0000
+Message-ID: <497549.c4043235523@nixpkgs.nixlore.dev>
+In-Reply-To: <497549@nixpkgs.nixlore.dev>
+References: <497549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497061#discussion_r2921692938
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497549#issuecomment-4043235523
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tt/tts-mod-vault/package.nix b/pkgs/by-name/tt/tts-mod-vault/package.nix
-> @@ -32,10 +37,38 @@ flutter329.buildFlutterApplication rec {
->  
->    nativeBuildInputs = [ copyDesktopItems ];
->  
-> +  preBuild = ''
-> +    cp ${writeText ".env" ''
-> +      SUPABASE_URL=https://pdrmmvvtindfbpxlcdps.supabase.co
-> +      SUPABASE_PUBLISHABLE_KEY=sb_publishable_CF6qzs1W8zd_hcVWHSCdVw__2SRB60p
-> +    ''} .env
-
-What's the point of this? It seems pointless.
+Let's go with the same fix on staging-next: https://github.com/NixOS/nixpkgs/pull/499107
