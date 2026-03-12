@@ -1,15 +1,178 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.2 -> 1.29.3
-Date: Thu, 12 Mar 2026 07:33:15 +0000
-Message-ID: <499037.merged.1773300795@nixpkgs.nixlore.dev>
-In-Reply-To: <499037@nixpkgs.nixlore.dev>
-References: <499037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] swh: unbreak on `aarch64-darwin`
+Date: Thu, 12 Mar 2026 07:47:48 +0000
+Message-ID: <498641.c4044691395@nixpkgs.nixlore.dev>
+In-Reply-To: <498641@nixpkgs.nixlore.dev>
+References: <498641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498641#issuecomment-4044691395
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d554b97a84ca39bd03c3fb176e0ae117815fc0d8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 498641`
+Commit: [`580b9723018f174770b7aee7fd8947d7995a386c`](https://github.com/NixOS/nixpkgs/commit/580b9723018f174770b7aee7fd8947d7995a386c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/580b9723018f174770b7aee7fd8947d7995a386c..pull/498641/head))
+Merge: [`f4834bd3647d4402ccf8968ca631ccb8ab1cbeb4`](https://github.com/NixOS/nixpkgs/commit/f4834bd3647d4402ccf8968ca631ccb8ab1cbeb4)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/22990692083
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 78 packages failed to build:
+
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python313Packages.dvc.dist)
+- froide-govplan
+- froide-govplan.dist
+- glitchtip
+- lasuite-docs
+- lasuite-docs.dist
+- lasuite-meet
+- lasuite-meet.dist
+- mediagoblin
+- mediagoblin.dist
+- paperless-ngx
+- paperless-ngx.dist
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-batches.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.celery-singleton
+- python313Packages.celery-singleton.dist
+- python313Packages.celery.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-celery-results
+- python313Packages.django-celery-results.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-google-analytics-app
+- python313Packages.django-google-analytics-app.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.django-lasuite
+- python313Packages.django-lasuite.dist
+- python313Packages.django-raster
+- python313Packages.django-raster.dist
+- python313Packages.django-structlog
+- python313Packages.django-structlog.dist
+- python313Packages.djmail
+- python313Packages.djmail.dist
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-hdfs.dist
+- python313Packages.dvc-task
+- python313Packages.dvc-task.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+- python313Packages.flower
+- python313Packages.flower.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.opentelemetry-instrumentation-celery.dist
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.tenant-schemas-celery
+- python313Packages.tenant-schemas-celery.dist
+- python314Packages.swh-export
+- python314Packages.swh-export.dist
+- python314Packages.swh-journal
+- python314Packages.swh-journal.dist
+- python314Packages.swh-objstorage
+- python314Packages.swh-objstorage.dist
+- python314Packages.swh-scanner
+- python314Packages.swh-scanner.dist
+- python314Packages.swh-storage
+- python314Packages.swh-storage.dist
+- python314Packages.swh-web-client
+- python314Packages.swh-web-client.dist
+- swh
+
+  :white_check_mark: 20 packages built:
+
+- python313Packages.swh-auth
+- python313Packages.swh-auth.dist
+- python313Packages.swh-core
+- python313Packages.swh-core.dist
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- python313Packages.swh-shard
+- python313Packages.swh-shard.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+- python313Packages.swh-web-client
+- python313Packages.swh-web-client.dist
+- python314Packages.swh-auth
+- python314Packages.swh-auth.dist
+- python314Packages.swh-core
+- python314Packages.swh-core.dist
+- python314Packages.swh-shard
+- python314Packages.swh-shard.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python313Packages.celery
+<pre>patching script interpreter paths in /nix/store/flqi8zb6ka5qvwpikmsgnr8g27r4pyis-python3.13-celery-5.6.2-dist
+Rewriting #!/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12/bin/python3.13 to #!/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12
+wrapping `/nix/store/8i238v865l0k5h0ais6w1g4s3f0cn3bp-python3.13-celery-5.6.2/bin/celery&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: celery
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;swh/journal/tests/test_pytest_plugin.py&quot; does not match any paths. Aborting</pre>
+
+python313Packages.swh-journal
+<pre>  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
+  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py&quot;, line 512 in __call__
+  File &quot;/nix/store/pk1afl6iqf9mq8rf12rl2kg5jysxjbq1-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 396 in pytest_runtestloop
+  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_callers.py&quot;, line 121 in _multicall
+  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
+  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py&quot;, line 512 in __call__
+  File &quot;/nix/store/pk1afl6iqf9mq8rf12rl2kg5jysxjbq1-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 372 in _main
+  File &quot;/nix/store/pk1afl6iqf9mq8rf12rl2kg5jysxjbq1-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 318 in wrap_session
+  File &quot;/nix/store/pk1afl6iqf9mq8rf12rl2kg5jysxjbq1-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 365 in pytest_cmdline_main
+  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_callers.py&quot;, line 121 in _multicall
+  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
+  File &quot;/nix/store/wrapc9wiiik1bca8jgv7vi40bccfd65c-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py&quot;, line 512 in __call__
+  File &quot;/nix/store/pk1afl6iqf9mq8rf12rl2kg5jysxjbq1-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py&quot;, line 199 in main
+  File &quot;/nix/store/pk1afl6iqf9mq8rf12rl2kg5jysxjbq1-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py&quot;, line 223 in console_main
+  File &quot;/nix/store/pk1afl6iqf9mq8rf12rl2kg5jysxjbq1-python3.13-pytest-9.0.2/lib/python3.13/site-packages/pytest/__main__.py&quot;, line 9 in &lt;module&gt;
+  File &quot;&lt;frozen runpy&gt;&quot;, line 88 in _run_code
+  File &quot;&lt;frozen runpy&gt;&quot;, line 198 in _run_module_as_main
+
+Extension modules: charset_normalizer.md, requests.packages.charset_normalizer.md, requests.packages.chardet.md, confluent_kafka.cimpl, msgpack._cmsgpack (total: 5)
+/nix/store/6796m32bwafjl2216vq871jfdh63yjdv-pytest-check-hook/nix-support/setup-hook: line 23: 20129 Segmentation fault: 11     /nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
