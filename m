@@ -1,15 +1,34 @@
-From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mattermost-api
-Date: Wed, 11 Mar 2026 15:03:47 +0000
-Message-ID: <486356.c4039861843@nixpkgs.nixlore.dev>
-In-Reply-To: <486356@nixpkgs.nixlore.dev>
-References: <486356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Thu, 12 Mar 2026 06:38:33 +0000
+Message-ID: <486412.rc2922603128@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.rc2913919037@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.rc2913919037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486356#issuecomment-4039861843
-X-GitHub-Login: GeoffreyFrogeye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r2922603128
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's an upstream issue: https://github.com/matterhorn-chat/mattermost-api/pull/65 . This is fixed upstream, now we just need to wait for a release.
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    copyDesktopItems
+> +    pnpmConfigHook
+> +    pnpm_10
+> +    wails
+> +    makeWrapper
+> +    wrapGAppsHook3
+
+```nix
+  dontWrapGApps = true;
+
+
+  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+```
+
+Is this correct?
