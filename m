@@ -1,15 +1,52 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sort: 2.1.0 -> 2.1.1
-Date: Thu, 12 Mar 2026 13:50:45 +0000
-Message-ID: <499243.c4046934752@nixpkgs.nixlore.dev>
-In-Reply-To: <499243@nixpkgs.nixlore.dev>
-References: <499243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-25.11] kimai: add an upstream patch to fix CVE-2026-28685
+Date: Thu, 12 Mar 2026 13:51:52 +0000
+Message-ID: <499270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499243#issuecomment-4046934752
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499270
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This is done instead of bumping Kimai to 2.51.0 because Kimai 2.50.0 introduces a breaking change in which it "removed support for file:// urls in Markdown" [^1].
+
+Fixes https://github.com/NixOS/nixpkgs/issues/497620 for 25.11.
+
+[^1]: https://github.com/kimai/kimai/releases/tag/2.50.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499270
+base-commit: adcd3f4ca3f16307452bfe6224a89165cf0807b4
