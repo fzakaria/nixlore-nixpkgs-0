@@ -1,42 +1,62 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rusty-path-of-building: 0.2.11 -> 0.2.13
-Date: Thu, 12 Mar 2026 17:10:21 +0000
-Message-ID: <499318.patch.185dcb40ff7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rusty-path-of-building: use finalAttrs, tag instead of rev
+Date: Thu, 12 Mar 2026 17:10:22 +0000
+Message-ID: <499318.patch.975243a556d7@nixpkgs.nixlore.dev>
 In-Reply-To: <499318@nixpkgs.nixlore.dev>
 References: <499318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499318/commits/185dcb40ff7d802f8614f1002e7c60f8cb4fde8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499318/commits/975243a556d7a644a8827bd092ea3959ab224fc0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rusty-path-of-building/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/rusty-path-of-building/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
-index ab077ba4dffe..0d8c9e289e29 100644
+index 0d8c9e289e29..499a6280a8dd 100644
 --- a/pkgs/by-name/ru/rusty-path-of-building/package.nix
 +++ b/pkgs/by-name/ru/rusty-path-of-building/package.nix
-@@ -19,16 +19,16 @@
+@@ -17,14 +17,14 @@
+   libxcursor,
+   libx11,
  }:
- rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
    pname = "rusty-path-of-building";
--  version = "0.2.11";
-+  version = "0.2.13";
+   version = "0.2.13";
  
    src = fetchFromGitHub {
      owner = "meehl";
      repo = "rusty-path-of-building";
-     rev = "v${version}";
--    hash = "sha256-oDhapNQ5yiZFolI7ChDC7SjPkmkeUAutRmQt/AorStA=";
-+    hash = "sha256-4lxMQfENucDaDZov82iZD5DMgksLuJ/2nXUKYYf/m/w=";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-4lxMQfENucDaDZov82iZD5DMgksLuJ/2nXUKYYf/m/w=";
    };
  
--  cargoHash = "sha256-GEHsHxGAzD7UEte1XsoqOXLkFaquNUCMqTO5j+lVguA=";
-+  cargoHash = "sha256-PeVVDOWFYoDKkCy+UV5ikFwrHTK93zt2WZ3Oxp0ez1Y=";
+@@ -46,8 +46,8 @@ rustPlatform.buildRustPackage rec {
+     # this is weird and vendored and should probably stay that way
+     (luajit.pkgs.buildLuaPackage {
+       pname = "lzip";
+-      inherit version;
+-      src = "${src}/lua/libs/lzip";
++      inherit (finalAttrs) version;
++      src = "${finalAttrs.src}/lua/libs/lzip";
  
-   nativeBuildInputs = [
-     pkg-config
+       nativeBuildInputs = [ pkg-config ];
+       buildInputs = [ zlib ];
+@@ -119,9 +119,9 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "A cross-platform runtime for Path of Building and Path of Building 2.";
+     homepage = "https://github.com/meehl/rusty-path-of-building";
+-    changelog = "https://github.com/meehl/rusty-path-of-building/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/meehl/rusty-path-of-building/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ k900 ];
+     mainProgram = "rusty-path-of-building";
+   };
+-}
++})
