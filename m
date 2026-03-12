@@ -1,17 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updateAutotoolsGnuConfigScriptsHook: fix error: attribute 'shell'
-Date: Thu, 12 Mar 2026 09:31:16 +0000
-Message-ID: <497701.r3935122075@nixpkgs.nixlore.dev>
-In-Reply-To: <497701@nixpkgs.nixlore.dev>
-References: <497701@nixpkgs.nixlore.dev>
+Subject: Re: decent-sampler: tarball doesn't exist
+Date: Thu, 12 Mar 2026 10:58:27 +0000
+Message-ID: <497975.reopened.1773313107@nixpkgs.nixlore.dev>
+In-Reply-To: <497975@nixpkgs.nixlore.dev>
+References: <497975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497701#pullrequestreview-3935122075
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497975
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+Reopened.
