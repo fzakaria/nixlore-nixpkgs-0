@@ -1,34 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] surfshark: init
-Date: Thu, 12 Mar 2026 00:34:21 +0000
-Message-ID: <498676.rc2921653871@nixpkgs.nixlore.dev>
-In-Reply-To: <498676.patch.a54244d311db@nixpkgs.nixlore.dev>
-References: <498676@nixpkgs.nixlore.dev> <498676.patch.a54244d311db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.9.4 -> 0.9.5
+Date: Thu, 12 Mar 2026 00:36:04 +0000
+Message-ID: <498756.rc2921658006@nixpkgs.nixlore.dev>
+In-Reply-To: <498756.rc2920927833@nixpkgs.nixlore.dev>
+References: <498756@nixpkgs.nixlore.dev> <498756.rc2920927833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676#discussion_r2921653871
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498756#discussion_r2921658006
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/surfshark/package.nix b/pkgs/by-name/su/surfshark/package.nix
-> @@ -0,0 +1,160 @@
+> diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+> @@ -10,16 +10,16 @@
 > [...]
-> +      $out/share/surfshark/libvulkan.so.1
-> +
-> +    # Patch bundled GL libs rpath
-> +    patchelf $out/share/surfshark/lib*GL* --set-rpath ${libPath} || true
-> +
-> +    makeBinaryWrapper $out/share/surfshark/surfshark $out/bin/surfshark \
-> +      --add-flags "--no-sandbox" \
-> +      --prefix PATH : ${binPath} \
+> -    hash = "sha256-WtNnBw0/eAz/uO/dlD2yRZHW38CXIT8zhh4lZ3HaIFs=";
+> +    hash = "sha256-ymxT6AGBDTfiMbpU4Ou/SwAnUZF3vKvtt/BgWRtQTJc=";
+>    };
+>  
+> -  cargoHash = "sha256-8SLBsYtO6qVihc/C9R3ZptHCKgl2iXiQrOWqgDBXdTc=";
+> +  cargoHash = "sha256-G1RLUFnQVX6tbLIF6ql6RDGZUwGPGFBHgx15KT3/tNQ=";
+>  
+>    cargoPatches = [ ./Cargo.patch ];
 
-```suggestion
-      --prefix PATH : ${lib.makeBinPath [
-        coreutils
-        procps
-        which
-        iputils
-      ]} \
-```
+I'm not sure, but it seems there's no problem.
