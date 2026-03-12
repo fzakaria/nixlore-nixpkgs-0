@@ -1,42 +1,50 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zynaddsubfx.mruby-zest: build with gcc14 to fix unresponsive ui
-Date: Thu, 12 Mar 2026 00:27:48 +0000
-Message-ID: <499096.patch.b743b5a348bb@nixpkgs.nixlore.dev>
-In-Reply-To: <499096@nixpkgs.nixlore.dev>
-References: <499096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: computing python3 deps
+Date: Thu, 12 Mar 2026 00:33:58 +0000
+Message-ID: <499097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499096/commits/b743b5a348bbb659bebfbc294edc76430c147ad8
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499097
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zy/zynaddsubfx/mruby-zest/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+this should be a simple refactor as part of self-documenting neovim interface.
+The type of `pluginPython3Packages` might be too restrictive compared to
+how it's used in the while (with null ?). Hopefully it doesn't trigger too many issues.
 
-diff --git a/pkgs/by-name/zy/zynaddsubfx/mruby-zest/default.nix b/pkgs/by-name/zy/zynaddsubfx/mruby-zest/default.nix
-index 2ac6578b2b66..5a86f6e88d2c 100644
---- a/pkgs/by-name/zy/zynaddsubfx/mruby-zest/default.nix
-+++ b/pkgs/by-name/zy/zynaddsubfx/mruby-zest/default.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  stdenv,
-+  gcc14Stdenv,
-   fetchFromGitHub,
-   bison,
-   pkg-config,
-@@ -11,7 +11,10 @@
-   libx11,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+# UI becomes unresponsive when built with GCC 15
-+# (building with -std=gnu17 does not fix the issue)
-+# https://github.com/mruby-zest/mruby-zest-build/issues/127
-+gcc14Stdenv.mkDerivation (finalAttrs: {
-   pname = "mruby-zest";
-   version = "3.0.6";
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499097
+base-commit: dfb8027c0c19cee69cd0e44e948264e19dc16d6a
