@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] pkcs11-provider: 1.1 -> 1.2.0; kryoptic: 1.4.0 -> 1.5.0
-Date: Thu, 12 Mar 2026 05:37:29 +0000
-Message-ID: <498727.merged.1773293849@nixpkgs.nixlore.dev>
-In-Reply-To: <498727@nixpkgs.nixlore.dev>
-References: <498727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythonkuma: 0.3.2 -> 0.5.0
+Date: Thu, 12 Mar 2026 05:40:04 +0000
+Message-ID: <499044.c4044124827@nixpkgs.nixlore.dev>
+In-Reply-To: <499044@nixpkgs.nixlore.dev>
+References: <499044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498727
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499044#issuecomment-4044124827
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 31ab97076c0a13b3926644526dd3d953fe228dad.
+If you close r-ryantm's PRs, it will create new ones.  So in these cases it seems better to explain and e.g. draft it.
