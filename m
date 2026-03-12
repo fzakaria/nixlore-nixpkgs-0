@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: 1.1.0 -> 1.1.1
-Date: Thu, 12 Mar 2026 14:22:44 +0000
-Message-ID: <498883.c4047165781@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2026 14:23:04 +0000
+Message-ID: <498883.r3937057809@nixpkgs.nixlore.dev>
 In-Reply-To: <498883@nixpkgs.nixlore.dev>
 References: <498883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498883#issuecomment-4047165781
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498883#pullrequestreview-3937057809
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 498883 --package nixosTests.immich-vectorchord-reindex --package postgresqlPackages.vectorchord.tests --package nixosTests.immic`
+Command: `nixpkgs-review pr 498883 --additional-package postgresql14Packages.vectorchord.tests --additional-package postgresql17Packages.vectorchord.tests --additional-package immich.tests --additional-package postgresql16Packages.vectorchord.tests --additional-package postgresql18Packages.vectorchord.tests --additional-package postgresql15Packages.vectorchord.tests`
 Commit: `417e6ca955bedff7dabd7ceb7217133a71245ead`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 tests built:
+  :white_check_mark: 13 packages built:
 
-- nixosTests.immich-vectorchord-migration
-- nixosTests.immich-vectorchord-reindex
-
-  :white_check_mark: 1 package built:
-
-- postgresqlPackages.vectorchord.tests.extension
+- immich.tests.immich
+- immich.tests.immich-vectorchord-migration
+- immich.tests.immich-vectorchord-reindex
+- postgresql14Packages.vectorchord
+- postgresql14Packages.vectorchord.tests.extension
+- postgresql15Packages.vectorchord
+- postgresql15Packages.vectorchord.tests.extension
+- postgresql16Packages.vectorchord
+- postgresql16Packages.vectorchord.tests.extension
+- postgresqlPackages.vectorchord (postgresql17Packages.vectorchord)
+- postgresql17Packages.vectorchord.tests.extension
+- postgresql18Packages.vectorchord
+- postgresql18Packages.vectorchord.tests.extension
