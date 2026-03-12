@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "swarzarossa" <swarzarossa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsp-plugins: 1.2.26 -> 1.2.27
-Date: Thu, 12 Mar 2026 15:13:32 +0000
-Message-ID: <499280.patch.b8f1ecb71b50@nixpkgs.nixlore.dev>
-In-Reply-To: <499280@nixpkgs.nixlore.dev>
-References: <499280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stm32cubemx: 6.15.0 -> 6.17.0
+Date: Thu, 12 Mar 2026 15:14:07 +0000
+Message-ID: <499281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499280/commits/b8f1ecb71b509ba5e1de58752ae704ef47b3d010
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499281
+X-GitHub-Login: swarzarossa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lsp-plugins/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I updated stm32cubemx to the newest version by updating the version number and the hash.
 
-diff --git a/pkgs/by-name/ls/lsp-plugins/package.nix b/pkgs/by-name/ls/lsp-plugins/package.nix
-index bd5df5a9eab2..c8c6a5244361 100644
---- a/pkgs/by-name/ls/lsp-plugins/package.nix
-+++ b/pkgs/by-name/ls/lsp-plugins/package.nix
-@@ -39,7 +39,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lsp-plugins";
--  version = "1.2.26";
-+  version = "1.2.27";
- 
-   outputs = [
-     "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/lsp-plugins/lsp-plugins/releases/download/${finalAttrs.version}/lsp-plugins-src-${finalAttrs.version}.tar.gz";
--    hash = "sha256-RIMqmSJkF90u+nSICZCj3nGrAx1mfUXsPQb3lXicCfM=";
-+    hash = "sha256-AirMrXIb7ShPrURdzImss7nR8Scxkh2+HtvQzeZy4aM=";
-   };
- 
-   # By default, GStreamer plugins are installed right alongside GStreamer itself
+## Things done
+
+- Built on platform:
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499281
+base-commit: db1bffd408f89a4352789e5f5aab02166d6adf63
