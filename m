@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boto3-stubs: 1.42.63 -> 1.42.66
-Date: Thu, 12 Mar 2026 08:14:05 +0000
-Message-ID: <499140.closed.1773303245@nixpkgs.nixlore.dev>
-In-Reply-To: <499140@nixpkgs.nixlore.dev>
-References: <499140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.70 -> 2.1.74
+Date: Thu, 12 Mar 2026 08:14:59 +0000
+Message-ID: <499165.r3934706679@nixpkgs.nixlore.dev>
+In-Reply-To: <499165@nixpkgs.nixlore.dev>
+References: <499165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499165#pullrequestreview-3934706679
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
