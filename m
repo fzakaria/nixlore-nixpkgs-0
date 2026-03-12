@@ -1,15 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.57.1598 -> 2.62.1641
-Date: Mon, 09 Mar 2026 18:24:56 +0000
-Message-ID: <485304.c4025856995@nixpkgs.nixlore.dev>
-In-Reply-To: <485304@nixpkgs.nixlore.dev>
-References: <485304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/rustc-wrapper: use explicit substitution instead of substituteAll
+Date: Thu, 12 Mar 2026 02:12:42 +0000
+Message-ID: <485294.c4043410218@nixpkgs.nixlore.dev>
+In-Reply-To: <485294@nixpkgs.nixlore.dev>
+References: <485294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485304#issuecomment-4025856995
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485294#issuecomment-4043410218
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Yethal yeah indeed. Don't let this discourage you from submitting PRs in the future though!
+I assume you meant `lib.escapeShellArg(s)`? Couldn't find `escapeShellString` anywhere.
