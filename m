@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trajan: 1.0.0 -> 1.0.1
-Date: Thu, 12 Mar 2026 18:57:16 +0000
-Message-ID: <499343.patch.02231a6c7935@nixpkgs.nixlore.dev>
-In-Reply-To: <499343@nixpkgs.nixlore.dev>
-References: <499343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cine: 1.0.9 -> 1.1.0
+Date: Thu, 12 Mar 2026 18:57:24 +0000
+Message-ID: <499095.c4049234872@nixpkgs.nixlore.dev>
+In-Reply-To: <499095@nixpkgs.nixlore.dev>
+References: <499095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499343/commits/02231a6c793537b86853762df37ac856b70dd54c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499095#issuecomment-4049234872
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trajan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@pancaek wants to merge this PR.
 
-diff --git a/pkgs/by-name/tr/trajan/package.nix b/pkgs/by-name/tr/trajan/package.nix
-index 0c15022131fb..698e959f0866 100644
---- a/pkgs/by-name/tr/trajan/package.nix
-+++ b/pkgs/by-name/tr/trajan/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "trajan";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "trajan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ji4IkImpDRQr8BuJCIqRfxyEWFD3Ux99D5lP3ALt+OQ=";
-+    hash = "sha256-1YtwO4xT1KO1wZjeMEMpxbMsUXFgaprnAmhXqqFV9Xs=";
-   };
- 
--  vendorHash = "sha256-Vr9MkEJZOIrryhGOWrUq76J8B7+2bzf5BOV4omVDIY8=";
-+  vendorHash = "sha256-xJdfYpVjpkyKlSPeQZ6SlNuq4ckyLw0kA66LXweS1dU=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: pancaek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pancaek is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
