@@ -1,38 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nfs-utils: 2.8.5 -> 2.8.6
-Date: Thu, 12 Mar 2026 10:46:18 +0000
-Message-ID: <499213.patch.38df53fa71c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] warzone2100: 4.6.2 -> 4.6.3
+Date: Thu, 12 Mar 2026 10:46:19 +0000
+Message-ID: <499213.patch.742c4cb6959c@nixpkgs.nixlore.dev>
 In-Reply-To: <499213@nixpkgs.nixlore.dev>
 References: <499213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499213/commits/38df53fa71c93bd5e7a3433556e1f606de80ecb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499213/commits/742c4cb6959c13b7db46140e503ad342a9e898ec
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.kernel.org/pub/linux/utils/nfs-utils/2.8.6/2.8.6-Changelog
-(cherry picked from commit b419cdf5a60eb6a816fd125f5325d3be6571dbf5)
+(cherry picked from commit 0a46e5c308757e23938f3dd3e2c26c0bc0600873)
 ---
- pkgs/by-name/nf/nfs-utils/package.nix | 4 ++--
+ pkgs/by-name/wa/warzone2100/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nf/nfs-utils/package.nix b/pkgs/by-name/nf/nfs-utils/package.nix
-index 9614ea6a62f2..f16b1934d474 100644
---- a/pkgs/by-name/nf/nfs-utils/package.nix
-+++ b/pkgs/by-name/nf/nfs-utils/package.nix
-@@ -41,11 +41,11 @@ in
+diff --git a/pkgs/by-name/wa/warzone2100/package.nix b/pkgs/by-name/wa/warzone2100/package.nix
+index 4f050b508f6d..72949f4a9cd2 100644
+--- a/pkgs/by-name/wa/warzone2100/package.nix
++++ b/pkgs/by-name/wa/warzone2100/package.nix
+@@ -49,11 +49,11 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "nfs-utils";
--  version = "2.8.5";
-+  version = "2.8.6";
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname;
+-  version = "4.6.2";
++  version = "4.6.3";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/utils/nfs-utils/${version}/nfs-utils-${version}.tar.xz";
--    hash = "sha256-sTykqd9EGGvb4QdRSyJzLUJD94X5Xa8vuGr8HtuhW7s=";
-+    hash = "sha256-K9ezToCafv8vS8X8X9luvNZqVFi0caJwy9LcFpsBFVA=";
+     url = "mirror://sourceforge/project/warzone2100/releases/${finalAttrs.version}/warzone2100_src.tar.xz";
+-    hash = "sha256-hWIW2r6vLgOuj351jDlbJ9IYif6LX+RfOvznAP3n1x8=";
++    hash = "sha256-Qx/iQ2z/loeOLtTtxtBzlFOtYpPWQwtYMt6bUi/wsTo=";
    };
  
-   # libnfsidmap is built together with nfs-utils from the same source,
+   buildInputs = [
