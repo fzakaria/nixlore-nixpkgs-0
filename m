@@ -1,48 +1,39 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "System administrator" <root@jonquille.jonquille>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] cockpit-zfs, fzf-zsh-plugin, jmc2obj, melos: add update script and update
-Date: Thu, 12 Mar 2026 15:59:42 +0000
-Message-ID: <499297@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] cockpit-zfs: 1.2.12-2 -> 1.2.16
+Date: Thu, 12 Mar 2026 15:59:43 +0000
+Message-ID: <499297.patch.fe0787ab2833@nixpkgs.nixlore.dev>
+In-Reply-To: <499297@nixpkgs.nixlore.dev>
+References: <499297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499297/commits/fe0787ab283397ac3f6ea4204f0e6ec5577588c9
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the packages I am the maintainer of and add an update script when the default r-ryantm process is not enough.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499297
-base-commit: 34aaa06717fc97918aae07c65564308f42bc9f8f
+ pkgs/by-name/co/cockpit-zfs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/cockpit-zfs/package.nix b/pkgs/by-name/co/cockpit-zfs/package.nix
+index 134cd2a35477..7bf1b7338b26 100644
+--- a/pkgs/by-name/co/cockpit-zfs/package.nix
++++ b/pkgs/by-name/co/cockpit-zfs/package.nix
+@@ -28,14 +28,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cockpit-zfs";
+-  version = "1.2.12-2";
++  version = "1.2.16";
+ 
+   src = fetchFromGitHub {
+     owner = "45Drives";
+     repo = "cockpit-zfs";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-oeXSOxogfAazRsKfngq2+DOyo//wRJQSqm7gaCza4WY=";
++    hash = "sha256-d1wurTha4LIe01oogJZHfLdTvBnEsNG9sGO8CfyS+GE=";
+   };
+ 
+   missingHashes = ./missing-hashes.json;
