@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.colcon-cargo: disable broken tests
-Date: Thu, 12 Mar 2026 20:31:27 +0000
-Message-ID: <499366.c4049833615@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2026 20:31:30 +0000
+Message-ID: <499366.c4049834048@nixpkgs.nixlore.dev>
 In-Reply-To: <499366@nixpkgs.nixlore.dev>
 References: <499366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499366#issuecomment-4049833615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499366#issuecomment-4049834048
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 499366`
 Commit: `c382b2eda8a00691415e2df160ab80bdfad4359d`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 4 packages built:
 
