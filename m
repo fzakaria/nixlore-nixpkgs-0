@@ -1,45 +1,51 @@
-From: "Bryan Honof" <bryanhonof@gmail.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch: sync supportedTorchCudaCapabilities
-Date: Thu, 12 Mar 2026 10:51:05 +0000
-Message-ID: <499216.patch.427a7c0421c9@nixpkgs.nixlore.dev>
-In-Reply-To: <499216@nixpkgs.nixlore.dev>
-References: <499216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] decent-sampler: 1.13.12 -> 1.16.0
+Date: Thu, 12 Mar 2026 10:53:26 +0000
+Message-ID: <499217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499216/commits/427a7c0421c9ae7a6c696ee8ff39228834a99f4a
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499217
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like these weren't synced since a while?
----
- pkgs/development/python-modules/torch/source/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Backporting as upstream url's have changed so existing build doesn't work.
+Closes #497975
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index ed985066ba62..41315bb018f0 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -118,7 +118,7 @@ let
- 
-   setBool = v: if v then "1" else "0";
- 
--  # https://github.com/pytorch/pytorch/blob/v2.8.0/torch/utils/cpp_extension.py#L2411-L2414
-+  # https://github.com/pytorch/pytorch/blob/v2.10.0/torch/utils/cpp_extension.py#L2411-L2414
-   supportedTorchCudaCapabilities =
-     let
-       real = [
-@@ -140,10 +140,9 @@ let
-         "9.0"
-         "9.0a"
-         "10.0"
--        "10.0"
-         "10.0a"
--        "10.1"
--        "10.1a"
-+        "11.0"
-+        "11.0a"
-         "10.3"
-         "10.3a"
-         "12.0"
+(cherry picked from commit 5efde86201fc2885c4f5c0c389a1c9da13aac690)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499217
+base-commit: 6898c984f934ca286d1feb96e56db26bd82d8bf0
