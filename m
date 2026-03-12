@@ -1,15 +1,27 @@
-From: "deraffe" <deraffe@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networkmanager: cannot connect to WPA-EAP Wi-Fi due to /etc/ssl/certs/ca-bundle.crt being "invalid"
-Date: Tue, 10 Mar 2026 22:00:46 +0000
-Message-ID: <476757.c4034736169@nixpkgs.nixlore.dev>
-In-Reply-To: <476757@nixpkgs.nixlore.dev>
-References: <476757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-rabbitmq: init at 2.19.2
+Date: Thu, 12 Mar 2026 15:51:21 +0000
+Message-ID: <476900.rc2925644540@nixpkgs.nixlore.dev>
+In-Reply-To: <476900.rc2709064550@nixpkgs.nixlore.dev>
+References: <476900@nixpkgs.nixlore.dev> <476900.rc2709064550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476757#issuecomment-4034736169
-X-GitHub-Login: deraffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476900#discussion_r2925644540
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying the patches for [`wpa_supplicant`](https://lists.infradead.org/pipermail/hostap/2025-December/044128.html) and [`networkmanager`](https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/2334) with an overlay also works. The latter is already included in NetworkManager `1.56.0`.
+> diff --git a/pkgs/by-name/ku/kubectl-rabbitmq/package.nix b/pkgs/by-name/ku/kubectl-rabbitmq/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  name = "kubectl-rabbitmq";
+> +  runtimeInputs = [
+> +    coreutils
+> +    kubectl-rabbitmq
+> +  ];
+> +  text = ''
+> +    kubectl-rabbitmq "$@"
+> +  '';
+
+sorry, just got back to it. In the meantime, kubectl-rabbitmq stopped being a bash script and it's now in Go, so it's no longer relevant
