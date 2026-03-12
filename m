@@ -1,20 +1,28 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc914.hie-bios: use latest hackage version
-Date: Thu, 12 Mar 2026 04:09:08 +0000
-Message-ID: <498910.c4043792386@nixpkgs.nixlore.dev>
-In-Reply-To: <498910@nixpkgs.nixlore.dev>
-References: <498910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.2 -> 1.29.3
+Date: Thu, 12 Mar 2026 04:13:12 +0000
+Message-ID: <499037.c4043809260@nixpkgs.nixlore.dev>
+In-Reply-To: <499037@nixpkgs.nixlore.dev>
+References: <499037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498910#issuecomment-4043792386
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499037#issuecomment-4043809260
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that we disable tests for hie-bios, we have low confidence that this actually works in practice, right?
+@phanirithvij wants to merge this PR.
 
-Oh so that is why my "use latest hie-bios on 9.14" override was failing at the test suite - it already failed before and we just disabled the tests but I lost the dontCheck with my override.
-Made 9.14 hie-bios work as before https://github.com/NixOS/nixpkgs/commit/34f316a97a3e0e69bea9b44cd1142f7e73557437 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
 
-I'll see if I can make the tests not fail in the first place since I poked around there recently: https://github.com/haskell/hie-bios/pull/487
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
