@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: 1.27.1 -> 1.28.0
-Date: Wed, 11 Mar 2026 12:00:06 +0000
-Message-ID: <473921.c4038735430@nixpkgs.nixlore.dev>
-In-Reply-To: <473921@nixpkgs.nixlore.dev>
-References: <473921@nixpkgs.nixlore.dev>
+Subject: Re: rust-bindgen/rustPlatform.bindgenHook: Missing target triplet (& ABI) fixes from CC wrapper
+Date: Thu, 12 Mar 2026 09:31:40 +0000
+Message-ID: <473862.c4045248052@nixpkgs.nixlore.dev>
+In-Reply-To: <473862@nixpkgs.nixlore.dev>
+References: <473862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473921#issuecomment-4038735430
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473862#issuecomment-4045248052
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stunkymonkey Why did the patches not get applied?
+So far we have considered it the responsibility of the build system to pass target flags to bindgen (hence us setting this up in the Meson cross file), rather than the wrapper.  From memory quite a lot of thought went into doing it that way and I proposed doing it in the bindgen wrapper initially.
