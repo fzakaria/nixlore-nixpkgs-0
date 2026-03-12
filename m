@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nutpie: 0.16.7 -> 0.16.8
-Date: Thu, 12 Mar 2026 00:09:21 +0000
-Message-ID: <499030.merged.1773274161@nixpkgs.nixlore.dev>
-In-Reply-To: <499030@nixpkgs.nixlore.dev>
-References: <499030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] buildstream: 2.6.0 -> 2.7.0
+Date: Thu, 12 Mar 2026 00:10:42 +0000
+Message-ID: <498933.merged.1773274242@nixpkgs.nixlore.dev>
+In-Reply-To: <498933@nixpkgs.nixlore.dev>
+References: <498933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499030
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498933
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5648767c28de8f681f24437fe19c66e132dac1c8.
+Merged into release-25.11 as 42d9faa25071fea9034d4fb9856a54199282313f.
