@@ -1,17 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptabase: 1.84.3 -> 1.85.1
-Date: Thu, 12 Mar 2026 20:30:01 +0000
-Message-ID: <499114.r3939555695@nixpkgs.nixlore.dev>
-In-Reply-To: <499114@nixpkgs.nixlore.dev>
-References: <499114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.colcon-cargo: disable broken tests
+Date: Thu, 12 Mar 2026 20:31:27 +0000
+Message-ID: <499366.c4049833615@nixpkgs.nixlore.dev>
+In-Reply-To: <499366@nixpkgs.nixlore.dev>
+References: <499366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499114#pullrequestreview-3939555695
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499366#issuecomment-4049833615
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499366`
+Commit: `c382b2eda8a00691415e2df160ab80bdfad4359d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.colcon-cargo
+- python313Packages.colcon-cargo.dist
+- python314Packages.colcon-cargo
+- python314Packages.colcon-cargo.dist
