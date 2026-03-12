@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] surfshark: init
-Date: Thu, 12 Mar 2026 00:33:45 +0000
-Message-ID: <498676.rc2921652682@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2026 00:33:54 +0000
+Message-ID: <498676.rc2921653047@nixpkgs.nixlore.dev>
 In-Reply-To: <498676.patch.a54244d311db@nixpkgs.nixlore.dev>
 References: <498676@nixpkgs.nixlore.dev> <498676.patch.a54244d311db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676#discussion_r2921652682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676#discussion_r2921653047
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,160 @@
 > [...]
 > +
-> +    # Patch bundled GL libs rpath
-> +    patchelf $out/share/surfshark/lib*GL* --set-rpath ${libPath} || true
-> +
-> +    makeBinaryWrapper $out/share/surfshark/surfshark $out/bin/surfshark \
-> +      --add-flags "--no-sandbox" \
-> +      --prefix PATH : ${binPath} \
-> +      --prefix LD_LIBRARY_PATH : ${libPath}
+> +  libPath = lib.makeLibraryPath (deps ++ [ (lib.getLib systemd) ]);
+> +  binPath = lib.makeBinPath [
+> +    coreutils
+> +    procps
+> +    which
+> +    iputils
+> +  ];
 
-We do not want to add all libraries to LD_LIBRARY_PATH. Please only add the required here and use patchelf for the rest.
+```suggestion
+```
