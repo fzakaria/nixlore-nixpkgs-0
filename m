@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dump_syms: 2.3.6 -> 2.3.7
-Date: Thu, 12 Mar 2026 00:44:48 +0000
-Message-ID: <498888.c4043140695@nixpkgs.nixlore.dev>
-In-Reply-To: <498888@nixpkgs.nixlore.dev>
-References: <498888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.9.4 -> 0.9.5
+Date: Thu, 12 Mar 2026 00:49:18 +0000
+Message-ID: <498756.rc2921689660@nixpkgs.nixlore.dev>
+In-Reply-To: <498756.rc2920927833@nixpkgs.nixlore.dev>
+References: <498756@nixpkgs.nixlore.dev> <498756.rc2920927833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498888#issuecomment-4043140695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498756#discussion_r2921689660
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+> @@ -10,16 +10,16 @@
+> [...]
+> -    hash = "sha256-WtNnBw0/eAz/uO/dlD2yRZHW38CXIT8zhh4lZ3HaIFs=";
+> +    hash = "sha256-ymxT6AGBDTfiMbpU4Ou/SwAnUZF3vKvtt/BgWRtQTJc=";
+>    };
+>  
+> -  cargoHash = "sha256-8SLBsYtO6qVihc/C9R3ZptHCKgl2iXiQrOWqgDBXdTc=";
+> +  cargoHash = "sha256-G1RLUFnQVX6tbLIF6ql6RDGZUwGPGFBHgx15KT3/tNQ=";
+>  
+>    cargoPatches = [ ./Cargo.patch ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-498888-to-release-25.11 origin/release-25.11
-cd .worktree/backport-498888-to-release-25.11
-git switch --create backport-498888-to-release-25.11
-git cherry-pick -x 7dd3eb9356d10b96666dfc4a1c089cf5bd268058
-```
+However, fetchCargoVendor has a problem and cannot handle dependencies with the same name.
