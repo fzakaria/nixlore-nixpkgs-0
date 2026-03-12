@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] maintainers/team-list: lxc: reuse github-teams membership
-Date: Thu, 12 Mar 2026 01:58:31 +0000
-Message-ID: <499119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/team-list: lxc: reuse github-teams membership
+Date: Thu, 12 Mar 2026 01:58:32 +0000
+Message-ID: <499119.patch.9c1925767f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <499119@nixpkgs.nixlore.dev>
+References: <499119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499119/commits/9c1925767f1b33e658e789409e6a6bb5136504a3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498260.
+This makes use of the already existing github-teams (which are automatically
+synced) to maintainers/github-teams.json to keep track of team membership.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 017b21c6f649bca921567afcf177d6456f9eaf9a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499119
-base-commit: 42d9faa25071fea9034d4fb9856a54199282313f
+ maintainers/team-list.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index c79a55689cce..3c791e8a9edf 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -626,14 +626,7 @@ with lib.maintainers;
+   };
+ 
+   lxc = {
+-    members = [
+-      aanderse
+-      adamcstephens
+-      megheaiulian
+-      mkg20001
+-    ];
+-    scope = "All things linuxcontainers. Incus, LXC, and related packages.";
+-    shortName = "lxc";
++    github = "lxc";
+   };
+ 
+   lxqt = {
