@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.8 -> 3.4.9
-Date: Thu, 12 Mar 2026 06:03:18 +0000
-Message-ID: <499156.reopened.1773295398@nixpkgs.nixlore.dev>
-In-Reply-To: <499156@nixpkgs.nixlore.dev>
-References: <499156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skim: 3.6.2 -> 4.0.0
+Date: Thu, 12 Mar 2026 06:03:19 +0000
+Message-ID: <499153.closed.1773295399@nixpkgs.nixlore.dev>
+In-Reply-To: <499153@nixpkgs.nixlore.dev>
+References: <499153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499153
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
