@@ -1,38 +1,25 @@
-From: "Ernst Solms" <es@powl.tech>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stm32cubemx: 6.15.0 -> 6.17.0
-Date: Thu, 12 Mar 2026 15:14:08 +0000
-Message-ID: <499281.patch.e7a847d2cd5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.15.0 -> 6.17.0
+Date: Thu, 12 Mar 2026 15:16:24 +0000
+Message-ID: <499281.r3937488496@nixpkgs.nixlore.dev>
 In-Reply-To: <499281@nixpkgs.nixlore.dev>
 References: <499281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499281/commits/e7a847d2cd5c623456eaef5b706e877bfe2b8423
-X-GitHub-Login: swarzarossa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499281#pullrequestreview-3937488496
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stm32cubemx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
-index 4e542ddbdf3b..3724ca671753 100644
---- a/pkgs/by-name/st/stm32cubemx/package.nix
-+++ b/pkgs/by-name/st/stm32cubemx/package.nix
-@@ -14,13 +14,13 @@ let
-   iconame = "STM32CubeMX";
-   package = stdenvNoCC.mkDerivation rec {
-     pname = "stm32cubemx";
--    version = "6.15.0";
-+    version = "6.17.0";
- 
-     src = fetchzip {
-       url = "https://sw-center.st.com/packs/resource/library/stm32cube_mx_v${
-         builtins.replaceStrings [ "." ] [ "" ] version
-       }-lin.zip";
--      hash = "sha256-50P+/uvNH3NN1UN+T3RxGgR8QYBIgBDA56mAEU4BipI=";
-+      hash = "sha256-OroIcdvNzCm7lyL62zNm4sbDgUb+GgJW50mqE1M1KT4=";
-       stripRoot = false;
-     };
- 
+Updates the Nix package definition for `stm32cubemx` to track the latest upstream release, keeping the pinned source version and fixed-output hash in sync.
+
+**Changes:**
+- Bump `stm32cubemx` from `6.15.0` to `6.17.0`.
+- Update the `fetchzip` fixed-output `sha256` hash for the new upstream archive.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
