@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jay: add wayland session, shell completions, update script
-Date: Thu, 12 Mar 2026 09:32:00 +0000
-Message-ID: <496158.c4045250071@nixpkgs.nixlore.dev>
-In-Reply-To: <496158@nixpkgs.nixlore.dev>
-References: <496158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-netgear-plus: init at 0.4.7
+Date: Thu, 12 Mar 2026 09:52:19 +0000
+Message-ID: <496282.rc2923468040@nixpkgs.nixlore.dev>
+In-Reply-To: <496282.rc2920255691@nixpkgs.nixlore.dev>
+References: <496282@nixpkgs.nixlore.dev> <496282.rc2920255691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496158#issuecomment-4045250071
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496282#discussion_r2923468040
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/py-netgear-plus/default.nix b/pkgs/development/python-modules/py-netgear-plus/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pytestCheckHook,
+> +  lxml,
+> +  requests,
+> +  hatchling,
+> +}:
+> +
+> +buildPythonPackage rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6545
+resolved in 26b342e265ae932caf11cee7a3cc71e337470a0b
