@@ -1,70 +1,40 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: Restrict `register-machine` to privileged users only.
-Date: Thu, 12 Mar 2026 22:59:26 +0000
-Message-ID: <499397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: Restrict `register-machine` to privileged users only
+Date: Thu, 12 Mar 2026 22:59:27 +0000
+Message-ID: <499397.patch.83817d62f7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <499397@nixpkgs.nixlore.dev>
+References: <499397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499397/commits/83817d62f7f9a5c503976163fb08dfa7b19d01c6
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/systemd/systemd/security/advisories/GHSA-4h6x-r8vx-3862
-
-Tested:
-
-- `systemd-machinectl`
-- `systemd-nspawn`
-- `containers-bridge`
-- `containers-custom-pkgs`
-- `containers-ephemeral`
-- `containers-extra_veth`
-- `containers-hosts`
-- `containers-imperative`
-- `containers-ip`
-- `containers-macvlans`
-- `containers-names`
-- `containers-nested`
-- `containers-physical_interfaces`
-- `containers-portforward`
-- `containers-reloadable`
-- `containers-require-bind-mounts`
-- `containers-restart_networking`
-- `containers-tmpfs`
-- `containers-unified-hierarchy`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499397
-base-commit: 43f5e27798ef78a35f9666a4c409bce9a25d9757
+ nixos/modules/system/boot/systemd.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index c5e6b28ae78d..38cd5a24d7e2 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -852,6 +852,16 @@ in
+       };
+     };
+ 
++    # Remove with systemd 259.4
++    security.polkit.extraConfig = mkIf config.security.polkit.enable ''
++      polkit.addRule(function(action, subject) {
++          if (action.id == "org.freedesktop.machine1.register-machine" &&
++              subject.user != "root") {
++              return polkit.Result.AUTH_ADMIN_KEEP;
++          }
++      });
++    '';
++
+     # run0 is supposed to authenticate the user via polkit and then run a command. Without this next
+     # part, run0 would fail to run the command even if authentication is successful and the user has
+     # permission to run the command. This next part is only enabled if polkit is enabled because the
