@@ -1,31 +1,41 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] maven: add meta.changelog
-Date: Thu, 12 Mar 2026 10:46:01 +0000
-Message-ID: <499213.patch.4add0778e47a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_029/100]_pythonPackages.nbxmpp:_7.0.0_=E2=86=92_7.1.0?=
+Date: Thu, 12 Mar 2026 10:46:02 +0000
+Message-ID: <499213.patch.197372921287@nixpkgs.nixlore.dev>
 In-Reply-To: <499213@nixpkgs.nixlore.dev>
 References: <499213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499213/commits/4add0778e47a9b5a3a6a84fbbf6de1868ff9dd3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499213/commits/19737292128792adfe57a47b9ddaf0d8f48f7f11
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ed976945e40239a6f99e687a6bbe90167ea713d)
+(cherry picked from commit 47f06ad4aaaab3cf6439cc3170ede4fc6d951ff2)
 ---
- pkgs/by-name/ma/maven/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/nbxmpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-index 20d6103e48d0..3461828bfb9b 100644
---- a/pkgs/by-name/ma/maven/package.nix
-+++ b/pkgs/by-name/ma/maven/package.nix
-@@ -78,6 +78,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       manage a project's build, reporting and documentation from a central piece
-       of information.
-     '';
-+    changelog = "https://maven.apache.org/docs/${finalAttrs.version}/release-notes.html";
-     sourceProvenance = with lib.sourceTypes; [
-       binaryBytecode
-       binaryNativeCode
+diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
+index d69e0fd4bda7..a6ed9c95aef1 100644
+--- a/pkgs/development/python-modules/nbxmpp/default.nix
++++ b/pkgs/development/python-modules/nbxmpp/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "nbxmpp";
+-  version = "7.0.0";
++  version = "7.1.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "gajim";
+     repo = "python-nbxmpp";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-NzSXvuPf7PZbMPgD3nhPgTH4Vd8DVx49fjf7cPcvywc=";
++    hash = "sha256-eQYGOLV9P7zrqXB8dW8/CatBUT3xpl5h1TChKbY369g=";
+   };
+ 
+   nativeBuildInputs = [
