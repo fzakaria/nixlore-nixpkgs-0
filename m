@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "atemp" <atemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgres-language-server: 0.21.0 -> 0.22.0
-Date: Thu, 12 Mar 2026 15:20:26 +0000
-Message-ID: <499282.patch.dac5b24ad293@nixpkgs.nixlore.dev>
-In-Reply-To: <499282@nixpkgs.nixlore.dev>
-References: <499282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddnet: 19.7 -> 19.8
+Date: Thu, 12 Mar 2026 15:20:57 +0000
+Message-ID: <499283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499282/commits/dac5b24ad293e8be3590688e8cd41de3d23f80d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499283
+X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postgres-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://ddnet.org/downloads/#19.8
+https://github.com/ddnet/ddnet/compare/19.7...19.8
 
-diff --git a/pkgs/by-name/po/postgres-language-server/package.nix b/pkgs/by-name/po/postgres-language-server/package.nix
-index f314395e7782..a02d7a82041c 100644
---- a/pkgs/by-name/po/postgres-language-server/package.nix
-+++ b/pkgs/by-name/po/postgres-language-server/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "postgres-language-server";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "supabase-community";
-     repo = "postgres-language-server";
-     tag = finalAttrs.version;
--    hash = "sha256-E5HRNT4q0RJRJ5PW7uvvrni6jdBZYQCeEWgo0i/fmBQ=";
-+    hash = "sha256-B8DzDk++GU/+OLP61pM0ftUl+aGYhs9nmrQ9VkdDYME=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-JRWe0D+H9MhVDva5rY8iRr/icLbVYGMjbwa3KSAori4=";
-+  cargoHash = "sha256-XWti9KbiPcPxSKaesZMNnB7HecmXQ2xywORgCe77bWo=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499283
+base-commit: 06a8a7216ae4908ecaab770370035bbdfc273da6
