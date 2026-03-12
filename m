@@ -1,15 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonkuma: 0.3.2 -> 0.5.0
-Date: Thu, 12 Mar 2026 05:42:34 +0000
-Message-ID: <499044.c4044132930@nixpkgs.nixlore.dev>
-In-Reply-To: <499044@nixpkgs.nixlore.dev>
-References: <499044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 26.02 -> 26.02.2
+Date: Thu, 12 Mar 2026 05:51:40 +0000
+Message-ID: <498655.c4044168715@nixpkgs.nixlore.dev>
+In-Reply-To: <498655@nixpkgs.nixlore.dev>
+References: <498655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499044#issuecomment-4044132930
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498655#issuecomment-4044168715
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I normally comment and leave them open, but I'll try marking as draft in future. Someone else closed the previous one.
+The comment is out of date now. 
+
+https://github.com/NixOS/nixpkgs/blob/eac9adc9cc293c4cec9686f9ae534cf21a5f7c7e/pkgs/by-name/li/libsignal-ffi/package.nix#L12
