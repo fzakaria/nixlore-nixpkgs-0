@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] kicad-small: 9.0.5 -> 9.0.6
-Date: Thu, 12 Mar 2026 10:48:06 +0000
-Message-ID: <490860.c4045741068@nixpkgs.nixlore.dev>
-In-Reply-To: <490860@nixpkgs.nixlore.dev>
-References: <490860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Thu, 12 Mar 2026 18:11:20 +0000
+Message-ID: <490985.c4048914565@nixpkgs.nixlore.dev>
+In-Reply-To: <490985@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490860#issuecomment-4045741068
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4048914565
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@korken89 wants to merge this PR.
+Hey all, sorry for not being active recently. I've got some health issues going on IRL and haven't had much time for OSS recently. I want to get this merged, but I don't think I'll have time for at least a few weeks yet. 
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: korken89 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Just an FYI so we don't do unnecessary work, there are some things I don't agree with in @sigmasquadrons approach - I'm happy to leave the plugin part up to you folks but I have some reservations about the static/dynamic configs and such. I don't want to try and micromanage everything and force my own vision on things, but I also don't want to end up with something that's better than the previous implementation in theory, but that becomes clunky to use or has caveats.
