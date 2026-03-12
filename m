@@ -1,15 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenvAdapters: add `overrideMkDerivationArgs`
-Date: Thu, 12 Mar 2026 19:00:27 +0000
-Message-ID: <496862.c4049260702@nixpkgs.nixlore.dev>
-In-Reply-To: <496862@nixpkgs.nixlore.dev>
-References: <496862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argagg: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Thu, 12 Mar 2026 19:06:51 +0000
+Message-ID: <496830.c4049310424@nixpkgs.nixlore.dev>
+In-Reply-To: <496830@nixpkgs.nixlore.dev>
+References: <496830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496862#issuecomment-4049260702
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496830#issuecomment-4049310424
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why one of the eval checks failed; I restarted it and left a small nit.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496830`
+Commit: `f28cd3e0a989890c9bdabad09e2f4660eab8b9bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- appimageupdate
+- appimageupdate-qt
+- argagg
