@@ -1,33 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 1.111.0 -> 1.112.0
-Date: Thu, 12 Mar 2026 12:37:22 +0000
-Message-ID: <499247.patch.678bf95f22db@nixpkgs.nixlore.dev>
-In-Reply-To: <499247@nixpkgs.nixlore.dev>
-References: <499247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-stack-client: 0.5.2 -> 0.6.0
+Date: Thu, 12 Mar 2026 12:41:09 +0000
+Message-ID: <499237.c4046457189@nixpkgs.nixlore.dev>
+In-Reply-To: <499237@nixpkgs.nixlore.dev>
+References: <499237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499247/commits/678bf95f22dbf842e4688cad7f38b767f361fbf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499237#issuecomment-4046457189
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/amazonwebservices.amazon-q-vscode/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-index 656bdf7b572e..67dfd2780ace 100644
---- a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-   mktplcRef = {
-     name = "amazon-q-vscode";
-     publisher = "AmazonWebServices";
--    version = "1.111.0";
--    hash = "sha256-f4GVY3vL7ienn/pWzcbXcDHNHCrPPmFWeVpVDVVNF5c=";
-+    version = "1.112.0";
-+    hash = "sha256-iuyET7vCZCyldfNuognB6fLDurJzg7XsRme6BjDCQzU=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499237`
+Commit: `a86fa6e989cd3931ae98e23b22cfdda9fff9a403`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.llama-stack-client
+- python313Packages.llama-stack-client.dist
+- python314Packages.llama-stack-client
+- python314Packages.llama-stack-client.dist
