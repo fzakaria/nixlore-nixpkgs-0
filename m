@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.foam.foam-vscode: 0.29.2 -> 0.31.0
-Date: Thu, 12 Mar 2026 19:21:11 +0000
-Message-ID: <498129.merged.1773343271@nixpkgs.nixlore.dev>
-In-Reply-To: <498129@nixpkgs.nixlore.dev>
-References: <498129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ezquake: 3.6.8 -> 3.6.9
+Date: Thu, 12 Mar 2026 20:51:56 +0000
+Message-ID: <498123.r3939672825@nixpkgs.nixlore.dev>
+In-Reply-To: <498123@nixpkgs.nixlore.dev>
+References: <498123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498129
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498123#pullrequestreview-3939672825
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca1ebe769899e85ea3c8d99530752de94674bc20.
+Approved.
+
+Reviewed-by: edwtjo <edwtjo@users.noreply.github.com>
