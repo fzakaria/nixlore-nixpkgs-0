@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equicord: 2026-03-03 -> 2026-03-11
-Date: Thu, 12 Mar 2026 20:27:59 +0000
-Message-ID: <499078.r3939544123@nixpkgs.nixlore.dev>
-In-Reply-To: <499078@nixpkgs.nixlore.dev>
-References: <499078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simpleeval: 1.0.3 -> 1.0.4
+Date: Thu, 12 Mar 2026 20:28:22 +0000
+Message-ID: <499130.merged.1773347302@nixpkgs.nixlore.dev>
+In-Reply-To: <499130@nixpkgs.nixlore.dev>
+References: <499130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499078#pullrequestreview-3939544123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499130
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3f5a2091bb320cc8e793cddb3d903c0eb5ec5a48.
