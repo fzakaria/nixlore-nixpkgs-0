@@ -1,53 +1,46 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] libtypec: modernize
-Date: Thu, 12 Mar 2026 13:20:29 +0000
-Message-ID: <499258.patch.e218805ef25c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] nvibrant: modernize
+Date: Thu, 12 Mar 2026 13:20:30 +0000
+Message-ID: <499258.patch.78280c831033@nixpkgs.nixlore.dev>
 In-Reply-To: <499258@nixpkgs.nixlore.dev>
 References: <499258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258/commits/e218805ef25c53aa6acc31032eea41895513b7a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258/commits/78280c831033a7117f0d1d245d876466930c9bb0
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtypec/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/nv/nvibrant/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtypec/package.nix b/pkgs/by-name/li/libtypec/package.nix
-index 74f6dea699a4..01cf1083bbf8 100644
---- a/pkgs/by-name/li/libtypec/package.nix
-+++ b/pkgs/by-name/li/libtypec/package.nix
-@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
- 
+diff --git a/pkgs/by-name/nv/nvibrant/package.nix b/pkgs/by-name/nv/nvibrant/package.nix
+index afabbff94736..6432f2647dc0 100644
+--- a/pkgs/by-name/nv/nvibrant/package.nix
++++ b/pkgs/by-name/nv/nvibrant/package.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "libtypec";
--    repo = pname;
--    rev = "${pname}-${version}";
-+    repo = "libtypec";
-+    tag = "${pname}-${version}";
-     hash = "sha256-XkT0bgBjoJTAFa9NLZdzbJSpchiXxKjeu88PeT/AlPY=";
+     owner = "Tremeschin";
+     repo = "nvibrant";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-RZIi1V3hcwZdaI84Nd0YSQOjDng9/ZDg7aqfTL7GJIU=";
+     fetchSubmodules = true;
    };
+@@ -27,11 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -49,15 +49,15 @@ stdenv.mkDerivation rec {
-   # Don't propagate out to the dev output to avoid pulling in GUI dependencies
-   propagatedBuildOutputs = [ "lib" ];
+   mesonBuildType = "release";
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/libtypec/libtypec";
-     description = "generic diagnostic tool interface for usb-c ports";
-     longDescription = "libtypec is aimed to provide a generic interface abstracting all platform complexity for user space to develop tools for efficient USB-C port management. The library can also enable development of diagnostic and debug tools to debug system issues around USB-C/USB PD topology.";
--    platforms = platforms.linux;
--    license = with licenses; [
-+    platforms = lib.platforms.linux;
-+    license = with lib.licenses; [
-       mit
-       gpl2Only
-     ];
--    maintainers = with maintainers; [ johnazoidberg ];
-+    maintainers = with lib.maintainers; [ johnazoidberg ];
+     description = "Configure NVIDIA's Digital Vibrance on Wayland";
+     homepage = "https://github.com/Tremeschin/nvibrant";
+-    license = licenses.gpl3Only;
+-    maintainers = [ maintainers.mikaeladev ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ mikaeladev ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "nvibrant";
    };
- }
