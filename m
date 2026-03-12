@@ -1,51 +1,67 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vvvvvv: move icon to spec-compliant location
-Date: Thu, 12 Mar 2026 19:47:25 +0000
-Message-ID: <499359.patch.436060be7414@nixpkgs.nixlore.dev>
-In-Reply-To: <499359@nixpkgs.nixlore.dev>
-References: <499359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_34: 2.34.0 -> 2.34.1
+Date: Thu, 12 Mar 2026 19:50:35 +0000
+Message-ID: <499291.c4049588202@nixpkgs.nixlore.dev>
+In-Reply-To: <499291@nixpkgs.nixlore.dev>
+References: <499291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499359/commits/436060be74147d8767fdf83cbd0f4a0548340914
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499291#issuecomment-4049588202
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vv/vvvvvv/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vv/vvvvvv/package.nix b/pkgs/by-name/vv/vvvvvv/package.nix
-index 765a671a02eb..6a1a9fdf2278 100644
---- a/pkgs/by-name/vv/vvvvvv/package.nix
-+++ b/pkgs/by-name/vv/vvvvvv/package.nix
-@@ -11,6 +11,7 @@
-   physfs,
-   SDL2,
-   tinyxml-2,
-+  imagemagick,
-   makeAndPlay ? false,
- }:
- 
-@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
-     cmake
-     makeWrapper
-     copyDesktopItems
-+    imagemagick
-   ];
- 
-   buildInputs = [
-@@ -68,9 +70,10 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     runHook preInstall
--
-+    mkdir -p $out/share/icons/hicolor/32x32/apps
-     install -Dm755 VVVVVV $out/bin/vvvvvv
--    install -Dm644 "$src/desktop_version/icon.ico" "$out/share/pixmaps/VVVVVV.png"
-+    # There's only one icon in the ico anyway
-+    magick "$src/desktop_version/icon.ico[-1]" "$out/share/icons/hicolor/32x32/apps/VVVVVV.png"
-     cp -r "$src/desktop_version/fonts/" "$out/share/"
-     cp -r "$src/desktop_version/lang/" "$out/share/"
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499291`
+Commit: [`3a97ea3eea4876e5d7162e727faa116e58fde06e`](https://github.com/NixOS/nixpkgs/commit/3a97ea3eea4876e5d7162e727faa116e58fde06e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a97ea3eea4876e5d7162e727faa116e58fde06e..pull/499291/head))
+Merge: [`2641bde93328995183325f8a013b830981dc6642`](https://github.com/NixOS/nixpkgs/commit/2641bde93328995183325f8a013b830981dc6642)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23019182717
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- nixVersions.latest (nixVersions.nix_2_34)
+- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
+- nixVersions.latest.man (nixVersions.nix_2_34.man)
+- tests.lib-tests
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- nixVersions.latest (nixVersions.nix_2_34)
+- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
+- nixVersions.latest.man (nixVersions.nix_2_34.man)
+- tests.lib-tests
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- nixVersions.latest (nixVersions.nix_2_34)
+- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
+- nixVersions.latest.man (nixVersions.nix_2_34.man)
+- tests.lib-tests
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- nixVersions.latest (nixVersions.nix_2_34)
+- nixVersions.latest.dev (nixVersions.nix_2_34.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_34.doc)
+- nixVersions.latest.man (nixVersions.nix_2_34.man)
+- tests.lib-tests
