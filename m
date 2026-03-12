@@ -1,50 +1,35 @@
-From: "YutaUra" <YutaUra@users.noreply.github.com>
+From: "YutaUra" <yuuta3594@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gati: init at 0.8.0
-Date: Thu, 12 Mar 2026 04:31:51 +0000
-Message-ID: <499145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add yutaura
+Date: Thu, 12 Mar 2026 04:31:52 +0000
+Message-ID: <499145.patch.3656aabdc740@nixpkgs.nixlore.dev>
+In-Reply-To: <499145@nixpkgs.nixlore.dev>
+References: <499145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499145/commits/3656aabdc7406b1092f339cc4650e4feb54c594f
 X-GitHub-Login: YutaUra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[gati](https://github.com/YutaUra/gati) is a terminal tool for reviewing code, not writing it.
-
-It provides a TUI for navigating file trees, viewing syntax-highlighted diffs, and adding inline review comments with clipboard export.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499145
-base-commit: 5901a141dbd22e0159b43bc84ff440fb85c53b88
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7212202f4846..81612b96fd00 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29872,6 +29872,12 @@
+     githubId = 22890520;
+     matrix = "@yusufraji49:matrix.org";
+   };
++  yutaura = {
++    email = "yuuta3594@gmail.com";
++    github = "YutaUra";
++    githubId = 45471709;
++    name = "Yuta Ura";
++  };
+   yvan-sraka = {
+     email = "yvan@sraka.xyz";
+     github = "yvan-sraka";
