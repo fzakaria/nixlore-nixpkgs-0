@@ -1,31 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.21 -> 0.0.22
-Date: Thu, 12 Mar 2026 20:48:21 +0000
-Message-ID: <499347.c4049947744@nixpkgs.nixlore.dev>
-In-Reply-To: <499347@nixpkgs.nixlore.dev>
-References: <499347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-wormhole: 0.22.0 -> 0.23.0
+Date: Thu, 12 Mar 2026 20:48:30 +0000
+Message-ID: <499203.r3939652171@nixpkgs.nixlore.dev>
+In-Reply-To: <499203@nixpkgs.nixlore.dev>
+References: <499203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499347#issuecomment-4049947744
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499203#pullrequestreview-3939652171
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499347`
-Commit: `949867ec247e318f19252abed886885b7595dba2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.ty
-- python313Packages.ty.dist
-- python314Packages.ty
-- python314Packages.ty.dist
-- ty
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
