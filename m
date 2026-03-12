@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 580.126.18 -> 580.142
-Date: Thu, 12 Mar 2026 00:17:56 +0000
-Message-ID: <498595.merged.1773274676@nixpkgs.nixlore.dev>
-In-Reply-To: <498595@nixpkgs.nixlore.dev>
-References: <498595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsd: init at 3.0.0
+Date: Thu, 12 Mar 2026 00:21:38 +0000
+Message-ID: <498943.c4043057671@nixpkgs.nixlore.dev>
+In-Reply-To: <498943@nixpkgs.nixlore.dev>
+References: <498943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498595
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498943#issuecomment-4043057671
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b71fbab443de047f4af1b15f95f703d3634b2aa8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498943`
+Commit: `5a34a8052282bff3c8779ac7f0663736b03011c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gsd
