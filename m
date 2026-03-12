@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.26 -> 1.2.27
-Date: Thu, 12 Mar 2026 15:38:16 +0000
-Message-ID: <499280.c4047771883@nixpkgs.nixlore.dev>
-In-Reply-To: <499280@nixpkgs.nixlore.dev>
-References: <499280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-language-server: 0.21.0 -> 0.22.0
+Date: Thu, 12 Mar 2026 15:38:17 +0000
+Message-ID: <499282.c4047772022@nixpkgs.nixlore.dev>
+In-Reply-To: <499282@nixpkgs.nixlore.dev>
+References: <499282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499280#issuecomment-4047771883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499282#issuecomment-4047772022
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+@myypo wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages.
+- :white_check_mark: myypo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: myypo is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
