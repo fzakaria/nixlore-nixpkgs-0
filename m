@@ -1,19 +1,19 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: drop email requirement
-Date: Tue, 10 Mar 2026 22:33:17 +0000
-Message-ID: <489983.r3925835905@nixpkgs.nixlore.dev>
-In-Reply-To: <489983@nixpkgs.nixlore.dev>
-References: <489983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: init at 2.18.0
+Date: Thu, 12 Mar 2026 10:57:44 +0000
+Message-ID: <489696.r3935651883@nixpkgs.nixlore.dev>
+In-Reply-To: <489696@nixpkgs.nixlore.dev>
+References: <489696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489983#pullrequestreview-3925835905
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489696#pullrequestreview-3935651883
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I built this on top of nixos-unstable and it worked grand. Thanks again.
+Diff LGTM - However, I'm wondering if it would be possible to add a `versionCheckHook` as well. Have you tried already?
 
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>
