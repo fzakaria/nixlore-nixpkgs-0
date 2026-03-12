@@ -1,39 +1,28 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.exllamav3: 0.0.24 -> 0.0.25
-Date: Thu, 12 Mar 2026 17:08:27 +0000
-Message-ID: <499316.patch.34361b15f1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <499316@nixpkgs.nixlore.dev>
-References: <499316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velocity: 3.5.0-unstable-2026-03-03 -> 3.5.0-unstable-2026-03-08
+Date: Thu, 12 Mar 2026 17:09:25 +0000
+Message-ID: <499163.c4048490399@nixpkgs.nixlore.dev>
+In-Reply-To: <499163@nixpkgs.nixlore.dev>
+References: <499163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499316/commits/34361b15f1fe353379b8f8f39229dfef6c68d00b
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499163#issuecomment-4048490399
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/exllamav3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Tert0 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-index fdc8468d82b8..d7f2b13eb33f 100644
---- a/pkgs/development/python-modules/exllamav3/default.nix
-+++ b/pkgs/development/python-modules/exllamav3/default.nix
-@@ -27,14 +27,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "exllamav3";
--  version = "0.0.24";
-+  version = "0.0.25";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "turboderp-org";
-     repo = "exllamav3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cNYQuGfUpbqSvYD8335zdZbHIqBH0QK1aK+j0WCY+LE=";
-+    hash = "sha256-CltM0bQ3mvQwUYulsVByS7mcIIy6O/P1+nq4h5UAO6E=";
-   };
- 
-   pythonRelaxDeps = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: Tert0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Tert0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
