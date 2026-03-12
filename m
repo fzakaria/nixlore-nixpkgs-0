@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.clr: add impureTest that runs openctl-cts test_basic
-Date: Thu, 12 Mar 2026 14:40:51 +0000
-Message-ID: <498984.merged.1773326451@nixpkgs.nixlore.dev>
-In-Reply-To: <498984@nixpkgs.nixlore.dev>
-References: <498984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-plugin-update: disable updateScript passthru
+Date: Thu, 12 Mar 2026 14:49:46 +0000
+Message-ID: <499041.r3937262951@nixpkgs.nixlore.dev>
+In-Reply-To: <499041@nixpkgs.nixlore.dev>
+References: <499041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498984
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499041#pullrequestreview-3937262951
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c018d62ca6b5a6fcfcb3552027a95cb02449c0a5.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
