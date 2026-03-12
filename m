@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: add filesystem type chooser with btrfs support
-Date: Wed, 11 Mar 2026 23:03:14 +0000
-Message-ID: <475297.c4042784654@nixpkgs.nixlore.dev>
-In-Reply-To: <475297@nixpkgs.nixlore.dev>
-References: <475297@nixpkgs.nixlore.dev>
+Subject: Re: lilypond{,-unstable}: fails to find essential fonts
+Date: Thu, 12 Mar 2026 23:39:47 +0000
+Message-ID: <475517.c4051084979@nixpkgs.nixlore.dev>
+In-Reply-To: <475517@nixpkgs.nixlore.dev>
+References: <475517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475297#issuecomment-4042784654
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475517#issuecomment-4051084979
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The extra BIOS boot partition added in this PR is unnecessary and creates an unused partition on EFI systems, wasting space. Removing it here: #499070
+Happens with stable lilypond as well.
