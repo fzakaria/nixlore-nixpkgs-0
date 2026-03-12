@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sudo-rs: 0.2.12 -> 0.2.13
-Date: Thu, 12 Mar 2026 14:12:23 +0000
-Message-ID: <499117.merged.1773324743@nixpkgs.nixlore.dev>
-In-Reply-To: <499117@nixpkgs.nixlore.dev>
-References: <499117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] various: remove with lib from meta; hardcoded pname; misc
+Date: Thu, 12 Mar 2026 14:12:47 +0000
+Message-ID: <499258.rc2924952126@nixpkgs.nixlore.dev>
+In-Reply-To: <499258.rc2924922196@nixpkgs.nixlore.dev>
+References: <499258@nixpkgs.nixlore.dev> <499258.rc2924922196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499117
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258#discussion_r2924952126
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1524d4ef38546649ac6ef175e1aa28676ed67abe.
+> diff --git a/pkgs/development/python-modules/django/6.nix b/pkgs/development/python-modules/django/6.nix
+
+Originally this PR had more in scope but I amended certain commits and dropped other changes but didn't update the title or commit names after
