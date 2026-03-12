@@ -1,27 +1,55 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.9.4 -> 0.9.5
-Date: Thu, 12 Mar 2026 00:36:53 +0000
-Message-ID: <498756.rc2921659884@nixpkgs.nixlore.dev>
-In-Reply-To: <498756.rc2920927833@nixpkgs.nixlore.dev>
-References: <498756@nixpkgs.nixlore.dev> <498756.rc2920927833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dump_syms: 2.3.6 -> 2.3.7
+Date: Thu, 12 Mar 2026 00:38:03 +0000
+Message-ID: <498888.c4043114489@nixpkgs.nixlore.dev>
+In-Reply-To: <498888@nixpkgs.nixlore.dev>
+References: <498888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498756#discussion_r2921659884
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498888#issuecomment-4043114489
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-> @@ -10,16 +10,16 @@
-> [...]
-> -    hash = "sha256-WtNnBw0/eAz/uO/dlD2yRZHW38CXIT8zhh4lZ3HaIFs=";
-> +    hash = "sha256-ymxT6AGBDTfiMbpU4Ou/SwAnUZF3vKvtt/BgWRtQTJc=";
->    };
->  
-> -  cargoHash = "sha256-8SLBsYtO6qVihc/C9R3ZptHCKgl2iXiQrOWqgDBXdTc=";
-> +  cargoHash = "sha256-G1RLUFnQVX6tbLIF6ql6RDGZUwGPGFBHgx15KT3/tNQ=";
->  
->    cargoPatches = [ ./Cargo.patch ];
+## `nixpkgs-review` result
 
-Then we shall drop the patch?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498888`
+Commit: `7dd3eb9356d10b96666dfc4a1c089cf5bd268058`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- adoptopenjdk-icedtea-web
+- dump_syms
+- eyewitness
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.debug
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.debug
+- firefox-devedition-unwrapped.symbols
+- firefox-esr-unwrapped (firefox-esr-140-unwrapped)
+- firefox-esr-unwrapped.debug (firefox-esr-140-unwrapped.debug)
+- firefox-esr-unwrapped.symbols (firefox-esr-140-unwrapped.symbols)
+- firefox-unwrapped
+- firefox-unwrapped.debug
+- firefox-unwrapped.symbols
+- firefoxpwa
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+- signal-desktop
+- sitespeed-io
+- thunderbird-140-unwrapped (thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-140, thunderbirdPackages.thunderbird-esr)
+- thunderbird-140-unwrapped.debug (thunderbird-esr-unwrapped.debug, thunderbirdPackages.thunderbird-140.debug, thunderbirdPackages.thunderbird-esr.debug)
+- thunderbird-140-unwrapped.symbols (thunderbird-esr-unwrapped.symbols, thunderbirdPackages.thunderbird-140.symbols, thunderbirdPackages.thunderbird-esr.symbols)
+- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+- thunderbird-unwrapped.debug (thunderbird-latest-unwrapped.debug, thunderbirdPackages.thunderbird-latest.debug, thunderbirdPackages.thunderbird.debug)
+- thunderbird-unwrapped.symbols (thunderbird-latest-unwrapped.symbols, thunderbirdPackages.thunderbird-latest.symbols, thunderbirdPackages.thunderbird.symbols)
+- zotero
