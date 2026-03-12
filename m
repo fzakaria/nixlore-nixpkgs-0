@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgx_ulid 0.2.2 -> 0.2.3
+Subject: Re: [PATCH 0/1] pulumi-esc: 0.22.0 -> 0.23.0
 Date: Thu, 12 Mar 2026 21:25:47 +0000
-Message-ID: <499290.merged.1773350747@nixpkgs.nixlore.dev>
-In-Reply-To: <499290@nixpkgs.nixlore.dev>
-References: <499290@nixpkgs.nixlore.dev>
+Message-ID: <499350.merged.1773350747@nixpkgs.nixlore.dev>
+In-Reply-To: <499350@nixpkgs.nixlore.dev>
+References: <499350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499290
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499350
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a38e221873e3d7fdcc09ec187c4638961b24639.
+Merged into master as 3ee4aae8a44e6f258725e8797e31bdffa2b1ef81.
