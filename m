@@ -1,57 +1,27 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "mingww64" <mingww64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ghostty: always build tests in debug mode
-Date: Thu, 12 Mar 2026 00:56:48 +0000
-Message-ID: <499099.patch.0909454c8451@nixpkgs.nixlore.dev>
-In-Reply-To: <499099@nixpkgs.nixlore.dev>
-References: <499099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: fix build on python 3.11/boost 1.89 incompatibility (surgical fix)
+Date: Thu, 12 Mar 2026 00:57:20 +0000
+Message-ID: <499100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499099/commits/0909454c8451c50bf19f4b1086512c4a62473008
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499100
+X-GitHub-Login: mingww64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See attached comment in diff.
+Ceph 19 (Squid) currently pins its Python environment to Python 3.11. A recent update in Nixpkgs upgraded Sphinx to 9.1.0, which dropped support for Python 3.11, causing an evaluation-time crash for `ceph`. Additionally, the recent Boost 1.89 update broke the older Arrow 19 library used by Ceph.
 
-(cherry picked from commit 313696000a9166b53a81b936449a1136969be6a6)
+This PR implements a **surgical fix**:
+1. Overrides `sphinx` to be enabled **only** within Ceph's internal Python 3.11 environment. This unblocks Ceph's evaluation without triggering a mass rebuild of the rest of the Nixpkgs Python ecosystem.
+2. Forces `boost183` for `ceph-arrow-cpp` and `thrift` to maintain compatibility with the requirements of Ceph 19.
+3. Fixes syntax errors and cleans up unused arguments in the Ceph package definition.
+
+Fixes the error: `error: sphinx-9.1.0 not supported for interpreter python3.11`
+Fixes Boost version mismatch for `arrow-cpp` @ 19.x.
+
+This approach avoids rebuilding ~32,000 packages.
+
 ---
- pkgs/by-name/gh/ghostty/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-index 8b0b369c35de..a9ae7e24777c 100644
---- a/pkgs/by-name/gh/ghostty/package.nix
-+++ b/pkgs/by-name/gh/ghostty/package.nix
-@@ -34,7 +34,7 @@ let
-   zig = zig_0_15;
- 
-   zig_hook = zig.hook.overrideAttrs {
--    zig_default_flags = "-Dcpu=baseline -Doptimize=${optimizeLevel} --color off";
-+    zig_default_flags = "-Dcpu=baseline --color off";
-   };
- in
- 
-@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-     harfbuzz
-   ];
- 
--  zigBuildFlags = [
-+  zigCheckFlags = [
-     "--system"
-     "${finalAttrs.deps}"
-     "-Dversion-string=${finalAttrs.version}"
-@@ -104,7 +104,12 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit glslang;
-   };
- 
--  zigCheckFlags = finalAttrs.zigBuildFlags;
-+  # Only specify the optimization level for the actual build.
-+  # Tests do not work on ReleaseFast as they rely on triggering
-+  # specific integrity violations within the internal data structures.
-+  zigBuildFlags = finalAttrs.zigCheckFlags ++ [
-+    "-Doptimize=${optimizeLevel}"
-+  ];
- 
-   doCheck = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/499100
+base-commit: 75f082f9c20742e4be8bb92c37e5f0f343aab1a5
