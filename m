@@ -1,17 +1,17 @@
-From: "Guilvareux" <Guilvareux@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] various: remove with lib from meta; hardcoded pname; misc
-Date: Thu, 12 Mar 2026 14:31:29 +0000
-Message-ID: <499258.r3937120146@nixpkgs.nixlore.dev>
-In-Reply-To: <499258@nixpkgs.nixlore.dev>
-References: <499258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codespell: 2.4.1 -> 2.4.2
+Date: Thu, 12 Mar 2026 14:31:59 +0000
+Message-ID: <499231.c4047233892@nixpkgs.nixlore.dev>
+In-Reply-To: <499231@nixpkgs.nixlore.dev>
+References: <499231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499258#pullrequestreview-3937120146
-X-GitHub-Login: Guilvareux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499231#issuecomment-4047233892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> troubadix builds on master, so must be an incompatibility with the new codespell version
 
-Reviewed-by: Guilvareux <Guilvareux@users.noreply.github.com>
+Far easier than that: they are pinning the version
