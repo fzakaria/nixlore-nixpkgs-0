@@ -1,48 +1,57 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qbittorrent: use a file again, just be smarter about it
-Date: Thu, 12 Mar 2026 10:23:20 +0000
-Message-ID: <499206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/qbittorrent: use a file again, just be smarter about it
+Date: Thu, 12 Mar 2026 10:23:21 +0000
+Message-ID: <499206.patch.7800817f3707@nixpkgs.nixlore.dev>
+In-Reply-To: <499206@nixpkgs.nixlore.dev>
+References: <499206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499206/commits/7800817f3707d5754b099ff4eca10a85e3ab060e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids a massive warning splat about escape sequences if there's any in the config, and also a massive tmpfiles config and a massive restartTriggers, while keeping the core of the fix intact.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This avoids a massive warning splat about escape sequences
+if there's any in the config, and also a massive tmpfiles config
+and a massive restartTriggers, while keeping the core of the fix
+intact.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499206
-base-commit: c7c841bdc9094b63c8194b427d7aecbf1f8f9675
+ nixos/modules/services/torrent/qbittorrent.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+index 70f35e8e4058..8ecfd98fde65 100644
+--- a/nixos/modules/services/torrent/qbittorrent.nix
++++ b/nixos/modules/services/torrent/qbittorrent.nix
+@@ -53,7 +53,7 @@ let
+       else
+         mkKeyValueDefault { } sep k v;
+   };
+-  configContent = gendeepINI cfg.serverConfig;
++  configFile = pkgs.writeText "qBittorrent.conf" (gendeepINI cfg.serverConfig);
+ in
+ {
+   options.services.qbittorrent = {
+@@ -154,10 +154,10 @@ in
+             mode = "755";
+             inherit (cfg) user group;
+           };
+-          "${cfg.profileDir}/qBittorrent/config/qBittorrent.conf"."f+" = mkIf (cfg.serverConfig != { }) {
++          "${cfg.profileDir}/qBittorrent/config/qBittorrent.conf"."C+" = mkIf (cfg.serverConfig != { }) {
+             mode = "600";
+             inherit (cfg) user group;
+-            argument = configContent;
++            argument = toString configFile;
+           };
+         };
+       };
+@@ -170,7 +170,7 @@ in
+           "nss-lookup.target"
+         ];
+         wantedBy = [ "multi-user.target" ];
+-        restartTriggers = optionals (cfg.serverConfig != { }) [ configContent ];
++        restartTriggers = optionals (cfg.serverConfig != { }) [ configFile ];
+ 
+         serviceConfig = {
+           Type = "simple";
