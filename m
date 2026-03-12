@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] kernel updates for 2026-03-12
-Date: Thu, 12 Mar 2026 22:56:34 +0000
-Message-ID: <499395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux_testing: 7.0-rc2 -> 7.0-rc3
+Date: Thu, 12 Mar 2026 22:56:35 +0000
+Message-ID: <499395.patch.b8da93c4e590@nixpkgs.nixlore.dev>
+In-Reply-To: <499395@nixpkgs.nixlore.dev>
+References: <499395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499395/commits/b8da93c4e590342ecaaa3fc80d1ecabc89ab93db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #499382.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 468b7abbfb9869de8fa0741c89c8845a5937c616)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499395
-base-commit: c52f5b6520c778c38ee46c4f9b571abbe0dfb5cb
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index eb6bfae41550..e77896951e89 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "7.0-rc2",
+-        "hash": "sha256:11zw5rck5hg1w8jjjgc8hjmswzdv4k1wqnkg4zmzxg0ds447cd0b",
++        "version": "7.0-rc3",
++        "hash": "sha256:1f9rkk1h1m84yglxgicasmdgywim7zc2ndn0ya7wm27kc8f3whw5",
+         "lts": false
+     },
+     "6.1": {
