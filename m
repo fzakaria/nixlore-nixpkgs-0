@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] volatility3: fix read-only symbol/cache paths
-Date: Thu, 12 Mar 2026 08:16:40 +0000
-Message-ID: <499092.merged.1773303400@nixpkgs.nixlore.dev>
-In-Reply-To: <499092@nixpkgs.nixlore.dev>
-References: <499092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.4.2 -> 4.4.3
+Date: Thu, 12 Mar 2026 08:18:20 +0000
+Message-ID: <499161.c4044834311@nixpkgs.nixlore.dev>
+In-Reply-To: <499161@nixpkgs.nixlore.dev>
+References: <499161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499161#issuecomment-4044834311
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ea7aa1b64b9658d07ace74bae044b0be91edc9c.
+@NixOS/nixpkgs-merge-bot merge
