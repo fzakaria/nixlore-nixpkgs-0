@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests.activemq: init
-Date: Mon, 09 Mar 2026 23:08:35 +0000
-Message-ID: <473125.rc2908397829@nixpkgs.nixlore.dev>
-In-Reply-To: <473125.patch.fa71e52f8d05@nixpkgs.nixlore.dev>
-References: <473125@nixpkgs.nixlore.dev> <473125.patch.fa71e52f8d05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appflowy: 0.10.6 -> 0.10.8
+Date: Thu, 12 Mar 2026 13:54:25 +0000
+Message-ID: <473241.c4046961529@nixpkgs.nixlore.dev>
+In-Reply-To: <473241@nixpkgs.nixlore.dev>
+References: <473241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473125#discussion_r2908397829
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473241#issuecomment-4046961529
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/amqp/activemq/default.nix b/nixos/modules/services/amqp/activemq/default.nix
-> @@ -122,20 +137,21 @@ in
-> [...]
->          exec java \
->            ${
->              lib.concatStringsSep " \\\n" (
->                lib.mapAttrsToList (name: value: "-D${name}=${value}") cfg.javaProperties
->              )
->            } \
-> -          ${cfg.extraJavaOptions} ActiveMQBroker "${cfg.configurationURI}"
-> +          ${toString cfg.extraJavaOptions} ActiveMQBroker "${cfg.configurationURI}"
-
-```suggestion
-          ${lib.escapeShellArgs cfg.extraJavaOptions} ActiveMQBroker "${cfg.configurationURI}"
-```
+See #497646
