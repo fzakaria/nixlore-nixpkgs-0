@@ -1,77 +1,53 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] boringssl: 0.20251124.0 -> 0.20260211.0
-Date: Fri, 13 Mar 2026 19:13:04 +0000
-Message-ID: <499602.r3946409700@nixpkgs.nixlore.dev>
-In-Reply-To: <499602@nixpkgs.nixlore.dev>
-References: <499602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cgtcalc: update from the default branch
+Date: Fri, 13 Mar 2026 19:13:48 +0000
+Message-ID: <499646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499602#pullrequestreview-3946409700
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499646
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Upstream doesn't have regular tags: https://github.com/mattjgalloway/cgtcalc
 
-## `nixpkgs-review` result
+Note that updating past the current rev will fail to compile until nixpkgs gets swift 6 support:
+https://github.com/NixOS/nixpkgs/issues/343210
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+But _not_ specifying this leads to confusing PRs: https://github.com/NixOS/nixpkgs/pull/498904, https://github.com/NixOS/nixpkgs/pull/501312, https://github.com/NixOS/nixpkgs/pull/504396, https://github.com/NixOS/nixpkgs/pull/507241, https://github.com/NixOS/nixpkgs/pull/509810
 
-Command: `nixpkgs-review pr 499602`
-Commit: [`4caca441e8b82c3980456915ba3909bad08ca721`](https://github.com/NixOS/nixpkgs/commit/4caca441e8b82c3980456915ba3909bad08ca721) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4caca441e8b82c3980456915ba3909bad08ca721..pull/499602/head))
-Merge: [`11a10ca4cd5d1ad08eeb9b90d022949a00453821`](https://github.com/NixOS/nixpkgs/commit/11a10ca4cd5d1ad08eeb9b90d022949a00453821)
+## Things done
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23064483266
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `aarch64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :fast_forward: 1 package marked as broken and skipped:
-
-- mautrix-signal
-
-  :white_check_mark: 10 packages built:
-
-- boringssl
-- boringssl.bin
-- boringssl.dev
-- janus-gateway
-- janus-gateway.dev
-- janus-gateway.doc
-- janus-gateway.man
-- libsignal-ffi
-- signal-desktop
-- ustreamer
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- mautrix-signal
-
-  :white_check_mark: 5 packages built:
-
-- boringssl
-- boringssl.bin
-- boringssl.dev
-- libsignal-ffi
-- signal-desktop
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- mautrix-signal
-
-  :white_check_mark: 5 packages built:
-
-- boringssl
-- boringssl.bin
-- boringssl.dev
-- libsignal-ffi
-- signal-desktop
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/499646
+base-commit: e92d34298014c0866185b85d51254308145b3fc8
