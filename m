@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notesnook: 3.3.8 -> 3.3.10
-Date: Fri, 13 Mar 2026 21:20:03 +0000
-Message-ID: <474269.c4058050980@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 21:42:14 +0000
+Message-ID: <474269.c4058144925@nixpkgs.nixlore.dev>
 In-Reply-To: <474269@nixpkgs.nixlore.dev>
 References: <474269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474269#issuecomment-4058050980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474269#issuecomment-4058144925
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: keysmashes is a maintainer of all touched packages.
 
-:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
