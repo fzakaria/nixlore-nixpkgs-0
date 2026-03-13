@@ -1,51 +1,51 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Nivayu" <nivalux@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-talk-desktop: fix pipewire audio issue
-Date: Fri, 13 Mar 2026 09:18:44 +0000
-Message-ID: <499506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-talk-desktop: fix pipewire audio issue
+Date: Fri, 13 Mar 2026 09:18:45 +0000
+Message-ID: <499506.patch.5b90ef46d34f@nixpkgs.nixlore.dev>
+In-Reply-To: <499506@nixpkgs.nixlore.dev>
+References: <499506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499506/commits/5b90ef46d34f097fabd5a9d92a986ccd7e777c6f
 X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the audio device selection issue on my machine running Niri + pipewire.
-It was missing libpulseaudio as a dependency.
-
-Resolves https://github.com/NixOS/nixpkgs/issues/499499
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499506
-base-commit: 7cdabd17939caafd8c3efe4637ccda12f9a57710
+ pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
+index 446ce2205822..a22fa73bc2dc 100644
+--- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
++++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
+@@ -28,6 +28,7 @@
+   patchelf,
+   undmg,
+   makeWrapper,
++  libpulseaudio,
+ }:
+ let
+   pname = "nextcloud-talk-desktop";
+@@ -102,11 +103,17 @@ let
+       libxrandr
+       libxfixes
+       libxcursor
++      libpulseaudio
+     ];
+ 
+-    # Required to launch the application and proceed past the zygote_linux fork() process
+-    # Fixes `Zygote could not fork`
+-    runtimeDependencies = [ systemd ];
++    runtimeDependencies = [
++      # Required to launch the application and proceed past the zygote_linux fork() process
++      # Fixes `Zygote could not fork`
++      systemd
++
++      # Fixes input/output audio device selection
++      libpulseaudio
++    ];
+ 
+     desktopItems = [
+       (makeDesktopItem {
