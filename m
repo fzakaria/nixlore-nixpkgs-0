@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ci: module maintainer review requests; nixos/modules: init `meta.teams`
-Date: Fri, 13 Mar 2026 15:56:48 +0000
-Message-ID: <488014.c4056179354@nixpkgs.nixlore.dev>
-In-Reply-To: <488014@nixpkgs.nixlore.dev>
-References: <488014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
+Date: Fri, 13 Mar 2026 18:52:17 +0000
+Message-ID: <487711.c4057288736@nixpkgs.nixlore.dev>
+In-Reply-To: <487711@nixpkgs.nixlore.dev>
+References: <487711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014#issuecomment-4056179354
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#issuecomment-4057288736
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reapply in https://github.com/NixOS/nixpkgs/pull/499596, which I'd like to merge fairly quickly because I can't see any other reason it wouldn't work
+hooks in `buildInputs` is done for a few other frameworks which is why I did so
