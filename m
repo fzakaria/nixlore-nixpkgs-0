@@ -1,24 +1,17 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf: include darwin and BSD deps
-Date: Fri, 13 Mar 2026 19:15:16 +0000
-Message-ID: <498631.rc2933289465@nixpkgs.nixlore.dev>
-In-Reply-To: <498631.rc2915406526@nixpkgs.nixlore.dev>
-References: <498631@nixpkgs.nixlore.dev> <498631.rc2915406526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
+Date: Fri, 13 Mar 2026 19:15:31 +0000
+Message-ID: <498612.c4057414713@nixpkgs.nixlore.dev>
+In-Reply-To: <498612@nixpkgs.nixlore.dev>
+References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498631#discussion_r2933289465
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#issuecomment-4057414713
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/direwolf/package.nix b/pkgs/by-name/di/direwolf/package.nix
-> @@ -3,16 +3,22 @@
->    stdenv,
->    fetchFromGitHub,
->    fetchpatch,
-> -  cmake,
-> +  avahi,
-> +  avahiSupport ? false,
+not sure how exactly we can make this work but is there some way to avoid needing to set `__EGL_EXTERNAL_PLATFORM_CONFIG_DIRS` manually to `/run/opengl-driver/share/egl/egl_external_platform.d/`?
 
-I disagree and Im preferring to omit it to keep the package to providing its core functionality.
+Currently, attempting to run a program like `losslesscut` won't use the GPU and complain with some EGL error (`libEGL warning: egl: failed to create dri2 screen`). Setting that env var works around it but really shouldn't be required by the user.
