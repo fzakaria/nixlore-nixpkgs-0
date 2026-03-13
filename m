@@ -1,15 +1,17 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.20.0 -> 0.22.6
-Date: Fri, 13 Mar 2026 15:51:12 +0000
-Message-ID: <497851.closed.1773417072@nixpkgs.nixlore.dev>
-In-Reply-To: <497851@nixpkgs.nixlore.dev>
-References: <497851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.kicad-netlist-reader: init at 7.0.1
+Date: Fri, 13 Mar 2026 17:03:32 +0000
+Message-ID: <497957.c4056606043@nixpkgs.nixlore.dev>
+In-Reply-To: <497957@nixpkgs.nixlore.dev>
+References: <497957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497851
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497957#issuecomment-4056606043
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm hesitant to approve this as the last release was three years ago, with minor changes up until two years ago. It's a niche package (i.e. are there enough users to justify it?). Also, this is a single leaf node, not a dependency for other packages. 
+
+Please review https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
