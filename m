@@ -1,21 +1,28 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neo4j: Browser Web UI no longer work
-Date: Fri, 13 Mar 2026 11:19:43 +0000
-Message-ID: <499292.c4054389195@nixpkgs.nixlore.dev>
-In-Reply-To: <499292@nixpkgs.nixlore.dev>
-References: <499292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.2.24 -> 1.2.25
+Date: Fri, 13 Mar 2026 11:23:13 +0000
+Message-ID: <499511.c4054408382@nixpkgs.nixlore.dev>
+In-Reply-To: <499511@nixpkgs.nixlore.dev>
+References: <499511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499292#issuecomment-4054389195
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499511#issuecomment-4054408382
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this commit
+## `nixpkgs-review` result
 
-https://github.com/neo4j/neo4j/commit/6a9811873c95818c41d6e35bade0aa69ea6c3cfe
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-and this line
+Command: `nixpkgs-review pr 499511`
+Commit: `6086fe603c4c3bb9b771041009ff4744000b6158`
 
-https://github.com/neo4j/neo4j/blob/6a9811873c95818c41d6e35bade0aa69ea6c3cfe/community/server/src/main/java/org/neo4j/server/configuration/ServerSettings.java#L276-L281
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
