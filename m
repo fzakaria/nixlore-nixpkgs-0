@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2026-03-07
-Date: Fri, 13 Mar 2026 06:43:32 +0000
-Message-ID: <497493.c4053134052@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 11:30:29 +0000
+Message-ID: <497493.c4054444259@nixpkgs.nixlore.dev>
 In-Reply-To: <497493@nixpkgs.nixlore.dev>
 References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493#issuecomment-4053134052
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493#issuecomment-4054444259
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `electron` won't build now
-  https://cache.nixos.org/log/rhjss2swgn40x8lp00sfmcdfay5i3n3n-electron-unwrapped-38.8.4.drv
-  (broken by pipewire, apparently?)
-  maintainers: @TomaSajt @yayayayaka @teutat3s
+Would it be OK to cherry pick https://github.com/NixOS/nixpkgs/pull/481511 into current `staging-next`? The amount of rebuilds there is large but most of the rebuilds are Lua packages that build very quickly.
