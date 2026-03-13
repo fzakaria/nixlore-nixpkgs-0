@@ -1,61 +1,53 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 146.0.7680.71 -> 146.0.7680.75
-Date: Fri, 13 Mar 2026 13:47:23 +0000
-Message-ID: <499425.r3944155828@nixpkgs.nixlore.dev>
-In-Reply-To: <499425@nixpkgs.nixlore.dev>
-References: <499425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store: 2.21.40 -> 2.21.45
+Date: Fri, 13 Mar 2026 13:50:43 +0000
+Message-ID: <499345.c4055198889@nixpkgs.nixlore.dev>
+In-Reply-To: <499345@nixpkgs.nixlore.dev>
+References: <499345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499425#pullrequestreview-3944155828
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499345#issuecomment-4055198889
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-~~~shellSession
-$ nix-build -A nixosTests.chromium
-/nix/store/f9p1m34kphpc7dswfjddkk7g80a9y7bv-vm-test-run-chromium-stable
-~~~
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 499425`
-Commit: `a569587ed5e0edc69ed235f9c083452b221ef479`
+Command: `nixpkgs-review pr 499345`
+Commit: [`e2778827bcacbe75822ed5cfde60bf4d8fc6a045`](https://github.com/NixOS/nixpkgs/commit/e2778827bcacbe75822ed5cfde60bf4d8fc6a045) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2778827bcacbe75822ed5cfde60bf4d8fc6a045..pull/499345/head))
+Merge: [`d43a0b9bc46f3e74835b809122453045c180295c`](https://github.com/NixOS/nixpkgs/commit/d43a0b9bc46f3e74835b809122453045c180295c)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/23053683296
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 26 packages built:
+  :white_check_mark: 2 packages built:
 
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- gotenberg.hyphen
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- undetected-chromedriver
-- vhs
-- wayback
+- sparkle
+- sub-store
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sparkle
+- sub-store
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store
