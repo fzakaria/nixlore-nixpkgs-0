@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 146.0.7680.71-1 -> 146.0.7680.75-1
-Date: Fri, 13 Mar 2026 23:53:40 +0000
-Message-ID: <499683.merged.1773446020@nixpkgs.nixlore.dev>
-In-Reply-To: <499683@nixpkgs.nixlore.dev>
-References: <499683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: 0.133.0 -> 0.134.0
+Date: Fri, 13 Mar 2026 23:54:36 +0000
+Message-ID: <499660.merged.1773446076@nixpkgs.nixlore.dev>
+In-Reply-To: <499660@nixpkgs.nixlore.dev>
+References: <499660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499683
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499660
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 78a8b4f2639cf804160e10229f6e1226f3366dfd.
+Merged into master as bbe7e7e7e8f8a5518b891b38a171757d28941791.
