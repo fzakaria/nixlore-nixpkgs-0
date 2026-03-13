@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.uqbar: disable failing tests
-Date: Fri, 13 Mar 2026 17:27:13 +0000
-Message-ID: <499403.rc2932726952@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 17:33:38 +0000
+Message-ID: <499403.rc2932764243@nixpkgs.nixlore.dev>
 In-Reply-To: <499403.rc2932711571@nixpkgs.nixlore.dev>
 References: <499403@nixpkgs.nixlore.dev> <499403.rc2932711571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499403#discussion_r2932726952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499403#discussion_r2932764243
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fails with line wrapping differences
 > +    "SummarizingRootDocumenter"
 
-Serves me right for not reading more closely. I'll fix the description.
+Filed a bug and updated the description. Thanks for the reminder to slow down.
