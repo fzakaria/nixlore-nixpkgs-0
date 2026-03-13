@@ -1,73 +1,115 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "Silvan Mosberger" <git@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ci/eval/compare: Fix wrong Nixpkgs being used
-Date: Fri, 13 Mar 2026 22:46:40 +0000
-Message-ID: <499698.patch.1cff0beb3bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ci/eval/compare: Fix tests
+Date: Fri, 13 Mar 2026 22:46:41 +0000
+Message-ID: <499698.patch.b8fa788e19b5@nixpkgs.nixlore.dev>
 In-Reply-To: <499698@nixpkgs.nixlore.dev>
 References: <499698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499698/commits/1cff0beb3bba53ab0d872bd52810f9ebde300828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499698/commits/b8fa788e19b5f587bf7740760e9bfb0986a02c59
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/488014#issuecomment-4009775318
-and https://github.com/NixOS/nixpkgs/issues/497110
+https://github.com/NixOS/nixpkgs/commit/ca6ce52e6a2991753c2d63c2e96d3cf0c91fd07f
+didn't update the tests accordingly
 
-(cherry picked from commit ca6ce52e6a2991753c2d63c2e96d3cf0c91fd07f)
+(cherry picked from commit 3e93ae351ec458f3263f5c5e0d80e0c38c22ee3b)
 ---
- ci/eval/compare/default.nix     | 4 +++-
- ci/eval/compare/maintainers.nix | 9 +++++++--
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ ci/eval/compare/test.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index ed1129d75f2e..1717911f5c52 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -158,8 +158,10 @@ let
-       }
-     );
- 
-+  getMaintainers = callPackage ./maintainers.nix { };
-+
-   inherit
--    (callPackage ./maintainers.nix {
-+    (getMaintainers {
-       affectedAttrPaths = map (a: a.packagePath) (
-         convertToPackagePlatformAttrs (diffAttrs.changed ++ diffAttrs.removed)
-       );
-diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 903e42f733f6..0594d13e8b7a 100644
---- a/ci/eval/compare/maintainers.nix
-+++ b/ci/eval/compare/maintainers.nix
-@@ -11,6 +11,12 @@
- #   nix-instantiate --eval --strict --json test.nix -A result | jq
- #
- # Empty list as an output means success
-+
-+# Dependencies coming from the CI-pinned Nixpkgs
-+{
-+  lib,
-+}:
-+# Function arguments
- {
-   # Files that were changed
-   # Type: ListOf (Nixpkgs-root-relative path)
-@@ -18,7 +24,7 @@
-   # Attributes whose value was affected by the change
-   # Type: ListOf (ListOf String)
-   affectedAttrPaths,
--
-+  # Nixpkgs used to check maintainers. Customisable for testing
-   pkgs ? import ../../.. {
-     system = "x86_64-linux";
-     # We should never try to ping maintainers through package aliases, this can only lead to errors.
-@@ -27,7 +33,6 @@
-     config.allowAliases = false;
-     overlays = [ ];
-   },
--  lib,
+diff --git a/ci/eval/compare/test.nix b/ci/eval/compare/test.nix
+index 323d71d87680..409f58296530 100644
+--- a/ci/eval/compare/test.nix
++++ b/ci/eval/compare/test.nix
+@@ -6,7 +6,7 @@
+   lib ? pkgs.lib,
  }:
  let
-   nixpkgsRoot = toString ../../.. + "/";
+-  fun = import ./maintainers.nix;
++  fun = import ./maintainers.nix { inherit lib; };
+ 
+   mockPkgs =
+     {
+@@ -46,7 +46,6 @@ let
+     testEmpty = {
+       expr = fun {
+         pkgs = mockPkgs { };
+-        inherit lib;
+         changedFiles = [ ];
+         affectedAttrPaths = [ ];
+       };
+@@ -59,7 +58,6 @@ let
+     testNonExistentAffected = {
+       expr = fun {
+         pkgs = mockPkgs { };
+-        inherit lib;
+         changedFiles = [ "a" ];
+         affectedAttrPaths = [ [ "b" ] ];
+       };
+@@ -74,7 +72,6 @@ let
+         pkgs = mockPkgs {
+           packages = [ [ "b" ] ];
+         };
+-        inherit lib;
+         changedFiles = [ "a" ];
+         affectedAttrPaths = [ [ "b" ] ];
+       };
+@@ -89,7 +86,6 @@ let
+         pkgs = mockPkgs {
+           packages = [ [ "b" ] ];
+         };
+-        inherit lib;
+         # Also tests that subpaths work
+         changedFiles = [ "b/c" ];
+         affectedAttrPaths = [ [ "b" ] ];
+@@ -110,7 +106,6 @@ let
+           packages = [ [ "b" ] ];
+           githubTeams = false;
+         };
+-        inherit lib;
+         changedFiles = [ "b/c" ];
+         affectedAttrPaths = [ [ "b" ] ];
+       };
+@@ -130,7 +125,6 @@ let
+         pkgs = mockPkgs {
+           packages = [ [ "hello" ] ];
+         };
+-        inherit lib;
+         changedFiles = [ "pkgs/by-name/he/hello/sources.json" ];
+         affectedAttrPaths = [ ];
+       };
+@@ -149,7 +143,6 @@ let
+         pkgs = mockPkgs {
+           packages = [ [ "hello" ] ];
+         };
+-        inherit lib;
+         changedFiles = [ "pkgs/by-name/README.md" ];
+         affectedAttrPaths = [ ];
+       };
+@@ -164,7 +157,6 @@ let
+         pkgs = mockPkgs {
+           packages = [ [ "hello" ] ];
+         };
+-        inherit lib;
+         changedFiles = [
+           "hello"
+           "pkgs/by-name/he/hello/sources.json"
+@@ -186,7 +178,6 @@ let
+         pkgs = mockPkgs {
+           modules = [ "a" ];
+         };
+-        inherit lib;
+         changedFiles = [ "a" ];
+         affectedAttrPaths = [ ];
+       };
+@@ -206,7 +197,6 @@ let
+           modules = [ "a" ];
+           githubTeams = false;
+         };
+-        inherit lib;
+         changedFiles = [ "a" ];
+         affectedAttrPaths = [ ];
+       };
