@@ -1,38 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python314Packages.boto3-stubs: 1.42.66 -> 1.42.67
+Subject: [PATCH 1/1] python3Packages.alibabacloud-credentials: 1.0.7 -> 1.0.8
 Date: Fri, 13 Mar 2026 12:24:23 +0000
-Message-ID: <499536.patch.ebc4e1945543@nixpkgs.nixlore.dev>
-In-Reply-To: <499536@nixpkgs.nixlore.dev>
-References: <499536@nixpkgs.nixlore.dev>
+Message-ID: <499537.patch.6ad4bc7d8b96@nixpkgs.nixlore.dev>
+In-Reply-To: <499537@nixpkgs.nixlore.dev>
+References: <499537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499536/commits/ebc4e19455431be8b5d490e022fae08169a4a212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499537/commits/6ad4bc7d8b961063b5cee7a07d3b134056d8a3e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/aliyun/credentials-python/releases/tag/v1.0.8
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ .../python-modules/alibabacloud-credentials/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 0d835874d968..31fb11bb7007 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
+diff --git a/pkgs/development/python-modules/alibabacloud-credentials/default.nix b/pkgs/development/python-modules/alibabacloud-credentials/default.nix
+index bdddb85984fc..92b8a7d5c32a 100644
+--- a/pkgs/development/python-modules/alibabacloud-credentials/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-credentials/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.42.66";
-+  version = "1.42.67";
+   pname = "alibabacloud-credentials";
+-  version = "1.0.7";
++  version = "1.0.8";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "boto3_stubs";
+     pname = "alibabacloud_credentials";
      inherit (finalAttrs) version;
--    hash = "sha256-EPvsuR6qc8lxfKPfuoLqAAkLSCXUUHwK8ZfY4ku0rFE=";
-+    hash = "sha256-wN6+zsf6+sQbeXcGjSuw1uGdCEh7PScvzUrV1aSwRcQ=";
+-    hash = "sha256-gEKCgLS8+VRh1B0UkKIjYLi2fRgpvx6zj3T6vMaT8bM=";
++    hash = "sha256-Nkwiq+8tJAslnOrfHOaAABfxmjNnKVU5VpKKHt0S52k=";
    };
  
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [ "aiofiles" ];
