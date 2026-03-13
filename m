@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] erlang: 28.4 -> 28.4.1
-Date: Fri, 13 Mar 2026 16:03:46 +0000
-Message-ID: <499598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: 28.4 -> 28.4.1
+Date: Fri, 13 Mar 2026 16:03:47 +0000
+Message-ID: <499598.patch.0b71f5bf578a@nixpkgs.nixlore.dev>
+In-Reply-To: <499598@nixpkgs.nixlore.dev>
+References: <499598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499598/commits/0b71f5bf578a2b5767a2f31a50bae6929c35b57c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #499448.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d3901aecf8ffe1f13a447d710bf94557caa72e98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499598
-base-commit: b00ec83d2c132ed1b17398df56bbf4d5b88fdf1e
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index b356591dbf67..fe0a9a2e6e02 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
+ 
+ genericBuilder {
+-  version = "28.4";
+-  hash = "sha256-1WqxypHs2/a0x+uyo0YxMIlH0YRGo/UZHptHcrPK1c4=";
++  version = "28.4.1";
++  hash = "sha256-0J4bNyLwZdP4ac/TzPIQUch0NeNGbcDKaRSnH83C5Lk=";
+ }
