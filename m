@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: drop
-Date: Fri, 13 Mar 2026 17:20:53 +0000
-Message-ID: <499611.c4056714607@nixpkgs.nixlore.dev>
-In-Reply-To: <499611@nixpkgs.nixlore.dev>
-References: <499611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] flare-signal: 0.19.0 -> 0.20.0
+Date: Fri, 13 Mar 2026 17:28:11 +0000
+Message-ID: <499610.r3945788392@nixpkgs.nixlore.dev>
+In-Reply-To: <499610@nixpkgs.nixlore.dev>
+References: <499610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499611#issuecomment-4056714607
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499610#pullrequestreview-3945788392
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash your first three commits.
+Approved.
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
