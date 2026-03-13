@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boringssl: 0.20251124.0 -> 0.20260211.0
-Date: Fri, 13 Mar 2026 16:18:15 +0000
-Message-ID: <499020.c4056313133@nixpkgs.nixlore.dev>
-In-Reply-To: <499020@nixpkgs.nixlore.dev>
-References: <499020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: fix terminal corruption from background journalctl
+Date: Fri, 13 Mar 2026 16:18:25 +0000
+Message-ID: <498801.c4056314151@nixpkgs.nixlore.dev>
+In-Reply-To: <498801@nixpkgs.nixlore.dev>
+References: <498801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499020#issuecomment-4056313133
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498801#issuecomment-4056314151
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #499602
+Also racey, in case the timestamp expires right after `sudo true` and before the other two commands
