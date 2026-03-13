@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyseventeentrack: 1.1.1 -> 1.1.2
-Date: Fri, 13 Mar 2026 15:43:06 +0000
-Message-ID: <499588.merged.1773416586@nixpkgs.nixlore.dev>
-In-Reply-To: <499588@nixpkgs.nixlore.dev>
-References: <499588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oq: 1.3.4 -> 1.3.5
+Date: Fri, 13 Mar 2026 15:44:02 +0000
+Message-ID: <499576.c4056106044@nixpkgs.nixlore.dev>
+In-Reply-To: <499576@nixpkgs.nixlore.dev>
+References: <499576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499588
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499576#issuecomment-4056106044
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0652fb09d364ad2d0029b383b54dd6d419260b2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499576`
+Commit: `397a0607bedd1ef55dcac88be808944dcf45b7e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oq
