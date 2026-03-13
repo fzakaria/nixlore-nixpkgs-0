@@ -1,34 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LinkedFluuuush" <LinkedFluuuush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-credentials: 1.0.7 -> 1.0.8
-Date: Fri, 13 Mar 2026 12:32:58 +0000
-Message-ID: <499537.c4054778915@nixpkgs.nixlore.dev>
-In-Reply-To: <499537@nixpkgs.nixlore.dev>
-References: <499537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enpass: 6.11.6.1833 -> 6.11.13.1957
+Date: Fri, 13 Mar 2026 12:33:34 +0000
+Message-ID: <499541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499537#issuecomment-4054778915
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499541
+X-GitHub-Login: LinkedFluuuush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update Enpass to 6.11.6.1957. [Enpass Release Notes](https://www.enpass.io/release-notes/linux/)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 499537`
-Commit: `6ad4bc7d8b961063b5cee7a07d3b134056d8a3e7`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.alibabacloud-credentials
-- python313Packages.alibabacloud-credentials.dist
-- python313Packages.alibabacloud-gateway-spi
-- python313Packages.alibabacloud-gateway-spi.dist
-- python314Packages.alibabacloud-credentials
-- python314Packages.alibabacloud-credentials.dist
-- python314Packages.alibabacloud-gateway-spi
-- python314Packages.alibabacloud-gateway-spi.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/499541
+base-commit: be4a0775796a2449ffdd007fadccf417c0ab2f53
