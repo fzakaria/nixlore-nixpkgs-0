@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "tommens" <tommens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.226.5 -> 0.228.0
-Date: Fri, 13 Mar 2026 12:45:14 +0000
-Message-ID: <498940.c4054837854@nixpkgs.nixlore.dev>
-In-Reply-To: <498940@nixpkgs.nixlore.dev>
-References: <498940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] swh: unbreak on `aarch64-darwin`
+Date: Fri, 13 Mar 2026 13:49:48 +0000
+Message-ID: <498641.c4055193529@nixpkgs.nixlore.dev>
+In-Reply-To: <498641@nixpkgs.nixlore.dev>
+References: <498641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498940#issuecomment-4054837854
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498641#issuecomment-4055193529
+X-GitHub-Login: tommens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@filipencopav the update is blocked by #478907, as mentioned above
+> Could you retry a build again?
+
+Just to confirm to you that running the line "nix run github:drupol/nixpkgs/push-zlltnuullloq#swh" still works correctly on my machine (MacBook Pro M2, macOS 14.8.4, nix 2.34.0)
