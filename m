@@ -1,24 +1,17 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: Respect $CLANGD_FLAGS in wrapper
-Date: Fri, 13 Mar 2026 11:29:31 +0000
-Message-ID: <498874.rc2930617964@nixpkgs.nixlore.dev>
-In-Reply-To: <498874.rc2918571340@nixpkgs.nixlore.dev>
-References: <498874@nixpkgs.nixlore.dev> <498874.rc2918571340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.45.0 -> 0.46.0
+Date: Fri, 13 Mar 2026 11:35:54 +0000
+Message-ID: <498784.c4054474013@nixpkgs.nixlore.dev>
+In-Reply-To: <498784@nixpkgs.nixlore.dev>
+References: <498784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498874#discussion_r2930617964
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498784#issuecomment-4054474013
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-> @@ -46,6 +46,13 @@ for arg in "$@"; do
->    fi
->  done
->  
-> +# clangd also takes arguments via $CLANGD_FLAGS, so we have to check those too
-> +if [[ $(basename $0) == "clangd" ]]; then
-> +  if [[ $CLANGD_FLAGS == *"--query-driver"* ]]; then
+> one should be able to merge packages (s)he is maintainer of with the bot
 
-Yeah, this entire approach here is quite hacky one way or another - but good enough, imo 😅
+That only works if the bot makes the PR, in this case the PR had to be done by hand (as I needed to change the go version too) and in that kind of case (or when I need to back-port patches from master) I need to wait for someone else :cry:
