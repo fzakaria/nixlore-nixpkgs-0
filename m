@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix list-generations -p <profile>
-Date: Fri, 13 Mar 2026 15:58:56 +0000
-Message-ID: <499477.closed.1773417536@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 15:58:58 +0000
+Message-ID: <499477.reopened.1773417538@nixpkgs.nixlore.dev>
 In-Reply-To: <499477@nixpkgs.nixlore.dev>
 References: <499477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
