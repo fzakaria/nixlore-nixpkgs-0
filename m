@@ -1,72 +1,23 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant-custom-components.openplantbook: ini at 1.3.2; home-assistant-custom-components.plant: init at 2026.2.1; home-assistant-custom-lovelace-modules.flower-card: init at 2026.2.0
-Date: Fri, 13 Mar 2026 15:36:58 +0000
-Message-ID: <498684.c4056063690@nixpkgs.nixlore.dev>
-In-Reply-To: <498684@nixpkgs.nixlore.dev>
-References: <498684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: remove uv.lock, use nixpkgs versions of python deps
+Date: Fri, 13 Mar 2026 15:37:19 +0000
+Message-ID: <498788.c4056065710@nixpkgs.nixlore.dev>
+In-Reply-To: <498788@nixpkgs.nixlore.dev>
+References: <498788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498684#issuecomment-4056063690
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498788#issuecomment-4056065710
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+>  I wonder if we can build the structure inside pyenv using symlinks rather than having uv do so from wheels.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This is more difficult I think. The anki build code expects to write to that directory, and it also invokes `uv` directly, so we can't dodge `uv` too hard.
 
-Command: `nixpkgs-review pr 498684`
-Commit: [`604bd878ce58baa9a875f8404b2b41e285e954fb`](https://github.com/NixOS/nixpkgs/commit/604bd878ce58baa9a875f8404b2b41e285e954fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/604bd878ce58baa9a875f8404b2b41e285e954fb..pull/498684/head))
-Merge: [`5d32171964983c9c9649a5742f3e80dfad8be0d4`](https://github.com/NixOS/nixpkgs/commit/5d32171964983c9c9649a5742f3e80dfad8be0d4)
+Basically, we're populating uv's cache so that anki's build tool can then successfully invoke uv.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/23058124087
+iirc it's this code, though it could also be being run somewhere else in `build`
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- home-assistant-custom-components.openplantbook
-- home-assistant-custom-components.plant
-- home-assistant-custom-lovelace-modules.flower-card
-- python313Packages.json-timeseries
-- python313Packages.json-timeseries.dist
-- python313Packages.openplantbook-sdk
-- python313Packages.openplantbook-sdk.dist
-- python314Packages.json-timeseries
-- python314Packages.json-timeseries.dist
-- python314Packages.openplantbook-sdk
-- python314Packages.openplantbook-sdk.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- home-assistant-custom-components.openplantbook
-- home-assistant-custom-components.plant
-- home-assistant-custom-lovelace-modules.flower-card
-- python313Packages.json-timeseries
-- python313Packages.json-timeseries.dist
-- python313Packages.openplantbook-sdk
-- python313Packages.openplantbook-sdk.dist
-- python314Packages.json-timeseries
-- python314Packages.json-timeseries.dist
-- python314Packages.openplantbook-sdk
-- python314Packages.openplantbook-sdk.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 9 packages built:
-
-- home-assistant-custom-lovelace-modules.flower-card
-- python313Packages.json-timeseries
-- python313Packages.json-timeseries.dist
-- python313Packages.openplantbook-sdk
-- python313Packages.openplantbook-sdk.dist
-- python314Packages.json-timeseries
-- python314Packages.json-timeseries.dist
-- python314Packages.openplantbook-sdk
-- python314Packages.openplantbook-sdk.dist
+https://github.com/ankitects/anki/blob/1b5f60a41e8fedcb6deb86c46616ccec71cdc5b2/build/runner/src/pyenv.rs#L45-L54
