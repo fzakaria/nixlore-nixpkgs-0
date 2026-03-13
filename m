@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gvfs:_1.58.2_=E2=86=92_1.58.4?=
-Date: Fri, 13 Mar 2026 15:41:57 +0000
-Message-ID: <499592@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gvfs:_1.58.2_=E2=86=92_1.58.4?=
+Date: Fri, 13 Mar 2026 15:41:58 +0000
+Message-ID: <499592.patch.d9931417ccb5@nixpkgs.nixlore.dev>
+In-Reply-To: <499592@nixpkgs.nixlore.dev>
+References: <499592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499592/commits/d9931417ccb5c6bfee515c53aeefeace945325a3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,25 @@ Content-Transfer-Encoding: 8bit
 https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.58.2...1.58.4
 
 Fixes: CVE-2026-28296
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499592
-base-commit: 2e5f1fcd9c640273ac8e39f506132e86eb2394c8
+ pkgs/by-name/gv/gvfs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gv/gvfs/package.nix b/pkgs/by-name/gv/gvfs/package.nix
+index d2c492b23028..071c97ad080e 100644
+--- a/pkgs/by-name/gv/gvfs/package.nix
++++ b/pkgs/by-name/gv/gvfs/package.nix
+@@ -49,11 +49,11 @@
+ assert googleSupport -> gnomeSupport;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gvfs";
+-  version = "1.58.2";
++  version = "1.58.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-rZ1b8LRcryMlIN8K3uUetlAgCwNwaA+Ao1Dq2dHWHd8=";
++    hash = "sha256-5xJL7HJOJlrQ7gC6on2NUVzx3dzxAmOL5nueJZybBA0=";
+   };
+ 
+   patches = [
