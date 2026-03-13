@@ -1,13 +1,13 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] boringssl: 0.20251124.0 -> 0.20260211.0
-Date: Fri, 13 Mar 2026 16:27:24 +0000
-Message-ID: <499602.c4056375615@nixpkgs.nixlore.dev>
-In-Reply-To: <499602@nixpkgs.nixlore.dev>
-References: <499602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Graalvm update
+Date: Fri, 13 Mar 2026 16:28:19 +0000
+Message-ID: <499586.c4056381343@nixpkgs.nixlore.dev>
+In-Reply-To: <499586@nixpkgs.nixlore.dev>
+References: <499586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499602#issuecomment-4056375615
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499586#issuecomment-4056381343
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,25 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 499602`
-Commit: `4caca441e8b82c3980456915ba3909bad08ca721`
+Command: `nixpkgs-review pr 499586`
+Commit: `f884503842ea56a3b269eac42cfb55c36de7ae29`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 25 packages built:
 
-- mautrix-signal
-
-  :white_check_mark: 10 packages built:
-
-- boringssl
-- boringssl.bin
-- boringssl.dev
-- janus-gateway
-- janus-gateway.dev
-- janus-gateway.doc
-- janus-gateway.man
-- libsignal-ffi
-- signal-desktop
-- ustreamer
+- babashka
+- babashka-unwrapped
+- bbin
+- certificate-ripper
+- clj-kondo
+- cljfmt
+- cljstyle
+- clojure-lsp
+- cq
+- graalvmPackages.graaljs
+- graalvmPackages.graalnodejs
+- graalvmPackages.graalpy
+- graalvmPackages.graalvm-ce
+- jet
+- keylight-cli
+- mvnd
+- neil
+- scala-update
+- tests.writers.bin.babashka
+- tests.writers.simple.babashka
+- tests.writers.wrapping.babashka
+- tests.writers.wrapping.babashka-bin
+- vscode-extensions.betterthantomorrow.calva
+- yamlscript
+- zprint
