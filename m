@@ -1,52 +1,63 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newflasher: init at 59
-Date: Fri, 13 Mar 2026 14:01:54 +0000
-Message-ID: <499564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newflasher: init at 59
+Date: Fri, 13 Mar 2026 14:01:55 +0000
+Message-ID: <499564.patch.736d31356978@nixpkgs.nixlore.dev>
+In-Reply-To: <499564@nixpkgs.nixlore.dev>
+References: <499564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499564/commits/736d313569786068bbcebd11a1cd058050af5500
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Used to upgrade Sony firmware / make partitions consistent
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ x Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499564
-base-commit: 4e080e07a6b01c6ab5b67bdab7e790188093dc2d
+ pkgs/by-name/ne/newflasher/package.nix | 38 ++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ne/newflasher/package.nix
+
+diff --git a/pkgs/by-name/ne/newflasher/package.nix b/pkgs/by-name/ne/newflasher/package.nix
+new file mode 100644
+index 000000000000..e0d50484180b
+--- /dev/null
++++ b/pkgs/by-name/ne/newflasher/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  expat,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "newflasher";
++  version = "59";
++
++  src = fetchFromGitHub {
++    owner = "munjeni";
++    repo = "newflasher";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-ulcHbSoMXnu0pauYUaZiTVvl5VtEYnYy3ljtZ0oEvGM=";
++  };
++
++  buildInputs = [
++    expat
++    zlib
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 newflasher $out/bin/newflasher
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Flash tool for new Sony flash tool protocol (Xperia XZ Premium and newer)";
++    homepage = "https://github.com/munjeni/newflasher";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ toastal ];
++  };
++})
