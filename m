@@ -1,52 +1,51 @@
-From: "Jappie3" <jappie3+git@jappie.dev>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libptytty: update src url
-Date: Fri, 13 Mar 2026 16:39:11 +0000
-Message-ID: <499606.patch.a59c59815bed@nixpkgs.nixlore.dev>
-In-Reply-To: <499606@nixpkgs.nixlore.dev>
-References: <499606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.3.3 -> 2026.3.8
+Date: Fri, 13 Mar 2026 16:44:08 +0000
+Message-ID: <499582.c4056485459@nixpkgs.nixlore.dev>
+In-Reply-To: <499582@nixpkgs.nixlore.dev>
+References: <499582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499606/commits/a59c59815bed494da4766d5f72dcb695f4200e8c
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499582#issuecomment-4056485459
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of writing, http://dist.schmorp.de/libptytty/ redirects to
-https://www.anthropic.com//<random number>
+## `nixpkgs-review` result
 
-This commit changes the src url to github/yusiwen/libptytti,
-specifically the commit labeled '2.0'. The sha256sum of
-lib/libptytty.so.0 remains unchanged.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499582`
+Commit: [`fb12593b75c73a09df32c0d47c2532b0cc7692f2`](https://github.com/NixOS/nixpkgs/commit/fb12593b75c73a09df32c0d47c2532b0cc7692f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb12593b75c73a09df32c0d47c2532b0cc7692f2..pull/499582/head))
+Merge: [`53b415a871ee11409a6f5954678a26acae167fb1`](https://github.com/NixOS/nixpkgs/commit/53b415a871ee11409a6f5954678a26acae167fb1)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/23058282415
+
 ---
- pkgs/by-name/li/libptytty/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libptytty/package.nix b/pkgs/by-name/li/libptytty/package.nix
-index 8c2308d6fa0b..881c89a4522c 100644
---- a/pkgs/by-name/li/libptytty/package.nix
-+++ b/pkgs/by-name/li/libptytty/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   lib,
--  fetchurl,
-+  fetchFromGitHub,
-   cmake,
- }:
- 
-@@ -15,9 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "libptytty";
-   version = "2.0";
- 
--  src = fetchurl {
--    url = "http://dist.schmorp.de/libptytty/libptytty-${finalAttrs.version}.tar.gz";
--    sha256 = "1xrikmrsdkxhdy9ggc0ci6kg5b1hn3bz44ag1mk5k1zjmlxfscw0";
-+  src = fetchFromGitHub {
-+    owner = "yusiwen";
-+    repo = "libptytty";
-+    rev = "b9694ea18e0dbd78213f55233a430325c13ad63e";
-+    hash = "sha256-Yyq0n/UqkRWNTatVAz/QEhBaWyO8nhHuIZkob2rwC70=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
