@@ -1,15 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] Merge master into staging-nixos
-Date: Fri, 13 Mar 2026 18:15:02 +0000
-Message-ID: <499635.patch.1f6a586517fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] linux_6_19: 6.19.7 -> 6.19.8
+Date: Fri, 13 Mar 2026 18:15:03 +0000
+Message-ID: <499635.patch.61e971874428@nixpkgs.nixlore.dev>
 In-Reply-To: <499635@nixpkgs.nixlore.dev>
 References: <499635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499635/commits/1f6a586517fad62acb7c44b533f93c98aa59f7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499635/commits/61e971874428744c2be3d1a0c142bc248f31fc80
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1f6a586517fad62acb7c44b533f93c98aa59f7cc is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 7a4822b139c8..7dfe91289e2f 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "6.19": {
+-        "version": "6.19.7",
+-        "hash": "sha256:0blmc3gmqyg1fj390gjz3brjznyn7s9m4f6w107ypygmhf5qgh82",
++        "version": "6.19.8",
++        "hash": "sha256:0f2v27fprccdprkv0fifzajbd0jh81nqal98ffws1kwbvci4gnma",
+         "lts": false
+     }
+ }
