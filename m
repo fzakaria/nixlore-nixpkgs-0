@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: 0.59.1 -> 0.59.2
-Date: Fri, 13 Mar 2026 21:08:27 +0000
-Message-ID: <499553.r3946958161@nixpkgs.nixlore.dev>
-In-Reply-To: <499553@nixpkgs.nixlore.dev>
-References: <499553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-remote-gtk: 1.7.0 -> 1.7.1
+Date: Fri, 13 Mar 2026 21:09:31 +0000
+Message-ID: <499551.merged.1773436171@nixpkgs.nixlore.dev>
+In-Reply-To: <499551@nixpkgs.nixlore.dev>
+References: <499551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499553#pullrequestreview-3946958161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499551
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 0627d52b36bec92d6195fb5f627b5f96b0457b4b.
