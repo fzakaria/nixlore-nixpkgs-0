@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scspell: 2.3.0-unstable-2025-04-06 -> 2.3
-Date: Fri, 13 Mar 2026 19:12:58 +0000
-Message-ID: <494139.closed.1773429178@nixpkgs.nixlore.dev>
-In-Reply-To: <494139@nixpkgs.nixlore.dev>
-References: <494139@nixpkgs.nixlore.dev>
+Subject: Re: Security review team
+Date: Fri, 13 Mar 2026 19:13:46 +0000
+Message-ID: <494349.reopened.1773429226@nixpkgs.nixlore.dev>
+In-Reply-To: <494349@nixpkgs.nixlore.dev>
+References: <494349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494139
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494349
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
