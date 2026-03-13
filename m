@@ -1,30 +1,33 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3Packages.llama-cloud: 0.1.45 -> 1.6.0; upgrade dependents; drop deprecated packages
-Date: Fri, 13 Mar 2026 22:29:52 +0000
-Message-ID: <499644.rc2934047925@nixpkgs.nixlore.dev>
-In-Reply-To: <499644.patch.771a2e4285d5@nixpkgs.nixlore.dev>
-References: <499644@nixpkgs.nixlore.dev> <499644.patch.771a2e4285d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: drop
+Date: Fri, 13 Mar 2026 22:30:11 +0000
+Message-ID: <499611.r3947263637@nixpkgs.nixlore.dev>
+In-Reply-To: <499611@nixpkgs.nixlore.dev>
+References: <499611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644#discussion_r2934047925
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499611#pullrequestreview-3947263637
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
-> @@ -3,30 +3,43 @@
-> [...]
-> +
-> +  build-system = [ hatchling ];
->  
->    dependencies = [
->      httpx
->      pydantic
-> +    hatchling
-> +    hatch-fancy-pypi-readme
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Both of these should be in `build-system` instead of `dependencies`, see the upstream `pyproject.toml`.
+Command: `nixpkgs-review pr 499611 --additional-package immich.tests`
+Commit: `7c66781edd14c13f9e6705061f6e8ad70cd58309`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
