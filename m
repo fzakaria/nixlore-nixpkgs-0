@@ -1,16 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Contract for files containing secrets
-Date: Fri, 13 Mar 2026 14:41:02 +0000
-Message-ID: <495303.c4055649546@nixpkgs.nixlore.dev>
-In-Reply-To: <495303@nixpkgs.nixlore.dev>
-References: <495303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/lint-commits: error when conventional commit format is used
+Date: Fri, 13 Mar 2026 19:43:16 +0000
+Message-ID: <495531.c4057550535@nixpkgs.nixlore.dev>
+In-Reply-To: <495531@nixpkgs.nixlore.dev>
+References: <495531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#issuecomment-4055649546
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495531#issuecomment-4057550535
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if propagation seems mostly about defaults, i tried checking if we could just have like a `contracts.fileSecrets = types.submodule ...`, then from places wanting the defaults in there, like `services.stash` here, just kinda merge them in by like `lib.recursiveUpdate contracts.fileSecrets <defaults>`.
-it seems tho that `types.submodule` does process its submodule in a few places, so proper propagation would require to them to be in from the `types.submodule` call, as was done in #485453.
+Note that the link to `commit-convetions` is broken
