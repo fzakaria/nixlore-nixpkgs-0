@@ -1,17 +1,15 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "Quincunx271" <Quincunx271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: komodo
-Date: Fri, 13 Mar 2026 16:28:29 +0000
-Message-ID: <499492.c4056382349@nixpkgs.nixlore.dev>
-In-Reply-To: <499492@nixpkgs.nixlore.dev>
-References: <499492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix list-generations -p <profile>
+Date: Fri, 13 Mar 2026 16:29:00 +0000
+Message-ID: <499477.c4056386007@nixpkgs.nixlore.dev>
+In-Reply-To: <499477@nixpkgs.nixlore.dev>
+References: <499477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499492#issuecomment-4056382349
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499477#issuecomment-4056386007
+X-GitHub-Login: Quincunx271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That broke with the upgrade to rustc version 1.92: https://github.com/NixOS/nixpkgs/commit/158939332641e21752961a8d97c1bcd1bf045537
-
-Here is the upstream fix: https://github.com/moghtech/komodo/pull/1122
+Thanks for your patience. I added a test. I've run the tests / linters / formatters as requested in pkgs/by-name/ni/nixos-rebuild-ng/README.md.
