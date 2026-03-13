@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qusb2snes: add enableGui option (true by default)
-Date: Thu, 12 Mar 2026 19:57:15 +0000
-Message-ID: <497613.merged.1773345435@nixpkgs.nixlore.dev>
-In-Reply-To: <497613@nixpkgs.nixlore.dev>
-References: <497613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildLakePackage, leanPackages: init
+Date: Fri, 13 Mar 2026 01:15:40 +0000
+Message-ID: <497946.c4051534838@nixpkgs.nixlore.dev>
+In-Reply-To: <497946@nixpkgs.nixlore.dev>
+References: <497946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497613
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497946#issuecomment-4051534838
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951b05f23c276a37201429e47fb3592b2fc7658e.
+My timezone is UTC+13 which might restrict the times that work somewhat, but I'm fairly flexible within what is reasonable for UTC+13.
