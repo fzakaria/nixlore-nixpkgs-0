@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thruster: init at 0.1.19
-Date: Thu, 12 Mar 2026 13:23:21 +0000
-Message-ID: <488532.merged.1773321801@nixpkgs.nixlore.dev>
-In-Reply-To: <488532@nixpkgs.nixlore.dev>
-References: <488532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iplotx: 1.6.0 -> 1.7.1
+Date: Fri, 13 Mar 2026 11:35:22 +0000
+Message-ID: <488174.r3943383527@nixpkgs.nixlore.dev>
+In-Reply-To: <488174@nixpkgs.nixlore.dev>
+References: <488174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488532
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488174#pullrequestreview-3943383527
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eea6fb66b4f4a7abe59b10be3875cd87fba366f5.
+Approved.
+
+Reviewed-by: jboynyc <jboynyc@users.noreply.github.com>
