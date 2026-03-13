@@ -1,60 +1,31 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: fix NSS module logic
-Date: Fri, 13 Mar 2026 01:55:56 +0000
-Message-ID: <499440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: fix NSS module logic
+Date: Fri, 13 Mar 2026 01:55:57 +0000
+Message-ID: <499440.patch.d78597bcc1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <499440@nixpkgs.nixlore.dev>
+References: <499440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499440/commits/d78597bcc1b967ddea985c5fbf6c6a486b6f76de
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amusingly,
-```nix
-let
-  cfg.nss = {
-    enable = false;
-    enableGuest = true;
-  };
-in
-cfg.nss.enable or cfg.nss.enableGuest
-```
-evaluates (!), but it evaluates to `false`. I don't think that's what we want.
-
-This PR makes it so that `cfg.package` is actually added to `config.system.nssModules` for the above value of `cfg.nss`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499440
-base-commit: a402d9d8643d6036dfc4e5981caaba877f515ba8
+ nixos/modules/virtualisation/libvirtd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index d7313a0bcc57..ae854ac37cd9 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -643,7 +643,7 @@ in
+       '';
+     };
+ 
+-    system.nssModules = optional (cfg.nss.enable or cfg.nss.enableGuest) cfg.package;
++    system.nssModules = optional (cfg.nss.enable || cfg.nss.enableGuest) cfg.package;
+     system.nssDatabases.hosts = mkMerge [
+       # ensure that the NSS modules come between mymachines (which is 400) and resolve (which is 501)
+       (mkIf cfg.nss.enable (mkOrder 430 [ "libvirt" ]))
