@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fwupd: 2.0.19 -> 2.1.1
-Date: Fri, 13 Mar 2026 01:44:08 +0000
-Message-ID: <494991.c4051675911@nixpkgs.nixlore.dev>
-In-Reply-To: <494991@nixpkgs.nixlore.dev>
-References: <494991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mos: 3.5.0 -> 4.0.2
+Date: Fri, 13 Mar 2026 15:50:12 +0000
+Message-ID: <494915.c4056141387@nixpkgs.nixlore.dev>
+In-Reply-To: <494915@nixpkgs.nixlore.dev>
+References: <494915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494991#issuecomment-4051675911
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494915#issuecomment-4056141387
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I read through the changes and removed the no longer needed dependencies and merged it into a single commit again, @JohnAZoidberg hope that is alright with you?
-
-Great, thanks! Yes that's fine
+Might need to tag a committer since I don't see this getting merged otherwise...
