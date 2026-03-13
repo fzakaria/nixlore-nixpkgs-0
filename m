@@ -1,12 +1,12 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Fri, 13 Mar 2026 18:57:00 +0000
-Message-ID: <458881.rc2933205144@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 19:39:14 +0000
+Message-ID: <458881.rc2933388839@nixpkgs.nixlore.dev>
 In-Reply-To: <458881.rc2923453726@nixpkgs.nixlore.dev>
 References: <458881@nixpkgs.nixlore.dev> <458881.rc2923453726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r2933205144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r2933388839
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    cargo-auditable = auditable-bootstrap;
 > +    cargoBuildHook = rustPlatform.cargoBuildHook.overrideAttrs {
 
-https://github.com/NixOS/nixpkgs-vet/issues/205
+Ok it now has `rustPlatform.cargoBuildHook.bootstrap`
