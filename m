@@ -1,28 +1,28 @@
-From: "MeckeDev" <crafted.mecke@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cs2-chat-translator: format with treefmt
-Date: Fri, 13 Mar 2026 20:17:41 +0000
-Message-ID: <499663.patch.73f99763c9e7@nixpkgs.nixlore.dev>
-In-Reply-To: <499663@nixpkgs.nixlore.dev>
-References: <499663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcumgr-client: 0.0.8 -> 0.0.9
+Date: Fri, 13 Mar 2026 20:18:48 +0000
+Message-ID: <499594.c4057754288@nixpkgs.nixlore.dev>
+In-Reply-To: <499594@nixpkgs.nixlore.dev>
+References: <499594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499663/commits/73f99763c9e796a6cd6e47dac246521a220e45dd
-X-GitHub-Login: MeckeDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499594#issuecomment-4057754288
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/cs2-chat-translator/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@otavio wants to merge this PR.
 
-diff --git a/pkgs/by-name/cs/cs2-chat-translator/package.nix b/pkgs/by-name/cs/cs2-chat-translator/package.nix
-index 13d9636333bc..e31442683387 100644
---- a/pkgs/by-name/cs/cs2-chat-translator/package.nix
-+++ b/pkgs/by-name/cs/cs2-chat-translator/package.nix
-@@ -1,4 +1,4 @@
--{ 
-+{
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: otavio is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
