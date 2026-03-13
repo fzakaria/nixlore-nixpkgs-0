@@ -1,15 +1,24 @@
-From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
+From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: SIGSEGV error crash
-Date: Fri, 13 Mar 2026 08:31:03 +0000
-Message-ID: <491010.c4053564336@nixpkgs.nixlore.dev>
-In-Reply-To: <491010@nixpkgs.nixlore.dev>
-References: <491010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cfait: init at 0.4.9
+Date: Fri, 13 Mar 2026 11:11:22 +0000
+Message-ID: <490556.c4054345906@nixpkgs.nixlore.dev>
+In-Reply-To: <490556@nixpkgs.nixlore.dev>
+References: <490556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491010#issuecomment-4053564336
-X-GitHub-Login: egorkonovalov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490556#issuecomment-4054345906
+X-GitHub-Login: GeoffreyFrogeye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can not reproduce anymore. Closed.
+Hey @repparw ! I also made [a PR to add cfait](https://github.com/NixOS/nixpkgs/pull/481455) which I've been regularly updating, I guess you missed it?
+
+There are a few improvements in that one I would still like to add to nixpkgs, namely:
+- Separating `cfait` and `cfait-gui` packages so you don't get unecessary dependencies on a system without GUI
+- It runs tests
+- It doesn't require sqlite
+- Add myself to maintainers
+- Update to the latest version
+
+Would you be OK with me making a PR for that? I'm asking because maybe you had a good reason not to do things the same way I did.
