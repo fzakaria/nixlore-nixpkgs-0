@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.piccolo: 1.32.0 -> 1.33.0
-Date: Fri, 13 Mar 2026 20:42:23 +0000
-Message-ID: <499356.r3946861664@nixpkgs.nixlore.dev>
-In-Reply-To: <499356@nixpkgs.nixlore.dev>
-References: <499356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.essentials-openapi: 1.3.0 -> 1.4.0
+Date: Fri, 13 Mar 2026 20:42:40 +0000
+Message-ID: <499378.merged.1773434560@nixpkgs.nixlore.dev>
+In-Reply-To: <499378@nixpkgs.nixlore.dev>
+References: <499378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499356#pullrequestreview-3946861664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499378
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as e2540abb42aa413c5f94f681c214a38015f0b089.
