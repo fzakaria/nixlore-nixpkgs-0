@@ -1,83 +1,46 @@
-From: "PAEPCKE, Michael" <git@paepcke.de>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vikunja: add user/group, allow secret management
-Date: Fri, 13 Mar 2026 07:18:04 +0000
-Message-ID: <499488.patch.249bb9fd0e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <499488@nixpkgs.nixlore.dev>
-References: <499488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofi-firefox-bookmarks: init at 0.1.0
+Date: Fri, 13 Mar 2026 07:21:53 +0000
+Message-ID: <499489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499488/commits/249bb9fd0e4d05b6b76fba91bf3acf69950506a7
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499489
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/vikunja.nix | 33 ++++++++++++++++++---
- 1 file changed, 29 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
-index f4935990d2fe..d4ae02f8f960 100644
---- a/nixos/modules/services/web-apps/vikunja.nix
-+++ b/nixos/modules/services/web-apps/vikunja.nix
-@@ -4,9 +4,7 @@
-   config,
-   ...
- }:
--
- with lib;
--
- let
-   cfg = config.services.vikunja;
-   format = pkgs.formats.yaml { };
-@@ -55,7 +53,16 @@ in
-       default = 3456;
-       description = "The TCP port exposed by the API.";
-     };
--
-+    user = mkOption {
-+      type = types.str;
-+      default = "vikunja";
-+      description = "The user vikunja should run as.";
-+    };
-+    group = mkOption {
-+      type = types.str;
-+      default = "vikunja";
-+      description = "The group vikunja should run as.";
-+    };
-     settings = mkOption {
-       type = format.type;
-       default = { };
-@@ -131,7 +138,8 @@ in
- 
-       serviceConfig = {
-         Type = "simple";
--        DynamicUser = true;
-+        User = cfg.user;
-+        Group = cfg.group;
-         StateDirectory = "vikunja";
-         ExecStart = "${cfg.package}/bin/vikunja";
-         Restart = "always";
-@@ -144,5 +152,22 @@ in
-     environment.systemPackages = [
-       cfg.package # for admin `vikunja` CLI
-     ];
-+
-+    users = {
-+      users = mkIf (cfg.user == "vikunja") {
-+        vikunja = {
-+          name = "vikunja";
-+          group = cfg.group;
-+          isSystemUser = true;
-+        };
-+      };
-+      groups = mkIf (cfg.group == "vikunja") { vikunja = { }; };
-+    };
-+
-+    systemd.tmpfiles.settings.vikunja."/var/lib/vikunja".d = {
-+      user = cfg.user;
-+      group = cfg.group;
-+      mode = "0750";
-+    };
-   };
- }
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499489
+base-commit: 9f0d842de6a0e7eb942b84cf5f9a77b77e8f3591
