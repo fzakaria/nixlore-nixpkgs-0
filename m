@@ -1,27 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-greeter: apply upstream patch for security hardening
-Date: Fri, 13 Mar 2026 19:29:00 +0000
-Message-ID: <499524.rc2933348888@nixpkgs.nixlore.dev>
-In-Reply-To: <499524.rc2932962658@nixpkgs.nixlore.dev>
-References: <499524@nixpkgs.nixlore.dev> <499524.rc2932962658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.telethon, mautrix-telethon: fix build
+Date: Fri, 13 Mar 2026 19:31:19 +0000
+Message-ID: <499456.rc2933357946@nixpkgs.nixlore.dev>
+In-Reply-To: <499456.rc2933304705@nixpkgs.nixlore.dev>
+References: <499456@nixpkgs.nixlore.dev> <499456.rc2933304705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499524#discussion_r2933348888
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456#discussion_r2933357946
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-> @@ -29,7 +30,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
+> @@ -24,21 +24,8 @@ buildPythonPackage rec {
 > [...]
-> +  cargoHash = "sha256-J5ycaeKZsEBPcI9JH8bHsOAcXXwcx/D21GlVhJZbGwM=";
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      # https://github.com/pop-os/cosmic-greeter/pull/426
-> +      name = "security-hardening.patch";
-> +      url = "https://github.com/pop-os/cosmic-greeter/commit/6049b50f8984f98c2c61117d86b9f6f9befc9300.patch";
-> +      hash = "sha256-CGoe1qTvmBx+zs8W0bfNOYLwohmosbBSnvIcyAC214w=";
+> -  ++ lib.optionals (lib.versionOlder version "1.40.1") [
+> -    (fetchpatch {
+> -      url = "https://github.com/LonamiWebs/Telethon/commit/ae9c798e2c3648ff40dee1b3f371f5d66851642e.patch";
+> -      name = "fix_test_messages_test.patch";
+> -      hash = "sha256-8SJm8EE6w7zRQxt1NuTX6KP1MTYPiYO/maJ5tOA2I9w=";
+> -    })
+> -  ];
+> +  # Note: Upstream repo has been archived so this is EOL
 
-What is the difference between fetchpatch and fetchpatch2? This is the first I've heard of this.
+Switched the derivation to `fetchFromCodeberg` and made related changes.
