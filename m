@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ZZBaron" <ZZBaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prst: init at 13.3
-Date: Thu, 12 Mar 2026 23:51:00 +0000
-Message-ID: <491908.merged.1773359460@nixpkgs.nixlore.dev>
-In-Reply-To: <491908@nixpkgs.nixlore.dev>
-References: <491908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrite64: init at 0.1.0
+Date: Fri, 13 Mar 2026 05:31:25 +0000
+Message-ID: <491581.rc2929161986@nixpkgs.nixlore.dev>
+In-Reply-To: <491581.rc2908354599@nixpkgs.nixlore.dev>
+References: <491581@nixpkgs.nixlore.dev> <491581.rc2908354599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491908
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491581#discussion_r2929161986
+X-GitHub-Login: ZZBaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7ff560e535868027403af7deb93f88ae7737bcf.
+> diff --git a/pkgs/by-name/py/pyrite64/package.nix b/pkgs/by-name/py/pyrite64/package.nix
+> @@ -0,0 +1,149 @@
+> [...]
+> +    install -Dm755 pyrite64 -t "$out/share/pyrite64"
+> +    cp -r "$src/data" "$out/share/pyrite64/data"
+> +    cp -r "$src/n64"  "$out/share/pyrite64/n64"
+> +
+> +    makeWrapper "$out/share/pyrite64/pyrite64" "$out/bin/pyrite64" \
+> +      --chdir "$out/share/pyrite64" \
+> +      --prefix LD_LIBRARY_PATH : "${
+> +        lib.makeLibraryPath [
+
+np. What's the standard location for makeWrapper/patchelf? the postFixup?
