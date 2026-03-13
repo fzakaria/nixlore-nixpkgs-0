@@ -1,70 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isabelle: use default CVC5
-Date: Fri, 13 Mar 2026 14:10:29 +0000
-Message-ID: <499566.patch.e7a7ebfe7106@nixpkgs.nixlore.dev>
-In-Reply-To: <499566@nixpkgs.nixlore.dev>
-References: <499566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.20 -> 2.16.21
+Date: Fri, 13 Mar 2026 14:18:03 +0000
+Message-ID: <499567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499566/commits/e7a7ebfe7106b1b40dd26becf3f0c1daf723e089
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499567
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isabelle/package.nix | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #499344.
 
-diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index 05c1c1eeabb9..8b5633801905 100644
---- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -102,16 +102,6 @@ let
-     '';
-   };
- 
--  cvc5' = cvc5.overrideAttrs {
--    version = "1.2.0";
--    src = fetchFromGitHub {
--      owner = "cvc5";
--      repo = "cvc5";
--      tag = "cvc5-1.2.0";
--      hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
--    };
--  };
--
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "isabelle";
-@@ -144,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
-     vampire'
-     eprover-ho
-     net-tools
--    cvc5'
-+    cvc5
-     csdp
-   ];
- 
-@@ -188,9 +178,9 @@ stdenv.mkDerivation (finalAttrs: {
-     EOF
- 
-     cat >contrib/cvc5-*/etc/settings <<EOF
--      CVC5_HOME=${cvc5'}
--      CVC5_VERSION=${cvc5'.version}
--      CVC5_SOLVER=${cvc5'}/bin/cvc5
-+      CVC5_HOME=${cvc5}
-+      CVC5_VERSION=${cvc5.version}
-+      CVC5_SOLVER=${cvc5}/bin/cvc5
-       CVC5_INSTALLED=yes
-     EOF
- 
-@@ -349,7 +339,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     vampire = vampire';
-     polyml = polyml';
--    cvc5 = cvc5';
-+    cvc5 = cvc5;
-     sha1 = sha1;
-     withComponents =
-       f:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499567
+base-commit: d6f0889c72c117c612166628875117e7930d7bd5
