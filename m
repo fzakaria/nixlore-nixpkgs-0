@@ -1,36 +1,133 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-fsharp: 0.1.0-unstable-2025-07-05 -> 0.2.2-unstable-2026-03-29
-Date: Fri, 13 Mar 2026 19:48:56 +0000
-Message-ID: <499658.patch.ed976eeee216@nixpkgs.nixlore.dev>
-In-Reply-To: <499658@nixpkgs.nixlore.dev>
-References: <499658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.02 -> 595.44.03
+Date: Fri, 13 Mar 2026 19:51:22 +0000
+Message-ID: <499654.c4057593892@nixpkgs.nixlore.dev>
+In-Reply-To: <499654@nixpkgs.nixlore.dev>
+References: <499654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499658/commits/ed976eeee216dea0b203a1c103b33329f27332de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499654#issuecomment-4057593892
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 882525f8aa03..90d8fd92ce60 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -724,10 +724,10 @@
-   };
- 
-   fsharp = {
--    version = "0.1.0-unstable-2025-07-05";
-+    version = "0.2.2-unstable-2026-03-29";
-     url = "github:ionide/tree-sitter-fsharp";
--    rev = "5141851c278a99958469eb1736c7afc4ec738e47";
--    hash = "sha256-cJpbO9PjGtJu4RCDsmQ0qjys765/z397y/wbfGxTY9Y=";
-+    rev = "594c500ecace8618db32dd1144307897277db067";
-+    hash = "sha256-e66aAsmNJWMcElqFIxSiHZgyQsq8NT7zU9y/fpbqJF4=";
-     meta = {
-       license = lib.licenses.mit;
-       maintainers = with lib.maintainers; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499654 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
+Commit: `6b71b5cbe8d6e6812ae0dceb747def705eb67668`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
+
+  :white_check_mark: 54 packages built:
+
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
+- nixpkgs-manual
+
+---
+
+Error logs: `x86_64-linux`
+
+linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
+<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test_rng.o
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3282:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
+ 3282 | static void device_p2p_folio_free(struct folio *folio)
+      |                                          ^~~~~
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3284:32: error: invalid use of undefined type &#x27;struct folio&#x27;
+ 3284 |     device_p2p_page_free(&amp;folio-&gt;page);
+      |                                ^~
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_range_tree_test.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_range_allocator_test.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_gpu_semaphore_test.o
+make[4]: *** [/nix/store/w2gymfgamhg5pg06wjj9dch4myfbm15i-linux-5.10.252-dev/lib/modules/5.10.252/source/scripts/Makefile.build:286: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+make[3]: *** [/nix/store/w2gymfgamhg5pg06wjj9dch4myfbm15i-linux-5.10.252-dev/lib/modules/5.10.252/source/Makefile:1853: /build/source/kernel-open] Error 2
+make[2]: *** [Makefile:192: __sub-make] Error 2
+make[2]: Leaving directory &#x27;/nix/store/w2gymfgamhg5pg06wjj9dch4myfbm15i-linux-5.10.252-dev/lib/modules/5.10.252/source&#x27;
+make[1]: *** [Makefile:138: modules] Error 2
+make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
+make: *** [Makefile:59: modules] Error 2</pre>
+
+linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
+<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ats_faults.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ats_sva.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_conf_computing.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test.o
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3282:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
+ 3282 | static void device_p2p_folio_free(struct folio *folio)
+      |                                          ^~~~~
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3284:32: error: invalid use of undefined type &#x27;struct folio&#x27;
+ 3284 |     device_p2p_page_free(&amp;folio-&gt;page);
+      |                                ^~
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test_rng.o
+make[4]: *** [/nix/store/4grc0q7r3hk3qazrajj4wvc2z6jfg53m-linux-5.15.202-dev/lib/modules/5.15.202/source/scripts/Makefile.build:289: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+make[3]: *** [/nix/store/4grc0q7r3hk3qazrajj4wvc2z6jfg53m-linux-5.15.202-dev/lib/modules/5.15.202/source/Makefile:1924: /build/source/kernel-open] Error 2
+make[2]: *** [Makefile:226: __sub-make] Error 2
+make[2]: Leaving directory &#x27;/nix/store/4grc0q7r3hk3qazrajj4wvc2z6jfg53m-linux-5.15.202-dev/lib/modules/5.15.202/source&#x27;
+make[1]: *** [Makefile:138: modules] Error 2
+make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
+make: *** [Makefile:59: modules] Error 2</pre>
