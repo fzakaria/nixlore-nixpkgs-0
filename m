@@ -1,57 +1,160 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.telethon: migrate to finalAttrs
-Date: Fri, 13 Mar 2026 03:37:42 +0000
-Message-ID: <499456.patch.5015a4faf957@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mautrix-telegram: replace overridePythonAttrs with overrideAttrs
+Date: Fri, 13 Mar 2026 03:37:43 +0000
+Message-ID: <499456.patch.a73ecb8d7a09@nixpkgs.nixlore.dev>
 In-Reply-To: <499456@nixpkgs.nixlore.dev>
 References: <499456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456/commits/5015a4faf957a4ed5018e2d39e3e0cfb6f399cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456/commits/a73ecb8d7a09c4e188e85b02c8fce703297d36de
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/telethon/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ma/mautrix-telegram/package.nix | 113 ++++++++++---------
+ 1 file changed, 58 insertions(+), 55 deletions(-)
 
-diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
-index c5d4c85911cc..b33247ebf0bb 100644
---- a/pkgs/development/python-modules/telethon/default.nix
-+++ b/pkgs/development/python-modules/telethon/default.nix
-@@ -12,7 +12,7 @@
-   pytestCheckHook,
+diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
+index 6a5664a311b3..4a80fc9c9b36 100644
+--- a/pkgs/by-name/ma/mautrix-telegram/package.nix
++++ b/pkgs/by-name/ma/mautrix-telegram/package.nix
+@@ -1,31 +1,31 @@
+ {
+   lib,
+-  python3,
+   fetchPypi,
+   fetchFromGitHub,
++  python3,
++
+   withE2BE ? true,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "telethon";
-   version = "1.42.0";
-   pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchFromCodeberg {
-     owner = "Lonami";
-     repo = "Telethon";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-NMHJkSTGR3/tck0k97EfVN9f85PAWst+EZ6G7Tgrt5s=";
+ let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      tulir-telethon = self.telethon.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.99.0a6";
+-        pname = "tulir_telethon";
+-        src = fetchPypi {
+-          inherit pname version;
+-          hash = "sha256-ewqc6s5xXquZJTZVBsFmHeamBLDw6PnTSNcmTNKD0sk=";
+-        };
+-        patches = [ ];
+-        doCheck = false;
+-      });
+-    };
+-  };
++  tulir-telethon = python3.pkgs.telethon.overrideAttrs (
++    finalAttrs: previousAttrs: {
++      version = "1.99.0a6";
++      pname = "tulir_telethon";
++      src = fetchFromGitHub {
++        owner = "tulir";
++        repo = "Telethon";
++        tag = "v${finalAttrs.version}";
++        hash = "sha256-ulnA+xKbZDOTzXYmF9oBWNBNhgxSiF+mKx1ijoCyo/w=";
++      };
++      dontUsePytestCheck = true;
++    }
++  );
+ in
+-python.pkgs.buildPythonPackage (finalAttrs: {
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "mautrix-telegram";
+   version = "0.15.3";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+@@ -34,47 +34,50 @@ python.pkgs.buildPythonPackage (finalAttrs: {
+     hash = "sha256-w3BqWyAJV/lZPoOFDzxhootpw451lYruwM9efwS6cEc=";
    };
  
-@@ -48,13 +48,13 @@ buildPythonPackage rec {
-     pytest-asyncio
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+-  format = "setuptools";
++  build-system = with python3.pkgs; [ setuptools ];
  
-   meta = {
-     homepage = "https://codeberg.org/Lonami/Telethon";
-     description = "Full-featured Telegram client library for Python 3";
-     license = lib.licenses.mit;
--    changelog = "https://codeberg.org/Lonami/Telethon/blob/${src.tag}/readthedocs/misc/changelog.rst";
-+    changelog = "https://codeberg.org/Lonami/Telethon/blob/${finalAttrs.src.tag}/readthedocs/misc/changelog.rst";
-     maintainers = with lib.maintainers; [ nyanloutre ];
-   };
--}
-+})
+   patches = [ ./0001-Re-add-entrypoint.patch ];
+ 
+-  propagatedBuildInputs =
+-    with python.pkgs;
+-    (
+-      [
+-        ruamel-yaml
+-        python-magic
+-        commonmark
+-        aiohttp
+-        yarl
+-        (mautrix.override { withOlm = withE2BE; })
+-        tulir-telethon
+-        asyncpg
+-        mako
+-        setuptools
+-        # speedups
+-        cryptg
+-        aiodns
+-        brotli
+-        # qr_login
+-        pillow
+-        qrcode
+-        # formattednumbers
+-        phonenumbers
+-        # metrics
+-        prometheus-client
+-        # sqlite
+-        aiosqlite
+-        # proxy support
+-        pysocks
+-      ]
+-      ++ lib.optionals withE2BE [
+-        # e2be
+-        python-olm
+-        pycryptodome
+-        unpaddedbase64
+-      ]
+-    );
++  pythonRelaxDeps = [
++    "mautrix"
++    "ruamel.yaml"
++  ];
++
++  dependencies =
++    with python3.pkgs;
++    [
++      ruamel-yaml
++      python-magic
++      commonmark
++      aiohttp
++      yarl
++      (mautrix.override { withOlm = withE2BE; })
++      tulir-telethon
++      asyncpg
++      mako
++      setuptools
++      # speedups
++      cryptg
++      aiodns
++      brotli
++      # qr_login
++      pillow
++      qrcode
++      # formattednumbers
++      phonenumbers
++      # metrics
++      prometheus-client
++      # sqlite
++      aiosqlite
++      # proxy support
++      pysocks
++    ]
++    ++ lib.optionals withE2BE [
++      # e2be
++      python-olm
++      pycryptodome
++      unpaddedbase64
++    ];
+ 
+   # has no tests
+   doCheck = false;
