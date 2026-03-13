@@ -1,19 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] vscode: add hicolor icon
-Date: Fri, 13 Mar 2026 08:21:02 +0000
-Message-ID: <474772.c4053521103@nixpkgs.nixlore.dev>
-In-Reply-To: <474772@nixpkgs.nixlore.dev>
-References: <474772@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 08:21:36 +0000
+Message-ID: <474772.rc2929752533@nixpkgs.nixlore.dev>
+In-Reply-To: <474772.rc2929718496@nixpkgs.nixlore.dev>
+References: <474772@nixpkgs.nixlore.dev> <474772.rc2929718496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474772#issuecomment-4053521103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474772#discussion_r2929752533
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the same time I understand that we shouldn't backport PRs that are not related to security, but on the other end, in case of security issue in vscode, we might have conflicting situation in the future.
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -287,7 +289,13 @@ stdenv.mkDerivation (
+> [...]
+> -            cp "$out/lib/${libraryName}/resources/app/resources/linux/code.png" "$out/share/pixmaps/${iconName}.png"
+> +            icon_file="$out/lib/${libraryName}/resources/app/resources/linux/code.png"
+> +            cp "$icon_file" "$out/share/pixmaps/${iconName}.png"
+> +
+> +            # Dynamically determine size of icon and place in appropriate directory
+> +            size=$(identify -format "%wx%h" "$icon_file")
+> +            mkdir -p "$out/share/icons/hicolor/$size/apps"
+> +            cp "$icon_file" "$out/share/icons/hicolor/$size/apps/${iconName}.png"
 
-So, I don't have a strong opinion here.
-
-@sarahec WDYT ?
+You could actually do this change until we find a consensus here?
