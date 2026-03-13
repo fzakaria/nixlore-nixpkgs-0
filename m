@@ -1,17 +1,48 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-container: use `machinectl shell` and `systemd-run`
-Date: Fri, 13 Mar 2026 15:20:11 +0000
-Message-ID: <499574.c4055949829@nixpkgs.nixlore.dev>
-In-Reply-To: <499574@nixpkgs.nixlore.dev>
-References: <499574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amqpcat: 1.0.2 -> 1.1.0
+Date: Fri, 13 Mar 2026 15:22:02 +0000
+Message-ID: <499584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499574#issuecomment-4055949829
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499584
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related discussion: #83432. I'll need to confirm whether this re-introduces the regression reported by @Ma27 on https://github.com/NixOS/nixpkgs/pull/67332#issuecomment-604145869, but haven't used that infrastructure before. Given that the current `nsenter`-based approach causes real issues and headaches too (see #43652), the suggested `--no-systemd` might be a good compromise.
+Substituted the version as it incorrectly reflects its version (git describe on a lightweight tag).
 
-I'll convert this back to a draft PR up until I've confirmed that this either doesn't break NixOps or implemented a workaround; it shouldn't be merged yet.
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499584
+base-commit: 24f7948c8dcaf370a8c93b3a37c088b38e2622ec
