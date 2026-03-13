@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.30 -> 0.11.32
-Date: Thu, 12 Mar 2026 23:55:07 +0000
-Message-ID: <483985.closed.1773359707@nixpkgs.nixlore.dev>
-In-Reply-To: <483985@nixpkgs.nixlore.dev>
-References: <483985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozc: make ibus dependency optional (opt-in)
+Date: Fri, 13 Mar 2026 09:09:28 +0000
+Message-ID: <483843.c4053729306@nixpkgs.nixlore.dev>
+In-Reply-To: <483843@nixpkgs.nixlore.dev>
+References: <483843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483985
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483843#issuecomment-4053729306
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2857
