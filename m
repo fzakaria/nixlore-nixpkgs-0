@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openclaw: 2026.2.26 -> 2026.3.12
-Date: Fri, 13 Mar 2026 19:19:23 +0000
-Message-ID: <499141.c4057435537@nixpkgs.nixlore.dev>
-In-Reply-To: <499141@nixpkgs.nixlore.dev>
-References: <499141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-greeter: apply upstream patch for security hardening
+Date: Fri, 13 Mar 2026 19:29:00 +0000
+Message-ID: <499524.rc2933348888@nixpkgs.nixlore.dev>
+In-Reply-To: <499524.rc2932962658@nixpkgs.nixlore.dev>
+References: <499524@nixpkgs.nixlore.dev> <499524.rc2932962658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499141#issuecomment-4057435537
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499524#discussion_r2933348888
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chrisportela wants to merge this PR.
+> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+> @@ -29,7 +30,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  cargoHash = "sha256-J5ycaeKZsEBPcI9JH8bHsOAcXXwcx/D21GlVhJZbGwM=";
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      # https://github.com/pop-os/cosmic-greeter/pull/426
+> +      name = "security-hardening.patch";
+> +      url = "https://github.com/pop-os/cosmic-greeter/commit/6049b50f8984f98c2c61117d86b9f6f9befc9300.patch";
+> +      hash = "sha256-CGoe1qTvmBx+zs8W0bfNOYLwohmosbBSnvIcyAC214w=";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: chrisportela is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chrisportela is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+What is the difference between fetchpatch and fetchpatch2? This is the first I've heard of this.
