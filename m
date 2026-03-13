@@ -1,48 +1,32 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Graalvm update
-Date: Fri, 13 Mar 2026 15:29:24 +0000
-Message-ID: <499586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] graalvmPackages: fix update.sh to use renamed attribute
+Date: Fri, 13 Mar 2026 15:29:25 +0000
+Message-ID: <499586.patch.a76256dfefe0@nixpkgs.nixlore.dev>
+In-Reply-To: <499586@nixpkgs.nixlore.dev>
+References: <499586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499586/commits/a76256dfefe0095d5e772504bde461604039dd7a
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worth noting: x86 support for Darwin has been removed by the upstream.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+graalvmCEPackages was renamed to graalvmPackages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499586
-base-commit: 73f03772e7d38f6815b8010cfef636e276a0a955
+ pkgs/development/compilers/graalvm/community-edition/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/graalvm/community-edition/update.sh b/pkgs/development/compilers/graalvm/community-edition/update.sh
+index 65d36514bcd0..b499659965c8 100755
+--- a/pkgs/development/compilers/graalvm/community-edition/update.sh
++++ b/pkgs/development/compilers/graalvm/community-edition/update.sh
+@@ -43,7 +43,7 @@ declare -r -A update_urls=(
+   [truffleruby]="https://api.github.com/repos/oracle/truffleruby/releases/latest"
+ )
+ 
+-current_version="$(nix-instantiate "$nixpkgs" --eval --strict -A "graalvmCEPackages.${product}.version" --json | jq -r)"
++current_version="$(nix-instantiate "$nixpkgs" --eval --strict -A "graalvmPackages.${product}.version" --json | jq -r)"
+ readonly current_version
+ 
+ if [[ -z "${VERSION:-}" ]]; then
