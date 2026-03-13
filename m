@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-on-whales: 0.80.0 -> 0.81.0
-Date: Fri, 13 Mar 2026 18:08:18 +0000
-Message-ID: <499633.patch.c630c69dbbd5@nixpkgs.nixlore.dev>
-In-Reply-To: <499633@nixpkgs.nixlore.dev>
-References: <499633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komodo: temporary patch fix for build after rustc 1.9.2
+Date: Fri, 13 Mar 2026 18:08:37 +0000
+Message-ID: <499634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499633/commits/c630c69dbbd57c9ab8b164273e057b0e09b43c35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499634
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-on-whales/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There was a breaking change in rustc 1.9.2 which caused the komodo build to fail. Including that patch for now until it is in a release that can be updated
 
-diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
-index 8344c579218a..337e059c6886 100644
---- a/pkgs/development/python-modules/python-on-whales/default.nix
-+++ b/pkgs/development/python-modules/python-on-whales/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-on-whales";
--  version = "0.80.0";
-+  version = "0.81.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gabrieldemarmiesse";
-     repo = "python-on-whales";
-     tag = "v${version}";
--    hash = "sha256-79Hprg01/kP0JtRUPx6CO0comN+YjZ6h/OUIvkrkjIs=";
-+    hash = "sha256-aCIKWrOg+tzI9KJWcBK0ElssgOdxU/RTXgDOhSlBG3g=";
-   };
- 
-   build-system = [ setuptools ];
+Fixes: #499492
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+@r17x
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499634
+base-commit: 1771826f3629c29df1798d75aa42d62a2eaa2d88
