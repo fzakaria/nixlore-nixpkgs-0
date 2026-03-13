@@ -1,33 +1,24 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datamodel-code-generator: disable failing test
-Date: Fri, 13 Mar 2026 16:02:41 +0000
-Message-ID: <499597.patch.d93e2ce55b9d@nixpkgs.nixlore.dev>
-In-Reply-To: <499597@nixpkgs.nixlore.dev>
-References: <499597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] erlang: 28.4 -> 28.4.1
+Date: Fri, 13 Mar 2026 16:03:46 +0000
+Message-ID: <499598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499597/commits/d93e2ce55b9d4c9db282e56e7642fb04d22b3cf9
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/15r10nk/inline-snapshot/issues/358
----
- .../python-modules/datamodel-code-generator/default.nix        | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #499448.
 
-diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-index 1db26a8fd023..c1ddaf0b3e06 100644
---- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
-+++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-@@ -88,6 +88,9 @@ buildPythonPackage rec {
-   disabledTests = [
-     # remote testing, name resolution failure.
-     "test_openapi_parser_parse_remote_ref"
-+    # Regression in inline-snapshot 0.32.0
-+    # https://github.com/15r10nk/inline-snapshot/issues/358
-+    "test_generate_returns_dict_for_multiple_modules"
-   ];
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499598
+base-commit: b00ec83d2c132ed1b17398df56bbf4d5b88fdf1e
