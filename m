@@ -1,72 +1,27 @@
-From: "Luna Simons" <luna@bddvlpr.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] collision: 3.11.0 -> 3.14.0
-Date: Fri, 13 Mar 2026 15:29:29 +0000
-Message-ID: <499587.patch.276b211fcf86@nixpkgs.nixlore.dev>
-In-Reply-To: <499587@nixpkgs.nixlore.dev>
-References: <499587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oq: 1.3.4 -> 1.3.5
+Date: Fri, 13 Mar 2026 15:30:53 +0000
+Message-ID: <499576.c4056023726@nixpkgs.nixlore.dev>
+In-Reply-To: <499576@nixpkgs.nixlore.dev>
+References: <499576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499587/commits/276b211fcf864cc55b8c6f9004f54efc8a1618fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499576#issuecomment-4056023726
 X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/collision/package.nix | 9 +++------
- pkgs/by-name/co/collision/shards.nix  | 8 ++++----
- 2 files changed, 7 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/collision/package.nix b/pkgs/by-name/co/collision/package.nix
-index 25e3cd365bf4..6db7a98073ce 100644
---- a/pkgs/by-name/co/collision/package.nix
-+++ b/pkgs/by-name/co/collision/package.nix
-@@ -21,13 +21,13 @@
- 
- crystal.buildCrystalPackage rec {
-   pname = "Collision";
--  version = "3.11.0";
-+  version = "3.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Collision";
--    rev = "v${version}";
--    hash = "sha256-OCFy7DFSRsqiw+b6zlJy9Us44zQXf150zVDu3GmclOk=";
-+    tag = "v${version}";
-+    hash = "sha256-GcCqItSHUhhS0yrOM8bMzkVsVHyC97c+yccw5ZP61IU=";
-   };
- 
-   postPatch = ''
-@@ -100,9 +100,6 @@ crystal.buildCrystalPackage rec {
-         supportedFeatures = [ "silent" ];
-       }
-     ];
--    shardLock = runCommand "shard.lock" { inherit src; } ''
--      cp $src/shard.lock $out
--    '';
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/co/collision/shards.nix b/pkgs/by-name/co/collision/shards.nix
-index 531500258461..1ea26ad4ac42 100644
---- a/pkgs/by-name/co/collision/shards.nix
-+++ b/pkgs/by-name/co/collision/shards.nix
-@@ -11,13 +11,13 @@
-   };
-   "gi-crystal" = {
-     url = "https://github.com/hugopl/gi-crystal.git";
--    rev = "v0.25.0";
--    sha256 = "0lgs85khg6yzmw7vnkjxygrga1618440hayjc51jmjcfh2lff1k2";
-+    rev = "v0.25.1";
-+    sha256 = "0283isgrann4r3ily8c7fip0x6h947g9s3hgmrja0m6si3lkgizs";
-   };
-   "gtk4" = {
-     url = "https://github.com/hugopl/gtk4.cr.git";
--    rev = "v0.17.0";
--    sha256 = "0lv3nvsanxi4g2322zvkf1jxx5zgzaapk228vcw2cl0ja1drm06d";
-+    rev = "v0.18.0";
-+    sha256 = "03kab6nbkgxnnrp7g0gr4cv7rjsp7y8m7kz2rzb1ci63qzkzqlqi";
-   };
-   "harfbuzz" = {
-     url = "https://github.com/hugopl/harfbuzz.cr.git";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499576`
+Commit: `397a0607bedd1ef55dcac88be808944dcf45b7e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oq
