@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm_1_9: 1.9.1 -> 1.9.2
-Date: Fri, 13 Mar 2026 12:42:13 +0000
-Message-ID: <499509.merged.1773405733@nixpkgs.nixlore.dev>
-In-Reply-To: <499509@nixpkgs.nixlore.dev>
-References: <499509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kanidm_1_9: 1.9.1 -> 1.9.2
+Date: Fri, 13 Mar 2026 12:42:50 +0000
+Message-ID: <499545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499509
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4626ed5169a2b69c347b77871281335600fcf64.
+Bot-based backport to `release-25.11`, triggered by a label in #499509.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499545
+base-commit: 5e9c6db86f78e582e92043d0bead35a32a30ab66
