@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/network-interfaces: remove network-setup
-Date: Fri, 13 Mar 2026 14:57:54 +0000
-Message-ID: <481473.rc2931759415@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 15:14:21 +0000
+Message-ID: <481473.rc2931872714@nixpkgs.nixlore.dev>
 In-Reply-To: <481473.rc2931602639@nixpkgs.nixlore.dev>
 References: <481473@nixpkgs.nixlore.dev> <481473.rc2931602639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481473#discussion_r2931759415
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481473#discussion_r2931872714
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  # Checks if the interface `iface` is that of the `gateway`
 > +  isGateway =
 
-Check the commit message if you missed it. The main idea here is to move the configuration of the default gateway from `network-setup.service` to `network-addresses-<iface>.service`, where `<iface>` is the interface used to reach the gateway.
+Yes, the commit message explains it a bit, but please add a comment above all this logic, to explain we do this to determine [networking.defaultGateway.interface](https://search.nixos.org/options?channel=25.11&query=networking+gateway&show=networking.defaultGateway.interface) if it's not set.
 
-> You do some parsing and bit shifting to determine if the gateway address is part of some subnet that's configured on the interface address itself?
+It should also be visible by looking at the code, not just at the `git blame`.
 
-Correct. This is needed if the interface is not explicitely set with `networking.defaultGateway.interface`.
+And maybe extend the description of that option to mention it tries to detect the gateway automatically, by trying to find a suitable interface where the configured address' network includes the gateway IP.
 
-> That's not necessarily always the case. It's perfectly valid to just have 192.0.2.42/32 on your interface, and the gateway on the other side of the cable be at 198.51.100.1
+The whole change of logic (new target etc) should probably also be mentioned in the release notes, so people migrating to the next release understand what changed.
 
-Ok, and in this case you have to specify the default interface, right? Otherwise how will the kernel know how to reach 198.51.100.1?
+I still think it's a bit spooky (how does it behave if you have two interfaces that would match?) and would prefer to just enforce `networking.defaultGateway.interface` to be set if you configure addresses on more than one interface, but it's also scripted networking, which I stopped using a while ago, so I don't have a super strong opinion on it.
