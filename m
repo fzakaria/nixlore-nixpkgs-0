@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix list-generations -p <profile>
-Date: Fri, 13 Mar 2026 19:12:54 +0000
-Message-ID: <499477.r3946408722@nixpkgs.nixlore.dev>
-In-Reply-To: <499477@nixpkgs.nixlore.dev>
-References: <499477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigsum: 0.14.0 -> 0.14.1-dev.0
+Date: Fri, 13 Mar 2026 19:17:16 +0000
+Message-ID: <499415.closed.1773429436@nixpkgs.nixlore.dev>
+In-Reply-To: <499415@nixpkgs.nixlore.dev>
+References: <499415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499477#pullrequestreview-3946408722
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499415
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Closed without merging.
