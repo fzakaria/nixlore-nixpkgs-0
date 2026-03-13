@@ -1,17 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] ghostty{,-bin}: 1.2.3 -> 1.3.0
-Date: Fri, 13 Mar 2026 12:17:06 +0000
-Message-ID: <499099.r3943626180@nixpkgs.nixlore.dev>
-In-Reply-To: <499099@nixpkgs.nixlore.dev>
-References: <499099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trajan: 1.0.0 -> 1.0.1
+Date: Fri, 13 Mar 2026 12:17:41 +0000
+Message-ID: <499343.merged.1773404261@nixpkgs.nixlore.dev>
+In-Reply-To: <499343@nixpkgs.nixlore.dev>
+References: <499343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499099#pullrequestreview-3943626180
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499343
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Merged into master as 22fa7ee37d6cffabccd82b59b5e54b652ae62cd8.
