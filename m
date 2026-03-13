@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lirc: split outputs, and patch several FHS issues
-Date: Fri, 13 Mar 2026 00:16:51 +0000
-Message-ID: <493000.c4051269726@nixpkgs.nixlore.dev>
-In-Reply-To: <493000@nixpkgs.nixlore.dev>
-References: <493000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meshcentral: rewrite with buildNpmPackage
+Date: Fri, 13 Mar 2026 10:38:01 +0000
+Message-ID: <493026.c4054178529@nixpkgs.nixlore.dev>
+In-Reply-To: <493026@nixpkgs.nixlore.dev>
+References: <493026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493000#issuecomment-4051269726
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493026#issuecomment-4054178529
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the Nixpkgs-review and the merge :).
+This is looking pretty good now, thanks for putting the effort into this!
