@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoraise: add custom compile flags
-Date: Fri, 13 Mar 2026 05:18:45 +0000
-Message-ID: <457103.merged.1773379125@nixpkgs.nixlore.dev>
-In-Reply-To: <457103@nixpkgs.nixlore.dev>
-References: <457103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Fix Windows pthread handling
+Date: Fri, 13 Mar 2026 18:48:48 +0000
+Message-ID: <457066.c4057272293@nixpkgs.nixlore.dev>
+In-Reply-To: <457066@nixpkgs.nixlore.dev>
+References: <457066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457103
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457066#issuecomment-4057272293
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0db9568a60ae2d5becc10df47046197cc99f858c.
+information has changed so this may not be needed anymore? Drupal (iirc) and I did a deep dive into this a few weeks ago and we are not convinced that this is the right solution. But I need to see the issue again, and I have not in a while, but I also don't use `rustPlatform` much anymore at work.
