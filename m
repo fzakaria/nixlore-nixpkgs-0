@@ -1,18 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-12
-Date: Fri, 13 Mar 2026 09:02:26 +0000
-Message-ID: <499502.r3942589527@nixpkgs.nixlore.dev>
-In-Reply-To: <499502@nixpkgs.nixlore.dev>
-References: <499502@nixpkgs.nixlore.dev>
+Subject: Re: neo4j: Browser Web UI no longer work
+Date: Fri, 13 Mar 2026 09:03:01 +0000
+Message-ID: <499292.c4053700409@nixpkgs.nixlore.dev>
+In-Reply-To: <499292@nixpkgs.nixlore.dev>
+References: <499292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499502#pullrequestreview-3942589527
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499292#issuecomment-4053700409
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-25.11`, and this PR causes 722 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
-If it does not cause a mass rebuild, this message can be ignored.
+I just realised that it's not the package that's causing the problem, but rather `services.neo4j`, which is no longer working because the `web` folder is missing from `NEO4J_HOME`.
+
+I think it comes from here:
+
+https://github.com/neo4j/neo4j/blob/fffb2f6c89872befaeddb81aa72fbc973c291f51/community/community-it/community-it/src/test/java/org/neo4j/server/ZippedBrowserIT.java#L126-L134
