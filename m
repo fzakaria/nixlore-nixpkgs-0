@@ -1,59 +1,48 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uboot: add PineTab 2 support
-Date: Fri, 13 Mar 2026 11:33:12 +0000
-Message-ID: <499527.patch.ce4748a04c66@nixpkgs.nixlore.dev>
-In-Reply-To: <499527@nixpkgs.nixlore.dev>
-References: <499527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim-qt: fix build
+Date: Fri, 13 Mar 2026 11:36:22 +0000
+Message-ID: <499528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499527/commits/ce4748a04c66b01d6adbe94ae6f63b32b65c0319
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499528
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested, I could boot from SD card using this u-boot image on my
-PineTab2.
----
- pkgs/misc/uboot/default.nix     | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix |  1 +
- 2 files changed, 16 insertions(+)
+broken in https://github.com/NixOS/nixpkgs/pull/495945
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 9c3a6e05bc40..262d5f378ffd 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -670,6 +670,21 @@ in
-     ];
-   };
- 
-+  # for more bleeding edge support there's more
-+  # in https://github.com/nabam/nixos-rockchip
-+  ubootPineTab2 = buildUBoot {
-+    defconfig = "pinetab2-rk3566_defconfig";
-+    extraMeta.platforms = [ "aarch64-linux" ];
-+    env = {
-+      BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
-+      ROCKCHIP_TPL = rkbin.TPL_RK3568;
-+    };
-+    filesToInstall = [
-+      "u-boot-rockchip.bin"
-+      "u-boot-rockchip-spi.bin"
-+    ];
-+  };
-+
-   ubootQemuAarch64 = buildUBoot {
-     defconfig = "qemu_arm64_defconfig";
-     extraMeta.platforms = [ "aarch64-linux" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e818ef702d99..51212391335b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8946,6 +8946,7 @@ with pkgs;
-     ubootPine64LTS
-     ubootPinebook
-     ubootPinebookPro
-+    ubootPineTab2
-     ubootQemuAarch64
-     ubootQemuArm
-     ubootQemuRiscv64Smode
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499528
+base-commit: ea5f21f20569fc4782f78e0b0dfea028fa7404dc
