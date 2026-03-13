@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dtools: 2.110.0 -> 2.112.1
-Date: Fri, 13 Mar 2026 09:15:44 +0000
-Message-ID: <499504.patch.30d584d90d84@nixpkgs.nixlore.dev>
-In-Reply-To: <499504@nixpkgs.nixlore.dev>
-References: <499504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.3.4 -> 0.3.5
+Date: Fri, 13 Mar 2026 09:16:20 +0000
+Message-ID: <499328.c4053761821@nixpkgs.nixlore.dev>
+In-Reply-To: <499328@nixpkgs.nixlore.dev>
+References: <499328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499504/commits/30d584d90d8497e4e134237319e6dfbe50d08e00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499328#issuecomment-4053761821
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dt/dtools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@knl wants to merge this PR.
 
-diff --git a/pkgs/by-name/dt/dtools/package.nix b/pkgs/by-name/dt/dtools/package.nix
-index 308487463127..e1e404541e71 100644
---- a/pkgs/by-name/dt/dtools/package.nix
-+++ b/pkgs/by-name/dt/dtools/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dtools";
--  version = "2.110.0";
-+  version = "2.112.1";
- 
-   src = fetchFromGitHub {
-     owner = "dlang";
-     repo = "tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xMEHnrstL5hAkhp8+/z1I2KZWZ7eztWZnUGLTKCfbBI=";
-+    hash = "sha256-WHgV33fu1YhRQCERVatqXKEqmfHlUvZ4IXhga/yOQ3w=";
-     name = "dtools";
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: knl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: knl is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
