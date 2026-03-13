@@ -1,58 +1,46 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: 6.0.4 -> 6.1.0
-Date: Fri, 13 Mar 2026 11:48:27 +0000
-Message-ID: <499530.patch.afa299c832a7@nixpkgs.nixlore.dev>
-In-Reply-To: <499530@nixpkgs.nixlore.dev>
-References: <499530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cbqn: 0.10.0 -> 0.11.0
+Date: Fri, 13 Mar 2026 11:52:31 +0000
+Message-ID: <499531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499530/commits/afa299c832a76f2eff1a73188dbd772ee16d2eb5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499531
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 44265977260c5ce24c6a7d3d1fd00c7788ef99d4)
----
- pkgs/by-name/ma/mattermost-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-index 12cc985b3f44..a224695795c8 100644
---- a/pkgs/by-name/ma/mattermost-desktop/package.nix
-+++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildNpmPackage,
--  electron_38,
-+  electron_40,
-   makeWrapper,
-   testers,
-   mattermost-desktop,
-@@ -10,21 +10,21 @@
- }:
- 
- let
--  electron = electron_38;
-+  electron = electron_40;
- in
- 
- buildNpmPackage rec {
-   pname = "mattermost-desktop";
--  version = "6.0.4";
-+  version = "6.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "desktop";
-     tag = "v${version}";
--    hash = "sha256-9/HDkcQEyvcflHMk/M4181jT6xUzMUcD5GHRxqfgxSg=";
-+    hash = "sha256-5sVYDnz5RPkHfCpA3I1+Lm7z7YLa3fOFYOTEI6Sbxz8=";
-   };
- 
--  npmDepsHash = "sha256-ug7PSLj/AB5krMVJAhCpJHOOKkAootG6oPeMHoW6E0A=";
-+  npmDepsHash = "sha256-YdpF/wuH2H+ouBDzCUcTQWLB8s8wa9L12UiGj4MnurQ=";
-   npmBuildScript = "build-prod";
-   makeCacheWritable = true;
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499531
+base-commit: 151ac5e7f8004b176e206ed672f1736feb4875b2
