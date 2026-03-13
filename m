@@ -1,33 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_6_12: 6.12.76 -> 6.12.77
-Date: Fri, 13 Mar 2026 17:01:18 +0000
-Message-ID: <499615.patch.4efcc1215873@nixpkgs.nixlore.dev>
-In-Reply-To: <499615@nixpkgs.nixlore.dev>
-References: <499615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.3.3 -> 2026.3.8
+Date: Fri, 13 Mar 2026 17:01:34 +0000
+Message-ID: <499582.merged.1773421294@nixpkgs.nixlore.dev>
+In-Reply-To: <499582@nixpkgs.nixlore.dev>
+References: <499582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499615/commits/4efcc121587388d42dfb39a6e9b37de6c3c5caeb
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 09cbaaa00576..eab0a203d779 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.76",
--        "hash": "sha256:15nq7agr492b9lh57xp10hs48dx9g7k253y2lm4vvrj69j1kxd5v",
-+        "version": "6.12.77",
-+        "hash": "sha256:0rzz5hdixa5xmr99gja3xr9nxgpmrpxyg4llmvkl3vyawpmkd21m",
-         "lts": true
-     },
-     "6.18": {
+Merged into master as a9dc6f462725523a7a77a7187514f27f273ba589.
