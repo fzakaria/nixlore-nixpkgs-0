@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: use a file again, just be smarter about it
-Date: Fri, 13 Mar 2026 11:59:20 +0000
-Message-ID: <499206.c4054592704@nixpkgs.nixlore.dev>
-In-Reply-To: <499206@nixpkgs.nixlore.dev>
-References: <499206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] discourse: 2025.12.1 -> 2025.12.2
+Date: Fri, 13 Mar 2026 12:02:09 +0000
+Message-ID: <499503.merged.1773403329@nixpkgs.nixlore.dev>
+In-Reply-To: <499503@nixpkgs.nixlore.dev>
+References: <499503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499206#issuecomment-4054592704
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499503
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we need it to be writable, it should probably be `install`, yeah.
+Merged into release-25.11 as 5e9c6db86f78e582e92043d0bead35a32a30ab66.
