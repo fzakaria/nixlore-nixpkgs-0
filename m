@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assemblyscript: 0.28.2 -> 0.28.13
-Date: Fri, 13 Mar 2026 14:54:08 +0000
-Message-ID: <499575.patch.6d954779b000@nixpkgs.nixlore.dev>
-In-Reply-To: <499575@nixpkgs.nixlore.dev>
-References: <499575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.21.40 -> 2.21.45
+Date: Fri, 13 Mar 2026 14:54:49 +0000
+Message-ID: <499568.c4055759860@nixpkgs.nixlore.dev>
+In-Reply-To: <499568@nixpkgs.nixlore.dev>
+References: <499568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499575/commits/6d954779b0008c582b21e309675084aa96aa9be8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499568#issuecomment-4055759860
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/assemblyscript/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/as/assemblyscript/package.nix b/pkgs/by-name/as/assemblyscript/package.nix
-index cfde0ada2247..0d1b3c310c5d 100644
---- a/pkgs/by-name/as/assemblyscript/package.nix
-+++ b/pkgs/by-name/as/assemblyscript/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "assemblyscript";
--  version = "0.28.2";
-+  version = "0.28.13";
- 
-   src = fetchFromGitHub {
-     owner = "AssemblyScript";
-     repo = "assemblyscript";
-     rev = "v${version}";
--    hash = "sha256-8nY3Rst6i+RGW+kfjn/QSbYkaZf67k/KwuyIp40fCSM=";
-+    hash = "sha256-AN9W6IYmMFFiD1Au3uW+7jr2xOwVcOGd5e61cqVNnbs=";
-   };
- 
--  npmDepsHash = "sha256-wj/PMoqUBjXqz8/KOFAH5P5eFty3pztpQ8inGIy+ve4=";
-+  npmDepsHash = "sha256-5s420YWTc4bZ5oZRBjinw4lAfMTPrnrIWx4IM3Ysuqo=";
- 
-   meta = {
-     homepage = "https://github.com/AssemblyScript/assemblyscript";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499568`
+Commit: [`9b7aa11089e0d9d63795f9aac10e0e510712672d`](https://github.com/NixOS/nixpkgs/commit/9b7aa11089e0d9d63795f9aac10e0e510712672d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b7aa11089e0d9d63795f9aac10e0e510712672d..pull/499568/head))
+Merge: [`340b9ab981c208e91e8504f3456d6111c95fbec4`](https://github.com/NixOS/nixpkgs/commit/340b9ab981c208e91e8504f3456d6111c95fbec4)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/23056236258
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sub-store
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sub-store
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store
