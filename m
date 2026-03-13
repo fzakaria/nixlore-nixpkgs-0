@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.quantulum3: 0.9.2 -> 0.10.0
-Date: Fri, 13 Mar 2026 00:40:26 +0000
-Message-ID: <499416.merged.1773362426@nixpkgs.nixlore.dev>
-In-Reply-To: <499416@nixpkgs.nixlore.dev>
-References: <499416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: 3.0.0rc0 -> 3.0.0rc1
+Date: Fri, 13 Mar 2026 00:42:55 +0000
+Message-ID: <499384.c4051374498@nixpkgs.nixlore.dev>
+In-Reply-To: <499384@nixpkgs.nixlore.dev>
+References: <499384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499416
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499384#issuecomment-4051374498
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be883bde80573bbc60f3a9d52f356622f2cec52a.
+Thanks @GaetanLepage! :tada:
