@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.11] imagemagick: 7.1.2-15 -> 7.1.2-16
-Date: Fri, 13 Mar 2026 16:14:51 +0000
-Message-ID: <499157.merged.1773418491@nixpkgs.nixlore.dev>
-In-Reply-To: <499157@nixpkgs.nixlore.dev>
-References: <499157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.11.0 -> 3.11.1
+Date: Fri, 13 Mar 2026 16:16:07 +0000
+Message-ID: <499468.merged.1773418567@nixpkgs.nixlore.dev>
+In-Reply-To: <499468@nixpkgs.nixlore.dev>
+References: <499468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499468
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as b1068753fc86d8db409808b8d778daa76e1d6a12.
+Merged into master as e3983b9093fad23062e0d7f662a85d600d50e15e.
