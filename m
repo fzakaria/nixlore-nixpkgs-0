@@ -1,20 +1,50 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apacheKafka: Add update script
-Date: Fri, 13 Mar 2026 09:20:46 +0000
-Message-ID: <499399.rc2930012221@nixpkgs.nixlore.dev>
-In-Reply-To: <499399.rc2929595910@nixpkgs.nixlore.dev>
-References: <499399@nixpkgs.nixlore.dev> <499399.rc2929595910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mullvad-vpn: lower service logging verbosity
+Date: Fri, 13 Mar 2026 09:20:55 +0000
+Message-ID: <499507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499399#discussion_r2930012221
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499507
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/apache-kafka/update.sh b/pkgs/servers/apache-kafka/update.sh
-> @@ -0,0 +1,66 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl jq nix
+`-v` sets the logging filter to DEBUG (not visible in the mullvad-daemon help menu, but can be found in the source [here](https://github.com/mullvad/mullvadvpn-app/blob/3025b152b9528f371fe6ad53d00995f048157a85/mullvad-daemon/src/cli.rs#L129-L133)), and can spam the service log if vpn status is queried frequently. This problem was described here https://github.com/mullvad/mullvadvpn-app/issues/9388 and made me think that we shouldn't enable DEBUG level logging out of the box.
 
-This does seem to be missing from `nixpkgs`... in this case I just took the initial inspiration from the `clickhouse` package.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+Pinging maintainers @arcuru
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499507
+base-commit: 9f520fc252951cc143260af509b4b5581d96c3bd
