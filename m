@@ -1,59 +1,53 @@
 From: "Ian Holloway" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rpi-imager: add darwin bundle test
-Date: Fri, 13 Mar 2026 22:54:16 +0000
-Message-ID: <499700.patch.a3cf0fb494f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rpi-imager: fix darwin cmake tooling
+Date: Fri, 13 Mar 2026 22:54:17 +0000
+Message-ID: <499700.patch.4ce5980ee137@nixpkgs.nixlore.dev>
 In-Reply-To: <499700@nixpkgs.nixlore.dev>
 References: <499700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499700/commits/a3cf0fb494f961ed39c766886bbae91612aa6092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499700/commits/4ce5980ee137bbf3e0508ad39de77530ee4c6055
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rp/rpi-imager/package.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/by-name/rp/rpi-imager/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/rp/rpi-imager/package.nix b/pkgs/by-name/rp/rpi-imager/package.nix
-index 99c58582e9d3..ac9ddc13cbb3 100644
+index ac9ddc13cbb3..31358d3a9ae4 100644
 --- a/pkgs/by-name/rp/rpi-imager/package.nix
 +++ b/pkgs/by-name/rp/rpi-imager/package.nix
-@@ -11,6 +11,7 @@
-   nix-update-script,
-   pkg-config,
-   qt6,
-+  runCommand,
-   testers,
-   wrapGAppsHook4,
-   writeShellScriptBin,
-@@ -146,10 +147,24 @@ stdenv.mkDerivation (
-     env.LANG = "C.UTF-8";
+@@ -42,11 +42,17 @@ stdenv.mkDerivation (
  
-     passthru = {
--      tests.version = testers.testVersion {
--        package = finalAttrs.finalPackage;
--        command = "QT_QPA_PLATFORM=offscreen rpi-imager --version";
--        version = "v${finalAttrs.version}";
-+      tests = {
-+        version = testers.testVersion {
-+          package = finalAttrs.finalPackage;
-+          command = "QT_QPA_PLATFORM=offscreen rpi-imager --version";
-+          version = "v${finalAttrs.version}";
-+        };
-+      }
-+      // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+        bundle =
-+          runCommand "${finalAttrs.pname}-bundle-test"
-+            {
-+              nativeBuildInputs = [ finalAttrs.finalPackage ];
-+            }
-+            ''
-+              test -d ${finalAttrs.finalPackage}/Applications/rpi-imager.app
-+              test -x ${finalAttrs.finalPackage}/bin/rpi-imager
-+              touch $out
-+            '';
-       };
-       updateScript = nix-update-script { };
-     };
+       substituteInPlace src/CMakeLists.txt \
+         --replace-fail 'qt_add_lupdate(TS_FILES ''${TRANSLATIONS} SOURCE_TARGETS ''${PROJECT_NAME} OPTIONS -no-obsolete -locations none)' ""
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace src/CMakeLists.txt \
++        --replace-fail '        set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)' \
++                       '        set(CMAKE_INTERPROCEDURAL_OPTIMIZATION FALSE)'
+ 
+       substituteInPlace src/mac/PlatformPackaging.cmake \
+         --replace-fail 'COMMAND "''${MACDEPLOYQT}" "''${APP_BUNDLE_PATH}" -qmldir="''${CMAKE_CURRENT_SOURCE_DIR}" -always-overwrite' \
+                        'COMMAND ''${CMAKE_COMMAND} -E echo "Skipping macdeployqt under Nix"'
+ 
++      grep -Fq "name 'objects-*'" src/mac/PlatformPackaging.cmake
+       sed -i "/name 'objects-\\*'/c\\    COMMAND /bin/sh -c \":\"" src/mac/PlatformPackaging.cmake
+     '';
+ 
+@@ -114,10 +120,8 @@ stdenv.mkDerivation (
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
+-      (lib.cmakeFeature "CMAKE_C_COMPILER_AR" "${stdenv.cc.bintools.bintools}/bin/ar")
+-      (lib.cmakeFeature "CMAKE_C_COMPILER_RANLIB" "${stdenv.cc.bintools.bintools}/bin/ranlib")
+-      (lib.cmakeFeature "CMAKE_CXX_COMPILER_AR" "${stdenv.cc.bintools.bintools}/bin/ar")
+-      (lib.cmakeFeature "CMAKE_CXX_COMPILER_RANLIB" "${stdenv.cc.bintools.bintools}/bin/ranlib")
++      (lib.cmakeFeature "CMAKE_AR" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar")
++      (lib.cmakeFeature "CMAKE_RANLIB" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib")
+       (lib.cmakeFeature "LIBLZMA_INCLUDE_DIR" "${lib.getDev xz}/include")
+       (lib.cmakeFeature "LIBLZMA_INCLUDE_DIRS" "${lib.getDev xz}/include")
+       (lib.cmakeFeature "LIBLZMA_LIBRARY" "${lib.getLib xz}/lib/liblzma${stdenv.hostPlatform.extensions.sharedLibrary}")
