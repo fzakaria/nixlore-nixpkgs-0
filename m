@@ -1,17 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging-next] apache-orc: 2.2.1 -> 2.3.0, fix build with protobuf 34
-Date: Fri, 13 Mar 2026 16:32:48 +0000
-Message-ID: <499475.c4056411513@nixpkgs.nixlore.dev>
-In-Reply-To: <499475@nixpkgs.nixlore.dev>
-References: <499475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-12
+Date: Fri, 13 Mar 2026 16:33:39 +0000
+Message-ID: <499502.merged.1773419619@nixpkgs.nixlore.dev>
+In-Reply-To: <499502@nixpkgs.nixlore.dev>
+References: <499502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499475#issuecomment-4056411513
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499502
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there upstream issues we can link to for the two patches?
-
-Not yet. I couldn't find any pre-existing ones, and I haven't done it yet. I plan to write up issues, as well as a PR for the Protobuf fix, but that's going to be a task for another day as I don't presently have the capacity for that.
+Merged into release-25.11 as 3569173a75c6498e8791678e3ee8d47d1af5b7f0.
