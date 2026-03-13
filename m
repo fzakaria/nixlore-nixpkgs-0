@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/lint-commits: fix link to commit conventions
-Date: Fri, 13 Mar 2026 22:37:09 +0000
-Message-ID: <499690.merged.1773441429@nixpkgs.nixlore.dev>
-In-Reply-To: <499690@nixpkgs.nixlore.dev>
-References: <499690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/lint-commits: fix link to commit conventions
+Date: Fri, 13 Mar 2026 22:37:40 +0000
+Message-ID: <499696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499690
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24a0f2bfd45aeb52d0c2b8f4e35ed740ea0257dc.
+Bot-based backport to `release-25.11`, triggered by a label in #499690.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499696
+base-commit: 1c09a18930fcdc31715d2d192590c788d8c9a4cc
