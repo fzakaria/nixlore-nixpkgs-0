@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: fix terminal corruption from background journalctl
-Date: Fri, 13 Mar 2026 16:12:03 +0000
-Message-ID: <498801.c4056272913@nixpkgs.nixlore.dev>
-In-Reply-To: <498801@nixpkgs.nixlore.dev>
-References: <498801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 10.3.0 -> 10.5.0
+Date: Fri, 13 Mar 2026 16:16:11 +0000
+Message-ID: <498591.merged.1773418571@nixpkgs.nixlore.dev>
+In-Reply-To: <498591@nixpkgs.nixlore.dev>
+References: <498591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498801#issuecomment-4056272913
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498591
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that there are two racing sudo auth attempts, and then journalctl is also writing to the terminal at the same time. So if we want the double sudo, we need to somehow synchronise this.
+Merged into staging as 193821394a9a78675ecff67f3c700a1d5012b498.
