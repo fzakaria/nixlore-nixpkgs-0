@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-code: init at 0.26.0324
-Date: Fri, 13 Mar 2026 02:02:34 +0000
-Message-ID: <492345.c4051774616@nixpkgs.nixlore.dev>
-In-Reply-To: <492345@nixpkgs.nixlore.dev>
-References: <492345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
+Date: Fri, 13 Mar 2026 15:37:58 +0000
+Message-ID: <492341.c4056069764@nixpkgs.nixlore.dev>
+In-Reply-To: <492341@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492345#issuecomment-4051774616
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-4056069764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6547
+I mean, the software should just not crash in that case and give out a good hint 😅 I had the same trouble.
