@@ -1,15 +1,15 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mindustry:_154.3_=E2=86=92_155.4?=
-Date: Fri, 13 Mar 2026 16:15:43 +0000
-Message-ID: <492374.c4056297138@nixpkgs.nixlore.dev>
-In-Reply-To: <492374@nixpkgs.nixlore.dev>
-References: <492374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
+Date: Fri, 13 Mar 2026 16:16:08 +0000
+Message-ID: <492341.c4056299578@nixpkgs.nixlore.dev>
+In-Reply-To: <492341@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492374#issuecomment-4056297138
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-4056299578
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philschatz tested and lgtm👍up to committers now
+I don't have a mac, if that is a problem I can mark it broken until someone else fixes that.
