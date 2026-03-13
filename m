@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notesnook: 3.3.8 -> 3.3.10
-Date: Fri, 13 Mar 2026 20:43:11 +0000
-Message-ID: <474269.c4057884715@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 21:01:04 +0000
+Message-ID: <474269.c4057962229@nixpkgs.nixlore.dev>
 In-Reply-To: <474269@nixpkgs.nixlore.dev>
 References: <474269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474269#issuecomment-4057884715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474269#issuecomment-4057962229
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
