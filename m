@@ -1,19 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datamodel-code-generator: disable failing test
-Date: Fri, 13 Mar 2026 22:04:08 +0000
-Message-ID: <499597.c4058244661@nixpkgs.nixlore.dev>
-In-Reply-To: <499597@nixpkgs.nixlore.dev>
-References: <499597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: drop
+Date: Fri, 13 Mar 2026 22:07:03 +0000
+Message-ID: <499611.rc2933981573@nixpkgs.nixlore.dev>
+In-Reply-To: <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
+References: <499611@nixpkgs.nixlore.dev> <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499597#issuecomment-4058244661
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499611#discussion_r2933981573
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: inline-snapshot has ostensibly fixed this issue upstream in [v0.32.5](https://github.com/15r10nk/inline-snapshot/releases/tag/0.32.5), but I don't know if dealing with those extra 2,000-ish rebuilds (in comparison to just merging this PR) is desirable.
+> diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
 
-Thanks, just saw the issue was closed! I'm open to both approaches, but I'll leave this PR as it is for now. I have a hunch that not eating the rebuilds will be preferred, but we'll see.
-
-If anyone has strong feelings about this, lmk and I'll update this PR accordingly :)
+I don't really know what to do with this file. Should I just delete the whole section?
