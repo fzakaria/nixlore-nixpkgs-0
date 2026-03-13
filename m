@@ -1,17 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: fix Japanese text selection with patched luajit
-Date: Fri, 13 Mar 2026 00:01:17 +0000
-Message-ID: <478448.c4051202969@nixpkgs.nixlore.dev>
-In-Reply-To: <478448@nixpkgs.nixlore.dev>
-References: <478448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
+Date: Fri, 13 Mar 2026 03:26:53 +0000
+Message-ID: <478109.rc2928813119@nixpkgs.nixlore.dev>
+In-Reply-To: <478109.patch.01d5f7a0d966@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev> <478109.patch.01d5f7a0d966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478448#issuecomment-4051202969
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2928813119
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was fine with the PR for a while, I just wanted the commit message to explain why this was changed and I dont see any change on this side, it's still a simple "fix japan support". Am I the only one using `git blame` to understand why a change was done :s ?
+> diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+> @@ -51,13 +47,6 @@ let
+>          key = "nodes";
+>          _module.args.nodes = config.nodesCompat;
 
-No you're right. Your concerns are valid. @liberodark can you address teto's feedback please?
+this needs for `containers` to be passed as well to be accessible in their configuration.
+the bittorrent test currently shows such params to the machines' nixos configurations. so far these ended up unused there though, which seems to be why this problem did not manifest in the tests implemented so far.
+
+[such a change](https://github.com/applicative-systems/nixpkgs/commit/cb6b190f481642cb6d56908d0f5e01d2e3c39c71) helped me [get the mastodon tests to work](https://github.com/applicative-systems/nixpkgs/compare/nixos-test-containers...KiaraGrouwstra:nixpkgs:runuser-wrappers) in nspawn containers.
