@@ -1,26 +1,48 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rpi-imager: support aarch64-darwin
-Date: Fri, 13 Mar 2026 23:25:21 +0000
-Message-ID: <499700.c4058671846@nixpkgs.nixlore.dev>
-In-Reply-To: <499700@nixpkgs.nixlore.dev>
-References: <499700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duckstation: drop
+Date: Fri, 13 Mar 2026 23:26:53 +0000
+Message-ID: <499706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499700#issuecomment-4058671846
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499706
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up fix for the earlier mismatch between the review reply and the branch contents:
+`- Following the discussion on https://github.com/NixOS/nixpkgs/pull/497630
 
-- `src/mac/PlatformPackaging.cmake` patching is now scoped behind `stdenv.hostPlatform.isDarwin`, while the `src/CMakeLists.txt` translation patch remains unconditional.
-- The Darwin packaging edit is now fail-fast: the `macdeployqt` replacement uses `--replace-fail`, and the `objects-*` replacement is guarded by `grep -Fq` before the targeted `sed`.
-- Darwin tool selection now uses `CMAKE_AR` / `CMAKE_RANLIB` with `${lib.getBin stdenv.cc.bintools.bintools}` and `${stdenv.cc.targetPrefix}`.
-- Upstream enables IPO globally in release builds; on Darwin that made CMake insist on `CMAKE_*_COMPILER_{AR,RANLIB}` and broke archive creation under Nix, so the derivation now disables IPO in `src/CMakeLists.txt` on Darwin to keep the new `CMAKE_AR` / `CMAKE_RANLIB` path buildable.
+## Things done
 
-Re-tested on `aarch64-darwin` after this follow-up:
-- `nix build .#rpi-imager -L --cores 0`
-- `result/bin/rpi-imager --version`
-- `nix build .#rpi-imager.passthru.tests.version -L --cores 0`
-- `nix build .#rpi-imager.passthru.tests.bundle -L --cores 0`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499706
+base-commit: 55338f725a949b936c640e65df1ef45a74a6000b
