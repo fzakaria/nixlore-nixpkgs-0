@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3.pkgs.tabulate: 0.9.0 -> 0.10.0
-Date: Fri, 13 Mar 2026 14:26:22 +0000
-Message-ID: <497973.closed.1773411982@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 14:26:23 +0000
+Message-ID: <497973.reopened.1773411983@nixpkgs.nixlore.dev>
 In-Reply-To: <497973@nixpkgs.nixlore.dev>
 References: <497973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
