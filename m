@@ -1,39 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.claude-agent-sdk: 0.1.46 -> 0.1.48
-Date: Fri, 13 Mar 2026 05:06:57 +0000
-Message-ID: <499470.patch.ff0334c226ce@nixpkgs.nixlore.dev>
-In-Reply-To: <499470@nixpkgs.nixlore.dev>
-References: <499470@nixpkgs.nixlore.dev>
+Subject: gping: does not support ipv6 on nixos
+Date: Fri, 13 Mar 2026 05:16:46 +0000
+Message-ID: <499471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499470/commits/ff0334c226cead9ccd6d5d8c222080a28f2c0be7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499471
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/claude-agent-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/claude-agent-sdk/default.nix b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-index 8fb968e2bee2..51579a8dd0cf 100644
---- a/pkgs/development/python-modules/claude-agent-sdk/default.nix
-+++ b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "claude-agent-sdk";
--  version = "0.1.46";
-+  version = "0.1.48";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "claude-agent-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Cxffdl8oQ9//lURbIVhhX9g1sin2BRj9hJ1/A6Tb++o=";
-+    hash = "sha256-1J915Q+/fUQEqaJbW/wn4aA4hqzAn0yZ7BxkTnfhTu0=";
-   };
- 
-   build-system = [ hatchling ];
+- Unstable (26.05)
+
+### Describe the bug
+
+
+gping still tries to use ping6 that no longer exists in modern iputils (since 2015).   Some distros modify their iputils to mask the deprecation of ping6.  NixOS does not.
+
+What do you think about including this [patch](https://github.com/orf/gping/pull/546) ?  
+
+I have been using it my local config as I suggest in the 2nd comment of the upstream issue created here: https://github.com/orf/gping/issues/560
+
+
+### Steps to reproduce
+
+> nix run nixpkgs#gping -- 2620:fe::fe
+
+Error: Error spawning ping: No such file or directory (os error 2)
+
+Caused by:
+    No such file or directory (os error 2)
+
+
+### Expected behaviour
+
+works
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+nix registry list
+user   flake:nixpkgs path:/nix/store/3x925rhb3gjikmqkyqigjcdfqm1hsn6a-source
+
+
+### Notify maintainers
+
+
+@cafkafk 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/499471
