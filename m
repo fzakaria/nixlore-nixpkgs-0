@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.glyphslib: 6.12.7 -> 6.13.0
-Date: Fri, 13 Mar 2026 22:31:31 +0000
-Message-ID: <499693.patch.a92363f5d27c@nixpkgs.nixlore.dev>
-In-Reply-To: <499693@nixpkgs.nixlore.dev>
-References: <499693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3Packages.llama-cloud: 0.1.45 -> 1.6.0; upgrade dependents; drop deprecated packages
+Date: Fri, 13 Mar 2026 22:32:10 +0000
+Message-ID: <499644.rc2934053862@nixpkgs.nixlore.dev>
+In-Reply-To: <499644.patch.771a2e4285d5@nixpkgs.nixlore.dev>
+References: <499644@nixpkgs.nixlore.dev> <499644.patch.771a2e4285d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499693/commits/a92363f5d27c189bbc8663e89934d58fecfd00e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644#discussion_r2934053862
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glyphslib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
+> @@ -3,30 +3,43 @@
+> [...]
+> +    distro
+> +    sniffio
+> +    anyio
+>    ];
+>  
+> -  # Module has no tests
+> -  doCheck = false;
+> +  doCheck = true;
 
-diff --git a/pkgs/development/python-modules/glyphslib/default.nix b/pkgs/development/python-modules/glyphslib/default.nix
-index 480ea1bd24bd..2ee22af0229c 100644
---- a/pkgs/development/python-modules/glyphslib/default.nix
-+++ b/pkgs/development/python-modules/glyphslib/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "glyphslib";
--  version = "6.12.7";
-+  version = "6.13.0";
- 
-   pyproject = true;
- 
-@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "googlefonts";
-     repo = "glyphsLib";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Vqgk5DNy3rKMOi+A6zvYTvcI0K5TdepUJhc5oF9SXbE=";
-+    hash = "sha256-3dlG7eOnMehRjki1kdGUs34wNunk+MiVy9pw3y+gRMc=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Note that this doesn't actually run the upstream tests yet. Can we run them with [`pytestCheckHook`](https://nixos.org/manual/nixpkgs/unstable/#using-pytestcheckhook)?
