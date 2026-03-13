@@ -1,41 +1,28 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenClaw: Untrusted web origins can obtain authenticated operator.admin access in trusted-proxy mode
-Date: Fri, 13 Mar 2026 17:54:10 +0000
-Message-ID: <499631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.37.0 -> 1.38.2
+Date: Fri, 13 Mar 2026 17:54:28 +0000
+Message-ID: <499590.c4056938667@nixpkgs.nixlore.dev>
+In-Reply-To: <499590@nixpkgs.nixlore.dev>
+References: <499590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499631
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499590#issuecomment-4056938667
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32302](https://nvd.nist.gov/vuln/detail/CVE-2026-32302)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0631)
-- affected package maintainers: cc @chrisportela
+@bbenno wants to merge this PR.
 
-## Description
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: bbenno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bbenno is a maintainer of all touched packages.
 
-OpenClaw is a personal AI assistant. Prior to 2026.3.11, browser-originated WebSocket connections could bypass origin validation when gateway.auth.mode was set to trusted-proxy and the request arrived with proxy headers. A page served from an untrusted origin could connect through a trusted reverse proxy, inherit proxy-authenticated identity, and establish a privileged operator session. This vulnerability is fixed in 2026.3.11.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-
-Affected packages
-- `openclaw` (2026.2.26@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/openclaw/openclaw/security/advisories/GHSA-5wcw-8jjv-m286
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/499631
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
