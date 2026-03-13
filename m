@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.llama-index-embeddings-openai: 0.5.2 -> 0.6.0
-Date: Fri, 13 Mar 2026 12:48:31 +0000
-Message-ID: <499550.patch.4b34edf1b899@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.llama-index-embeddings-huggingface: 0.6.1 -> 0.7.0
+Date: Fri, 13 Mar 2026 12:48:32 +0000
+Message-ID: <499550.patch.1d90c46ea53a@nixpkgs.nixlore.dev>
 In-Reply-To: <499550@nixpkgs.nixlore.dev>
 References: <499550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499550/commits/4b34edf1b89974db239d3b4602614dd499280437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499550/commits/1d90c46ea53acfd3855b68421b4e08516b0e48f7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-embeddings-openai/default.nix  | 4 ++--
+ .../llama-index-embeddings-huggingface/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix b/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
-index 883650ecab4f..12716f69f10f 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+index cbfac84a7b74..f097f590d881 100644
+--- a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
++++ b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-embeddings-openai";
--  version = "0.5.2";
-+  version = "0.6.0";
+   pname = "llama-index-embeddings-huggingface";
+-  version = "0.6.1";
++  version = "0.7.0";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "llama_index_embeddings_openai";
+     pname = "llama_index_embeddings_huggingface";
      inherit version;
--    hash = "sha256-CRvQw+kYJ0jogn3n15cTohnV9eDcl9G7eycc9SRSDks=";
-+    hash = "sha256-6z5mBr6By4kSUHPiPJfAphGdq7SCetvRRpfCAprXPyk=";
+-    hash = "sha256-OyH/7aIvgiHtVXeLs9rtcWZKsHs0Hx3S9AiWO9IDVbk=";
++    hash = "sha256-2ooqZd+UBBEsRDDfraCdT4RroWUZeiXb539zQBTFaoc=";
    };
  
    build-system = [ hatchling ];
