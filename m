@@ -1,12 +1,12 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Fri, 13 Mar 2026 18:54:05 +0000
-Message-ID: <458881.rc2933188549@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 18:57:00 +0000
+Message-ID: <458881.rc2933205144@nixpkgs.nixlore.dev>
 In-Reply-To: <458881.rc2923453726@nixpkgs.nixlore.dev>
 References: <458881@nixpkgs.nixlore.dev> <458881.rc2923453726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r2933188549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r2933205144
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    cargo-auditable = auditable-bootstrap;
 > +    cargoBuildHook = rustPlatform.cargoBuildHook.overrideAttrs {
 
-I understand being hardline on `overrideAttrs`, but also if it is so dire we should put it in `nixpkgs-vet` because people still add new uses all the time.
+https://github.com/NixOS/nixpkgs-vet/issues/205
