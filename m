@@ -1,17 +1,28 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woxi: init at 0.1.0
-Date: Fri, 13 Mar 2026 04:17:03 +0000
-Message-ID: <499452.c4052505266@nixpkgs.nixlore.dev>
-In-Reply-To: <499452@nixpkgs.nixlore.dev>
-References: <499452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vencord: 1.14.3 -> 1.14.5
+Date: Fri, 13 Mar 2026 04:21:02 +0000
+Message-ID: <499353.c4052517300@nixpkgs.nixlore.dev>
+In-Reply-To: <499353@nixpkgs.nixlore.dev>
+References: <499353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499452#issuecomment-4052505266
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499353#issuecomment-4052517300
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm for binaries
+@NotAShelf wants to merge this PR.
 
-https://github.com/user-attachments/assets/cfebecb3-b93f-4316-ae95-a30daa8b6690
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: NotAShelf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: NotAShelf is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
