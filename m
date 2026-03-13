@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/network-interfaces: remove network-setup
-Date: Fri, 13 Mar 2026 14:36:08 +0000
-Message-ID: <481473.rc2931602639@nixpkgs.nixlore.dev>
-In-Reply-To: <481473.patch.65c1c008f252@nixpkgs.nixlore.dev>
-References: <481473@nixpkgs.nixlore.dev> <481473.patch.65c1c008f252@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 14:57:54 +0000
+Message-ID: <481473.rc2931759415@nixpkgs.nixlore.dev>
+In-Reply-To: <481473.rc2931602639@nixpkgs.nixlore.dev>
+References: <481473@nixpkgs.nixlore.dev> <481473.rc2931602639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481473#discussion_r2931602639
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481473#discussion_r2931759415
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,29 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  # Checks if the interface `iface` is that of the `gateway`
 > +  isGateway =
 
-I honestly don't understand what this code is doing.
-It definitely needs a comment explaining why we're doing all this.
+Check the commit message if you missed it. The main idea here is to move the configuration of the default gateway from `network-setup.service` to `network-addresses-<iface>.service`, where `<iface>` is the interface used to reach the gateway.
 
-My guess, after looking into my🔮:
-You do some parsing and bit shifting to determine if the gateway address is part of some subnet that's configured on the interface address itself?
+> You do some parsing and bit shifting to determine if the gateway address is part of some subnet that's configured on the interface address itself?
 
-That's not necessarily always the case. It's perfectly valid to just have `192.0.2.42/32` on your interface, and the gateway on the other side of the cable be at `198.51.100.1`, with only that IP. That's how networking with Hetzner dedicated servers looks like, for example.
+Correct. This is needed if the interface is not explicitely set with `networking.defaultGateway.interface`.
 
-In networkd, it would look like this:
+> That's not necessarily always the case. It's perfectly valid to just have 192.0.2.42/32 on your interface, and the gateway on the other side of the cable be at 198.51.100.1
 
-```ini
-[Match]
-Name=en* eth*
-
-[Network]
-DHCP=no
-Gateway=198.51.100.1
-
-[Address]
-Address=192.0.2.42
-Peer=198.51.100.1
-```
-
-But I might have guessed wrong, and this is doing something else.
-
-Can you explain what this is doing and why?
+Ok, and in this case you have to specify the default interface, right? Otherwise how will the kernel know how to reach 198.51.100.1?
