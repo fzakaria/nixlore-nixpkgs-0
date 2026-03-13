@@ -1,45 +1,56 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python3Packages.llama-index-llms-openai: 0.6.26 -> 0.7.2
-Date: Fri, 13 Mar 2026 19:03:20 +0000
-Message-ID: <499644.patch.cfeb5ceec10d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python3Packages.llama-index-core: convert to finalAttrs
+Date: Fri, 13 Mar 2026 19:03:21 +0000
+Message-ID: <499644.patch.b3506a44ebc4@nixpkgs.nixlore.dev>
 In-Reply-To: <499644@nixpkgs.nixlore.dev>
 References: <499644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644/commits/cfeb5ceec10dc95478411fb0cd1cf85d078fc958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644/commits/b3506a44ebc482d94eb541afdebc995dff22a1fb
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-llms-openai/default.nix   | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../python-modules/llama-index-core/default.nix        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-index 06ce990b16e2..3a41a6d30825 100644
---- a/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-@@ -9,20 +9,15 @@
+diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
+index 3abc057181ab..f05ecd885a29 100644
+--- a/pkgs/development/python-modules/llama-index-core/default.nix
++++ b/pkgs/development/python-modules/llama-index-core/default.nix
+@@ -36,7 +36,7 @@
+   typing-inspect,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-llms-openai";
--  version = "0.6.26";
-+  version = "0.7.2";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "llama-index-core";
+   version = "0.14.12";
    pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_llms_openai";
-     inherit (finalAttrs) version;
--    hash = "sha256-NHRgLsvDDIiotYXP1XN4kdRdp4JRpeBnxNvC08w9CNs=";
-+    hash = "sha256-NnpHdp9jqfZi5uP6kCT/27Q0nXbWZ+zeTAaDYNzJ3oM=";
+@@ -44,11 +44,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "run-llama";
+     repo = "llama_index";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-grF9IToAMc3x5/40+u3lHU9RyjROWu1e3M6N1owq0f4=";
    };
  
--  pythonRemoveDeps = [
--    # Circular dependency
--    "llama-index-agent-openai"
--  ];
--
-   build-system = [ hatchling ];
+-  sourceRoot = "${src.name}/${pname}";
++  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
  
-   dependencies = [
+   # When `llama-index` is imported, it uses `nltk` to look for the following files and tries to
+   # download them if they aren't present.
+@@ -160,8 +160,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Data framework for your LLM applications";
+     homepage = "https://github.com/run-llama/llama_index/";
+-    changelog = "https://github.com/run-llama/llama_index/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/run-llama/llama_index/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
