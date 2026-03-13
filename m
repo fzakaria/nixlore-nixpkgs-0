@@ -1,21 +1,20 @@
-From: "Valerie9686" <Valerie9686@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] simplyplural-cli: init at 0.1.1
-Date: Fri, 13 Mar 2026 10:34:36 +0000
-Message-ID: <499520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msi-ec: 0-unstable-2025-09-17 -> 0-unstable-2026-03-13
+Date: Fri, 13 Mar 2026 10:35:10 +0000
+Message-ID: <499521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499520
-X-GitHub-Login: Valerie9686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499521
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added [simplyplural-cli](https://github.com/SiteRelEnby/simplyplural-cli), a command-line interface for [Simply Plural](https://apparyllis.com/), designed for systems who spend a lot of time in terminal/IDE environments.
-
 ## Things done
+
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -23,7 +22,7 @@ Added [simplyplural-cli](https://github.com/SiteRelEnby/simplyplural-cli), a com
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -42,6 +41,8 @@ Added [simplyplural-cli](https://github.com/SiteRelEnby/simplyplural-cli), a com
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
+Resolves #498608
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499520
-base-commit: b54b04e35b94aa2ebb97852f49d367b3c1804898
+GitHub: https://github.com/NixOS/nixpkgs/pull/499521
+base-commit: bdbeddb001218d55f765de650890bec07f8f93f4
