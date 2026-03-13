@@ -1,35 +1,54 @@
 From: "Mateusz Kubica" <mateusz.kubica@wavephotonics.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add sheevy
-Date: Fri, 13 Mar 2026 12:45:33 +0000
-Message-ID: <499549.patch.ffc6f39bd658@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] siomon: init at 0.2.1
+Date: Fri, 13 Mar 2026 12:45:34 +0000
+Message-ID: <499549.patch.52ac79fb1e34@nixpkgs.nixlore.dev>
 In-Reply-To: <499549@nixpkgs.nixlore.dev>
 References: <499549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499549/commits/ffc6f39bd658835a9df0b382ad09c11b3dcd50f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499549/commits/52ac79fb1e34a12b4b3b929759537356fc2ae0d1
 X-GitHub-Login: sheevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/si/siomon/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/si/siomon/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f2e19d13fe05..ba670d838498 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24647,6 +24647,12 @@
-     githubId = 16844216;
-     name = "Phillip Seeber";
-   };
-+  sheevy = {
-+    email = "mw.kubica@gmail.com";
-+    github = "sheevy";
-+    githubId = 1525683;
-+    name = "Mateusz Kubica";
+diff --git a/pkgs/by-name/si/siomon/package.nix b/pkgs/by-name/si/siomon/package.nix
+new file mode 100644
+index 000000000000..cefdec1c5169
+--- /dev/null
++++ b/pkgs/by-name/si/siomon/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "siomon";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "level1techs";
++    repo = "siomon";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-wNpvQ+U+QKPww6IqLhvhU8+g5PGBxHe1nV2XjACIrWA=";
 +  };
-   sheganinans = {
-     email = "sheganinans@gmail.com";
-     github = "sheganinans";
++
++  cargoHash = "sha256-mvazC096lhQJ8X5X1tVk0kl5uFWHWuxmzJq3oRNzTKY=";
++
++  meta = {
++    description = "Hardware information and real-time sensor monitoring tool for Linux";
++    homepage = "https://github.com/level1techs/siomon";
++    changelog = "https://github.com/level1techs/siomon/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ sheevy ];
++    mainProgram = "sio";
++  };
++})
