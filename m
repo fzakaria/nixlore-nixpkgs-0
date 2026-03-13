@@ -1,32 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang: 28.4 -> 28.4.1
-Date: Fri, 13 Mar 2026 16:03:47 +0000
-Message-ID: <499598.patch.0b71f5bf578a@nixpkgs.nixlore.dev>
-In-Reply-To: <499598@nixpkgs.nixlore.dev>
-References: <499598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Graalvm update
+Date: Fri, 13 Mar 2026 16:04:25 +0000
+Message-ID: <499586.c4056225685@nixpkgs.nixlore.dev>
+In-Reply-To: <499586@nixpkgs.nixlore.dev>
+References: <499586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499598/commits/0b71f5bf578a2b5767a2f31a50bae6929c35b57c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499586#issuecomment-4056225685
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d3901aecf8ffe1f13a447d710bf94557caa72e98)
----
- pkgs/development/interpreters/erlang/28.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
-index b356591dbf67..fe0a9a2e6e02 100644
---- a/pkgs/development/interpreters/erlang/28.nix
-+++ b/pkgs/development/interpreters/erlang/28.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "28.4";
--  hash = "sha256-1WqxypHs2/a0x+uyo0YxMIlH0YRGo/UZHptHcrPK1c4=";
-+  version = "28.4.1";
-+  hash = "sha256-0J4bNyLwZdP4ac/TzPIQUch0NeNGbcDKaRSnH83C5Lk=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499586`
+Commit: `f884503842ea56a3b269eac42cfb55c36de7ae29`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- babashka
+- babashka-unwrapped
+- bbin
+- certificate-ripper
+- clj-kondo
+- cljfmt
+- cljstyle
+- clojure-lsp
+- cq
+- dapl-native
+- dbqn-native
+- graalvmPackages.graaljs
+- graalvmPackages.graalnodejs
+- graalvmPackages.graalpy
+- graalvmPackages.graalvm-ce
+- graalvmPackages.graalvm-ce-musl
+- jet
+- keylight-cli
+- mvnd
+- neil
+- scala-update
+- tests.writers.bin.babashka
+- tests.writers.simple.babashka
+- tests.writers.wrapping.babashka
+- tests.writers.wrapping.babashka-bin
+- vscode-extensions.betterthantomorrow.calva
+- yamlscript
+- zprint
