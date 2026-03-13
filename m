@@ -1,42 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.yt-dlp-ejs: 0.5.0 -> 0.7.0
-Date: Fri, 13 Mar 2026 09:49:33 +0000
-Message-ID: <499510.patch.b8e8b8b73e71@nixpkgs.nixlore.dev>
-In-Reply-To: <499510@nixpkgs.nixlore.dev>
-References: <499510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 1.2.24 -> 1.2.25
+Date: Fri, 13 Mar 2026 09:51:11 +0000
+Message-ID: <499511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499510/commits/b8e8b8b73e71bca997480d2d27250dca366f9e64
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499511
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yt-dlp/ejs/compare/0.5.0...0.7.0
+## Things done
 
-Changelog: https://github.com/yt-dlp/ejs/releases/tag/0.7.0
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/yt-dlp-ejs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yt-dlp-ejs/default.nix b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-index b7241e724303..3fe00326e1b7 100644
---- a/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-+++ b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "yt-dlp-ejs";
--  version = "0.5.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "ejs";
-     tag = version;
--    hash = "sha256-mn0JpJQNCzDwNr0L1tit2B1Iwz2x3KNHi8Um3khfrHs=";
-+    hash = "sha256-6S6O2wXfD38iMbtqMB3WA25cJJoWQRZ7gx9cpKQVYpU=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/499511
+base-commit: dc907bb983b68c6830c8d842f67f0abbb06db837
