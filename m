@@ -1,33 +1,369 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.1.0 -> 8.2.0
-Date: Fri, 13 Mar 2026 14:19:04 +0000
-Message-ID: <499052.c4055463040@nixpkgs.nixlore.dev>
-In-Reply-To: <499052@nixpkgs.nixlore.dev>
-References: <499052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj: 9.7.1 -> 9.8.0
+Date: Fri, 13 Mar 2026 14:32:20 +0000
+Message-ID: <498606.c4055572938@nixpkgs.nixlore.dev>
+In-Reply-To: <498606@nixpkgs.nixlore.dev>
+References: <498606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499052#issuecomment-4055463040
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498606#issuecomment-4055572938
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are we sure that it's using the nixpkgs boringssl with these changes? How do we verify that?
+## `nixpkgs-review` result
 
-boringssl currently only produces a static library in nixpkgs (I've been trying to address this in the package, but wasn't as trivial as I hoped). The next best thing I guess is removing the vendored source in `postPatch` and test if it still works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Edit: draft PR in #499613, appears to work fine with signal-desktop on Linux
-Edit 2: built this PR on top of the shared boringssl PR and its indeed linking against the nixpkgs boringssl:
+Command: `nixpkgs-review pr 498606`
+Commit: `83930ae45fdb2a745e9964215faceb8a0645690d`
 
-```
-❯ ldd result/share/signal-desktop/app.asar.unpacked/node_modules/@signalapp/libsignal-client/prebuilds/linux-x64/@signalapp+libsignal-client.node
-ldd: warning: you do not have execution permission for `result/share/signal-desktop/app.asar.unpacked/node_modules/@signalapp/libsignal-client/prebuilds/linux-x64/@signalapp+libsignal-client.node'
-        linux-vdso.so.1 (0x00007f16314bb000)
-        libcrypto.so => /nix/store/15pzl0ycrzz2i8ff489nmc9bb7l98p4r-boringssl-0.20260211.0/lib/libcrypto.so (0x00007f162fa00000)
-        libssl.so => /nix/store/15pzl0ycrzz2i8ff489nmc9bb7l98p4r-boringssl-0.20260211.0/lib/libssl.so (0x00007f162fd73000)
-        libgcc_s.so.1 => /nix/store/ihpdbhy4rfxaixiamyb588zfc3vj19al-gcc-15.2.0-lib/lib/libgcc_s.so.1 (0x00007f1631486000)
-        libm.so.6 => /nix/store/l0l2ll1lmylczj1ihqn351af2kyp5x19-glibc-2.42-51/lib/libm.so.6 (0x00007f162fc7b000)
-        libc.so.6 => /nix/store/l0l2ll1lmylczj1ihqn351af2kyp5x19-glibc-2.42-51/lib/libc.so.6 (0x00007f162f600000)
-        /nix/store/l0l2ll1lmylczj1ihqn351af2kyp5x19-glibc-2.42-51/lib64/ld-linux-x86-64.so.2 (0x00007f16314bd000)
-        libstdc++.so.6 => /nix/store/ihpdbhy4rfxaixiamyb588zfc3vj19al-gcc-15.2.0-lib/lib/libstdc++.so.6 (0x00007f162f200000)
-```
+---
+### `x86_64-linux`
+
+  :x: 343 packages failed to build:
+
+- ants
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+- appcsxcad
+- c3d
+- cloudcompare
+- csxcad
+- elastix
+- elmerfem
+- entwine
+- exhibit
+- ezminc
+- f3d
+- f3d.man
+- freecad
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- gdal (python313Packages.gdal)
+- gdalMinimal
+- gdcm
+- gmt
+- gnudatalanguage
+- gplates
+- grass
+- haskellPackages.hgdal
+- haskellPackages.hgdal.doc
+- howdy
+- itk (itk_5)
+- itk_5_2
+- libgeotiff
+- libgeotiff.dev
+- liblas
+- librasterlite2
+- libspatialite
+- libspatialite.dev
+- linux-enable-ir-emitter
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- mirtk
+- mrtrix
+- mysql-workbench
+- nominatim
+- nominatim.dist
+- ocamlPackages.gdal (ocamlPackages_latest.gdal)
+- octavePackages.dicom
+- octavePackages.mapping
+- octavePackages.octproj
+- openems
+- openorienteering-mapper
+- osm2pgsql
+- osmscout-server
+- ossim
+- otb
+- paraview
+- parmmg
+- parmmg.dev
+- pcl
+- pdal
+- perlPackages.Tirex (perl5Packages.Tirex)
+- perlPackages.Tirex.devdoc (perl5Packages.Tirex.devdoc)
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- postgresqlPackages.postgis (postgresql17Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
+- postgresql18Packages.postgis
+- postgresql18Packages.postgis.doc
+- proj
+- proj.dev
+- py3dtiles (python313Packages.py3dtiles)
+- py3dtiles.dist (python313Packages.py3dtiles.dist)
+- python313Packages.basemap
+- python313Packages.basemap.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.cartopy
+- python313Packages.cartopy.dist
+- python313Packages.dicom2nifti
+- python313Packages.dicom2nifti.dist
+- python313Packages.django-bootstrap4
+- python313Packages.django-bootstrap4.dist
+- python313Packages.django-bootstrap5
+- python313Packages.django-bootstrap5.dist
+- python313Packages.drf-extra-fields
+- python313Packages.drf-extra-fields.dist
+- python313Packages.f3d
+- python313Packages.f3d.man
+- python313Packages.fast-simplification
+- python313Packages.fast-simplification.dist
+- python313Packages.fiona
+- python313Packages.fiona.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.folium
+- python313Packages.folium.dist
+- python313Packages.gdcm
+- python313Packages.geoarrow-pyarrow
+- python313Packages.geoarrow-pyarrow.dist
+- python313Packages.geodatasets
+- python313Packages.geodatasets.dist
+- python313Packages.geopandas
+- python313Packages.geopandas.dist
+- python313Packages.geoparquet
+- python313Packages.geoparquet.dist
+- python313Packages.gstools
+- python313Packages.gstools.dist
+- python313Packages.inequality
+- python313Packages.inequality.dist
+- python313Packages.itk
+- python313Packages.labelbox
+- python313Packages.labelbox.dist
+- python313Packages.libpysal
+- python313Packages.libpysal.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.mapclassify
+- python313Packages.mapclassify.dist
+- python313Packages.mayavi
+- python313Packages.mayavi.dist
+- python313Packages.medpy
+- python313Packages.medpy.dist
+- python313Packages.medvol
+- python313Packages.medvol.dist
+- python313Packages.momepy
+- python313Packages.momepy.dist
+- python313Packages.morecantile
+- python313Packages.morecantile.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.napari-nifti
+- python313Packages.napari-nifti.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.odc-geo
+- python313Packages.odc-geo.dist
+- python313Packages.odc-loader
+- python313Packages.odc-loader.dist
+- python313Packages.odc-stac
+- python313Packages.odc-stac.dist
+- python313Packages.opencv4Full
+- python313Packages.opencv4Full.cxxdev
+- python313Packages.opencv4Full.package_tests
+- python313Packages.opensfm
+- python313Packages.opensfm.dist
+- python313Packages.osmnx
+- python313Packages.osmnx.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+- python313Packages.pygmt
+- python313Packages.pygmt.dist
+- python313Packages.pykrige
+- python313Packages.pykrige.dist
+- python313Packages.pymedio
+- python313Packages.pymedio.dist
+- python313Packages.pyogrio
+- python313Packages.pyogrio.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
+- python313Packages.pyproj
+- python313Packages.pyproj.dist
+- python313Packages.pyradiomics
+- python313Packages.pyradiomics.dist
+- python313Packages.python-csxcad
+- python313Packages.python-csxcad.dist
+- python313Packages.pyvista
+- python313Packages.pyvista.dist
+- python313Packages.rasterio
+- python313Packages.rasterio.dist
+- python313Packages.rio-stac
+- python313Packages.rio-stac.dist
+- python313Packages.rio-tiler
+- python313Packages.rio-tiler.dist
+- python313Packages.rioxarray
+- python313Packages.rioxarray.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.simpleitk
+- python313Packages.simpleitk.dist
+- python313Packages.streamlit-folium
+- python313Packages.streamlit-folium.dist
+- python313Packages.torchio
+- python313Packages.torchio.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.vtk
+- python313Packages.wktutils
+- python313Packages.wktutils.dist
+- python314Packages.basemap
+- python314Packages.basemap.dist
+- python314Packages.bsuite
+- python314Packages.bsuite.dist
+- python314Packages.cartopy
+- python314Packages.cartopy.dist
+- python314Packages.dicom2nifti
+- python314Packages.dicom2nifti.dist
+- python314Packages.django-bootstrap4
+- python314Packages.django-bootstrap4.dist
+- python314Packages.django-bootstrap5
+- python314Packages.django-bootstrap5.dist
+- python314Packages.drf-extra-fields
+- python314Packages.drf-extra-fields.dist
+- python314Packages.f3d
+- python314Packages.f3d.man
+- python314Packages.fast-simplification
+- python314Packages.fast-simplification.dist
+- python314Packages.fiona
+- python314Packages.fiona.dist
+- python314Packages.firedrake
+- python314Packages.firedrake.dist
+- python314Packages.folium
+- python314Packages.folium.dist
+- python314Packages.gdal
+- python314Packages.gdcm
+- python314Packages.geoarrow-pyarrow
+- python314Packages.geoarrow-pyarrow.dist
+- python314Packages.geodatasets
+- python314Packages.geodatasets.dist
+- python314Packages.geopandas
+- python314Packages.geopandas.dist
+- python314Packages.geoparquet
+- python314Packages.geoparquet.dist
+- python314Packages.gstools
+- python314Packages.gstools.dist
+- python314Packages.inequality
+- python314Packages.inequality.dist
+- python314Packages.itk
+- python314Packages.labelbox
+- python314Packages.labelbox.dist
+- python314Packages.libpysal
+- python314Packages.libpysal.dist
+- python314Packages.lida
+- python314Packages.lida.dist
+- python314Packages.mapclassify
+- python314Packages.mapclassify.dist
+- python314Packages.mayavi
+- python314Packages.mayavi.dist
+- python314Packages.medpy
+- python314Packages.medpy.dist
+- python314Packages.medvol
+- python314Packages.medvol.dist
+- python314Packages.momepy
+- python314Packages.momepy.dist
+- python314Packages.morecantile
+- python314Packages.morecantile.dist
+- python314Packages.msticpy
+- python314Packages.msticpy.dist
+- python314Packages.napari-nifti
+- python314Packages.napari-nifti.dist
+- python314Packages.netbox-documents
+- python314Packages.netbox-documents.dist
+- python314Packages.odc-geo
+- python314Packages.odc-geo.dist
+- python314Packages.odc-loader
+- python314Packages.odc-loader.dist
+- python314Packages.odc-stac
+- python314Packages.odc-stac.dist
+- python314Packages.opencv4Full
+- python314Packages.opencv4Full.cxxdev
+- python314Packages.opencv4Full.package_tests
+- python314Packages.opensfm
+- python314Packages.opensfm.dist
+- python314Packages.osmnx
+- python314Packages.osmnx.dist
+- python314Packages.pandera
+- python314Packages.pandera.dist
+- python314Packages.plotnine
+- python314Packages.plotnine.dist
+- python314Packages.py3dtiles
+- python314Packages.py3dtiles.dist
+- python314Packages.pygmt
+- python314Packages.pygmt.dist
+- python314Packages.pykrige
+- python314Packages.pykrige.dist
+- python314Packages.pymedio
+- python314Packages.pymedio.dist
+- python314Packages.pyogrio
+- python314Packages.pyogrio.dist
+- python314Packages.pyotb
+- python314Packages.pyotb.dist
+- python314Packages.pyproj
+- python314Packages.pyproj.dist
+- python314Packages.pyradiomics
+- python314Packages.pyradiomics.dist
+- python314Packages.python-csxcad
+- python314Packages.python-csxcad.dist
+- python314Packages.pyvista
+- python314Packages.pyvista.dist
+- python314Packages.rasterio
+- python314Packages.rasterio.dist
+- python314Packages.rio-stac
+- python314Packages.rio-stac.dist
+- python314Packages.rio-tiler
+- python314Packages.rio-tiler.dist
+- python314Packages.rioxarray
+- python314Packages.rioxarray.dist
+- python314Packages.simpleitk
+- python314Packages.simpleitk.dist
+- python314Packages.streamlit-folium
+- python314Packages.streamlit-folium.dist
+- python314Packages.torchio
+- python314Packages.torchio.dist
+- python314Packages.vtk
+- python314Packages.wktutils
+- python314Packages.wktutils.dist
+- pytrainer
+- pytrainer.dist
+- qcsxcad
+- qcsxcad.dev
+- qgis
+- qgis-ltr
+- qgis.man
+- qmapshack
+- rtabmap
+- saga
+- simpleitk
+- spatialite-gui
+- spatialite-tools
+- sumo
+- supercell-wx
+- survex
+- therion
+- tunnelx
+- udig
+- umap
+- umap.dist
+- valhalla
+- vpv
+- vtk (vtk_9_5)
+- vtk-dicom
+- vtk-full
+- vtkWithQt6
+- xastir
+- xygrib
