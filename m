@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.19.0 -> 0.20.0
-Date: Fri, 13 Mar 2026 16:47:05 +0000
-Message-ID: <499473.c4056504576@nixpkgs.nixlore.dev>
-In-Reply-To: <499473@nixpkgs.nixlore.dev>
-References: <499473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatbox: enable native Wayland support
+Date: Fri, 13 Mar 2026 17:12:34 +0000
+Message-ID: <499464.rc2932643439@nixpkgs.nixlore.dev>
+In-Reply-To: <499464@nixpkgs.nixlore.dev>
+References: <499464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499473#issuecomment-4056504576
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499464#discussion_r2932643439
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #499610
+> diff --git a/pkgs/by-name/ch/chatbox/package.nix b/pkgs/by-name/ch/chatbox/package.nix
+> @@ -14,10 +14,19 @@ let
+> [...]
+>  
+>    appimageContents = appimageTools.extract { inherit pname version src; };
+> +
+> +  # Custom runScript to enable native Wayland support
+> +  runScript = writeScript "chatbox-run" ''
+> +    #!/bin/sh
+> +    export ELECTRON_OZONE_PLATFORM_HINT=auto
+> +    exec appimage-exec.sh -w ${appimageContents} -- --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform-hint=auto "$@"
+
+Shouldn't this be conditionally locked behind `NIXOS_OZONE_WL`?
