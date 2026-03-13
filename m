@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastgit: 0.0.3 -> 0.0.4
-Date: Fri, 13 Mar 2026 12:07:04 +0000
-Message-ID: <499469.r3943558214@nixpkgs.nixlore.dev>
-In-Reply-To: <499469@nixpkgs.nixlore.dev>
-References: <499469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: use a file again, just be smarter about it
+Date: Fri, 13 Mar 2026 12:07:08 +0000
+Message-ID: <499206.c4054638039@nixpkgs.nixlore.dev>
+In-Reply-To: <499206@nixpkgs.nixlore.dev>
+References: <499206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499469#pullrequestreview-3943558214
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499206#issuecomment-4054638039
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+That's the was the initial setup of the previous PR, which was changed due to my feedback. As the feedback came from @SuperSandro2000, what do you think about this. Is `install` okay in this case?
