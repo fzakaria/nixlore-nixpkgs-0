@@ -1,23 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uqbar: disable failing tests
-Date: Fri, 13 Mar 2026 17:33:38 +0000
-Message-ID: <499403.rc2932764243@nixpkgs.nixlore.dev>
-In-Reply-To: <499403.rc2932711571@nixpkgs.nixlore.dev>
-References: <499403@nixpkgs.nixlore.dev> <499403.rc2932711571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: update apps
+Date: Fri, 13 Mar 2026 17:42:09 +0000
+Message-ID: <499534.merged.1773423729@nixpkgs.nixlore.dev>
+In-Reply-To: <499534@nixpkgs.nixlore.dev>
+References: <499534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499403#discussion_r2932764243
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499534
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uqbar/default.nix b/pkgs/development/python-modules/uqbar/default.nix
-> @@ -57,6 +57,9 @@ buildPythonPackage (finalAttrs: {
->      # assert not ["\x1b[91mWARNING: dot command 'dot' cannot be run (needed for
->      # graphviz output), check the graphviz_dot setting\x1b[39;49;00m"]
->      "test_sphinx_style_latex"
-> +    # Fails with line wrapping differences
-> +    "SummarizingRootDocumenter"
-
-Filed a bug and updated the description. Thanks for the reminder to slow down.
+Merged into master as baeac6edff1b03f0ecd063b8fe48e9742d0527e7.
