@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: set provider configuration to initrc
-Date: Fri, 13 Mar 2026 12:03:38 +0000
-Message-ID: <498687.merged.1773403418@nixpkgs.nixlore.dev>
-In-Reply-To: <498687@nixpkgs.nixlore.dev>
-References: <498687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: 0.31.0 -> 0.33.0
+Date: Fri, 13 Mar 2026 12:03:41 +0000
+Message-ID: <498937.c4054615921@nixpkgs.nixlore.dev>
+In-Reply-To: <498937@nixpkgs.nixlore.dev>
+References: <498937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498687
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498937#issuecomment-4054615921
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 921bd54df3799fb2beca3c10335146d8d8884383.
+@xiaoxiangmoe can you check vscode extension? Is it okay to merge `gemini-cli` if vscode extension fails to build?
