@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.0.34 -> 2.1.4
-Date: Fri, 13 Mar 2026 15:44:31 +0000
-Message-ID: <496750.merged.1773416671@nixpkgs.nixlore.dev>
-In-Reply-To: <496750@nixpkgs.nixlore.dev>
-References: <496750@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.92.5_=E2=86=92_1.94.2?=
+Date: Fri, 13 Mar 2026 16:17:38 +0000
+Message-ID: <496579.c4056309393@nixpkgs.nixlore.dev>
+In-Reply-To: <496579@nixpkgs.nixlore.dev>
+References: <496579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496750
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496579#issuecomment-4056309393
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0519a8a70876e3ff7894cedb9289565d22306865.
+You could use a package override to update just tailscale, but declaring the serv command thru json is actually broken right now anyway if you're using it to forward http -> https automagically (which I imagine is one of the primary use cases...). https://github.com/tailscale/tailscale/issues/18381#issue-3801891645
