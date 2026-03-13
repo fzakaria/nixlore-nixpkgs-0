@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hideyosh1" <hideyosh1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.qodeassist-plugin: 0.9.10 -> 0.9.11
-Date: Fri, 13 Mar 2026 01:46:27 +0000
-Message-ID: <499437.patch.a13afda08872@nixpkgs.nixlore.dev>
-In-Reply-To: <499437@nixpkgs.nixlore.dev>
-References: <499437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cairo-dock: init at 3.6.2
+Date: Fri, 13 Mar 2026 01:52:07 +0000
+Message-ID: <499438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499437/commits/a13afda08872f2e69d2a768f2fcfc75df871e7e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499438
+X-GitHub-Login: hideyosh1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qodeassist-plugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+added this new package, cairo-dock! for wms, on wayland and x11
 
-diff --git a/pkgs/development/libraries/qodeassist-plugin/default.nix b/pkgs/development/libraries/qodeassist-plugin/default.nix
-index 84cd2cc5b743..29cf2d04facf 100644
---- a/pkgs/development/libraries/qodeassist-plugin/default.nix
-+++ b/pkgs/development/libraries/qodeassist-plugin/default.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qodeassist-plugin";
--  version = "0.9.10";
-+  version = "0.9.11";
- 
-   src = fetchFromGitHub {
-     owner = "Palm1r";
-     repo = "QodeAssist";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kkHJ+r2eu5HooWHeYhS2Qiw366ebWHuITxYgF/ZFfow=";
-+    hash = "sha256-8GU19EWxwxHyjmSVBzTiz5qTrQr5WhLpWowispKUSyQ=";
-   };
- 
-   dontWrapQtApps = true;
+been using it, seems to work, but probably need assistance working on the plugins because there are a lot of them -- by default it just installs all of them since "you need both since the plugins provide essential functionality"
+
+added myself as a maintainer also
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499438
+base-commit: 65feaa4cdcddbc1659abb8796810f29c4531aad8
