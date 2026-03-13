@@ -1,35 +1,25 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.19.6 -> 6.19.7
-Date: Fri, 13 Mar 2026 06:48:23 +0000
-Message-ID: <499486.patch.884684116dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <499486@nixpkgs.nixlore.dev>
-References: <499486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgpdump: fix build
+Date: Fri, 13 Mar 2026 06:50:50 +0000
+Message-ID: <499371.rc2929423421@nixpkgs.nixlore.dev>
+In-Reply-To: <499371@nixpkgs.nixlore.dev>
+References: <499371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499486/commits/884684116dbf272f2fea5df988d3bd9889e25ca4
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499371#discussion_r2929423421
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.19/ChangeLog-6.19.7-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.19.6-xanmod1..6.19.7-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bg/bgpdump/package.nix b/pkgs/by-name/bg/bgpdump/package.nix
+> @@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Analyze dump files produced by Zebra/Quagga or MRT";
+>      license = lib.licenses.hpnd;
+>      maintainers = with lib.maintainers; [ lewo ];
+> -    platforms = with lib.platforms; linux;
+> +    platforms = with lib.platforms; unix;
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 4ad41b55541e..67f5d56715db 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "6.19.6";
--      hash = "sha256-6b0N9Q8Z3d5pElXHZHJlb2lALCsd3vCWhXA9kBYhyLk=";
-+      version = "6.19.7";
-+      hash = "sha256-I0bv4r08pUuhjJR1ksti2vDqzq2tZdNcaD24kDBLssk=";
-     };
-   };
- 
+```suggestion
+    platforms = lib.platforms.unix;
+```
