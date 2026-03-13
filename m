@@ -1,13 +1,13 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lstk: init at 0.5.7
-Date: Fri, 13 Mar 2026 08:23:53 +0000
-Message-ID: <499495.c4053532519@nixpkgs.nixlore.dev>
-In-Reply-To: <499495@nixpkgs.nixlore.dev>
-References: <499495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-03-12
+Date: Fri, 13 Mar 2026 08:25:10 +0000
+Message-ID: <499486.c4053537810@nixpkgs.nixlore.dev>
+In-Reply-To: <499486@nixpkgs.nixlore.dev>
+References: <499486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499495#issuecomment-4053532519
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499486#issuecomment-4053537810
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 499495`
-Commit: `3d84a3b83e16f8e128b5ce3e74389d94c4321e41`
+Command: `nixpkgs-review --package linux_xanmod --package linux_xanmod_latest`
+Commit: `884684116dbf272f2fea5df988d3bd9889e25ca4`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- lstk
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
+- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
+- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
