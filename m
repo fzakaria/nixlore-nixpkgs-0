@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfripper: 1.19.1 -> 1.20.0
-Date: Fri, 13 Mar 2026 23:24:43 +0000
-Message-ID: <499705.patch.c6d8b2c561c1@nixpkgs.nixlore.dev>
-In-Reply-To: <499705@nixpkgs.nixlore.dev>
-References: <499705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rpi-imager: support aarch64-darwin
+Date: Fri, 13 Mar 2026 23:25:21 +0000
+Message-ID: <499700.c4058671846@nixpkgs.nixlore.dev>
+In-Reply-To: <499700@nixpkgs.nixlore.dev>
+References: <499700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499705/commits/c6d8b2c561c1166567f49698fe8de6bae3092899
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499700#issuecomment-4058671846
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfripper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Follow-up fix for the earlier mismatch between the review reply and the branch contents:
 
-diff --git a/pkgs/by-name/cf/cfripper/package.nix b/pkgs/by-name/cf/cfripper/package.nix
-index 0601561c037d..0b37a517de43 100644
---- a/pkgs/by-name/cf/cfripper/package.nix
-+++ b/pkgs/by-name/cf/cfripper/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "cfripper";
--  version = "1.19.1";
-+  version = "1.20.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Skyscanner";
-     repo = "cfripper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7lFHtdicpoZ3ZhwKeRhjex3tK+0aOzKD44Q7njOR2l4=";
-+    hash = "sha256-uJy1n+bZgmKZpyu1MmbHgKeEOl5onUuQI3ZAlLgY+v4=";
-   };
- 
-   pythonRelaxDeps = [
+- `src/mac/PlatformPackaging.cmake` patching is now scoped behind `stdenv.hostPlatform.isDarwin`, while the `src/CMakeLists.txt` translation patch remains unconditional.
+- The Darwin packaging edit is now fail-fast: the `macdeployqt` replacement uses `--replace-fail`, and the `objects-*` replacement is guarded by `grep -Fq` before the targeted `sed`.
+- Darwin tool selection now uses `CMAKE_AR` / `CMAKE_RANLIB` with `${lib.getBin stdenv.cc.bintools.bintools}` and `${stdenv.cc.targetPrefix}`.
+- Upstream enables IPO globally in release builds; on Darwin that made CMake insist on `CMAKE_*_COMPILER_{AR,RANLIB}` and broke archive creation under Nix, so the derivation now disables IPO in `src/CMakeLists.txt` on Darwin to keep the new `CMAKE_AR` / `CMAKE_RANLIB` path buildable.
+
+Re-tested on `aarch64-darwin` after this follow-up:
+- `nix build .#rpi-imager -L --cores 0`
+- `result/bin/rpi-imager --version`
+- `nix build .#rpi-imager.passthru.tests.version -L --cores 0`
+- `nix build .#rpi-imager.passthru.tests.bundle -L --cores 0`
