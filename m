@@ -1,52 +1,61 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] convertall: 1.0.2 -> 1.0.3
-Date: Fri, 13 Mar 2026 10:13:40 +0000
-Message-ID: <499517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] convertall: add updateScript
+Date: Fri, 13 Mar 2026 10:13:41 +0000
+Message-ID: <499517.patch.2607b463ccdc@nixpkgs.nixlore.dev>
+In-Reply-To: <499517@nixpkgs.nixlore.dev>
+References: <499517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499517/commits/2607b463ccdcf0cb20d5874b46473d4c0e122e5f
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/doug-101/ConvertAll/releases/tag/v1.0.3
-
-Also add an `updateScript`.
-
-Closes #499162.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499517
-base-commit: 243fb01ea67e399d1e62c38045687ce6df25b07c
+ pkgs/by-name/co/convertall/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/by-name/co/convertall/package.nix b/pkgs/by-name/co/convertall/package.nix
+index b97f042061bc..5a88138b80b2 100644
+--- a/pkgs/by-name/co/convertall/package.nix
++++ b/pkgs/by-name/co/convertall/package.nix
+@@ -2,6 +2,10 @@
+   lib,
+   flutter341,
+   fetchFromGitHub,
++  runCommand,
++  nix-update-script,
++  yq-go,
++  _experimental-update-script-combinators,
+ }:
+ 
+ flutter341.buildFlutterApplication rec {
+@@ -17,6 +21,27 @@ flutter341.buildFlutterApplication rec {
+ 
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+ 
++  passthru = {
++    pubspecSource =
++      runCommand "pubspec.lock.json"
++        {
++          inherit src;
++          nativeBuildInputs = [ yq-go ];
++        }
++        ''
++          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
++        '';
++    updateScript = _experimental-update-script-combinators.sequence [
++      (nix-update-script { })
++      (
++        (_experimental-update-script-combinators.copyAttrOutputToFile "convertall.pubspecSource" ./pubspec.lock.json)
++        // {
++          supportedFeatures = [ ];
++        }
++      )
++    ];
++  };
++
+   meta = {
+     homepage = "https://convertall.bellz.org";
+     description = "Graphical unit converter";
