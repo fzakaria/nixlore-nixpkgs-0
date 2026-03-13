@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "LucasFA" <LucasFA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.orbax-checkpoint: 0.11.30 -> 0.11.33
-Date: Thu, 12 Mar 2026 23:58:28 +0000
-Message-ID: <499410.c4051190227@nixpkgs.nixlore.dev>
-In-Reply-To: <499410@nixpkgs.nixlore.dev>
-References: <499410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: remove unnecessary kernel parameter
+Date: Fri, 13 Mar 2026 00:03:35 +0000
+Message-ID: <499412.c4051212415@nixpkgs.nixlore.dev>
+In-Reply-To: <499412@nixpkgs.nixlore.dev>
+References: <499412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499410#issuecomment-4051190227
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499412#issuecomment-4051212415
+X-GitHub-Login: LucasFA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 499410`
-Commit: `4a9279e959504c260c19bb78b7eaf37edfe029d5`
+Command: `nixpkgs-review pr 499412`
+Commit: `32d994be20d2929890ef5a562d2b59c360a7d711`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python314Packages.orbax-checkpoint
-- python314Packages.orbax-checkpoint.dist
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
