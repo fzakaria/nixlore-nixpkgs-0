@@ -1,15 +1,15 @@
-From: "DanielNoord" <DanielNoord@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.opentelemetry-{api, instrumentation}: bump
-Date: Thu, 12 Mar 2026 22:05:27 +0000
-Message-ID: <498050.c4050492786@nixpkgs.nixlore.dev>
-In-Reply-To: <498050@nixpkgs.nixlore.dev>
-References: <498050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 06.02.04 -> 06.02.05
+Date: Fri, 13 Mar 2026 09:12:08 +0000
+Message-ID: <498055.merged.1773393128@nixpkgs.nixlore.dev>
+In-Reply-To: <498055@nixpkgs.nixlore.dev>
+References: <498055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498050#issuecomment-4050492786
-X-GitHub-Login: DanielNoord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498055
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium as maintainer, any chance we could merge this?
+Merged into master as ba50ddb5498b3612fab38de26a94539f33dad73c.
