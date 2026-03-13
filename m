@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convertall: 1.0.2 -> 1.0.3
-Date: Fri, 13 Mar 2026 10:15:09 +0000
-Message-ID: <499162.closed.1773396909@nixpkgs.nixlore.dev>
-In-Reply-To: <499162@nixpkgs.nixlore.dev>
-References: <499162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-cpp: 3.0.3 -> 3.1.0
+Date: Fri, 13 Mar 2026 10:16:43 +0000
+Message-ID: <499392.merged.1773397003@nixpkgs.nixlore.dev>
+In-Reply-To: <499392@nixpkgs.nixlore.dev>
+References: <499392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499162
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499392
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5cd886f887df184676d3b8af84ac75f19ce04783.
