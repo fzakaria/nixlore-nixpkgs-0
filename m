@@ -1,133 +1,47 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "0x53A" <0x53A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.02 -> 595.44.03
-Date: Fri, 13 Mar 2026 19:51:22 +0000
-Message-ID: <499654.c4057593892@nixpkgs.nixlore.dev>
-In-Reply-To: <499654@nixpkgs.nixlore.dev>
-References: <499654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutls: fix cross-compilation failure since 3.8.12
+Date: Fri, 13 Mar 2026 19:56:22 +0000
+Message-ID: <499659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499654#issuecomment-4057593892
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499659
+X-GitHub-Login: 0x53A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The gnutls 3.8.12 release tarball is missing `stamp_error_codes` from `EXTRA_DIST` ([upstream bug](https://gitlab.com/gnutls/gnutls/-/issues/1797)). This causes the build system to regenerate it by compiling and running the `errcodes` tool. When cross-compiling, the resulting binary is for the target architecture and cannot execute on the build host:
+```
+./errcodes > error_codes.texi-tmp
+./errcodes: line 117: /build/gnutls-3.8.12/doc/.libs/lt-errcodes: cannot execute binary file: Exec format error
+make[3]: *** [Makefile:6310: stamp_error_codes] Error 126
+```
+This breaks cross-compilation of gnutls and anything that transitively depends on it (e.g. gstreamer via elfutils → libmicrohttpd → gnutls).
 
-Command: `nixpkgs-review pr 499654 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
-Commit: `6b71b5cbe8d6e6812ae0dceb747def705eb67668`
+## Fix
 
----
-### `x86_64-linux`
+Touch `doc/stamp_error_codes` in `postPatch` when cross-compiling, so the build system skips regeneration. This is the minimal workaround [suggested by @jackwilsdon](https://github.com/NixOS/nixpkgs/issues/493526#issuecomment-2756133647) in #493526.
 
-  :x: 2 packages failed to build:
+Native builds are unaffected — the `touch` is guarded by `stdenv.buildPlatform != stdenv.hostPlatform`.
 
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
+## Testing
 
-  :white_check_mark: 54 packages built:
+Tested on x86_64-linux:
 
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
-- nixpkgs-manual
+- **Cross (armv7l)**: `nix-build -E '(import <nixpkgs> {}).pkgsCross.armv7l-hf-multiplatform.gnutls'` — **fails** without fix, **succeeds** with fix
+- **Native (x86_64)**: `nix-build -E '(import <nixpkgs> {}).gnutls'` — succeeds with fix (no behavior change)
+
+Fixes #493526.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
 
 ---
-
-Error logs: `x86_64-linux`
-
-linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
-<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test_rng.o
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3282:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
- 3282 | static void device_p2p_folio_free(struct folio *folio)
-      |                                          ^~~~~
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3284:32: error: invalid use of undefined type &#x27;struct folio&#x27;
- 3284 |     device_p2p_page_free(&amp;folio-&gt;page);
-      |                                ^~
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_range_tree_test.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_range_allocator_test.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_gpu_semaphore_test.o
-make[4]: *** [/nix/store/w2gymfgamhg5pg06wjj9dch4myfbm15i-linux-5.10.252-dev/lib/modules/5.10.252/source/scripts/Makefile.build:286: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
-make[4]: *** Waiting for unfinished jobs....
-make[3]: *** [/nix/store/w2gymfgamhg5pg06wjj9dch4myfbm15i-linux-5.10.252-dev/lib/modules/5.10.252/source/Makefile:1853: /build/source/kernel-open] Error 2
-make[2]: *** [Makefile:192: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/nix/store/w2gymfgamhg5pg06wjj9dch4myfbm15i-linux-5.10.252-dev/lib/modules/5.10.252/source&#x27;
-make[1]: *** [Makefile:138: modules] Error 2
-make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
-make: *** [Makefile:59: modules] Error 2</pre>
-
-linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
-<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ats_faults.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ats_sva.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_conf_computing.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test.o
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3282:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
- 3282 | static void device_p2p_folio_free(struct folio *folio)
-      |                                          ^~~~~
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3284:32: error: invalid use of undefined type &#x27;struct folio&#x27;
- 3284 |     device_p2p_page_free(&amp;folio-&gt;page);
-      |                                ^~
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test_rng.o
-make[4]: *** [/nix/store/4grc0q7r3hk3qazrajj4wvc2z6jfg53m-linux-5.15.202-dev/lib/modules/5.15.202/source/scripts/Makefile.build:289: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
-make[4]: *** Waiting for unfinished jobs....
-make[3]: *** [/nix/store/4grc0q7r3hk3qazrajj4wvc2z6jfg53m-linux-5.15.202-dev/lib/modules/5.15.202/source/Makefile:1924: /build/source/kernel-open] Error 2
-make[2]: *** [Makefile:226: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/nix/store/4grc0q7r3hk3qazrajj4wvc2z6jfg53m-linux-5.15.202-dev/lib/modules/5.15.202/source&#x27;
-make[1]: *** [Makefile:138: modules] Error 2
-make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
-make: *** [Makefile:59: modules] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/499659
+base-commit: 41484006a257ed43a013ba1e82c4fb9ec78a8fe1
