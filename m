@@ -1,30 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Magic Wormhole: "wormhole receive" allows arbitrary local file overwrite
-Date: Fri, 13 Mar 2026 17:52:01 +0000
-Message-ID: <499627@nixpkgs.nixlore.dev>
+Subject: Cap'n Proto has an integer overflow in KJ-HTTP
+Date: Fri, 13 Mar 2026 17:52:05 +0000
+Message-ID: <499628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499628
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32116](https://nvd.nist.gov/vuln/detail/CVE-2026-32116)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0628)
-- affected package maintainers: cc @mjoerg
+- [CVE-2026-32239](https://nvd.nist.gov/vuln/detail/CVE-2026-32239)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0629)
+- affected package maintainers: cc @lf-, @9999years, @RaitoBezarius, @Qyriad, @alois31
 
 ## Description
 
-Magic Wormhole makes it possible to get arbitrary-sized files and directories from one computer to another. From 0.21.0 to before 0.23.0, receiving a file (wormhole receive) from a malicious party could result in overwriting critical local files, including ~/.ssh/authorized_keys and .bashrc. This could be used to compromise the receiver's computer. Only the sender of the file (the party who runs wormhole send) can mount the attack. Other parties (including the transit/relay servers) are excluded by the wormhole protocol. This vulnerability is fixed in 0.23.0.
+Cap'n Proto is a data interchange format and capability-based RPC system. Prior to 1.4.0, a negative Content-Length value was converted to unsigned, treating it as an impossibly large length instead. In theory, this bug could enable HTTP request/response smuggling. This vulnerability is fixed in 1.4.0.
 
 Affected packages
-- `magic-wormhole` (0.21.1@nixos-25.11, 0.22.0@nixos-unstable)
+- `capnproto` (1.2.0@nixos-25.11, 1.2.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/magic-wormhole/magic-wormhole/security/advisories/GHSA-4g4c-mfqg-pj8r
+Upstream advisory: https://github.com/capnproto/capnproto/security/advisories/GHSA-qjx3-pp3m-9jpm
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/499627
+GitHub: https://github.com/NixOS/nixpkgs/issues/499628
