@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.govee-local-api: 2.3.0 -> 2.4.0
-Date: Fri, 13 Mar 2026 12:40:59 +0000
-Message-ID: <499539.c4054817864@nixpkgs.nixlore.dev>
-In-Reply-To: <499539@nixpkgs.nixlore.dev>
-References: <499539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_9: 1.9.1 -> 1.9.2
+Date: Fri, 13 Mar 2026 12:42:13 +0000
+Message-ID: <499509.merged.1773405733@nixpkgs.nixlore.dev>
+In-Reply-To: <499509@nixpkgs.nixlore.dev>
+References: <499509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499539#issuecomment-4054817864
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499509
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499539`
-Commit: `ecd9ce91c7a2a936b815a998097ea561f3114865`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.govee-local-api
-- python313Packages.govee-local-api.dist
-- python314Packages.govee-local-api
-- python314Packages.govee-local-api.dist
-- tests.home-assistant-component-tests.govee_light_local
+Merged into master as c4626ed5169a2b69c347b77871281335600fcf64.
