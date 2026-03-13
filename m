@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openblas: swap to CMake build to resolve duplicate symbols on aarch64
-Date: Fri, 13 Mar 2026 16:17:05 +0000
-Message-ID: <499299.merged.1773418625@nixpkgs.nixlore.dev>
-In-Reply-To: <499299@nixpkgs.nixlore.dev>
-References: <499299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.5.9 -> 3.5.10
+Date: Fri, 13 Mar 2026 16:19:40 +0000
+Message-ID: <499368.c4056323048@nixpkgs.nixlore.dev>
+In-Reply-To: <499368@nixpkgs.nixlore.dev>
+References: <499368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499299
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499368#issuecomment-4056323048
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a17341da7a5c97fdd922b5de5a1533ba8e5da27e.
+hi 👋 [v3.6.0 released 12 hours ago](https://github.com/siyuan-note/siyuan/releases/tag/v3.6.0)
