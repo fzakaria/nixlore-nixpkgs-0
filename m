@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protobuf: fix big-endian upb decoding issues
-Date: Fri, 13 Mar 2026 04:08:00 +0000
-Message-ID: <499461.closed.1773374880@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 04:08:01 +0000
+Message-ID: <499461.reopened.1773374881@nixpkgs.nixlore.dev>
 In-Reply-To: <499461@nixpkgs.nixlore.dev>
 References: <499461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
