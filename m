@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google-beta: 7.22.0 -> 7.23.0
-Date: Fri, 13 Mar 2026 23:13:14 +0000
-Message-ID: <499701.merged.1773443594@nixpkgs.nixlore.dev>
-In-Reply-To: <499701@nixpkgs.nixlore.dev>
-References: <499701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: 1.26.2 -> 1.26.3
+Date: Fri, 13 Mar 2026 23:15:22 +0000
+Message-ID: <499675.c4058631311@nixpkgs.nixlore.dev>
+In-Reply-To: <499675@nixpkgs.nixlore.dev>
+References: <499675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499701
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499675#issuecomment-4058631311
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 552d86ca7774b864319e365d1c2ef7fe904c63e5.
+@NixOS/nixpkgs-merge-bot merge
