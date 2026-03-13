@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psysh: 0.12.20 -> 0.12.21
-Date: Fri, 13 Mar 2026 11:19:29 +0000
-Message-ID: <499364.c4054388101@nixpkgs.nixlore.dev>
-In-Reply-To: <499364@nixpkgs.nixlore.dev>
-References: <499364@nixpkgs.nixlore.dev>
+Subject: Re: neo4j: Browser Web UI no longer work
+Date: Fri, 13 Mar 2026 11:19:43 +0000
+Message-ID: <499292.c4054389195@nixpkgs.nixlore.dev>
+In-Reply-To: <499292@nixpkgs.nixlore.dev>
+References: <499292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499364#issuecomment-4054388101
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499292#issuecomment-4054389195
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@piotrkwiecinski wants to merge this PR.
+this commit
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages.
+https://github.com/neo4j/neo4j/commit/6a9811873c95818c41d6e35bade0aa69ea6c3cfe
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+and this line
+
+https://github.com/neo4j/neo4j/blob/6a9811873c95818c41d6e35bade0aa69ea6c3cfe/community/server/src/main/java/org/neo4j/server/configuration/ServerSettings.java#L276-L281
