@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datamodel-code-generator: 0.53.0 -> 0.55.0
-Date: Fri, 13 Mar 2026 07:10:39 +0000
-Message-ID: <499487.patch.3f9bf10204d0@nixpkgs.nixlore.dev>
-In-Reply-To: <499487@nixpkgs.nixlore.dev>
-References: <499487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch sync supportedTorchCudaCapabilities
+Date: Fri, 13 Mar 2026 07:15:23 +0000
+Message-ID: <499216.c4053255532@nixpkgs.nixlore.dev>
+In-Reply-To: <499216@nixpkgs.nixlore.dev>
+References: <499216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499487/commits/3f9bf10204d0ded09abb5b63d9faa09bcc97cb8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499216#issuecomment-4053255532
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/datamodel-code-generator/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-index 1db26a8fd023..03a7611f9453 100644
---- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
-+++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "datamodel-code-generator";
--  version = "0.53.0";
-+  version = "0.55.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "koxudaxi";
-     repo = "datamodel-code-generator";
-     tag = version;
--    hash = "sha256-9UXlqVikxaO3IaGwcaJYV3HY2YqlgY0zVfb0EI1bFvY=";
-+    hash = "sha256-zsLJv7gKhmnEIS/AUvnBzm+07QFQoMdiFo/PkfRyHek=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499216 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.torchvision --package python3Packages.torch --package python3Packages.vllm`
+Commit: `427a7c0421c9ae7a6c696ee8ff39228834a99f4a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python3Packages.torch
+- python3Packages.torch.cxxdev (python3Packages.torch.cxxdev.cxxdev, python3Packages.torch.cxxdev.dev, python3Packages.torch.cxxdev.dist, python3Packages.torch.cxxdev.lib)
+- python3Packages.torch.dev (python3Packages.torch.dev.cxxdev, python3Packages.torch.dev.dev, python3Packages.torch.dev.dist, python3Packages.torch.dev.lib)
+- python3Packages.torch.dist (python3Packages.torch.dist.cxxdev, python3Packages.torch.dist.dev, python3Packages.torch.dist.dist, python3Packages.torch.dist.lib)
+- python3Packages.torch.lib (python3Packages.torch.lib.cxxdev, python3Packages.torch.lib.dev, python3Packages.torch.lib.dist, python3Packages.torch.lib.lib)
+- python3Packages.torchvision
+- python3Packages.torchvision.dist (python3Packages.torchvision.dist.dist)
+- python3Packages.vllm
+- python3Packages.vllm.dist (python3Packages.vllm.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python3Packages.torch
+- python3Packages.torch.cxxdev (python3Packages.torch.cxxdev.cxxdev, python3Packages.torch.cxxdev.dev, python3Packages.torch.cxxdev.dist, python3Packages.torch.cxxdev.lib)
+- python3Packages.torch.dev (python3Packages.torch.dev.cxxdev, python3Packages.torch.dev.dev, python3Packages.torch.dev.dist, python3Packages.torch.dev.lib)
+- python3Packages.torch.dist (python3Packages.torch.dist.cxxdev, python3Packages.torch.dist.dev, python3Packages.torch.dist.dist, python3Packages.torch.dist.lib)
+- python3Packages.torch.lib (python3Packages.torch.lib.cxxdev, python3Packages.torch.lib.dev, python3Packages.torch.lib.dist, python3Packages.torch.lib.lib)
+- python3Packages.torchvision
+- python3Packages.torchvision.dist (python3Packages.torchvision.dist.dist)
