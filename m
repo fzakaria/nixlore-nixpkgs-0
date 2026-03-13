@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix list-generations -p <profile>
-Date: Fri, 13 Mar 2026 06:15:36 +0000
-Message-ID: <499477.reopened.1773382536@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2026 06:15:56 +0000
+Message-ID: <499477.r3941904463@nixpkgs.nixlore.dev>
 In-Reply-To: <499477@nixpkgs.nixlore.dev>
 References: <499477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499477
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499477#pullrequestreview-3941904463
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The PR's base branch is set to `staging`, but 19 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 00f6d5456cf09e6f1721984adb794f0befbaaf45 5d734348f6c43fcb1100aab32c319312783484d2
+  git push --force-with-lease
+  ```
