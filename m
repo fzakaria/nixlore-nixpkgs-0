@@ -1,19 +1,30 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 259.3 -> 259.5
-Date: Fri, 13 Mar 2026 10:27:59 +0000
-Message-ID: <499420.c4054126818@nixpkgs.nixlore.dev>
-In-Reply-To: <499420@nixpkgs.nixlore.dev>
-References: <499420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_9: 1.9.1 -> 1.9.2
+Date: Fri, 13 Mar 2026 10:28:46 +0000
+Message-ID: <499509.c4054130757@nixpkgs.nixlore.dev>
+In-Reply-To: <499509@nixpkgs.nixlore.dev>
+References: <499509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499420#issuecomment-4054126818
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499509#issuecomment-4054130757
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is an upstream systemd regression, I'm looking into it. 
+## `nixpkgs-review` result
 
-Seems like this is caused by https://github.com/systemd/systemd/pull/41001 which now errors on things like our buildscripts that are in the environment.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-We could use structured attrs to circumvent this, but probably better would be for systemd to just ignore invalid properties and not skip the device completely. I'll try to come up with a patch.
+Command: `nixpkgs-review pr 499509 --additional-package kanidm_1_9.passthru.tests`
+Commit: `9576ab534168973dc47d9e690b732e10fd863e61`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kanidmWithSecretProvisioning_1_9
+- kanidm_1_9
+- kanidm_1_9.passthru.tests.kanidm
+- kanidm_1_9.passthru.tests.kanidm-provisioning
