@@ -1,16 +1,24 @@
-From: "Sinofine" <Sinofine@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmtp: 1.1.22 -> 1.1.23
-Date: Fri, 13 Mar 2026 21:39:46 +0000
-Message-ID: <499670.c4058135103@nixpkgs.nixlore.dev>
-In-Reply-To: <499670@nixpkgs.nixlore.dev>
-References: <499670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 146.0.7680.71-1 -> 146.0.7680.75-1
+Date: Fri, 13 Mar 2026 21:40:15 +0000
+Message-ID: <499683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499670#issuecomment-4058135103
-X-GitHub-Login: Sinofine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/libmtp/libmtp/issues/262
-this needs https://github.com/NixOS/nixpkgs/pull/499681 combined to work.
+Bot-based backport to `release-25.11`, triggered by a label in #499623.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499683
+base-commit: edb5900f7380a47b920cf581d10d02709f81c4a1
