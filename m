@@ -1,19 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.136.0 -> 1.137.0
-Date: Fri, 13 Mar 2026 08:57:36 +0000
-Message-ID: <499295.r3942568063@nixpkgs.nixlore.dev>
-In-Reply-To: <499295@nixpkgs.nixlore.dev>
-References: <499295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.2.0 -> 2.2.1
+Date: Fri, 13 Mar 2026 09:00:02 +0000
+Message-ID: <499404.merged.1773392402@nixpkgs.nixlore.dev>
+In-Reply-To: <499404@nixpkgs.nixlore.dev>
+References: <499404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499295#pullrequestreview-3942568063
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+Merged into master as e2c802cccc58b74b1c6d1e6bc5214e659eda0f4f.
