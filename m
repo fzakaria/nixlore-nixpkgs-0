@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint_d: 14.3.0 -> 15.0.0
-Date: Fri, 13 Mar 2026 20:28:03 +0000
-Message-ID: <499431.r3946802114@nixpkgs.nixlore.dev>
-In-Reply-To: <499431@nixpkgs.nixlore.dev>
-References: <499431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cyclonedx: 0.5.7 -> 0.5.8
+Date: Fri, 13 Mar 2026 20:28:21 +0000
+Message-ID: <499422.merged.1773433701@nixpkgs.nixlore.dev>
+In-Reply-To: <499422@nixpkgs.nixlore.dev>
+References: <499422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499431#pullrequestreview-3946802114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499422
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1b02ef9aa69ee09d75aee6c736fdbb7712d25f80.
