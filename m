@@ -1,28 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ghostfolio: 2.246.0 -> 2.249.0
-Date: Fri, 13 Mar 2026 14:57:22 +0000
-Message-ID: <499228.c4055780879@nixpkgs.nixlore.dev>
-In-Reply-To: <499228@nixpkgs.nixlore.dev>
-References: <499228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: replace container activation scripts
+Date: Fri, 13 Mar 2026 14:57:35 +0000
+Message-ID: <499313.c4055782536@nixpkgs.nixlore.dev>
+In-Reply-To: <499313@nixpkgs.nixlore.dev>
+References: <499313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499228#issuecomment-4055780879
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499313#issuecomment-4055782536
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> Did you build new images when testing? The incus files are only used in nixos/release for creating the base images.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+I wrote an ad-hoc container test that imports the images from `release.nix`, so AFAICT, that builds the new images.
+Then I launched the image and did some inspection inside and ran nixos-rebuild.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+I could commit these if you think it's useful.
