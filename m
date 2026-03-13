@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-cyclonedx: 0.5.7 -> 0.5.8
-Date: Fri, 13 Mar 2026 00:38:45 +0000
-Message-ID: <499422.patch.7cd3e7040c12@nixpkgs.nixlore.dev>
-In-Reply-To: <499422@nixpkgs.nixlore.dev>
-References: <499422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.quantulum3: 0.9.2 -> 0.10.0
+Date: Fri, 13 Mar 2026 00:40:26 +0000
+Message-ID: <499416.merged.1773362426@nixpkgs.nixlore.dev>
+In-Reply-To: <499416@nixpkgs.nixlore.dev>
+References: <499416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499422/commits/7cd3e7040c12aeb2f0d12b4bd6ac25e688503183
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499416
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-cyclonedx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-cyclonedx/package.nix b/pkgs/by-name/ca/cargo-cyclonedx/package.nix
-index 94eb1dc807d4..7b5377c8d222 100644
---- a/pkgs/by-name/ca/cargo-cyclonedx/package.nix
-+++ b/pkgs/by-name/ca/cargo-cyclonedx/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-cyclonedx";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "CycloneDX";
-     repo = "cyclonedx-rust-cargo";
-     rev = "cargo-cyclonedx-${finalAttrs.version}";
--    hash = "sha256-T/9eHI2P8eCZAqMTeZz1yEi5nljQWfHrdNiU3h3h74U=";
-+    hash = "sha256-TLERyZ854KVIeTYu7WT+U/K9YoUmk9bYX/fp3brLFrg=";
-   };
- 
--  cargoHash = "sha256-deczbMPeJsnmXbVB60stKhJJZRIIwjY5vExS3x3b6aU=";
-+  cargoHash = "sha256-uaZ79/4AUe3zx2uuqLEO79QrzqgXaegBxtRmnmM/rOw=";
- 
-   # Test suite is broken since rustc 1.90, see:
-   # https://github.com/CycloneDX/cyclonedx-rust-cargo/issues/807
+Merged into master as be883bde80573bbc60f3a9d52f356622f2cec52a.
