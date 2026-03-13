@@ -1,52 +1,70 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isabelle: use default CVC5
-Date: Fri, 13 Mar 2026 14:10:28 +0000
-Message-ID: <499566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isabelle: use default CVC5
+Date: Fri, 13 Mar 2026 14:10:29 +0000
+Message-ID: <499566.patch.e7a7ebfe7106@nixpkgs.nixlore.dev>
+In-Reply-To: <499566@nixpkgs.nixlore.dev>
+References: <499566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499566/commits/e7a7ebfe7106b1b40dd26becf3f0c1daf723e089
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d like to update libpoly (as required by latest versions of CVC5), but old versions of CVC5 are not compatible with up-to-date libpoly.
-
-As a first step, this PR drops uses of legacy CVC5 (version 1.2.0).
-
-cc @sempiternal-aurora who introduced this pinning of CVC5.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499566
-base-commit: eeb5e28becf4c4c61396cf2e66dae92c8c09c317
+ pkgs/by-name/is/isabelle/package.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index 05c1c1eeabb9..8b5633801905 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -102,16 +102,6 @@ let
+     '';
+   };
+ 
+-  cvc5' = cvc5.overrideAttrs {
+-    version = "1.2.0";
+-    src = fetchFromGitHub {
+-      owner = "cvc5";
+-      repo = "cvc5";
+-      tag = "cvc5-1.2.0";
+-      hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
+-    };
+-  };
+-
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "isabelle";
+@@ -144,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
+     vampire'
+     eprover-ho
+     net-tools
+-    cvc5'
++    cvc5
+     csdp
+   ];
+ 
+@@ -188,9 +178,9 @@ stdenv.mkDerivation (finalAttrs: {
+     EOF
+ 
+     cat >contrib/cvc5-*/etc/settings <<EOF
+-      CVC5_HOME=${cvc5'}
+-      CVC5_VERSION=${cvc5'.version}
+-      CVC5_SOLVER=${cvc5'}/bin/cvc5
++      CVC5_HOME=${cvc5}
++      CVC5_VERSION=${cvc5.version}
++      CVC5_SOLVER=${cvc5}/bin/cvc5
+       CVC5_INSTALLED=yes
+     EOF
+ 
+@@ -349,7 +339,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     vampire = vampire';
+     polyml = polyml';
+-    cvc5 = cvc5';
++    cvc5 = cvc5;
+     sha1 = sha1;
+     withComponents =
+       f:
