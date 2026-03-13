@@ -1,23 +1,44 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: remove uv.lock, use nixpkgs versions of python deps
-Date: Fri, 13 Mar 2026 15:37:19 +0000
-Message-ID: <498788.c4056065710@nixpkgs.nixlore.dev>
-In-Reply-To: <498788@nixpkgs.nixlore.dev>
-References: <498788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.horizon-card: init at 1.4.0
+Date: Fri, 13 Mar 2026 15:38:29 +0000
+Message-ID: <498692.c4056072956@nixpkgs.nixlore.dev>
+In-Reply-To: <498692@nixpkgs.nixlore.dev>
+References: <498692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498788#issuecomment-4056065710
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498692#issuecomment-4056072956
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I wonder if we can build the structure inside pyenv using symlinks rather than having uv do so from wheels.
+## `nixpkgs-review` result
 
-This is more difficult I think. The anki build code expects to write to that directory, and it also invokes `uv` directly, so we can't dodge `uv` too hard.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Basically, we're populating uv's cache so that anki's build tool can then successfully invoke uv.
+Command: `nixpkgs-review pr 498692`
+Commit: [`4c596cbcd8b3eda515fb711b20060083ecdb10f9`](https://github.com/NixOS/nixpkgs/commit/4c596cbcd8b3eda515fb711b20060083ecdb10f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c596cbcd8b3eda515fb711b20060083ecdb10f9..pull/498692/head))
+Merge: [`60cabec6e0dbb263ee7a50503b02ad892e1430ca`](https://github.com/NixOS/nixpkgs/commit/60cabec6e0dbb263ee7a50503b02ad892e1430ca)
 
-iirc it's this code, though it could also be being run somewhere else in `build`
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/23058133024
 
-https://github.com/ankitects/anki/blob/1b5f60a41e8fedcb6deb86c46616ccec71cdc5b2/build/runner/src/pyenv.rs#L45-L54
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.horizon-card
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.horizon-card
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.horizon-card
