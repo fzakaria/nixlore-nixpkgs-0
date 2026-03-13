@@ -1,36 +1,51 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.2.24 -> 1.2.25
-Date: Fri, 13 Mar 2026 10:53:31 +0000
-Message-ID: <499511.c4054252177@nixpkgs.nixlore.dev>
-In-Reply-To: <499511@nixpkgs.nixlore.dev>
-References: <499511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psysh: 0.12.20 -> 0.12.21
+Date: Fri, 13 Mar 2026 10:53:47 +0000
+Message-ID: <499364.c4054253566@nixpkgs.nixlore.dev>
+In-Reply-To: <499364@nixpkgs.nixlore.dev>
+References: <499364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499511#issuecomment-4054252177
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499364#issuecomment-4054253566
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 499511`
-Commit: `6086fe603c4c3bb9b771041009ff4744000b6158`
+Command: `nixpkgs-review pr 499364`
+Commit: [`95ed4bf0998aa068537c8e640fed44be89b6a433`](https://github.com/NixOS/nixpkgs/commit/95ed4bf0998aa068537c8e640fed44be89b6a433) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95ed4bf0998aa068537c8e640fed44be89b6a433..pull/499364/head))
+Merge: [`0ad51c0bc8e3d7478f7206e3b2f9281d4a8875c3`](https://github.com/NixOS/nixpkgs/commit/0ad51c0bc8e3d7478f7206e3b2f9281d4a8875c3)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/23047349482
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- opencode
-- opencode-desktop
+- psysh
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- opencode
-- opencode-desktop
+- psysh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- psysh
