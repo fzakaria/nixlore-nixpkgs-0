@@ -1,46 +1,42 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rusty-path-of-building: 0.2.13 -> 0.2.14
-Date: Sat, 14 Mar 2026 16:14:59 +0000
-Message-ID: <499862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rusty-path-of-building: 0.2.13 -> 0.2.14
+Date: Sat, 14 Mar 2026 16:15:00 +0000
+Message-ID: <499862.patch.9c3ebfa5766c@nixpkgs.nixlore.dev>
+In-Reply-To: <499862@nixpkgs.nixlore.dev>
+References: <499862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499862/commits/9c3ebfa5766cdc25b436d30548f41e52ed3da76a
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499862
-base-commit: 1ed92d6a156266b29e6f5cd36f298fbfe79bd5d8
+ pkgs/by-name/ru/rusty-path-of-building/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+index 499a6280a8dd..e5108dd677cd 100644
+--- a/pkgs/by-name/ru/rusty-path-of-building/package.nix
++++ b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+@@ -19,16 +19,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rusty-path-of-building";
+-  version = "0.2.13";
++  version = "0.2.14";
+ 
+   src = fetchFromGitHub {
+     owner = "meehl";
+     repo = "rusty-path-of-building";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4lxMQfENucDaDZov82iZD5DMgksLuJ/2nXUKYYf/m/w=";
++    hash = "sha256-rgXxy1r4ZyFFG5BiodogeHnCcppw79xzb0MsQDZxL4E=";
+   };
+ 
+-  cargoHash = "sha256-PeVVDOWFYoDKkCy+UV5ikFwrHTK93zt2WZ3Oxp0ez1Y=";
++  cargoHash = "sha256-IZ5+Dvr1u/X278U6WCD6CNu4HBh5uLRWFbPeZ6EXryo=";
+ 
+   nativeBuildInputs = [
+     pkg-config
