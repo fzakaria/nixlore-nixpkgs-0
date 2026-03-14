@@ -1,32 +1,31 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.telethon, mautrix-telethon: fix build
-Date: Sat, 14 Mar 2026 15:49:46 +0000
-Message-ID: <499456.rc2935429067@nixpkgs.nixlore.dev>
-In-Reply-To: <499456.patch.a73ecb8d7a09@nixpkgs.nixlore.dev>
-References: <499456@nixpkgs.nixlore.dev> <499456.patch.a73ecb8d7a09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-money: 3.5.4 -> 3.6.0
+Date: Sat, 14 Mar 2026 15:50:11 +0000
+Message-ID: <499424.c4060750782@nixpkgs.nixlore.dev>
+In-Reply-To: <499424@nixpkgs.nixlore.dev>
+References: <499424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456#discussion_r2935429067
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499424#issuecomment-4060750782
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
-> @@ -1,31 +1,46 @@
-> [...]
-> +        repo = "Telethon";
-> +        tag = "v${finalAttrs.version}";
-> +        hash = "sha256-ulnA+xKbZDOTzXYmF9oBWNBNhgxSiF+mKx1ijoCyo/w=";
-> +      };
-> +      dontUsePytestCheck = true;
-> +      meta = {
-> +        changelog = "https://github.com/tulir/Telethon/releases/tag/${finalAttrs.src.tag}";
-> +      };
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Is this really needed? Eval passes without it now that we're using `fetchFromGitHub`.
+Command: `nixpkgs-review pr 499424`
+Commit: `1ab7ce98506690cef1b366cf5d25269e799def48`
 
-Also, I think this would unset all other `meta` attrs.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- nixpkgs-manual
+- python313Packages.django-money
+- python313Packages.django-money.dist
+- python314Packages.django-money
+- python314Packages.django-money.dist
