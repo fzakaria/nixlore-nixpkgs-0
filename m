@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkiwix: 14.1.1 -> 14.2.0
-Date: Fri, 13 Mar 2026 23:20:34 +0000
-Message-ID: <498121.merged.1773444034@nixpkgs.nixlore.dev>
-In-Reply-To: <498121@nixpkgs.nixlore.dev>
-References: <498121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki: simplify runCommand, avoid passAsFile, use finalAttrs
+Date: Sat, 14 Mar 2026 03:40:26 +0000
+Message-ID: <498248.r3948006709@nixpkgs.nixlore.dev>
+In-Reply-To: <498248@nixpkgs.nixlore.dev>
+References: <498248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498121
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498248#pullrequestreview-3948006709
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1ac0c3429d767b20e1ec907fc6f5ef29eccb79b.
+Approved.
+
+LGTM! It was too long before, but it looks like other refactoring since has made it short enough we can just use a string, thanks!
+
+Reviewed-by: euank <euank@users.noreply.github.com>
