@@ -1,55 +1,36 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "hdhdn" <hdhdn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.27 -> 0.9.3.11.28
-Date: Sat, 14 Mar 2026 01:50:05 +0000
-Message-ID: <499727.c4059124962@nixpkgs.nixlore.dev>
-In-Reply-To: <499727@nixpkgs.nixlore.dev>
-References: <499727@nixpkgs.nixlore.dev>
+Subject: [Security Alert] Exposed API key(s) detected: AWS Access Key
+Date: Sat, 14 Mar 2026 01:54:44 +0000
+Message-ID: <499729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499727#issuecomment-4059124962
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499729
+X-GitHub-Login: hdhdn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+An automated responsible-disclosure scan found pattern(s) matching the following API key type(s) in this file:
 
-Command: `nixpkgs-review pr 499727`
-Commit: [`c02e7eb5bc751de8d20326b3cd835ee67064f016`](https://github.com/NixOS/nixpkgs/commit/c02e7eb5bc751de8d20326b3cd835ee67064f016) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c02e7eb5bc751de8d20326b3cd835ee67064f016..pull/499727/head))
-Merge: [`f2391be6416820d048fa41af29d0aa381cd8b42c`](https://github.com/NixOS/nixpkgs/commit/f2391be6416820d048fa41af29d0aa381cd8b42c)
+**https://github.com/NixOS/nixpkgs/blob/ca78f5e5d76a90eaf2e5d6f7c13407298e3eeccd/nixos/modules/services/misc/gitlab.nix**
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/23077569194
+### Keys detected
 
----
-### `x86_64-linux`
+- **AWS Access Key** → revoke at https://console.aws.amazon.com/iam
 
-  :white_check_mark: 2 packages built:
+### Recommended actions
 
-- pyradio
-- pyradio.dist
+1. **Revoke each key immediately** using the links above
+2. **Remove the key(s) from the file** and commit the change
+3. **Purge from git history** — keys remain accessible in old commits even after deletion. Use [`git filter-repo`](https://github.com/newren/git-filter-repo) or [BFG Repo Cleaner](https://rtyley.github.io/bfg-repo-cleaner/)
+4. **Rotate any dependent services** that used these credentials
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+> This is an automated alert. No keys were tested, validated, or used in any way. If this is a false positive, please close this issue.
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+*Sent by a responsible disclosure scanner to help protect accidentally exposed credentials.*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/499729
