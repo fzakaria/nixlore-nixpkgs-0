@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidyaml: 0.10.0 -> 0.11.1
-Date: Sat, 14 Mar 2026 14:12:04 +0000
-Message-ID: <499833.patch.40e0b8bed705@nixpkgs.nixlore.dev>
-In-Reply-To: <499833@nixpkgs.nixlore.dev>
-References: <499833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.pypdf: 6.7.0 -> 6.8.0
+Date: Sat, 14 Mar 2026 14:12:42 +0000
+Message-ID: <499716.r3948890388@nixpkgs.nixlore.dev>
+In-Reply-To: <499716@nixpkgs.nixlore.dev>
+References: <499716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499833/commits/40e0b8bed70538e2a3e5257aa59c0341744a5c18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499716#pullrequestreview-3948890388
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rapidyaml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/rapidyaml/package.nix b/pkgs/by-name/ra/rapidyaml/package.nix
-index 471685c83020..b3546a9f79a4 100644
---- a/pkgs/by-name/ra/rapidyaml/package.nix
-+++ b/pkgs/by-name/ra/rapidyaml/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rapidyaml";
--  version = "0.10.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "biojppm";
-     repo = "rapidyaml";
-     fetchSubmodules = true;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r19PBS35mvAK2RoZGXaw6UU9EuEXVoUK6BV6cJnPyUs=";
-+    hash = "sha256-NjpEpjBFB2Ydfo81VzOYoMPqMdJbIYcQWBRcxCbJlY4=";
-   };
- 
-   nativeBuildInputs = [
+- Not seeing any obvious breaking changes in the release notes, so I'd say this is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases)
+- Verified that all of `python3{12,13}Packages.pypdf` build on `x86_64-linux`
+- Verified basic functionality of `python3Packages.pypdf` via the [usage example](https://github.com/py-pdf/pypdf/tree/6.8.0?tab=readme-ov-file#usage) and a [test PDF file](https://www.nlbk.niedersachsen.de/download/164891/Test-pdf_3.pdf) on `x86_64-linux`
+
+This PR addresses the following issues opened by nixpkgs-security-tracker for pypdf:
+
+- https://github.com/NixOS/nixpkgs/issues/494319
+- https://github.com/NixOS/nixpkgs/issues/494381
+- https://github.com/NixOS/nixpkgs/issues/494750
+- https://github.com/NixOS/nixpkgs/issues/494751
+- https://github.com/NixOS/nixpkgs/issues/496128
+- https://github.com/NixOS/nixpkgs/issues/497595
+- https://github.com/NixOS/nixpkgs/issues/498853
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
