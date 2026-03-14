@@ -1,97 +1,37 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "stupidcomputer" <stupidcomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: 1.5.3 -> 1.5.5
-Date: Sat, 14 Mar 2026 06:00:06 +0000
-Message-ID: <499518.c4059674397@nixpkgs.nixlore.dev>
-In-Reply-To: <499518@nixpkgs.nixlore.dev>
-References: <499518@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-3.12.13-doc
+Date: Sat, 14 Mar 2026 06:19:25 +0000
+Message-ID: <499166.c4059708847@nixpkgs.nixlore.dev>
+In-Reply-To: <499166@nixpkgs.nixlore.dev>
+References: <499166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499518#issuecomment-4059674397
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499166#issuecomment-4059708847
+X-GitHub-Login: stupidcomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I can reproduce this issue on the latest commit 5d6b69b5ce9a26351f82d622544c5cabbbfe7653. Some thoughts:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+1. Based on the error, doclib, which is used by sphinx to parse RST documents, is choking on an enumeration element. Think latex \begin{enumerate}.
+2. I responded by going into the source of the documentation and removing all the periods. This worked to some extent, but the error persisted.
 
-Command: `nixpkgs-review pr 499518`
-Commit: [`7da33373e247643d0f55574c914d442850481030`](https://github.com/NixOS/nixpkgs/commit/7da33373e247643d0f55574c914d442850481030) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7da33373e247643d0f55574c914d442850481030..pull/499518/head))
-Merge: [`a75b361dfece5f55fc3c7f72d1dbdc5f53066d70`](https://github.com/NixOS/nixpkgs/commit/a75b361dfece5f55fc3c7f72d1dbdc5f53066d70)
+I suppose the question is: how has upstream not noticed this? Curiously, when I try to build python3.15-3.15.0a7-doc, python3.14-3.14.3-doc, and python3.13-3.13.3-doc, it works, but when I try to build python3.11-3.11.15-doc, it fails with the same error.
 
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/23081127880
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-499518-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/j6s37hfdsyksn3kvaiz5i0295i89ly4l-apkleaks-2.6.3 \
-  /nix/store/pm8wbmr70w748whxsgjwfxp6v39pw8fn-apkleaks-2.6.3-dist \
-  /nix/store/byw3kqlcvrq04ir5w2lb6a42q5b1bc68-jadx-1.5.5
+For reference, here is how I'm building this:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-499518-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/hgcsmqvwxx6ynasyjf6khs7hn0i2aamy-apkleaks-2.6.3 \
-  /nix/store/mhgbwin28v4hv3i8cpsmi6ckbnr7c9p5-apkleaks-2.6.3-dist \
-  /nix/store/8qh5bd1haz0ngb3jc5s9q9z56qvhnclc-jadx-1.5.5
+$ cd /home/usr/git/nixpkgs
+$ git checkout master
+$ git pull
+$ nix repl -I nixpkgs=/home/usr/git/nixpkgs --keep-failed -vvvvvvv
+Nix 2.31.2
+Type :? for help.
+nix-repl> :l <nixpkgs>
+Added 26610 variables.
+AAAAAASomeThingsFailToEvaluate, AMB-plugins, ArchiSteamFarm, AusweisApp2, CHOWTapeModel, ChowCentaur, ChowKick, ChowPhaser, CoinMP, CuboCore, DisnixWebService, EBTKS, EmptyEpsilon, FIL-plugins, Fabric, HentaiAtHome, LAStools, LASzip, LASzip2, LPCNet
+... and 26590 more; view with :ll
+
+nix-repl> :b pkgs.python315Packages.python.doc
+<building happens here>
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-499518-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/2chhx3pngva6j5bkjv0y1ajw22wjn488-apkleaks-2.6.3 \
-  /nix/store/sfhbf9qpq5vz3nwvbsvv2jcj76ssizp3-apkleaks-2.6.3-dist \
-  /nix/store/p000g4mx9x8vqj9m8lnmk179phsz80nc-jadx-1.5.5
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- apkleaks
-- apkleaks.dist
-- jadx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- apkleaks
-- apkleaks.dist
-- jadx
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :x: 3 packages failed to build:
-
-- apkleaks
-- apkleaks.dist
-- jadx
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 3 packages built:
-
-- apkleaks
-- apkleaks.dist
-- jadx
