@@ -1,53 +1,51 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deciduous: init at 0.13.7
-Date: Sat, 14 Mar 2026 04:10:20 +0000
-Message-ID: <499747.patch.95ebb679b933@nixpkgs.nixlore.dev>
-In-Reply-To: <499747@nixpkgs.nixlore.dev>
-References: <499747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.51.0 -> 1.55.0
+Date: Sat, 14 Mar 2026 04:13:58 +0000
+Message-ID: <499708.c4059439048@nixpkgs.nixlore.dev>
+In-Reply-To: <499708@nixpkgs.nixlore.dev>
+References: <499708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499747/commits/95ebb679b933a1d7c7a9462f743e657e9928bebc
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499708#issuecomment-4059439048
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deciduous/package.nix | 28 +++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/de/deciduous/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/deciduous/package.nix b/pkgs/by-name/de/deciduous/package.nix
-new file mode 100644
-index 000000000000..49a4519845a3
---- /dev/null
-+++ b/pkgs/by-name/de/deciduous/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchCrate,
-+  stdenv,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "deciduous";
-+  version = "0.13.7";
-+
-+  src = fetchCrate {
-+    pname = "deciduous";
-+    version = finalAttrs.version;
-+    hash = "sha256-wx2i8+W55KGviVDvySvm6Eiv9Z83C9EcfmVV5HbTBWk=";
-+  };
-+
-+  cargoHash = "sha256-5iaTC7Zd6L3BMB7McFuxfnPoppwtFYBAJyhMjQd8kGw=";
-+
-+  meta = {
-+    description = "Decision graph tooling for AI-assisted development - track every choice, query your reasoning";
-+    mainProgram = "decidous";
-+    homepage = "https://notactuallytreyanastasio.github.io/deciduous/";
-+    changelog = "https://github.com/notactuallytreyanastasio/deciduous/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = [ lib.licenses.mit ];
-+    maintainers = [ lib.maintainers.viraptor ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499708`
+Commit: [`b6383c9cc2d9574cb20578bbbd5620c7ddce8a0c`](https://github.com/NixOS/nixpkgs/commit/b6383c9cc2d9574cb20578bbbd5620c7ddce8a0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6383c9cc2d9574cb20578bbbd5620c7ddce8a0c..pull/499708/head))
+Merge: [`04d2a7f007d8db23e48100d0dfef125b7fa1f37a`](https://github.com/NixOS/nixpkgs/commit/04d2a7f007d8db23e48100d0dfef125b7fa1f37a)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23079617786
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxlint
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxlint
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oxlint
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oxlint
