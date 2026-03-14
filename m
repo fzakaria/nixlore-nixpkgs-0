@@ -1,31 +1,51 @@
-From: "marcelarie" <googlillo@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonmail-desktop: add X11 fallback
-Date: Sat, 14 Mar 2026 17:57:44 +0000
-Message-ID: <499876.patch.56eb3638ffad@nixpkgs.nixlore.dev>
-In-Reply-To: <499876@nixpkgs.nixlore.dev>
-References: <499876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 5.6.2 -> 5.7.1
+Date: Sat, 14 Mar 2026 17:58:28 +0000
+Message-ID: <499794.c4060989991@nixpkgs.nixlore.dev>
+In-Reply-To: <499794@nixpkgs.nixlore.dev>
+References: <499794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499876/commits/56eb3638ffad95fa3fd9f7aa6aea4a71fc20f1ea
-X-GitHub-Login: marcelmanz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499794#issuecomment-4060989991
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add PROTONMAIL_FORCE_X11 env var to force X11/XWayland for users experiencing Wayland segfaults
----
- pkgs/by-name/pr/protonmail-desktop/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
-index 24624b16f18e..2c2b3e9ea77e 100644
---- a/pkgs/by-name/pr/protonmail-desktop/package.nix
-+++ b/pkgs/by-name/pr/protonmail-desktop/package.nix
-@@ -78,6 +78,7 @@ stdenv.mkDerivation {
-     makeWrapper ${lib.getExe electron} $out/bin/${mainProgram} \
-       --add-flags $out/share/proton-mail/app.asar \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --add-flags "\''${PROTONMAIL_FORCE_X11:+--ozone-platform=x11}" \
-       --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-       --set-default ELECTRON_IS_DEV 0 \
-       --inherit-argv0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499794`
+Commit: [`c31875973c4cac6904c3eb7ee0579f6e36eca410`](https://github.com/NixOS/nixpkgs/commit/c31875973c4cac6904c3eb7ee0579f6e36eca410) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c31875973c4cac6904c3eb7ee0579f6e36eca410..pull/499794/head))
+Merge: [`79ed5db9e21c3232b833e01a81e4bc9978b0ac96`](https://github.com/NixOS/nixpkgs/commit/79ed5db9e21c3232b833e01a81e4bc9978b0ac96)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23093143229
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafana-image-renderer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafana-image-renderer
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- grafana-image-renderer
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- grafana-image-renderer
