@@ -1,27 +1,15 @@
-From: "twoneis" <twoneis@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osmium: init at 0.0.16
-Date: Sat, 14 Mar 2026 12:15:53 +0000
-Message-ID: <497201.rc2935222500@nixpkgs.nixlore.dev>
-In-Reply-To: <497201.rc2934349323@nixpkgs.nixlore.dev>
-References: <497201@nixpkgs.nixlore.dev> <497201.rc2934349323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fuse3: define alias on Darwin
+Date: Sat, 14 Mar 2026 13:35:22 +0000
+Message-ID: <497429.merged.1773495322@nixpkgs.nixlore.dev>
+In-Reply-To: <497429@nixpkgs.nixlore.dev>
+References: <497429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497201#discussion_r2935222500
-X-GitHub-Login: twoneis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497429
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osmium/package.nix b/pkgs/by-name/os/osmium/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +    libxcomposite
-> +    libxdamage
-> +    libxrandr
-> +    libxkbcommon
-> +    libgbm
-> +    nspr
-> +    nss
-> +    gtk3
-
-If you mean they should be as buildInputs instead of nativeBuildInputs, I can correct that.
+Merged into staging-nixos as 378eb2349d740da8ee5b82bc68a73b958fa46aa2.
