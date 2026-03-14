@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.20.3 -> 0.20.5
-Date: Sat, 14 Mar 2026 14:00:39 +0000
-Message-ID: <499346.c4060597054@nixpkgs.nixlore.dev>
-In-Reply-To: <499346@nixpkgs.nixlore.dev>
-References: <499346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.orbax-checkpoint: 0.11.30 -> 0.11.33
+Date: Sat, 14 Mar 2026 14:07:58 +0000
+Message-ID: <499410.r3948884133@nixpkgs.nixlore.dev>
+In-Reply-To: <499410@nixpkgs.nixlore.dev>
+References: <499410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499346#issuecomment-4060597054
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499410#pullrequestreview-3948884133
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
