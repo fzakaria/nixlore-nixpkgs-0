@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reflex-hosting-cli: 0.1.61 -> 0.1.62
-Date: Sat, 14 Mar 2026 03:53:00 +0000
-Message-ID: <499743.patch.5e91e1d42ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <499743@nixpkgs.nixlore.dev>
-References: <499743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: drop
+Date: Sat, 14 Mar 2026 03:53:18 +0000
+Message-ID: <499611.rc2934624793@nixpkgs.nixlore.dev>
+In-Reply-To: <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
+References: <499611@nixpkgs.nixlore.dev> <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499743/commits/5e91e1d42ce376e3bda4c7e1583981c94bb66c3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499611#discussion_r2934624793
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/reflex-hosting-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -382,7 +382,7 @@
+>  
+>  - `linux_libre` & `linux_latest_libre` have been removed due to a lack of maintenance.
+>  
+> -- Immich now has support for [VectorChord](https://github.com/tensorchord/VectorChord) when using the PostgreSQL configuration provided by `services.immich.database.enable`, which replaces `pgvecto-rs`. VectorChord support can be toggled with the option `services.immich.database.enableVectorChord`. Additionally, `pgvecto-rs` support is now disabled from NixOS 25.11 onwards using the option `services.immich.database.enableVectors`. This option will be removed fully in the future once Immich drops support for `pgvecto-rs` fully. See [Immich migration instructions](#module-services-immich-vectorchord-migration).
+> +- Immich now has support for [VectorChord](https://github.com/tensorchord/VectorChord) when using the PostgreSQL configuration provided by `services.immich.database.enable`, which replaces `pgvecto-rs`. VectorChord support can be toggled with the option `services.immich.database.enableVectorChord`. Additionally, `pgvecto-rs` support is now disabled from NixOS 25.11 onwards using the option `services.immich.database.enableVectors`. This option will be removed fully in the future once Immich drops support for `pgvecto-rs` fully. See [Immich migration instructions](https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/services/web-apps/immich.md#migrating-from-pgvecto-rs-to-vectorchord-pre-2511-installations-module-services-immich-vectorchord-migration).
 
-diff --git a/pkgs/development/python-modules/reflex-hosting-cli/default.nix b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
-index 4dbda2be21c5..cd524f2b8f74 100644
---- a/pkgs/development/python-modules/reflex-hosting-cli/default.nix
-+++ b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "reflex-hosting-cli";
--  version = "0.1.61";
-+  version = "0.1.62";
-   pyproject = true;
- 
-   # source is not published https://github.com/reflex-dev/reflex/issues/3762
-   src = fetchPypi {
-     pname = "reflex_hosting_cli";
-     inherit version;
--    hash = "sha256-BkUglRVZ5zgnd7sovAO5XgQY/ZfA9pdRovAJIEU7gtg=";
-+    hash = "sha256-ejq4ciGKfr36LqGGuDRAMi5lj6kM9+onCuwbr+HrDZg=";
-   };
- 
-   pythonRelaxDeps = [
+I don't think we should change this. The old link will keep working as long as the manual is online.
