@@ -1,27 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.telethon, mautrix-telethon: fix build
-Date: Sat, 14 Mar 2026 15:52:46 +0000
-Message-ID: <499456.rc2935432052@nixpkgs.nixlore.dev>
-In-Reply-To: <499456.patch.a73ecb8d7a09@nixpkgs.nixlore.dev>
-References: <499456@nixpkgs.nixlore.dev> <499456.patch.a73ecb8d7a09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 259.3 -> 259.5
+Date: Sat, 14 Mar 2026 15:53:30 +0000
+Message-ID: <499420.c4060755670@nixpkgs.nixlore.dev>
+In-Reply-To: <499420@nixpkgs.nixlore.dev>
+References: <499420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456#discussion_r2935432052
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499420#issuecomment-4060755670
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
-> @@ -1,31 +1,46 @@
-> [...]
-> +        changelog = "https://github.com/tulir/Telethon/releases/tag/${finalAttrs.src.tag}";
-> +      };
-> +    }
-> +  );
-> +
-> +  ruamel-yaml = python3.pkgs.ruamel-yaml.overrideAttrs (
-> +    finalAttrs: previousAttrs: {
-> +      version = "0.18.17";
-
-Could we use `pythonRelaxDeps` here instead? Looks like this would work when relaxing `ruamel.yaml` instead of `ruamel_yaml`.
+I think it passed for me. I'll double check.
