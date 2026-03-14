@@ -1,60 +1,27 @@
-From: "solonovamax" <solonovamax@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_zensical_0.0.24_=E2=86=92_0.0.27?=
-Date: Sat, 14 Mar 2026 20:44:08 +0000
-Message-ID: <499917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] steam,steam-unwrapped: add Darwin bootstrap package
+Date: Sat, 14 Mar 2026 20:44:33 +0000
+Message-ID: <499915.rc2935804783@nixpkgs.nixlore.dev>
+In-Reply-To: <499915.patch.778ea4af9227@nixpkgs.nixlore.dev>
+References: <499915@nixpkgs.nixlore.dev> <499915.patch.778ea4af9227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499917
-X-GitHub-Login: solonovamax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499915#discussion_r2935804783
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
+> @@ -1,208 +1,7 @@
+> [...]
+> -    {
+> -      inherit buildRuntimeEnv;
+> -
+> -      run = makeSteamRun [ steam-unwrapped ];
+> -      run-free = makeSteamRun [ ];
+> -    };
+> -}
+> +callPackage (if stdenv.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix) { }
 
-Please select a version.
-
-### Package name
-
-zensical
-
-### Upstream version
-
-0.0.27
-
-### Nixpkgs version
-
-0.0.24
-
-### Changelog
-
-https://github.com/zensical/zensical/releases
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@aljazerzen 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/499917
+`steam` no longer accepts the customization parameters (`extraPkgs`, `extraLibraries`, `extraEnv`, `privateTmp`, etc.) because `package.nix` now only takes `callPackage`/`stdenv` and immediately calls into `linux.nix`/`darwin.nix` with an empty argument set. This is a breaking change: `pkgs.steam.override { ... }` is used in-tree (e.g. `nixos/modules/programs/steam.nix` and packages like `rimsort`/`xivlauncher`). Please keep the old argument interface at the top level and forward those args into the selected platform file (or make `darwin.nix` accept/ignore the same optional args) so existing overrides continue to work on Linux.
