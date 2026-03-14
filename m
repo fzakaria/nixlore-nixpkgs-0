@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.setuptools-rust: Revert "adjust setupHook inclusion condition"
-Date: Wed, 11 Mar 2026 01:26:05 +0000
-Message-ID: <482866.c4035540585@nixpkgs.nixlore.dev>
-In-Reply-To: <482866@nixpkgs.nixlore.dev>
-References: <482866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 4.1.4 -> 4.2
+Date: Sat, 14 Mar 2026 04:12:50 +0000
+Message-ID: <482882.merged.1773461570@nixpkgs.nixlore.dev>
+In-Reply-To: <482882@nixpkgs.nixlore.dev>
+References: <482882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482866#issuecomment-4035540585
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482882
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann I've implemented a workaround in https://github.com/pyproject-nix/pyproject.nix/pull/420. Could you test this and see if it fixes the problem for you?
+Merged into master as 7dc06d8718482a5bf5e2f75168cd1e5379becffe.
