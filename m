@@ -1,50 +1,41 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] dovecot: add missing dependency libxcrypt
-Date: Sat, 14 Mar 2026 02:02:49 +0000
-Message-ID: <499731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: add missing dependency libxcrypt
+Date: Sat, 14 Mar 2026 02:02:50 +0000
+Message-ID: <499731.patch.c3aa8fdacb81@nixpkgs.nixlore.dev>
+In-Reply-To: <499731@nixpkgs.nixlore.dev>
+References: <499731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499731/commits/c3aa8fdacb81f016efff84f7c4c6568cee3affea
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of part of https://github.com/NixOS/nixpkgs/pull/491890.
+Fixes `nixpkgs` issue 483259.
 
-Fixes https://github.com/NixOS/nixpkgs/issues/483259 on NixOS-25.11.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit ac898ef18e16af71ef936e7f1dfcaa97b985e910)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499731
-base-commit: 0cffeec4248e1215e9b9ebdf95b1562c36878215
+ pkgs/by-name/do/dovecot/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/do/dovecot/package.nix b/pkgs/by-name/do/dovecot/package.nix
+index f1be12ea7e66..44e074b041f9 100644
+--- a/pkgs/by-name/do/dovecot/package.nix
++++ b/pkgs/by-name/do/dovecot/package.nix
+@@ -21,6 +21,7 @@
+   icu75,
+   libexttextcat,
+   libsodium,
++  libxcrypt,
+   libstemmer,
+   cyrus_sasl,
+   nixosTests,
+@@ -67,6 +68,7 @@ stdenv.mkDerivation rec {
+     icu75
+     libexttextcat
+     libsodium
++    libxcrypt
+     libstemmer
+     cyrus_sasl.dev
+   ]
