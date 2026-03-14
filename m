@@ -1,15 +1,29 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vikunja: add user/group, allow secret management
-Date: Sat, 14 Mar 2026 22:57:36 +0000
-Message-ID: <499488.c4061612279@nixpkgs.nixlore.dev>
-In-Reply-To: <499488@nixpkgs.nixlore.dev>
-References: <499488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-greeter: apply upstream patch for security hardening
+Date: Sat, 14 Mar 2026 23:44:50 +0000
+Message-ID: <499524.rc2935996596@nixpkgs.nixlore.dev>
+In-Reply-To: <499524.patch.64db9dd59be4@nixpkgs.nixlore.dev>
+References: <499524@nixpkgs.nixlore.dev> <499524.patch.64db9dd59be4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499488#issuecomment-4061612279
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499524#discussion_r2935996596
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the changes here in this PR are fine, but I don't feel like I know enough about systemd and secrets handling to make a judgment call here.
+> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+> @@ -29,7 +30,33 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +      hash = "sha256-hr4wl5s0KSiAPA0w/yi1GTDHXHoptZabK8N2C2LERhI=";
+> +    })
+> +  ];
+> +
+> +  patches = [
+> +    (fetchpatch2 {
+> +      # https://github.com/pop-os/cosmic-greeter/pull/426
+> +      name = "security-hardening-Cargo.patch";
+
+```suggestion
+      name = "security-hardening.patch";
+```
