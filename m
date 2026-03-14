@@ -1,8 +1,8 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Sat, 14 Mar 2026 22:12:24 +0000
-Message-ID: <458881.closed.1773526344@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 22:12:33 +0000
+Message-ID: <458881.reopened.1773526353@nixpkgs.nixlore.dev>
 In-Reply-To: <458881@nixpkgs.nixlore.dev>
 References: <458881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
