@@ -1,51 +1,148 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadbranch: init at 0.3.0
-Date: Sat, 14 Mar 2026 21:33:49 +0000
-Message-ID: <499892.c4061448326@nixpkgs.nixlore.dev>
-In-Reply-To: <499892@nixpkgs.nixlore.dev>
-References: <499892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3Packages.llama-cloud: 0.1.45 -> 1.6.0; upgrade dependents; drop deprecated packages
+Date: Sat, 14 Mar 2026 21:35:15 +0000
+Message-ID: <499644.c4061451366@nixpkgs.nixlore.dev>
+In-Reply-To: <499644@nixpkgs.nixlore.dev>
+References: <499644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499892#issuecomment-4061448326
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644#issuecomment-4061451366
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 499892`
-Commit: [`637e568126e6712612481796c1f8e634b2aa28e4`](https://github.com/NixOS/nixpkgs/commit/637e568126e6712612481796c1f8e634b2aa28e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/637e568126e6712612481796c1f8e634b2aa28e4..pull/499892/head))
-Merge: [`842a30b64b73ca2b6c2a514b827ff2c19f8c2fb6`](https://github.com/NixOS/nixpkgs/commit/842a30b64b73ca2b6c2a514b827ff2c19f8c2fb6)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23096685288
+Command: `nixpkgs-review pr 499644`
+Commit: `9ae0078fa935d71e99b228c56ce6d61bd23d5790`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 10 packages failed to build:
 
-- deadbranch
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+
+  :white_check_mark: 61 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- newelle
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python314Packages.llama-cloud
+- python314Packages.llama-cloud.dist
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Error logs: `x86_64-linux`
 
-- deadbranch
+python313Packages.llama-cloud-services
+<pre>  File &quot;/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/fh3jkla5jval91nrkaqa7rkkg921iwwr-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/__init__.py&quot;, line 2, in &lt;module&gt;
+    from llama_cloud_services.extract import LlamaExtract, ExtractionAgent
+  File &quot;/nix/store/fh3jkla5jval91nrkaqa7rkkg921iwwr-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/extract/__init__.py&quot;, line 1, in &lt;module&gt;
+    from llama_cloud_services.extract.extract import (
+    ...&lt;5 lines&gt;...
+    )
+  File &quot;/nix/store/fh3jkla5jval91nrkaqa7rkkg921iwwr-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/extract/extract.py&quot;, line 17, in &lt;module&gt;
+    from llama_cloud import (
+    ...&lt;10 lines&gt;...
+    )
+ImportError: cannot import name &#x27;ExtractAgent&#x27; from &#x27;llama_cloud&#x27; (/nix/store/9v2imyd08wk4cza5lwvzcclhzyidxhsw-python3.13-llama-cloud-1.6.0/lib/python3.13/site-packages/llama_cloud/__init__.py)</pre>
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- deadbranch
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- deadbranch
+python313Packages.llama-index-indices-managed-llama-cloud
+<pre>                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/4fzd0vgbwv6sdcid7856a1r3ig3akn2i-python3.13-llama-index-indices-managed-llama-cloud-0.10.0/lib/python3.13/site-packages/llama_index/indices/managed/llama_cloud/__init__.py&quot;, line 1, in &lt;module&gt;
+    from llama_index.indices.managed.llama_cloud.base import LlamaCloudIndex
+  File &quot;/nix/store/4fzd0vgbwv6sdcid7856a1r3ig3akn2i-python3.13-llama-index-indices-managed-llama-cloud-0.10.0/lib/python3.13/site-packages/llama_index/indices/managed/llama_cloud/base.py&quot;, line 17, in &lt;module&gt;
+    from llama_cloud import (
+    ...&lt;11 lines&gt;...
+    )
+ImportError: cannot import name &#x27;ManagedIngestionStatusResponse&#x27; from &#x27;llama_cloud&#x27; (/nix/store/9v2imyd08wk4cza5lwvzcclhzyidxhsw-python3.13-llama-cloud-1.6.0/lib/python3.13/site-packages/llama_cloud/__init__.py)</pre>
