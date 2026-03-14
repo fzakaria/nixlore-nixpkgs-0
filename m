@@ -1,34 +1,61 @@
-From: "Clara Rostock" <public@complexvector.space>
+From: "Clara Rostock" <clara@complexvector.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add claraphyll
-Date: Sat, 14 Mar 2026 20:21:26 +0000
-Message-ID: <499912.patch.74b0a38e0d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] age-plugin-fido2prf: init at 0.3.0
+Date: Sat, 14 Mar 2026 20:21:27 +0000
+Message-ID: <499912.patch.69b073d60f09@nixpkgs.nixlore.dev>
 In-Reply-To: <499912@nixpkgs.nixlore.dev>
 References: <499912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499912/commits/74b0a38e0d65531f8c49c5b616c6cc9fbf8584e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499912/commits/69b073d60f09e699e834eed1e3d96d77f62288a9
 X-GitHub-Login: claraphyll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../ag/age-plugin-fido2prf/package.nix        | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ag/age-plugin-fido2prf/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bb37e0498980..a72626164748 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5042,6 +5042,11 @@
-     githubId = 9336788;
-     name = "Claes Hallström";
-   };
-+  claraphyll = {
-+    github = "claraphyll";
-+    githubId = 22559310;
-+    name = "Clara Rostock";
+diff --git a/pkgs/by-name/ag/age-plugin-fido2prf/package.nix b/pkgs/by-name/ag/age-plugin-fido2prf/package.nix
+new file mode 100644
+index 000000000000..8802039bfb8f
+--- /dev/null
++++ b/pkgs/by-name/ag/age-plugin-fido2prf/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  libfido2,
++}:
++buildGoModule (finalAttrs: {
++  pname = "age-plugin-fido2prf";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "FiloSottile";
++    repo = "typage";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JGEn1xIzfLyoCWd/aRRG08Z/OoviEyZF+tGEfcj9DXw=";
 +  };
-   claymorwan = {
-     name = "claymorwan";
-     github = "claymorwan";
++
++  srcRoot = "${finalAttrs.src}/fido2prf/cmd/age-plugin-fido2prf";
++  vendorHash = "sha256-XrgZBvNyVUhKJ87vfd9aZh6aW+JifJWUu/ggNQZKwo0=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${finalAttrs.version}"
++  ];
++
++  buildInputs = [ libfido2 ];
++
++  meta = {
++    description = "Age plugin to encrypt files with FIDO2 tokens in a way compatible to typage";
++    homepage = "https://github.com/FiloSottile/typage/";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ claraphyll ];
++    mainProgram = "age-plugin-fido2prf";
++  };
++})
