@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 5.6.2 -> 5.7.1
-Date: Sat, 14 Mar 2026 17:58:28 +0000
-Message-ID: <499794.c4060989991@nixpkgs.nixlore.dev>
-In-Reply-To: <499794@nixpkgs.nixlore.dev>
-References: <499794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 146.0.7680.75 -> 146.0.7680.80
+Date: Sat, 14 Mar 2026 17:59:02 +0000
+Message-ID: <499874.c4060990957@nixpkgs.nixlore.dev>
+In-Reply-To: <499874@nixpkgs.nixlore.dev>
+References: <499874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499794#issuecomment-4060989991
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499874#issuecomment-4060990957
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,71 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 499794`
-Commit: [`c31875973c4cac6904c3eb7ee0579f6e36eca410`](https://github.com/NixOS/nixpkgs/commit/c31875973c4cac6904c3eb7ee0579f6e36eca410) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c31875973c4cac6904c3eb7ee0579f6e36eca410..pull/499794/head))
-Merge: [`79ed5db9e21c3232b833e01a81e4bc9978b0ac96`](https://github.com/NixOS/nixpkgs/commit/79ed5db9e21c3232b833e01a81e4bc9978b0ac96)
+Command: `nixpkgs-review pr 499874`
+Commit: [`42c1be13b2a5bdff34bedef7329cc84234597aed`](https://github.com/NixOS/nixpkgs/commit/42c1be13b2a5bdff34bedef7329cc84234597aed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42c1be13b2a5bdff34bedef7329cc84234597aed..pull/499874/head))
+Merge: [`40206e2f5965e93af18ebba95d0cf703f89320f8`](https://github.com/NixOS/nixpkgs/commit/40206e2f5965e93af18ebba95d0cf703f89320f8)
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23093143229
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23093202687
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-499874-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/yz88yyv6a7z1hr8y9xhm18bar4zk8jp3-google-chrome-146.0.7680.80 \
+  /nix/store/cz5mrkap1728fw6a35gykllmhs13mlav-netflix-via-google-chrome
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-499874-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/xh50d53nf01sbbzf2gxwpax77my2ny5f-google-chrome-146.0.7680.80 \
+  /nix/store/k76cbk8p02s58dpq31v2cq4hrq9r0g9f-netflix-via-google-chrome
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-499874-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/3b9086npr44fkb2szm84sy5323qgjjk1-google-chrome-146.0.7680.80 \
+  /nix/store/m1ds92jyald45wf5q9q41r731qghwfff-netflix-via-google-chrome
+```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- grafana-image-renderer
+- google-chrome
+- netflix
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- grafana-image-renderer
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- grafana-image-renderer
+- google-chrome
+- netflix
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- grafana-image-renderer
+- google-chrome
+- netflix
