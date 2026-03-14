@@ -1,15 +1,24 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3Packages.llama-cloud: 0.1.45 -> 1.6.0; upgrade dependents; drop deprecated packages
-Date: Sat, 14 Mar 2026 00:27:40 +0000
-Message-ID: <499644.c4058915297@nixpkgs.nixlore.dev>
-In-Reply-To: <499644@nixpkgs.nixlore.dev>
-References: <499644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.pypdf: 6.7.0 -> 6.8.0
+Date: Sat, 14 Mar 2026 00:30:39 +0000
+Message-ID: <499716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644#issuecomment-4058915297
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499716
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I've got the tests to run; a lot of them are skipped because there's no test api but hopefully it's better than nothing. First time doing python here, so if there's anything else I missed please let me know.
+Bot-based backport to `release-25.11`, triggered by a label in #493053.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499716
+base-commit: 0cffeec4248e1215e9b9ebdf95b1562c36878215
