@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha: 2.0.4 -> 2.0.5
-Date: Sat, 14 Mar 2026 12:00:14 +0000
-Message-ID: <499809.patch.45aeaa24bae4@nixpkgs.nixlore.dev>
-In-Reply-To: <499809@nixpkgs.nixlore.dev>
-References: <499809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymc: 5.28.1 -> 5.28.2
+Date: Sat, 14 Mar 2026 12:04:39 +0000
+Message-ID: <499800.c4060439901@nixpkgs.nixlore.dev>
+In-Reply-To: <499800@nixpkgs.nixlore.dev>
+References: <499800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499809/commits/45aeaa24bae468c1481274e6e2d2ff84b96e28b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499800#issuecomment-4060439901
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
-index 59513fe1f31c..e88c1160a096 100644
---- a/pkgs/by-name/ne/nezha/package.nix
-+++ b/pkgs/by-name/ne/nezha/package.nix
-@@ -48,13 +48,13 @@ let
- in
- buildGo126Module (finalAttrs: {
-   pname = "nezha";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "nezha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JzdjIAeWswW/6ZnwfRZAexzl/ehvzKmyiNyzCHBDqgA=";
-+    hash = "sha256-g5mXt0NfRFezLmQ27FAE+wU+a+sSHlCzx2oh/z1Xz+I=";
-   };
- 
-   proxyVendor = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499800`
+Commit: `a987764598744b4c20706e748a86e52096c3a1e1`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.bambi
+- python313Packages.bambi.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
+- python313Packages.pymc
+- python313Packages.pymc.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.bambi
+- python313Packages.bambi.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
+- python313Packages.pymc
+- python313Packages.pymc.dist
