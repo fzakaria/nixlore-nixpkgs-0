@@ -1,8 +1,8 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xperifirm: init at 5.8.1
-Date: Sat, 14 Mar 2026 08:28:23 +0000
-Message-ID: <499538.closed.1773476903@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 08:28:26 +0000
+Message-ID: <499538.reopened.1773476906@nixpkgs.nixlore.dev>
 In-Reply-To: <499538@nixpkgs.nixlore.dev>
 References: <499538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
