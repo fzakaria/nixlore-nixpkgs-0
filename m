@@ -1,22 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qtmultimedia: patch for pipewire and other
-Date: Sat, 14 Mar 2026 14:02:18 +0000
-Message-ID: <490318.rc2935324928@nixpkgs.nixlore.dev>
-In-Reply-To: <490318.rc2915848887@nixpkgs.nixlore.dev>
-References: <490318@nixpkgs.nixlore.dev> <490318.rc2915848887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-api-python-client: 2.188.0 -> 2.192.0
+Date: Sat, 14 Mar 2026 20:51:17 +0000
+Message-ID: <490487.merged.1773521477@nixpkgs.nixlore.dev>
+In-Reply-To: <490487@nixpkgs.nixlore.dev>
+References: <490487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490318#discussion_r2935324928
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490487
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-> @@ -44,8 +49,10 @@ qtModule {
->      wayland
->      libxrandr
->      libva
-> +    libsysprof-capture
-
-Once again, getting rid of every possible build warning is explicitly not a goal.
+Merged into master as 95ace28d31ffea067f1f8d96d1dbca68ac482487.
