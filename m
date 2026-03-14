@@ -1,46 +1,49 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fossil: 2.27 -> 2.28
-Date: Sat, 14 Mar 2026 15:03:20 +0000
-Message-ID: <499844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fossil: 2.27 -> 2.28
+Date: Sat, 14 Mar 2026 15:03:21 +0000
+Message-ID: <499844.patch.acf834a27429@nixpkgs.nixlore.dev>
+In-Reply-To: <499844@nixpkgs.nixlore.dev>
+References: <499844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499844/commits/acf834a2742953bf5b2924806b3fd7455bbeee2a
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Remove preCheck (not needed anymore)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499844
-base-commit: 8b0ac6176210139279dec4d8b435c0ba80a02c90
+ pkgs/applications/version-management/fossil/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+index de40bb9a3e5a..d39d347770e0 100644
+--- a/pkgs/applications/version-management/fossil/default.nix
++++ b/pkgs/applications/version-management/fossil/default.nix
+@@ -19,11 +19,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fossil";
+-  version = "2.27";
++  version = "2.28";
+ 
+   src = fetchurl {
+     url = "https://www.fossil-scm.org/home/tarball/version-${finalAttrs.version}/fossil-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-XzP5IKhlYi+ZBpWrKO7xc2Nb4i0ylYctd2aUG8S31DQ=";
++    hash = "sha256-y5joXR+QZAyYniRSHpD+vJjtjuPyZj2Lg6RFsVvMg9M=";
+   };
+ 
+   # required for build time tool `./tools/translate.c`
+@@ -55,11 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
+     export USER=nonexistent-but-specified-user
+   '';
+ 
+-  # see https://fossil-scm.org/home/vinfo/4619d2efab946460?diff=1
+-  preCheck = ''
+-    mv test/settings.test test/settings.test.off
+-  '';
+-
+   installPhase = ''
+     mkdir -p $out/bin
+     INSTALLDIR=$out/bin make install
