@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] email-oauth2-proxy: init at 2025-10-04
-Date: Sat, 14 Mar 2026 08:29:02 +0000
-Message-ID: <499765.reopened.1773476942@nixpkgs.nixlore.dev>
-In-Reply-To: <499765@nixpkgs.nixlore.dev>
-References: <499765@nixpkgs.nixlore.dev>
+Subject: Re: CI: Check `PR / Eval / compare (pull_request_target)` fails if the PR adds new packages
+Date: Sat, 14 Mar 2026 08:32:38 +0000
+Message-ID: <499751.c4060030669@nixpkgs.nixlore.dev>
+In-Reply-To: <499751@nixpkgs.nixlore.dev>
+References: <499751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499751#issuecomment-4060030669
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed and reopened all PRs with that problem :)
