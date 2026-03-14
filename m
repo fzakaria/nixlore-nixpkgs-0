@@ -1,28 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GSoC 2026 Call for Mentors
-Date: Sat, 14 Mar 2026 20:02:07 +0000
-Message-ID: <499904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 146.0.7680.75 -> 146.0.7680.80
+Date: Sat, 14 Mar 2026 20:02:15 +0000
+Message-ID: <499874.merged.1773518535@nixpkgs.nixlore.dev>
+In-Reply-To: <499874@nixpkgs.nixlore.dev>
+References: <499874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499904
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499874
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dear @NixOS/nixpkgs-committers,
-
-As previously [announced](https://discourse.nixos.org/t/call-for-mentors-and-participants-gsoc-2026/75644) on Discourse, we are part of Google Summer of Code this year.
-
-If you are interested in mentoring, you still have an opportunity to add yourself to the (informal) ideas list, and get in touch with participants in our [gsoc matrix room](https://matrix.to/#/#gsoc:nixos.org).
-
-Participants' proposal submissions to Google are the source of truth here, so it is also still possible to add or improve ideas. Proposal submissions start on monday and close at the end of the month.
-
-If you have any questions, please ask them in aforementioned thread or room, or directly to me on discourse or `@roberthensing:matrix.org`. (We'll lock this issue to respect your notification feed and attention)
-
-Thank you!
-
-- @roberth (GSoC admin)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/499904
+Merged into master as 122a18f6530b5579378b1c349496306abfd9eca1.
