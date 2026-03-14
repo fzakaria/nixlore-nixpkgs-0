@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-concourse-adaptor: init at v0.6.6
-Date: Fri, 13 Mar 2026 20:46:54 +0000
-Message-ID: <491461.closed.1773434814@nixpkgs.nixlore.dev>
-In-Reply-To: <491461@nixpkgs.nixlore.dev>
-References: <491461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcad: init at 0.5.0
+Date: Sat, 14 Mar 2026 17:23:25 +0000
+Message-ID: <491431.rc2935554278@nixpkgs.nixlore.dev>
+In-Reply-To: <491431.patch.2916a825307a@nixpkgs.nixlore.dev>
+References: <491431@nixpkgs.nixlore.dev> <491431.patch.2916a825307a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491461
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491431#discussion_r2935554278
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/mi/microcad/package.nix b/pkgs/by-name/mi/microcad/package.nix
+> @@ -0,0 +1,223 @@
+> [...]
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "microcad";
+> +  version = "0.3.0";
+> +
+> +  src = fetchgit {
+
+Please use `fetchFromCodeberg`.
