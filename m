@@ -1,27 +1,29 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: fix pipewire audio issue
-Date: Sat, 14 Mar 2026 09:35:17 +0000
-Message-ID: <499506.rc2935036724@nixpkgs.nixlore.dev>
-In-Reply-To: <499506.rc2934581181@nixpkgs.nixlore.dev>
-References: <499506@nixpkgs.nixlore.dev> <499506.rc2934581181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.5 -> 0.15.6
+Date: Sat, 14 Mar 2026 10:07:54 +0000
+Message-ID: <499515.c4060207223@nixpkgs.nixlore.dev>
+In-Reply-To: <499515@nixpkgs.nixlore.dev>
+References: <499515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499506#discussion_r2935036724
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499515#issuecomment-4060207223
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-> @@ -102,11 +103,15 @@ let
-> [...]
->  
->      # Required to launch the application and proceed past the zygote_linux fork() process
->      # Fixes `Zygote could not fork`
-> -    runtimeDependencies = [ systemd ];
-> +    runtimeDependencies = [
-> +      systemd
-> +      libpulseaudio
-> +    ];
+## `nixpkgs-review` result
 
-Thank you. I moved the comment 👍
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499515 --package ruff --package python3Packages.ruff`
+Commit: `a2f32ae25cee6d62bbd794c4cb44db3067605339`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python3Packages.ruff
+- python3Packages.ruff.dist (python3Packages.ruff.dist.dist)
+- ruff
