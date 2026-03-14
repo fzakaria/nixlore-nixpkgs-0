@@ -1,38 +1,49 @@
-From: "niklasthorild" <niklasthorild@users.noreply.github.com>
+From: "scraptux" <scraptux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qidi-studio: 2.04.01.11 > 2.05.01.52
-Date: Sat, 14 Mar 2026 11:50:46 +0000
-Message-ID: <499804.c4060385959@nixpkgs.nixlore.dev>
-In-Reply-To: <499804@nixpkgs.nixlore.dev>
-References: <499804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] grpc 1.78.0 -> 1.78.1
+Date: Sat, 14 Mar 2026 11:51:24 +0000
+Message-ID: <499806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499804#issuecomment-4060385959
-X-GitHub-Login: niklasthorild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499806
+X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates grpc and its corresponding python packages.
+Changelog: https://github.com/grpc/grpc/releases/tag/v1.78.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 499804`
-Commit: [`55633938af6286f39a275b2d3015ab7c5d8c7a1b`](https://github.com/NixOS/nixpkgs/commit/55633938af6286f39a275b2d3015ab7c5d8c7a1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55633938af6286f39a275b2d3015ab7c5d8c7a1b..pull/499804/head))
-Merge: [`1ae1a4551ddb47cc82e7eea091f68080fb3af81a`](https://github.com/NixOS/nixpkgs/commit/1ae1a4551ddb47cc82e7eea091f68080fb3af81a)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/niklasthorild/nixpkgs-review-gha/actions/runs/23087282595
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qidi-studio
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/499806
+base-commit: d27c74c62deb38765a03c91852a96a0df490fb8c
