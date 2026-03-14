@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.telethon, mautrix-telethon: fix build
-Date: Sat, 14 Mar 2026 17:21:35 +0000
-Message-ID: <499456.rc2935552004@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 17:28:50 +0000
+Message-ID: <499456.rc2935560350@nixpkgs.nixlore.dev>
 In-Reply-To: <499456.rc2935429067@nixpkgs.nixlore.dev>
 References: <499456@nixpkgs.nixlore.dev> <499456.rc2935429067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456#discussion_r2935552004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456#discussion_r2935560350
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        changelog = "https://github.com/tulir/Telethon/releases/tag/${finalAttrs.src.tag}";
 > +      };
 
-It should merge into the other `meta` attrs. You may be right about the switch to github fixing it. I'll take a look.
+Yes, fetching from git was enough to resolve this.
