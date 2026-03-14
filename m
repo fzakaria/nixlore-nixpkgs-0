@@ -1,15 +1,29 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixoscope: 0-unstable-2026-03-05 -> 0-unstable-2026-03-09
-Date: Sat, 14 Mar 2026 12:38:23 +0000
-Message-ID: <498483.closed.1773491903@nixpkgs.nixlore.dev>
-In-Reply-To: <498483@nixpkgs.nixlore.dev>
-References: <498483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.radicle: Update documentation
+Date: Sat, 14 Mar 2026 14:47:56 +0000
+Message-ID: <498543.rc2935368807@nixpkgs.nixlore.dev>
+In-Reply-To: <498543.patch.791d92c20f93@nixpkgs.nixlore.dev>
+References: <498543@nixpkgs.nixlore.dev> <498543.patch.791d92c20f93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498483
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498543#discussion_r2935368807
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+> @@ -199,9 +214,19 @@ in
+> [...]
+> +          Settings with the same structure used in radicle's `config.json`.
+> +
+> +          Fro the overall configuration options, see <https://docs.rs/radicle/${crate-version}/radicle/profile/config/struct.Config.html>.
+> +          For the "node" section, see <https://docs.rs/radicle/${crate-version}/radicle/node/config/struct.Config.html>.
+> +          For the "web" section, see <https://docs.rs/radicle/${crate-version}/radicle/web/struct.Config.html>.
+> +          For the "cli" section, see <https://docs.rs/radicle/${crate-version}/radicle/cli/struct.Config.html>.
+> +
+> +          Please note that setting names are *snake_case* in the rust documentaiton above, while the `config.json` requires *camelCase*.
+
+```suggestion
+          Please note that setting names are *snake_case* in the rust documentation above, while the `config.json` requires *camelCase*.
+```
