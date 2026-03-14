@@ -1,13 +1,13 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] steam,steam-unwrapped: add Darwin bootstrap package
-Date: Sat, 14 Mar 2026 20:44:34 +0000
-Message-ID: <499915.rc2935804787@nixpkgs.nixlore.dev>
-In-Reply-To: <499915.patch.778ea4af9227@nixpkgs.nixlore.dev>
-References: <499915@nixpkgs.nixlore.dev> <499915.patch.778ea4af9227@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 20:50:15 +0000
+Message-ID: <499915.rc2935811147@nixpkgs.nixlore.dev>
+In-Reply-To: <499915.rc2935804787@nixpkgs.nixlore.dev>
+References: <499915@nixpkgs.nixlore.dev> <499915.rc2935804787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499915#discussion_r2935804787
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499915#discussion_r2935811147
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${file}/bin/file "$out/Applications/Steam.app/Contents/MacOS/steam_osx" | grep -F "arm64"
 > +
 
-The install check hard-requires `file ... | grep -F "arm64"`, but `meta.platforms` includes both `aarch64-darwin` and `x86_64-darwin`. This makes the check (and potentially the build) reject a valid x86_64-only upstream binary, and is also fragile if `file` output format changes. Consider checking for either architecture (or conditioning the expectation on `stdenv.hostPlatform`), or dropping the architecture assertion if the goal is just to ensure it is a Mach-O executable.
+Changed the Darwin install check to assert that `file` reports a Mach-O binary and that the current host architecture is present, instead of hard-coding `arm64`. The package still builds on `aarch64-darwin`, and the realized app bundle remains codesign-valid after the change.
