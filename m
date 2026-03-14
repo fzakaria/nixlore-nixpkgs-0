@@ -1,51 +1,66 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] schemesh: init at 0.9.3
-Date: Sat, 14 Mar 2026 09:11:57 +0000
-Message-ID: <499783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] schemesh: init at 0.9.3
+Date: Sat, 14 Mar 2026 09:11:58 +0000
+Message-ID: <499783.patch.bc36ae69a4d3@nixpkgs.nixlore.dev>
+In-Reply-To: <499783@nixpkgs.nixlore.dev>
+References: <499783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499783/commits/bc36ae69a4d347328231955d7485885fff2e68e0
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Schemesh](https://github.com/cosmos72/schemesh) is an interactive shell scriptable in Lisp.
-
-cc @NixOS/lisp
-
-[![Packaging status](https://repology.org/badge/tiny-repos/schemesh.svg)](https://repology.org/project/schemesh/versions)
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499783
-base-commit: 7cdabd17939caafd8c3efe4637ccda12f9a57710
+ pkgs/by-name/sc/schemesh/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/sc/schemesh/package.nix
+
+diff --git a/pkgs/by-name/sc/schemesh/package.nix b/pkgs/by-name/sc/schemesh/package.nix
+new file mode 100644
+index 000000000000..783033bea528
+--- /dev/null
++++ b/pkgs/by-name/sc/schemesh/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  chez,
++  libuuid,
++  lz4,
++  ncurses,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "schemesh";
++  version = "0.9.3";
++
++  src = fetchFromGitHub {
++    owner = "cosmos72";
++    repo = "schemesh";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-OhQpXFg3eroVpw4zkENM4zwqHqGNolstlq9oLhQ2cbY=";
++  };
++
++  buildInputs = [
++    chez
++    libuuid
++    lz4
++    ncurses
++    zlib
++  ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  meta = {
++    description = "A Unix shell and Lisp REPL, fused together";
++    homepage = "https://github.com/cosmos72/schemesh";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.sikmir ];
++    platforms = lib.platforms.linux;
++    mainProgram = "schemesh";
++  };
++})
