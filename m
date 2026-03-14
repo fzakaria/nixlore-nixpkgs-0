@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages.image: 2.18.2 -> 2.20.0
-Date: Sat, 14 Mar 2026 23:29:56 +0000
-Message-ID: <499947.patch.6a733c56a593@nixpkgs.nixlore.dev>
-In-Reply-To: <499947@nixpkgs.nixlore.dev>
-References: <499947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 2.4.0 -> 2.4.1
+Date: Sat, 14 Mar 2026 23:29:59 +0000
+Message-ID: <499939.c4061674701@nixpkgs.nixlore.dev>
+In-Reply-To: <499939@nixpkgs.nixlore.dev>
+References: <499939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499947/commits/6a733c56a59313301bd46e725b050c0c9a252562
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499939#issuecomment-4061674701
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/octave-modules/image/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/octave-modules/image/default.nix b/pkgs/development/octave-modules/image/default.nix
-index 37e42d34adfb..d0b8d433fec4 100644
---- a/pkgs/development/octave-modules/image/default.nix
-+++ b/pkgs/development/octave-modules/image/default.nix
-@@ -6,11 +6,11 @@
- 
- buildOctavePackage rec {
-   pname = "image";
--  version = "2.18.2";
-+  version = "2.20.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-pYY8E5LZd+pPNwzFVH4EsXY8K3fXs6Hyz2zYweXkmRk=";
-+    sha256 = "sha256-X42X7X99GM6FSoF0u/gZ6eOnA7zRyyyosa0Vue8ylSI=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499939`
+Commit: `e6978df29a941448e0e448a6deed7c213326ed65`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- home-assistant-custom-components.homematicip_local
+- python313Packages.aiohomematic-test-support
+- python313Packages.aiohomematic-test-support.dist
+- python314Packages.aiohomematic
+- python314Packages.aiohomematic-config
+- python314Packages.aiohomematic-config.dist
+- python314Packages.aiohomematic-test-support
+- python314Packages.aiohomematic-test-support.dist
+- python314Packages.aiohomematic.dist
