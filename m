@@ -1,8 +1,8 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
-Date: Sat, 14 Mar 2026 08:26:57 +0000
-Message-ID: <477199.closed.1773476817@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 08:27:03 +0000
+Message-ID: <477199.reopened.1773476823@nixpkgs.nixlore.dev>
 In-Reply-To: <477199@nixpkgs.nixlore.dev>
 References: <477199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
