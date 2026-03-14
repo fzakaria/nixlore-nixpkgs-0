@@ -1,131 +1,167 @@
-From: "stackcoder" <stackcoder@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calibre: fails to load fonts
-Date: Sat, 14 Mar 2026 15:35:18 +0000
-Message-ID: <499854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3Packages.llama-cloud: 0.1.45 -> 1.6.0; upgrade dependents; drop deprecated packages
+Date: Sat, 14 Mar 2026 15:35:34 +0000
+Message-ID: <499644.c4060728674@nixpkgs.nixlore.dev>
+In-Reply-To: <499644@nixpkgs.nixlore.dev>
+References: <499644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499854
-X-GitHub-Login: stackcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644#issuecomment-4060728674
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Actually, looks like this would break a few things.
 
-- Stable (25.11)
+## `nixpkgs-review` result for [#499644](https://github.com/NixOS/nixpkgs/pull/499644)
 
-### Describe the bug
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Calibre fails to find fonts via fontconfig. Possibly due broken [find_library](https://github.com/kovidgoyal/calibre/blob/5092b85ae77a61622c6200884bd90564a9e11ec0/src/calibre/utils/fonts/scanner.py#L40), see: https://github.com/NixOS/nixpkgs/issues/7307
+Command: `nixpkgs-review pr 499644`
+Commit: [`b912c96ea56b85807dc1f05a5cec44cf9302aa2d`](https://github.com/NixOS/nixpkgs/commit/b912c96ea56b85807dc1f05a5cec44cf9302aa2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b912c96ea56b85807dc1f05a5cec44cf9302aa2d..pull/499644/head))
+Merge: [`71dc62c7acd24bf07847e4f2056606c9330e887f`](https://github.com/NixOS/nixpkgs/commit/71dc62c7acd24bf07847e4f2056606c9330e887f)
 
-Calibre's font scanner caches just very few detected fonts: `~/.config/calibre/fonts/scanner_cache.json`
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/23089852950
 
-### Steps to reproduce
-```bash
-echo '<html><body>Hello, World!</body></html>' > test.html
-# works
-ebook-convert test.html test.epub --embed-font-family "Liberation Serif"
-# broken
-ebook-convert test.html test.epub --embed-font-family "DejaVu Serif"
-```
-### Expected behaviour
+---
+### `x86_64-linux`
 
-Calibre can use all installed fonts
+  :x: 10 packages failed to build:
 
-### Screenshots
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
 
-_No response_
+  :white_check_mark: 4 packages built:
 
-### Relevant log output
-```console
-Conversion options changed from defaults:
-  embed_font_family: 'DejaVu Serif'
-1% Converting input to HTML...
-InputFormatPlugin: HTML Input running
-on /home/user/Downloads/test.html
-Language not specified
-Creator not specified
-Building file list...
-Normalizing filename cases
-Rewriting HTML links
-Forcing test.html into XHTML namespace
-File test.html missing <head/> element
-34% Running transforms on e-book...
-Merging user specified metadata...
-Detecting structure...
-Auto generated TOC with 0 entries.
-Flattening CSS and remapping font sizes...
-Traceback (most recent call last):
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/lib/calibre/calibre/utils/fonts/scanner.py", line 225, in fonts_for_family
-    return self.font_family_map[icu_lower(family)]
-           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-KeyError: 'dejavu serif'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/lib/calibre/calibre/ebooks/oeb/transforms/flatcss.py", line 230, in get_embed_font_info
-    faces = font_scanner.fonts_for_family(family)
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/lib/calibre/calibre/utils/fonts/scanner.py", line 227, in fonts_for_family
-    raise NoFonts(f'No fonts found for the family: {family!r}')
-calibre.utils.fonts.scanner.NoFonts: No fonts found for the family: 'DejaVu Serif'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/bin/.ebook-convert-wrapped", line 21, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/lib/calibre/calibre/ebooks/conversion/cli.py", line 428, in main
-    plumber.run()
-    ~~~~~~~~~~~^^
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/lib/calibre/calibre/ebooks/conversion/plumber.py", line 1226, in run
-    flattener(self.oeb, self.opts)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/lib/calibre/calibre/ebooks/oeb/transforms/flatcss.py", line 196, in __call__
-    self.body_font_family, self.embed_font_rules = self.get_embed_font_info(
-                                                   ~~~~~~~~~~~~~~~~~~~~~~~~^
-            self.opts.embed_font_family)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/2i2vc2xxc0crb7mi7adahqdy9dh06803-calibre-8.14.0/lib/calibre/calibre/ebooks/oeb/transforms/flatcss.py", line 234, in get_embed_font_info
-    raise ValueError(msg)
-ValueError: No embeddable fonts found for family: 'DejaVu Serif'
-```
-### Additional context
-
-Workaround: Place or link a font file to [default_font_dirs](https://github.com/kovidgoyal/calibre/blob/5092b85ae77a61622c6200884bd90564a9e11ec0/src/calibre/utils/fonts/scanner.py#L26) like `/usr/share/fonts`.
-
-### System metadata
-
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.74, NixOS, 25.11 (Xantusia), 25.11.6561.1267bb4920d0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos-25.11, nixos-hardware"`
- - nixpkgs: `/nix/store/k7lxv12srafdbj7qwr89yhfwg0c7c1yq-nixos-25.11/nixos`
-
-### Notify maintainers
-
-@pSub
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python314Packages.llama-cloud
+- python314Packages.llama-cloud.dist
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
-### I assert that this issue is relevant for Nixpkgs
+python313Packages.llama-cloud-services
+<pre>  File &quot;/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/id44jlfkzijy766g2a8v1xv9mfa53jsc-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/__init__.py&quot;, line 2, in &lt;module&gt;
+    from llama_cloud_services.extract import LlamaExtract, ExtractionAgent
+  File &quot;/nix/store/id44jlfkzijy766g2a8v1xv9mfa53jsc-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/extract/__init__.py&quot;, line 1, in &lt;module&gt;
+    from llama_cloud_services.extract.extract import (
+    ...&lt;5 lines&gt;...
+    )
+  File &quot;/nix/store/id44jlfkzijy766g2a8v1xv9mfa53jsc-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/extract/extract.py&quot;, line 17, in &lt;module&gt;
+    from llama_cloud import (
+    ...&lt;10 lines&gt;...
+    )
+ImportError: cannot import name &#x27;ExtractAgent&#x27; from &#x27;llama_cloud&#x27; (/nix/store/sd1qqkp47g7vg991qjrdbdffvijkhb9c-python3.13-llama-cloud-1.6.0/lib/python3.13/site-packages/llama_cloud/__init__.py)</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+python313Packages.llama-index-indices-managed-llama-cloud
+<pre>                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/favn1nw3vgnffz9pmhfsh5cz4m2pvcvr-python3.13-llama-index-indices-managed-llama-cloud-0.9.4/lib/python3.13/site-packages/llama_index/indices/managed/llama_cloud/__init__.py&quot;, line 1, in &lt;module&gt;
+    from llama_index.indices.managed.llama_cloud.base import LlamaCloudIndex
+  File &quot;/nix/store/favn1nw3vgnffz9pmhfsh5cz4m2pvcvr-python3.13-llama-index-indices-managed-llama-cloud-0.9.4/lib/python3.13/site-packages/llama_index/indices/managed/llama_cloud/base.py&quot;, line 17, in &lt;module&gt;
+    from llama_cloud import (
+    ...&lt;11 lines&gt;...
+    )
+ImportError: cannot import name &#x27;ManagedIngestionStatusResponse&#x27; from &#x27;llama_cloud&#x27; (/nix/store/sd1qqkp47g7vg991qjrdbdffvijkhb9c-python3.13-llama-cloud-1.6.0/lib/python3.13/site-packages/llama_cloud/__init__.py)</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/499854
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 10 packages failed to build:
+
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python314Packages.llama-cloud
+- python314Packages.llama-cloud.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python313Packages.llama-cloud-services
+<pre>  File &quot;/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/2d7638g6isydkkjim9bpmcbjsz4x7bd4-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/__init__.py&quot;, line 2, in &lt;module&gt;
+    from llama_cloud_services.extract import LlamaExtract, ExtractionAgent
+  File &quot;/nix/store/2d7638g6isydkkjim9bpmcbjsz4x7bd4-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/extract/__init__.py&quot;, line 1, in &lt;module&gt;
+    from llama_cloud_services.extract.extract import (
+    ...&lt;5 lines&gt;...
+    )
+  File &quot;/nix/store/2d7638g6isydkkjim9bpmcbjsz4x7bd4-python3.13-llama-cloud-services-0.6.94/lib/python3.13/site-packages/llama_cloud_services/extract/extract.py&quot;, line 17, in &lt;module&gt;
+    from llama_cloud import (
+    ...&lt;10 lines&gt;...
+    )
+ImportError: cannot import name &#x27;ExtractAgent&#x27; from &#x27;llama_cloud&#x27; (/nix/store/kgrw32nqd2nzh6zx7difwf32jb0fjqd6-python3.13-llama-cloud-1.6.0/lib/python3.13/site-packages/llama_cloud/__init__.py)</pre>
+
+python313Packages.llama-index-indices-managed-llama-cloud
+<pre>                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/87d5k26lcaazkvkkknszmjipz13lpp8w-python3.13-llama-index-indices-managed-llama-cloud-0.9.4/lib/python3.13/site-packages/llama_index/indices/managed/llama_cloud/__init__.py&quot;, line 1, in &lt;module&gt;
+    from llama_index.indices.managed.llama_cloud.base import LlamaCloudIndex
+  File &quot;/nix/store/87d5k26lcaazkvkkknszmjipz13lpp8w-python3.13-llama-index-indices-managed-llama-cloud-0.9.4/lib/python3.13/site-packages/llama_index/indices/managed/llama_cloud/base.py&quot;, line 17, in &lt;module&gt;
+    from llama_cloud import (
+    ...&lt;11 lines&gt;...
+    )
+ImportError: cannot import name &#x27;ManagedIngestionStatusResponse&#x27; from &#x27;llama_cloud&#x27; (/nix/store/kgrw32nqd2nzh6zx7difwf32jb0fjqd6-python3.13-llama-cloud-1.6.0/lib/python3.13/site-packages/llama_cloud/__init__.py)</pre>
