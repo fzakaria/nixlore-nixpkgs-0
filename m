@@ -1,116 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-utils: 2.8.6 -> 2.8.7
-Date: Sat, 14 Mar 2026 23:33:55 +0000
-Message-ID: <499667.c4061682818@nixpkgs.nixlore.dev>
-In-Reply-To: <499667@nixpkgs.nixlore.dev>
-References: <499667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusformat: 2.0.0 -> 2.0.2
+Date: Sat, 14 Mar 2026 23:38:46 +0000
+Message-ID: <499928.c4061692246@nixpkgs.nixlore.dev>
+In-Reply-To: <499928@nixpkgs.nixlore.dev>
+References: <499928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499667#issuecomment-4061682818
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499928#issuecomment-4061692246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@oberth-effect wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: oberth-effect is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 499667`
-Commit: `1cda1e990b582e2f3de905509be5bfe0d07a847f`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- python314Packages.sss
-
-  :white_check_mark: 86 packages built:
-
-- appvm
-- autofs5
-- booster
-- calamares
-- calamares-nixos
-- calamares-nixos.debug
-- calamares.debug
-- collectd
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- easysnap
-- facter
-- fdroidserver
-- fdroidserver.dist
-- field-monitor
-- freeipa
-- gnome-boxes
-- kdePackages.kpmcore
-- kdePackages.kpmcore.debug
-- kdePackages.kpmcore.dev
-- kdePackages.kpmcore.devtools
-- kdePackages.partitionmanager
-- kdePackages.partitionmanager.debug
-- kdePackages.partitionmanager.dev
-- kdePackages.partitionmanager.devtools
-- libguestfs (python313Packages.guestfs)
-- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
-- librenms
-- libvirt
-- libvirt-dbus
-- libvirt-dbus.man
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- libvmi
-- libvmi.dev
-- libvmi.lib
-- lockbook
-- mgmt
-- minikube
-- nagiosPlugins.check_zfs
-- nfs-ganesha
-- nfs-ganesha.man
-- nfs-ganesha.tools
-- nfs-utils
-- nfs-utils.dev
-- nfs-utils.lib
-- nfs-utils.man
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- perlPackages.SysVirt.devdoc (perl5Packages.SysVirt.devdoc)
-- podman-bootc
-- prometheus-libvirt-exporter
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
-- python313Packages.sss
-- python314Packages.guestfs
-- python314Packages.guestfs.guestfsd
-- python314Packages.libvirt
-- python314Packages.libvirt.dist
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_3_3.ruby-libvirt
-- rubyPackages_4_0.ruby-libvirt
-- sanoid
-- sssd
-- sssd.debug
-- sssd.dev
-- sssd.man
-- tzpfms
-- vagrant
-- virt-manager
-- virt-top
-- virt-v2v
-- virt-viewer
-- virtnbdbackup
-- virtnbdbackup.dist
-- zfs (zfs_2_4, zfs_unstable)
-- zfs.dev (zfs_2_4.dev, zfs_unstable.dev)
-- zfs.man (zfs_2_4.man, zfs_unstable.man)
-- zfs_2_3
-- zfs_2_3.dev
-- zfs_2_3.man
-- zfstools
-- zpool-auto-expand-partitions
-- zxfer
+:x: Pull Request could not be merged (#305350)
