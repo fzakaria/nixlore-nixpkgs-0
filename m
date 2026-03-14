@@ -1,30 +1,15 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "imApeki" <imApeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bambu-studio: add miniharinn
-Date: Sat, 14 Mar 2026 09:38:28 +0000
-Message-ID: <499788.patch.f8a4bedbc7ca@nixpkgs.nixlore.dev>
-In-Reply-To: <499788@nixpkgs.nixlore.dev>
-References: <499788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snake: init at 0.1.0
+Date: Sat, 14 Mar 2026 09:48:26 +0000
+Message-ID: <499637.c4060182469@nixpkgs.nixlore.dev>
+In-Reply-To: <499637@nixpkgs.nixlore.dev>
+References: <499637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499788/commits/f8a4bedbc7ca662b4a0b6157c95c041adf7bb406
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499637#issuecomment-4060182469
+X-GitHub-Login: imApeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bambu-studio/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ba/bambu-studio/package.nix b/pkgs/by-name/ba/bambu-studio/package.nix
-index a4ef61e672d8..8ddc0ba3081f 100644
---- a/pkgs/by-name/ba/bambu-studio/package.nix
-+++ b/pkgs/by-name/ba/bambu-studio/package.nix
-@@ -196,6 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       zhaofengli
-       dsluijk
-+      miniharinn
-     ];
-     mainProgram = "bambu-studio";
-     platforms = lib.platforms.linux;
+Sorry about that! I didn't really know what nixpkgs was or its acceptance criteria - a friend asked me to publish my project here, and I assumed it was open for any kind of software. I understand now that this doesn't belong here.
