@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ome-zarr-models: 1.5 -> 1.6
-Date: Sat, 14 Mar 2026 12:46:06 +0000
-Message-ID: <499481.merged.1773492366@nixpkgs.nixlore.dev>
-In-Reply-To: <499481@nixpkgs.nixlore.dev>
-References: <499481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] turbo-unwrapped: 2.8.12 -> 2.8.15
+Date: Sat, 14 Mar 2026 13:01:48 +0000
+Message-ID: <499062.c4060517708@nixpkgs.nixlore.dev>
+In-Reply-To: <499062@nixpkgs.nixlore.dev>
+References: <499062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499481
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499062#issuecomment-4060517708
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e35c1cc3a228050024601155cdcd7f7ef0abdb0b.
+@NixOS/nixpkgs-merge-bot merge
