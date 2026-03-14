@@ -1,17 +1,15 @@
-From: "Lownin" <Lownin@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.kernels.linux_zen
-Date: Sat, 14 Mar 2026 04:49:24 +0000
-Message-ID: <498620.c4059532323@nixpkgs.nixlore.dev>
-In-Reply-To: <498620@nixpkgs.nixlore.dev>
-References: <498620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
+Date: Sat, 14 Mar 2026 08:11:08 +0000
+Message-ID: <498612.c4059988122@nixpkgs.nixlore.dev>
+In-Reply-To: <498612@nixpkgs.nixlore.dev>
+References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498620#issuecomment-4059532323
-X-GitHub-Login: Lownin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#issuecomment-4059988122
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Presumably different versions of the zen kernels? We should really drop those tbh.
-
-Drop the Zen kernels? The Zen kernel solved an audio popping issue I was having with my Focusrite audio interface.
+I'm going to close and reopen to (try to) retrigger GitHub to make a new test merge commit so that the CI fix in #499760 gets picked up
