@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "3541" <3541@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lichess-bot: 2026.3.6.3 -> 2026.3.7.1
-Date: Sat, 14 Mar 2026 06:24:32 +0000
-Message-ID: <499762.patch.c79864794aed@nixpkgs.nixlore.dev>
-In-Reply-To: <499762@nixpkgs.nixlore.dev>
-References: <499762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci: module maintainer review requests; nixos/modules: init meta.teams
+Date: Sat, 14 Mar 2026 06:36:29 +0000
+Message-ID: <499596.c4059751236@nixpkgs.nixlore.dev>
+In-Reply-To: <499596@nixpkgs.nixlore.dev>
+References: <499596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499762/commits/c79864794aeda853a41c3fad96c7f63d212b77ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499596#issuecomment-4059751236
+X-GitHub-Login: 3541
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lichess-bot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@infinisil I'm seeing some pretty suspicious behavior in #476183, given the commit here mentions "fix wrong nixpkgs being used".
 
-diff --git a/pkgs/by-name/li/lichess-bot/package.nix b/pkgs/by-name/li/lichess-bot/package.nix
-index f44f339399c0..221a6794f6d9 100644
---- a/pkgs/by-name/li/lichess-bot/package.nix
-+++ b/pkgs/by-name/li/lichess-bot/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "lichess-bot";
--  version = "2026.3.6.3";
-+  version = "2026.3.7.1";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "lichess-bot-devs";
-     repo = "lichess-bot";
--    rev = "02ab2363c707cf0f3ff60a6ee914f131c5d05a94";
--    hash = "sha256-S0ezzzA0Ft0YSp3knuahjwjvXUGPsrAzG2jqPKrWsRA=";
-+    rev = "96a8f74d87a42db8039e847548fec0d9528bb079";
-+    hash = "sha256-dHs+eoGOVCqHhFGEjCLKcDfndr6gIdvRoxLjwWz0j5o=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+I'm definitely rebased after that commit, but `eval.compare` is failing and complaining that the new `bazel_9` attribute does not exist (see https://github.com/NixOS/nixpkgs/actions/runs/23081031109/job/67050461977?pr=476183).
+
+Is it possible this is related? At a glance the output suggests to me that it is using a base/trusted version of nixpkgs where it should be using the PR's version. This passed on an earlier version of the PR.
+
+Edit: ah, apologies. I see this is already reported at #499751
