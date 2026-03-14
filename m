@@ -1,33 +1,65 @@
-From: "Compile-Time" <Compile-Time@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxbox: 3.0.1 -> 3.1.0
-Date: Sat, 14 Mar 2026 10:07:57 +0000
-Message-ID: <499363.c4060207278@nixpkgs.nixlore.dev>
-In-Reply-To: <499363@nixpkgs.nixlore.dev>
-References: <499363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 4.12.3 -> 4.13.1
+Date: Sat, 14 Mar 2026 10:12:51 +0000
+Message-ID: <499104.c4060214336@nixpkgs.nixlore.dev>
+In-Reply-To: <499104@nixpkgs.nixlore.dev>
+References: <499104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499363#issuecomment-4060207278
-X-GitHub-Login: Compile-Time
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499104#issuecomment-4060214336
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the `echo` call writing an invalid udev rule.
-
----
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 499363`
-Commit: `2983ae6911f80d4802157aaf1b9cfe3dc0d549e3`
+Command: `nixpkgs-review pr 499104`
+Commit: [`5d5188eac1ec2eca8cc0534aaa20eec2df00ecc9`](https://github.com/NixOS/nixpkgs/commit/5d5188eac1ec2eca8cc0534aaa20eec2df00ecc9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d5188eac1ec2eca8cc0534aaa20eec2df00ecc9..pull/499104/head))
+Merge: [`dc9c1885081100e14a76751f466608284886dedf`](https://github.com/NixOS/nixpkgs/commit/dc9c1885081100e14a76751f466608284886dedf)
+
+Logs: https://github.com/tobim/nixpkgs-review-gha/actions/runs/23085419437
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 5 packages built:
 
-- nixpkgs-manual
-- tuxbox
-- tuxbox.dist
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+- ollama-vulkan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+- ollama-vulkan
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
