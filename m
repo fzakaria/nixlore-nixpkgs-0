@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rust-bindgen/rustPlatform.bindgenHook: Missing target triplet (& ABI) fixes from CC wrapper
-Date: Thu, 12 Mar 2026 09:31:40 +0000
-Message-ID: <473862.c4045248052@nixpkgs.nixlore.dev>
-In-Reply-To: <473862@nixpkgs.nixlore.dev>
-References: <473862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aonsoku: 0.9.1 -> 0.10.2
+Date: Sat, 14 Mar 2026 20:48:44 +0000
+Message-ID: <473896.c4061361755@nixpkgs.nixlore.dev>
+In-Reply-To: <473896@nixpkgs.nixlore.dev>
+References: <473896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473862#issuecomment-4045248052
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#issuecomment-4061361755
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far we have considered it the responsibility of the build system to pass target flags to bindgen (hence us setting this up in the Meson cross file), rather than the wrapper.  From memory quite a lot of thought went into doing it that way and I proposed doing it in the bindgen wrapper initially.
+@xoconoch Are you interested in continuing to work on this PR? If not, I'll create a new one with my updated changes.
