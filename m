@@ -1,58 +1,60 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "Ian Holloway" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsapp-for-mac: 2.25.22.79 -> 26.8.76
-Date: Sat, 14 Mar 2026 03:14:02 +0000
-Message-ID: <499740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsapp-for-mac: 2.25.22.79 -> 26.8.76
+Date: Sat, 14 Mar 2026 03:14:03 +0000
+Message-ID: <499740.patch.8c4b1cce3de3@nixpkgs.nixlore.dev>
+In-Reply-To: <499740@nixpkgs.nixlore.dev>
+References: <499740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499740/commits/8c4b1cce3de3cd501da335c8e09c8e5a1a23f49e
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+The previously pinned macOS download no longer resolves and the package no
+longer builds.
 
-- update `whatsapp-for-mac` to `26.8.76`
-- switch the fetch URL to the current upstream archive format
-- read the visible version from the Sparkle feed in the update script
+Update the package to the current upstream release, switch the fetch URL to
+the current versioned archive format, and read the visible version from the
+Sparkle feed in the update script.
 
-The previously pinned download now returns HTTP 500, so the old package no longer builds.
-
-Upstream does not appear to publish separate release notes for the macOS app beyond the download page and Sparkle feed:
-- https://www.whatsapp.com/download
-- https://web.whatsapp.com/desktop/mac_native/updates/?branch=relbranch&configuration=Release
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Release notes are not published separately; upstream download and feed:
+https://www.whatsapp.com/download
+https://web.whatsapp.com/desktop/mac_native/updates/?branch=relbranch&configuration=Release
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499740
-base-commit: ed02f141e338c172c6b7d6a43979c19810cfecd7
+ pkgs/by-name/wh/whatsapp-for-mac/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whatsapp-for-mac/package.nix b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
+index 505ccdc3d044..a4dbef6aa3c4 100644
+--- a/pkgs/by-name/wh/whatsapp-for-mac/package.nix
++++ b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "whatsapp-for-mac";
+-  version = "2.25.22.79";
++  version = "26.8.76";
+ 
+   src = fetchzip {
+     extension = "zip";
+     name = "WhatsApp.app";
+-    url = "https://web.whatsapp.com/desktop/mac_native/release/?version=${finalAttrs.version}&extension=zip&configuration=Release&branch=relbranch";
+-    hash = "sha256-LYjPMiXLD1U5ZNt/acBagrV2RS7U/OGMJ06mUFBluSQ=";
++    url = "https://web.whatsapp.com/desktop/mac_native/release/?version=2.${finalAttrs.version}&extension=zip&configuration=Release&branch=relbranch&is_buck=true";
++    hash = "sha256-YPx3VpGYyCNfneaISHAezTY+wx79paCy88t0APE1EGc=";
+   };
+ 
+   dontConfigure = true;
+@@ -41,8 +41,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       common-updater-scripts
+     ];
+     text = ''
+-      url=$(curl --silent "https://web.whatsapp.com/desktop/mac_native/updates/?branch=relbranch&configuration=Release")
+-      version=$(echo "$url" | xmlstarlet sel -t -v "substring-before(substring-after(//enclosure/@url, 'version='), '&')")
++      feed_url="https://web.whatsapp.com/desktop/mac_native/updates/?branch=relbranch&configuration=Release"
++      version=$(curl --silent "$feed_url" | xmlstarlet sel -N sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" -t -v "//sparkle:shortVersionString")
+       update-source-version whatsapp-for-mac "$version" --file=./pkgs/by-name/wh/whatsapp-for-mac/package.nix
+     '';
+   });
