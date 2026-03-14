@@ -1,32 +1,44 @@
 From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ci/eval/compare/maintainers: Handle nonexistent attribute in changedByNameAttrPaths
-Date: Sat, 14 Mar 2026 06:14:21 +0000
-Message-ID: <499760.patch.ce70a9e6b4a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ci/eval/compare: Add test for nonexistent by-name attribute
+Date: Sat, 14 Mar 2026 06:14:22 +0000
+Message-ID: <499760.patch.16b3779220d2@nixpkgs.nixlore.dev>
 In-Reply-To: <499760@nixpkgs.nixlore.dev>
 References: <499760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499760/commits/ce70a9e6b4a7a88d5cee8905858061ae95fb258c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499760/commits/16b3779220d285d08a9a1b8c43913f99fdafd041
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could happen if a new package was added in pkgs/by-name
 ---
- ci/eval/compare/maintainers.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ ci/eval/compare/test.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 0594d13e8b7a..a471aa769ff2 100644
---- a/ci/eval/compare/maintainers.nix
-+++ b/ci/eval/compare/maintainers.nix
-@@ -96,6 +96,8 @@ let
-     (lib.filter (path: lib.length path > 3))
-     (map (path: lib.elemAt path 3))
-     (map lib.singleton)
-+    # Filter out new packages
-+    (lib.filter (attrPath: lib.hasAttrByPath attrPath pkgs))
-   ];
- 
-   # An attribute can appear in affected *and* touched
+diff --git a/ci/eval/compare/test.nix b/ci/eval/compare/test.nix
+index 409f58296530..aaaff6ec9581 100644
+--- a/ci/eval/compare/test.nix
++++ b/ci/eval/compare/test.nix
+@@ -138,6 +138,21 @@ let
+         ];
+       };
+     };
++    testByNameNonExistentChanged = {
++      expr = fun {
++        pkgs = mockPkgs {
++          packages = [ ];
++        };
++        # Happens when a new package was added to pkgs/by-name
++        changedFiles = [ "pkgs/by-name/he/hello/sources.json" ];
++        affectedAttrPaths = [ ];
++      };
++      expected = {
++        packages = [ ];
++        teams = { };
++        users = { };
++      };
++    };
+     testByNameReadmeChanged = {
+       expr = fun {
+         pkgs = mockPkgs {
