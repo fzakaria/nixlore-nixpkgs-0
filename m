@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SiYuan has a Path Traversal in /export Endpoint Allows Arbitrary File Read and Secret Leakage
-Date: Sat, 14 Mar 2026 15:51:23 +0000
-Message-ID: <498845.closed.1773503483@nixpkgs.nixlore.dev>
-In-Reply-To: <498845@nixpkgs.nixlore.dev>
-References: <498845@nixpkgs.nixlore.dev>
+Subject: Re: python313Packages.torchWithRocm / rocmPackages.miopen: ROCm training fails with MIOpen SQLite schema mismatch ("table config has no column named mode")
+Date: Sat, 14 Mar 2026 16:08:38 +0000
+Message-ID: <498893.c4060780217@nixpkgs.nixlore.dev>
+In-Reply-To: <498893@nixpkgs.nixlore.dev>
+References: <498893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498845
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498893#issuecomment-4060780217
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Filed an upstream issue for bnorm table schema:
+
+- https://github.com/ROCm/rocm-libraries/issues/5452
