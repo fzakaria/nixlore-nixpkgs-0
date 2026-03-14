@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_scaleway-cli_2.52.0_=E2=86=92_2.53.0?=
-Date: Sat, 14 Mar 2026 16:58:59 +0000
-Message-ID: <498977.closed.1773507539@nixpkgs.nixlore.dev>
-In-Reply-To: <498977@nixpkgs.nixlore.dev>
-References: <498977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-lib: use structuredAttrs instead of passAsFile for makeUnit
+Date: Sat, 14 Mar 2026 17:00:54 +0000
+Message-ID: <498934.rc2935529104@nixpkgs.nixlore.dev>
+In-Reply-To: <498934.patch.fc513d020b35@nixpkgs.nixlore.dev>
+References: <498934@nixpkgs.nixlore.dev> <498934.patch.fc513d020b35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498977
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498934#discussion_r2935529104
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+> @@ -76,16 +76,13 @@ rec {
+> [...]
+> +          __structuredAttrs = true;
+>          }
+>          ''
+>            name=${shellEscape name}
+>            mkdir -p "$out/$(dirname -- "$name")"
+> -          mv "$textPath" "$out/$name"
+> +          # unit.text can be null.
+> +          echo -n "${unit.text or ""}" > "$out/$name"
+
+This doesn't use structured attrs anymore. Do we need to set `__structuredAttrs = true;` at all?
