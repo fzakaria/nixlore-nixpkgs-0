@@ -1,48 +1,43 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "Seong Yong-ju" <sei40kr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-fstar: init at 0.1.0
-Date: Sat, 14 Mar 2026 03:56:31 +0000
-Message-ID: <499745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-fstar: init at 0-unstable-2026-03-14
+Date: Sat, 14 Mar 2026 03:56:32 +0000
+Message-ID: <499745.patch.05e36fdccadd@nixpkgs.nixlore.dev>
+In-Reply-To: <499745@nixpkgs.nixlore.dev>
+References: <499745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499745/commits/05e36fdccadd2113c56e4c9caadf9a7072baa110
 X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [tree-sitter grammar for F*](https://github.com/sei40kr/tree-sitter-fstar), a proof-oriented programming language.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499745
-base-commit: f82ce7af0b79ac154b12e27ed800aeb97413723c
+ .../tree-sitter/grammars/grammar-sources.nix        | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+index d3dc2d7673a5..c7d8c9094116 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+@@ -726,6 +726,19 @@
+     };
+   };
+ 
++  fstar = {
++    version = "0-unstable-2026-03-14";
++    url = "github:sei40kr/tree-sitter-fstar";
++    rev = "cdb06d462e0ee727c313f3e07c71bc2d288e0f89";
++    hash = "sha256-kGFP+MbZ10qS13n8pcI6YhIS6xWjDtuqZSeIiPSO7pM=";
++    meta = {
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [
++        sei40kr
++      ];
++    };
++  };
++
+   gas = {
+     version = "0.0.1-unstable-2023-09-15";
+     url = "github:sirius94/tree-sitter-gas";
