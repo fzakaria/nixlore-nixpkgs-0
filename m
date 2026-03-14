@@ -1,29 +1,48 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: drop
-Date: Sat, 14 Mar 2026 19:07:44 +0000
-Message-ID: <499611.rc2935693929@nixpkgs.nixlore.dev>
-In-Reply-To: <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
-References: <499611@nixpkgs.nixlore.dev> <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homepage-dashboard: 1.10.1 -> 1.11.0
+Date: Sat, 14 Mar 2026 19:08:14 +0000
+Message-ID: <499890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499611#discussion_r2935693929
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499890
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-> @@ -718,12 +718,6 @@
-> [...]
->      "index.html#module-services-suwayomi-server-extra-config"
->    ],
-> -  "module-services-immich": [
-> -    "index.html#module-services-immich"
-> -  ],
-> -  "module-services-immich-vectorchord-migration": [
-> -    "index.html#module-services-immich-vectorchord-migration"
-> -  ],
+Updating `homepage-dashboard` to the latest release.
 
-These shouldn't be dropped out of existence. It beats the point of the redirects system.
+## Things done
 
-A change like [done here](https://github.com/NixOS/nixpkgs/pull/417025/changes#diff-8e9034e569678f9c67bf82087ff7dced3b18de5491707988a43fb8979a82794f) should be made, so that old links continue to work.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499890
+base-commit: 5d215b7c3ddd224a102455961798af11e0d7279b
