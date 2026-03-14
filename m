@@ -1,27 +1,19 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/borgbackup: Add option `randomizedOffset`
-Date: Sat, 14 Mar 2026 21:00:24 +0000
-Message-ID: <478737.r3949274570@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 21:18:56 +0000
+Message-ID: <478737.c4061419316@nixpkgs.nixlore.dev>
 In-Reply-To: <478737@nixpkgs.nixlore.dev>
 References: <478737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478737#pullrequestreview-3949274570
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478737#issuecomment-4061419316
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I assume this explains your suggested very large `example` value:
 
-> Running multiple borgbackup jobs at the same time is not possible: Borg locks the state directory and concurrent jobs will be killed and not run.
->
-> With the new option `randomizedOffset`, jobs can be staggered over a timeframe. This has also the added benefit of stretching the load.
+Exactly. The point is: I, as "me, personally", don't want to deal with having to stretch backup jobs manually over the day. That's why, I'd like to just plug in a large random offset and hope for the best. As this offset is only determined once (and my backups take max 2mins), it is stable.
 
-As an aside, IMHO, relying on `RandomizedOffsetSec`'s randomness to reduce the likelihood of locking failures is too fragile. My setup hard-codes `services.borgbackup.jobs.<name>.startAt` based on setup-specific profiling such that services operating on the same BorgBackup repository practically never overlap. My setup scales `RandomizedDelaySec` based on the number of services operating on different BorgBackup repository that run at the same `services.borgbackup.jobs.<name>.startAt` time. For example, my `borg create` (`services.borgbackup.jobs.<name>.createCommand`) commands run at 3:33 (`services.borgbackup.jobs.<name>.startAt`) and my `borg check` commands run at 5:55, with independent BorgBackup repository workloads being distributed through a scaled `RandomizedDelaySec` based on the number of independent BorgBackup repositories.
-
-> Borg with this added option has been running since end of November on my server and has not have locking issues since then (but often before).
-
-I assume this explains your suggested very large `example` value:
-
-https://github.com/NixOS/nixpkgs/blob/1d58e8b4c8e7aba9a7512805974aaf81e9a8690b/nixos/modules/services/backup/borgbackup.nix#L507
+Note that I explicitly, deliberately chose to *not* use `RandomizedDelaySec`, because that one is a) calculated each time and b) is not stable relative to machine reboots. `RandomizedOffset` calculates the offset once and keeps it stable, which is why the aforementioned reliance on RNJesus is fine: If it works today, it'll work tomorrow because the offsets don't change.
