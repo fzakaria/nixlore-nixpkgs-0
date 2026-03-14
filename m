@@ -1,21 +1,29 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graylog-6.3: init at 6.3.10
-Date: Sat, 14 Mar 2026 23:10:41 +0000
-Message-ID: <499866.c4061637882@nixpkgs.nixlore.dev>
-In-Reply-To: <499866@nixpkgs.nixlore.dev>
-References: <499866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.6.0 -> 7.7.0
+Date: Sat, 14 Mar 2026 23:17:53 +0000
+Message-ID: <499888.c4061652592@nixpkgs.nixlore.dev>
+In-Reply-To: <499888@nixpkgs.nixlore.dev>
+References: <499888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499866#issuecomment-4061637882
-X-GitHub-Login: robertjakub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499888#issuecomment-4061652592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks mostly good, but I'd like to get feedback from others if it's okay to remove 6.1 this quickly. Yes, it's EOL, but users don't have a warning window to migrate and will get an eval failure immediately.
-> 
-> Also, I think this deserves an entry in the release notes.
+@RoGreat wants to merge this PR.
 
-this is mostly for 25.11. I tried to maintain the compatibility with the previous implementation. For 26.05/unstable I will make a PR for Graylog-7.0  with the breaking changes (see tracking issue #499333) - this will require the entry ((-; in the release notes. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
 
-entry in the release notes is a part of #500165
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
