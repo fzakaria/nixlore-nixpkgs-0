@@ -1,53 +1,57 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-vpn: init darwin at 6.4.0
-Date: Sat, 14 Mar 2026 08:56:26 +0000
-Message-ID: <493265.c4060101385@nixpkgs.nixlore.dev>
-In-Reply-To: <493265@nixpkgs.nixlore.dev>
-References: <493265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.modal: init at 1.3.5
+Date: Sat, 14 Mar 2026 18:13:46 +0000
+Message-ID: <493089.r3949115215@nixpkgs.nixlore.dev>
+In-Reply-To: <493089@nixpkgs.nixlore.dev>
+References: <493089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493265#issuecomment-4060101385
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493089#pullrequestreview-3949115215
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
+
+## `nixpkgs-review` result for [#493089](https://github.com/NixOS/nixpkgs/pull/493089)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 493265`
-Commit: [`4d82c9269efc8078a238913f75cd70d682ea57d5`](https://github.com/NixOS/nixpkgs/commit/4d82c9269efc8078a238913f75cd70d682ea57d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d82c9269efc8078a238913f75cd70d682ea57d5..pull/493265/head))
-Merge: [`5856c6210118b05cb31dedc9baf16dbc2129c4e2`](https://github.com/NixOS/nixpkgs/commit/5856c6210118b05cb31dedc9baf16dbc2129c4e2)
+Command: `nixpkgs-review pr 493089`
+Commit: [`6af95a6f1454fbf1cf8368c8d08546a42b14a971`](https://github.com/NixOS/nixpkgs/commit/6af95a6f1454fbf1cf8368c8d08546a42b14a971) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6af95a6f1454fbf1cf8368c8d08546a42b14a971..pull/493089/head))
+Merge: [`8121226b4d2d7f42f372ec23d945356fe5fc4105`](https://github.com/NixOS/nixpkgs/commit/8121226b4d2d7f42f372ec23d945356fe5fc4105)
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/23084602193
+Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/23093343887
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- proton-vpn
-- proton-vpn.dist
+- python313Packages.modal
+- python313Packages.modal.dist
+- python313Packages.synchronicity
+- python313Packages.synchronicity.dist
+- python314Packages.modal
+- python314Packages.modal.dist
+- python314Packages.synchronicity
+- python314Packages.synchronicity.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- proton-vpn
-- proton-vpn.dist
+- python313Packages.modal
+- python313Packages.modal.dist
+- python313Packages.synchronicity
+- python313Packages.synchronicity.dist
+- python314Packages.modal
+- python314Packages.modal.dist
+- python314Packages.synchronicity
+- python314Packages.synchronicity.dist
 
----
-### `x86_64-darwin` (sandbox = relaxed)
+EDIT: Can't build for darwin github actions takes too long
 
-  :white_check_mark: 1 package built:
-
-- proton-vpn
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-vpn
+Reviewed-by: mana-byte <mana-byte@users.noreply.github.com>
