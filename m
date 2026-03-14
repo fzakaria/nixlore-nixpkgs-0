@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.bierner.comment-tagged-templates: 0.3.3 -> 0.4.0
-Date: Sat, 14 Mar 2026 10:48:03 +0000
-Message-ID: <499795.patch.e818eb8a1d24@nixpkgs.nixlore.dev>
-In-Reply-To: <499795@nixpkgs.nixlore.dev>
-References: <499795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-01-23 -> 0-unstable-2026-03-06
+Date: Sat, 14 Mar 2026 10:48:42 +0000
+Message-ID: <499710.r3948641827@nixpkgs.nixlore.dev>
+In-Reply-To: <499710@nixpkgs.nixlore.dev>
+References: <499710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499795/commits/e818eb8a1d24a7b537c2597fc09b97f47de9eeee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499710#pullrequestreview-3948641827
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index feb7ae57ee6d..fe72022096d8 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -572,8 +572,8 @@ let
-         mktplcRef = {
-           name = "comment-tagged-templates";
-           publisher = "bierner";
--          version = "0.3.3";
--          hash = "sha256-M2XdMQ2l6oMYiHTdfRJ/n/Ys3LecEPwAozQtLBcn7FY=";
-+          version = "0.4.0";
-+          hash = "sha256-mI2VogA6JVEfFL5B3+Od23//uPmXeqP8Om2AnhCs2Hs=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/bierner.comment-tagged-templates/changelog";
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
