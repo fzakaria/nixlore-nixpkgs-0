@@ -1,15 +1,22 @@
-From: "bpavuk" <bpavuk@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm: unable to log in
-Date: Sat, 14 Mar 2026 11:08:14 +0000
-Message-ID: <490431.c4060292719@nixpkgs.nixlore.dev>
-In-Reply-To: <490431@nixpkgs.nixlore.dev>
-References: <490431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qtmultimedia: patch for pipewire and other
+Date: Sat, 14 Mar 2026 14:00:39 +0000
+Message-ID: <490318.rc2935323372@nixpkgs.nixlore.dev>
+In-Reply-To: <490318.rc2915848887@nixpkgs.nixlore.dev>
+References: <490318@nixpkgs.nixlore.dev> <490318.rc2915848887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490431#issuecomment-4060292719
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490318#discussion_r2935323372
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thestachelfisch yup, I even had to switch to KDE Plasma because of that...
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
+> @@ -44,8 +49,10 @@ qtModule {
+>      wayland
+>      libxrandr
+>      libva
+> +    libsysprof-capture
+
+I found it error in old log from pkg-config
