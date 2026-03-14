@@ -1,17 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/fileSystems: Populates fstab instead of mount units
-Date: Sat, 14 Mar 2026 16:21:04 +0000
-Message-ID: <499807.c4060814758@nixpkgs.nixlore.dev>
-In-Reply-To: <499807@nixpkgs.nixlore.dev>
-References: <499807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rusty-path-of-building: 0.2.13 -> 0.2.14
+Date: Sat, 14 Mar 2026 16:28:03 +0000
+Message-ID: <499862.merged.1773505683@nixpkgs.nixlore.dev>
+In-Reply-To: <499862@nixpkgs.nixlore.dev>
+References: <499862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499807#issuecomment-4060814758
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499862
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A point for fstab is that it's init-agnostic.
-
-Didn't look at the bug at hand yet, though.
+Merged into master as 9285bd07c19f7dd5331852a73e02c6316a6220fe.
