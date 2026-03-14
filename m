@@ -1,28 +1,26 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kmscon: 9.3.1 -> 9.3.2, nixos/kmscon: run agetty under kmscon
-Date: Sat, 14 Mar 2026 02:38:53 +0000
-Message-ID: <489469.rc2934536968@nixpkgs.nixlore.dev>
-In-Reply-To: <489469.patch.be703cf473ba@nixpkgs.nixlore.dev>
-References: <489469@nixpkgs.nixlore.dev> <489469.patch.be703cf473ba@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 02:40:49 +0000
+Message-ID: <489469.rc2934538746@nixpkgs.nixlore.dev>
+In-Reply-To: <489469.patch.b81e9cfd597e@nixpkgs.nixlore.dev>
+References: <489469@nixpkgs.nixlore.dev> <489469.patch.b81e9cfd597e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489469#discussion_r2934536968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489469#discussion_r2934538746
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-> @@ -132,6 +132,12 @@ in
->    ###### implementation
+> diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
+> @@ -78,6 +80,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      done
+>    '';
 >  
->    config = mkIf config.console.enable {
-> +    assertions = [
-> +      {
-> +        assertion = !(cfg.autologinUser != null && cfg.loginOptions != null);
-
-This is cleaner based on the message.
+> +  postFixup = ''
+> +    substituteInPlace $out/bin/kmscon \
+> +      --replace-fail "awk" "${gawk}/bin/awk"
 
 ```suggestion
-        assertion = cfg.loginOptions != null -> cfg.autologinUser == null;
+      --replace-fail "awk" "${lib.getExe gawk}"
 ```
