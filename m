@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebrowser-quantum: 1.1.0-stable -> 1.2.2-stable
-Date: Sat, 14 Mar 2026 13:58:13 +0000
-Message-ID: <497699.r3948875514@nixpkgs.nixlore.dev>
-In-Reply-To: <497699@nixpkgs.nixlore.dev>
-References: <497699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.9 -> master.mint22
+Date: Sat, 14 Mar 2026 14:48:46 +0000
+Message-ID: <497983.c4060664217@nixpkgs.nixlore.dev>
+In-Reply-To: <497983@nixpkgs.nixlore.dev>
+References: <497983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497699#pullrequestreview-3948875514
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497983#issuecomment-4060664217
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/487805 to fix the update script
