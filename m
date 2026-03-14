@@ -1,17 +1,15 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] glfw3-minecraft: expand Wayland window position patch
-Date: Sat, 14 Mar 2026 05:10:03 +0000
-Message-ID: <499671.r3948147101@nixpkgs.nixlore.dev>
-In-Reply-To: <499671@nixpkgs.nixlore.dev>
-References: <499671@nixpkgs.nixlore.dev>
+Subject: Re: CI: Check `PR / Eval / compare (pull_request_target)` fails if the PR adds new packages
+Date: Sat, 14 Mar 2026 05:18:47 +0000
+Message-ID: <499751.reopened.1773465527@nixpkgs.nixlore.dev>
+In-Reply-To: <499751@nixpkgs.nixlore.dev>
+References: <499751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499671#pullrequestreview-3948147101
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499751
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
+Reopened.
