@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
-Date: Sat, 14 Mar 2026 21:47:56 +0000
-Message-ID: <493229.rc2935872656@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 21:53:39 +0000
+Message-ID: <493229.rc2935878230@nixpkgs.nixlore.dev>
 In-Reply-To: <493229.rc2935859466@nixpkgs.nixlore.dev>
 References: <493229@nixpkgs.nixlore.dev> <493229.rc2935859466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2935872656
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2935878230
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        args = [editor]
 > +        if re.findall(r"emacs|nano|vim|kak", editor):
 
-It's essentially a reimplementation of `nix edit`. Those in the pattern are editors that support opening a file at a given line.
+I would much prefer this to be removed, or at least moved to its own PR. There is no reason to bundle those changes with the other changes related to `system.nix`.
