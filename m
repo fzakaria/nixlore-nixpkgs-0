@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] lock: 1.8.2 -> 1.9.3
-Date: Sat, 14 Mar 2026 08:35:42 +0000
-Message-ID: <499778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lock: 1.8.2 -> 1.9.3
+Date: Sat, 14 Mar 2026 08:35:43 +0000
+Message-ID: <499778.patch.bd117adb784e@nixpkgs.nixlore.dev>
+In-Reply-To: <499778@nixpkgs.nixlore.dev>
+References: <499778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499778/commits/bd117adb784e9683ee27bdff6f83ea2b8b9ba8c6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468003.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 082116f8139a75e2f8afb339034c0db13bbe077f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499778
-base-commit: efeacb2d9109f8bf6ca6fdb648b7f8a31272dd4a
+ pkgs/by-name/lo/lock/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lock/package.nix b/pkgs/by-name/lo/lock/package.nix
+index ddfcec821369..ca235f62ac82 100644
+--- a/pkgs/by-name/lo/lock/package.nix
++++ b/pkgs/by-name/lo/lock/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lock";
+-  version = "1.8.2";
++  version = "1.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "konstantintutsch";
+     repo = "Lock";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8vJK9uvmm3GtQcJ/6L0R8Y9gAv1W07asfKmDYZyeEOQ=";
++    hash = "sha256-UXTkrH+b4HIi+QC85gjASAFHgf0BQEZ6RkC99FksqsU=";
+   };
+ 
+   strictDeps = true;
