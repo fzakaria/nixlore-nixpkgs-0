@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfripper: 1.19.1 -> 1.20.0
-Date: Sat, 14 Mar 2026 11:06:54 +0000
-Message-ID: <499705.merged.1773486414@nixpkgs.nixlore.dev>
-In-Reply-To: <499705@nixpkgs.nixlore.dev>
-References: <499705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] ghostty{,-bin}: 1.3.0 -> 1.3.1
+Date: Sat, 14 Mar 2026 11:07:24 +0000
+Message-ID: <499769.r3948664915@nixpkgs.nixlore.dev>
+In-Reply-To: <499769@nixpkgs.nixlore.dev>
+References: <499769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499705
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499769#pullrequestreview-3948664915
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b62e8aaca1e32c8c34d938b4c73e6bbfed30e42.
+Approved.
+
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
