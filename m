@@ -1,15 +1,15 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ImageMagick has a heap buffer over-read via 32-bit integer overflow in MAT decoder
-Date: Sat, 14 Mar 2026 14:09:14 +0000
-Message-ID: <498825.closed.1773497354@nixpkgs.nixlore.dev>
-In-Reply-To: <498825@nixpkgs.nixlore.dev>
-References: <498825@nixpkgs.nixlore.dev>
+Subject: Re: ImageMagick has a write heap-buffer-overflow in PCL encoder via undersized output buffer
+Date: Sat, 14 Mar 2026 14:09:24 +0000
+Message-ID: <498831.c4060609415@nixpkgs.nixlore.dev>
+In-Reply-To: <498831@nixpkgs.nixlore.dev>
+References: <498831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498831#issuecomment-4060609415
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed by #498956
