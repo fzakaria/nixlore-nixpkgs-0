@@ -1,45 +1,38 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] switcheroo: 2.2.0 -> 2.5.2
-Date: Sat, 14 Mar 2026 19:47:22 +0000
-Message-ID: <499900.patch.364e901ad305@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] tangram: 3.4 -> 3.5
+Date: Sat, 14 Mar 2026 19:47:23 +0000
+Message-ID: <499900.patch.571c4024fbc2@nixpkgs.nixlore.dev>
 In-Reply-To: <499900@nixpkgs.nixlore.dev>
 References: <499900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900/commits/364e901ad30561e0190dfc8b9e082e8098d4aa68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900/commits/571c4024fbc2ee5416203b37cb0bb1ee58e66e0f
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/switcheroo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tangram/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-index cb6199997e44..6b46d92f1335 100644
---- a/pkgs/by-name/sw/switcheroo/package.nix
-+++ b/pkgs/by-name/sw/switcheroo/package.nix
-@@ -20,19 +20,19 @@
+diff --git a/pkgs/by-name/ta/tangram/package.nix b/pkgs/by-name/ta/tangram/package.nix
+index cf96275228dd..a77cfd890dc8 100644
+--- a/pkgs/by-name/ta/tangram/package.nix
++++ b/pkgs/by-name/ta/tangram/package.nix
+@@ -27,13 +27,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "switcheroo";
--  version = "2.2.0";
-+  version = "2.5.2";
+   pname = "tangram";
+-  version = "3.4";
++  version = "3.5";
  
-   src = fetchFromGitLab {
-     owner = "adhami3310";
-     repo = "Switcheroo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-AwecOA8HWGimhQyCEG3Z3hhwa9RVWssykUXsdvqqs9U=";
-+    hash = "sha256-1SMFkzSH8ekJeP0VOPKxkvUNMh/wRzj31PIy6h051Ng=";
+   src = fetchFromGitHub {
+     owner = "sonnyp";
+     repo = "Tangram";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NTTunlWeS44iUxrfvjwB4NBbYjojVP2SxLDvh+aXvOA=";
++    hash = "sha256-aK/oavYQJJYQaQ+PjxSDjSSvEaYz3G8aGXLdumOEXgk=";
+     fetchSubmodules = true;
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     src = finalAttrs.src;
-     name = "switcheroo-${finalAttrs.version}";
--    hash = "sha256-Ose1gx6vwKZCdtMDkyM9Y+f6wt7VDKTI3Wc7kep1428=";
-+    hash = "sha256-QHdzLlmYCktQCUGZhIcuPhmR4rMUDeneptTdyPrwh1E=";
-   };
- 
-   nativeBuildInputs = [
