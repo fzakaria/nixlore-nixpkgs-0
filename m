@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlsplitter: 0.2.1 -> 0.3.0
-Date: Sat, 14 Mar 2026 13:17:39 +0000
-Message-ID: <499823.patch.eba73bbef076@nixpkgs.nixlore.dev>
-In-Reply-To: <499823@nixpkgs.nixlore.dev>
-References: <499823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.secp256k1-haskell: fix test suite build
+Date: Sat, 14 Mar 2026 13:24:33 +0000
+Message-ID: <499824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499823/commits/eba73bbef076168d29e21922314c2be7bb86eb11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499824
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zl/zlsplitter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
-index 2c2097366078..e9af8b1cdf60 100644
---- a/pkgs/by-name/zl/zlsplitter/package.nix
-+++ b/pkgs/by-name/zl/zlsplitter/package.nix
-@@ -29,13 +29,13 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "zlsplitter";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ZL-Audio";
-     repo = "ZLSplitter";
-     tag = finalAttrs.version;
--    hash = "sha256-6ICXL1jX6MMYf5VasTW9osJ2BNb6jqWfeAtmmEp6L/4=";
-+    hash = "sha256-QNTSxvp4trbdm6wbl0u187LTjRMIp1tvoo06+m2z+8Y=";
-     fetchSubmodules = true;
-   };
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499824
+base-commit: b442309475987e40b670840495fb133ed00737a7
