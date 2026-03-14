@@ -1,53 +1,36 @@
-From: "niklasthorild" <niklasthorild@users.noreply.github.com>
+From: "Niklas Thorild" <niklas@thorild.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qidi-studio: 2.04.01.11 > 2.05.01.52
-Date: Sat, 14 Mar 2026 11:44:32 +0000
-Message-ID: <499804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qidi-studio: 2.04.01.11 > 2.05.01.52
+Date: Sat, 14 Mar 2026 11:44:33 +0000
+Message-ID: <499804.patch.55633938af62@nixpkgs.nixlore.dev>
+In-Reply-To: <499804@nixpkgs.nixlore.dev>
+References: <499804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499804/commits/55633938af6286f39a275b2d3015ab7c5d8c7a1b
 X-GitHub-Login: niklasthorild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qi/qidi-studio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/499804
-base-commit: 30cd3eab6260fd7de12442705486289ce95fa718
+diff --git a/pkgs/by-name/qi/qidi-studio/package.nix b/pkgs/by-name/qi/qidi-studio/package.nix
+index dea95d34063b..78e70b4c62cd 100644
+--- a/pkgs/by-name/qi/qidi-studio/package.nix
++++ b/pkgs/by-name/qi/qidi-studio/package.nix
+@@ -7,11 +7,11 @@
+ }:
+ let
+   pname = "qidi-studio";
+-  version = "2.04.01.11";
++  version = "2.05.01.52";
+ 
+   src = fetchurl {
+     url = "https://github.com/QIDITECH/QIDIStudio/releases/download/v${version}/QIDIStudio_v0${version}_Ubuntu24.AppImage";
+-    hash = "sha256-+Uj0S4BOASST+3MqcFNdW1dBQeMxNC5btMUiNVxFs3g=";
++    hash = "sha256-ikLqTei2smj++AbzNOOwW5PGy2zxmdAvXUQJ1YQ4zMU=";
+   };
+ 
+   appimageContents = appimageTools.extract {
