@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] kicad-small: 9.0.5 -> 9.0.6
-Date: Sat, 14 Mar 2026 02:46:14 +0000
-Message-ID: <490860.merged.1773456374@nixpkgs.nixlore.dev>
-In-Reply-To: <490860@nixpkgs.nixlore.dev>
-References: <490860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.121 -> 0.123
+Date: Sat, 14 Mar 2026 16:08:18 +0000
+Message-ID: <490871.c4060779381@nixpkgs.nixlore.dev>
+In-Reply-To: <490871@nixpkgs.nixlore.dev>
+References: <490871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490860
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490871#issuecomment-4060779381
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as fd5dcf2f2ab160a62067a7698bc0df2483495ab5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490871`
+Commit: `e59fd77e1b72cb742cb726ddf27a737082e088f4`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- got
