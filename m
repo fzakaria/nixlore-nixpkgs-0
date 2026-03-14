@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk4: 4.20.3 -> 4.22.0
-Date: Sat, 14 Mar 2026 00:59:30 +0000
-Message-ID: <499721.closed.1773449970@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 00:59:31 +0000
+Message-ID: <499721.reopened.1773449971@nixpkgs.nixlore.dev>
 In-Reply-To: <499721@nixpkgs.nixlore.dev>
 References: <499721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
