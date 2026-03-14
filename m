@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 148.0b15 -> 150.0b3
-Date: Sat, 14 Mar 2026 19:04:51 +0000
-Message-ID: <499889.patch.a2a7567aad22@nixpkgs.nixlore.dev>
-In-Reply-To: <499889@nixpkgs.nixlore.dev>
-References: <499889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: drop
+Date: Sat, 14 Mar 2026 19:07:44 +0000
+Message-ID: <499611.rc2935693929@nixpkgs.nixlore.dev>
+In-Reply-To: <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
+References: <499611@nixpkgs.nixlore.dev> <499611.patch.c17119d4cb0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499889/commits/a2a7567aad22a84f945ec3b1401dd7cf5aac3430
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499611#discussion_r2935693929
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+> @@ -718,12 +718,6 @@
+> [...]
+>      "index.html#module-services-suwayomi-server-extra-config"
+>    ],
+> -  "module-services-immich": [
+> -    "index.html#module-services-immich"
+> -  ],
+> -  "module-services-immich-vectorchord-migration": [
+> -    "index.html#module-services-immich-vectorchord-migration"
+> -  ],
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index f0fc2f8514c8..6e8f1e818757 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
- buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = "firefox-devedition";
--  version = "148.0b15";
-+  version = "150.0b3";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "32d7e4b9df739d5bdab2cd54250b1c7546d26b248a62e0bbc71e4b78b12d4e3d6d9451b631a0f18568f2540141786967a33b6543256a6ec6f4f245093d37a5d5";
-+    sha512 = "1a1f9079b50bb632fe578be6452269db6195df0663165d3d3906897368d4d3752c51fb4ace9651881d5a4e9a5dd5dcb2bdf18efab193d80acac1c2f502ef11e1";
-   };
- 
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+These shouldn't be dropped out of existence. It beats the point of the redirects system.
+
+A change like [done here](https://github.com/NixOS/nixpkgs/pull/417025/changes#diff-8e9034e569678f9c67bf82087ff7dced3b18de5491707988a43fb8979a82794f) should be made, so that old links continue to work.
