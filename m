@@ -1,27 +1,53 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: only install .app bundles on Darwin
-Date: Sat, 14 Mar 2026 20:16:47 +0000
-Message-ID: <499908.rc2935777025@nixpkgs.nixlore.dev>
-In-Reply-To: <499908.patch.15a3604ec8df@nixpkgs.nixlore.dev>
-References: <499908@nixpkgs.nixlore.dev> <499908.patch.15a3604ec8df@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.reflex: disable flaky test
+Date: Sat, 14 Mar 2026 20:16:51 +0000
+Message-ID: <499910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499908#discussion_r2935777025
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499910
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-> @@ -68,6 +82,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    runHook preInstallCheck
-> +
-> +    test -d "$out/Applications"
-> +
-> +    shopt -s nullglob
-> +    appBundles=("$out"/Applications/*.app)
-> +    nonAppEntries=("$out"/Applications/*)
-> +    shopt -u nullglob
+- **python3Packages.reflex-hosting-cli: 0.1.61 -> 0.1.62**
+- **python3Packages.reflex: disable flaky test**
 
-The `*` glob does not match dotfiles, so hidden entries in `$out/Applications` (e.g., `.DS_Store`-style files, if they ever appear) would not be detected by this check. Consider also checking hidden entries (e.g., temporarily enabling `dotglob`, or using a `find "$out/Applications" -mindepth 1 -maxdepth 1`-style enumeration) so the assertion truly covers “only `.app` entries”.
+fixes https://hydra.nixos.org/build/324012618
+
+closes https://github.com/NixOS/nixpkgs/pull/499743
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499910
+base-commit: c45c50b2d3ef5c1f13a68f47358e74a9c80a73db
