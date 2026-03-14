@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 148.0-1 -> 148.0.2-2
-Date: Sat, 14 Mar 2026 11:04:03 +0000
-Message-ID: <498625.c4060287859@nixpkgs.nixlore.dev>
-In-Reply-To: <498625@nixpkgs.nixlore.dev>
-References: <498625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 148.0-1 -> 148.0.2-2
+Date: Sat, 14 Mar 2026 11:04:04 +0000
+Message-ID: <498765.c4060287882@nixpkgs.nixlore.dev>
+In-Reply-To: <498765@nixpkgs.nixlore.dev>
+References: <498765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498625#issuecomment-4060287859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498765#issuecomment-4060287882
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: DominicWrege is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DominicWrege is a maintainer of all touched packages.
+- :x: DominicWrege is a maintainer of all touched packages.
 
 :x: Pull Request could not be merged (#305350)
