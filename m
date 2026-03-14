@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 148.0-1 -> 148.0.2-2
-Date: Sat, 14 Mar 2026 11:04:04 +0000
-Message-ID: <498765.c4060287882@nixpkgs.nixlore.dev>
-In-Reply-To: <498765@nixpkgs.nixlore.dev>
-References: <498765@nixpkgs.nixlore.dev>
+Subject: Re: antigravity: orphaned processes persist after application exit
+Date: Sat, 14 Mar 2026 12:14:16 +0000
+Message-ID: <498598.c4060454723@nixpkgs.nixlore.dev>
+In-Reply-To: <498598@nixpkgs.nixlore.dev>
+References: <498598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498765#issuecomment-4060287882
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498598#issuecomment-4060454723
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DominicWrege wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: DominicWrege is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: DominicWrege is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+@stupidcomputer im always okay with fixing clear bugs from nixpkgs but I've always been getting feedback that nixpkgs shouldn't been fixing bugs and rather wait for upstream fixes so I just don't anymore.
