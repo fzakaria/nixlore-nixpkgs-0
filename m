@@ -2,20 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-tauri: only install .app bundles on Darwin
 Date: Sat, 14 Mar 2026 21:09:41 +0000
-Message-ID: <499908.r3949285414@nixpkgs.nixlore.dev>
-In-Reply-To: <499908@nixpkgs.nixlore.dev>
-References: <499908@nixpkgs.nixlore.dev>
+Message-ID: <499908.rc2935831024@nixpkgs.nixlore.dev>
+In-Reply-To: <499908.patch.15a3604ec8df@nixpkgs.nixlore.dev>
+References: <499908@nixpkgs.nixlore.dev> <499908.patch.15a3604ec8df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499908#pullrequestreview-3949285414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499908#discussion_r2935831024
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+> @@ -18,10 +18,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      cat > examples/api/src-tauri/tauri.nix.conf.json <<'EOF'
+> +      {
+> +        "bundle": {
+> +          "createUpdaterArtifacts": true
+> +        }
+> +      }
+> +      EOF
 
-Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Enabling `bundle.createUpdaterArtifacts = true` in the Tauri config may require a signing private key (several other Tauri packages in-tree explicitly set this to `false` to avoid that). If no key is available in the build sandbox, this can make the Darwin test derivation fail (or make builds depend on external secrets). Consider keeping updater artifacts disabled here and instead create a harmless extra file under `target/.../bundle/macos/` to validate the hook only installs `.app` bundles, or otherwise ensure a deterministic signing setup is provided for this test.
