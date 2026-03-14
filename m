@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jbrot" <jbrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ratarmount: 1.2.1 -> 1.2.2
-Date: Sat, 14 Mar 2026 00:50:55 +0000
-Message-ID: <499720.patch.b9211baff913@nixpkgs.nixlore.dev>
-In-Reply-To: <499720@nixpkgs.nixlore.dev>
-References: <499720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk4: 4.20.3 -> 4.22.0
+Date: Sat, 14 Mar 2026 00:52:28 +0000
+Message-ID: <499721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499720/commits/b9211baff913ae258beaf88f33fd70be504d0092
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499721
+X-GitHub-Login: jbrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ratarmount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Drop upstreamed 32-bit patch (per TODO comment)
+- Add shared-mime-info to nativeBuildInputs (new build-time dependency)
 
-diff --git a/pkgs/development/python-modules/ratarmount/default.nix b/pkgs/development/python-modules/ratarmount/default.nix
-index c7db15039b96..1f5ab7316c5a 100644
---- a/pkgs/development/python-modules/ratarmount/default.nix
-+++ b/pkgs/development/python-modules/ratarmount/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "ratarmount";
--  version = "1.2.1";
-+  version = "1.2.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KL4vG5R3uk0NjXXdvCRo/JBpcNNvSUC9ky0aUYGOBqA=";
-+    hash = "sha256-TwZ11KxFYqQTrk04GCk2igLI9bUYqFJU8f8I2vvnq38=";
-   };
- 
-   pythonRelaxDeps = [ "python-xz" ];
+Changelog: https://gitlab.gnome.org/GNOME/gtk/-/raw/4.22.0/NEWS
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499721
+base-commit: 666304f6f14b59f7e6edb360e1fc161b8ebf6a21
