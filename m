@@ -1,39 +1,15 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] elastic: 0.1.9 -> 1.0.1
-Date: Sat, 14 Mar 2026 19:47:11 +0000
-Message-ID: <499900.patch.bbba12295a99@nixpkgs.nixlore.dev>
-In-Reply-To: <499900@nixpkgs.nixlore.dev>
-References: <499900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3Packages.llama-cloud: 0.1.45 -> 1.6.0; upgrade dependents; drop deprecated packages
+Date: Sat, 14 Mar 2026 19:47:12 +0000
+Message-ID: <499644.c4061242490@nixpkgs.nixlore.dev>
+In-Reply-To: <499644@nixpkgs.nixlore.dev>
+References: <499644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900/commits/bbba12295a9975d8fc441e920e3121d66168cae6
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499644#issuecomment-4061242490
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elastic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/el/elastic/package.nix b/pkgs/by-name/el/elastic/package.nix
-index d11ea67fb7f7..17f81a1f5530 100644
---- a/pkgs/by-name/el/elastic/package.nix
-+++ b/pkgs/by-name/el/elastic/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elastic";
--  version = "0.1.9";
-+  version = "1.0.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "elastic";
-     rev = finalAttrs.version;
--    hash = "sha256-jK9RcZ5U1Dwkpu1mlfq/l4347eRCd3Y/KDYYIIkGytk=";
-+    hash = "sha256-ydRKkVYQ1f6Jlymej1Wzoppo6E0FEUvIfrfnDqLRcPY=";
-   };
- 
-   nativeBuildInputs = [
+Just pushed a lot of updates that should resolve a good number of the issues. There is an issue though.. `llama-index` depends on `llama-index-indices-managed-llama-cloud`, which is a deprecated package that relies on an old version of `llama-cloud`. Maybe I'm wrong, but I don't think we would keep an old version of a package for the sake of a single deprecated one? I'm not really so what to do so I'm going to draftify this for now.
