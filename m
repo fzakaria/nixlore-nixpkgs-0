@@ -1,50 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emblem: 1.5.0 -> 1.6.0
-Date: Sat, 14 Mar 2026 08:34:49 +0000
-Message-ID: <499777.patch.48cf2de7ba5b@nixpkgs.nixlore.dev>
-In-Reply-To: <499777@nixpkgs.nixlore.dev>
-References: <499777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lock: 1.8.2 -> 1.9.3
+Date: Sat, 14 Mar 2026 08:35:42 +0000
+Message-ID: <499778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499777/commits/48cf2de7ba5b8201d20a5d21aea24b0469d69e88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499778
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 490bc606bbf12c5b778824c2008f34e0f9619383)
----
- pkgs/by-name/em/emblem/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468003.
 
-diff --git a/pkgs/by-name/em/emblem/package.nix b/pkgs/by-name/em/emblem/package.nix
-index de58a4f98b41..79d3ea506b64 100644
---- a/pkgs/by-name/em/emblem/package.nix
-+++ b/pkgs/by-name/em/emblem/package.nix
-@@ -18,20 +18,22 @@
- 
- stdenv.mkDerivation rec {
-   pname = "emblem";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     group = "World";
-     owner = "design";
-     repo = "emblem";
--    rev = version;
--    sha256 = "sha256-knq8OKoc8Xv7lOr0ub9+2JfeQE84UlTHR1q4SFFF8Ug=";
-+    tag = version;
-+    hash = "sha256-OqP6KLaDix4hR/AA+lfaMu4nZPqpAKfYzZu7tr+RUJI=";
-+    # Temporary workaround for https://github.com/NixOS/nixpkgs/issues/485701
-+    forceFetchGit = true;
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-CsISaVlRGtVVEna1jyGZo/IdWcJdwHJv6LXcXYha2UE=";
-+    hash = "sha256-J00zw8jOeMLjGyn2Gj4TA5vHjIWOw+x/XEIXMyBFMdw=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499778
+base-commit: efeacb2d9109f8bf6ca6fdb648b7f8a31272dd4a
