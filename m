@@ -1,46 +1,28 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buteo-syncfw: 0.11.10 -> 0.11.11
-Date: Sat, 14 Mar 2026 11:40:17 +0000
-Message-ID: <499801.patch.4bfbc79ecb4a@nixpkgs.nixlore.dev>
-In-Reply-To: <499801@nixpkgs.nixlore.dev>
-References: <499801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kserve: 0.16.0 -> 0.17.0
+Date: Sat, 14 Mar 2026 11:40:57 +0000
+Message-ID: <499798.c4060344553@nixpkgs.nixlore.dev>
+In-Reply-To: <499798@nixpkgs.nixlore.dev>
+References: <499798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499801/commits/4bfbc79ecb4a046b108eff3b20f4812c319512d0
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499798#issuecomment-4060344553
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buteo-syncfw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/buteo-syncfw/package.nix b/pkgs/by-name/bu/buteo-syncfw/package.nix
-index 995c1c2ab369..fcfce62754b1 100644
---- a/pkgs/by-name/bu/buteo-syncfw/package.nix
-+++ b/pkgs/by-name/bu/buteo-syncfw/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buteo-syncfw";
--  version = "0.11.10";
-+  version = "0.11.11";
- 
-   outputs = [
-     "out"
-@@ -26,12 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "sailfishos";
-     repo = "buteo-syncfw";
-     tag = finalAttrs.version;
--    hash = "sha256-WZ70dFrQeHO0c9MM3wS8aWMd0DDhTW9Ks4hhw7pPmu8=";
-+    hash = "sha256-t69jUOTCyVWlbEinCesm8YVnYuT+SQ10z+2GXAtAPTA=";
-   };
- 
-   postPatch = ''
-     # Wildcard breaks file installation (tries to run ~ "install source/* target/*")
--    substituteInPlace doc/doc.pri \
-+    substituteInPlace doc/doc.pro \
-       --replace-fail 'htmldocs.files = $${PWD}/html/*' 'htmldocs.files = $${PWD}/html' \
-       --replace-fail '/usr/share/doc' "$doc/share/doc"
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499798`
+Commit: `2b76e5d3b2656d68c02cf199c9da937030e822a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.kserve
+- python313Packages.kserve.dist
