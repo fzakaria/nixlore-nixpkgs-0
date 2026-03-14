@@ -1,21 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coeurl: 0.3.1 -> 0.3.2
-Date: Sat, 14 Mar 2026 03:28:44 +0000
-Message-ID: <495818.rc2934587914@nixpkgs.nixlore.dev>
-In-Reply-To: <495818.rc2902839940@nixpkgs.nixlore.dev>
-References: <495818@nixpkgs.nixlore.dev> <495818.rc2902839940@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pcp:_init_at_7.1.1-unstable-2026-03-01,_nixos/p?= =?utf-8?q?cp:_init_module,_nixos=E2=80=A6?=
+Date: Sat, 14 Mar 2026 08:26:44 +0000
+Message-ID: <495646.c4060021032@nixpkgs.nixlore.dev>
+In-Reply-To: <495646@nixpkgs.nixlore.dev>
+References: <495646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495818#discussion_r2934587914
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495646#issuecomment-4060021032
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coeurl/package.nix b/pkgs/by-name/co/coeurl/package.nix
-
-https://nheko.im/nheko-reborn/coeurl/-/commit/41da74de67771b8a822f11e72b17248f56aa9766
-
-hasn't been needed for a long time :)
-
-opened a PR to remove this here: https://github.com/NixOS/nixpkgs/pull/499741
+Closing and reopening to fix a CI check, see https://github.com/NixOS/nixpkgs/issues/499751
