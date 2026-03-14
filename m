@@ -1,39 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.postgrest: 2.28.3 -> 2.29.0
-Date: Sat, 14 Mar 2026 06:42:31 +0000
-Message-ID: <499764.patch.f26dc97f647e@nixpkgs.nixlore.dev>
-In-Reply-To: <499764@nixpkgs.nixlore.dev>
-References: <499764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 313 -> 314
+Date: Sat, 14 Mar 2026 06:52:14 +0000
+Message-ID: <499763.c4059815514@nixpkgs.nixlore.dev>
+In-Reply-To: <499763@nixpkgs.nixlore.dev>
+References: <499763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499764/commits/f26dc97f647ee4ecb2522b026d597a884d0240c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499763#issuecomment-4059815514
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/postgrest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/postgrest/default.nix b/pkgs/development/python-modules/postgrest/default.nix
-index c43e09d93f3b..fc84b77b7b52 100644
---- a/pkgs/development/python-modules/postgrest/default.nix
-+++ b/pkgs/development/python-modules/postgrest/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "postgrest";
--  version = "2.28.3";
-+  version = "2.29.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "supabase-py";
-     tag = "v${version}";
--    hash = "sha256-Ra7Ig9IMWouMIadx6mg/pe8GlgLCavR6OsPjqgySTCw=";
-+    hash = "sha256-LaSlAYFvx/HHdfmc9J+KScVQ9JFGS98Yfihzn8F7t3g=";
-   };
- 
-   sourceRoot = "${src.name}/src/postgrest";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499763`
+Commit: `97fa4ba01725b32ced36e58556244d6b182879bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 39 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- nixpkgs-manual
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
