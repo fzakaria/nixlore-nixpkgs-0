@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-tests: 1.1.2 -> 1.1.5
-Date: Sat, 14 Mar 2026 20:06:15 +0000
-Message-ID: <495584.closed.1773518775@nixpkgs.nixlore.dev>
-In-Reply-To: <495584@nixpkgs.nixlore.dev>
-References: <495584@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: Strips SSH_AUTH_SOCK from the environment passed to SSH
+Date: Sat, 14 Mar 2026 23:18:36 +0000
+Message-ID: <495798.closed.1773530316@nixpkgs.nixlore.dev>
+In-Reply-To: <495798@nixpkgs.nixlore.dev>
+References: <495798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495584
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495798
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
