@@ -1,15 +1,15 @@
-From: "aikdog" <aikdog@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: telegram-desktop
-Date: Sat, 14 Mar 2026 07:06:04 +0000
-Message-ID: <499656.c4059869881@nixpkgs.nixlore.dev>
-In-Reply-To: <499656@nixpkgs.nixlore.dev>
-References: <499656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: drop
+Date: Sat, 14 Mar 2026 07:07:14 +0000
+Message-ID: <499706.r3948325587@nixpkgs.nixlore.dev>
+In-Reply-To: <499706@nixpkgs.nixlore.dev>
+References: <499706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499656#issuecomment-4059869881
-X-GitHub-Login: aikdog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499706#pullrequestreview-3948325587
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I do this? I just couldn't update via nixos-rebuild switch --upgrade. The build tripped over telegram-desktop, so I tried to build it manually using nix-shell -p telegram-desktop.
+PR title and commit message should be changed to duckstation without the "-"
