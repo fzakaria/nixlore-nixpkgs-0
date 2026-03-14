@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Fri, 13 Mar 2026 19:39:57 +0000
-Message-ID: <458881.c4057533898@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 08:24:58 +0000
+Message-ID: <458881.c4060018954@nixpkgs.nixlore.dev>
 In-Reply-To: <458881@nixpkgs.nixlore.dev>
 References: <458881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#issuecomment-4057533898
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#issuecomment-4060018954
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Luckily it is not done by default so there is not much to worry about. It is just possible to do it in the future.
+Closing and reopening to fix CI, see https://github.com/NixOS/nixpkgs/issues/499751
+
+Edit: Since this is staging, we need to wait until the fix is in staging. Should work after that though
