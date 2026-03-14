@@ -1,46 +1,67 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] email-oauth2-proxy: init at 2025-10-04
-Date: Sat, 14 Mar 2026 07:02:22 +0000
-Message-ID: <499765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] email-oauth2-proxy: 2025-10-04 -> 2025-10-04
+Date: Sat, 14 Mar 2026 07:02:23 +0000
+Message-ID: <499765.patch.bf968291ba1b@nixpkgs.nixlore.dev>
+In-Reply-To: <499765@nixpkgs.nixlore.dev>
+References: <499765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499765/commits/bf968291ba1bec8faa3fc3788ce6ec8dbb65c2f4
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499765
-base-commit: 975dad1a84d727dce241bb41b27191948fa5a956
+ .../by-name/em/email-oauth2-proxy/package.nix | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/em/email-oauth2-proxy/package.nix
+
+diff --git a/pkgs/by-name/em/email-oauth2-proxy/package.nix b/pkgs/by-name/em/email-oauth2-proxy/package.nix
+new file mode 100644
+index 000000000000..c71529db0276
+--- /dev/null
++++ b/pkgs/by-name/em/email-oauth2-proxy/package.nix
+@@ -0,0 +1,42 @@
++{
++  fetchFromGitHub,
++  lib,
++  python3Packages,
++}:
++python3Packages.buildPythonPackage rec {
++  pname = "email-oauth2-proxy";
++  version = "2025-10-04";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "simonrob";
++    repo = "email-oauth2-proxy";
++    tag = version;
++    hash = "sha256-ZWacjTO+2xeZv8lwcU5tFYsF61p7hduPQB1iOCSdeS4=";
++  };
++
++  build-system = [ python3Packages.setuptools ];
++  dependencies = with python3Packages; [
++    cryptography
++    prompt-toolkit
++    pyasyncore
++    pyjwt
++    # GUI dependencies
++    packaging
++    pillow
++    pystray
++    pywebview
++    timeago
++  ];
++
++  pythonImportsCheck = [ "emailproxy" ];
++
++  meta = {
++    changelog = "https://github.com/simonrob/email-oauth2-proxy/releases/tag/${version}";
++    mainProgram = "emailproxy";
++    maintainers = with lib.maintainers; [ xddxdd ];
++    description = "IMAP/POP/SMTP proxy that transparently adds OAuth 2.0 authentication for email clients";
++    homepage = "https://github.com/simonrob/email-oauth2-proxy";
++    license = with lib.licenses; [ asl20 ];
++  };
++}
