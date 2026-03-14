@@ -1,36 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "stupidcomputer" <stupidcomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cbqn: 0.10.0 -> 0.11.0
-Date: Sat, 14 Mar 2026 04:41:00 +0000
-Message-ID: <499531.c4059519486@nixpkgs.nixlore.dev>
-In-Reply-To: <499531@nixpkgs.nixlore.dev>
-References: <499531@nixpkgs.nixlore.dev>
+Subject: Re: nixos/logkeys: Service starts before device file is created
+Date: Sat, 14 Mar 2026 04:46:18 +0000
+Message-ID: <499330.c4059526958@nixpkgs.nixlore.dev>
+In-Reply-To: <499330@nixpkgs.nixlore.dev>
+References: <499330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499531#issuecomment-4059519486
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499330#issuecomment-4059526958
+X-GitHub-Login: stupidcomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hmm. The way I see it, there are two cases.
+1. There is a device node specified, in which case we transform the .device attribute and fill in the after= attribute for the systemd unit. This is fine.
+2. When there is no device node specified, it's not immediately clear what logkeys does. Reading the man page, I get the impression that it "figures out" what the keyboard device node is, but I'm unsure how that process actually works.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499531`
-Commit: `843c85a4c897c7575c3d049881f34e19c7a2be2c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- bqn (mbqn)
-- cbqn
-- cbqn-replxx
-- cbqn-standalone
-- cbqn-standalone-replxx
-- cbqn-standalone.dev
-- cbqn-standalone.lib
-- cbqn.dev
-- cbqn.lib
-- nixpkgs-manual
+A hacky way to address case 2 is to make the service require getty.target. Presumably, when your console login prompts are initialized, all the input devices you'd want to log would be initialized, too. Or perhaps make the service restart with exponential backoff? A combination of the two?
