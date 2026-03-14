@@ -1,48 +1,32 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pince: fix qt wrapping
-Date: Sat, 14 Mar 2026 22:56:58 +0000
-Message-ID: <499937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pince: fix qt wrapping
+Date: Sat, 14 Mar 2026 22:56:59 +0000
+Message-ID: <499937.patch.8564444da959@nixpkgs.nixlore.dev>
+In-Reply-To: <499937@nixpkgs.nixlore.dev>
+References: <499937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499937/commits/8564444da959bb174f5411b88dd3c883c92afc06
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hook provided by wrapQtAppsHook only apply to ELF files, so the python script won't be wrapped. Fix by appending qtWrapperArgs to makeWrapperArgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The hook provided by wrapQtAppsHook only apply to ELF files, so the python
+script won't be wrapped. Fix by appending qtWrapperArgs to makeWrapperArgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499937
-base-commit: 557e6a9892434f7a7247907d3aa12cbdb068649e
+ pkgs/by-name/pi/pince/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
+index 9a757ae3c59d..56b58079f7e1 100644
+--- a/pkgs/by-name/pi/pince/package.nix
++++ b/pkgs/by-name/pi/pince/package.nix
+@@ -164,6 +164,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   '';
+ 
+   postFixup = ''
++    makeWrapperArgs="$makeWrapperArgs ''${qtWrapperArgs[*]}"
+     wrapPythonProgramsIn "$out/lib/pince" "$out ''${pythonPath[*]}"
+   '';
+ 
