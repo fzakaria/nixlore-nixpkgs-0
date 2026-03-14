@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dichgrem" <Dichgrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webdav: 5.11.1 -> 5.11.2
-Date: Sat, 14 Mar 2026 08:53:45 +0000
-Message-ID: <499781.patch.7b2046c71d88@nixpkgs.nixlore.dev>
-In-Reply-To: <499781@nixpkgs.nixlore.dev>
-References: <499781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gui-for-singbox: 1.19.0 -> 1.21.0
+Date: Sat, 14 Mar 2026 09:00:45 +0000
+Message-ID: <499782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499781/commits/7b2046c71d88f4848e057233493d8a150ced3455
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499782
+X-GitHub-Login: Dichgrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webdav/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update gui-for-singbox from 1.19.0 to 1.21.0.
 
-diff --git a/pkgs/by-name/we/webdav/package.nix b/pkgs/by-name/we/webdav/package.nix
-index 9c4f91ca2874..edf3356c920e 100644
---- a/pkgs/by-name/we/webdav/package.nix
-+++ b/pkgs/by-name/we/webdav/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "webdav";
--  version = "5.11.1";
-+  version = "5.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "hacdias";
-     repo = "webdav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YkVw5hlN6Sl7gUzJdmELRkabFUwS+9ILaOUUBbdO0tY=";
-+    hash = "sha256-OVR+64g02bT7K1LDKCW7O7kGjhkjovIDIrDUXNK189k=";
-   };
- 
--  vendorHash = "sha256-pI4VJQeYz5/6N7wLpwxKw5754DQyINFlu3WGR2aCdAQ=";
-+  vendorHash = "sha256-OmYXNpzx3GWw0hxMdMyQARE89JXeiamwOS4KclLjRwU=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+Changelog: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/tag/v1.21.0
+
+Changes required beyond version bump:
+- Updated `vendorHash` and `pnpmDeps.hash` for new dependencies
+- Updated `xdg-path-and-restart-patch.patch`: the XDG path hunk is no longer needed as upstream now uses `os.Executable()` to set `BasePath` in `CreateApp`; kept only the `RestartApp` hunk which still applies
+- Added `go_1_26` as the build Go toolchain since `go.mod` now requires `go 1.26`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499782
+base-commit: 99d8275183c98233996c5922832aa8180871e2df
