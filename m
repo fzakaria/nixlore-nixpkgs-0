@@ -1,40 +1,61 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] gnome-secrets: 12.0 -> 12.3
-Date: Sat, 14 Mar 2026 19:47:15 +0000
-Message-ID: <499900.patch.e1c8a65c0304@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] identity: 25.03 -> 25.10.1
+Date: Sat, 14 Mar 2026 19:47:16 +0000
+Message-ID: <499900.patch.098713dbc3ef@nixpkgs.nixlore.dev>
 In-Reply-To: <499900@nixpkgs.nixlore.dev>
 References: <499900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900/commits/e1c8a65c0304d83d3914451d44ec764f4713c3dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900/commits/098713dbc3ef4959580027d7cbbe4d47ae1ad4c9
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnome-secrets/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/id/identity/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-secrets/package.nix b/pkgs/by-name/gn/gnome-secrets/package.nix
-index 99d5586c3965..09630455f5fd 100644
---- a/pkgs/by-name/gn/gnome-secrets/package.nix
-+++ b/pkgs/by-name/gn/gnome-secrets/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
+index 543c906f90ec..761d26f02dec 100644
+--- a/pkgs/by-name/id/identity/package.nix
++++ b/pkgs/by-name/id/identity/package.nix
+@@ -12,6 +12,7 @@
+   gtk4,
+   lcms,
+   libadwaita,
++  libglycin-gtk4,
+   libseccomp,
+   libwebp,
+   meson,
+@@ -26,19 +27,19 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gnome-secrets";
--  version = "12.0";
-+  version = "12.3";
-   pyproject = false;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "identity";
+-  version = "25.03";
++  version = "25.10.1";
  
    src = fetchFromGitLab {
-@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "World";
-     repo = "secrets";
-     tag = finalAttrs.version;
--    hash = "sha256-U+ez/rhaXROcLdXhFY992YzIRBCkR05hxkAYbWIpa/A=";
-+    hash = "sha256-ypkzswfX/qdVtMja2oky8Gein2BO1gzDvjbtcd3Javc=";
+     domain = "gitlab.gnome.org";
+     owner = "YaLTeR";
+     repo = "identity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JZyhT220ARZ2rX0CZYeFkHx8i9ops7TcfGje0NKebnU=";
++    hash = "sha256-ThccOze4BkqAprk1Yt+Ughts0DFbBwLDYd4iE8ZMwxo=";
    };
  
-   postPatch = ''
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-RCSTxtHXkLsH8smGp2XzQeV9SSpLx5llrFg3cgIsWKY=";
++    hash = "sha256-Do+20wh9F8xE+fA9Sg+8uyRojOF7Ih4taL/pZszU6xc=";
+   };
+ 
+   strictDeps = true;
+@@ -69,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk4
+     lcms
+     libadwaita
++    libglycin-gtk4
+     libseccomp
+     libwebp
+   ];
