@@ -1,43 +1,51 @@
-From: "Seong Yong-ju" <sei40kr@gmail.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-fstar: init at 0-unstable-2026-03-14
-Date: Sat, 14 Mar 2026 03:56:32 +0000
-Message-ID: <499745.patch.05e36fdccadd@nixpkgs.nixlore.dev>
-In-Reply-To: <499745@nixpkgs.nixlore.dev>
-References: <499745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxfmt: 0.27.0 -> 0.40.0
+Date: Sat, 14 Mar 2026 03:59:17 +0000
+Message-ID: <499724.c4059407303@nixpkgs.nixlore.dev>
+In-Reply-To: <499724@nixpkgs.nixlore.dev>
+References: <499724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499745/commits/05e36fdccadd2113c56e4c9caadf9a7072baa110
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499724#issuecomment-4059407303
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
----
- .../tree-sitter/grammars/grammar-sources.nix        | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index d3dc2d7673a5..c7d8c9094116 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -726,6 +726,19 @@
-     };
-   };
- 
-+  fstar = {
-+    version = "0-unstable-2026-03-14";
-+    url = "github:sei40kr/tree-sitter-fstar";
-+    rev = "cdb06d462e0ee727c313f3e07c71bc2d288e0f89";
-+    hash = "sha256-kGFP+MbZ10qS13n8pcI6YhIS6xWjDtuqZSeIiPSO7pM=";
-+    meta = {
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [
-+        sei40kr
-+      ];
-+    };
-+  };
-+
-   gas = {
-     version = "0.0.1-unstable-2023-09-15";
-     url = "github:sirius94/tree-sitter-gas";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499724`
+Commit: [`75749833b54d787669cedd14a365642170c0b872`](https://github.com/NixOS/nixpkgs/commit/75749833b54d787669cedd14a365642170c0b872) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75749833b54d787669cedd14a365642170c0b872..pull/499724/head))
+Merge: [`46e0cc9ae683c9c6b63fd418f114d01eea05cc50`](https://github.com/NixOS/nixpkgs/commit/46e0cc9ae683c9c6b63fd418f114d01eea05cc50)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23079588065
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxfmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxfmt
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oxfmt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oxfmt
