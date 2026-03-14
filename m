@@ -1,29 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.6.0 -> 7.7.0
-Date: Sat, 14 Mar 2026 23:17:53 +0000
-Message-ID: <499888.c4061652592@nixpkgs.nixlore.dev>
-In-Reply-To: <499888@nixpkgs.nixlore.dev>
-References: <499888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hf-xet: 1.3.2 -> 1.4.2
+Date: Sat, 14 Mar 2026 23:18:39 +0000
+Message-ID: <499936.c4061653899@nixpkgs.nixlore.dev>
+In-Reply-To: <499936@nixpkgs.nixlore.dev>
+References: <499936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499888#issuecomment-4061652592
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499936#issuecomment-4061653899
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RoGreat wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: RoGreat is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 499936 --package python314Packages.transformers --package python313Packages.transformers`
+Commit: `96666762d1c3ee439fae3f20632c249bd4978f68`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
