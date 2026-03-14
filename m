@@ -1,16 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gvfs:_1.58.2_=E2=86=92_1.58.4?=
-Date: Sat, 14 Mar 2026 02:17:08 +0000
-Message-ID: <499592.c4059191645@nixpkgs.nixlore.dev>
-In-Reply-To: <499592@nixpkgs.nixlore.dev>
-References: <499592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: fix `can't resolve man7/groff_man.7` error when running `man man`
+Date: Sat, 14 Mar 2026 02:17:10 +0000
+Message-ID: <499732.c4059191789@nixpkgs.nixlore.dev>
+In-Reply-To: <499732@nixpkgs.nixlore.dev>
+References: <499732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499592#issuecomment-4059191645
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499732#issuecomment-4059191789
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #499735
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499732 --additional-package nixosTests.man`
+Commit: `082660093584bffe39c5f12fec3a562bda373e20`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.man
+
+  :white_check_mark: 2 packages built:
+
+- man-pages
+- man-pages.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.man
+
+  :white_check_mark: 2 packages built:
+
+- man-pages
+- man-pages.man
