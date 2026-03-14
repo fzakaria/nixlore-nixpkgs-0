@@ -1,22 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fuse3: define alias on Darwin
-Date: Sat, 14 Mar 2026 11:12:53 +0000
-Message-ID: <497429.rc2935131967@nixpkgs.nixlore.dev>
-In-Reply-To: <497429.rc2923247555@nixpkgs.nixlore.dev>
-References: <497429@nixpkgs.nixlore.dev> <497429.rc2923247555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-03-07
+Date: Sat, 14 Mar 2026 11:19:09 +0000
+Message-ID: <497493.c4060311407@nixpkgs.nixlore.dev>
+In-Reply-To: <497493@nixpkgs.nixlore.dev>
+References: <497493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497429#discussion_r2935131967
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497493#issuecomment-4060311407
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btfs/package.nix b/pkgs/by-name/bt/btfs/package.nix
-> @@ -22,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
->      sha256 = "sha256-JuofC4TpbZ56qiUrHeoK607YHVbwqwLGMIdUpsTm9Ic=";
->    };
->  
-> +  patches = [
+@aqrln `prisma-engines_6` is broken: https://hydra.nixos.org/build/323470067
+Probably due to rust update?
 
-As the PR for the patch hasn't been merged upstream, it should be fine as it is.
+EDIT: patching the `metrics` dependency to use 0.23.1 instead of 0.23.0 should fix the issue: https://github.com/metrics-rs/metrics/commits/metrics-v0.23.1/
