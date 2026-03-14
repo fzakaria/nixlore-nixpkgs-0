@@ -1,42 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "niklasthorild" <niklasthorild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uproot: 5.7.1 -> 5.7.2
-Date: Sat, 14 Mar 2026 11:47:18 +0000
-Message-ID: <499805.patch.83fba023e5e7@nixpkgs.nixlore.dev>
-In-Reply-To: <499805@nixpkgs.nixlore.dev>
-References: <499805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qidi-studio: 2.04.01.11 > 2.05.01.52
+Date: Sat, 14 Mar 2026 11:50:46 +0000
+Message-ID: <499804.c4060385959@nixpkgs.nixlore.dev>
+In-Reply-To: <499804@nixpkgs.nixlore.dev>
+References: <499804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499805/commits/83fba023e5e7e874c83b85a016c31d369fef10f5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499804#issuecomment-4060385959
+X-GitHub-Login: niklasthorild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/uproot5/compare/v5.7.1...v5.7.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.7.2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499804`
+Commit: [`55633938af6286f39a275b2d3015ab7c5d8c7a1b`](https://github.com/NixOS/nixpkgs/commit/55633938af6286f39a275b2d3015ab7c5d8c7a1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55633938af6286f39a275b2d3015ab7c5d8c7a1b..pull/499804/head))
+Merge: [`1ae1a4551ddb47cc82e7eea091f68080fb3af81a`](https://github.com/NixOS/nixpkgs/commit/1ae1a4551ddb47cc82e7eea091f68080fb3af81a)
+
+Logs: https://github.com/niklasthorild/nixpkgs-review-gha/actions/runs/23087282595
+
 ---
- pkgs/development/python-modules/uproot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index b9b7d6f2ffd1..4053ad783d6b 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uproot";
--  version = "5.7.1";
-+  version = "5.7.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-06pMcL2o5hHZLEbi8vdYhAAs5BBkHAskNHUB1o48KDU=";
-+    hash = "sha256-5FTGUYn+wveNA10ccIVmDuAmAuCZ5DdMAhRXRIgExg8=";
-   };
- 
-   build-system = [
+  :white_check_mark: 1 package built:
+
+- qidi-studio
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
