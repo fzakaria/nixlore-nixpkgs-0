@@ -1,45 +1,41 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] man-pages: fix `can't resolve man7/groff_man.7` error when running `man man`
-Date: Sat, 14 Mar 2026 02:06:30 +0000
-Message-ID: <499732.patch.082660093584@nixpkgs.nixlore.dev>
-In-Reply-To: <499732@nixpkgs.nixlore.dev>
-References: <499732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dovecot: add missing dependency libxcrypt
+Date: Sat, 14 Mar 2026 02:15:10 +0000
+Message-ID: <499731.c4059184720@nixpkgs.nixlore.dev>
+In-Reply-To: <499731@nixpkgs.nixlore.dev>
+References: <499731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499732/commits/082660093584bffe39c5f12fec3a562bda373e20
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499731#issuecomment-4059184720
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #498875
----
- pkgs/by-name/ma/man-pages/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/man-pages/package.nix b/pkgs/by-name/ma/man-pages/package.nix
-index b8427e1ac992..be1ac104d5af 100644
---- a/pkgs/by-name/ma/man-pages/package.nix
-+++ b/pkgs/by-name/ma/man-pages/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   directoryListingUpdater,
-   gawk,
-+  groff,
-   man,
-   pcre2,
-   nixosTests,
-@@ -27,6 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-0Y8hpgKwl3ilqQlr8b6EQbdzPpmBUEdKzPcD0WX06/Q=";
-   };
- 
-+  # See https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man7/man.7,
-+  # https://github.com/NixOS/nixpkgs/issues/498875
-+  postPatch = ''
-+    substituteInPlace man/man7/man.7 \
-+      --replace-fail '.so man7/groff_man.7' '.so ${lib.getMan groff}/share/man/man7/groff_man.7'
-+  '';
-+
-   nativeInstallCheckInputs = [
-     gawk
-     man
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499731`
+Commit: [`c3aa8fdacb81f016efff84f7c4c6568cee3affea`](https://github.com/NixOS/nixpkgs/commit/c3aa8fdacb81f016efff84f7c4c6568cee3affea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3aa8fdacb81f016efff84f7c4c6568cee3affea..pull/499731/head))
+Merge: [`96269fce9d08e46ac71bcca38703c895b8571a37`](https://github.com/NixOS/nixpkgs/commit/96269fce9d08e46ac71bcca38703c895b8571a37)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/23077926385
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- dovecot
+- dovecot-fts-flatcurve
+- dovecot_pigeonhole
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- dovecot
+- dovecot-fts-flatcurve
+- dovecot_pigeonhole
