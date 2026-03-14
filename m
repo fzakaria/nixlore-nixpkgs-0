@@ -1,38 +1,47 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] junction: 1.9 -> 1.12
-Date: Sat, 14 Mar 2026 19:47:18 +0000
-Message-ID: <499900.patch.795598af7cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] komikku: 1.103.0 -> 1.105.0
+Date: Sat, 14 Mar 2026 19:47:19 +0000
+Message-ID: <499900.patch.6fd8510460f6@nixpkgs.nixlore.dev>
 In-Reply-To: <499900@nixpkgs.nixlore.dev>
 References: <499900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900/commits/795598af7cb3f338d3d635ca0fab8b4eec9596da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900/commits/6fd8510460f67daa1feabd5d52f89dbfb5a41363
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/junction/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ko/komikku/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ju/junction/package.nix b/pkgs/by-name/ju/junction/package.nix
-index e6184d85a8a4..c6e995abf3f9 100644
---- a/pkgs/by-name/ju/junction/package.nix
-+++ b/pkgs/by-name/ju/junction/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index 3a101293ac5c..58d41211f771 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -24,14 +24,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "junction";
--  version = "1.9";
-+  version = "1.12";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "komikku";
+-  version = "1.103.0";
++  version = "1.105.0";
+   pyproject = false;
  
-   src = fetchFromGitHub {
-     owner = "sonnyp";
-     repo = "junction";
+   src = fetchFromCodeberg {
+     owner = "valos";
+     repo = "Komikku";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-gnFig8C46x73gAUl9VVx3Y3hrhEVeP/DvaYHYuv9RTg=";
-+    hash = "sha256-sl/NeElAp/SWHp0BdXycrZYCgm4I4MFx/uHnQf78H8g=";
-     fetchSubmodules = true;
+-    hash = "sha256-1RYuaVIdiADAmbzXG8vi1eNoDh8yBL3aVfBsMiGd3h4=";
++    hash = "sha256-Zd+YUFnklu6JbytT/oS8hUU+IcqMfF4f/u6OKmg8uT4=";
    };
  
+   nativeBuildInputs = [
+@@ -62,6 +62,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     dateparser
+     ebooklib
+     emoji
++    jxlpy
+     keyring
+     lxml
+     natsort
