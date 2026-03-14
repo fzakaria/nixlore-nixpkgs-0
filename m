@@ -1,68 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "frostplexx" <frostplexx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.lancedb: 0.27.1 -> 0.29.2
-Date: Sat, 14 Mar 2026 12:10:03 +0000
-Message-ID: <499810.patch.1a0cf97a2458@nixpkgs.nixlore.dev>
-In-Reply-To: <499810@nixpkgs.nixlore.dev>
-References: <499810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] tidal: init at 2.41.3
+Date: Sat, 14 Mar 2026 12:15:03 +0000
+Message-ID: <499811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499810/commits/1a0cf97a2458826902c54be9c978cee36d79977f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499811
+X-GitHub-Login: frostplexx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lancedb/compare/python-v0.27.1...python-v0.29.2
+This PR adds the official macOS client for the streaming platform TIDAL (https://tidal.com/) to nixpkgs. While a similar package called `tidal-hifi` already exists, that one is a community maintained web wrapper that only works on Linux while the package in my PR only works on macOS (aarch64-darwin & x86_64-darwin). I modeled the package definition and update approach after the already existing spotify package found in `pkgs/by-name/sp/spotify`.
 
-Changelog: https://github.com/lancedb/lancedb/releases/tag/python-v0.29.2
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/lancedb/default.nix          | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
-index b93c9c035f6d..afa7092d857d 100644
---- a/pkgs/development/python-modules/lancedb/default.nix
-+++ b/pkgs/development/python-modules/lancedb/default.nix
-@@ -42,21 +42,21 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lancedb";
--  version = "0.27.1";
-+  version = "0.29.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lancedb";
-     repo = "lancedb";
-     tag = "python-v${finalAttrs.version}";
--    hash = "sha256-pWrwv3VtfkfOKnkiiu26yRDrDrsNxb+0r/kcNHwzmhU=";
-+    hash = "sha256-sOgRGn0romt5xJ70c+GSqNoRAp0D9F9hEq6bm7JRK/Y=";
-   };
- 
-   buildAndTestSubdir = "python";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-U1Od4lhaaGdYF3TISfRWY7sRmyyniZqLofBCnYAo1ew=";
-+    hash = "sha256-GQA5RuxpYmrNqNrpW4GLZlXrphflErmR5PeeVcs6ZJQ=";
-   };
- 
-   build-system = [ rustPlatform.maturinBuildHook ];
-@@ -110,6 +110,17 @@ buildPythonPackage (finalAttrs: {
-     # Requires internet access
-     # RuntimeError: lance error: LanceError(IO): Generic S3 error
-     "test_bucket_without_dots_passes"
-+
-+    # lance_namespace.errors.UnsupportedOperationError: Not supported: create_empty_table
-+    "TestAsyncNamespaceConnection"
-+    "TestNamespaceConnection"
-+
-+    # Failed: DID NOT RAISE <class 'Exception'>
-+    "test_merge_insert"
-+
-+    # TypeError: FFILanceTableProvider.__datafusion_table_provider__() missing 1 required positional
-+    # argument: 'session'
-+    "test_sql_query"
-   ]
-   ++ lib.optionals (pythonAtLeast "3.14") [
-     # TypeError: Converting Pydantic type to Arrow Type: unsupported type
+GitHub: https://github.com/NixOS/nixpkgs/pull/499811
+base-commit: dffcb220206ddf707bc2a1f7be57968f32d37c5a
