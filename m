@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 06.02.04 -> 06.02.05
-Date: Fri, 13 Mar 2026 09:12:08 +0000
-Message-ID: <498055.merged.1773393128@nixpkgs.nixlore.dev>
-In-Reply-To: <498055@nixpkgs.nixlore.dev>
-References: <498055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 6170 -> 6194
+Date: Sat, 14 Mar 2026 03:20:54 +0000
+Message-ID: <497998.merged.1773458454@nixpkgs.nixlore.dev>
+In-Reply-To: <497998@nixpkgs.nixlore.dev>
+References: <497998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498055
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497998
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba50ddb5498b3612fab38de26a94539f33dad73c.
+Merged into master as e1eea000971c1da067628dc05141db6b78d30080.
