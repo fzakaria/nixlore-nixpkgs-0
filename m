@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsender: init at 1.5.7
-Date: Sat, 14 Mar 2026 08:25:43 +0000
-Message-ID: <499685.reopened.1773476743@nixpkgs.nixlore.dev>
-In-Reply-To: <499685@nixpkgs.nixlore.dev>
-References: <499685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle: use default CVC5
+Date: Sat, 14 Mar 2026 08:26:11 +0000
+Message-ID: <499566.c4060020392@nixpkgs.nixlore.dev>
+In-Reply-To: <499566@nixpkgs.nixlore.dev>
+References: <499566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499685
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499566#issuecomment-4060020392
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thanks again. Closing then.
