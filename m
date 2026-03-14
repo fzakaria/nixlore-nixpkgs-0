@@ -1,32 +1,52 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.types: use isType for optionType
-Date: Sat, 14 Mar 2026 23:19:44 +0000
-Message-ID: <499943.patch.fe137784962d@nixpkgs.nixlore.dev>
-In-Reply-To: <499943@nixpkgs.nixlore.dev>
-References: <499943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.fff-nvim: 896355b-unstable-2026-02-07 -> 1001eb8-unstable-2026-03-13
+Date: Sat, 14 Mar 2026 23:22:28 +0000
+Message-ID: <499944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499943/commits/fe137784962d31dd7164b2094618a4c53d52e3a7
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499944
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: cinereal <cinereal@riseup.net>
----
- lib/types.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Updated [fff-nvim](https://github.com/dmtrKovalenko/fff.nvim) to `1001eb8-unstable-2026-03-13`.
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 4a859694a6e8..25286303f11e 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -1185,7 +1185,7 @@ rec {
-     name = "optionType";
-     description = "optionType";
-     descriptionClass = "noun";
--    check = value: value._type or null == "option-type";
-+    check = isType "option-type";
-     merge =
-       loc: defs:
-       if length defs == 1 then
+Added `bindgenHook` and a `ZIG` executable for the new upstream zlob build step.
+
+Skipped the upstream `test_update_check_end_to_end` test, which required curl and GitHub access.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499944
+base-commit: 4a9a590d26fc7688ee22ff332525c0b377bcada1
