@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.orbax-checkpoint: 0.11.30 -> 0.11.33
-Date: Sat, 14 Mar 2026 12:18:21 +0000
-Message-ID: <499410.r3948781837@nixpkgs.nixlore.dev>
-In-Reply-To: <499410@nixpkgs.nixlore.dev>
-References: <499410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jadx: 1.5.3 -> 1.5.5
+Date: Sat, 14 Mar 2026 12:23:59 +0000
+Message-ID: <499518.r3948786410@nixpkgs.nixlore.dev>
+In-Reply-To: <499518@nixpkgs.nixlore.dev>
+References: <499518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499410#pullrequestreview-3948781837
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499518#pullrequestreview-3948786410
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Tested on aarch64-darwin
+
+Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
