@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.5.9 -> 3.5.10
-Date: Sat, 14 Mar 2026 15:51:55 +0000
-Message-ID: <499368.c4060753403@nixpkgs.nixlore.dev>
-In-Reply-To: <499368@nixpkgs.nixlore.dev>
-References: <499368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.telethon, mautrix-telethon: fix build
+Date: Sat, 14 Mar 2026 15:52:46 +0000
+Message-ID: <499456.rc2935432052@nixpkgs.nixlore.dev>
+In-Reply-To: <499456.patch.a73ecb8d7a09@nixpkgs.nixlore.dev>
+References: <499456@nixpkgs.nixlore.dev> <499456.patch.a73ecb8d7a09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499368#issuecomment-4060753403
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456#discussion_r2935432052
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
+> @@ -1,31 +1,46 @@
+> [...]
+> +        changelog = "https://github.com/tulir/Telethon/releases/tag/${finalAttrs.src.tag}";
+> +      };
+> +    }
+> +  );
+> +
+> +  ruamel-yaml = python3.pkgs.ruamel-yaml.overrideAttrs (
+> +    finalAttrs: previousAttrs: {
+> +      version = "0.18.17";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-499368-to-release-25.11 origin/release-25.11
-cd .worktree/backport-499368-to-release-25.11
-git switch --create backport-499368-to-release-25.11
-git cherry-pick -x d6b51d04295a54b5ca34f36ce30aae26f6a514bb
-```
+Could we use `pythonRelaxDeps` here instead? Looks like this would work when relaxing `ruamel.yaml` instead of `ruamel_yaml`.
