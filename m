@@ -1,17 +1,17 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vikunja: add user/group, allow secret management
-Date: Sat, 14 Mar 2026 18:45:02 +0000
-Message-ID: <499488.c4061074082@nixpkgs.nixlore.dev>
-In-Reply-To: <499488@nixpkgs.nixlore.dev>
-References: <499488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] watchman: 2026.01.19.00 -> 2026.03.16.00
+Date: Sat, 14 Mar 2026 19:01:28 +0000
+Message-ID: <499286.r3949162696@nixpkgs.nixlore.dev>
+In-Reply-To: <499286@nixpkgs.nixlore.dev>
+References: <499286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499488#issuecomment-4061074082
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499286#pullrequestreview-3949162696
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to be complete: There is a way to keep the Dynamic user via systemd creds load/inject at the price of configuration flexibility and complexity for the user/integrator. 
+Changes requested.
 
-I can update the PR, your product, your choice.
+`fizz` fails to build. (I realize this is marked as a draft though, just noting this for now. I can review this properly once it’s undrafted.)
