@@ -1,15 +1,15 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services/misc/soft-serve: service does not have permissions to execute hooks
-Date: Sat, 14 Mar 2026 20:47:12 +0000
-Message-ID: <498748.c4061358883@nixpkgs.nixlore.dev>
-In-Reply-To: <498748@nixpkgs.nixlore.dev>
-References: <498748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 2.07 -> 2.11
+Date: Sat, 14 Mar 2026 20:49:09 +0000
+Message-ID: <498723.r3949269528@nixpkgs.nixlore.dev>
+In-Reply-To: <498723@nixpkgs.nixlore.dev>
+References: <498723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498748#issuecomment-4061358883
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498723#pullrequestreview-3949269528
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/systemd/systemd/issues/38443
+dummy review to trigger merge
