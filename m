@@ -1,38 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 10.4.1 -> 10.4.2
-Date: Sat, 14 Mar 2026 18:46:30 +0000
-Message-ID: <499887.patch.4d1ab5e467ab@nixpkgs.nixlore.dev>
-In-Reply-To: <499887@nixpkgs.nixlore.dev>
-References: <499887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyosmium: 4.2.0 -> 4.3.0
+Date: Sat, 14 Mar 2026 18:48:58 +0000
+Message-ID: <499879.c4061081675@nixpkgs.nixlore.dev>
+In-Reply-To: <499879@nixpkgs.nixlore.dev>
+References: <499879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499887/commits/4d1ab5e467ab19409a420d9a8dff9612d8eca83d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499879#issuecomment-4061081675
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/croc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/croc/package.nix b/pkgs/by-name/cr/croc/package.nix
-index 3978fb8333c9..775871d8567b 100644
---- a/pkgs/by-name/cr/croc/package.nix
-+++ b/pkgs/by-name/cr/croc/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "croc";
--  version = "10.4.1";
-+  version = "10.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = "croc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-BUwb/M4+iXffZt2285fjw2UYBeqA5QVqUgQPy74EOtg=";
-+    hash = "sha256-JZV02QZAS4OhnFdEB/EKm2FL0o4VmNSJIWNBdmIIdrE=";
-   };
- 
-   vendorHash = "sha256-/qPBHpCdEu1uBFFwE7uzmCcm4EL8TxUWdjiaFlUSxIU=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499879`
+Commit: [`7658fc6613342cb56d64638587e95f880199653c`](https://github.com/NixOS/nixpkgs/commit/7658fc6613342cb56d64638587e95f880199653c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7658fc6613342cb56d64638587e95f880199653c..pull/499879/head))
+Merge: [`004e82220966b5193d466ee38dbff91ee7932ab2`](https://github.com/NixOS/nixpkgs/commit/004e82220966b5193d466ee38dbff91ee7932ab2)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/23093839378
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- nominatim
+- nominatim.dist
+- osm2pgsql
+- python313Packages.pyosmium
+- python313Packages.pyosmium.dist
+- python314Packages.pyosmium
+- python314Packages.pyosmium.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- nominatim
+- nominatim.dist
+- osm2pgsql
+- python313Packages.pyosmium
+- python313Packages.pyosmium.dist
+- python314Packages.pyosmium
+- python314Packages.pyosmium.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- nominatim
+- nominatim.dist
+- osm2pgsql
+- python313Packages.pyosmium
+- python313Packages.pyosmium.dist
+- python314Packages.pyosmium
+- python314Packages.pyosmium.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- nominatim
+- nominatim.dist
+- osm2pgsql
+- python313Packages.pyosmium
+- python313Packages.pyosmium.dist
+- python314Packages.pyosmium
+- python314Packages.pyosmium.dist
