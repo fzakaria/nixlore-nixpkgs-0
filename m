@@ -1,8 +1,8 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pelican-{panel,wings}: init
-Date: Sat, 14 Mar 2026 08:26:08 +0000
-Message-ID: <485480.closed.1773476768@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2026 08:26:14 +0000
+Message-ID: <485480.reopened.1773476774@nixpkgs.nixlore.dev>
 In-Reply-To: <485480@nixpkgs.nixlore.dev>
 References: <485480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
