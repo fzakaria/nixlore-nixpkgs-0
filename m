@@ -1,48 +1,46 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buteo-syncfw: 0.11.10 -> 0.11.11
-Date: Sat, 14 Mar 2026 11:40:16 +0000
-Message-ID: <499801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buteo-syncfw: 0.11.10 -> 0.11.11
+Date: Sat, 14 Mar 2026 11:40:17 +0000
+Message-ID: <499801.patch.4bfbc79ecb4a@nixpkgs.nixlore.dev>
+In-Reply-To: <499801@nixpkgs.nixlore.dev>
+References: <499801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499801/commits/4bfbc79ecb4a046b108eff3b20f4812c319512d0
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sailfishos/buteo-syncfw/releases/tag/0.11.11
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499801
-base-commit: e034e386767a6d00b65ac951821835bd977a08f7
+ pkgs/by-name/bu/buteo-syncfw/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buteo-syncfw/package.nix b/pkgs/by-name/bu/buteo-syncfw/package.nix
+index 995c1c2ab369..fcfce62754b1 100644
+--- a/pkgs/by-name/bu/buteo-syncfw/package.nix
++++ b/pkgs/by-name/bu/buteo-syncfw/package.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buteo-syncfw";
+-  version = "0.11.10";
++  version = "0.11.11";
+ 
+   outputs = [
+     "out"
+@@ -26,12 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "sailfishos";
+     repo = "buteo-syncfw";
+     tag = finalAttrs.version;
+-    hash = "sha256-WZ70dFrQeHO0c9MM3wS8aWMd0DDhTW9Ks4hhw7pPmu8=";
++    hash = "sha256-t69jUOTCyVWlbEinCesm8YVnYuT+SQ10z+2GXAtAPTA=";
+   };
+ 
+   postPatch = ''
+     # Wildcard breaks file installation (tries to run ~ "install source/* target/*")
+-    substituteInPlace doc/doc.pri \
++    substituteInPlace doc/doc.pro \
+       --replace-fail 'htmldocs.files = $${PWD}/html/*' 'htmldocs.files = $${PWD}/html' \
+       --replace-fail '/usr/share/doc' "$doc/share/doc"
+ 
