@@ -1,22 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] swh: unbreak on `aarch64-darwin`
-Date: Sat, 14 Mar 2026 11:02:55 +0000
-Message-ID: <498641.rc2935122748@nixpkgs.nixlore.dev>
-In-Reply-To: <498641.patch.82223c4e5c3e@nixpkgs.nixlore.dev>
-References: <498641@nixpkgs.nixlore.dev> <498641.patch.82223c4e5c3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 148.0-1 -> 148.0.2-2
+Date: Sat, 14 Mar 2026 11:04:03 +0000
+Message-ID: <498625.c4060287859@nixpkgs.nixlore.dev>
+In-Reply-To: <498625@nixpkgs.nixlore.dev>
+References: <498625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498641#discussion_r2935122748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498625#issuecomment-4060287859
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swh-storage/default.nix b/pkgs/development/python-modules/swh-storage/default.nix
-> @@ -74,6 +75,8 @@ buildPythonPackage rec {
->  
->    pythonImportsCheck = [ "swh.storage" ];
->  
-> +  doCheck = !stdenv.hostPlatform.isDarwin;
+@DominicWrege wants to merge this PR.
 
-Can you please add a comment explaining why tests are disabled on darwin?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: DominicWrege is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DominicWrege is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
