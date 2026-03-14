@@ -1,44 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: fix `can't resolve man7/groff_man.7` error when running `man man`
-Date: Sat, 14 Mar 2026 02:17:10 +0000
-Message-ID: <499732.c4059191789@nixpkgs.nixlore.dev>
-In-Reply-To: <499732@nixpkgs.nixlore.dev>
-References: <499732@nixpkgs.nixlore.dev>
+Subject: Re: [Security Alert] Exposed API key(s) detected: AWS Access Key
+Date: Sat, 14 Mar 2026 02:18:35 +0000
+Message-ID: <499729.c4059195918@nixpkgs.nixlore.dev>
+In-Reply-To: <499729@nixpkgs.nixlore.dev>
+References: <499729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499732#issuecomment-4059191789
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499729#issuecomment-4059195918
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499732 --additional-package nixosTests.man`
-Commit: `082660093584bffe39c5f12fec3a562bda373e20`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.man
-
-  :white_check_mark: 2 packages built:
-
-- man-pages
-- man-pages.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.man
-
-  :white_check_mark: 2 packages built:
-
-- man-pages
-- man-pages.man
+This is slop, it's a fake key. Please confirm disclosures before opening spurious issues, and also use our issue template.
