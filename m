@@ -1,17 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: preserve SSH_AUTH_SOCK in subprocess environment
-Date: Sun, 15 Mar 2026 19:05:00 +0000
-Message-ID: <500180.r3950548116@nixpkgs.nixlore.dev>
-In-Reply-To: <500180@nixpkgs.nixlore.dev>
-References: <500180@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networking: Wake on WLAN requires manual enabling after every boot
+Date: Sun, 15 Mar 2026 19:08:38 +0000
+Message-ID: <500173.c4063694788@nixpkgs.nixlore.dev>
+In-Reply-To: <500173@nixpkgs.nixlore.dev>
+References: <500173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500180#pullrequestreview-3950548116
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500173#issuecomment-4063694788
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+This is implemented via a .link file, and changes to these files are not applied automatically by udevd, not even if the interface is brought down. If you want to trigger the changes manually without rebooting, see what `systemd.link(5)` says:
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+> ```
+> Example 3. (Re-)applying a .link file to an interface
+> 
+> After a new .link file has been created, or an existing .link file modified, the new settings may be applied to the
+> matching interface with the following commands:
+> 
+>    $ sudo udevadm control --reload
+>    $ sudo ip link set eth0 down
+>    $ sudo udevadm trigger --verbose --settle --action add /sys/class/net/eth0
+> ```
