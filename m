@@ -1,50 +1,48 @@
-From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] envoy-bin: 1.36.4 -> 1.36.5
-Date: Sun, 15 Mar 2026 17:05:08 +0000
-Message-ID: <500139.patch.275ca6eafd14@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pocket-id: fix CVE-2026-28513
+Date: Sun, 15 Mar 2026 17:05:09 +0000
+Message-ID: <500139.patch.c0ee3e77b5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/275ca6eafd1476589395f3524fbd5c6d8322160d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/c0ee3e77b5a52455d38f63120c523d37aa81686c
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/envoyproxy/envoy/releases/tag/v1.36.5
-Fixes: CVE-2026-26330
-Fixes: CVE-2026-26308
-Fixes: CVE-2026-26310
-Fixes: CVE-2026-26309
-Fixes: CVE-2026-26311
-
-Not-cherry-picked-because: security fix, not a backport
+Not-cherry-picked-because: unstable has advanced to the next major version
 ---
- pkgs/by-name/en/envoy-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/pocket-id/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
-index cd3c45cdcf34..03c2c2899153 100644
---- a/pkgs/by-name/en/envoy-bin/package.nix
-+++ b/pkgs/by-name/en/envoy-bin/package.nix
-@@ -8,7 +8,7 @@
-   versionCheckHook,
- }:
- let
--  version = "1.36.4";
-+  version = "1.36.5";
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "envoy-bin is not available for ${system}.";
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index 8982acac5b31..689839c8b58e 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   buildGo125Module,
+   stdenvNoCC,
+   nodejs,
+@@ -21,6 +22,16 @@ buildGo125Module (finalAttrs: {
+     hash = "sha256-mnmBwQ79sScTPM4Gh9g0x/QTmqm1TgxaOkww+bvs1b4=";
+   };
  
-@@ -21,8 +21,8 @@ let
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-28513.patch";
++      url = "https://github.com/pocket-id/pocket-id/commit/34890235ba8c2d856e3a121fdf59fe9d627e8596.patch?full_index=1";
++      hash = "sha256-Th1/J9M7kxcXyuNa0CZIIX1CuIS31Dx12+O4bzSxS0E=";
++    })
++  ];
++
++  patchFlags = [ "-p2" ];
++
+   sourceRoot = "${finalAttrs.src.name}/backend";
  
-   hash =
-     {
--      aarch64-linux = "sha256-RVUeO6MbI2j7gM9MEkshhXxU4Oga7jtwjr17C6P3VbE=";
--      x86_64-linux = "sha256-WjmAldjB3TY+zBC2udvYIVSo+7XrFVENX7fL250LDlk=";
-+      aarch64-linux = "sha256-vpqqORQ7EKFOGDJAzMqPJeLVEtckHVstO8xhQeWbOD0=";
-+      x86_64-linux = "sha256-Cr8NSvcI43QmaVpYkpTQbshoACmX6cii5SkUmfwZCxI=";
-     }
-     .${system} or throwSystem;
- in
+   vendorHash = "sha256-CmhPURPNwcpmD9shLrQPVKFGBirEMjq0Z4lmgMCpxS8=";
