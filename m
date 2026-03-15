@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairosvg: 2.8.2 -> 2.9.0
-Date: Sun, 15 Mar 2026 21:35:11 +0000
-Message-ID: <500204.reopened.1773610511@nixpkgs.nixlore.dev>
-In-Reply-To: <500204@nixpkgs.nixlore.dev>
-References: <500204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zarr: remove useless optional-dependencies
+Date: Sun, 15 Mar 2026 21:35:48 +0000
+Message-ID: <500175.rc2937386661@nixpkgs.nixlore.dev>
+In-Reply-To: <500175.rc2937164038@nixpkgs.nixlore.dev>
+References: <500175@nixpkgs.nixlore.dev> <500175.rc2937164038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500175#discussion_r2937386661
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+> @@ -94,67 +73,21 @@ buildPythonPackage (finalAttrs: {
+> [...]
+>    nativeCheckInputs = [
+> +    hypothesis
+> +    numpydoc
+> +    pytest-asyncio
+>      pytestCheckHook
+> +    tomlkit
+>    ]
+> -  ++ finalAttrs.finalPackage.passthru.optional-dependencies.cli
+
+> The diff shows that I just added a `;` to the end of it.
+
+OK.
