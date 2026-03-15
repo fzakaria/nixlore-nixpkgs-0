@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-api-python-client: 2.188.0 -> 2.192.0
-Date: Sat, 14 Mar 2026 20:51:17 +0000
-Message-ID: <490487.merged.1773521477@nixpkgs.nixlore.dev>
-In-Reply-To: <490487@nixpkgs.nixlore.dev>
-References: <490487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jxscout: init at 0.9.4
+Date: Sun, 15 Mar 2026 16:08:51 +0000
+Message-ID: <490238.c4063298444@nixpkgs.nixlore.dev>
+In-Reply-To: <490238@nixpkgs.nixlore.dev>
+References: <490238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490487
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490238#issuecomment-4063298444
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95ace28d31ffea067f1f8d96d1dbca68ac482487.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2863
