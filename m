@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zarf: 0.73.0 -> 0.73.1
-Date: Sun, 15 Mar 2026 23:53:53 +0000
-Message-ID: <500252.patch.80e60b70634c@nixpkgs.nixlore.dev>
-In-Reply-To: <500252@nixpkgs.nixlore.dev>
-References: <500252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apk-tools: 3.0.4 -> 3.0.5
+Date: Sun, 15 Mar 2026 23:55:24 +0000
+Message-ID: <500233.c4064214523@nixpkgs.nixlore.dev>
+In-Reply-To: <500233@nixpkgs.nixlore.dev>
+References: <500233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500252/commits/80e60b70634cc705033b42898ee7cb5b5acb0fe7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500233#issuecomment-4064214523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zarf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@nick-linux8 wants to merge this PR.
 
-diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
-index 8ff433db8ad7..427ce1f41f95 100644
---- a/pkgs/by-name/za/zarf/package.nix
-+++ b/pkgs/by-name/za/zarf/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "zarf";
--  version = "0.73.0";
-+  version = "0.73.1";
- 
-   src = fetchFromGitHub {
-     owner = "zarf-dev";
-     repo = "zarf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zl33nIUsThq1+uuT7C6OVkoICsQwx+RM8xGqZQt8Tm8=";
-+    hash = "sha256-vXvq4uzDzv9xCxIwv8GMaIfNUe0Df8qtEs9ZjCqtmBA=";
-   };
- 
--  vendorHash = "sha256-K8natFIvEomIcPTu73NsMWbN8D0qzWqLTLGjHrLSaK0=";
-+  vendorHash = "sha256-xjX96ZCRhLCtLffu1YHvhh4c79y9ZGp8jURNf00rM28=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nick-linux8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: nick-linux8 is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
