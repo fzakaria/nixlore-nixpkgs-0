@@ -1,35 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matter-server: fix fetching of PAA certificates from DCL
-Date: Sun, 15 Mar 2026 00:27:44 +0000
-Message-ID: <499926.rc2936037817@nixpkgs.nixlore.dev>
-In-Reply-To: <499926.patch.15d91b0af91b@nixpkgs.nixlore.dev>
-References: <499926@nixpkgs.nixlore.dev> <499926.patch.15d91b0af91b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 146.0.7680.75-1 -> 146.0.7680.80-1
+Date: Sun, 15 Mar 2026 00:31:22 +0000
+Message-ID: <499909.r3949508106@nixpkgs.nixlore.dev>
+In-Reply-To: <499909@nixpkgs.nixlore.dev>
+References: <499909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499926#discussion_r2936037817
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499909#pullrequestreview-3949508106
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
-> @@ -62,41 +62,43 @@ in
-> [...]
->          RuntimeDirectory = [ "matter-server/root" ];
->          RootDirectory = "%t/matter-server/root";
-> +        CacheDirectory = [ "matter-server" ];
->  
->          # Allowlist /nix/store (to allow the binary to find its dependencies)
->          # and dbus.
-> -        BindReadOnlyPaths = "/nix/store /run/dbus";
-> +        BindReadOnlyPaths = "/nix/store /run/dbus /etc/resolv.conf";
+Approved.
 
-```suggestion
-        BindReadOnlyPaths = [
-          "/nix/store"
-          "/run/dbus"
-          "/etc/resolv.conf"
-        ];
-```
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/7ij8nlvlqcpjph4dq63y1m91mwxjhfiv-vm-test-run-chromium-ungoogled
+~~~
 
-Ewww, more structure, please.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499909`
+Commit: `95b04b145f93592995ad82991ce7f81e1cf86262`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
