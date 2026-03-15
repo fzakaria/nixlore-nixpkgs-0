@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nadja-y" <nadja-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lets use the new `installFonts` hook
-Date: Sun, 15 Mar 2026 22:30:22 +0000
-Message-ID: <495640.c4064048217@nixpkgs.nixlore.dev>
-In-Reply-To: <495640@nixpkgs.nixlore.dev>
-References: <495640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] todoist-ai: init at 7.11.2
+Date: Sun, 15 Mar 2026 22:51:17 +0000
+Message-ID: <495655.closed.1773615077@nixpkgs.nixlore.dev>
+In-Reply-To: <495655@nixpkgs.nixlore.dev>
+References: <495655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495640#issuecomment-4064048217
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495655
+X-GitHub-Login: nadja-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Eveeifyeve lol i didn't noticed that i inserted a "a" accidentally
+Closed without merging.
