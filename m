@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 6.3.3 -> 6.3.4.1
-Date: Sun, 15 Mar 2026 06:42:29 +0000
-Message-ID: <499963.c4062396728@nixpkgs.nixlore.dev>
-In-Reply-To: <499963@nixpkgs.nixlore.dev>
-References: <499963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusformat: 2.0.0 -> 2.0.2
+Date: Sun, 15 Mar 2026 06:45:47 +0000
+Message-ID: <499928.merged.1773557147@nixpkgs.nixlore.dev>
+In-Reply-To: <499928@nixpkgs.nixlore.dev>
+References: <499928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499963#issuecomment-4062396728
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499928
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-499963-to-release-25.11 origin/release-25.11
-cd .worktree/backport-499963-to-release-25.11
-git switch --create backport-499963-to-release-25.11
-git cherry-pick -x a9ead5311c97409a701fb054a4a63a64d4aa07c6
-```
+Merged into master as 06e65bec7606a78521c28d36dc8e934d3f7a87a0.
