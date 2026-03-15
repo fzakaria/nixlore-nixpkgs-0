@@ -1,43 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] haskellPackages: stackage LTS 24.32 -> LTS 24.34
-Date: Sun, 15 Mar 2026 12:55:27 +0000
-Message-ID: <500056@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] Merge 00f6d5456cf09e6f1721984adb794f0befbaaf45 into haskell-updates
+Date: Sun, 15 Mar 2026 12:55:28 +0000
+Message-ID: <500056.patch.56381786faa2@nixpkgs.nixlore.dev>
+In-Reply-To: <500056@nixpkgs.nixlore.dev>
+References: <500056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500056/commits/56381786faa2041f516ff01763773aeb74a45542
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `staging`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
-More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
-
----
-
-This is the follow-up to #493468. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
-Resolves #478368.
-Closes https://github.com/NixOS/nixpkgs/pull/498799.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/500056
-base-commit: 6cdfe09a9b2e26694eb933fa3a98fb59c22f1c50
+[nixlore: commit 56381786faa2041f516ff01763773aeb74a45542 is a merge and has no patch of its own.]
