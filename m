@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.10.78 -> 0.11.34
-Date: Sun, 15 Mar 2026 17:03:50 +0000
-Message-ID: <499875.c4063412561@nixpkgs.nixlore.dev>
-In-Reply-To: <499875@nixpkgs.nixlore.dev>
-References: <499875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.87.192 -> 1.88.132
+Date: Sun, 15 Mar 2026 17:09:04 +0000
+Message-ID: <499894.r3950404650@nixpkgs.nixlore.dev>
+In-Reply-To: <499894@nixpkgs.nixlore.dev>
+References: <499894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499875#issuecomment-4063412561
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499894#pullrequestreview-3950404650
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesward wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jamesward is a maintainer of all touched packages.
+Browsed a few pages, no issues
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499894`
+Commit: `5292cf658f6dd8fbb9472ae5d5b986a2e9ab1ef3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
