@@ -1,15 +1,15 @@
-From: "twicefoldampersands" <twicefoldampersands@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qss-m: init at 1.6.5
-Date: Sun, 15 Mar 2026 19:53:27 +0000
-Message-ID: <497090.c4063769890@nixpkgs.nixlore.dev>
-In-Reply-To: <497090@nixpkgs.nixlore.dev>
-References: <497090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-go-grpc: 1.6.0 -> 1.6.1
+Date: Sun, 15 Mar 2026 20:16:50 +0000
+Message-ID: <497065.merged.1773605810@nixpkgs.nixlore.dev>
+In-Reply-To: <497065@nixpkgs.nixlore.dev>
+References: <497065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497090#issuecomment-4063769890
-X-GitHub-Login: twicefoldampersands
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497065
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir @SuperSandro2000 I've successfully squashed the commits into being just two. I believe the package is ready to be merged.
+Merged into master as 330937022fc9de177470eaae275e1c9303aa75e0.
