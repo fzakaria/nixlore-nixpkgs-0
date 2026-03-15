@@ -2,14 +2,14 @@ From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.0.1 -> 4.0.1rc3
 Date: Sun, 15 Mar 2026 17:44:55 +0000
-Message-ID: <500159.c4063490171@nixpkgs.nixlore.dev>
+Message-ID: <500159.closed.1773596695@nixpkgs.nixlore.dev>
 In-Reply-To: <500159@nixpkgs.nixlore.dev>
 References: <500159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500159#issuecomment-4063490171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500159
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a regression.
+Closed without merging.
