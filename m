@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zerotao" <zerotao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gotrue: 2.12.3 -> 2.12.4
-Date: Thu, 12 Mar 2026 18:05:03 +0000
-Message-ID: <434687.closed.1773338703@nixpkgs.nixlore.dev>
-In-Reply-To: <434687@nixpkgs.nixlore.dev>
-References: <434687@nixpkgs.nixlore.dev>
+Subject: Re: lmstudio: rocm not working
+Date: Sun, 15 Mar 2026 20:52:09 +0000
+Message-ID: <434789.c4063865472@nixpkgs.nixlore.dev>
+In-Reply-To: <434789@nixpkgs.nixlore.dev>
+References: <434789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434789#issuecomment-4063865472
+X-GitHub-Login: zerotao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+from what I can see, it is failing as the patchelf process does not include the required rocm (and other) libraries during re-packaging.
