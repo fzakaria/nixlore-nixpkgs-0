@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rumdl: 0.1.39 -> 0.1.42
-Date: Sun, 15 Mar 2026 02:01:11 +0000
-Message-ID: <499964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rumdl: 0.1.39 -> 0.1.42
+Date: Sun, 15 Mar 2026 02:01:12 +0000
+Message-ID: <499964.patch.4b019e4cb35c@nixpkgs.nixlore.dev>
+In-Reply-To: <499964@nixpkgs.nixlore.dev>
+References: <499964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499964/commits/4b019e4cb35cbf21d9c026390c86a40ffb7cfe54
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #499523.
+Diff: https://github.com/rvben/rumdl/compare/v0.1.39...v0.1.42
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/rvben/rumdl/blob/v0.1.42/CHANGELOG.md
+(cherry picked from commit 8c75afd6a518215b77e4895947e5ddfeaa0a8418)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499964
-base-commit: cd3af18684f1197f92fb53db324ced15c2645f5a
+ pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index 9f074eedb295..97eab15e90f5 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.1.39";
++  version = "0.1.42";
+ 
+   src = fetchFromGitHub {
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yhwBmzAuBVbZP8cYJvnqgFyicggxLwSPYw/e9q03akA=";
++    hash = "sha256-zOLNfZ8TrBIUVkoQT+GxSc4z48+IEx8RnURRgWooqt8=";
+   };
+ 
+-  cargoHash = "sha256-rkb5QMnELa3XQXvt8BxrseyDVg+qoETZtTbbfGkPyME=";
++  cargoHash = "sha256-YhjDn5UIydP6jwxUiQy+jcTGWRD0HfcVxHtacka94Wg=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
