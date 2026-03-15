@@ -1,46 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.kml2geojson: 5.1.0 -> 5.1.1
-Date: Sun, 15 Mar 2026 14:15:57 +0000
-Message-ID: <500087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.kml2geojson: 5.1.0 -> 5.1.1
+Date: Sun, 15 Mar 2026 14:15:58 +0000
+Message-ID: <500087.patch.8ae0882039ee@nixpkgs.nixlore.dev>
+In-Reply-To: <500087@nixpkgs.nixlore.dev>
+References: <500087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500087/commits/8ae0882039eeb25e4062bcb3aede487eb22de4ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500087
-base-commit: b8ace17d3a221fd485bc86aa114ba494f2feeb38
+ .../python-modules/kml2geojson/default.nix         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/kml2geojson/default.nix b/pkgs/development/python-modules/kml2geojson/default.nix
+index 07f88a41176e..bc7f6882c264 100644
+--- a/pkgs/development/python-modules/kml2geojson/default.nix
++++ b/pkgs/development/python-modules/kml2geojson/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  poetry-core,
++  hatchling,
+   fetchFromGitHub,
+   pytestCheckHook,
+   click,
+@@ -9,19 +9,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "kml2geojson";
+-  version = "5.1.0";
++  version = "5.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mrcagney";
+     repo = "kml2geojson";
+-    rev = version;
+-    hash = "sha256-iJEcXpvy+Y3MkxAF2Q1Tkcx8GxUVjeVzv6gl134zdiI=";
++    tag = version;
++    hash = "sha256-50hKosd4tgTV5GUXHAdTsz4S5QFtM7FTqUHy5TGcq0c=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [ click ];
++  dependencies = [ click ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -29,9 +29,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Library to convert KML to GeoJSON";
+-    mainProgram = "k2g";
+     homepage = "https://github.com/mrcagney/kml2geojson";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "k2g";
+   };
+ }
