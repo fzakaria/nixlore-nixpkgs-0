@@ -1,17 +1,726 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lib4vex: 0.2.2 -> 0.2.3
-Date: Sun, 15 Mar 2026 13:07:10 +0000
-Message-ID: <500023.r3950147217@nixpkgs.nixlore.dev>
-In-Reply-To: <500023@nixpkgs.nixlore.dev>
-References: <500023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgphoto2: fix bluetooth problem
+Date: Sun, 15 Mar 2026 13:07:45 +0000
+Message-ID: <499681.c4062955048@nixpkgs.nixlore.dev>
+In-Reply-To: <499681@nixpkgs.nixlore.dev>
+References: <499681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500023#pullrequestreview-3950147217
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499681#issuecomment-4062955048
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: teatwig <teatwig@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499681`
+Commit: [`9436051ba441d02f966da6aa1c226c90006c78bf`](https://github.com/NixOS/nixpkgs/commit/9436051ba441d02f966da6aa1c226c90006c78bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9436051ba441d02f966da6aa1c226c90006c78bf..pull/499681/head))
+Merge: [`0ac02c167220ea4bec10b89fc99444b0c406249c`](https://github.com/NixOS/nixpkgs/commit/0ac02c167220ea4bec10b89fc99444b0c406249c)
+
+Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/23107568382
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- chatty
+- citrix_workspace
+- citrix_workspace_25_08_10
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+
+  :x: 366 packages failed to build:
+
+- adapta-gtk-theme
+- almanah
+- ankama-launcher
+- ansel
+- astal.mpris
+- ayatana-indicator-datetime
+- ayatana-indicator-session
+- bottles
+- bubblemail
+- bubblemail.dist
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-session
+- budgie-session.debug
+- budgie-session.man
+- budgie-systemmonitor-applet
+- budgie-user-indicator-redux
+- calls
+- calls.devdoc
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon
+- cinnamon-control-center
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- cinnamon-settings-daemon
+- cinnamon-settings-daemon.dev
+- clementine
+- collabora-online
+- colord
+- colord-gtk
+- colord-gtk.dev
+- colord-gtk.devdoc
+- colord-gtk4
+- colord-gtk4.dev
+- colord-gtk4.devdoc
+- colord.dev
+- colord.devdoc
+- colord.installedTests
+- colord.man
+- convertx
+- darktable
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- digikam
+- endeavour
+- entangle
+- epkowa
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolution.man
+- evolutionWithPlugins
+- exactaudiocopy
+- fbida
+- fgallery
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- geeqie
+- gimagereader
+- gimagereader-qt
+- gitg
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-color-manager
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-settings-daemon
+- gnome-settings-daemon48 (pantheon.gnome-settings-daemon)
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gotenberg
+- gotenberg.hyphen
+- gphoto2
+- gphoto2fs
+- grilo-plugins
+- gscan2pdf
+- gscan2pdf.man
+- gthumb
+- gvfs
+- gvfs.debug
+- haskellPackages.bindings-sane
+- haskellPackages.bindings-sane.doc
+- howdy
+- hplip
+- hplipWithPlugin
+- hyprpanel
+- img2pdf (python313Packages.img2pdf)
+- img2pdf.dist (python313Packages.img2pdf.dist)
+- indi-3rdparty.indi-gphoto
+- indi-full-nonfree
+- iscc
+- kdePackages.kamera
+- kdePackages.kamera.debug
+- kdePackages.kamera.dev
+- kdePackages.kamera.devtools
+- kdePackages.kolourpaint
+- kdePackages.kolourpaint.debug
+- kdePackages.kolourpaint.dev
+- kdePackages.kolourpaint.devtools
+- kdePackages.ksanecore
+- kdePackages.ksanecore.debug
+- kdePackages.ksanecore.dev
+- kdePackages.ksanecore.devtools
+- kdePackages.libksane
+- kdePackages.libksane.debug
+- kdePackages.libksane.dev
+- kdePackages.libksane.devtools
+- kdePackages.skanlite
+- kdePackages.skanlite.debug
+- kdePackages.skanlite.dev
+- kdePackages.skanlite.devtools
+- kdePackages.skanpage
+- kdePackages.skanpage.debug
+- kdePackages.skanpage.dev
+- kdePackages.skanpage.devtools
+- libgphoto2
+- libinsane
+- libinsane.dev
+- libinsane.devdoc
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- libreoffice (libreoffice-still)
+- libreoffice-collabora
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt (libreoffice-qt-still)
+- libreoffice-qt-fresh
+- libreoffice-qt-fresh-unwrapped
+- libreoffice-qt-unwrapped (libreoffice-qt-still-unwrapped)
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- linux-enable-ir-emitter
+- lomiri.lomiri-docviewer-app
+- ltspice
+- lutris
+- lutris-free
+- manga-cli
+- marble-shell-theme
+- masterpdfeditor
+- masterpdfeditor4
+- matrix-gtk-theme
+- mojave-gtk-theme
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter48 (pantheon.mutter)
+- mutter48.debug (pantheon.mutter.debug)
+- mutter48.dev (pantheon.mutter.dev)
+- mutter48.devdoc (pantheon.mutter.devdoc)
+- mutter48.man (pantheon.mutter.man)
+- naps2
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- nemo.man
+- ns-usbloader
+- ocrfeeder
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
+- opentrack
+- pantheon-tweaks
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-monitor
+- pantheon.elementary-onboarding
+- pantheon.elementary-photos
+- pantheon.elementary-session-settings
+- pantheon.elementary-settings-daemon
+- pantheon.elementary-shortcut-overlay
+- pantheon.elementary-tasks
+- pantheon.gala
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- paperless-ngx
+- paperless-ngx.dist
+- paperwork
+- paperwork.dist
+- pdfarranger
+- pdfarranger.dist
+- pdfstudio2021
+- pdfstudio2022
+- pdfstudio2023
+- pdfstudio2024
+- pdfstudioviewer
+- perlPackages.ImageSane (perl5Packages.ImageSane)
+- perlPackages.ImageSane.devdoc (perl5Packages.ImageSane.devdoc)
+- phoc
+- phosh
+- phosh-mobile-settings
+- photoprism
+- photoview
+- pipelight
+- pix
+- plakativ
+- plakativ.dist
+- planify
+- plasticity
+- playonlinux
+- python313Packages.gphoto2
+- python313Packages.gphoto2.dist
+- python313Packages.ocrmypdf_16
+- python313Packages.ocrmypdf_16.dist
+- python313Packages.opencv4Full
+- python313Packages.opencv4Full.cxxdev
+- python313Packages.opencv4Full.package_tests
+- python313Packages.paperwork-backend
+- python313Packages.paperwork-backend.dist
+- python313Packages.paperwork-shell
+- python313Packages.paperwork-shell.dist
+- python313Packages.sane
+- python313Packages.sane.dist
+- python314Packages.gphoto2
+- python314Packages.gphoto2.dist
+- python314Packages.img2pdf
+- python314Packages.img2pdf.dist
+- python314Packages.ocrmypdf
+- python314Packages.ocrmypdf.dist
+- python314Packages.ocrmypdf_16
+- python314Packages.ocrmypdf_16.dist
+- python314Packages.opencv4Full
+- python314Packages.opencv4Full.cxxdev
+- python314Packages.opencv4Full.package_tests
+- python314Packages.paperwork-backend
+- python314Packages.paperwork-backend.dist
+- python314Packages.paperwork-shell
+- python314Packages.paperwork-shell.dist
+- python314Packages.sane
+- python314Packages.sane.dist
+- q4wine
+- qstopmotion
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- rapidraw
+- sane-airscan
+- sane-backends
+- sane-backends.doc
+- sane-backends.man
+- sane-frontends
+- scanbd
+- shotwell
+- simple-scan
+- slushload
+- streamcontroller
+- swaynotificationcenter
+- synthesia
+- tellico
+- themechanger
+- tokyonight-gtk-theme
+- totem
+- unoconv
+- utsushi
+- valent
+- vimix-gtk-themes
+- vinegar
+- vkd3d
+- vkd3d-proton
+- vkd3d-proton.dev
+- vkd3d.dev
+- vkd3d.lib
+- vtfedit
+- webcamize
+- winbox (winbox3)
+- wine (winePackages.full, winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full, wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wine64Packages.wayland
+- wine64Packages.waylandFull
+- winePackages.base (winePackages.stable)
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- winePackages.wayland
+- wineWow64Packages.base (wineWow64Packages.stable)
+- wineWow64Packages.full (wineWow64Packages.stableFull)
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWow64Packages.unstable
+- wineWow64Packages.unstableFull
+- wineWow64Packages.wayland
+- wineWow64Packages.waylandFull
+- wineasio
+- wingpanel-indicator-namarupa
+- xdg-desktop-portal-gtk
+- xfce4-settings
+- xiccd
+- xsane
+- yabridge
+- yabridgectl
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- chatty
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+
+  :x: 309 packages failed to build:
+
+- adapta-gtk-theme
+- almanah
+- ansel
+- astal.mpris
+- ayatana-indicator-datetime
+- ayatana-indicator-session
+- bottles
+- bubblemail
+- bubblemail.dist
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-session
+- budgie-session.debug
+- budgie-session.man
+- budgie-systemmonitor-applet
+- budgie-user-indicator-redux
+- calls
+- calls.devdoc
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon
+- cinnamon-control-center
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- cinnamon-settings-daemon
+- cinnamon-settings-daemon.dev
+- clementine
+- collabora-online
+- colord
+- colord-gtk
+- colord-gtk.dev
+- colord-gtk.devdoc
+- colord-gtk4
+- colord-gtk4.dev
+- colord-gtk4.devdoc
+- colord.dev
+- colord.devdoc
+- colord.installedTests
+- colord.man
+- convertx
+- darktable
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- digikam
+- endeavour
+- entangle
+- epkowa
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolution.man
+- evolutionWithPlugins
+- fbida
+- fgallery
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- geeqie
+- gimagereader
+- gimagereader-qt
+- gitg
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-color-manager
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-settings-daemon
+- gnome-settings-daemon48 (pantheon.gnome-settings-daemon)
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gotenberg
+- gotenberg.hyphen
+- gphoto2
+- gphoto2fs
+- grilo-plugins
+- gscan2pdf
+- gscan2pdf.man
+- gthumb
+- gvfs
+- gvfs.debug
+- haskellPackages.bindings-sane
+- haskellPackages.bindings-sane.doc
+- hplip
+- hplipWithPlugin
+- hyprpanel
+- img2pdf (python313Packages.img2pdf)
+- img2pdf.dist (python313Packages.img2pdf.dist)
+- indi-3rdparty.indi-gphoto
+- indi-full-nonfree
+- kdePackages.kamera
+- kdePackages.kamera.debug
+- kdePackages.kamera.dev
+- kdePackages.kamera.devtools
+- kdePackages.kolourpaint
+- kdePackages.kolourpaint.debug
+- kdePackages.kolourpaint.dev
+- kdePackages.kolourpaint.devtools
+- kdePackages.ksanecore
+- kdePackages.ksanecore.debug
+- kdePackages.ksanecore.dev
+- kdePackages.ksanecore.devtools
+- kdePackages.libksane
+- kdePackages.libksane.debug
+- kdePackages.libksane.dev
+- kdePackages.libksane.devtools
+- kdePackages.skanlite
+- kdePackages.skanlite.debug
+- kdePackages.skanlite.dev
+- kdePackages.skanlite.devtools
+- kdePackages.skanpage
+- kdePackages.skanpage.debug
+- kdePackages.skanpage.dev
+- kdePackages.skanpage.devtools
+- libgphoto2
+- libinsane
+- libinsane.dev
+- libinsane.devdoc
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- libreoffice (libreoffice-still)
+- libreoffice-collabora
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt (libreoffice-qt-still)
+- libreoffice-qt-fresh
+- libreoffice-qt-fresh-unwrapped
+- libreoffice-qt-unwrapped (libreoffice-qt-still-unwrapped)
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- lomiri.lomiri-docviewer-app
+- manga-cli
+- marble-shell-theme
+- masterpdfeditor
+- matrix-gtk-theme
+- mojave-gtk-theme
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter48 (pantheon.mutter)
+- mutter48.debug (pantheon.mutter.debug)
+- mutter48.dev (pantheon.mutter.dev)
+- mutter48.devdoc (pantheon.mutter.devdoc)
+- mutter48.man (pantheon.mutter.man)
+- naps2
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- nemo.man
+- ns-usbloader
+- ocrfeeder
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
+- pantheon-tweaks
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-monitor
+- pantheon.elementary-onboarding
+- pantheon.elementary-photos
+- pantheon.elementary-session-settings
+- pantheon.elementary-settings-daemon
+- pantheon.elementary-shortcut-overlay
+- pantheon.elementary-tasks
+- pantheon.gala
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- paperless-ngx
+- paperless-ngx.dist
+- paperwork
+- paperwork.dist
+- pdfarranger
+- pdfarranger.dist
+- pdfstudio2021
+- pdfstudio2022
+- pdfstudio2023
+- pdfstudio2024
+- pdfstudioviewer
+- perlPackages.ImageSane (perl5Packages.ImageSane)
+- perlPackages.ImageSane.devdoc (perl5Packages.ImageSane.devdoc)
+- phoc
+- phosh
+- phosh-mobile-settings
+- photoprism
+- photoview
+- pix
+- plakativ
+- plakativ.dist
+- planify
+- python313Packages.gphoto2
+- python313Packages.gphoto2.dist
+- python313Packages.ocrmypdf_16
+- python313Packages.ocrmypdf_16.dist
+- python313Packages.paperwork-backend
+- python313Packages.paperwork-backend.dist
+- python313Packages.paperwork-shell
+- python313Packages.paperwork-shell.dist
+- python313Packages.sane
+- python313Packages.sane.dist
+- python314Packages.gphoto2
+- python314Packages.gphoto2.dist
+- python314Packages.img2pdf
+- python314Packages.img2pdf.dist
+- python314Packages.ocrmypdf
+- python314Packages.ocrmypdf.dist
+- python314Packages.ocrmypdf_16
+- python314Packages.ocrmypdf_16.dist
+- python314Packages.paperwork-backend
+- python314Packages.paperwork-backend.dist
+- python314Packages.paperwork-shell
+- python314Packages.paperwork-shell.dist
+- python314Packages.sane
+- python314Packages.sane.dist
+- qstopmotion
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- rapidraw
+- sane-airscan
+- sane-backends
+- sane-backends.doc
+- sane-backends.man
+- sane-frontends
+- scanbd
+- shotwell
+- simple-scan
+- streamcontroller
+- swaynotificationcenter
+- tellico
+- themechanger
+- tokyonight-gtk-theme
+- totem
+- unoconv
+- utsushi
+- valent
+- vimix-gtk-themes
+- webcamize
+- wingpanel-indicator-namarupa
+- xdg-desktop-portal-gtk
+- xfce4-settings
+- xiccd
+- xsane
