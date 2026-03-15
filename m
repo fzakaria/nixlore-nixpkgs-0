@@ -1,50 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.openapi-core: 0.22.0 -> 0.23.0
-Date: Sun, 15 Mar 2026 18:31:36 +0000
-Message-ID: <500171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.pathable: 0.4.4 -> 0.5.0
+Date: Sun, 15 Mar 2026 18:31:37 +0000
+Message-ID: <500171.patch.923a023d8d33@nixpkgs.nixlore.dev>
+In-Reply-To: <500171@nixpkgs.nixlore.dev>
+References: <500171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500171/commits/923a023d8d33ff42dbca013053381e36d359bf31
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/openapi-core/compare/0.22.0...0.23.0
+Diff: https://github.com/p1c2u/pathable/compare/0.4.4...0.5.0
 
-Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.23.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/p1c2u/pathable/releases/tag/0.5.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500171
-base-commit: 9dfb0896aba33d6c0316aa53413545e7b1734b5c
+ pkgs/development/python-modules/pathable/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pathable/default.nix b/pkgs/development/python-modules/pathable/default.nix
+index c447cb6f4a18..4921616d1c14 100644
+--- a/pkgs/development/python-modules/pathable/default.nix
++++ b/pkgs/development/python-modules/pathable/default.nix
+@@ -9,17 +9,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "pathable";
+-  version = "0.4.4";
++  version = "0.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "p1c2u";
+     repo = "pathable";
+     tag = version;
+-    hash = "sha256-nN5jpI0Zi5ofdSuN9QbTHDXPmQRq9KAn8SoHuNDpZaw=";
++    hash = "sha256-D3TYVMcKXPA6fmy2JND5o8ja3Rk8Ne17Sxm4+fLw3Dw=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
