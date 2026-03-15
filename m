@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorrent-rakshasa: 0.16.6 -> 0.16.8, rtorrent: 0.16.6 -> 0.16.8
-Date: Sun, 15 Mar 2026 22:07:07 +0000
-Message-ID: <500226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorrent-rakshasa: 0.16.6 -> 0.16.8, rtorrent: 0.16.6 -> 0.16.8
+Date: Sun, 15 Mar 2026 22:07:08 +0000
+Message-ID: <500226.patch.e861f051ec91@nixpkgs.nixlore.dev>
+In-Reply-To: <500226@nixpkgs.nixlore.dev>
+References: <500226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500226/commits/e861f051ec91d5e17c341f147018a317d8f05b55
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +16,48 @@ Changes:
 - https://github.com/rakshasa/libtorrent/compare/v0.16.6...v0.16.8
 - https://github.com/rakshasa/rtorrent/releases/tag/v0.16.7
 - https://github.com/rakshasa/rtorrent/releases/tag/v0.16.8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500226
-base-commit: 533335db4d4b1d4c3450adcaa9f02b94e64ae2ff
+ pkgs/by-name/li/libtorrent-rakshasa/package.nix | 4 ++--
+ pkgs/by-name/rt/rtorrent/package.nix            | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/libtorrent-rakshasa/package.nix b/pkgs/by-name/li/libtorrent-rakshasa/package.nix
+index 06dce39a4f07..188057403354 100644
+--- a/pkgs/by-name/li/libtorrent-rakshasa/package.nix
++++ b/pkgs/by-name/li/libtorrent-rakshasa/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libtorrent-rakshasa";
+-  version = "0.16.6";
++  version = "0.16.8";
+ 
+   src = fetchFromGitHub {
+     owner = "rakshasa";
+     repo = "libtorrent";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pabtM8nf/x/kn661R9STeX3yaSGAP/JbJQkLffUi+CU=";
++    hash = "sha256-catUO7dlJUu8td/+EtBsEs128y/c+teT5xk5H+vkipE=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
+index a1b9407e2a6f..64d4ad957caf 100644
+--- a/pkgs/by-name/rt/rtorrent/package.nix
++++ b/pkgs/by-name/rt/rtorrent/package.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rtorrent";
+-  version = "0.16.6";
++  version = "0.16.8";
+ 
+   src = fetchFromGitHub {
+     owner = "rakshasa";
+     repo = "rtorrent";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Y8LFysyfOsgsMmbLFcf+SjKKDdTFBwDPQU0hW6hiXII=";
++    hash = "sha256-TG5wEJwOPhgmKNcpjTuSu6MNk91t9sR33mXIUueR4yA=";
+   };
+ 
+   outputs = [
