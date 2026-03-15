@@ -1,41 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: preserve local environment in nix.copy_closure
-Date: Sun, 15 Mar 2026 20:15:13 +0000
-Message-ID: <495610.c4063805234@nixpkgs.nixlore.dev>
-In-Reply-To: <495610@nixpkgs.nixlore.dev>
-References: <495610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 3.9.2 -> 3.12.0
+Date: Sun, 15 Mar 2026 20:41:44 +0000
+Message-ID: <495881.c4063848825@nixpkgs.nixlore.dev>
+In-Reply-To: <495881@nixpkgs.nixlore.dev>
+References: <495881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495610#issuecomment-4063805234
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495881#issuecomment-4063848825
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fails to build in CI
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495610`
-Commit: `5ca566b82e01536175969285bbd85014b4123c02`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.simple
-
-  :white_check_mark: 7 packages built:
-
-- nixos-rebuild-ng
-- nixos-rebuild-ng.dist
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
+```
+Running phase: unpackPhase
+unpacking source archive /nix/store/gz0pg34aia4hwpxnzjiy4jilmc6j60vr-source/frontend
+source root is frontend
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+yarn config v1.22.22
+success Set "yarn-offline-mirror" to "/nix/store/7a2wxhmcbr9l7g9czj32vpvxa232c056-offline".
+Done in 0.04s.
+yarn install v1.22.22
+[1/4] Resolving packages...
+(node:55) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2/4] Fetching packages...
+error Can't make a request in offline mode ("https://registry.yarnpkg.com/c12___c12_3.3.3.tgz")
+info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
+error: Cannot build '/nix/store/n2i34xd69i0qrlfwzhkar25yc98mm6l0-mealie-frontend.drv'.
+```
