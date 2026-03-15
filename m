@@ -1,15 +1,17 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2025-06-30 -> 0.6.0-unstable-2026-03-05
-Date: Sun, 15 Mar 2026 18:05:50 +0000
-Message-ID: <499856.closed.1773597950@nixpkgs.nixlore.dev>
-In-Reply-To: <499856@nixpkgs.nixlore.dev>
-References: <499856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adabmdca: init at 0.7
+Date: Sun, 15 Mar 2026 18:08:25 +0000
+Message-ID: <499702.c4063539255@nixpkgs.nixlore.dev>
+In-Reply-To: <499702@nixpkgs.nixlore.dev>
+References: <499702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499856
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499702#issuecomment-4063539255
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Have tested and can confirm it works
+
+https://github.com/user-attachments/assets/25d4b302-7cb3-42c2-a2ac-966fa5ab7a2a
