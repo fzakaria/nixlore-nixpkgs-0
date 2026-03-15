@@ -1,78 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.qcs-sdk-python: 0.21.22 -> 0.26.0
+Subject: [PATCH 0/2] python3Packages.kml2geojson: 5.1.0 -> 5.1.1
 Date: Sun, 15 Mar 2026 14:15:57 +0000
-Message-ID: <500086.patch.ffd2f32338a1@nixpkgs.nixlore.dev>
-In-Reply-To: <500086@nixpkgs.nixlore.dev>
-References: <500086@nixpkgs.nixlore.dev>
+Message-ID: <500087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500086/commits/ffd2f32338a1d9ed5a50a4790e06af2440f4b1f4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500087
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rigetti/qcs-sdk-rust/compare/python/v0.21.22...lib/v0.26.0
+## Things done
 
-Changelog: https://github.com/rigetti/qcs-sdk-rust/blob/lib/v0.26.0/crates/lib/CHANGELOG.md
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/qcs-sdk-python/default.nix  | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/qcs-sdk-python/default.nix b/pkgs/development/python-modules/qcs-sdk-python/default.nix
-index 05b0aa611699..067534536bc6 100644
---- a/pkgs/development/python-modules/qcs-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/qcs-sdk-python/default.nix
-@@ -7,7 +7,6 @@
-   opentelemetry-sdk,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonAtLeast,
-   qcs-api-client-common,
-   quil,
-   rustPlatform,
-@@ -16,25 +15,22 @@
- 
- buildPythonPackage rec {
-   pname = "qcs-sdk-python";
--  version = "0.21.22";
-+  version = "0.26.0";
-   pyproject = true;
- 
--  # error: the configured Python interpreter version (3.13) is newer than PyO3's maximum supported version (3.12)
--  disabled = pythonAtLeast "3.13";
--
-   src = fetchFromGitHub {
-     owner = "rigetti";
-     repo = "qcs-sdk-rust";
--    tag = "python/v${version}";
--    hash = "sha256-uaoXSkc8yg+WZONgvRkOARaf9kvLKv6S+K5yMDuXbbA=";
-+    tag = "lib/v${version}";
-+    hash = "sha256-A404lYKGAigzsnqWO4BAphOK/Juj4Fa2EHXQO8N1U9I=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-/SkYzQisSACTedC4FsEp4rXXdWV5f64gA33I/Ubu80E=";
-+    hash = "sha256-NAcCZks5N1KPqeA5v72NAcJqHGexRU99yXQHg21vkPA=";
-   };
- 
--  buildAndTestSubdir = "crates/python";
-+  buildAndTestSubdir = "crates/lib";
- 
-   nativeBuildInputs = [
-     rustPlatform.cargoSetupHook
-@@ -71,11 +67,11 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.updateScript = gitUpdater {
--    rev-prefix = "python/v";
-+    rev-prefix = "lib/v";
-   };
- 
-   meta = {
--    changelog = "https://github.com/rigetti/qcs-sdk-rust/blob/${src.tag}/crates/python/CHANGELOG.md";
-+    changelog = "https://github.com/rigetti/qcs-sdk-rust/blob/${src.tag}/${buildAndTestSubdir}/CHANGELOG.md";
-     description = "Python interface for the QCS Rust SDK";
-     homepage = "https://github.com/rigetti/qcs-sdk-rust/tree/main/crates/python";
-     license = lib.licenses.asl20;
+GitHub: https://github.com/NixOS/nixpkgs/pull/500087
+base-commit: b8ace17d3a221fd485bc86aa114ba494f2feeb38
