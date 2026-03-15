@@ -1,96 +1,50 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.{opentracing-*, opentracing, lightstep-haskell}: drop
-Date: Sun, 15 Mar 2026 04:16:00 +0000
-Message-ID: <499983.patch.1279bbbc4b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <499983@nixpkgs.nixlore.dev>
-References: <499983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/frigate: fix PWA manifest URLs
+Date: Sun, 15 Mar 2026 04:17:29 +0000
+Message-ID: <499984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499983/commits/1279bbbc4b6f3420e231619b7badcc043e78f42f
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499984
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping packages because opentracing is deprecated/archived upstream.
----
- .../configuration-hackage2nix/main.yaml                | 10 ++++++++++
- .../configuration-hackage2nix/transitive-broken.yaml   |  2 --
- pkgs/development/haskell-modules/hackage-packages.nix  |  5 +++++
- 3 files changed, 15 insertions(+), 2 deletions(-)
+Upstream Frigate relies on [nginx configuration](https://github.com/blakeblackshear/frigate/blob/687fefb343ea597df420ea44998474da66911720/docker/main/rootfs/usr/local/nginx/conf/nginx.conf#L343-L346) to substitute in a base URL for the webapp in the PWA manifest. Without this, the PWA manifest contains URLs prefixed with `/BASE_PATH/`, which are incorrect. Upstream's solution here seems like a horrible hack, but whatever.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 1d1d63abd4b6..fee48362af39 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -951,3 +951,13 @@ dont-distribute-packages:
-   - persistent-zookeeper # depends on hzk
-   - pocket-dns # depends on persistent-zookeeper
-   - zoovisitor # depends on zookeeper_mt, which depends on openssl-1.1
-+
-+  # These packages are deprecated due to the usage of opentracing which is a archived upstream.
-+  - opentracing
-+  - opentracing-wai
-+  - opentracing-jaeger
-+  - opentracing-zipkin-v2
-+  - opentracing-zipkin-v1
-+  - opentracing-http-client
-+  - opentracing-zipkin-common
-+  - lightstep-haskell # Lightstep opentracing library.
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 154e3812ff1e..58c2d2c0d477 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -2509,8 +2509,6 @@ dont-distribute-packages:
-  - openssh-github-keys
-  - opentelemetry-lightstep
-  - opentok
-- - opentracing-jaeger
-- - opentracing-zipkin-v1
-  - OpenVG
-  - optimal-blocks
-  - optimusprime
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index b7b9353f9ea8..be4181c0ea09 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -501938,6 +501938,7 @@ self: {
-       ];
-       description = "OpenTracing for Haskell";
-       license = lib.licensesSpdx."Apache-2.0";
-+      hydraPlatforms = lib.platforms.none;
-     }
-   ) { };
- 
-@@ -501965,6 +501966,7 @@ self: {
-       ];
-       description = "OpenTracing instrumentation of http-client";
-       license = lib.licensesSpdx."Apache-2.0";
-+      hydraPlatforms = lib.platforms.none;
-     }
-   ) { };
- 
-@@ -502040,6 +502042,7 @@ self: {
-       ];
-       description = "Middleware adding OpenTracing tracing for WAI applications";
-       license = lib.licensesSpdx."Apache-2.0";
-+      hydraPlatforms = lib.platforms.none;
-     }
-   ) { };
- 
-@@ -502063,6 +502066,7 @@ self: {
-       ];
-       description = "Zipkin OpenTracing Backend Commons";
-       license = lib.licensesSpdx."Apache-2.0";
-+      hydraPlatforms = lib.platforms.none;
-     }
-   ) { };
- 
-@@ -502148,6 +502152,7 @@ self: {
-       ];
-       description = "Zipkin V2 backend for OpenTracing";
-       license = lib.licensesSpdx."Apache-2.0";
-+      hydraPlatforms = lib.platforms.none;
-     }
-   ) { };
- 
+I had to tweak the `sub_filter_types` clause slightly, but this change (applied manually in my NixOS configuration) was enough to get the PWA installation flow to work on desktop and mobile Chrome. I notice there's a bunch of additional substitutions applied in the upstream config which we don't have, but it's not obvious to me if/where they're needed, so I haven't touched further; probably someone needs to go in and audit the whole config for divergence at some point.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499984
+base-commit: 700e4a4dae3ecaac83eabfb80af8b5ba6abed0bc
