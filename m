@@ -1,15 +1,25 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubazip: 0.3.6 -> 0.3.7
-Date: Sun, 15 Mar 2026 12:21:39 +0000
-Message-ID: <499841.c4062885238@nixpkgs.nixlore.dev>
-In-Reply-To: <499841@nixpkgs.nixlore.dev>
-References: <499841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add --disable-pie if isStatic && isAarch64
+Date: Sun, 15 Mar 2026 12:22:33 +0000
+Message-ID: <500039.rc2936672642@nixpkgs.nixlore.dev>
+In-Reply-To: <500039.rc2936628560@nixpkgs.nixlore.dev>
+References: <500039@nixpkgs.nixlore.dev> <500039.rc2936628560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499841#issuecomment-4062885238
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#discussion_r2936672642
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+> @@ -333,7 +333,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional (!pluginsSupport) "--disable-plugins"
+>    ++ lib.optional (!enableBlobs) "--disable-install-blobs"
+>    ++ lib.optional userOnly "--disable-system"
+> -  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
+> +  ++ lib.optional stdenv.hostPlatform.isStatic "--static"
+> +  # See: https://github.com/NixOS/nixpkgs/issues/464805
+> +  ++ lib.optional (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64) "--disable-pie";
+
+Unfortunately AFAICT `--disable-pie` makes the build explicitly pass `-fno-pie` and `-no-pie`. https://gitlab.com/qemu-project/qemu/-/blob/v10.2.1/meson.build?ref_type=tags#L462-482
