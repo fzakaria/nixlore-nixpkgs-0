@@ -1,15 +1,15 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyaudiosync: add patch to stop using old ffmpeg functions
-Date: Sun, 15 Mar 2026 21:55:26 +0000
-Message-ID: <500219.c4063978690@nixpkgs.nixlore.dev>
-In-Reply-To: <500219@nixpkgs.nixlore.dev>
-References: <500219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zarr: remove useless optional-dependencies
+Date: Sun, 15 Mar 2026 21:55:39 +0000
+Message-ID: <500175.merged.1773611739@nixpkgs.nixlore.dev>
+In-Reply-To: <500175@nixpkgs.nixlore.dev>
+References: <500175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500219#issuecomment-4063978690
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500175
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads up, @pancaek. That is a nice feature that I didn't know about. I'll do that in the future unless the reviewer would prefer me to change to that.
+Merged into master as 238236ef7999708494896b66e40bc1e3e4928f02.
