@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.73 -> 1.82.74
-Date: Sun, 15 Mar 2026 06:13:06 +0000
-Message-ID: <500002.patch.e480a5a83321@nixpkgs.nixlore.dev>
-In-Reply-To: <500002@nixpkgs.nixlore.dev>
-References: <500002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-fstar: init at 0.1.0
+Date: Sun, 15 Mar 2026 06:15:57 +0000
+Message-ID: <499745.c4062353514@nixpkgs.nixlore.dev>
+In-Reply-To: <499745@nixpkgs.nixlore.dev>
+References: <499745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500002/commits/e480a5a83321cc0504a41c6b2b85db9548595a0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499745#issuecomment-4062353514
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c1f36256aaa7..decf05cedc7e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1310,11 +1310,11 @@
-     "vendorHash": "sha256-omxEb+ntQuHDfS2Rmt0rj0BF0Q2T8DLhobLua2uU/0o="
-   },
-   "tencentcloudstack_tencentcloud": {
--    "hash": "sha256-kEdt8shf0bLyPzz6Lysj0yyx6leLHl4g9BjuXRdWPVo=",
-+    "hash": "sha256-TXyc0I+IKjatZyH3oKHDXD8ml8/IyaIMQfAKpbkUl8g=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.82.73",
-+    "rev": "v1.82.74",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499745`
+Commit: `05e36fdccadd2113c56e4c9caadf9a7072baa110`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- diffsitter
+- python313Packages.tree-sitter-grammars.tree-sitter-fstar
+- python313Packages.tree-sitter-grammars.tree-sitter-fstar.dist
+- python314Packages.tree-sitter-grammars.tree-sitter-fstar
+- python314Packages.tree-sitter-grammars.tree-sitter-fstar.dist
+- tree-sitter-grammars.tree-sitter-fstar
