@@ -1,41 +1,63 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AdGuard Home: HTTP/2 Cleartext (h2c) Upgrade Authentication Bypass
-Date: Sun, 15 Mar 2026 17:10:23 +0000
-Message-ID: <500151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] phpExtensions.gnupg: fix flaky tests with upstream patches
+Date: Sun, 15 Mar 2026 17:11:28 +0000
+Message-ID: <500098.c4063427197@nixpkgs.nixlore.dev>
+In-Reply-To: <500098@nixpkgs.nixlore.dev>
+References: <500098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500151
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500098#issuecomment-4063427197
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32136](https://nvd.nist.gov/vuln/detail/CVE-2026-32136)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0658)
-- affected package maintainers: cc @Golbinex, @iagocq, @rhoriguchi, @numkem
+## `nixpkgs-review` result
 
-## Description
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-AdGuard Home is a network-wide software for blocking ads and tracking. Prior to 0.107.73, an unauthenticated remote attacker can bypass all authentication in AdGuardHome by sending an HTTP/1.1 request that requests an upgrade to HTTP/2 cleartext (h2c). Once the upgrade is accepted, the resulting HTTP/2 connection is handled by the inner mux, which has no authentication middleware attached. All subsequent HTTP/2 requests on that connection are processed as fully authenticated, regardless of whether any credentials were provided. This vulnerability is fixed in 0.107.73.
+Command: `nixpkgs-review pr 500098`
+Commit: [`f6ef0e9259c3ed8d2626ad3189036cdd153aebbc`](https://github.com/NixOS/nixpkgs/commit/f6ef0e9259c3ed8d2626ad3189036cdd153aebbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6ef0e9259c3ed8d2626ad3189036cdd153aebbc..pull/500098/head))
+Merge: [`ade819c7b7630e9703cbaa0629975b0f2e782760`](https://github.com/NixOS/nixpkgs/commit/ade819c7b7630e9703cbaa0629975b0f2e782760)
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-
-Affected packages
-- `adguardhome` (0.107.71@nixos-25.11, 0.107.71@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/AdguardTeam/AdGuardHome/security/advisories/GHSA-5fg6-wrq4-w5gh
-```
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23114542220
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500151
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php82Extensions.gnupg
+- php83Extensions.gnupg
+- phpExtensions.gnupg (php84Extensions.gnupg)
+- php85Extensions.gnupg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php82Extensions.gnupg
+- php83Extensions.gnupg
+- phpExtensions.gnupg (php84Extensions.gnupg)
+- php85Extensions.gnupg
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- php82Extensions.gnupg
+- php83Extensions.gnupg
+- phpExtensions.gnupg (php84Extensions.gnupg)
+- php85Extensions.gnupg
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- php82Extensions.gnupg
+- php83Extensions.gnupg
+- phpExtensions.gnupg (php84Extensions.gnupg)
+- php85Extensions.gnupg
