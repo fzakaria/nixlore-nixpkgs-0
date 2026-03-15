@@ -1,35 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 4.2.605 -> 4.2.630
-Date: Sun, 15 Mar 2026 10:14:22 +0000
-Message-ID: <500033.patch.9508a9f74f22@nixpkgs.nixlore.dev>
-In-Reply-To: <500033@nixpkgs.nixlore.dev>
-References: <500033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_miniflux:_2.2.17_=E2=86=92_2.2.18?=
+Date: Sun, 15 Mar 2026 10:17:03 +0000
+Message-ID: <500034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500033/commits/9508a9f74f225d7d2d69c3ae6fbc3924542024df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500034
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beeper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://miniflux.app/releases/2.2.18.html
+> * Upgrade to Go 1.26.
 
-diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-index 36f3b62e2d51..caad08731d46 100644
---- a/pkgs/by-name/be/beeper/package.nix
-+++ b/pkgs/by-name/be/beeper/package.nix
-@@ -9,10 +9,10 @@
- }:
- let
-   pname = "beeper";
--  version = "4.2.605";
-+  version = "4.2.630";
-   src = fetchurl {
-     url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-x86_64.AppImage";
--    hash = "sha256-c+ISP/6kWR7RMV55LR8Ap4CIn9y1h6Vo9A92+7tpVL8=";
-+    hash = "sha256-1oaJoQ9Ws9Bc+CQFojYCJc5ChgkHUVOKtWrT3ehGMNU=";
-   };
-   appimageContents = appimageTools.extract {
-     inherit pname version src;
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500034
+base-commit: d2e37478f1fcb875965a78a8210402c2322a8bb6
