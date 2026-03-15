@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylint-odoo: 10.0.1 -> 10.0.2
-Date: Sun, 15 Mar 2026 22:00:30 +0000
-Message-ID: <500224.patch.fb02b2bc0ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <500224@nixpkgs.nixlore.dev>
-References: <500224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyaudiosync: add patch to stop using old ffmpeg functions
+Date: Sun, 15 Mar 2026 22:02:09 +0000
+Message-ID: <500219.c4063990531@nixpkgs.nixlore.dev>
+In-Reply-To: <500219@nixpkgs.nixlore.dev>
+References: <500219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500224/commits/fb02b2bc0ed9fcf7ea5c4a0c578ca6c51ee95943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500219#issuecomment-4063990531
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint-odoo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pylint-odoo/default.nix b/pkgs/development/python-modules/pylint-odoo/default.nix
-index f8aaec5864ac..704a06c43323 100644
---- a/pkgs/development/python-modules/pylint-odoo/default.nix
-+++ b/pkgs/development/python-modules/pylint-odoo/default.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage rec {
-   pname = "pylint-odoo";
--  version = "10.0.1";
-+  version = "10.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OCA";
-     repo = "pylint-odoo";
-     tag = "v${version}";
--    hash = "sha256-GMKgWPiX2e3WE2rW0XikRRsLhmz6u8EythB1wRakQnc=";
-+    hash = "sha256-n89yO3bSYKrc9DCZGOxFQxtK0rzsE9wVJwhdIDedULk=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500219`
+Commit: `843c0dc5c0ab7d74785a245cf3758191b72f464b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- easyaudiosync
