@@ -1,38 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 146.0.7680.75-1 -> 146.0.7680.80-1
-Date: Sun, 15 Mar 2026 00:31:22 +0000
-Message-ID: <499909.r3949508106@nixpkgs.nixlore.dev>
-In-Reply-To: <499909@nixpkgs.nixlore.dev>
-References: <499909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: 1.3.0 -> 1.4.0
+Date: Sun, 15 Mar 2026 00:31:42 +0000
+Message-ID: <499953.r3949508263@nixpkgs.nixlore.dev>
+In-Reply-To: <499953@nixpkgs.nixlore.dev>
+References: <499953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499909#pullrequestreview-3949508106
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499953#pullrequestreview-3949508263
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/7ij8nlvlqcpjph4dq63y1m91mwxjhfiv-vm-test-run-chromium-ungoogled
-~~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499909`
-Commit: `95b04b145f93592995ad82991ce7f81e1cf86262`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 20825 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
