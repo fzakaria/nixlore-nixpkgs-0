@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl-tests: 2.17.10 -> 2.18.2
-Date: Sun, 15 Mar 2026 20:53:56 +0000
-Message-ID: <499938.c4063868206@nixpkgs.nixlore.dev>
-In-Reply-To: <499938@nixpkgs.nixlore.dev>
-References: <499938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.18.0 -> 1.19.0
+Date: Sun, 15 Mar 2026 21:04:37 +0000
+Message-ID: <499946.merged.1773608677@nixpkgs.nixlore.dev>
+In-Reply-To: <499946@nixpkgs.nixlore.dev>
+References: <499946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499938#issuecomment-4063868206
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499946
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499938 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `f5b25da5593dc96764c9c9ef3783979b599c8ab6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cudaPackages.nccl-tests
-- nixpkgs-manual
+Merged into master as 6db6f98003d9d64d5274b61db3d5db5530aa46b4.
