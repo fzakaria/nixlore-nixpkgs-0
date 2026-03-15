@@ -1,34 +1,17 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: add piotrkwiecinski as maintainer
-Date: Sun, 15 Mar 2026 19:14:51 +0000
-Message-ID: <500183.patch.6c4d5ec4b217@nixpkgs.nixlore.dev>
-In-Reply-To: <500183@nixpkgs.nixlore.dev>
-References: <500183@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networking: Wake on WLAN requires manual enabling after every boot
+Date: Sun, 15 Mar 2026 19:16:49 +0000
+Message-ID: <500173.c4063709991@nixpkgs.nixlore.dev>
+In-Reply-To: <500173@nixpkgs.nixlore.dev>
+References: <500173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500183/commits/6c4d5ec4b21750556b0adb2afbd4ef096e1c165e
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500173#issuecomment-4063709991
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mochi/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> We could try to implement this as part of the system activation logic, but I'm not sure it's a good idea to bring interfaces down and hoping they come back up: there's a good chance of locking yourself out of a remote machine.
 
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index f8f85c6b3b67..76d0505321d1 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -74,7 +74,10 @@ let
-     license = lib.licenses.unfree;
-     mainProgram = "mochi";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ poopsicles ];
-+    maintainers = with lib.maintainers; [
-+      piotrkwiecinski
-+      poopsicles
-+    ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- in
+There must be some way to do this during system activation without bringing the interfaces down. Firstly because this already works as advertised for Ethernet interfaces, and secondly because nobody would bother with WoWLAN if they had to do this manually on every boot.
