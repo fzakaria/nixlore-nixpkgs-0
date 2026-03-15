@@ -1,48 +1,43 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentelemetry-cpp: always use c++20
-Date: Sun, 15 Mar 2026 14:18:52 +0000
-Message-ID: <500088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentelemetry-cpp: always use c++20
+Date: Sun, 15 Mar 2026 14:18:53 +0000
+Message-ID: <500088.patch.0dd8cb81a121@nixpkgs.nixlore.dev>
+In-Reply-To: <500088@nixpkgs.nixlore.dev>
+References: <500088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500088/commits/0dd8cb81a121b4304319f9f2a3ac63ac2cb23057
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents ABI mismatches when the library is included with different C++ versions via multiple dependency paths.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500088
-base-commit: a25c00daef4fd2dded0d678ec5a695e5b5733ea4
+ pkgs/by-name/op/opentelemetry-cpp/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+index c27869edc59d..6dde5639d64a 100644
+--- a/pkgs/by-name/op/opentelemetry-cpp/package.nix
++++ b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+@@ -10,7 +10,6 @@
+   prometheus-cpp,
+   nlohmann_json,
+   nix-update-script,
+-  cxxStandard ? null,
+   enableHttp ? false,
+   enableGrpc ? false,
+   enablePrometheus ? false,
+@@ -74,10 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "WITH_ELASTICSEARCH" enableElasticSearch)
+     (lib.cmakeBool "WITH_ZIPKIN" enableZipkin)
+     (lib.cmakeFeature "OTELCPP_PROTO_PATH" "${opentelemetry-proto}")
+-  ]
+-  ++ lib.optionals (cxxStandard != null) [
+-    (lib.cmakeFeature "CMAKE_CXX_STANDARD" cxxStandard)
+-    (lib.cmakeFeature "WITH_STL" "CXX${cxxStandard}")
++    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "20")
++    (lib.cmakeFeature "WITH_STL" "CXX20")
+   ];
+ 
+   outputs = [
