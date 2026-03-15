@@ -1,35 +1,20 @@
-From: "Demi Marie Obenour" <demiobenour@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: Add DAX support for filesystems
-Date: Sun, 15 Mar 2026 09:38:14 +0000
-Message-ID: <500028.patch.1337aaf441c2@nixpkgs.nixlore.dev>
-In-Reply-To: <500028@nixpkgs.nixlore.dev>
-References: <500028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin: inherit arguments from texlive
+Date: Sun, 15 Mar 2026 09:39:18 +0000
+Message-ID: <499903.c4062663078@nixpkgs.nixlore.dev>
+In-Reply-To: <499903@nixpkgs.nixlore.dev>
+References: <499903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500028/commits/1337aaf441c2e32a434307c43193b487ca192986
-X-GitHub-Login: DemiMarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499903#issuecomment-4062663078
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows mmap of a virtio-pmem device to map host page cache directly
-into userspace.  Fedora already enables FS_DAX.
+I wonder if we could just pass _all_ the TeXLive args to bin, given how this is used. 
 
-Signed-off-by: Demi Marie Obenour <demiobenour@gmail.com>
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 66859facc6d9..70dfebee57b9 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -685,6 +685,8 @@ let
-       FANOTIFY = yes;
-       FANOTIFY_ACCESS_PERMISSIONS = yes;
- 
-+      FS_DAX = yes;
-+
-       TMPFS = yes;
-       TMPFS_POSIX_ACL = yes;
-       FS_ENCRYPTION = yes;
+Or maybe even: 
+* main expression has `...` in the argument list, and `@ args`
+* main expression does `newScope` with all of its args and use the result to call bin
+* bin loses `@ args` and just gains a `let` to use the passed asymptote
