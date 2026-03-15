@@ -1,22 +1,47 @@
-From: "midnightveil" <midnightveil@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/homepage-dashboard: disk resources give 'Drive not found for target: /dev/nvme0n1p4' and information does not show
-Date: Sun, 15 Mar 2026 09:37:25 +0000
-Message-ID: <500003.c4062660550@nixpkgs.nixlore.dev>
-In-Reply-To: <500003@nixpkgs.nixlore.dev>
-References: <500003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio: 0.81.5 -> 0.82.0
+Date: Sun, 15 Mar 2026 09:38:11 +0000
+Message-ID: <500027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500003#issuecomment-4062660550
-X-GitHub-Login: midnightveil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500027
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It appears that your widgets configuration is wrong. You need to specify the mount path, rather than the device path. homepage-dashboard uses fsSize.mount to filter (see [here](https://github.com/gethomepage/homepage/blob/34be817eb22b62bf26742fc305b46d264180e7d2/src/pages/api/widgets/resources.js#L41)). And the result of fsSize looks like the following:
+https://github.com/portfolio-performance/portfolio/releases/tag/0.82.0
 
-That makes no difference. I'm also using a mountpoint for a different drive and it's still not readable. Also, I've had this setup for a year or so, and it was working at one point — I just never got around to debugging why it broke until now.
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-e.g.:
-```
-[2026-03-15T09:37:56.063Z] warn: <resources> Drive not found for target: /media
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500027
+base-commit: 8098522cef20ff3b6470e1a273f94e2e9742d256
