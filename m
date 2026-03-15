@@ -1,15 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prometheus: promtool will not be built
-Date: Sun, 15 Mar 2026 19:56:42 +0000
-Message-ID: <499813.c4063774895@nixpkgs.nixlore.dev>
-In-Reply-To: <499813@nixpkgs.nixlore.dev>
-References: <499813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: add support for `ssh-ng://`
+Date: Sun, 15 Mar 2026 20:14:02 +0000
+Message-ID: <499820.r3950608024@nixpkgs.nixlore.dev>
+In-Reply-To: <499820@nixpkgs.nixlore.dev>
+References: <499820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499813#issuecomment-4063774895
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499820#pullrequestreview-3950608024
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference: https://github.com/NixOS/nixpkgs/commit/da2f281453eaf30e813948f384a5600896e044ca
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
