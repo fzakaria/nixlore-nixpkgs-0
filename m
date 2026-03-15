@@ -1,41 +1,44 @@
-From: "Benjamin Doron" <benjamin.doron@9elements.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pkgs: linuxPackages.vmware: workstation-17.6.3-20250728 -> workstation-25h2-20251015
-Date: Sun, 15 Mar 2026 17:04:33 +0000
-Message-ID: <500139.patch.a51afcf7af64@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] lix-diff: 1.2.0 -> 1.4.1
+Date: Sun, 15 Mar 2026 17:04:34 +0000
+Message-ID: <500139.patch.aaad103b88ad@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/a51afcf7af642e967977dd14e5c2f4495a398ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/aaad103b88ad54017e705e71a8db1b6eb8e34cec
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Benjamin Doron <benjamin.doron@9elements.com>
-(cherry picked from commit 4fce4d008099f6f6a2af12cb48269dab2f8bd653)
+Diff: https://github.com/tgirlcloud/lix-diff/compare/v1.2.0...v1.4.1
+(cherry picked from commit 3956b937558a03b8bf5f397096e580aac2993e0f)
 ---
- pkgs/os-specific/linux/vmware/default.nix | 6 +++---
+ pkgs/by-name/li/lix-diff/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
-index 95c700e7bafa..12cf51154135 100644
---- a/pkgs/os-specific/linux/vmware/default.nix
-+++ b/pkgs/os-specific/linux/vmware/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "vmware-modules";
--  version = "workstation-17.6.3-20250728-${kernel.version}";
-+  version = "workstation-25h2-20251015-${kernel.version}";
+diff --git a/pkgs/by-name/li/lix-diff/package.nix b/pkgs/by-name/li/lix-diff/package.nix
+index 8653b5ef8264..215b952f39ac 100644
+--- a/pkgs/by-name/li/lix-diff/package.nix
++++ b/pkgs/by-name/li/lix-diff/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lix-diff";
+-  version = "1.2.0";
++  version = "1.4.1";
  
    src = fetchFromGitHub {
-     owner = "philipl";
-     repo = "vmware-host-modules";
--    rev = "6797e552638a28d1fa1e9ebd7ab5d3c628671ba0";
--    hash = "sha256-KCLxAF6UtNIdKcDoANviln2RJuz1Ld8jq5QFW9ONghs=";
-+    rev = "5c80f597017882f76e9c7ffd48a292a4b7c860fe";
-+    hash = "sha256-EFOkzwul1QCaKUBwFqH8uIsIUcvtEmxYVaE/OdoHdZI=";
+     owner = "tgirlcloud";
+     repo = "lix-diff";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ehASke8ZpvHkQI9bCV3/9i1QG67hjSIMoIMQDlbODxU=";
++    hash = "sha256-aLmCS+Q6B/DU6DZ0U/FfCOovwZTSTAG5vrCGHZ1Xsrk=";
    };
  
-   hardeningDisable = [ "pic" ];
+-  cargoHash = "sha256-ghwCwIg0PDfUfiHnwiUy8kNjPEgVWk92zA5ZnlD8BO8=";
++  cargoHash = "sha256-g50St9tX2IYaPmnjSE8AeSKqUF5Ou87Y5F0zVBK3Xxo=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
