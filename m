@@ -1,15 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ohme: 1.6.0 -> 1.7.0
-Date: Sun, 15 Mar 2026 13:35:36 +0000
-Message-ID: <499999.merged.1773581736@nixpkgs.nixlore.dev>
-In-Reply-To: <499999@nixpkgs.nixlore.dev>
-References: <499999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] various: gnome-circle 2026-03-14 updates
+Date: Sun, 15 Mar 2026 13:37:14 +0000
+Message-ID: <499900.c4063006820@nixpkgs.nixlore.dev>
+In-Reply-To: <499900@nixpkgs.nixlore.dev>
+References: <499900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499900#issuecomment-4063006820
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdb030c42bccaad8ac241625ba569db51798f6ab.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499900`
+Commit: `571c4024fbc2ee5416203b37cb0bb1ee58e66e0f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- clairvoyant
+- commit
+- curtail
+- elastic
+- exercise-timer
+- gnome-decoder
+- gnome-graphs
+- gnome-secrets
+- identity
+- iotas
+- junction
+- komikku
+- lorem
+- shortwave
+- switcheroo
+- tangram
