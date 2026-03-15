@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FreeRDP has a heap-buffer-overflow in avc420_yuv_to_rgb via OOB regionRects
-Date: Sun, 15 Mar 2026 16:42:59 +0000
-Message-ID: <500127@nixpkgs.nixlore.dev>
+Subject: FreeRDP has an out-of-bounds read in ADPCM decoders due to missing predictor/step_index bounds checks
+Date: Sun, 15 Mar 2026 16:43:00 +0000
+Message-ID: <500128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500128
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-29774](https://nvd.nist.gov/vuln/detail/CVE-2026-29774)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0639)
+- [CVE-2026-31885](https://nvd.nist.gov/vuln/detail/CVE-2026-31885)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0640)
 - affected package maintainers: cc @peterhoeg
 
 ## Description
 
-FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.24.0, a client-side heap buffer overflow occurs in the FreeRDP client's AVC420/AVC444 YUV-to-RGB conversion path due to missing horizontal bounds validation of H.264 metablock regionRects coordinates.  In yuv.c, the clamp() function (line 347) only validates top/bottom against the surface/YUV height, but never checks left/right against the surface width. When avc420_yuv_to_rgb (line 67) computes destination and source pointers using rect->left, it performs unchecked pointer arithmetic that can reach far beyond the allocated surface buffer. A malicious server sends a WIRE_TO_SURFACE_PDU_1 with AVC420 codec containing a regionRects entry where left greatly exceeds the surface width (e.g., left=60000 on a 128px surface). The H.264 bitstream decodes successfully, then yuv420_process_work_callback calls avc420_yuv_to_rgb which computes pDstPoint = pDstData + rect->top * nDstStep + rect->left * 4, writing 16-byte SSE vectors 1888+ bytes past the allocated heap region. This vulnerability is fixed in 3.24.0.
+FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.24.0, there is an out-of-bounds read in MS-ADPCM and IMA-ADPCM decoders due to unchecked predictor and step_index values from input data. This vulnerability is fixed in 3.24.0.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
+- Confidentiality (C): High (H)
 - Integrity (I): None (N)
-- Availability (A): Low (L)
+- Availability (A): None (N)
 
 Affected packages
 - `freerdp` (3.23.0@nixos-25.11, 3.23.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-5q35-hv9x-7794
-Upstream patch: https://github.com/FreeRDP/FreeRDP/commit/6482b7a92fff3959582cef052d1967ad6bde3738
+Upstream advisory: https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-h23r-3988-3wf3
+Upstream patch: https://github.com/FreeRDP/FreeRDP/commit/16df2300e1e3f5a51f68fb1626429e58b531b7c8
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500127
+GitHub: https://github.com/NixOS/nixpkgs/issues/500128
