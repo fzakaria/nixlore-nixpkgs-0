@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: preserve SSH_AUTH_SOCK in subprocess environment
-Date: Sun, 15 Mar 2026 19:23:42 +0000
-Message-ID: <500180.closed.1773602622@nixpkgs.nixlore.dev>
+Date: Sun, 15 Mar 2026 19:23:43 +0000
+Message-ID: <500180.reopened.1773602623@nixpkgs.nixlore.dev>
 In-Reply-To: <500180@nixpkgs.nixlore.dev>
 References: <500180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
