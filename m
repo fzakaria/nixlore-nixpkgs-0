@@ -1,24 +1,58 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Hritwik" <hritwiksinghal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix/gokapi vuln
-Date: Sun, 15 Mar 2026 17:04:18 +0000
-Message-ID: <500139.r3950397165@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] filebrowser: 2.57.1 -> 2.61.2
+Date: Sun, 15 Mar 2026 17:04:19 +0000
+Message-ID: <500139.patch.0378879faa4f@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139#pullrequestreview-3950397165
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/0378879faa4f62514e5a60baf0cced3677e2e158
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Signed-off-by: Hritwik <hritwiksinghal@protonmail.com>
+(cherry picked from commit cb07c3241c3606e8fc032460300b402f5e4d80f8)
+---
+ pkgs/by-name/fi/filebrowser/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-The PR's base branch is set to `master`, but 7638 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
-  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc 1f0b296b71c630f982b9e1559726b618651c04bf
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index 78cee393db85..496adbf26209 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -12,13 +12,13 @@
+ }:
+ 
+ let
+-  version = "2.57.1";
++  version = "2.61.2";
+ 
+   src = fetchFromGitHub {
+     owner = "filebrowser";
+     repo = "filebrowser";
+     rev = "v${version}";
+-    hash = "sha256-rd/I5M1SoL6fUNkiv/KwWImbtWCoy0/DR993C714xU8=";
++    hash = "sha256-/8bBYRzWJ00FpcLMB8M6hkyMUEM/0PM8jsvR+m7jfpc=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -41,7 +41,7 @@ let
+         ;
+       fetcherVersion = 3;
+       pnpm = pnpm_10;
+-      hash = "sha256-AfQNSIiTRv+aEGsrRAymwpUO2IWDtvSruLuuTAjWy/0=";
++      hash = "sha256-2e3Gr5/pdOsT3cSTdOz5mAjZaWB1C3qGDikpoa5BoII=";
+     };
+ 
+     installPhase = ''
+@@ -59,7 +59,7 @@ buildGoModule {
+   pname = "filebrowser";
+   inherit version src;
+ 
+-  vendorHash = "sha256-P6R+lBmzYYMqC5D6VwLOE7UnKuYcLN7UDVkZHWLLjMk=";
++  vendorHash = "sha256-aY3OIr0Kbno38Y/PZ03JK5wCCD4HRdnznJ3OaaH/WVA=";
+ 
+   excludedPackages = [ "tools" ];
+ 
