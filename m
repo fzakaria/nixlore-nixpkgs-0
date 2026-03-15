@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.58.0 -> 0.59.0
-Date: Sun, 15 Mar 2026 14:23:53 +0000
-Message-ID: <499914.merged.1773584633@nixpkgs.nixlore.dev>
-In-Reply-To: <499914@nixpkgs.nixlore.dev>
-References: <499914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supermariowar: 2024-unstable-2025-06-18 -> 2025-unstable-2026-03-14
+Date: Sun, 15 Mar 2026 14:34:22 +0000
+Message-ID: <499968.c4063112485@nixpkgs.nixlore.dev>
+In-Reply-To: <499968@nixpkgs.nixlore.dev>
+References: <499968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499914
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499968#issuecomment-4063112485
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15df043dbc27509b1796a4d5545701f6497ee0ca.
+Still crashing because of sdl2-compat.
