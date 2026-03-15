@@ -1,56 +1,56 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.langgraph-runtime-inmem: 0.23.2 -> 0.26.0
-Date: Sun, 15 Mar 2026 17:04:05 +0000
-Message-ID: <500139.patch.f4d3c947f539@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.langgraph-checkpoint: 4.0.0 -> 4.0.1
+Date: Sun, 15 Mar 2026 17:04:06 +0000
+Message-ID: <500139.patch.fc8d2bffe9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/f4d3c947f5395f98b96ae42ac68bc6e85120c26a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/fc8d2bffe9aa33dd73d0359931750f3e7047fc55
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6fa2cae3de9871cfa6ce8927eb6068033847402d)
+(cherry picked from commit 8b0c8651f446efabf9bc19240572d86636369ddb)
 ---
- .../python-modules/langgraph-runtime-inmem/default.nix      | 6 ++++--
+ .../python-modules/langgraph-checkpoint/default.nix         | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-index d307a5723c67..974a067b4db6 100644
---- a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-+++ b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-@@ -4,6 +4,7 @@
-   fetchPypi,
-   hatchling,
-   blockbuster,
-+  croniter,
-   langgraph,
-   langgraph-checkpoint,
-   sse-starlette,
-@@ -13,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
+index 43e5b68aade2..006e1944a8bb 100644
+--- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
++++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
+@@ -15,6 +15,7 @@
+   dataclasses-json,
+   numpy,
+   pandas,
++  pycryptodome,
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
+@@ -26,14 +27,14 @@
  
  buildPythonPackage rec {
-   pname = "langgraph-runtime-inmem";
--  version = "0.18.0";
-+  version = "0.26.0";
+   pname = "langgraph-checkpoint";
+-  version = "3.0.0";
++  version = "4.0.1";
    pyproject = true;
  
-   # Not available in any repository
-   src = fetchPypi {
-     pname = "langgraph_runtime_inmem";
-     inherit version;
--    hash = "sha256-BXdcHy3N1XXrhx/m/rGu0hqEbFbG56C9+QakV+AMF74=";
-+    hash = "sha256-ucWH0TOTIKKlSlcKIa7K9Z7rxL4HzvHYpbA18/LGHWo=";
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langgraph";
+     tag = "checkpoint==${version}";
+-    hash = "sha256-YjO8KfDx7lZOps+dG7CPsY7LOqhKIBdfCXexPsR2pB4=";
++    hash = "sha256-NJSmpVshj/x6ws+jFYXGarNKNztbk5OIIMA1neFOyIY=";
    };
  
-   build-system = [
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     blockbuster
-+    croniter
-     langgraph
-     langgraph-checkpoint
-     sse-starlette
+   sourceRoot = "${src.name}/libs/checkpoint";
+@@ -53,6 +54,7 @@ buildPythonPackage rec {
+     dataclasses-json
+     numpy
+     pandas
++    pycryptodome
+     pytest-asyncio
+     pytest-mock
+     pytestCheckHook
