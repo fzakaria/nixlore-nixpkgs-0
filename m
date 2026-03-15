@@ -1,17 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.2.25 -> 1.2.26
-Date: Sun, 15 Mar 2026 15:59:33 +0000
-Message-ID: <499934.r3950330966@nixpkgs.nixlore.dev>
-In-Reply-To: <499934@nixpkgs.nixlore.dev>
-References: <499934@nixpkgs.nixlore.dev>
+Subject: Re: immich: fails to start because of vectorchord version mismatch
+Date: Sun, 15 Mar 2026 15:59:58 +0000
+Message-ID: <500029.c4063282538@nixpkgs.nixlore.dev>
+In-Reply-To: <500029@nixpkgs.nixlore.dev>
+References: <500029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499934#pullrequestreview-3950330966
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500029#issuecomment-4063282538
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+It seems you downgraded nixpkgs version. You were previously on a version of nixpkgs that provided a newer version of vectorchord. You are also on a month old build of unstable.
