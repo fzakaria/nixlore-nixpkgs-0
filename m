@@ -1,71 +1,48 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-local-agent: 1.6.0 -> 1.6.1
-Date: Sun, 15 Mar 2026 19:27:12 +0000
-Message-ID: <500093.c4063727772@nixpkgs.nixlore.dev>
-In-Reply-To: <500093@nixpkgs.nixlore.dev>
-References: <500093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rp-pppoe: change meta.homepage
+Date: Sun, 15 Mar 2026 19:28:09 +0000
+Message-ID: <500185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500093#issuecomment-4063727772
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500185
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Resolves #500177 ; Should not cause any rebuilds.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 500093`
-Commit: [`6a78c3da2d9403fb4f39179dbdf7212707b8d447`](https://github.com/NixOS/nixpkgs/commit/6a78c3da2d9403fb4f39179dbdf7212707b8d447) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a78c3da2d9403fb4f39179dbdf7212707b8d447..pull/500093/head))
-Merge: [`1abc03496b1adfc6be3f55f5c574ee5cd45ac391`](https://github.com/NixOS/nixpkgs/commit/1abc03496b1adfc6be3f55f5c574ee5cd45ac391)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/23117447666
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- proton-vpn-cli
-- proton-vpn-cli.dist
-- protonvpn-gui
-- protonvpn-gui.dist
-- python313Packages.proton-vpn-api-core
-- python313Packages.proton-vpn-api-core.dist
-- python313Packages.proton-vpn-daemon
-- python313Packages.proton-vpn-daemon.dist
-- python313Packages.proton-vpn-local-agent
-- python314Packages.proton-vpn-api-core
-- python314Packages.proton-vpn-api-core.dist
-- python314Packages.proton-vpn-daemon
-- python314Packages.proton-vpn-daemon.dist
-- python314Packages.proton-vpn-local-agent
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- proton-vpn-cli
-- proton-vpn-cli.dist
-- protonvpn-gui
-- protonvpn-gui.dist
-- python313Packages.proton-vpn-api-core
-- python313Packages.proton-vpn-api-core.dist
-- python313Packages.proton-vpn-daemon
-- python313Packages.proton-vpn-daemon.dist
-- python313Packages.proton-vpn-local-agent
-- python314Packages.proton-vpn-api-core
-- python314Packages.proton-vpn-api-core.dist
-- python314Packages.proton-vpn-daemon
-- python314Packages.proton-vpn-daemon.dist
-- python314Packages.proton-vpn-local-agent
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/500185
+base-commit: 1504b12b347e82c6ed40bf4ee30f61bcb191478f
