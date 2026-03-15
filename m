@@ -1,43 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mjc" <mjc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2026-03-04 -> 0.0.1-unstable-2026-03-13
-Date: Sun, 15 Mar 2026 20:29:38 +0000
-Message-ID: <500197.patch.afea32571528@nixpkgs.nixlore.dev>
-In-Reply-To: <500197@nixpkgs.nixlore.dev>
-References: <500197@nixpkgs.nixlore.dev>
+Subject: github-copilot-cli: 1.0.4 update broke the app entirely
+Date: Sun, 15 Mar 2026 20:33:12 +0000
+Message-ID: <500198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500197/commits/afea32571528fc0740fb5e2e8f4a3c41af39dda9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500198
+X-GitHub-Login: mjc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index 1f35eb3ca28b..722867a68626 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2026-03-04";
-+  version = "0.0.1-unstable-2026-03-13";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "367fa3cfc7106dfbc54e279a7be614c2e99dd4b5";
--    hash = "sha256-pJUWnzROl7WpaXcenYsnJRiQURJji0aEHsh9dG8+7ic=";
-+    rev = "e74801e5d9769bc07b66825d1bcc78b526aa7e61";
-+    hash = "sha256-8LbGiE0l/oVDfWkPZJvAcIUmoEwIQgjoMLQn2pygrRA=";
-   };
- 
--  cargoHash = "sha256-13vb8RlOd78igEj1NXnwrQ11CnUBwfQaNzxh6KUQozM=";
-+  cargoHash = "sha256-e49VmVtE/9weQcac8nxGRnpQ0ii44nfDZAug+IscTx8=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
+- Unstable (26.05)
+
+### Describe the bug
+
+#499180 got merged and now I get this:
+
+```
+❯ copilot
+error: unknown option '--no-warnings'
+
+Try 'copilot --help' for more information.
+```
+
+before it was still pretty broken (shells launched by it would not work) but now it doesn't launch at all.
+
+### Steps to reproduce
+
+update to 1.0.4, try to run copilot command.
+
+### Expected behaviour
+
+it should start copilot-cli instead of erroring.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.17, NixOS, 26.05 (Yarara), 26.05.20260313.c06b4ae`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.1`
+ - channels(root): `"home-manager, nixos, unstable"`
+ - nixpkgs: `/nix/store/2dq7fygjqxv4k5173kr1b6vimi38jjsb-source`
+
+### Notify maintainers
+
+@jiegec
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500198
