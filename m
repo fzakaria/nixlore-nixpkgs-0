@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: use isType for optionType
-Date: Sun, 15 Mar 2026 07:17:25 +0000
-Message-ID: <499943.c4062450312@nixpkgs.nixlore.dev>
-In-Reply-To: <499943@nixpkgs.nixlore.dev>
-References: <499943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.types: add types.option
+Date: Sun, 15 Mar 2026 07:17:34 +0000
+Message-ID: <499945.c4062450557@nixpkgs.nixlore.dev>
+In-Reply-To: <499945@nixpkgs.nixlore.dev>
+References: <499945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499943#issuecomment-4062450312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499945#issuecomment-4062450557
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6554
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6555
