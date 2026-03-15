@@ -1,35 +1,44 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: WordPress Contact Form by WPForms plugin <= 1.9.9.3 - Broken Access Control vulnerability
-Date: Sun, 15 Mar 2026 17:05:28 +0000
-Message-ID: <500147@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] buildstream: 2.6.0 -> 2.7.0
+Date: Sun, 15 Mar 2026 17:05:29 +0000
+Message-ID: <500139.patch.8d1471d73f5e@nixpkgs.nixlore.dev>
+In-Reply-To: <500139@nixpkgs.nixlore.dev>
+References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500147
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/8d1471d73f5ee8a73d46cf7d0acc9358e02e0860
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32446](https://nvd.nist.gov/vuln/detail/CVE-2026-32446)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0655)
+Manual backport to release-25.11, based on #498775.
 
-## Description
+Bot was unable to do this die to a conflict.
 
-Missing Authorization vulnerability in Syed Balkhi Contact Form by WPForms wpforms-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Contact Form by WPForms: from n/a through <= 1.9.9.3.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-
-Affected packages
-- `wordpressPackages.plugins.wpforms-lite` (1.9.4.2@nixos-25.11, 1.9.9.2@nixos-unstable)
-
+(cherry picked from commit d380a147a6726101fb40ae1ba4d8e2769226c1bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500147
+ pkgs/by-name/bu/buildstream/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
+index c7ebd52f2cab..98a63e485909 100644
+--- a/pkgs/by-name/bu/buildstream/package.nix
++++ b/pkgs/by-name/bu/buildstream/package.nix
+@@ -24,14 +24,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "buildstream";
+-  version = "2.6.0";
++  version = "2.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "buildstream";
+     tag = version;
+-    hash = "sha256-2Z+s0dQB85MBO06llhIEO3jwWfL53n74S28ENHcbe/Q=";
++    hash = "sha256-eHZmimuwOo3ZHZw5QF94B6wkso1+QbZIcgpDgsw1hiM=";
+   };
+ 
+   build-system = with python3Packages; [
