@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ali: fix build
-Date: Sun, 15 Mar 2026 06:06:51 +0000
-Message-ID: <489025.merged.1773554811@nixpkgs.nixlore.dev>
-In-Reply-To: <489025@nixpkgs.nixlore.dev>
-References: <489025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dovecot: init at 2.4.2, nixos/dovecot: support 2.4
+Date: Sun, 15 Mar 2026 07:12:25 +0000
+Message-ID: <488676.c4062441740@nixpkgs.nixlore.dev>
+In-Reply-To: <488676@nixpkgs.nixlore.dev>
+References: <488676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489025
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488676#issuecomment-4062441740
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac62360b136b043f6e8abbd6b1fda1a711d8d62d.
+I fear that the structure of the new configuration format may have made it impossible / not worthing the efforts to support both without RFC 42.
