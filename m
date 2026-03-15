@@ -1,15 +1,15 @@
 From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix/gokapi vuln
+Subject: =?utf-8?q?[PATCH_027/100]_[Backport_release-25.11]_python3Packages.langgr?= =?utf-8?q?aph*:_security_fixes_(=E2=80=A6?=
 Date: Sun, 15 Mar 2026 17:04:22 +0000
-Message-ID: <500139.closed.1773594262@nixpkgs.nixlore.dev>
+Message-ID: <500139.patch.2d3777534bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/2d3777534bb8e231792a750b1190aae1dcee1543
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[nixlore: commit 2d3777534bb8e231792a750b1190aae1dcee1543 is a merge and has no patch of its own.]
