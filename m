@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsCross.wasi32.buildPackages.rustc: fix build
-Date: Sun, 15 Mar 2026 09:30:01 +0000
-Message-ID: <463720.rc2936504150@nixpkgs.nixlore.dev>
-In-Reply-To: <463720.patch.d66c6c9d8fe5@nixpkgs.nixlore.dev>
-References: <463720@nixpkgs.nixlore.dev> <463720.patch.d66c6c9d8fe5@nixpkgs.nixlore.dev>
+Date: Sun, 15 Mar 2026 12:27:28 +0000
+Message-ID: <463720.rc2936677769@nixpkgs.nixlore.dev>
+In-Reply-To: <463720.rc2936504150@nixpkgs.nixlore.dev>
+References: <463720@nixpkgs.nixlore.dev> <463720.rc2936504150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#discussion_r2936504150
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#discussion_r2936677769
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        "SYSROOT_SHARE:=$SYSROOT_SHARE"
 > +      "TARGET_TRIPLE:=${stdenvNoLibc.system}"
 
-This probably ought to be a separate commit, given it's not necessary to fix the rustc build, right?
+Sure, I can split it into two commits
