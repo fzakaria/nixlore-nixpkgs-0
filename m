@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pizauth: 1.0.10 -> 1.0.11
-Date: Sun, 15 Mar 2026 16:10:20 +0000
-Message-ID: <500111.c4063301141@nixpkgs.nixlore.dev>
-In-Reply-To: <500111@nixpkgs.nixlore.dev>
-References: <500111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] langgraph-cli: 0.4.14 -> 0.4.17
+Date: Sun, 15 Mar 2026 16:11:50 +0000
+Message-ID: <500109.c4063303866@nixpkgs.nixlore.dev>
+In-Reply-To: <500109@nixpkgs.nixlore.dev>
+References: <500109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500111#issuecomment-4063301141
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500109#issuecomment-4063303866
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 500109`
+Commit: `30ac182610351777b8ff8270c794391a767c5a00`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
