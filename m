@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 38 EOL
-Date: Sun, 15 Mar 2026 08:55:32 +0000
-Message-ID: <499490.c4062596689@nixpkgs.nixlore.dev>
-In-Reply-To: <499490@nixpkgs.nixlore.dev>
-References: <499490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-greeter: apply upstream patch for security hardening
+Date: Sun, 15 Mar 2026 09:56:17 +0000
+Message-ID: <499524.r3950000089@nixpkgs.nixlore.dev>
+In-Reply-To: <499524@nixpkgs.nixlore.dev>
+References: <499524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499490#issuecomment-4062596689
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499524#pullrequestreview-3950000089
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the default `electron` should already get moved away from 38?
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
