@@ -1,25 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Add --disable-pie if isStatic && isAarch64
-Date: Sun, 15 Mar 2026 16:49:33 +0000
-Message-ID: <500039.rc2937001965@nixpkgs.nixlore.dev>
-In-Reply-To: <500039.rc2936628560@nixpkgs.nixlore.dev>
-References: <500039@nixpkgs.nixlore.dev> <500039.rc2936628560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lucky-cli: 1.1.0 -> 1.4.1
+Date: Sun, 15 Mar 2026 16:57:26 +0000
+Message-ID: <499578.r3950391590@nixpkgs.nixlore.dev>
+In-Reply-To: <499578@nixpkgs.nixlore.dev>
+References: <499578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#discussion_r2937001965
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499578#pullrequestreview-3950391590
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-> @@ -333,7 +333,9 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional (!pluginsSupport) "--disable-plugins"
->    ++ lib.optional (!enableBlobs) "--disable-install-blobs"
->    ++ lib.optional userOnly "--disable-system"
-> -  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
-> +  ++ lib.optional stdenv.hostPlatform.isStatic "--static"
-> +  # See: https://github.com/NixOS/nixpkgs/issues/464805
-> +  ++ lib.optional (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64) "--disable-pie";
+Approved.
 
-I'm ... not sure how to do that. `stdenv.hostPlatform.hasSharedLibraries`? I don't think `enableDefaultPie` is exposed.
+Reviewed-by: peterhoeg <peterhoeg@users.noreply.github.com>
