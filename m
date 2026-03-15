@@ -1,84 +1,48 @@
-From: =?utf-8?q?Murphy_S=C3=BCnnenwold?= <git@murphy.science>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mapillary-desktop-uploader: init at 5.0.3
-Date: Sun, 15 Mar 2026 17:13:02 +0000
-Message-ID: <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
-In-Reply-To: <500152@nixpkgs.nixlore.dev>
-References: <500152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] gokapi: mark vulnerable
+Date: Sun, 15 Mar 2026 17:13:29 +0000
+Message-ID: <500153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152/commits/d75596bcecb96efc3d3889d8e660ba54684fbc5e
-X-GitHub-Login: StrangeGirlMurph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500153
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ma/mapillary-desktop-uploader/package.nix | 44 +++++++++++++++++++
- .../ma/mapillary-desktop-uploader/update.sh   |  7 +++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
- create mode 100755 pkgs/by-name/ma/mapillary-desktop-uploader/update.sh
+In the same style as https://github.com/NixOS/nixpkgs/pull/497652 , mark gokapi as vulnerable to the new issues as in https://github.com/NixOS/nixpkgs/issues/500131, https://github.com/NixOS/nixpkgs/issues/500132, https://github.com/NixOS/nixpkgs/issues/500134
 
-diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
-new file mode 100644
-index 000000000000..7b5c6b92f2fb
---- /dev/null
-+++ b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+}:
-+
-+let
-+  pname = "mapillary-desktop-uploader";
-+  version = "5.0.3";
-+
-+  src = fetchurl {
-+    url = "https://tools.mapillary.com/uploader/download/mapillary-uploader-${version}.AppImage";
-+    hash = "sha256-hpWdfeuhYylO+SFD3BsKI0s/xtObCDd5OcuJ6i/aEuI=";
-+  };
-+
-+  appimageContents = appimageTools.extract {
-+    inherit pname version src;
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications/
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace-warn 'Exec=AppRun --no-sandbox %U' 'Exec=${pname} %U' \
-+      --replace-warn 'Exec=AppRun' 'Exec=${pname}'
-+
-+    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/${pname}.png \
-+      $out/share/icons/hicolor/512x512/apps/${pname}.png
-+  '';
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "Upload imagery to the Mapillary platform";
-+    longDescription = "Upload large amounts of street-level imagery directly from the comfort of your desktop.";
-+    homepage = "https://www.mapillary.com/desktop-uploader";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ StrangeGirlMurph ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "mapillary-desktop-uploader";
-+  };
-+}
-diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/update.sh b/pkgs/by-name/ma/mapillary-desktop-uploader/update.sh
-new file mode 100755
-index 000000000000..0693ddd43389
---- /dev/null
-+++ b/pkgs/by-name/ma/mapillary-desktop-uploader/update.sh
-@@ -0,0 +1,7 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl common-updater-scripts
-+
-+set -eu -o pipefail
-+
-+version="$(curl -sI https://tools.mapillary.com/uploader/download/linux | grep -Fi 'location:' | sed -n 's/.*mapillary-uploader-\([0-9.]\+\)\.AppImage.*/\1/p')"
-+update-source-version mapillary-desktop-uploader "$version"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500153
+base-commit: 1f0b296b71c630f982b9e1559726b618651c04bf
