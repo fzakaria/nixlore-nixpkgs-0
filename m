@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-llama-parse: 0.5.1 -> 0.6.0
-Date: Sun, 15 Mar 2026 13:39:50 +0000
-Message-ID: <499960.merged.1773581990@nixpkgs.nixlore.dev>
-In-Reply-To: <499960@nixpkgs.nixlore.dev>
-References: <499960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awsiotsdk: 1.28.1 -> 1.28.2
+Date: Sun, 15 Mar 2026 13:40:51 +0000
+Message-ID: <499959.merged.1773582051@nixpkgs.nixlore.dev>
+In-Reply-To: <499959@nixpkgs.nixlore.dev>
+References: <499959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499959
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd748dcdaac6bd81c0cc5e5b425a1ea2033efa1a.
+Merged into master as 326f0b4e5aa0ac4cba9a864e76c8e80c959ff506.
