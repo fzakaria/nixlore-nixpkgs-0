@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3.pkgs.zarr: 3.1.1 -> 3.1.5
-Date: Sun, 15 Mar 2026 18:43:01 +0000
-Message-ID: <492477.rc2937149095@nixpkgs.nixlore.dev>
-In-Reply-To: <492477.patch.83dc40f93b68@nixpkgs.nixlore.dev>
-References: <492477@nixpkgs.nixlore.dev> <492477.patch.83dc40f93b68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-code: init at 0.26.0324
+Date: Sun, 15 Mar 2026 20:33:20 +0000
+Message-ID: <492345.rc2937312956@nixpkgs.nixlore.dev>
+In-Reply-To: <492345.patch.9541f75d4b58@nixpkgs.nixlore.dev>
+References: <492345@nixpkgs.nixlore.dev> <492345.patch.9541f75d4b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492477#discussion_r2937149095
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492345#discussion_r2937312956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-> @@ -40,35 +76,100 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/co/cortex-code/package.nix b/pkgs/by-name/co/cortex-code/package.nix
+> @@ -0,0 +1,101 @@
 > [...]
-> +      cli = [
-> +        typer
-> +      ];
-> +      # Development extras
-> +      test = [
-> +        #pytest
-> +        pytest-asyncio
-> +        pytest-cov
+> +  autoPatchelfHook,
+> +  makeWrapper,
+> +  icu,
+> +}:
+> +
+> +let
+> +  version = "1.0.34+165650.2dc581466117";
+> +  encodedVersion = builtins.replaceStrings [ "+" ] [ "%2B" ] version;
 
-This for example definitely shouldn't be part of `nativeCheckInputs`.
+```suggestion
+  encodedVersion = lib.replaceString "+" "%2B" version;
+```
