@@ -1,37 +1,108 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "midnightveil" <midnightveil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [staging-next] chromium: fails to launch due to out of range read (SIGILL)
-Date: Sun, 15 Mar 2026 06:17:20 +0000
-Message-ID: <499982.c4062355720@nixpkgs.nixlore.dev>
-In-Reply-To: <499982@nixpkgs.nixlore.dev>
-References: <499982@nixpkgs.nixlore.dev>
+Subject: nixos/homepage-dashboard: disk resources give 'Drive not found for target: /dev/nvme0n1p4' and information does not show
+Date: Sun, 15 Mar 2026 06:19:16 +0000
+Message-ID: <500003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499982#issuecomment-4062355720
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500003
+X-GitHub-Login: midnightveil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Discussed on Matrix `#staging:nixos.org`)
+### Nixpkgs version
 
-This is a false(-ish) positive out of bounds due to Chromium being ~~(willfully?)~~ (**edit**: blame shows that this is likely not an intentional change) not even `-fstrict-flex-array=1` clean. Breakage introduced in #473648 when that's enabled by default.
+- Stable (25.11)
 
-https://source.chromium.org/chromium/chromium/src/+/main:base/metrics/persistent_histogram_allocator.cc;l=269-272;drc=854512ccb0f2d89203be1ec15dbea3fb4e31a326
-```cpp
-  // Space for the histogram name will be added during the actual allocation
-  // request. This must be the last field of the structure. A zero-size array
-  // or a "flexible" array would be preferred but is not (yet) valid C++.
-  char name[sizeof(uint64_t)];  // Force 64-bit alignment on 32-bit builds.
+### Describe the bug
+
+It looks like the service hardening options that restrict access to devices in `/dev` have broken the disk monitoring features.
+
+The UI shows an error like this:
+
+https://github.com/user-attachments/assets/4cf2fab8-3403-4477-992d-c66874d40b17
+
+The journal logs show:
 ```
-Which blames to https://codereview.chromium.org/2490303002/patch/260001/270006
-
-Further access trips the bounds check due to the compiler thinking the size is `8` instead of the actual allocated size https://source.chromium.org/chromium/chromium/src/+/main:base/metrics/persistent_histogram_allocator.cc;l=365-366;drc=854512ccb0f2d89203be1ec15dbea3fb4e31a326
-```cpp
-  PersistentHistogramData* histogram_data =
-      memory_allocator_->New<PersistentHistogramData>(
-          offsetof(PersistentHistogramData, name) + name.size() + 1);
-  if (histogram_data) {
-    UNSAFE_TODO(memcpy(histogram_data->name, name.data(), name.size()));
-    UNSAFE_TODO(histogram_data->name[name.size()]) = '\0';
+warn: <resources> Drive not found for target: /dev/nvme0n1p4
 ```
-Given that the symptoms of this kind of problem is random crashes, disabling this hardening for chromium seems to be the right choice.
+### Steps to reproduce
+
+Service like:
+```
+services.homepage-dashboard = {
+      enable = true;
+      widgets = ([
+        { resources = { cpu = true; cputemp = true; uptime = true; memory = true; }; }
+        ({
+          resources = {
+              disk = [
+                "/dev/nvme0n1p4"
+              ];
+              expanded = true;
+              label = "Storage";
+          };
+        })
+      ]);
+};
+```
+### Expected behaviour
+
+It should show the storage left and be able to access the disks.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+This has been broken for a while, I suspect it was @newAM's [service hardening PR](https://github.com/NixOS/nixpkgs/pull/377886) that broke it, but I can't figure out the right incantations to override it:
+```
+
+    # disable disk hardening
+    systemd.services.homepage-dashboard.serviceConfig.DevicePolicy = lib.mkForce "auto";
+    systemd.services.homepage-dashboard.serviceConfig.PrivateDevices = lib.mkForce false;
+    systemd.services.homepage-dashboard.serviceConfig.PrivateMounts = lib.mkForce false;
+```
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.65, NixOS, 25.11 (Xantusia), 25.11.20260113.2c3e5ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/julia/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/julia/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/julia/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/julia/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/8qngi4l8i4m5zc12r8gr5qchzckf81d9-lix-2.93.3/share`
+ - nixpkgs: `/nix/store/g17107z4rly7w13gmcsmy68m2g9vxwqz-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500003
