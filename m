@@ -1,22 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: use installFonts hook
-Date: Sun, 15 Mar 2026 11:34:28 +0000
-Message-ID: <500040.r3950077918@nixpkgs.nixlore.dev>
-In-Reply-To: <500040@nixpkgs.nixlore.dev>
-References: <500040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add --disable-pie if isStatic && isAarch64
+Date: Sun, 15 Mar 2026 11:38:01 +0000
+Message-ID: <500039.rc2936628560@nixpkgs.nixlore.dev>
+In-Reply-To: <500039.patch.c0779c9cb43f@nixpkgs.nixlore.dev>
+References: <500039@nixpkgs.nixlore.dev> <500039.patch.c0779c9cb43f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500040#pullrequestreview-3950077918
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#discussion_r2936628560
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 52 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto ac62360b136b043f6e8abbd6b1fda1a711d8d62d d2e37478f1fcb875965a78a8210402c2322a8bb6
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+> @@ -333,7 +333,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional (!pluginsSupport) "--disable-plugins"
+>    ++ lib.optional (!enableBlobs) "--disable-install-blobs"
+>    ++ lib.optional userOnly "--disable-system"
+> -  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
+> +  ++ lib.optional stdenv.hostPlatform.isStatic "--static"
+> +  # See: https://github.com/NixOS/nixpkgs/issues/464805
+> +  ++ lib.optional (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64) "--disable-pie";
+
+We could just always do this, which would mean pie is enabled or not based on our usual hardening flags mechanism, which already has an exception for aarch64.  I think that's nicer?
