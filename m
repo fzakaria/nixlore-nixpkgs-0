@@ -1,85 +1,84 @@
 From: =?utf-8?q?Murphy_S=C3=BCnnenwold?= <git@murphy.science>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mapillary_tools: init at 0.14.7
-Date: Sun, 15 Mar 2026 17:13:01 +0000
-Message-ID: <500152.patch.be6b6f385621@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mapillary-desktop-uploader: init at 5.0.3
+Date: Sun, 15 Mar 2026 17:13:02 +0000
+Message-ID: <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
 In-Reply-To: <500152@nixpkgs.nixlore.dev>
 References: <500152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152/commits/be6b6f385621514f98af347f81946e7a724f54fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152/commits/d75596bcecb96efc3d3889d8e660ba54684fbc5e
 X-GitHub-Login: StrangeGirlMurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mapillary_tools/package.nix | 60 +++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/ma/mapillary_tools/package.nix
+ .../ma/mapillary-desktop-uploader/package.nix | 44 +++++++++++++++++++
+ .../ma/mapillary-desktop-uploader/update.sh   |  7 +++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
+ create mode 100755 pkgs/by-name/ma/mapillary-desktop-uploader/update.sh
 
-diff --git a/pkgs/by-name/ma/mapillary_tools/package.nix b/pkgs/by-name/ma/mapillary_tools/package.nix
+diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
 new file mode 100644
-index 000000000000..d738b76c7a5f
+index 000000000000..7b5c6b92f2fb
 --- /dev/null
-+++ b/pkgs/by-name/ma/mapillary_tools/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
++  fetchurl,
++  appimageTools,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "mapillary-tools";
-+  version = "0.14.7";
-+  pyproject = true;
++let
++  pname = "mapillary-desktop-uploader";
++  version = "5.0.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "mapillary";
-+    repo = "mapillary_tools";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-V9Ear1yYy+yf0pdICDylBAA+hCz9aWDuPuIqRV4qEUQ=";
++  src = fetchurl {
++    url = "https://tools.mapillary.com/uploader/download/mapillary-uploader-${version}.AppImage";
++    hash = "sha256-hpWdfeuhYylO+SFD3BsKI0s/xtObCDd5OcuJ6i/aEuI=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
++  appimageContents = appimageTools.extract {
++    inherit pname version src;
++  };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
 +
-+  pythonRelaxDeps = [
-+    "jsonschema"
-+  ];
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications/
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace-warn 'Exec=AppRun --no-sandbox %U' 'Exec=${pname} %U' \
++      --replace-warn 'Exec=AppRun' 'Exec=${pname}'
 +
-+  dependencies = with python3Packages; [
-+    appdirs
-+    construct
-+    exifread
-+    gpxpy
-+    humanize
-+    jsonschema
-+    piexif
-+    pynmea2
-+    pysocks
-+    requests
-+    tqdm
-+    typing-extensions
-+  ];
++    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/${pname}.png \
++      $out/share/icons/hicolor/512x512/apps/${pname}.png
++  '';
 +
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    pillow
-+  ];
-+
-+  pythonImportsCheck = [ "mapillary_tools" ];
-+
-+  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = ./update.sh;
 +
 +  meta = {
-+    description = "Command line tool for processing and uploading Mapillary imagery";
-+    homepage = "https://github.com/mapillary/mapillary_tools";
-+    downloadPage = "https://github.com/mapillary/mapillary_tools/releases/";
-+    license = lib.licenses.bsd2;
++    description = "Upload imagery to the Mapillary platform";
++    longDescription = "Upload large amounts of street-level imagery directly from the comfort of your desktop.";
++    homepage = "https://www.mapillary.com/desktop-uploader";
++    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ StrangeGirlMurph ];
-+    mainProgram = "mapillary_tools";
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "mapillary-desktop-uploader";
 +  };
-+})
++}
+diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/update.sh b/pkgs/by-name/ma/mapillary-desktop-uploader/update.sh
+new file mode 100755
+index 000000000000..0693ddd43389
+--- /dev/null
++++ b/pkgs/by-name/ma/mapillary-desktop-uploader/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl common-updater-scripts
++
++set -eu -o pipefail
++
++version="$(curl -sI https://tools.mapillary.com/uploader/download/linux | grep -Fi 'location:' | sed -n 's/.*mapillary-uploader-\([0-9.]\+\)\.AppImage.*/\1/p')"
++update-source-version mapillary-desktop-uploader "$version"
