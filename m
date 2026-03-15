@@ -1,19 +1,27 @@
-From: "szympajka" <szympajka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeditor: 1.4.5 -> 1.4.7
-Date: Sun, 15 Mar 2026 15:26:35 +0000
-Message-ID: <496955.r3950301681@nixpkgs.nixlore.dev>
-In-Reply-To: <496955@nixpkgs.nixlore.dev>
-References: <496955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-tray-bridge: init at 0.1.0-unstable-2026-02-16
+Date: Sun, 15 Mar 2026 20:42:29 +0000
+Message-ID: <496570.rc2937324053@nixpkgs.nixlore.dev>
+In-Reply-To: <496570.patch.3a151be7e6a0@nixpkgs.nixlore.dev>
+References: <496570@nixpkgs.nixlore.dev> <496570.patch.3a151be7e6a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496955#pullrequestreview-3950301681
-X-GitHub-Login: szympajka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496570#discussion_r2937324053
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wl/wl-tray-bridge/package.nix b/pkgs/by-name/wl/wl-tray-bridge/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  buildInputs = [
+> +    cairo
+> +    pango
+> +  ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/wl-tray-bridge \
+> +      --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ wayland ]}
 
-Builds and run on `aarch64-darwin`
-
-Reviewed-by: szympajka <szympajka@users.noreply.github.com>
+Can we use patchelf instead?
