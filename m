@@ -1,18 +1,38 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] visual-paradigm-ce: 17.3.20260101 -> 18.0.20260303
-Date: Sun, 15 Mar 2026 22:59:50 +0000
-Message-ID: <500237.c4064110177@nixpkgs.nixlore.dev>
-In-Reply-To: <500237@nixpkgs.nixlore.dev>
-References: <500237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] justx: init at 0.5.2
+Date: Sun, 15 Mar 2026 23:00:17 +0000
+Message-ID: <500202.rc2937490667@nixpkgs.nixlore.dev>
+In-Reply-To: <500202.patch.ede39efd7785@nixpkgs.nixlore.dev>
+References: <500202@nixpkgs.nixlore.dev> <500202.patch.ede39efd7785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500237#issuecomment-4064110177
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500202#discussion_r2937490667
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the download urls for older builds become 403 unavailable after a few newer versions,
-i dont think vp keeps old versions available
+> diff --git a/pkgs/by-name/ju/justx/package.nix b/pkgs/by-name/ju/justx/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    hash = "sha256-H526APmYobuPmN/mq0/ma0VNgwMuFUZRsodhtB2D2Jo=";
+> +  };
+> +
+> +  # TODO: remove once version in nixpkgs matches version constraint
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "rich>=14.3.3" "rich==${python3Packages.rich.version}"
+> +  '';
 
-this issue might come up again on the next update if this version will also become unavailable
+It seems that you also need to relax `textual`:
+- textual>=8.1.1 not satisfied by version 8.0.2
+
+Lets use the `pythonRelaxDeps` for that:
+```suggestion
+  pythonRelaxDeps = [
+    "rich"
+    "textual"
+  ];
+```
+
+This happen quite often with theses packages so i recommend just keeping it tbh
