@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perfect_dark: 0-unstable-2026-01-07 -> 0-unstable-2026-03-14
-Date: Sun, 15 Mar 2026 16:45:20 +0000
-Message-ID: <500130.patch.085e882d0d71@nixpkgs.nixlore.dev>
-In-Reply-To: <500130@nixpkgs.nixlore.dev>
-References: <500130@nixpkgs.nixlore.dev>
+Subject: Gokapi vulnerable to DoS in E2E Metadata Parser
+Date: Sun, 15 Mar 2026 16:50:05 +0000
+Message-ID: <500131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500130/commits/085e882d0d71d6e549c59a67ce3b0763e1242167
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500131
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perfect_dark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-30955](https://nvd.nist.gov/vuln/detail/CVE-2026-30955)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0642)
+- affected package maintainers: cc @delliottxyz
 
-diff --git a/pkgs/by-name/pe/perfect_dark/package.nix b/pkgs/by-name/pe/perfect_dark/package.nix
-index 5fb2a595f136..ccd5837c2d00 100644
---- a/pkgs/by-name/pe/perfect_dark/package.nix
-+++ b/pkgs/by-name/pe/perfect_dark/package.nix
-@@ -22,13 +22,13 @@ assert lib.assertOneOf "romID" romID roms;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "perfect_dark";
--  version = "0-unstable-2026-01-07";
-+  version = "0-unstable-2026-03-14";
- 
-   src = fetchFromGitHub {
-     owner = "fgsfdsfgs";
-     repo = "perfect_dark";
--    rev = "246d737663c3eae4c1cfdc0cb32f92b3fd353d8a";
--    hash = "sha256-tSB4OAZv31zbyPy5MbQmnar1ev2FkJyA6FecnFds79I=";
-+    rev = "11df50b3ad0f500eab21bd05eab48880b908946f";
-+    hash = "sha256-lQO9CVeKBhstz2xz3F32+MOW+7WXQ2AbfDEAmdxRjCI=";
- 
-     postFetch = ''
-       pushd $out
+## Description
+
+Gokapi is a self-hosted file sharing server with automatic expiration and encryption support. Prior to 2.2.4, An API endpoint accepts unbounded request bodies without any size limit. An authenticated user can cause an OOM kill and complete service disruption for all users. This vulnerability is fixed in 2.2.4.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+
+Affected packages
+- `gokapi` (2.1.0@nixos-25.11, 2.2.3@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/Forceu/Gokapi/security/advisories/GHSA-qwc6-vc2v-2ggj
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500131
