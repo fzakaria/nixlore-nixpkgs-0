@@ -1,38 +1,29 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/systemd-coredump: Fix test
-Date: Sun, 15 Mar 2026 03:56:31 +0000
-Message-ID: <499981.patch.068ffa6039f5@nixpkgs.nixlore.dev>
-In-Reply-To: <499981@nixpkgs.nixlore.dev>
-References: <499981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.1.39 -> 0.1.42
+Date: Sun, 15 Mar 2026 04:05:55 +0000
+Message-ID: <499964.c4062156173@nixpkgs.nixlore.dev>
+In-Reply-To: <499964@nixpkgs.nixlore.dev>
+References: <499964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499981/commits/068ffa6039f537f0bca91b82ac77b6bbaae1769c
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499964#issuecomment-4062156173
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1ee2f0b0caeb0c126858307db96edd15ea1c64d8 broke this test because now
-the core file has the PID in the name, even when systemd-coredump is
-disabled.
----
- nixos/tests/systemd-coredump.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/nixos/tests/systemd-coredump.nix b/nixos/tests/systemd-coredump.nix
-index 085e23f35ede..9ab7555279d1 100644
---- a/nixos/tests/systemd-coredump.nix
-+++ b/nixos/tests/systemd-coredump.nix
-@@ -37,10 +37,10 @@ in
-       machine1.wait_for_unit("systemd-coredump.socket")
-       machine1.systemctl("start crasher");
-       machine1.wait_until_succeeds("coredumpctl list | grep crasher", timeout=10)
--      machine1.fail("stat /var/lib/crasher/core")
-+      machine1.fail("stat /var/lib/crasher/core*")
- 
-     with subtest("systemd-coredump disabled"):
-       machine2.systemctl("start crasher");
--      machine2.wait_until_succeeds("stat /var/lib/crasher/core", timeout=10)
-+      machine2.wait_until_succeeds("stat /var/lib/crasher/core*", timeout=10)
-   '';
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
