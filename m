@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.mongodb.mongodb-vscode: 1.14.6 -> 1.15.1
-Date: Sun, 15 Mar 2026 21:00:53 +0000
-Message-ID: <500210.patch.6a6c56fd5a31@nixpkgs.nixlore.dev>
-In-Reply-To: <500210@nixpkgs.nixlore.dev>
-References: <500210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: init at 0.4.1
+Date: Sun, 15 Mar 2026 21:02:15 +0000
+Message-ID: <500184.c4063881552@nixpkgs.nixlore.dev>
+In-Reply-To: <500184@nixpkgs.nixlore.dev>
+References: <500184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500210/commits/6a6c56fd5a3127c13bcc4febb3b19de1cd6c9c65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500184#issuecomment-4063881552
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/mongodb.mongodb-vscode/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+dk
 
-diff --git a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-index 00a8af822126..3afa2eff65ed 100644
---- a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "mongodb-vscode";
-     publisher = "mongodb";
--    version = "1.14.6";
--    hash = "sha256-MACP/IvSk4JwD9DUWRD6pGYbgVQVzuCz8FvXdfHcphs=";
-+    version = "1.15.1";
-+    hash = "sha256-wdZ4Ro+L6We9GScVIlOBghPFv41xJD7x11Ni3iPshOI=";
-   };
- 
-   meta = {
+> @GaetanLepage No, you are getting that because zon2nix is very buggy. The generated URLs contain `?ref=` parameters, which you need to manually remove.
+
+Thanks, good to know!
