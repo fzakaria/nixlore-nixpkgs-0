@@ -1,51 +1,29 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assetripper: 1.3.10 -> 1.3.12
-Date: Sun, 15 Mar 2026 21:11:55 +0000
-Message-ID: <500114.c4063897564@nixpkgs.nixlore.dev>
-In-Reply-To: <500114@nixpkgs.nixlore.dev>
-References: <500114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zarr: remove useless optional-dependencies
+Date: Sun, 15 Mar 2026 21:13:50 +0000
+Message-ID: <500175.rc2937361157@nixpkgs.nixlore.dev>
+In-Reply-To: <500175.rc2937162982@nixpkgs.nixlore.dev>
+References: <500175@nixpkgs.nixlore.dev> <500175.rc2937162982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500114#issuecomment-4063897564
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500175#discussion_r2937361157
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+> @@ -94,67 +73,21 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> -        numpydoc
+> -        hypothesis
+> -        # From some reason the existence of pytest-xdist makes the tests fail
+> -        # depending on $NIX_BUILD_CORES
+> -        #pytest-xdist
+> -        packaging
+> -        tomlkit
+> -        uv
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> cause the tests work without
 
-Command: `nixpkgs-review pr 500114`
-Commit: [`7a019a9987fb820442127ccfdeacfa23b80a097b`](https://github.com/NixOS/nixpkgs/commit/7a019a9987fb820442127ccfdeacfa23b80a097b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a019a9987fb820442127ccfdeacfa23b80a097b..pull/500114/head))
-Merge: [`db3becb9a026446727cab96b420089530583637e`](https://github.com/NixOS/nixpkgs/commit/db3becb9a026446727cab96b420089530583637e)
-
-Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/23114846331
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- assetripper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- assetripper
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- assetripper
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- assetripper
+But if you'd look at the log, you'd see that some tests are skipped because `uv` is not available, and I wish these tests to not be skipped.
