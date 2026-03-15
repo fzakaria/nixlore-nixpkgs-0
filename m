@@ -1,61 +1,41 @@
-From: "cassis163" <c.aangeenbrug@protonmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: add cassis163
-Date: Sun, 15 Mar 2026 17:10:13 +0000
-Message-ID: <500150.patch.d04013accc6f@nixpkgs.nixlore.dev>
-In-Reply-To: <500150@nixpkgs.nixlore.dev>
-References: <500150@nixpkgs.nixlore.dev>
+Subject: AdGuard Home: HTTP/2 Cleartext (h2c) Upgrade Authentication Bypass
+Date: Sun, 15 Mar 2026 17:10:23 +0000
+Message-ID: <500151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500150/commits/d04013accc6f954d0831a0f274d27bef35fd2512
-X-GitHub-Login: cassis163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500151
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                             | 6 ++++++
- .../vscode/extensions/sst-dev.opencode-beta/default.nix     | 2 +-
- .../editors/vscode/extensions/sst-dev.opencode/default.nix  | 2 +-
- 3 files changed, 8 insertions(+), 2 deletions(-)
+- [CVE-2026-32136](https://nvd.nist.gov/vuln/detail/CVE-2026-32136)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0658)
+- affected package maintainers: cc @Golbinex, @iagocq, @rhoriguchi, @numkem
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bb37e0498980..dfbf11b57ec7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4451,6 +4451,12 @@
-     githubId = 1945;
-     name = "Casey Rodarmor";
-   };
-+  cassis163 = {
-+    email = "c.aangeenbrug@protonmail.com";
-+    github = "cassis163";
-+    githubId = 42798012;
-+    name = "Casper Aangeenbrug";
-+  };
-   catap = {
-     email = "kirill@korins.ky";
-     github = "catap";
-diff --git a/pkgs/applications/editors/vscode/extensions/sst-dev.opencode-beta/default.nix b/pkgs/applications/editors/vscode/extensions/sst-dev.opencode-beta/default.nix
-index f8cd972b29a0..d9e48bc001a4 100644
---- a/pkgs/applications/editors/vscode/extensions/sst-dev.opencode-beta/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/sst-dev.opencode-beta/default.nix
-@@ -16,6 +16,6 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     downloadPage = "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode-v2";
-     homepage = "https://github.com/anomalyco/opencode";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [cassis163];
-+    maintainers = with lib.maintainers; [ cassis163 ];
-   };
- }
-diff --git a/pkgs/applications/editors/vscode/extensions/sst-dev.opencode/default.nix b/pkgs/applications/editors/vscode/extensions/sst-dev.opencode/default.nix
-index f9dbede8f9a3..024fffaf1bdd 100644
---- a/pkgs/applications/editors/vscode/extensions/sst-dev.opencode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/sst-dev.opencode/default.nix
-@@ -16,6 +16,6 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     downloadPage = "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode";
-     homepage = "https://github.com/anomalyco/opencode";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [cassis163];
-+    maintainers = with lib.maintainers; [ cassis163 ];
-   };
- }
+## Description
+
+AdGuard Home is a network-wide software for blocking ads and tracking. Prior to 0.107.73, an unauthenticated remote attacker can bypass all authentication in AdGuardHome by sending an HTTP/1.1 request that requests an upgrade to HTTP/2 cleartext (h2c). Once the upgrade is accepted, the resulting HTTP/2 connection is handled by the inner mux, which has no authentication middleware attached. All subsequent HTTP/2 requests on that connection are processed as fully authenticated, regardless of whether any credentials were provided. This vulnerability is fixed in 0.107.73.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `adguardhome` (0.107.71@nixos-25.11, 0.107.71@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/AdguardTeam/AdGuardHome/security/advisories/GHSA-5fg6-wrq4-w5gh
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500151
