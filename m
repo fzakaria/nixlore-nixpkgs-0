@@ -1,29 +1,30 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] see-cat: 0.9.0 -> 0.9.1
-Date: Sun, 15 Mar 2026 15:14:37 +0000
-Message-ID: <500092.rc2936880064@nixpkgs.nixlore.dev>
-In-Reply-To: <500092.patch.d7917028d00b@nixpkgs.nixlore.dev>
-References: <500092@nixpkgs.nixlore.dev> <500092.patch.d7917028d00b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.imbalanced-learn: fix build, enable upstream fixed test
+Date: Sun, 15 Mar 2026 15:15:01 +0000
+Message-ID: <500096.c4063203338@nixpkgs.nixlore.dev>
+In-Reply-To: <500096@nixpkgs.nixlore.dev>
+References: <500096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500092#discussion_r2936880064
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500096#issuecomment-4063203338
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/see-cat/package.nix b/pkgs/by-name/se/see-cat/package.nix
-> @@ -5,16 +5,16 @@
-> [...]
->    pname = "see-cat";
-> -  version = "0.9.0";
-> +  version = "0.9.1";
->  
->    src = fetchFromGitHub {
->      owner = "guilhermeprokisch";
->      repo = "see";
->      rev = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500096`
+Commit: `73575ebff224a1c464cfbec4359b56d62a68f29a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.imbalanced-learn
+- python313Packages.imbalanced-learn.dist
+- python314Packages.imbalanced-learn
+- python314Packages.imbalanced-learn.dist
