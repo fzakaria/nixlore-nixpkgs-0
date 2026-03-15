@@ -1,37 +1,29 @@
-From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mlxtend: skip failing test_perceptron tests
-Date: Sun, 15 Mar 2026 12:43:10 +0000
-Message-ID: <500054.patch.71f379dea1b4@nixpkgs.nixlore.dev>
-In-Reply-To: <500054@nixpkgs.nixlore.dev>
-References: <500054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubazip: 0.3.6 -> 0.3.7
+Date: Sun, 15 Mar 2026 12:44:22 +0000
+Message-ID: <499841.c4062918660@nixpkgs.nixlore.dev>
+In-Reply-To: <499841@nixpkgs.nixlore.dev>
+References: <499841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500054/commits/71f379dea1b43eb02d5d96b97cfd5cce46b9eddd
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499841#issuecomment-4062918660
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mlxtend/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+@marcin-serwin wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/mlxtend/default.nix b/pkgs/development/python-modules/mlxtend/default.nix
-index faaac7767f54..8b0cf517676d 100644
---- a/pkgs/development/python-modules/mlxtend/default.nix
-+++ b/pkgs/development/python-modules/mlxtend/default.nix
-@@ -47,6 +47,14 @@ buildPythonPackage rec {
-     "test_invalid_labels_1"
-     "test_default"
-     "test_nullability"
-+    # see upstream issue https://github.com/rasbt/mlxtend/issues/1161
-+    # skip the "TypeError: only 0-dimensional arrays can be converted to Python scalars" failures in test_perceptron
-+    "test_standardized_iris_data"
-+    "test_progress_1"
-+    "test_progress_2"
-+    "test_progress_3"
-+    "test_score_function"
-+    "test_nonstandardized_iris_data"
-   ];
- 
-   disabledTestPaths = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
