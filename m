@@ -1,48 +1,31 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "SamLukeYes" <samlukeyes123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonsh: fix changelog url
-Date: Sun, 15 Mar 2026 06:04:17 +0000
-Message-ID: <500001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonsh: fix changelog url
+Date: Sun, 15 Mar 2026 06:04:18 +0000
+Message-ID: <500001.patch.6ecdf9c5334c@nixpkgs.nixlore.dev>
+In-Reply-To: <500001@nixpkgs.nixlore.dev>
+References: <500001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500001/commits/6ecdf9c5334caf6c926498a2b9fee1610a704d5c
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix broken changelog url of xonsh package
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500001
-base-commit: d2e37478f1fcb875965a78a8210402c2322a8bb6
+ pkgs/by-name/xo/xonsh/unwrapped.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
+index 60f17285ce35..ca779c16bea7 100644
+--- a/pkgs/by-name/xo/xonsh/unwrapped.nix
++++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
+@@ -130,7 +130,7 @@ buildPythonPackage rec {
+   meta = {
+     homepage = "https://xon.sh/";
+     description = "Python-ish, BASHwards-compatible shell";
+-    changelog = "https://github.com/xonsh/xonsh/raw/main/CHANGELOG.rst";
++    changelog = "https://github.com/xonsh/xonsh/blob/${version}/CHANGELOG.md";
+     license = with lib.licenses; [ bsd3 ];
+     mainProgram = "xonsh";
+     maintainers = with lib.maintainers; [ samlukeyes123 ];
