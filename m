@@ -1,48 +1,34 @@
-From: "RemuSalminen" <RemuSalminen@users.noreply.github.com>
+From: "RemuSalminen" <remumooses.salminen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plymouth-gifmouth-theme: init at 1.1.0
-Date: Sun, 15 Mar 2026 14:09:57 +0000
-Message-ID: <500083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mooses
+Date: Sun, 15 Mar 2026 14:09:58 +0000
+Message-ID: <500083.patch.22125e16cf0b@nixpkgs.nixlore.dev>
+In-Reply-To: <500083@nixpkgs.nixlore.dev>
+References: <500083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500083/commits/22125e16cf0bed765d9e374fd6be1856fa8ba395
 X-GitHub-Login: RemuSalminen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a [new plymouth theme](https://github.com/RemuSalminen/gifmouth-plymouth-theme) that allows creation of boot splashes from any gif/video.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500083
-base-commit: fd3025f642134bbe6839c2eb130b0821ab4f3985
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bb37e0498980..6820a693092f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18056,6 +18056,11 @@
+     githubId = 3579600;
+     name = "Jacob Moody";
+   };
++  mooses = {
++    name = "Remu Salminen";
++    github = "RemuSalminen";
++    githubId = 85031022;
++  };
+   moosingin3space = {
+     email = "moosingin3space@gmail.com";
+     github = "moosingin3space";
