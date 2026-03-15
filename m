@@ -1,34 +1,15 @@
-From: "dramforever" <dramforever@live.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: Disable strictflexarrays1 hardening
-Date: Sun, 15 Mar 2026 06:23:41 +0000
-Message-ID: <500004.patch.0c1079bdab7c@nixpkgs.nixlore.dev>
-In-Reply-To: <500004@nixpkgs.nixlore.dev>
-References: <500004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kine: 0.14.13 -> 0.14.14
+Date: Sun, 15 Mar 2026 06:28:49 +0000
+Message-ID: <499962.c4062374581@nixpkgs.nixlore.dev>
+In-Reply-To: <499962@nixpkgs.nixlore.dev>
+References: <499962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500004/commits/0c1079bdab7c31152f0d4ff877e9ecda5de59ddb
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499962#issuecomment-4062374581
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium is not even -fstrict-flex-array=1 clean.
----
- pkgs/applications/networking/browsers/chromium/common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 7189c72f8218..d917fb15d124 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -758,6 +758,10 @@ let
-         ${ungoogler}/utils/domain_substitution.py apply -r ${ungoogler}/domain_regex.list -f ${ungoogler}/domain_substitution.list -c ./ungoogled-domsubcache.tar.gz .
-       '';
- 
-+    # Sadly, Chromium is not even -fstrict-flex-array=1 clean
-+    # See https://github.com/NixOS/nixpkgs/issues/499982#issuecomment-4062355720
-+    hardeningDisable = [ "strictflexarrays1" ];
-+
-     llvmCcAndBintools = symlinkJoin {
-       name = "llvmCcAndBintools";
-       paths = [
+@NixOS/nixpkgs-merge-bot merge
