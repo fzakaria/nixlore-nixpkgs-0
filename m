@@ -1,48 +1,53 @@
-From: "nemeott" <nemeott@users.noreply.github.com>
+From: "nemeott" <123220311+nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-03-03 -> musescore-evolution: 3.7.0-unstable-2026-03-11
-Date: Sun, 15 Mar 2026 23:46:42 +0000
-Message-ID: <500250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musescore-evolution: 3.7.0-unstable-2026-03-03 -> musescore-evolution: 3.7.0-unstable-2026-03-11
+Date: Sun, 15 Mar 2026 23:46:43 +0000
+Message-ID: <500250.patch.cd78c07933f2@nixpkgs.nixlore.dev>
+In-Reply-To: <500250@nixpkgs.nixlore.dev>
+References: <500250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500250/commits/cd78c07933f2986bd5b17037765bfd543f3cc0ac
 X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update package and remove patch (fixed in upstream MuseScore Evolution now).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Update package and remove patch (fixed in MuseScore Evolution now)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500250
-base-commit: 1288b0905f51d3c045fe2091aa2181afd715da51
+ pkgs/by-name/mu/musescore-evolution/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
+index 833ca12c694d..75272cd2e6ef 100644
+--- a/pkgs/by-name/mu/musescore-evolution/package.nix
++++ b/pkgs/by-name/mu/musescore-evolution/package.nix
+@@ -22,26 +22,21 @@
+   libopus,
+   tinyxml-2,
+   qt5, # Needed for musescore 3.X
+-  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "musescore-evolution";
+-  version = "3.7.0-unstable-2026-03-03";
++  version = "3.7.0-unstable-2026-03-11";
+ 
+   src = fetchFromGitHub {
+     owner = "Jojo-Schmitz";
+     repo = "MuseScore";
+-    rev = "67504236fa073783f6616545185ec8bde6c22647";
+-    hash = "sha256-QUUvUkdrJ4iL6cgDob+PdVRZp44kzHeoOi2N0Xb51To=";
++    rev = "2713642a8a0378f6d6465bbf6fdc74aaa21b4c85";
++    hash = "sha256-FQiAcb9vihdyQt2tZHMLMBp72e/i5xieVoQMVh5BrP4=";
+   };
+ 
+   patches = [
+     ./musescore-evolution-pch-fix.patch
+-    (fetchpatch {
+-      url = "https://github.com/Jojo-Schmitz/MuseScore/commit/bbaa38ba2babb339043f87d50cec3240ca49fe0b.patch";
+-      hash = "sha256-TbbrBo4uWCHeAs0Er3eYL+i0JWafI0zhetLpFjN0xg8=";
+-    })
+   ];
+ 
+   # From top-level CMakeLists.txt:
