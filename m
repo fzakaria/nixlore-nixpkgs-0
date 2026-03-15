@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.openapi-core: 0.22.0 -> 0.23.0
-Date: Sun, 15 Mar 2026 18:46:51 +0000
-Message-ID: <500171.closed.1773600411@nixpkgs.nixlore.dev>
+Date: Sun, 15 Mar 2026 18:46:52 +0000
+Message-ID: <500171.reopened.1773600412@nixpkgs.nixlore.dev>
 In-Reply-To: <500171@nixpkgs.nixlore.dev>
 References: <500171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
