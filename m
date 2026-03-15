@@ -1,75 +1,48 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] offpunk: cleanup
-Date: Sun, 15 Mar 2026 05:57:41 +0000
-Message-ID: <500000.patch.30734854cf28@nixpkgs.nixlore.dev>
-In-Reply-To: <500000@nixpkgs.nixlore.dev>
-References: <500000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xonsh: fix changelog url
+Date: Sun, 15 Mar 2026 06:04:17 +0000
+Message-ID: <500001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500000/commits/30734854cf2852f7dab1bbd52375f315f9cd1fdb
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500001
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/of/offpunk/package.nix | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+Fix broken changelog url of xonsh package
 
-diff --git a/pkgs/by-name/of/offpunk/package.nix b/pkgs/by-name/of/offpunk/package.nix
-index 3f7ae02f4e36..607b7dc92ffa 100644
---- a/pkgs/by-name/of/offpunk/package.nix
-+++ b/pkgs/by-name/of/offpunk/package.nix
-@@ -1,14 +1,13 @@
- {
--  lib,
--  python3Packages,
-   fetchFromSourcehut,
-   file,
-   gettext,
-   installShellFiles,
-   less,
--  offpunk,
--  testers,
-+  lib,
-+  python3Packages,
-   timg,
-+  versionCheckHook,
-   xdg-utils,
-   xsel,
- }:
-@@ -21,7 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   src = fetchFromSourcehut {
-     owner = "~lioploum";
-     repo = "offpunk";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-RwigItHVNsgq6k3O8YrSMFBaZMJwJSzB6dfnNiYsefY=";
-   };
- 
-@@ -66,11 +65,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     installManPage man/*.1
-   '';
- 
--  passthru.tests.version = testers.testVersion { package = offpunk; };
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   meta = {
--    description = "Command-line and offline-first smolnet browser/feed reader";
--    homepage = finalAttrs.src.meta.homepage;
-+    changelog = "https://git.sr.ht/~lioploum/offpunk/tree/v${finalAttrs.version}/item/CHANGELOG";
-+    description = "CLI and offline-first smolnet browser/feed reader";
-+    longDescription = ''
-+      Offpunk allows you to browse the Web, Gemini, Gopher and
-+      subscribe to RSS feeds without leaving your terminal and while
-+      being offline.
-+
-+      The goal of Offpunk is to be able to synchronise your content
-+      once (a day, a week, a month) and then browse/organise it while
-+      staying disconnected.
-+    '';
-+    homepage = "https://offpunk.net";
-     license = lib.licenses.agpl3Plus;
-     mainProgram = "offpunk";
-     maintainers = with lib.maintainers; [ DamienCassou ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500001
+base-commit: d2e37478f1fcb875965a78a8210402c2322a8bb6
