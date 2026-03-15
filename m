@@ -1,17 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_miniflux:_2.2.17_=E2=86=92_2.2.18?=
-Date: Sun, 15 Mar 2026 13:12:10 +0000
-Message-ID: <500034.c4062962089@nixpkgs.nixlore.dev>
-In-Reply-To: <500034@nixpkgs.nixlore.dev>
-References: <500034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.56 -> 0.2.57
+Date: Sun, 15 Mar 2026 13:14:32 +0000
+Message-ID: <500049.c4062966519@nixpkgs.nixlore.dev>
+In-Reply-To: <500049@nixpkgs.nixlore.dev>
+References: <500049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500034#issuecomment-4062962089
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500049#issuecomment-4062966519
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't hurt to add it to the release notes.
+@matthiasbeyer wants to merge this PR.
 
-Surprised this didn't warrant at least a minor release bump. Pretty big change in behavior.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
