@@ -1,27 +1,19 @@
 From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] recyclarr: 7.4.1 -> 8.5.1
-Date: Sun, 15 Mar 2026 11:47:38 +0000
-Message-ID: <493140.rc2936637682@nixpkgs.nixlore.dev>
-In-Reply-To: <493140.patch.a4ade3df44b8@nixpkgs.nixlore.dev>
-References: <493140@nixpkgs.nixlore.dev> <493140.patch.a4ade3df44b8@nixpkgs.nixlore.dev>
+Date: Sun, 15 Mar 2026 12:48:25 +0000
+Message-ID: <493140.r3950078715@nixpkgs.nixlore.dev>
+In-Reply-To: <493140@nixpkgs.nixlore.dev>
+References: <493140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493140#discussion_r2936637682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493140#pullrequestreview-3950078715
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
-> @@ -9,39 +9,42 @@
-> [...]
-> 
-> -    substituteInPlace src/Recyclarr.Cli/Console/Setup/ProgramInformationDisplayTask.cs \
-> -      --replace-fail 'GitVersionInformation.InformationalVersion' '"${finalAttrs.version}-nixpkgs"'
-> -
-> -    substituteInPlace Recyclarr.sln \
-> -      --replace-fail ".config\dotnet-tools.json = .config\dotnet-tools.json" ""
-> +    substituteInPlace Recyclarr.slnx \
-> +      --replace-fail "<File Path=\".config/dotnet-tools.json\" />" ""
+Approved.
 
-Is this necessary?
+Note version 8.5.0 is already out, but the update script handles it just fine
+
+Reviewed-by: js6pak <js6pak@users.noreply.github.com>
