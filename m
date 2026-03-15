@@ -1,19 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networking: Wake on WLAN requires manual enabling after every boot
-Date: Sun, 15 Mar 2026 19:19:06 +0000
-Message-ID: <500173.c4063713762@nixpkgs.nixlore.dev>
-In-Reply-To: <500173@nixpkgs.nixlore.dev>
-References: <500173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zarr: remove useless optional-dependencies
+Date: Sun, 15 Mar 2026 19:20:56 +0000
+Message-ID: <500175.rc2937225672@nixpkgs.nixlore.dev>
+In-Reply-To: <500175.rc2937162194@nixpkgs.nixlore.dev>
+References: <500175@nixpkgs.nixlore.dev> <500175.rc2937162194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500173#issuecomment-4063713762
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500175#discussion_r2937225672
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issue is that every time I reboot WoWLAN breaks, because the settings aren't applied. I then have to manually re-apply them.
+> diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+> @@ -94,67 +73,21 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> -        rich
+> -        s3fs
+> -        astroid
+> -        #pytest
+> -      ]
+> -      ++ mkdocs-material.optional-dependencies.imaging
+> -      ++ lib.optionals (markdown-exec != null) markdown-exec.optional-dependencies.ansi
+> -      ++ numcodecs.optional-dependencies.msgpack;
 
-In that case, it may have to do with the initrd. At least for udev rules, if the interface comes up and is configured in stage 1, the normal udev rules (`services.udev.extraRules`) won't be applied in stage 2.
-
-I guess the same thing might be happening for .link files (which are still handled by udev).
+The docs dependencies are only needed if we want to build the zarr docs, which we aren't doing. They're not needed by any reverse dependency.
+If any other Python package specifies `optional-dependencies.docs` it should be removed from there too.
