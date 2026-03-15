@@ -1,46 +1,55 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.firedrake: 2025.10.2 -> 2025.10.3
-Date: Sun, 15 Mar 2026 16:25:07 +0000
-Message-ID: <500116.patch.b5a85b32f1a7@nixpkgs.nixlore.dev>
-In-Reply-To: <500116@nixpkgs.nixlore.dev>
-References: <500116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.8.0 -> 4.10.0
+Date: Sun, 15 Mar 2026 16:31:57 +0000
+Message-ID: <500084.c4063341737@nixpkgs.nixlore.dev>
+In-Reply-To: <500084@nixpkgs.nixlore.dev>
+References: <500084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500116/commits/b5a85b32f1a7b0a6a710dc532ced14f7f6c9cdb0
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500084#issuecomment-4063341737
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/firedrake/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
-index ed82a24db2c3..21864dfe0891 100644
---- a/pkgs/development/python-modules/firedrake/default.nix
-+++ b/pkgs/development/python-modules/firedrake/default.nix
-@@ -59,20 +59,20 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "firedrake";
--  version = "2025.10.2";
-+  version = "2025.10.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "firedrakeproject";
-     repo = "firedrake";
-     tag = finalAttrs.version;
--    hash = "sha256-A0dr9A1fm74IzpYiVxzdo4jtELYH7JBeRMOD9uYJODQ=";
-+    hash = "sha256-9AkyVM0dpjdQqpuOBN60lCKIZJR0HXpp0g1Am/xUwbI=";
-   };
- 
-   # relax build-dependency petsc4py
-   postPatch = ''
-     substituteInPlace pyproject.toml --replace-fail \
--      "petsc4py==3.24.0" "petsc4py"
-+      "petsc4py==3.24.5" "petsc4py"
-   '';
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500084`
+Commit: `9eb49709e8665bcc7a39f3f858234d4b8116e18c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- ark-pixel-font
+- ha-mcp
+- ha-mcp.dist
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist
+- python313Packages.fast-simplification
+- python313Packages.fast-simplification.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.gstools
+- python313Packages.gstools.dist
+- python313Packages.pykrige
+- python313Packages.pykrige.dist
+- python313Packages.pyvista
+- python313Packages.pyvista.dist
+- python314Packages.cyclopts
+- python314Packages.cyclopts.dist
+- python314Packages.fast-simplification
+- python314Packages.fast-simplification.dist
+- python314Packages.gstools
+- python314Packages.gstools.dist
+- python314Packages.pykrige
+- python314Packages.pykrige.dist
+- python314Packages.pyvista
+- python314Packages.pyvista.dist
