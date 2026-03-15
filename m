@@ -1,29 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.56 -> 0.2.57
-Date: Sun, 15 Mar 2026 13:14:32 +0000
-Message-ID: <500049.c4062966519@nixpkgs.nixlore.dev>
-In-Reply-To: <500049@nixpkgs.nixlore.dev>
-References: <500049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.gnupg: fix flaky tests with upstream patches
+Date: Sun, 15 Mar 2026 13:15:44 +0000
+Message-ID: <500047.rc2936727167@nixpkgs.nixlore.dev>
+In-Reply-To: <500047.patch.198d6043fa63@nixpkgs.nixlore.dev>
+References: <500047@nixpkgs.nixlore.dev> <500047.patch.198d6043fa63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500049#issuecomment-4062966519
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500047#discussion_r2936727167
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/development/php-packages/gnupg/default.nix b/pkgs/development/php-packages/gnupg/default.nix
+> @@ -41,11 +42,24 @@ buildPecl {
+>      substituteInPlace tests/gnupg_oo_init_file_name.phpt \
+>        --replace-fail '/usr/bin/gpg' '${gnupg}/bin/gpg' \
+>        --replace-fail 'string(12)' 'string(${toString (lib.stringLength "${gnupg}/bin/gpg")})'
+> +    # Suppress warnings from unlinking socket files that gpg-agent may have
+> +    # already removed during shutdown (TOCTOU race in cleanup code).
+> +    substituteInPlace tests/gnupgt.inc \
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+If this stabilizes CI I'll PR is upstream.
