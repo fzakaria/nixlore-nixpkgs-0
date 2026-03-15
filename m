@@ -1,15 +1,15 @@
-From: "Multipixelone" <Multipixelone@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundshow: init at 2026.02.04
-Date: Sun, 15 Mar 2026 02:58:11 +0000
-Message-ID: <487120.closed.1773543491@nixpkgs.nixlore.dev>
-In-Reply-To: <487120@nixpkgs.nixlore.dev>
-References: <487120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goofcord: 1.7.1 -> 2.2.0
+Date: Sun, 15 Mar 2026 14:02:45 +0000
+Message-ID: <487177.c4063054093@nixpkgs.nixlore.dev>
+In-Reply-To: <487177@nixpkgs.nixlore.dev>
+References: <487177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487120
-X-GitHub-Login: Multipixelone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487177#issuecomment-4063054093
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for letting us know. I’ll make sure to migrate to that after the new release is out.
