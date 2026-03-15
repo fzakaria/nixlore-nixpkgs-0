@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.nuitka: 2.8.10 -> 4.1.3
-Date: Sat, 07 Mar 2026 11:57:37 +0000
-Message-ID: <451861.c4016327319@nixpkgs.nixlore.dev>
+Date: Sun, 15 Mar 2026 10:24:07 +0000
+Message-ID: <451861.c4062723227@nixpkgs.nixlore.dev>
 In-Reply-To: <451861@nixpkgs.nixlore.dev>
 References: <451861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451861#issuecomment-4016327319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451861#issuecomment-4062723227
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for python3Packages.nuitka is: https://nuitka.net/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.0.3 with grep in /nix/store/a9mlp2br9dkqpv1445qmz5sqyr4dsm5q-python3.13-nuitka-4.0.3
-- found 4.0.3 in filename of file in /nix/store/a9mlp2br9dkqpv1445qmz5sqyr4dsm5q-python3.13-nuitka-4.0.3
+- found 4.0.5 with grep in /nix/store/7jsdfbl08al2qwnn639d8zkd5sfg7jpd-python3.13-nuitka-4.0.5
+- found 4.0.5 in filename of file in /nix/store/7jsdfbl08al2qwnn639d8zkd5sfg7jpd-python3.13-nuitka-4.0.5
 
 ---
 
@@ -52,7 +52,7 @@ python314Packages.nuitka
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/a9mlp2br9dkqpv1445qmz5sqyr4dsm5q-python3.13-nuitka-4.0.3 \
+nix-store -r /nix/store/7jsdfbl08al2qwnn639d8zkd5sfg7jpd-python3.13-nuitka-4.0.5 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.nuitka https://github.com/r-ryantm/nixpkgs/archive/481c2e6d7f5583701d5edc71cfe9907f34e1c9b4.tar.gz
+nix-build -A python3Packages.nuitka https://github.com/r-ryantm/nixpkgs/archive/80ecf5dde4d98b0dc09710bbccc23ab2966b2da1.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/481c2e6d7f5583701d5edc71cfe9907f34e1c9b4#python3Packages.nuitka
+nix build github:r-ryantm/nixpkgs/80ecf5dde4d98b0dc09710bbccc23ab2966b2da1#python3Packages.nuitka
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/a9mlp2br9dkqpv1445qmz5sqyr4dsm5q-python3.13-nuitka-4.0.3
-ls -la /nix/store/a9mlp2br9dkqpv1445qmz5sqyr4dsm5q-python3.13-nuitka-4.0.3/bin
+ls -la /nix/store/7jsdfbl08al2qwnn639d8zkd5sfg7jpd-python3.13-nuitka-4.0.5
+ls -la /nix/store/7jsdfbl08al2qwnn639d8zkd5sfg7jpd-python3.13-nuitka-4.0.5/bin
 ```
 ---
 
@@ -91,7 +91,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `481c2e6d7f5583701d5edc71cfe9907f34e1c9b4`
+Commit: `80ecf5dde4d98b0dc09710bbccc23ab2966b2da1`
 
 ---
 ### `x86_64-linux`
