@@ -1,34 +1,68 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "Benjamin Doron" <benjamin.doron@9elements.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] ocamlPackages.elpi: 3.4.5 -> 3.6.1
-Date: Sun, 15 Mar 2026 17:04:31 +0000
-Message-ID: <500139.patch.74d1e8d6cb7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] pkgs/vmware-workstation: 17.6.4 -> 25H2u1
+Date: Sun, 15 Mar 2026 17:04:32 +0000
+Message-ID: <500139.patch.0b3d3034c9e6@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/74d1e8d6cb7c257fd73fcd270b74815c0852394a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/0b3d3034c9e68a04b2c537c5fcc27bf16c8e37f2
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 44e8baad9f365f5fb855d7a76cba1c0a5e338e81)
----
- pkgs/development/ocaml-modules/elpi/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Update VMware Workstation to 25H2u1, the latest version available.
 
-diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-index 6b9dc3739119..73e93017dd56 100644
---- a/pkgs/development/ocaml-modules/elpi/default.nix
-+++ b/pkgs/development/ocaml-modules/elpi/default.nix
-@@ -34,6 +34,10 @@ in
+It appears as though VMware upgraded their shipped libxml2 without
+recompiling a few of their libraries against it. Using patchelf to
+replace libxml2 in these libraries with the upgraded version works.
+This was testing by starting the app to create and start a VM.
+
+Signed-off-by: Benjamin Doron <benjamin.doron@9elements.com>
+(cherry picked from commit da4564f7a256ebd65c956dfb085d917ea8a8a32e)
+---
+ pkgs/by-name/vm/vmware-workstation/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/vm/vmware-workstation/package.nix b/pkgs/by-name/vm/vmware-workstation/package.nix
+index d21eb8b0f67e..4b49ecb3b8d2 100644
+--- a/pkgs/by-name/vm/vmware-workstation/package.nix
++++ b/pkgs/by-name/vm/vmware-workstation/package.nix
+@@ -35,12 +35,12 @@
  
- let
-   fetched = coqPackages.metaFetch {
-+    release."3.6.1".sha256 = "sha256-zoVgRqNAXeCgk3zGntVkkZxIiQrCU5+ONeI97BiT674=";
-+    release."3.4.5".sha256 = "sha256-cck6XqC98Z9lb3CYS8K/aB1WOckjAyXzZ14vX41nJvI=";
-+    release."3.4.4".sha256 = "sha256-SvNNAyBYIkSMv3rhx0wVu2JjHdGYUOqaFzZKGBMMebs=";
-+    release."3.4.3".sha256 = "sha256-2bzUzUO/Ps1uxHHIzQx0pULme9upYxBBggenxaQrd+I=";
-     release."3.4.2".sha256 = "sha256-w7GjKYZrVrfezJN0NLmzpVm6CFGVKxXszHADFGCw5cc=";
-     release."3.4.1".sha256 = "sha256-3rQPw91dHAqp61KTHk1UOEqh5syWrZZ1V1/1eE8cyI8=";
-     release."3.3.0".sha256 = "sha256:963f95eea48b8f853cca9cbe4db49f22343c58e88dc961bc1da303356ef50dcd";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vmware-workstation";
+-  version = "17.6.4";
+-  build = "24832109";
++  version = "25H2u1";
++  build = "25219725";
+ 
+   src = fetchurl {
+-    url = "https://archive.org/download/vmware-workstation-full-${finalAttrs.version}-${finalAttrs.build}.x86_64/VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64.bundle";
+-    hash = "sha256-ZPv7rqzEiGVGgRQ2Kiu6rekRDMnoe8O9k4OWun8Zqb0=";
++    url = "https://archive.org/download/VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64/VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64.bundle";
++    hash = "sha256-chqpPE68qlGsbbde2Xx6TbEKqIEQRGiQ2x5Av6/HVmo=";
+   };
+ 
+   vmware-unpack-env = buildFHSEnv {
+@@ -209,7 +209,6 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -r $unpacked/lib/modules $out/lib/vmware/
+     cp -r $unpacked/lib/include $out/lib/vmware/
+ 
+-    cp -r $unpacked/extra/checkvm $out/bin/
+     cp -r $unpacked/extra/modules.xml $out/lib/vmware/modules/
+ 
+     ln -s $out/lib/vmware/bin/appLoader $out/lib/vmware/bin/vmware-vmblock-fuse
+@@ -365,6 +364,11 @@ stdenv.mkDerivation (finalAttrs: {
+       fi
+     done
+ 
++    # VMware upgraded their shipped libxml2 without recompiling these libraries against it?
++    for lib in $out/lib/vmware/lib/{libcroco-0.6.so.3/libcroco-0.6.so.3,librsvg-2.so.2/librsvg-2.so.2} $out/lib/vmware/libconf/lib/gtk-3.0/3.0.0/loaders/libpixbufloader-svg.so; do
++      patchelf $lib --replace-needed libxml2.so.2 libxml2.so.16
++    done
++
+     runHook postInstall
+   '';
+ 
