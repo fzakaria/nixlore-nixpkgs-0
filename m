@@ -1,42 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.openapi-core: 0.22.0 -> 0.23.0
-Date: Sun, 15 Mar 2026 18:31:41 +0000
-Message-ID: <500171.patch.68198e7e80ac@nixpkgs.nixlore.dev>
-In-Reply-To: <500171@nixpkgs.nixlore.dev>
-References: <500171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pkgsStatic: use -static-pie rather than -static
+Date: Sun, 15 Mar 2026 18:32:19 +0000
+Message-ID: <500172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500171/commits/68198e7e80acf05b711e746f0bfff3e117aef972
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500172
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/openapi-core/compare/0.22.0...0.23.0
+Introduces a new `NIX_` env var, oh no.
+Need to swap to a new `NIX_CFLAGS_LINK_BEFORE` as `-static-pie` and `-shared` take last one wins,
+while `-static` and `-shared` always had `-shared` win.
+Splits up `canReloc` (name TBD) out of `hasSharedLibraries` since whether we PIE by default is tied to whether position independent code is supported at all which isn't the same thing (and shouldn't be disabled in pkgsStatic).
 
-Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.23.0
+Have only tested on x86_64-linux so far, and I'd be surprised if this doesn't cause a problem for some system.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/openapi-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
-index f50a8bbc1e64..2e930298c2ab 100644
---- a/pkgs/development/python-modules/openapi-core/default.nix
-+++ b/pkgs/development/python-modules/openapi-core/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "openapi-core";
--  version = "0.22.0";
-+  version = "0.23.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "p1c2u";
-     repo = "openapi-core";
-     tag = version;
--    hash = "sha256-fdONzFde9k2NAd5Rd8vTLt/lQX72JdNSFJhPVWryRQw=";
-+    hash = "sha256-3Q0Cr9GfDNL+uA5oV20V2OMewTU9yRI0/WmXLW+nuzo=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/500172
+base-commit: 5ae1decb424395537cb0f0d9b140dc992fd84eaf
