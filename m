@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stdenv on riscv64-linux
-Date: Wed, 11 Mar 2026 01:01:24 +0000
-Message-ID: <460825.c4035463142@nixpkgs.nixlore.dev>
-In-Reply-To: <460825@nixpkgs.nixlore.dev>
-References: <460825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
+Date: Sun, 15 Mar 2026 00:37:08 +0000
+Message-ID: <460557.r3949512315@nixpkgs.nixlore.dev>
+In-Reply-To: <460557@nixpkgs.nixlore.dev>
+References: <460557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460825#issuecomment-4035463142
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#pullrequestreview-3949512315
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That sounds like a completely different issue.
+Approved.
 
-Opened #498689
+Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
