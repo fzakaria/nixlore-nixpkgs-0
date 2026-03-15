@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxigraph: 0.5.5 -> 0.5.6
-Date: Sun, 15 Mar 2026 00:59:17 +0000
-Message-ID: <499958.patch.d40a5dc393db@nixpkgs.nixlore.dev>
-In-Reply-To: <499958@nixpkgs.nixlore.dev>
-References: <499958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.93.7 -> 3.93.8
+Date: Sun, 15 Mar 2026 01:03:46 +0000
+Message-ID: <499935.c4061873033@nixpkgs.nixlore.dev>
+In-Reply-To: <499935@nixpkgs.nixlore.dev>
+References: <499935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499958/commits/d40a5dc393dbc01df1b1752a5efe14d2946689dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499935#issuecomment-4061873033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxigraph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@sarcasticadmin wants to merge this PR.
 
-diff --git a/pkgs/by-name/ox/oxigraph/package.nix b/pkgs/by-name/ox/oxigraph/package.nix
-index 16bbe72c9a3e..45a8ea83c610 100644
---- a/pkgs/by-name/ox/oxigraph/package.nix
-+++ b/pkgs/by-name/ox/oxigraph/package.nix
-@@ -14,17 +14,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxigraph";
--  version = "0.5.5";
-+  version = "0.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "oxigraph";
-     repo = "oxigraph";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Sg4C9NW2grrlLFY2mDGOdsucX7cdT2028erJL8xaqLE=";
-+    hash = "sha256-EF4Lor7Z+ADsmTAswUtd8M+IIrMZIvQbrhj/vsX0afs=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-fR3s3RSYlpUVqsPOyPwZaCjTSNWoOYwFDBzcYxTE8kY=";
-+  cargoHash = "sha256-JAbGkVIkeku50c8WMLBgAsagIZT35AjYynD8k2gRAv0=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: sarcasticadmin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarcasticadmin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
