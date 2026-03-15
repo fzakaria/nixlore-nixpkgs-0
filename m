@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 2.8.1 -> 3.3.0
-Date: Sat, 14 Mar 2026 21:01:08 +0000
-Message-ID: <494240.c4061385393@nixpkgs.nixlore.dev>
-In-Reply-To: <494240@nixpkgs.nixlore.dev>
-References: <494240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audio-mirroring: init at 0.1.0
+Date: Sun, 15 Mar 2026 09:32:10 +0000
+Message-ID: <494177.r3949975706@nixpkgs.nixlore.dev>
+In-Reply-To: <494177@nixpkgs.nixlore.dev>
+References: <494177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494240#issuecomment-4061385393
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494177#pullrequestreview-3949975706
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed to the earlier PR to take out the actual version bump and make a couple of edits.
+Approved.
+
+LGTM, and compiles locally
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
