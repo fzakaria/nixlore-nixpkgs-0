@@ -1,50 +1,58 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu: Clean up the buildInputs list
-Date: Sun, 15 Mar 2026 09:03:28 +0000
-Message-ID: <500024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qemu: Disable gnutls for userOnly for smaller binaries and work around link error
+Date: Sun, 15 Mar 2026 09:03:29 +0000
+Message-ID: <500024.patch.dc00c4937cae@nixpkgs.nixlore.dev>
+In-Reply-To: <500024@nixpkgs.nixlore.dev>
+References: <500024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500024/commits/dc00c4937cae73421ebf5c88ac7b94dd8fa79643
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/499871 gnutls in buildInputs remained in its original place to avoid excessive rebuilds. Clean it up by moving it to the existing `lib.optionals (!userOnly)` block.
+I honestly don't know why this is a problem, but apparently statically
+linking a "fat" nettle into qemu via gnutls is just too much on aarch64.
 
-Draft pending #499871 to land
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Since it worked before without gnutls, let's just disable it for
+userOnly for now. AFAICT it's just used for RNG which is really not
+worthwhile.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500024
-base-commit: 53185295b06ddf46681b2c25e50d8c82a2d8e525
+ pkgs/by-name/qe/qemu/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index 1b544c0dbb9a..67dad8576941 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -178,12 +178,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (!userOnly) [ dtc ];
+ 
+-  # gnutls is required for crypto support (luks) in qemu-img
+   buildInputs = [
+     glib
+-    gnutls
+-    zlib
+   ]
++  ++ lib.optionals (!userOnly) [ gnutls ]
++  ++ [ zlib ]
+   ++ lib.optionals (!minimal) [
+     dtc
+     pixman
+@@ -298,7 +297,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   configureFlags = [
+     "--disable-strip" # We'll strip ourselves after separating debug info.
+-    "--enable-gnutls" # auto detection only works when building with --enable-system
++
++    # auto detection only works when building with --enable-system
++    # Disable gnutls when userOnly for smaller binaries and work around link error on statically linked aarch64:
++    #   relocation truncated to fit: R_AARCH64_LD64_GOTPAGE_LO15 against symbol `_nettle_aes256_decrypt_arm64' defined in .text section in .../lib/libnettle.a(aes256-decrypt-2.o)
++    # See https://github.com/NixOS/nixpkgs/issues/464805
++    (lib.enableFeature (!userOnly) "gnutls")
++
+     (lib.enableFeature enableDocs "docs")
+     (lib.enableFeature enableTools "tools")
+     "--localstatedir=/var"
