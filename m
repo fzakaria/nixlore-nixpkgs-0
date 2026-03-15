@@ -1,13 +1,13 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/zeroclaw: add nixos module
-Date: Sun, 15 Mar 2026 13:25:54 +0000
-Message-ID: <500045.rc2936738101@nixpkgs.nixlore.dev>
+Date: Sun, 15 Mar 2026 13:28:05 +0000
+Message-ID: <500045.rc2936740635@nixpkgs.nixlore.dev>
 In-Reply-To: <500045.rc2936671171@nixpkgs.nixlore.dev>
 References: <500045@nixpkgs.nixlore.dev> <500045.rc2936671171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2936738101
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2936740635
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [ ./serde-default-autonomyconfig.patch ];
 > +
 
-sorry, did you even read the git logs and the description?
+Yes, I did now, but this is not the usual place for these comments, they are usually added in comment in the nix code. Have a look at other nix files by yourself.
