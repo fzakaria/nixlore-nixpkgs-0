@@ -1,66 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishnet: 2.13.1 -> 2.13.2
-Date: Sun, 15 Mar 2026 13:11:50 +0000
-Message-ID: <500059.patch.c739e9ba7378@nixpkgs.nixlore.dev>
-In-Reply-To: <500059@nixpkgs.nixlore.dev>
-References: <500059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] msbuild-structured-log-viewer: miscellaneous updates
+Date: Sun, 15 Mar 2026 13:12:46 +0000
+Message-ID: <500060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500059/commits/c739e9ba7378c356c55296434beb64176975b6b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500060
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fishnet/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
-index 21f0eb67e920..cc6adf916652 100644
---- a/pkgs/by-name/fi/fishnet/package.nix
-+++ b/pkgs/by-name/fi/fishnet/package.nix
-@@ -13,14 +13,14 @@
- 
- let
-   # These files can be found in Stockfish/src/evaluate.h
--  nnueBigFile = "nn-7e1657811c6d.nnue";
--  nnueBigHash = "sha256-fhZXgRxtckbnYk49wbxfUwnmzqctY+yJM706ewrUv6s=";
-+  nnueBigFile = "nn-9a0cc2a62c52.nnue";
-+  nnueBigHash = "sha256-mgzCpixSClN6rTrG6QiowJiqkAidyny8h0zCGXYYvyM=";
-   nnueBig = fetchurl {
-     url = "https://tests.stockfishchess.org/api/nn/${nnueBigFile}";
-     hash = nnueBigHash;
-   };
--  nnueSmallFile = "nn-37f18f62d772.nnue";
--  nnueSmallHash = "sha256-N/GPYtdy8xB+HWqso4mMEww8hvKrY+ZVX7vKIGNaiZ0=";
-+  nnueSmallFile = "nn-47fc8b7fff06.nnue";
-+  nnueSmallHash = "sha256-R/yLf/8GfSQEdJO4TkKrhVwPzrUFjAFsafjuXE7kvWk=";
-   nnueSmall = fetchurl {
-     url = "https://tests.stockfishchess.org/api/nn/${nnueSmallFile}";
-     hash = nnueSmallHash;
-@@ -28,13 +28,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fishnet";
--  version = "2.13.1";
-+  version = "2.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "lichess-org";
-     repo = "fishnet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-59hAohEw6TQU8rKbYx9LdZKWaE5HNOWiYMouTqj4Hjo=";
-+    hash = "sha256-0ArTovfr9znjudo53W5hnnSZlzfEnAd7E+7DXTqtN6w=";
-     fetchSubmodules = true;
-   };
- 
-@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cp -v '${nnueSmall}' 'Fairy-Stockfish/src/${nnueSmallFile}'
-   '';
- 
--  cargoHash = "sha256-lI+1HVR8xQwAgH3CB1Y9JQmfw0taoLBTEz14zFxeiCg=";
-+  cargoHash = "sha256-mkioBmawYR5GvR0WSlaicGyXV4EVVVQuai5UF5+Thk8=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500060
+base-commit: 57df89a791a297d6d5f45e125f04fedde3f82c05
