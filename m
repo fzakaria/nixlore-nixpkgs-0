@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gws: 0.6.3 -> 0.16.0
-Date: Sun, 15 Mar 2026 22:11:46 +0000
-Message-ID: <500228.patch.2120c1aae058@nixpkgs.nixlore.dev>
-In-Reply-To: <500228@nixpkgs.nixlore.dev>
-References: <500228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorrent-rakshasa: 0.16.6 -> 0.16.8, rtorrent: 0.16.6 -> 0.16.8
+Date: Sun, 15 Mar 2026 22:15:00 +0000
+Message-ID: <500226.c4064017060@nixpkgs.nixlore.dev>
+In-Reply-To: <500226@nixpkgs.nixlore.dev>
+References: <500226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500228/commits/2120c1aae058a59de3925de926f55cd236a477dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500226#issuecomment-4064017060
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gw/gws/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gw/gws/package.nix b/pkgs/by-name/gw/gws/package.nix
-index 1e6d45cc66b8..589987a93dff 100644
---- a/pkgs/by-name/gw/gws/package.nix
-+++ b/pkgs/by-name/gw/gws/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gws";
--  version = "0.6.3";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "googleworkspace";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8vRBW7RUwHHAvAiF8WahkRh0pH205UiuJloY0DgFwLM=";
-+    hash = "sha256-yirGdRHIexO9I0KLyU5jnNqWUG7Xw/iQ0F93SkkzNi0=";
-   };
- 
--  cargoHash = "sha256-tIJikoRFbUYYlkOjfWoPogoB+yhY80TTtSzEXgSEP8A=";
-+  cargoHash = "sha256-M9uflVP8J7vRPYoBZ9GE/aq7nj6dFJa636HQrvR3nXs=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500226`
+Commit: `e861f051ec91d5e17c341f147018a317d8f05b55`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libtorrent-rakshasa
+- nixpkgs-manual
+- rtorrent
+- rtorrent.man
