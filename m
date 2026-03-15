@@ -1,32 +1,27 @@
-From: "Caleb Norton" <n0603919@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nh-unwrapped: fix changelog link
-Date: Sun, 15 Mar 2026 16:36:28 +0000
-Message-ID: <500119.patch.d15651d22b89@nixpkgs.nixlore.dev>
-In-Reply-To: <500119@nixpkgs.nixlore.dev>
-References: <500119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flamethrower: init at 0.12.0
+Date: Sun, 15 Mar 2026 16:36:30 +0000
+Message-ID: <500100.c4063359304@nixpkgs.nixlore.dev>
+In-Reply-To: <500100@nixpkgs.nixlore.dev>
+References: <500100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500119/commits/d15651d22b89116893e9c9dbef122e42346fc66d
-X-GitHub-Login: gigamonster256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500100#issuecomment-4063359304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
----
- pkgs/by-name/nh/nh-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nh/nh-unwrapped/package.nix b/pkgs/by-name/nh/nh-unwrapped/package.nix
-index 4ad83883df25..f3509e816370 100644
---- a/pkgs/by-name/nh/nh-unwrapped/package.nix
-+++ b/pkgs/by-name/nh/nh-unwrapped/package.nix
-@@ -100,7 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env.NH_REV = finalAttrs.src.tag;
- 
-   meta = {
--    changelog = "https://github.com/nix-community/nh/blob/${finalAttrs.version}/CHANGELOG.md";
-+    changelog = "https://github.com/nix-community/nh/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Yet another nix cli helper";
-     homepage = "https://github.com/nix-community/nh";
-     license = lib.licenses.eupl12;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500100`
+Commit: `53cb0be0f56a2d62fd0efe4e22c1956c2e43f0f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flamethrower
