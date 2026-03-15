@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] complgen: 0.8.0 -> 0.8.2
-Date: Sun, 15 Mar 2026 13:52:51 +0000
-Message-ID: <500072.patch.2c6e86376488@nixpkgs.nixlore.dev>
-In-Reply-To: <500072@nixpkgs.nixlore.dev>
-References: <500072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] sing-box: 1.12.24 -> 1.12.25
+Date: Sun, 15 Mar 2026 13:59:31 +0000
+Message-ID: <500070.c4063047625@nixpkgs.nixlore.dev>
+In-Reply-To: <500070@nixpkgs.nixlore.dev>
+References: <500070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500072/commits/2c6e86376488f6a0cfd23b336dadd890848a71f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500070#issuecomment-4063047625
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/complgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/complgen/package.nix b/pkgs/by-name/co/complgen/package.nix
-index 6f8e5c5d6204..3f4a2ce116fb 100644
---- a/pkgs/by-name/co/complgen/package.nix
-+++ b/pkgs/by-name/co/complgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "complgen";
--  version = "0.8.0";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "adaszko";
-     repo = "complgen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bcVdWxmWEep2RxYs2wx0EsJSKLjw3Xp6+Ni2KDh2Lvg=";
-+    hash = "sha256-cJKcyq5zV4eJboYz4l0NoGKhMilk6aPz3j3E2G+7yoU=";
-   };
- 
--  cargoHash = "sha256-Cmj50U/vH0pb1YQ/a93bb22ReQIHFVkJWzStAehoZDI=";
-+  cargoHash = "sha256-2asHTHbh8V2Or+crjNCNNiUN2CGmmsHSJ9XZHKuZhP8=";
- 
-   meta = {
-     changelog = "https://github.com/adaszko/complgen/blob/v${finalAttrs.version}/CHANGELOG.md";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500070 -p sing-box -p nixosTests.sing-box`
+Commit: [`0ce640616104a9f4f264c262ec57df2dbe82d4af`](https://github.com/NixOS/nixpkgs/commit/0ce640616104a9f4f264c262ec57df2dbe82d4af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ce640616104a9f4f264c262ec57df2dbe82d4af..pull/500070/head))
+Merge: [`dd3ad2be91c5b14fd4b95e3c9648215b2472ff51`](https://github.com/NixOS/nixpkgs/commit/dd3ad2be91c5b14fd4b95e3c9648215b2472ff51)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23111722951
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
