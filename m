@@ -1,15 +1,17 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aonsoku: 0.9.1 -> 0.10.2
-Date: Sat, 14 Mar 2026 20:48:44 +0000
-Message-ID: <473896.c4061361755@nixpkgs.nixlore.dev>
-In-Reply-To: <473896@nixpkgs.nixlore.dev>
-References: <473896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: enable `strictflexarrays1` hardening flag by default
+Date: Sun, 15 Mar 2026 06:22:50 +0000
+Message-ID: <473648.c4062364903@nixpkgs.nixlore.dev>
+In-Reply-To: <473648@nixpkgs.nixlore.dev>
+References: <473648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#issuecomment-4061361755
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473648#issuecomment-4062364903
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xoconoch Are you interested in continuing to work on this PR? If not, I'll create a new one with my updated changes.
+> Have built a lot of packages [...] without stumbling across any new bugs caused by this.
+
+The issue is runtime, though.  Violators will compile just fine but then fail when reaching a code path which breaks this condition (i.e. accesses beyond).  That might be annoying to discover.  An example reported just now [in chat](https://matrix.to/#/#staging:nixos.org) is `chromium`.
