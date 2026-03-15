@@ -1,16 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: failure to copy the boot kernel image in the boot partition is not detected
-Date: Sun, 15 Mar 2026 11:31:17 +0000
-Message-ID: <500035.c4062812880@nixpkgs.nixlore.dev>
-In-Reply-To: <500035@nixpkgs.nixlore.dev>
-References: <500035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Disable gnutls for userOnly for smaller binaries and work around link error
+Date: Sun, 15 Mar 2026 11:32:01 +0000
+Message-ID: <499871.c4062813809@nixpkgs.nixlore.dev>
+In-Reply-To: <499871@nixpkgs.nixlore.dev>
+References: <499871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500035#issuecomment-4062812880
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499871#issuecomment-4062813809
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's notify the maintainers of those modules:
-@JulienMalka @jonringer
+Fixes the build but it still crashes. This is not the solution.
