@@ -1,48 +1,32 @@
-From: "gigamonster256" <gigamonster256@users.noreply.github.com>
+From: "Caleb Norton" <n0603919@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nh-unwrapped: fix changelog link
-Date: Sun, 15 Mar 2026 16:36:27 +0000
-Message-ID: <500119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nh-unwrapped: fix changelog link
+Date: Sun, 15 Mar 2026 16:36:28 +0000
+Message-ID: <500119.patch.d15651d22b89@nixpkgs.nixlore.dev>
+In-Reply-To: <500119@nixpkgs.nixlore.dev>
+References: <500119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500119/commits/d15651d22b89116893e9c9dbef122e42346fc66d
 X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-corrects the changelog link (noticed it was broken on repology)
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500119
-base-commit: 4ca4187812f1e29e8dcee07f8fbc2d832e699548
+ pkgs/by-name/nh/nh-unwrapped/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/nh/nh-unwrapped/package.nix b/pkgs/by-name/nh/nh-unwrapped/package.nix
+index 4ad83883df25..f3509e816370 100644
+--- a/pkgs/by-name/nh/nh-unwrapped/package.nix
++++ b/pkgs/by-name/nh/nh-unwrapped/package.nix
+@@ -100,7 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.NH_REV = finalAttrs.src.tag;
+ 
+   meta = {
+-    changelog = "https://github.com/nix-community/nh/blob/${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/nix-community/nh/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Yet another nix cli helper";
+     homepage = "https://github.com/nix-community/nh";
+     license = lib.licenses.eupl12;
