@@ -1,19 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging-next] apache-orc: 2.2.1 -> 2.3.0, fix build with protobuf 34
-Date: Sun, 15 Mar 2026 00:01:51 +0000
-Message-ID: <499475.c4061740345@nixpkgs.nixlore.dev>
-In-Reply-To: <499475@nixpkgs.nixlore.dev>
-References: <499475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.telethon, mautrix-telethon: fix build
+Date: Sun, 15 Mar 2026 01:20:44 +0000
+Message-ID: <499456.rc2936084463@nixpkgs.nixlore.dev>
+In-Reply-To: <499456.rc2935423224@nixpkgs.nixlore.dev>
+References: <499456@nixpkgs.nixlore.dev> <499456.rc2935423224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499475#issuecomment-4061740345
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456#discussion_r2936084463
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this fixed the build on Linux, but not on Darwin. I can't fix this because I don't have access to a Darwin machine, but here are the logs in case someone can: https://hydra.nixos.org/build/324063460
+> diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
+> @@ -1,31 +1,46 @@
+> [...]
+>    withE2BE ? true,
+>  }:
+>  
+>  let
+> -  python = python3.override {
+> -    self = python;
+> -    packageOverrides = self: super: {
+> -      tulir-telethon = self.telethon.overridePythonAttrs (oldAttrs: rec {
 
-If we don't want to play this cat-and-mouse game of squashing Protobuf `[[nodiscard]]` errors, we can just downgrade this error to a warning or stop building with `STOP_BUILD_ON_WARNING` set to true.
-
-(Note: I've just mentioned the Protobuf issue on the upstream upgrade PR: https://github.com/apache/orc/pull/2564#issuecomment-4061756699. I don't expect it to turn into a fix immediately, though.)
+I asked about on this on Matrix and apparently either way is fine once a package is using `finalAttrs`.
