@@ -1,45 +1,37 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: strukturag libheif HEIF File decoder_vvdec.cc vvdec_push_data2 out-of-bounds
-Date: Sun, 15 Mar 2026 17:05:17 +0000
-Message-ID: <500141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_microsoft-edge:_145.0.3800.82_=E2=86=92_145.0.3?= =?utf-8?q?800.97?=
+Date: Sun, 15 Mar 2026 17:05:18 +0000
+Message-ID: <500139.patch.ef60fdd882d3@nixpkgs.nixlore.dev>
+In-Reply-To: <500139@nixpkgs.nixlore.dev>
+References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500141
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/ef60fdd882d327c0c7e2e921c56b59e13d14c829
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-3949](https://nvd.nist.gov/vuln/detail/CVE-2026-3949)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0649)
-- affected package maintainers: cc @kuflierl
-
-## Description
-
-A vulnerability was determined in strukturag libheif up to 1.21.2. This affects the function vvdec_push_data2 of the file libheif/plugins/decoder_vvdec.cc of the component HEIF File Parser. Executing a manipulation of the argument size can lead to out-of-bounds read. The attack needs to be launched locally. The exploit has been publicly disclosed and may be utilized. This patch is called b97c8b5f198b27f375127cd597a35f2113544d03. It is advisable to implement a patch to correct this issue.
-
-CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
-- CVSS version: 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
-- Exploit Code Maturity (E): Proof-of-Concept (P)
-- Remediation Level (RL): Official Fix (O)
-- Report Confidence (RC): Confirmed (C)
-
-Affected packages
-- `libheif` (1.20.2@nixos-25.11, 1.20.2@nixos-unstable)
-
-## Additional comment
-```
-Upstream issue: https://github.com/strukturag/libheif/issues/1712
-Upstream patch: https://github.com/strukturag/libheif/commit/b97c8b5f198b27f375127cd597a35f2113544d03
-```
-
+(cherry picked from commit 806b7ee7595faed2a630e737bfda5766b2f13c3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500141
+ pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index 3a7a88681041..708975c36639 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -170,11 +170,11 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "microsoft-edge";
+-  version = "145.0.3800.82";
++  version = "145.0.3800.97";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-KejSggcs88eY5STNG9F7TueZgvBnmxesoNbtUNjSrfk=";
++    hash = "sha256-Zih/MOiE1AptZBOtR5V7IRd50JVokzzXQb1V6pUK0VI=";
+   };
+ 
+   # With strictDeps on, some shebangs were not being patched correctly
