@@ -1,17 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lets use the new `installFonts` hook
-Date: Sun, 15 Mar 2026 08:16:29 +0000
-Message-ID: <495640.c4062537838@nixpkgs.nixlore.dev>
-In-Reply-To: <495640@nixpkgs.nixlore.dev>
-References: <495640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: re-install grub on package change
+Date: Sun, 15 Mar 2026 17:28:19 +0000
+Message-ID: <495788.r3950421672@nixpkgs.nixlore.dev>
+In-Reply-To: <495788@nixpkgs.nixlore.dev>
+References: <495788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495640#issuecomment-4062537838
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495788#pullrequestreview-3950421672
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient I Noticed an issue on the tracking list it includes `pkgs/build-support/setup-hooks/install-fonts.sh` which is the installFonts hook itself.
+Approved.
 
-Here is the grep command to fix this: `grep -r "$out/share/fonts" pkgs --exclude=install-fonts.sh --files-with-matches | sort` You also added an `a` in front of `pkgs` so it doesn't work: `apkgs`. Even this has issue like picking up `$out` instead picks up `${pkg}/share/fonts`
+This looks reasonable to me. I however do not have a real system using grub remaining, it would be great if someone still having one could try it.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
