@@ -1,49 +1,42 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "twoneis" <git@chpu.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] langgraph-cli: 0.4.11 -> 0.4.14
-Date: Sun, 15 Mar 2026 17:04:10 +0000
-Message-ID: <500139.patch.9d7e6eda0a69@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] sharkey: 2025.4.4 -> 2025.4.6
+Date: Sun, 15 Mar 2026 17:04:11 +0000
+Message-ID: <500139.patch.d5d8cd332ede@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/9d7e6eda0a69bdb322832e4eff941802456b1c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/d5d8cd332edec1db8112b362b15b6c5d9d21190b
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c5d66039614b156c524a1697f8f05a68e6952cc)
+https://activitypub.software/TransFem-org/Sharkey/-/releases/2025.4.5
+https://activitypub.software/TransFem-org/Sharkey/-/releases/2025.4.6
+(cherry picked from commit 31e1e576ec5a207f2d508cccbfbee73d08e0d2c9)
 ---
- pkgs/development/python-modules/langgraph-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sh/sharkey/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-cli/default.nix b/pkgs/development/python-modules/langgraph-cli/default.nix
-index d3a285ec519a..702edd6f91c0 100644
---- a/pkgs/development/python-modules/langgraph-cli/default.nix
-+++ b/pkgs/development/python-modules/langgraph-cli/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/by-name/sh/sharkey/package.nix b/pkgs/by-name/sh/sharkey/package.nix
+index efd59ed434db..1918c3e662a7 100644
+--- a/pkgs/by-name/sh/sharkey/package.nix
++++ b/pkgs/by-name/sh/sharkey/package.nix
+@@ -23,14 +23,14 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sharkey";
+-  version = "2025.4.4";
++  version = "2025.4.6";
  
- buildPythonPackage rec {
-   pname = "langgraph-cli";
--  version = "0.4.7";
-+  version = "0.4.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "cli==${version}";
--    hash = "sha256-VvxY5fXK/f1aCdIB0XPGTsWgEe/cA797kK6eLmb0vtg=";
-+    hash = "sha256-DtIIGNcpgcYMvvihH9GwgCn2PRWq+LEcHVtitA71T04=";
+   src = fetchFromGitLab {
+     domain = "activitypub.software";
+     owner = "TransFem-org";
+     repo = "Sharkey";
+     tag = finalAttrs.version;
+-    hash = "sha256-h6FkjwJ+TI5NZmGYOl/+yNP7gyc7FKmpdkfXmgqxh/s=";
++    hash = "sha256-TtwlveTIjzDYpFR+F5c0If6E1D2E5MI9I2IoDIV0u7E=";
+     fetchSubmodules = true;
    };
- 
-   sourceRoot = "${src.name}/libs/cli";
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     docker-compose
-   ]
--  ++ lib.flatten (builtins.attrValues optional-dependencies);
-+  ++ lib.concatAttrValues optional-dependencies;
- 
-   enabledTestPaths = [ "tests/unit_tests" ];
  
