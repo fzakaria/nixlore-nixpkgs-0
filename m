@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zeroclaw: add nixos module
-Date: Sun, 15 Mar 2026 13:34:28 +0000
-Message-ID: <500045.rc2936747727@nixpkgs.nixlore.dev>
-In-Reply-To: <500045.rc2936671624@nixpkgs.nixlore.dev>
-References: <500045@nixpkgs.nixlore.dev> <500045.rc2936671624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 22.36.0 -> 22.38.0
+Date: Sun, 15 Mar 2026 13:34:47 +0000
+Message-ID: <500018.merged.1773581687@nixpkgs.nixlore.dev>
+In-Reply-To: <500018@nixpkgs.nixlore.dev>
+References: <500018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2936747727
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500018
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/zeroclaw.nix b/nixos/modules/services/misc/zeroclaw.nix
-> @@ -0,0 +1,374 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.tmpfiles.rules = [
-> +      "d ${cfg.stateDir}           0700 ${cfg.user} ${cfg.group} -"
-> +      "d ${cfg.stateDir}/workspace 0700 ${cfg.user} ${cfg.group} -"
-> +    ];
-> +
-> +    users.users.${cfg.user} = {
-
-I think security wise it would be better to isolate it as much as possible. Why one would want to run it with a different user ?
+Merged into master as e1b6ad393b4d3dd206a695361002b94e639a87b7.
