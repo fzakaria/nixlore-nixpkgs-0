@@ -1,31 +1,39 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] workflows/backport: request review from original PR author
-Date: Sun, 15 Mar 2026 17:04:49 +0000
-Message-ID: <500139.patch.87a695f5c957@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] lazyhetzner: 1.0.0 -> 1.1.1
+Date: Sun, 15 Mar 2026 17:04:50 +0000
+Message-ID: <500139.patch.4aedf36c6c18@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/87a695f5c95766fc41b3f110b19c8ad65f40019f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/4aedf36c6c18ba4ecf747a112817776b7d3e05fb
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f08fc3c7ef9ca9aa6e7e4acc94ce4078745f3b8)
+(cherry picked from commit dfd4fddceb1497af1a8889d189d1bf1219d52960)
 ---
- .github/workflows/backport.yml | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/la/lazyhetzner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index fb30124ba398..42e9a8ef635b 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -52,6 +52,7 @@ jobs:
-         uses: korthout/backport-action@4aaf0e03a94ff0a619c9a511b61aeb42adea5b02 # v4.2.0
-         with:
-           # Config README: https://github.com/korthout/backport-action#backport-action
-+          add_author_as_reviewer: true
-           copy_labels_pattern: 'severity:\ssecurity'
-           github_token: ${{ steps.app-token.outputs.token }}
-           pull_description: |-
+diff --git a/pkgs/by-name/la/lazyhetzner/package.nix b/pkgs/by-name/la/lazyhetzner/package.nix
+index 8514a01575ef..fb7e20ce1003 100644
+--- a/pkgs/by-name/la/lazyhetzner/package.nix
++++ b/pkgs/by-name/la/lazyhetzner/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "lazyhetzner";
+-  version = "1.0.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "grammeaway";
+     repo = "lazyhetzner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-krMA3QbeQGZCadP2sprITimh+K2XFYsN/sd29HVyd0U=";
++    hash = "sha256-QFtlcio3yVyltoTqYH8RJknx/tKpn6dNu1WwnLLJY/A=";
+ 
+     leaveDotGit = true;
+     postFetch = ''
