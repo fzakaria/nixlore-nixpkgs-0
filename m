@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zarr: remove useless optional-dependencies
-Date: Sun, 15 Mar 2026 19:20:56 +0000
-Message-ID: <500175.rc2937225672@nixpkgs.nixlore.dev>
-In-Reply-To: <500175.rc2937162194@nixpkgs.nixlore.dev>
-References: <500175@nixpkgs.nixlore.dev> <500175.rc2937162194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-local-agent: 1.6.0 -> 1.6.1
+Date: Sun, 15 Mar 2026 19:21:04 +0000
+Message-ID: <500093.c4063717288@nixpkgs.nixlore.dev>
+In-Reply-To: <500093@nixpkgs.nixlore.dev>
+References: <500093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500175#discussion_r2937225672
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500093#issuecomment-4063717288
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-> @@ -94,67 +73,21 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> -        rich
-> -        s3fs
-> -        astroid
-> -        #pytest
-> -      ]
-> -      ++ mkdocs-material.optional-dependencies.imaging
-> -      ++ lib.optionals (markdown-exec != null) markdown-exec.optional-dependencies.ansi
-> -      ++ numcodecs.optional-dependencies.msgpack;
-
-The docs dependencies are only needed if we want to build the zarr docs, which we aren't doing. They're not needed by any reverse dependency.
-If any other Python package specifies `optional-dependencies.docs` it should be removed from there too.
+Just fixes some linting errors, diff: https://github.com/ProtonVPN/local-agent-rs/compare/1.6.0...1.6.1
