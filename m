@@ -1,51 +1,50 @@
-From: "js6pak" <me@6pak.dev>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] msbuild-structured-log-viewer: stub out git versioning task
-Date: Sun, 15 Mar 2026 13:12:50 +0000
-Message-ID: <500060.patch.4db9ed4cd173@nixpkgs.nixlore.dev>
-In-Reply-To: <500060@nixpkgs.nixlore.dev>
-References: <500060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zepp-simulator: drop griffi-gh as maintainer
+Date: Sun, 15 Mar 2026 13:20:21 +0000
+Message-ID: <500061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500060/commits/4db9ed4cd173570dddf928de6dd0a3215d72ba6b
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500061
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ms/msbuild-structured-log-viewer/package.nix  | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Self-drop
 
-diff --git a/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix b/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix
-index 397673875b46..1b9766f3d535 100644
---- a/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix
-+++ b/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix
-@@ -4,6 +4,7 @@
-   buildDotnetModule,
-   fetchFromGitHub,
-   dotnetCorePackages,
-+  writeText,
-   copyDesktopItems,
-   makeDesktopItem,
-   nix-update-script,
-@@ -27,6 +28,20 @@ buildDotnetModule (finalAttrs: {
-   projectFile = [ "src/StructuredLogViewer.Avalonia/StructuredLogViewer.Avalonia.csproj" ];
-   nugetDeps = ./deps.json;
- 
-+  dotnetBuildFlags = [
-+    "-p:CustomAfterDirectoryBuildTargets=${writeText "StubGitVersioning.targets" ''
-+      <Project>
-+          <Target Name="GetBuildVersion" Returns="$(BuildVersion)" DependsOnTargets="GetAssemblyVersion">
-+              <PropertyGroup>
-+                  <BuildVersion>$(Version)</BuildVersion>
-+                  <AssemblyFileVersion>$(FileVersion)</AssemblyFileVersion>
-+                  <AssemblyInformationalVersion>$(InformationalVersion)</AssemblyInformationalVersion>
-+              </PropertyGroup>
-+          </Target>
-+      </Project>
-+    ''}"
-+  ];
-+
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     copyDesktopItems
-   ];
+I no longer own any Amazfit hardware (gifted away my smartwatch) nor interact with the Zepp ecosystem, so not likely to support this anymore after upcoming changes
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500061
+base-commit: d71b60ca60de668063dea1880f117e8933403c80
