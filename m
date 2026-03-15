@@ -1,18 +1,15 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.3.0 -> 5.4.1
-Date: Sun, 15 Mar 2026 12:46:41 +0000
-Message-ID: <498277.c4062922244@nixpkgs.nixlore.dev>
-In-Reply-To: <498277@nixpkgs.nixlore.dev>
-References: <498277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.6.13 -> 2.6.19
+Date: Sun, 15 Mar 2026 13:05:59 +0000
+Message-ID: <498538.c4062952231@nixpkgs.nixlore.dev>
+In-Reply-To: <498538@nixpkgs.nixlore.dev>
+References: <498538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498277#issuecomment-4062922244
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498538#issuecomment-4062952231
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the API key, here are the docs for it:
-https://github.com/tchapi/davis/blob/main/docs/api/README.md
-
-As far as I understand, we can just pass it via `services.davis.config`. But then it would be visible in the Nix source. Maybe @NickCao was suggesting to add an option similar to `services.davis.appSecretFile`, like `services.davis.apiKeyFile`.
+Tested on x86_64-linux.
