@@ -1,31 +1,45 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] olivetin: add CVE-2026-31817 to `knownVulnerabilities`
+Subject: strukturag libheif HEIF File decoder_vvdec.cc vvdec_push_data2 out-of-bounds
 Date: Sun, 15 Mar 2026 17:05:17 +0000
-Message-ID: <500139.patch.99ef144cd7e9@nixpkgs.nixlore.dev>
-In-Reply-To: <500139@nixpkgs.nixlore.dev>
-References: <500139@nixpkgs.nixlore.dev>
+Message-ID: <500141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/99ef144cd7e97c59382fed4e7abc35e98af661a3
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500141
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0cca63b7dafa7f783685d575947bda3c09701926)
----
- pkgs/by-name/ol/olivetin/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+- [CVE-2026-3949](https://nvd.nist.gov/vuln/detail/CVE-2026-3949)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0649)
+- affected package maintainers: cc @kuflierl
 
-diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
-index 6da706e5c1a9..90b5bb036013 100644
---- a/pkgs/by-name/ol/olivetin/package.nix
-+++ b/pkgs/by-name/ol/olivetin/package.nix
-@@ -151,6 +151,7 @@ buildGoModule (
-         "CVE-2026-30224: Session Fixation - Logout Fails to Invalidate Server-Side Session"
-         "CVE-2026-30225: RestartAction always runs actions as guest"
-         "CVE-2026-30233: View permission not being checked when returning dashboards"
-+        "CVE-2026-31817: Unsafe parsing of UniqueTrackingId can be used to write files"
-       ];
-     };
-   }
+## Description
+
+A vulnerability was determined in strukturag libheif up to 1.21.2. This affects the function vvdec_push_data2 of the file libheif/plugins/decoder_vvdec.cc of the component HEIF File Parser. Executing a manipulation of the argument size can lead to out-of-bounds read. The attack needs to be launched locally. The exploit has been publicly disclosed and may be utilized. This patch is called b97c8b5f198b27f375127cd597a35f2113544d03. It is advisable to implement a patch to correct this issue.
+
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Official Fix (O)
+- Report Confidence (RC): Confirmed (C)
+
+Affected packages
+- `libheif` (1.20.2@nixos-25.11, 1.20.2@nixos-unstable)
+
+## Additional comment
+```
+Upstream issue: https://github.com/strukturag/libheif/issues/1712
+Upstream patch: https://github.com/strukturag/libheif/commit/b97c8b5f198b27f375127cd597a35f2113544d03
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500141
