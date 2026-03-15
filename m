@@ -1,31 +1,29 @@
-From: "Guilherme" <guilherme.prokisch@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] see-cat: use tag for fetchFromGitHub
-Date: Sun, 15 Mar 2026 14:40:08 +0000
-Message-ID: <500092.patch.d7917028d00b@nixpkgs.nixlore.dev>
-In-Reply-To: <500092@nixpkgs.nixlore.dev>
-References: <500092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] session-desktop: 1.17.12 -> 1.17.14
+Date: Sun, 15 Mar 2026 14:40:54 +0000
+Message-ID: <500058.c4063125806@nixpkgs.nixlore.dev>
+In-Reply-To: <500058@nixpkgs.nixlore.dev>
+References: <500058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500092/commits/d7917028d00b6bbcde0c60b8ba4a51b2b5f4a86c
-X-GitHub-Login: guilhermeprokisch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500058#issuecomment-4063125806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/see-cat/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/see-cat/package.nix b/pkgs/by-name/se/see-cat/package.nix
-index 624a9306914d..1d53f5334791 100644
---- a/pkgs/by-name/se/see-cat/package.nix
-+++ b/pkgs/by-name/se/see-cat/package.nix
-@@ -10,7 +10,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "guilhermeprokisch";
-     repo = "see";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-BlceC8XgKvSLOTKHlfQHxn0rhaFKL8rHqUcYBNntB5s=";
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
