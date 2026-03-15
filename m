@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gash: 0.3.1 -> 0.3.2
-Date: Sun, 15 Mar 2026 07:40:16 +0000
-Message-ID: <499954.merged.1773560416@nixpkgs.nixlore.dev>
-In-Reply-To: <499954@nixpkgs.nixlore.dev>
-References: <499954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: fix changelog url
+Date: Sun, 15 Mar 2026 07:41:52 +0000
+Message-ID: <500001.rc2936396854@nixpkgs.nixlore.dev>
+In-Reply-To: <500001.patch.6ecdf9c5334c@nixpkgs.nixlore.dev>
+References: <500001@nixpkgs.nixlore.dev> <500001.patch.6ecdf9c5334c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499954
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500001#discussion_r2936396854
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edc87b84de15bd433e5a30780287408e5289bcdb.
+> diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
+> @@ -130,7 +130,7 @@ buildPythonPackage rec {
+>    meta = {
+>      homepage = "https://xon.sh/";
+>      description = "Python-ish, BASHwards-compatible shell";
+> -    changelog = "https://github.com/xonsh/xonsh/raw/main/CHANGELOG.rst";
+> +    changelog = "https://github.com/xonsh/xonsh/blob/main/CHANGELOG.md";
+
+It should be this instead:
+
+```suggestion
+    changelog = "https://github.com/xonsh/xonsh/blob/${version}/CHANGELOG.md";
+```
