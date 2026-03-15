@@ -1,46 +1,40 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libavif: 1.3.0 -> 1.4.0
-Date: Sun, 15 Mar 2026 00:26:28 +0000
-Message-ID: <499953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libavif: 1.3.0 -> 1.4.0
+Date: Sun, 15 Mar 2026 00:26:29 +0000
+Message-ID: <499953.patch.a2e6723a9283@nixpkgs.nixlore.dev>
+In-Reply-To: <499953@nixpkgs.nixlore.dev>
+References: <499953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499953/commits/a2e6723a9283655d286ef03072c725acc9822ad3
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/499953
-base-commit: 85bdc0c8244d5ea176d7b8c772f335fdb213c0e6
+ pkgs/by-name/li/libavif/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libavif/package.nix b/pkgs/by-name/li/libavif/package.nix
+index 9633dc319cbb..5cde359216cc 100644
+--- a/pkgs/by-name/li/libavif/package.nix
++++ b/pkgs/by-name/li/libavif/package.nix
+@@ -31,7 +31,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libavif";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   outputs = [
+     "out"
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "AOMediaCodec";
+     repo = "libavif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-0J56wpXa2AVh9JUp5UY2kzWijNE3i253RKhpG5oDFJE=";
++    hash = "sha256-Q9wE0E9HPkYjMfkVG/+n1nuLLMZqCSFf+Wo/wPyCjww=";
+   };
+ 
+   postPatch = ''
