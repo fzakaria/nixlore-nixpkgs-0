@@ -1,15 +1,17 @@
-From: "Arteneko" <Arteneko@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpm: 1.1.0 -> 1.2.0
-Date: Sun, 15 Mar 2026 17:35:33 +0000
-Message-ID: <500041.c4063473559@nixpkgs.nixlore.dev>
-In-Reply-To: <500041@nixpkgs.nixlore.dev>
-References: <500041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] nh: 4.2.0 -> 4.3.0
+Date: Sun, 15 Mar 2026 17:41:54 +0000
+Message-ID: <499714.r3950433362@nixpkgs.nixlore.dev>
+In-Reply-To: <499714@nixpkgs.nixlore.dev>
+References: <499714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500041#issuecomment-4063473559
-X-GitHub-Login: Arteneko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499714#pullrequestreview-3950433362
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures seem to have been caused by github's own server issues, could someone double-check and retry if possible? thanks
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
