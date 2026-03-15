@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-web: 1.3.13 -> 1.3.24
-Date: Sat, 14 Mar 2026 15:23:02 +0000
-Message-ID: <495113.c4060710860@nixpkgs.nixlore.dev>
-In-Reply-To: <495113@nixpkgs.nixlore.dev>
-References: <495113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.20 -> 0.5.22
+Date: Sun, 15 Mar 2026 13:29:31 +0000
+Message-ID: <495418.r3950164250@nixpkgs.nixlore.dev>
+In-Reply-To: <495418@nixpkgs.nixlore.dev>
+References: <495418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495113#issuecomment-4060710860
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495418#pullrequestreview-3950164250
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6552
+Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
