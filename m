@@ -1,54 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.openapi-spec-validator: 0.7.2 -> 0.8.4
-Date: Sun, 15 Mar 2026 18:31:40 +0000
-Message-ID: <500171.patch.4c0bcddf32f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.openapi-core: 0.22.0 -> 0.23.0
+Date: Sun, 15 Mar 2026 18:31:41 +0000
+Message-ID: <500171.patch.68198e7e80ac@nixpkgs.nixlore.dev>
 In-Reply-To: <500171@nixpkgs.nixlore.dev>
 References: <500171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500171/commits/4c0bcddf32f5d8cc1c8eaad9d8b23612c4835a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500171/commits/68198e7e80acf05b711e746f0bfff3e117aef972
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-openapi/openapi-spec-validator/compare/0.7.2...0.8.4
+Diff: https://github.com/p1c2u/openapi-core/compare/0.22.0...0.23.0
 
-Changelog: https://github.com/p1c2u/openapi-spec-validator/releases/tag/0.8.4
+Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.23.0
 ---
- .../openapi-spec-validator/default.nix               | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/openapi-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-index 10d82f26212c..658b97639a83 100644
---- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
-+++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
+index f50a8bbc1e64..2e930298c2ab 100644
+--- a/pkgs/development/python-modules/openapi-core/default.nix
++++ b/pkgs/development/python-modules/openapi-core/default.nix
+@@ -30,14 +30,14 @@
  
  buildPythonPackage rec {
-   pname = "openapi-spec-validator";
--  version = "0.7.2";
-+  version = "0.8.4";
+   pname = "openapi-core";
+-  version = "0.22.0";
++  version = "0.23.0";
    pyproject = true;
  
-   # no tests via pypi sdist
-@@ -27,12 +27,16 @@ buildPythonPackage rec {
-     owner = "python-openapi";
-     repo = "openapi-spec-validator";
+   src = fetchFromGitHub {
+     owner = "p1c2u";
+     repo = "openapi-core";
      tag = version;
--    hash = "sha256-APEx7+vc824DLmdzLvhfFVrcjPxVwwUwxkh19gjXEvc=";
-+    hash = "sha256-KY9mDnF/R2UO8WZ0WyBzpZQsVBxzxnTK6zyqvUb+hVw=";
+-    hash = "sha256-fdONzFde9k2NAd5Rd8vTLt/lQX72JdNSFJhPVWryRQw=";
++    hash = "sha256-3Q0Cr9GfDNL+uA5oV20V2OMewTU9yRI0/WmXLW+nuzo=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  pythonRelaxDeps = [
-+    "jsonschema"
-+  ];
-+
-+  dependencies = [
-     jsonschema
-     jsonschema-path
-     lazy-object-proxy
+   build-system = [ poetry-core ];
