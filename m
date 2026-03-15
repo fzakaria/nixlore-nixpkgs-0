@@ -1,33 +1,43 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apko: 1.2.37 -> 1.5.13
-Date: Thu, 10 Dec 2026 20:57:16 +0000
-Message-ID: <600493.c7600210818@nixpkgs.nixlore.dev>
-In-Reply-To: <600493@nixpkgs.nixlore.dev>
-References: <600493@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] haskellPackages: stackage LTS 24.32 -> LTS 24.34
+Date: Sun, 15 Mar 2026 12:55:27 +0000
+Message-ID: <500056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600493#issuecomment-7600210818
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500056
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### This Merge
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
 
-Command: `nixpkgs-review`
-Commit: `215f37d298742b65d2b9a90135f577d57c330380`
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+This is the follow-up to #493468. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
 
-- apko
+Resolves #478368.
+Closes https://github.com/NixOS/nixpkgs/pull/498799.
 
 ---
-
-This ran on the bump commit (215f37d). The second commit (10627ad) only adds `passthru.updateScript`; the `apko` derivation is identical with and without it.
-
-Assisted by Claude Code (Claude Opus 5.5).
+GitHub: https://github.com/NixOS/nixpkgs/pull/500056
+base-commit: 6cdfe09a9b2e26694eb933fa3a98fb59c22f1c50
