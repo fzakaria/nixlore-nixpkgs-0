@@ -1,47 +1,44 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audio-mirroring: 0.1.0 -> 0.1.1
-Date: Sun, 15 Mar 2026 09:42:17 +0000
-Message-ID: <500030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audio-mirroring: 0.1.0 -> 0.1.1
+Date: Sun, 15 Mar 2026 09:42:18 +0000
+Message-ID: <500030.patch.eb33e21b3486@nixpkgs.nixlore.dev>
+In-Reply-To: <500030@nixpkgs.nixlore.dev>
+References: <500030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500030/commits/eb33e21b348626fbefe7402028812d6ed7f43bcf
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500030
-base-commit: 8098522cef20ff3b6470e1a273f94e2e9742d256
+ pkgs/by-name/au/audio-mirroring/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/au/audio-mirroring/package.nix b/pkgs/by-name/au/audio-mirroring/package.nix
+index da613a692432..a22460e6d8bc 100644
+--- a/pkgs/by-name/au/audio-mirroring/package.nix
++++ b/pkgs/by-name/au/audio-mirroring/package.nix
+@@ -18,18 +18,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "audio-mirroring";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mkg20001";
+     repo = "audio-mirroring";
+     tag = "v${version}";
+-    hash = "sha256-GMgFrA8fxaB4W+FDkxfe++RBSChbh59RvWZZwmd/CRo=";
++    hash = "sha256-f4V5ZJvXhdwqS4kx99Lr2Eb8r08PRd3T4mbRoAyyIqE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-tTnrwtLw251aQaM2zUh/sS4MGlmRbZxFROgTRwo9ZlU=";
++    hash = "sha256-+mAdxaaQOO7AIn/o/J13FbHIvtepk8/okGxO6p6aGzI=";
+   };
+ 
+   nativeBuildInputs = [
