@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] steam,steam-unwrapped: add Darwin bootstrap package
-Date: Sun, 15 Mar 2026 08:31:26 +0000
-Message-ID: <499915.c4062561082@nixpkgs.nixlore.dev>
-In-Reply-To: <499915@nixpkgs.nixlore.dev>
-References: <499915@nixpkgs.nixlore.dev>
+Subject: Re: nixos/homepage-dashboard: disk resources give 'Drive not found for target: /dev/nvme0n1p4' and information does not show
+Date: Sun, 15 Mar 2026 08:35:02 +0000
+Message-ID: <500003.c4062566183@nixpkgs.nixlore.dev>
+In-Reply-To: <500003@nixpkgs.nixlore.dev>
+References: <500003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499915#issuecomment-4062561082
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500003#issuecomment-4062566183
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is the right approach. Especially the `buildRuntimeEnv` stuff is _extremely_ NixOS specific, and should not exist on Darwin because it means nothing there.
+It appears that your widgets configuration is wrong. You need to specify the mount path, rather than the device path. homepage-dashboard uses fsSize.mount to filter (see [here](https://github.com/gethomepage/homepage/blob/34be817eb22b62bf26742fc305b46d264180e7d2/src/pages/api/widgets/resources.js#L41)). And the result of fsSize looks like the following:
+
+```js
+{
+    fs: '/dev/nvme0n1p1',
+    type: 'vfat',
+    size: 535805952,
+    used: 272285696,
+    available: 263520256,
+    use: 50.82,
+    mount: '/boot',
+    rw: true
+  }
+```
