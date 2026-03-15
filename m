@@ -1,50 +1,50 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/librechat: add option for log directory
-Date: Sun, 15 Mar 2026 17:38:13 +0000
-Message-ID: <500160.patch.955d5ef89df3@nixpkgs.nixlore.dev>
-In-Reply-To: <500160@nixpkgs.nixlore.dev>
-References: <500160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libadwaita: 1.8.4 -> 1.8.5.1
+Date: Sun, 15 Mar 2026 17:39:11 +0000
+Message-ID: <500161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500160/commits/955d5ef89df316fb67eea023ead4f855cbcbf123
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500161
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of Librechat 0.8.2, the log directory can be set through an
-environment variable.
----
- nixos/modules/services/web-apps/librechat.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.8.4...1.8.5.1
 
-diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
-index 120d6d092268..5118985ae405 100644
---- a/nixos/modules/services/web-apps/librechat.nix
-+++ b/nixos/modules/services/web-apps/librechat.nix
-@@ -1,10 +1,12 @@
- {
-+  options,
-   config,
-   lib,
-   pkgs,
-   ...
- }:
- let
-+  opt = options.services.librechat;
-   cfg = config.services.librechat;
-   meiliCfg = config.services.meilisearch;
-   format = pkgs.formats.yaml { };
-@@ -85,6 +87,12 @@ in
-             example = 2309;
-             description = "The value that will be passed to the PORT environment variable, telling LibreChat what to listen on.";
-           };
-+          LIBRECHAT_LOG_DIR = lib.mkOption {
-+            type = lib.types.path;
-+            default = "${cfg.dataDir}/logs";
-+            defaultText = lib.literalExpression ''"''${config.${opt.dataDir}}/logs"'';
-+            description = "The directory where logs are written to.";
-+          };
-         };
-       };
-       example = {
+Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.8.5.1/NEWS
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500161
+base-commit: a25c00daef4fd2dded0d678ec5a695e5b5733ea4
