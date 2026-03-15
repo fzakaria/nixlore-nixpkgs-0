@@ -1,53 +1,48 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "agraven" <agraven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.firedrake: 2025.10.2 -> 2025.10.3
-Date: Sun, 15 Mar 2026 16:34:57 +0000
-Message-ID: <500116.c4063356032@nixpkgs.nixlore.dev>
-In-Reply-To: <500116@nixpkgs.nixlore.dev>
-References: <500116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: Add example to onionServices.name.map
+Date: Sun, 15 Mar 2026 16:35:38 +0000
+Message-ID: <500118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500116#issuecomment-4063356032
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500118
+X-GitHub-Login: agraven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The format expected by the `services.tor.relay.onionServices.<name>.map` is not immediately obvious, and figuring out how to use it requires carefully reading the module definition. Adding an example value would do a lot to mitigate this issue.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 500116`
-Commit: [`b5a85b32f1a7b0a6a710dc532ced14f7f6c9cdb0`](https://github.com/NixOS/nixpkgs/commit/b5a85b32f1a7b0a6a710dc532ced14f7f6c9cdb0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5a85b32f1a7b0a6a710dc532ced14f7f6c9cdb0..pull/500116/head))
-Merge: [`7c4ab82b27e1a93afaf97d0cb71dc2979d706401`](https://github.com/NixOS/nixpkgs/commit/7c4ab82b27e1a93afaf97d0cb71dc2979d706401)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/23114396900
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python314Packages.firedrake
-- python314Packages.firedrake.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python314Packages.firedrake
-- python314Packages.firedrake.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python314Packages.firedrake
-- python314Packages.firedrake.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/500118
+base-commit: 29346f89fae5d1df2beb0d3e97fb26f865cfafa3
