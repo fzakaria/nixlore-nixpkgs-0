@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audio-mirroring: init at 0.1.0
-Date: Sun, 15 Mar 2026 09:38:09 +0000
-Message-ID: <494177.merged.1773567489@nixpkgs.nixlore.dev>
-In-Reply-To: <494177@nixpkgs.nixlore.dev>
-References: <494177@nixpkgs.nixlore.dev>
+Subject: Re: pypdf has a possible infinite loop when processing TreeObject
+Date: Sun, 15 Mar 2026 18:00:11 +0000
+Message-ID: <494319.closed.1773597611@nixpkgs.nixlore.dev>
+In-Reply-To: <494319@nixpkgs.nixlore.dev>
+References: <494319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494177
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494319
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8098522cef20ff3b6470e1a273f94e2e9742d256.
+Closed.
