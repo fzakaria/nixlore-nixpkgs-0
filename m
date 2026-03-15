@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] synapse-admin-etkecc: 0.11.1-etke53 -> 0.11.4-etke54
-Date: Sun, 15 Mar 2026 11:49:16 +0000
-Message-ID: <500046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-admin-etkecc: 0.11.1-etke53 -> 0.11.4-etke54
+Date: Sun, 15 Mar 2026 11:49:17 +0000
+Message-ID: <500042.c4062837844@nixpkgs.nixlore.dev>
+In-Reply-To: <500042@nixpkgs.nixlore.dev>
+References: <500042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500042#issuecomment-4062837844
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #500042.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/500046
-base-commit: aeacf73c959e4d418da9abbd7674ee45c875b52d
+Successfully created backport PR for `release-25.11`:
+- #500046
