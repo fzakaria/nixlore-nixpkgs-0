@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages: Migrate to rocm-systems/rocm-libraries monorepos
-Date: Sun, 15 Mar 2026 14:59:31 +0000
-Message-ID: <500021.c4063172111@nixpkgs.nixlore.dev>
-In-Reply-To: <500021@nixpkgs.nixlore.dev>
-References: <500021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.gnupg: fix flaky tests with upstream patches
+Date: Sun, 15 Mar 2026 15:08:03 +0000
+Message-ID: <500047.r3950285347@nixpkgs.nixlore.dev>
+In-Reply-To: <500047@nixpkgs.nixlore.dev>
+References: <500047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500021#issuecomment-4063172111
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500047#pullrequestreview-3950285347
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> …package the missing rocm-systems software
+Approved.
 
-:confetti_ball:
+Reviewed-by: drupol <drupol@users.noreply.github.com>
