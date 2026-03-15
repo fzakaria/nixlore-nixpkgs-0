@@ -1,37 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] haskellPackages.dataframe: allow granite >= 0.4
-Date: Sun, 15 Mar 2026 12:55:41 +0000
-Message-ID: <500056.patch.85cb24fa20b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] haskellPackages.lzlib: disable test suite due to missing test files
+Date: Sun, 15 Mar 2026 12:55:42 +0000
+Message-ID: <500056.patch.dbf36e490383@nixpkgs.nixlore.dev>
 In-Reply-To: <500056@nixpkgs.nixlore.dev>
 References: <500056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500056/commits/85cb24fa20b919b9c77c324590ee6af9b8ae4908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500056/commits/dbf36e4903838275ad10b7a26f83dfa1c7e66b16
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've checked later versions of dataframe and it seems they just adjusted
-the bound without any code changes.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5b2a9a7c0548..72786786a8c5 100644
+index 72786786a8c5..7b4e159215e0 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2089,6 +2089,12 @@ with haskellLib;
-   # https://github.com/obsidiansystems/database-id/issues/1
-   database-id-class = doJailbreak super.database-id-class;
+@@ -3083,6 +3083,10 @@ with haskellLib;
+   # 2025-04-09: jailbreak to allow tasty-quickcheck >= 0.11
+   bzlib = warnAfterVersion "0.5.2.0" (doJailbreak super.bzlib);
  
-+  # Allow granite >= 0.4
-+  dataframe = lib.pipe super.dataframe [
-+    (warnAfterVersion "0.5.0.1")
-+    doJailbreak
-+  ];
++  # Missing test files in sdist
++  # https://github.com/vmchale/lzlib/issues/1
++  lzlib = dontCheck super.lzlib;
 +
-   # TODO: when (likely in 25.x) Stackage bumps random to 1.3, review
-   dataframe-persistent = lib.pipe super.dataframe-persistent [
-     doJailbreak # 2026-01-23: too strict bounds on dataframe >= 0.4
+   # 2025-07-29: test suite "test" fails to build because of missing source files,
+   # fixed by https://github.com/commercialhaskell/path/pull/193
+   path = warnAfterVersion "0.9.6" (dontCheck super.path);
