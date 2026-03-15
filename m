@@ -1,48 +1,46 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.firedrake: 2025.10.2 -> 2025.10.3
-Date: Sun, 15 Mar 2026 16:25:06 +0000
-Message-ID: <500116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.firedrake: 2025.10.2 -> 2025.10.3
+Date: Sun, 15 Mar 2026 16:25:07 +0000
+Message-ID: <500116.patch.b5a85b32f1a7@nixpkgs.nixlore.dev>
+In-Reply-To: <500116@nixpkgs.nixlore.dev>
+References: <500116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500116/commits/b5a85b32f1a7b0a6a710dc532ced14f7f6c9cdb0
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/firedrakeproject/firedrake/releases/tag/2025.10.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500116
-base-commit: 77e9bfc8d173eaf2b8f223d5b129c064ae435c26
+ pkgs/development/python-modules/firedrake/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
+index ed82a24db2c3..21864dfe0891 100644
+--- a/pkgs/development/python-modules/firedrake/default.nix
++++ b/pkgs/development/python-modules/firedrake/default.nix
+@@ -59,20 +59,20 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "firedrake";
+-  version = "2025.10.2";
++  version = "2025.10.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "firedrakeproject";
+     repo = "firedrake";
+     tag = finalAttrs.version;
+-    hash = "sha256-A0dr9A1fm74IzpYiVxzdo4jtELYH7JBeRMOD9uYJODQ=";
++    hash = "sha256-9AkyVM0dpjdQqpuOBN60lCKIZJR0HXpp0g1Am/xUwbI=";
+   };
+ 
+   # relax build-dependency petsc4py
+   postPatch = ''
+     substituteInPlace pyproject.toml --replace-fail \
+-      "petsc4py==3.24.0" "petsc4py"
++      "petsc4py==3.24.5" "petsc4py"
+   '';
+ 
+   pythonRelaxDeps = [
