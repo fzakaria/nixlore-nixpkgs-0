@@ -1,132 +1,53 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] haskellPackages.cassava: prevent deprecated/broken 0.5.5.0 from being picked
-Date: Sun, 15 Mar 2026 12:55:37 +0000
-Message-ID: <500056.patch.911fdad84d20@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] futhark: build against lsp >= 2.8 as requested
+Date: Sun, 15 Mar 2026 12:55:38 +0000
+Message-ID: <500056.patch.e1283fbe8807@nixpkgs.nixlore.dev>
 In-Reply-To: <500056@nixpkgs.nixlore.dev>
 References: <500056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500056/commits/911fdad84d20497ae0baa7b930d699c92d85e91b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500056/commits/e1283fbe8807e5bc74f6e4a373f29b349728737f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build still fails due to https://github.com/diku-dk/futhark/issues/2397.
 ---
- .../scripts/haskell/update-stackage.sh        |  5 ++
- .../configuration-hackage2nix/stackage.yaml   |  2 +-
- .../haskell-modules/hackage-packages.nix      | 67 +------------------
- 3 files changed, 7 insertions(+), 67 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ pkgs/development/haskell-modules/configuration-nix.nix    | 5 +++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
-index e049064c7564..598f4663f909 100755
---- a/maintainers/scripts/haskell/update-stackage.sh
-+++ b/maintainers/scripts/haskell/update-stackage.sh
-@@ -111,4 +111,9 @@ sed -r \
- # ShellCheck: latest version of command-line dev tool.
- # Agda: The Agda community is fast-moving; we strive to always include the newest versions of Agda and the Agda packages in nixpkgs.
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c02f802d36f6..5b2a9a7c0548 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -190,6 +190,12 @@ with haskellLib;
+     }
+   );
  
-+# Work around Stackage LTS including a bogus version of cassava which has been deprecated on Hackage.
-+# See <https://github.com/haskell-hvr/cassava/issues/248>.
-+# TODO(@sternenseemann): drop this once the situation has been resolved in Stackage LTS
-+sed -e 's/cassava ==0.5.5.0/cassava >= 0.5.4.0 && (> 0.5.5.0 || < 0.5.5.0) && < 0.6.0.0/' -i "$stackage_config"
++  # First to upgrade to lsp >= 2.8 while HLS hasn't yet had a compatible release
++  futhark = super.futhark.override {
++    lsp = self.lsp_2_8_0_0;
++    lsp-types = self.lsp-types_2_4_0_0;
++  };
 +
- echo "$old_version -> $version"
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
-index db78fcc99571..87bbe230daa6 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
-@@ -330,7 +330,7 @@ default-package-overrides:
-   - cased ==0.1.0.0
-   - cases ==0.1.4.4
-   - casing ==0.1.4.1
--  - cassava ==0.5.5.0
-+  - cassava >= 0.5.4.0 && (> 0.5.5.0 || < 0.5.5.0) && < 0.6.0.0
-   - cassava-conduit ==0.6.6
-   - cassava-megaparsec ==2.1.1
-   - cast ==0.1.0.2
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f2668981f80e..62aaf79fab58 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -133925,7 +133925,7 @@ self: {
-     }
-   ) { };
+   #######################################
+   ### HASKELL-LANGUAGE-SERVER SECTION ###
+   #######################################
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index d49e0a9d5e15..9f78ca40c92e 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1023,6 +1023,11 @@ builtins.intersectAttrs super {
+     ];
+   }) super.lsp-test;
  
--  cassava_0_5_4_1 = callPackage (
-+  cassava = callPackage (
-     {
-       mkDerivation,
-       array,
-@@ -133984,71 +133984,6 @@ self: {
-       ];
-       description = "A CSV parsing and encoding library";
-       license = lib.licenses.bsd3;
--      hydraPlatforms = lib.platforms.none;
--    }
--  ) { };
--
--  cassava = callPackage (
--    {
--      mkDerivation,
--      array,
--      attoparsec,
--      base,
--      bytestring,
--      containers,
--      deepseq,
--      hashable,
--      HUnit,
--      Only,
--      QuickCheck,
--      quickcheck-instances,
--      scientific,
--      test-framework,
--      test-framework-hunit,
--      test-framework-quickcheck2,
--      text,
--      text-short,
--      unordered-containers,
--      vector,
--    }:
--    mkDerivation {
--      pname = "cassava";
--      version = "0.5.5.0";
--      sha256 = "1rcc7l93g80mbmfvbz0bclsldkz19yyfyazfp8h471856sj5a9kp";
--      revision = "1";
--      editedCabalFile = "12d4zbpm1xm2zs3mshwas295n1ab970354x89ciy8smddjn8i5sm";
--      configureFlags = [ "-f-bytestring--lt-0_10_4" ];
--      libraryHaskellDepends = [
--        array
--        attoparsec
--        base
--        bytestring
--        containers
--        deepseq
--        hashable
--        Only
--        scientific
--        text
--        text-short
--        unordered-containers
--        vector
--      ];
--      testHaskellDepends = [
--        base
--        bytestring
--        HUnit
--        QuickCheck
--        quickcheck-instances
--        scientific
--        test-framework
--        test-framework-hunit
--        test-framework-quickcheck2
--        text
--        unordered-containers
--        vector
--      ];
--      description = "A CSV parsing and encoding library";
--      license = lib.licenses.bsd3;
-     }
-   ) { };
- 
++  lsp_2_8_0_0 = doDistribute (super.lsp_2_8_0_0.override {
++    lsp-types = self.lsp-types_2_4_0_0;
++  });
++  lsp-types_2_4_0_0 = doDistribute super.lsp-types_2_4_0_0;
++
+   # the test suite attempts to run the binaries built in this package
+   # through $PATH but they aren't in $PATH
+   dhall-lsp-server = dontCheck super.dhall-lsp-server;
