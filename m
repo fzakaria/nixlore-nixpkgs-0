@@ -1,86 +1,69 @@
-From: "Morgan Jones" <me@numin.it>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] pkcs11-provider: 1.1 -> 1.2.0
-Date: Sun, 15 Mar 2026 17:04:55 +0000
-Message-ID: <500139.patch.12888937972b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] open-webui: 0.8.9 -> 0.8.10
+Date: Sun, 15 Mar 2026 17:04:56 +0000
+Message-ID: <500139.patch.c76a63d73dce@nixpkgs.nixlore.dev>
 In-Reply-To: <500139@nixpkgs.nixlore.dev>
 References: <500139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/12888937972b006be6e7fa9d4631b0bb2f3884df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500139/commits/c76a63d73dce49c61692a92dfa2a2caf406ce876
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce4ff91c9119b1296461bf5a0076f42963029469)
----
- pkgs/by-name/pk/pkcs11-provider/package.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+Diff: https://github.com/open-webui/open-webui/compare/v0.8.9...v0.8.10
 
-diff --git a/pkgs/by-name/pk/pkcs11-provider/package.nix b/pkgs/by-name/pk/pkcs11-provider/package.nix
-index b74d2043c42d..0b937ab4f6a0 100644
---- a/pkgs/by-name/pk/pkcs11-provider/package.nix
-+++ b/pkgs/by-name/pk/pkcs11-provider/package.nix
-@@ -24,14 +24,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "pkcs11-provider";
--  version = "1.1";
-+  version = "1.2.0";
+Changelog: https://github.com/open-webui/open-webui/blob/v0.8.10/CHANGELOG.md
+(cherry picked from commit 7f95e35619a48257a58c626ecccb974ade0b633f)
+---
+ pkgs/by-name/op/open-webui/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 2b669c3d134c..35d7ef7abb35 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.8.9";
++  version = "0.8.10";
  
    src = fetchFromGitHub {
--    owner = "latchset";
-+    owner = "openssl-projects";
-     repo = "pkcs11-provider";
+     owner = "open-webui";
+     repo = "open-webui";
      tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-QXEwDl6pk8G5ba8lD4uYw2QuD3qS/sgd1od8crHct2s=";
-+    hash = "sha256-rymH/0otZ553lKqfdTRR5ttNsom9A3ObNNxptqB/eno=";
+-    hash = "sha256-RNVmPg2//z/djARWgbTbKbdYmDwAcTSYjiSuZHV88vM=";
++    hash = "sha256-wXkU3j0Bzpd2H5aVkqmKyUHxukRamBYQh8HBXB8tLpM=";
    };
  
-   buildInputs = [
-@@ -54,9 +54,11 @@ stdenv.mkDerivation rec {
-     gnutls
-     openssl.bin
-     expect
--    valgrind
-     pkcs11ProviderPython3
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    valgrind
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-     # softokn and kryoptic are OK; softhsm is pretty flaky.
-     # This fails with a `pkcs11-provider:softhsm / tls - FAIL - exit status 1`.
-@@ -69,12 +71,11 @@ stdenv.mkDerivation rec {
-     KRYOPTIC = "${lib.getLib kryoptic}/lib";
-   };
+   frontend = buildNpmPackage rec {
+@@ -32,7 +32,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
  
--  # Fix a typo in the Kryoptic test (remove this in v1.2).
-+  # Need to search $KRYOPTIC for the path to the actual Kryoptic library.
-   postPatch = ''
-     patchShebangs --build .
-     substituteInPlace tests/kryoptic-init.sh \
--      --replace-fail /usr/local/lib/kryoptic "\\''${KRYOPTIC}" \
--      --replace-fail "libkryoptic_pkcs11so" libkryoptic_pkcs11.so
-+      --replace-fail /usr/local/lib/kryoptic "\\''${KRYOPTIC}"
-   '';
+-    npmDepsHash = "sha256-W3AquYTXffAW9T5R2Nn9Idpbh/EPDpJNIB7D0yFWezU=";
++    npmDepsHash = "sha256-ZiIEGeKee/qEhe44SGlPTDhwP+vL9K8RkFEOeUdzUI8=";
  
-   preInstall = ''
-@@ -92,12 +93,15 @@ stdenv.mkDerivation rec {
-   # Frequently fails due to a race condition.
-   enableParallelInstalling = false;
- 
-+  # Tests bind to localhost.
-+  __darwinAllowLocalNetworking = true;
-+
-   doCheck = true;
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
--      "v(\\d\\.\\d)"
-+      "v(\\d+\\.\\d+\\.\\d+)"
+     # See https://github.com/open-webui/open-webui/issues/15880
+     npmFlags = [
+@@ -202,12 +202,17 @@ python3Packages.buildPythonApplication rec {
+       psycopg2-binary
      ];
-   };
  
++    mariadb = [
++      mariadb
++    ];
++
+     all = [
+       azure-search-documents
+       colbert-ai
+       elasticsearch
+       firecrawl-py
+       gcp-storage-emulator
++      mariadb
+       moto
+       oracledb
+       pinecone-client
