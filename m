@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.language-tool-python: 3.2.2 -> 3.3.0
-Date: Sun, 15 Mar 2026 07:45:57 +0000
-Message-ID: <500015.patch.23fdec939ec7@nixpkgs.nixlore.dev>
-In-Reply-To: <500015@nixpkgs.nixlore.dev>
-References: <500015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.73 -> 1.82.74
+Date: Sun, 15 Mar 2026 07:47:48 +0000
+Message-ID: <500002.merged.1773560868@nixpkgs.nixlore.dev>
+In-Reply-To: <500002@nixpkgs.nixlore.dev>
+References: <500002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500015/commits/23fdec939ec7be60421de9401bd1101ccd0709cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500002
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/language-tool-python/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/language-tool-python/default.nix b/pkgs/development/python-modules/language-tool-python/default.nix
-index bd15b69a9844..aff9aeb684a2 100644
---- a/pkgs/development/python-modules/language-tool-python/default.nix
-+++ b/pkgs/development/python-modules/language-tool-python/default.nix
-@@ -11,7 +11,7 @@
- }:
- buildPythonPackage rec {
-   pname = "language-tool-python";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   pyproject = true;
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "jxmorris12";
-     repo = "language_tool_python";
-     tag = version;
--    hash = "sha256-GhFAX0x17EveJPUT8b98zAB4w9+wkVAO8EQHdtWoIv8=";
-+    hash = "sha256-7Hzz7VqQvtz7EisGhmb4GXWynAEQ1CmfPZAiqLNmCPs=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as d1f3059787b86895a470bc24da7a26307f889d28.
