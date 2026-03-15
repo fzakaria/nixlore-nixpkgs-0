@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 25.10 -> 26.2.26
-Date: Sun, 15 Mar 2026 20:18:40 +0000
-Message-ID: <498286.merged.1773605920@nixpkgs.nixlore.dev>
-In-Reply-To: <498286@nixpkgs.nixlore.dev>
-References: <498286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
+Date: Sun, 15 Mar 2026 21:32:06 +0000
+Message-ID: <498415.c4063934783@nixpkgs.nixlore.dev>
+In-Reply-To: <498415@nixpkgs.nixlore.dev>
+References: <498415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498286
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#issuecomment-4063934783
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b219d754080f96d6b3abf4ae3976a348dfa3f59.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498415`
+Commit: `b1b212ea7974195a845a7e224cbea5c43596904a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.psdtags
+- python313Packages.psdtags.dist
+- python314Packages.psdtags
+- python314Packages.psdtags.dist
+- shinestacker
+- shinestacker.dist
