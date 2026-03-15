@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybugdb: 0.14.2 -> 0.15.1
-Date: Sun, 15 Mar 2026 07:10:30 +0000
-Message-ID: <496288.c4062439140@nixpkgs.nixlore.dev>
-In-Reply-To: <496288@nixpkgs.nixlore.dev>
-References: <496288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-01-12 -> 3.7.0-unstable-2026-03-03
+Date: Sun, 15 Mar 2026 08:25:13 +0000
+Message-ID: <496290.c4062551480@nixpkgs.nixlore.dev>
+In-Reply-To: <496290@nixpkgs.nixlore.dev>
+References: <496290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496288#issuecomment-4062439140
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496290#issuecomment-4062551480
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It wouldn't help too much.  Such commits will disappear from GitHub after some time, so they won't be fetchable after that.
+@nemeott They merged the fix. Now it is the time to remove the patch from the nix file.
