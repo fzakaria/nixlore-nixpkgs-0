@@ -1,103 +1,50 @@
-From: "RemuSalminen" <remumooses.salminen@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plymouth-gifmouth-theme: init at 1.1.0
-Date: Sun, 15 Mar 2026 14:09:59 +0000
-Message-ID: <500083.patch.7a0ba3e2c5f3@nixpkgs.nixlore.dev>
-In-Reply-To: <500083@nixpkgs.nixlore.dev>
-References: <500083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cyclopts: 4.8.0 -> 4.10.0
+Date: Sun, 15 Mar 2026 14:11:47 +0000
+Message-ID: <500084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500083/commits/7a0ba3e2c5f3cc6a50fc8478d83b47ccdd3388d1
-X-GitHub-Login: RemuSalminen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500084
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pl/plymouth-gifmouth-theme/package.nix    | 78 +++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/pl/plymouth-gifmouth-theme/package.nix
+Diff: https://github.com/BrianPugh/cyclopts/compare/v4.8.0...v4.10.0
 
-diff --git a/pkgs/by-name/pl/plymouth-gifmouth-theme/package.nix b/pkgs/by-name/pl/plymouth-gifmouth-theme/package.nix
-new file mode 100644
-index 000000000000..b23dbfe2d076
---- /dev/null
-+++ b/pkgs/by-name/pl/plymouth-gifmouth-theme/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  stdenvNoCC,
-+  fetchurl,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+  lib,
-+  imagemagick,
-+  ffmpeg,
-+  gifLocal ? null,
-+  gifSource ? "",
-+  gifHash ? "",
-+}:
-+
-+let
-+  plymouthDir = "$out/share/plymouth/themes/gifmouth";
-+  gif =
-+    if gifLocal == null && gifSource == "" then
-+      "./example.gif"
-+    else if gifLocal != null then
-+      gifLocal
-+    else
-+      fetchurl {
-+        url = gifSource;
-+        hash = gifHash;
-+      };
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "plymouth-gifmouth-theme";
-+  version = "1.1.0";
-+  src = fetchFromGitHub {
-+    owner = "RemuSalminen";
-+    repo = "gifmouth-plymouth-theme";
-+    rev = "6ea689312b7601a02dcb1dbe8b3e28ce789fe1b2";
-+    hash = "sha256-UHgpF2H/uu1G8J/ZSzLhr/ww8JjqEJ9gcDK+XHnogao=";
-+  };
-+
-+  nativeBuildInputs = [
-+    imagemagick
-+    ffmpeg
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ./gifmouth.sh ${gif}
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p ${plymouthDir}
-+    mkdir ${plymouthDir}/frames
-+    mkdir ${plymouthDir}/scripts
-+
-+    cp gifmouth.plymouth ${plymouthDir}
-+    cp frames/* ${plymouthDir}/frames/
-+    cp scripts/gifmouth.script ${plymouthDir}/scripts/
-+
-+    substituteInPlace ${plymouthDir}/gifmouth.plymouth --replace-fail "/usr/" "$out/"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Plymouth theme that turns any GIF/Video into an Animated theme";
-+    homepage = "https://github.com/RemuSalminen/gifmouth-plymouth-theme";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ mooses ];
-+  };
-+}
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.10.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500084
+base-commit: b8ace17d3a221fd485bc86aa114ba494f2feeb38
