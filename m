@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlfluff: 4.0.0 -> 4.0.4
-Date: Sun, 15 Mar 2026 15:28:28 +0000
-Message-ID: <500102.patch.1399075456c3@nixpkgs.nixlore.dev>
-In-Reply-To: <500102@nixpkgs.nixlore.dev>
-References: <500102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] see-cat: 0.9.0 -> 0.9.1
+Date: Sun, 15 Mar 2026 15:31:50 +0000
+Message-ID: <500092.c4063233141@nixpkgs.nixlore.dev>
+In-Reply-To: <500092@nixpkgs.nixlore.dev>
+References: <500092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500102/commits/1399075456c371ca3acf39b25a6c18f65d565f2e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500092#issuecomment-4063233141
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sqlfluff/sqlfluff/compare/4.0.0...4.0.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/sqlfluff/sqlfluff/blob/4.0.4/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500092`
+Commit: [`2f0c2c79ac30d5c5d3b53af4fedc40ccf1e8a876`](https://github.com/NixOS/nixpkgs/commit/2f0c2c79ac30d5c5d3b53af4fedc40ccf1e8a876) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f0c2c79ac30d5c5d3b53af4fedc40ccf1e8a876..pull/500092/head))
+Merge: [`f17173a335d4b4331bf026070b063762f4d58ed6`](https://github.com/NixOS/nixpkgs/commit/f17173a335d4b4331bf026070b063762f4d58ed6)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23113135081
+
 ---
- pkgs/by-name/sq/sqlfluff/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sq/sqlfluff/package.nix b/pkgs/by-name/sq/sqlfluff/package.nix
-index c0b18b15c760..55f86a00399c 100644
---- a/pkgs/by-name/sq/sqlfluff/package.nix
-+++ b/pkgs/by-name/sq/sqlfluff/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sqlfluff";
--  version = "4.0.0";
-+  version = "4.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sqlfluff";
-     repo = "sqlfluff";
-     tag = finalAttrs.version;
--    hash = "sha256-hXiy3PGoBe6O9FaACN31Tss3xMBfiw4YuVLxbGi+/tA=";
-+    hash = "sha256-0Zu3hx35LPG6+v1D7fAenuh8tI6M4oJw6XxKU833cr8=";
-   };
- 
-   pythonRelaxDeps = [ "click" ];
+  :white_check_mark: 1 package built:
+
+- see-cat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- see-cat
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- see-cat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- see-cat
