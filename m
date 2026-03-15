@@ -1,48 +1,97 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] justx: init at 0.5.2
-Date: Sun, 15 Mar 2026 20:41:16 +0000
-Message-ID: <500202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] justx: init at 0.5.2
+Date: Sun, 15 Mar 2026 20:41:17 +0000
+Message-ID: <500202.patch.ede39efd7785@nixpkgs.nixlore.dev>
+In-Reply-To: <500202@nixpkgs.nixlore.dev>
+References: <500202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500202/commits/ede39efd7785335d509c56025f715315bb1dab88
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-~`versionCheckHook` is not added as `justx --version` outputs `0.0.1` and not `0.5.2`~
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500202
-base-commit: 7ae78f7cb99618333c7caaf5eae272cc4118291e
+ pkgs/by-name/ju/justx/package.nix | 72 +++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/ju/justx/package.nix
+
+diff --git a/pkgs/by-name/ju/justx/package.nix b/pkgs/by-name/ju/justx/package.nix
+new file mode 100644
+index 000000000000..88510de52ee2
+--- /dev/null
++++ b/pkgs/by-name/ju/justx/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  just,
++  makeWrapper,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "justx";
++  version = "0.5.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fpgmaas";
++    repo = "justx";
++    tag = finalAttrs.version;
++    hash = "sha256-eSV959rMcxiLBYoVRsF6XIf4ktZZOVm2oi6etBqJJxo=";
++  };
++
++  pythonRelaxDeps = [
++    "rich"
++    "textual"
++  ];
++
++  build-system = [
++    python3Packages.hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    click
++    pydantic
++    questionary
++    rich
++    textual
++  ];
++
++  pythonImportsCheck = [
++    "justx"
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # Version in pyproject.toml does that match the release tag version.
++  # Remove this patch once they are fixed in the project to be in sync.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.0.1"' 'version = "${finalAttrs.version}"'
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  postFixup = ''
++    wrapProgram "$out/bin/justx" \
++      --prefix PATH : "${lib.makeBinPath [ just ]}"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "TUI command launcher built on top of just";
++    homepage = "https://fpgmaas.github.io/justx/";
++    downloadPage = "https://github.com/fpgmaas/justx";
++    changelog = "https://github.com/fpgmaas/justx/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "justx";
++  };
++})
