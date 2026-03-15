@@ -1,108 +1,47 @@
-From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: immich: fails to start because of vectorchord version mismatch
-Date: Sun, 15 Mar 2026 09:40:14 +0000
-Message-ID: <500029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audio-mirroring: 0.1.0 -> 0.1.1
+Date: Sun, 15 Mar 2026 09:42:17 +0000
+Message-ID: <500030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500029
-X-GitHub-Login: cronyakatsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500030
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
 
-- Unstable (26.05)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Building immich and postgress with latest available packages makes the immich service not start outputs error about VectorChord version mismatch.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-- pull latest nixpkgs-nightly
-- enable immich
-- check does it start
-
-### Expected behaviour
-
-Immich starts with no issues regarding VectorChord mismatch
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Mar 15 09:37:29 freyja immich[15054]: (node:15054) ExperimentalWarning: WASI is an experimental feature and might change at any time
-Mar 15 09:37:29 freyja immich[15054]: (Use `node --trace-warnings ...` to show where the warning was created)
-Mar 15 09:37:30 freyja immich[15054]: Starting api worker
-Mar 15 09:37:30 freyja immich[15054]: Starting microservices worker
-Mar 15 09:37:33 freyja immich[15054]: (node:15054) ExperimentalWarning: WASI is an experimental feature and might change at any time
-Mar 15 09:37:33 freyja immich[15054]: (Use `node --trace-warnings ...` to show where the warning was created)
-Mar 15 09:37:33 freyja immich[15079]: (node:15079) ExperimentalWarning: WASI is an experimental feature and might change at any time
-Mar 15 09:37:33 freyja immich[15079]: (Use `node --trace-warnings ...` to show where the warning was created)
-Mar 15 09:37:33 freyja immich[15054]: [Nest] 15054  - 03/15/2026, 9:37:33 AM     LOG [Microservices:WebsocketRepository] Initialized websocket server
-Mar 15 09:37:33 freyja immich[15054]: Error: The database currently has VectorChord 1.1.1 activated, but the Postgres instance only has 1.0.0 available.
-Mar 15 09:37:33 freyja immich[15054]:     This most likely means the extension was downgraded.
-Mar 15 09:37:33 freyja immich[15054]:     If VectorChord 1.1.1 is compatible with Immich, please ensure the Postgres instance has this available.
-Mar 15 09:37:33 freyja immich[15054]:     at /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/dist/services/database.service.js:93:23
-Mar 15 09:37:33 freyja immich[15054]:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-Mar 15 09:37:33 freyja immich[15054]:     at async /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/dist/repositories/database.repository.js:368:27
-Mar 15 09:37:33 freyja immich[15054]:     at async /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/node_modules/.pnpm/kysely@0.28.2/node_modules/kysely/dist/cjs/kysely.js:535:20
-Mar 15 09:37:33 freyja immich[15054]:     at async DefaultConnectionProvider.provideConnection (/nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/node_modules/.pnpm/kysely@0.28.2/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:12:20)
-Mar 15 09:37:33 freyja immich[15054]:     at async /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/dist/repositories/database.repository.js:365:13
-Mar 15 09:37:33 freyja immich[15054]: microservices worker error: Error: The database currently has VectorChord 1.1.1 activated, but the Postgres instance only has 1.0.0 available.
-Mar 15 09:37:33 freyja immich[15054]:     This most likely means the extension was downgraded.
-Mar 15 09:37:33 freyja immich[15054]:     If VectorChord 1.1.1 is compatible with Immich, please ensure the Postgres instance has this available., stack: Error: The database currently has VectorChord 1.1.1 activated, but the Postgres instance only has 1.0.0 available.
-Mar 15 09:37:33 freyja immich[15054]:     This most likely means the extension was downgraded.
-Mar 15 09:37:33 freyja immich[15054]:     If VectorChord 1.1.1 is compatible with Immich, please ensure the Postgres instance has this available.
-Mar 15 09:37:33 freyja immich[15054]:     at /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/dist/services/database.service.js:93:23
-Mar 15 09:37:33 freyja immich[15054]:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-Mar 15 09:37:33 freyja immich[15054]:     at async /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/dist/repositories/database.repository.js:368:27
-Mar 15 09:37:33 freyja immich[15054]:     at async /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/node_modules/.pnpm/kysely@0.28.2/node_modules/kysely/dist/cjs/kysely.js:535:20
-Mar 15 09:37:33 freyja immich[15054]:     at async DefaultConnectionProvider.provideConnection (/nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/node_modules/.pnpm/kysely@0.28.2/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:12:20)
-Mar 15 09:37:33 freyja immich[15054]:     at async /nix/store/pi723r7xwryjw8cjxpp4w5152k2rpqxz-immich-2.5.5/lib/node_modules/immich/dist/repositories/database.repository.js:365:13
-Mar 15 09:37:33 freyja immich[15054]: microservices worker exited with code 1
-Mar 15 09:37:33 freyja immich[15054]: Killing api process
-Mar 15 09:37:33 freyja systemd[1]: immich-server.service: Main process exited, code=exited, status=1/FAILURE
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.12.69, NixOS, 26.05 (Yarara), 26.05.20260208.d6c7193`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/gnf2ayqhb31qvgh1s9mg3aqaj9378cg7-source`
-
-### Notify maintainers
-
-
-@dotlambda @jvanbruegge @Scrumplex @titaniumtown
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500029
+GitHub: https://github.com/NixOS/nixpkgs/pull/500030
+base-commit: 8098522cef20ff3b6470e1a273f94e2e9742d256
