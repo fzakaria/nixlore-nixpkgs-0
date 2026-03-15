@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfspeedtest: 2.2.0 -> 2.2.1
-Date: Sun, 15 Mar 2026 00:40:25 +0000
-Message-ID: <499955.patch.172ef6a7f5d7@nixpkgs.nixlore.dev>
-In-Reply-To: <499955@nixpkgs.nixlore.dev>
-References: <499955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.2.25 -> 1.2.26
+Date: Sun, 15 Mar 2026 00:44:57 +0000
+Message-ID: <499934.c4061833054@nixpkgs.nixlore.dev>
+In-Reply-To: <499934@nixpkgs.nixlore.dev>
+References: <499934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499955/commits/172ef6a7f5d7b81fc12691269c02a697c56fdf79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499934#issuecomment-4061833054
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfspeedtest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cf/cfspeedtest/package.nix b/pkgs/by-name/cf/cfspeedtest/package.nix
-index b8028f7e9384..1a0c73b96318 100644
---- a/pkgs/by-name/cf/cfspeedtest/package.nix
-+++ b/pkgs/by-name/cf/cfspeedtest/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cfspeedtest";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "code-inflation";
-     repo = "cfspeedtest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EVZFmTjv2j7kax4MC5HTkVa7/IiDNZcIOgsntSGfzG4=";
-+    hash = "sha256-6ZlcZZSC5WPrlskxWnLheMt5sJlHI7K4UPAPsvr8zSc=";
-   };
- 
--  cargoHash = "sha256-cA+eRVZiZL+bbPc+Vr7nkwMLbQBKOO3uU0XzrxVajqg=";
-+  cargoHash = "sha256-h9X/WKKiXri4I2DBulkNnpiTaYAL9oXAx0BiTBKaEtE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 499934`
+Commit: [`3c308a36c29eeba25c884dceacde9a9fec2a7682`](https://github.com/NixOS/nixpkgs/commit/3c308a36c29eeba25c884dceacde9a9fec2a7682) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c308a36c29eeba25c884dceacde9a9fec2a7682..pull/499934/head))
+Merge: [`de136fcc140790492f31fc5e0c6fcd17a78da282`](https://github.com/NixOS/nixpkgs/commit/de136fcc140790492f31fc5e0c6fcd17a78da282)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/23099430495
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
