@@ -1,98 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.openapi-schema-validator: 0.6.3 -> 0.8.1
-Date: Sun, 15 Mar 2026 18:31:39 +0000
-Message-ID: <500171.patch.abb607be9214@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.openapi-spec-validator: 0.7.2 -> 0.8.4
+Date: Sun, 15 Mar 2026 18:31:40 +0000
+Message-ID: <500171.patch.4c0bcddf32f5@nixpkgs.nixlore.dev>
 In-Reply-To: <500171@nixpkgs.nixlore.dev>
 References: <500171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500171/commits/abb607be92140394af5d6dec1071e24787558916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500171/commits/4c0bcddf32f5d8cc1c8eaad9d8b23612c4835a51
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/openapi-schema-validator/compare/0.6.3...0.8.1
+Diff: https://github.com/python-openapi/openapi-spec-validator/compare/0.7.2...0.8.4
 
-Changelog: https://github.com/python-openapi/openapi-schema-validator/releases/tag/0.8.1
+Changelog: https://github.com/p1c2u/openapi-spec-validator/releases/tag/0.8.4
 ---
- .../openapi-schema-validator/default.nix      | 32 +++++++++++--------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ .../openapi-spec-validator/default.nix               | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-schema-validator/default.nix b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-index 0b2b95c7a625..af544f92e181 100644
---- a/pkgs/development/python-modules/openapi-schema-validator/default.nix
-+++ b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-@@ -6,11 +6,17 @@
-   # build-system
-   poetry-core,
- 
--  # propagates
-+  # dependencies
-   jsonschema,
-   jsonschema-specifications,
-+  pydantic,
-+  pydantic-settings,
-+  referencing,
-   rfc3339-validator,
- 
-+  # optional-dependencies
-+  regress,
-+
-   # tests
-   pytestCheckHook,
-   pytest-cov-stub,
-@@ -18,41 +24,41 @@
+diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+index 10d82f26212c..658b97639a83 100644
+--- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "openapi-schema-validator";
--  version = "0.6.3";
-+  version = "0.8.1";
+   pname = "openapi-spec-validator";
+-  version = "0.7.2";
++  version = "0.8.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "p1c2u";
-     repo = "openapi-schema-validator";
+   # no tests via pypi sdist
+@@ -27,12 +27,16 @@ buildPythonPackage rec {
+     owner = "python-openapi";
+     repo = "openapi-spec-validator";
      tag = version;
--    hash = "sha256-1Y049W4TbqvKZRwnvPVwyLq6CH6NQDrEfJknuMn8dGo=";
-+    hash = "sha256-XOtSnlJJGEa6pOQDHTFRF0zqNxJIB2VlZvFv5kxwUIM=";
+-    hash = "sha256-APEx7+vc824DLmdzLvhfFVrcjPxVwwUwxkh19gjXEvc=";
++    hash = "sha256-KY9mDnF/R2UO8WZ0WyBzpZQsVBxzxnTK6zyqvUb+hVw=";
    };
  
 -  nativeBuildInputs = [ poetry-core ];
 +  build-system = [ poetry-core ];
  
 -  propagatedBuildInputs = [
++  pythonRelaxDeps = [
++    "jsonschema"
++  ];
++
 +  dependencies = [
      jsonschema
-     jsonschema-specifications
-+    pydantic
-+    pydantic-settings
-+    referencing
-     rfc3339-validator
-   ];
- 
-+  optional-dependencies = {
-+    ecma-regex = [ regress ];
-+  };
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-cov-stub
-   ];
- 
--  disabledTests = [
--    # https://github.com/python-openapi/openapi-schema-validator/issues/153
--    "test_array_prefixitems_invalid"
--  ];
--
--  pytestFlags = [ "-vvv" ];
--
-   pythonImportsCheck = [ "openapi_schema_validator" ];
- 
-   meta = {
-     changelog = "https://github.com/python-openapi/openapi-schema-validator/releases/tag/${src.tag}";
--    description = "Validates OpenAPI schema against the OpenAPI Schema Specification v3.0";
-+    description = "Validates OpenAPI schema against the OpenAPI Schema Specification v3.0 and v3.1";
-     homepage = "https://github.com/python-openapi/openapi-schema-validator";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
+     jsonschema-path
+     lazy-object-proxy
