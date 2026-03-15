@@ -1,20 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networking: Wake on WLAN requires manual enabling after every boot
-Date: Sun, 15 Mar 2026 19:24:52 +0000
-Message-ID: <500173.c4063723933@nixpkgs.nixlore.dev>
-In-Reply-To: <500173@nixpkgs.nixlore.dev>
-References: <500173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assetripper: 1.3.10 -> 1.3.12
+Date: Sun, 15 Mar 2026 19:26:59 +0000
+Message-ID: <500114.rc2937232885@nixpkgs.nixlore.dev>
+In-Reply-To: <500114.rc2937223224@nixpkgs.nixlore.dev>
+References: <500114@nixpkgs.nixlore.dev> <500114.rc2937223224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500173#issuecomment-4063723933
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500114#discussion_r2937232885
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to test, try changing line 1825 of nixos/modules/tasks/network-interfaces.nix like this
-```diff
----    systemd.network.links = pipe interfaces [
-+++    boot.initrd.systemd.network.links = pipe interfaces [
-```
-(This probably requires the systemd initrd)
+> diff --git a/pkgs/by-name/as/assetripper/package.nix b/pkgs/by-name/as/assetripper/package.nix
+> @@ -4,21 +4,32 @@
+> [...]
+> -    hash = "sha256-sqlZsUTeLyHHESNtC07F2FjgLXnuqgoPYRcgE57sq5k=";
+> +    hash = "sha256-Y896m3KFmcv2kU6LkzrZuSAMLugSgmMXP0LINwgeKCQ=";
+>    };
+>  
+> +  patches = [
+> +    # https://github.com/AssetRipper/AssetRipper/pull/2153
+> +    # Create temp path in the system temp directory instead of the unwritable installation directory
+> +    (fetchpatch {
+
+Looks like it, in the linked PR the maintainer talks about how it used to work like this and that the windows users didnt like the sideeffects and therefor it was removed.
