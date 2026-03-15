@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-language-tools: 0.8.0 -> 0.10.4
-Date: Sun, 15 Mar 2026 04:57:04 +0000
-Message-ID: <491673.c4062229881@nixpkgs.nixlore.dev>
-In-Reply-To: <491673@nixpkgs.nixlore.dev>
-References: <491673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: 2.2.2 -> 2.3.1
+Date: Sun, 15 Mar 2026 04:57:05 +0000
+Message-ID: <491648.c4062229902@nixpkgs.nixlore.dev>
+In-Reply-To: <491648@nixpkgs.nixlore.dev>
+References: <491648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491673#issuecomment-4062229881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491648#issuecomment-4062229902
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
