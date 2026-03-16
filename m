@@ -1,15 +1,23 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: electron-unwrapped
-Date: Mon, 16 Mar 2026 21:13:26 +0000
-Message-ID: <500399.c4070629070@nixpkgs.nixlore.dev>
-In-Reply-To: <500399@nixpkgs.nixlore.dev>
-References: <500399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/searx: add openFirewall option
+Date: Mon, 16 Mar 2026 21:14:02 +0000
+Message-ID: <500388.rc2943009733@nixpkgs.nixlore.dev>
+In-Reply-To: <500388.patch.abd4cb9ecfa0@nixpkgs.nixlore.dev>
+References: <500388@nixpkgs.nixlore.dev> <500388.patch.abd4cb9ecfa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500399#issuecomment-4070629070
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500388#discussion_r2943009733
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that 336fd4210d57fd69e9e7f14af9f54849efde7fe7 fixes the problem.
+> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
+> @@ -392,6 +400,8 @@ in
+>          isSystemUser = true;
+>        };
+>      };
+> +
+> +    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.settings.server.port ]; };
+
+`settings.server` is a `freeformtype`. What if we don't set the server port in the config ?
