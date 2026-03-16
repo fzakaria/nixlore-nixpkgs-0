@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wit-bindgen: 0.53.1 -> 0.54.0
-Date: Mon, 16 Mar 2026 18:58:30 +0000
-Message-ID: <500485.patch.b5fd1f07104b@nixpkgs.nixlore.dev>
-In-Reply-To: <500485@nixpkgs.nixlore.dev>
-References: <500485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: remove $out/bin/config
+Date: Mon, 16 Mar 2026 18:59:01 +0000
+Message-ID: <500477.c4069908189@nixpkgs.nixlore.dev>
+In-Reply-To: <500477@nixpkgs.nixlore.dev>
+References: <500477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500485/commits/b5fd1f07104b6041668f2d19ba8a0f6bb4d3f517
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500477#issuecomment-4069908189
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index 68c843866a17..744cc737fd99 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wit-bindgen";
--  version = "0.53.1";
-+  version = "0.54.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TAM3d3Pg6UhfkqnTCtRuXDnjydCevAXedsOYdjYgvwc=";
-+    hash = "sha256-hVdQoqQfrVjxwSdpwwxpJApwURp74CSPYFt170RuxWk=";
-   };
- 
--  cargoHash = "sha256-KHggzHa39Oaz2RyEWQDna9KfXtWiVmOd3YYEftylcMQ=";
-+  cargoHash = "sha256-ENWHRF+74kpIhdY8A+LDHRJy1hTQO+l5vvmVPsKYdlY=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500477`
+Commit: `2affe0d81f2106ff09f6a1ffeb70960f97111073`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
