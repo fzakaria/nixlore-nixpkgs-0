@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mba6x_bl: mark broken for kernel >= 6.11
-Date: Sat, 14 Mar 2026 19:26:49 +0000
-Message-ID: <498015.merged.1773516409@nixpkgs.nixlore.dev>
-In-Reply-To: <498015@nixpkgs.nixlore.dev>
-References: <498015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: move NIX_CFLAGS_LINK into env by default for makeStaticBinaries
+Date: Mon, 16 Mar 2026 07:25:29 +0000
+Message-ID: <498046.r3951897642@nixpkgs.nixlore.dev>
+In-Reply-To: <498046@nixpkgs.nixlore.dev>
+References: <498046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498015
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498046#pullrequestreview-3951897642
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baad4084b68e5eb99222fd7c98e046b3751dbbdc.
+Approved.
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>
