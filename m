@@ -1,27 +1,22 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "sebastianpetrovski" <sebastianpetrovski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-tray-bridge: init at 0.1.0-unstable-2026-02-16
-Date: Mon, 16 Mar 2026 00:05:59 +0000
-Message-ID: <496570.rc2937578144@nixpkgs.nixlore.dev>
-In-Reply-To: <496570.rc2937324053@nixpkgs.nixlore.dev>
-References: <496570@nixpkgs.nixlore.dev> <496570.rc2937324053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] litellm: 1.80.0 -> 1.81.14
+Date: Mon, 16 Mar 2026 05:15:48 +0000
+Message-ID: <497015.c4065106707@nixpkgs.nixlore.dev>
+In-Reply-To: <497015@nixpkgs.nixlore.dev>
+References: <497015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496570#discussion_r2937578144
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497015#issuecomment-4065106707
+X-GitHub-Login: sebastianpetrovski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-tray-bridge/package.nix b/pkgs/by-name/wl/wl-tray-bridge/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  buildInputs = [
-> +    cairo
-> +    pango
-> +  ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/wl-tray-bridge \
-> +      --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ wayland ]}
+@happysalada I ran `nixpkgs-review pr 497015 --no-shell --print-result` on `x86_64-linux`.
 
-It makes complete sense in hindsight, but I never thought about the fact that patchelf could be used for this. Thank you for the suggestion :-)
+Results:
+- ✅ 88 packages built
+- ❌ 12 packages failed, all `aider-chat` variants (`aider-chat`, `aider-chat-full`, `aider-chat-with-{bedrock,browser,help,playwright}` and corresponding `.dist` outputs)
+
+All failures show the same root cause in aider tests:
+`ValueError: PermissionDeniedError is in litellm but not in aider
