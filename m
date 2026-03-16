@@ -1,43 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] uutils-acl: 0.0.1-unstable-2026-02-24 -> 0.0.1-unstable-2026-03-13
-Date: Mon, 16 Mar 2026 21:58:13 +0000
-Message-ID: <500528.patch.3c4caa25b99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] uutils-util-linux: 0.0.1-unstable-2026-03-06 -> 0.0.1-unstable-2026-03-13
+Date: Mon, 16 Mar 2026 21:58:14 +0000
+Message-ID: <500528.patch.275f0d36049d@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/3c4caa25b99b7ed265904873fecd93c58e0e4d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/275f0d36049de7e2292a5b470673af446df7228c
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uu/uutils-acl/package.nix | 8 ++++----
+ pkgs/by-name/uu/uutils-util-linux/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/uu/uutils-acl/package.nix b/pkgs/by-name/uu/uutils-acl/package.nix
-index 5a4e89dbb369..3f0aa8d88529 100644
---- a/pkgs/by-name/uu/uutils-acl/package.nix
-+++ b/pkgs/by-name/uu/uutils-acl/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/uu/uutils-util-linux/package.nix b/pkgs/by-name/uu/uutils-util-linux/package.nix
+index b148dba9af68..60cba385df27 100644
+--- a/pkgs/by-name/uu/uutils-util-linux/package.nix
++++ b/pkgs/by-name/uu/uutils-util-linux/package.nix
+@@ -10,13 +10,13 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-acl";
--  version = "0.0.1-unstable-2026-02-24";
+   pname = "uutils-util-linux";
+-  version = "0.0.1-unstable-2026-03-06";
 +  version = "0.0.1-unstable-2026-03-13";
  
    src = fetchFromGitHub {
      owner = "uutils";
-     repo = "acl";
--    rev = "b3e1a9ea9f9eaab2b9a877fba5b6b00e1a170341";
--    hash = "sha256-6sopMhh1swsoORjnFTzMB0Q8SqtIjRTHxGfFyw6L7rM=";
-+    rev = "4a80f872ef659f6406c1ce70266ed68a502eb8b7";
-+    hash = "sha256-hrE2At1heNwxAQ9wjtJCS+ecX1hm3Y+2T202jYlk9rQ=";
+     repo = "util-linux";
+-    rev = "0012dc812c29fcb214d2cf8f72822db984f6bab6";
+-    hash = "sha256-WFpqkFAuZua+Cb7Q7AxtNkMd1LocbzvWtD4XKArkTiA=";
++    rev = "aab78223c814231c1e424b82d56d73fb008b5f1b";
++    hash = "sha256-QHQlC7IxxurZqFYEN9hRbhTTupPScZ/y0w+jxM6xEkY=";
    };
  
--  cargoHash = "sha256-dfJibUOjSsxY5cfwy6khc5IXWA/AtoAZAmzCledB59s=";
-+  cargoHash = "sha256-dQ+G3aXVRRwWD94WpGCpt3nHQEK77He2UDQYZSpSWRM=";
+   postPatch = ''
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '"cut"' '"${lib.getExe' coreutils "cut"}"'
+   '';
  
-   cargoBuildFlags = [ "--workspace" ];
+-  cargoHash = "sha256-v7+I9Futg8FRNM0Tssfgr0zgxJ4t9cnmuwTvM7GnrnI=";
++  cargoHash = "sha256-4Cw7ymydXtb3z9IxfxUYb1I6hB0RlkQAMq11QUvZ3to=";
  
+   nativeBuildInputs = [
+     pkg-config
