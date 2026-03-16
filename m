@@ -1,58 +1,33 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] obs-studio: 32.0.4 -> 32.1.0
-Date: Mon, 16 Mar 2026 21:58:43 +0000
-Message-ID: <500528.patch.1fd029c84298@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] grafanaPlugins.grafana-lokiexplore-app: 1.0.39 -> 1.0.41
+Date: Mon, 16 Mar 2026 21:58:44 +0000
+Message-ID: <500528.patch.6dc0c02b71da@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/1fd029c842980dd49269d0dda110584c2fb30190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/6dc0c02b71da58688c14b78046c0782f783e4744
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/obs-studio/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../grafana/plugins/grafana-lokiexplore-app/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 363137c4bdad..f7b5e575c0e2 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -6,7 +6,6 @@
-   ninja,
-   nv-codec-headers-12,
-   fetchFromGitHub,
--  fetchpatch2,
-   fetchurl,
-   addDriverRunpath,
-   autoAddDriverRunpath,
-@@ -99,13 +98,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-studio";
--  version = "32.0.4";
-+  version = "32.1.0";
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
+index d9d1cddb1661..614e1816d0d5 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
+@@ -2,8 +2,8 @@
  
-   src = fetchFromGitHub {
-     owner = "obsproject";
-     repo = "obs-studio";
-     rev = finalAttrs.version;
--    hash = "sha256-OiLlYnHaW+ehHtz4N20ctkfL4WmCzI45+VUG5hHOga4=";
-+    hash = "sha256-edmDqavmDT8+bl0nXmDqYPpkuitg9T8u2fI/j6mWoFc=";
-     fetchSubmodules = true;
-   };
- 
-@@ -113,11 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./fix-nix-plugin-path.patch
--    # Fix build with Qt 6.10 https://github.com/obsproject/obs-studio/pull/12328
--    (fetchpatch2 {
--      url = "https://github.com/obsproject/obs-studio/commit/26dfacbd4f5217258a2f1c5472a544c65a182d10.patch?full_index=1";
--      hash = "sha256-gEWDzZ+GPCR+rmytXcbiBcvzLg8VwZCveMKkvho3COI=";
--    })
-   ];
- 
-   nativeBuildInputs = [
+ grafanaPlugin {
+   pname = "grafana-lokiexplore-app";
+-  version = "1.0.39";
+-  zipHash = "sha256-wQihdZ2Oj3ukdNvZP1hFWx4vI882GLWDhGCqzFAuSC0=";
++  version = "1.0.41";
++  zipHash = "sha256-hOsiRHj32ydvNsSugFviw4NMVqjg11n7hIxVNr9dcA0=";
+   meta = {
+     description = "Browse Loki logs without the need for writing complex queries";
+     license = lib.licenses.agpl3Only;
