@@ -1,43 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sgomezsal" <sgomezsalazar7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] uutils-procps: 0.0.1-unstable-2026-03-04 -> 0.0.1-unstable-2026-03-13
-Date: Mon, 16 Mar 2026 21:58:15 +0000
-Message-ID: <500528.patch.afea32571528@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python312Packages.tcia-utils: init at 3.2.1
+Date: Mon, 16 Mar 2026 21:58:16 +0000
+Message-ID: <500528.patch.9727939258f4@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/afea32571528fc0740fb5e2e8f4a3c41af39dda9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/9727939258f4912d64e0c50a579c2721a07435d9
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/tcia-utils/default.nix     | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tcia-utils/default.nix
 
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index 1f35eb3ca28b..722867a68626 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/tcia-utils/default.nix b/pkgs/development/python-modules/tcia-utils/default.nix
+new file mode 100644
+index 000000000000..71ee5c7821de
+--- /dev/null
++++ b/pkgs/development/python-modules/tcia-utils/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  beautifulsoup4,
++  ipython,
++  pandas,
++  plotly,
++  requests,
++  tqdm,
++  unidecode,
++  hatchling,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "tcia-utils";
++  version = "3.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "kirbyju";
++    repo = "tcia_utils";
++    rev = "9ff8a409df9daaa3f9bc28f0a951d7f6fcb90160"; # Corresponds to v3.2.1
++    hash = "sha256-IW6rxlmRj7RW3hM7aZR+BuqboDzp+2R2ObGwAhOxMPM=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    beautifulsoup4
++    ipython
++    pandas
++    plotly
++    requests
++    tqdm
++    unidecode
++  ];
++
++  pythonRemoveDeps = [ "bs4" ];
++
++  # Tests require network access to TCIA API and specific credentials
++  doCheck = false;
++
++  pythonImportsCheck = [ "tcia_utils" ];
++
++  meta = {
++    description = "Python utilities for interacting with The Cancer Imaging Archive (TCIA)";
++    homepage = "https://github.com/kirbyju/tcia_utils";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ sgomezsal ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9a84b34e2e7a..82735b19d6f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18697,6 +18697,8 @@ self: super: with self; {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2026-03-04";
-+  version = "0.0.1-unstable-2026-03-13";
+   tccbox = callPackage ../development/python-modules/tccbox { };
  
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "367fa3cfc7106dfbc54e279a7be614c2e99dd4b5";
--    hash = "sha256-pJUWnzROl7WpaXcenYsnJRiQURJji0aEHsh9dG8+7ic=";
-+    rev = "e74801e5d9769bc07b66825d1bcc78b526aa7e61";
-+    hash = "sha256-8LbGiE0l/oVDfWkPZJvAcIUmoEwIQgjoMLQn2pygrRA=";
-   };
++  tcia-utils = callPackage ../development/python-modules/tcia-utils { };
++
+   tcolorpy = callPackage ../development/python-modules/tcolorpy { };
  
--  cargoHash = "sha256-13vb8RlOd78igEj1NXnwrQ11CnUBwfQaNzxh6KUQozM=";
-+  cargoHash = "sha256-e49VmVtE/9weQcac8nxGRnpQ0ii44nfDZAug+IscTx8=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
+   tcxfile = callPackage ../development/python-modules/tcxfile { };
