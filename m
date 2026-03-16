@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakefmt: 0.11.4 -> 0.11.5
-Date: Mon, 16 Mar 2026 09:03:30 +0000
-Message-ID: <499695.c4066126526@nixpkgs.nixlore.dev>
-In-Reply-To: <499695@nixpkgs.nixlore.dev>
-References: <499695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rust-rover: 2025.3.4 -> 2025.3.5
+Date: Mon, 16 Mar 2026 09:04:38 +0000
+Message-ID: <500020.c4066132264@nixpkgs.nixlore.dev>
+In-Reply-To: <500020@nixpkgs.nixlore.dev>
+References: <500020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499695#issuecomment-4066126526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500020#issuecomment-4066132264
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jolars is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 500020`
+Commit: [`ba23f427b764ef9ea86c5e70ec74a9462d838e69`](https://github.com/NixOS/nixpkgs/commit/ba23f427b764ef9ea86c5e70ec74a9462d838e69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba23f427b764ef9ea86c5e70ec74a9462d838e69..pull/500020/head))
+Merge: [`6d9ec188f2215da27192a89a317a8968548f7d26`](https://github.com/NixOS/nixpkgs/commit/6d9ec188f2215da27192a89a317a8968548f7d26)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23135616196
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.rust-rover
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.rust-rover
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.rust-rover
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.rust-rover
