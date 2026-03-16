@@ -1,42 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.python-otbr-api: 2.8.0 -> 2.9.0
-Date: Mon, 16 Mar 2026 15:36:45 +0000
-Message-ID: <500433.patch.4802574a3c48@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.zha: 1.0.1 -> 1.0.2
+Date: Mon, 16 Mar 2026 15:36:46 +0000
+Message-ID: <500433.patch.eac670161969@nixpkgs.nixlore.dev>
 In-Reply-To: <500433@nixpkgs.nixlore.dev>
 References: <500433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500433/commits/4802574a3c48d1b81a4a7a7149b50f10896931cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500433/commits/eac6701619696827907da18315275454ccf1d8c6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-otbr-api/compare/2.8.0...2.9.0
+Diff: https://github.com/zigpy/zha/compare/1.0.1...1.0.2
 
-Changelog: https://github.com/home-assistant-libs/python-otbr-api/releases/tag/2.9.0
+Changelog: https://github.com/zigpy/zha/releases/tag/1.0.2
 ---
- pkgs/development/python-modules/python-otbr-api/default.nix | 4 ++--
+ pkgs/development/python-modules/zha/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-otbr-api/default.nix b/pkgs/development/python-modules/python-otbr-api/default.nix
-index 233641f1dd7f..f4add78507a4 100644
---- a/pkgs/development/python-modules/python-otbr-api/default.nix
-+++ b/pkgs/development/python-modules/python-otbr-api/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index b0a4dc5c1102..9e9f89aed91e 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -23,7 +23,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-otbr-api";
--  version = "2.8.0";
-+  version = "2.9.0";
+ buildPythonPackage rec {
+   pname = "zha";
+-  version = "1.0.1";
++  version = "1.0.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "python-otbr-api";
-     tag = finalAttrs.version;
--    hash = "sha256-+Y07rSLIjBQiPuiXKDV5aQhA5mX9c9v7AGktL8rS4sc=";
-+    hash = "sha256-UhDcWw7QsKQ9t1SzdFoSf7ZrkUkKUaPwuMbrqEGA48o=";
+   disabled = pythonOlder "3.12";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha";
+     tag = version;
+-    hash = "sha256-vYa8IPlk4C6pwxRYM69LMo5Nm23XBvMDWIuJZ01sWWQ=";
++    hash = "sha256-ps3Qq1iGB9uPXe8CWDGLbST90EIAmszT0nuh0AvUjKg=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
