@@ -1,59 +1,21 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edgetx: 2.11.3 -> 2.11.5
-Date: Mon, 16 Mar 2026 09:26:49 +0000
-Message-ID: <500343.patch.303bd08c8bb6@nixpkgs.nixlore.dev>
-In-Reply-To: <500343@nixpkgs.nixlore.dev>
-References: <500343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] inventree: drop
+Date: Mon, 16 Mar 2026 09:31:58 +0000
+Message-ID: <500291.c4066298987@nixpkgs.nixlore.dev>
+In-Reply-To: <500291@nixpkgs.nixlore.dev>
+References: <500291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500343/commits/303bd08c8bb60b7d3bdc384e1d5435bb9e02eec2
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291#issuecomment-4066298987
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edgetx/package.nix | 4 ++--
- pkgs/by-name/ed/edgetx/targets.nix | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Thanks for taking the time to review and explain your concerns. I do appreciate the detailed feedback.
 
-diff --git a/pkgs/by-name/ed/edgetx/package.nix b/pkgs/by-name/ed/edgetx/package.nix
-index 5205b6d8a56c..c2add5e435ef 100644
---- a/pkgs/by-name/ed/edgetx/package.nix
-+++ b/pkgs/by-name/ed/edgetx/package.nix
-@@ -47,14 +47,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edgetx";
--  version = "2.11.3";
-+  version = "2.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "EdgeTX";
-     repo = "edgetx";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-vlJsfebTWhdh6HDpUEA1QJJSVGMlcL49XFwIx4A9zHs=";
-+    hash = "sha256-M0NiHvYZD1Qw2VYRV+TKMI0qTfF5MBdTxsBZRMMrnnk=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ed/edgetx/targets.nix b/pkgs/by-name/ed/edgetx/targets.nix
-index 3e988ffb2ce9..6dfec5ba715e 100644
---- a/pkgs/by-name/ed/edgetx/targets.nix
-+++ b/pkgs/by-name/ed/edgetx/targets.nix
-@@ -30,6 +30,7 @@
-   "xlites"
-   "nv14"
-   "el18"
-+  "pa01"
-   "pl18"
-   "pl18ev"
-   "pl18u"
-@@ -44,5 +45,6 @@
-   "t20v2"
-   "tx16s"
-   "f16"
-+  "v14"
-   "v16"
- ]
+You're absolutely right that your points about the Python packaging aspects are valid. You're clearly more experienced in the Python + nixpkgs ecosystem than I am, and those improvements would definitely be valuable.
+
+My main concern here is that the package was merged after being open for quite a while, receiving multiple reviews, and having the reported issues addressed. Ideally, the improvements you mentioned could have been incorporated in #499577 (which also bumps the Python version), instead of removing the package entirely.
+
+Given the effort that @DavHau and @kurogeek already invested in getting this packaged, it would be great if there could have been an interative process rather than dropping it altogether. Especially since you took the time to point out a lot of issues that are now straightforward to fix.
