@@ -1,27 +1,49 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.makeVimPackageInfo: add lua dependencies
-Date: Mon, 16 Mar 2026 14:44:52 +0000
-Message-ID: <500415.c4068201201@nixpkgs.nixlore.dev>
-In-Reply-To: <500415@nixpkgs.nixlore.dev>
-References: <500415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] easyeffects: 8.0.9 -> 8.1.2
+Date: Mon, 16 Mar 2026 14:46:12 +0000
+Message-ID: <500413.c4068209900@nixpkgs.nixlore.dev>
+In-Reply-To: <500413@nixpkgs.nixlore.dev>
+References: <500413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500415#issuecomment-4068201201
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500413#issuecomment-4068209900
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can test in a repl: 
+## `nixpkgs-review` result
 
-```
-nix-repl> (neovimUtils.makeVimPackageInfo [ vimPlugins.telescope-nvim ]).luaDependencies
-[
-  «derivation /nix/store/xk47lhhagqsmc8w5nks9023gb805bn15-luajit-2.1.1741730670.drv»
-  «derivation /nix/store/k86g2lzv8wq3rik2wj0ifyz0qg55wsxb-luajit2.1-plenary.nvim-scm-1.drv»
-  «derivation /nix/store/yklpgz6qdsikxl47gsizd11a1gdrbg59-luajit2.1-luassert-1.9.0-1.drv»
-  «derivation /nix/store/6g1dapdyahfprzyizpznrwpjgn7kgr6j-luajit2.1-say-1.4.1-3.drv»
-]
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-there might be a need to purge the lua modules that are also vim plugins from the dependencies so we dont end up duplicating them (more a disk size issue than a runetime perf issue I think), can be done later.
+Command: `nixpkgs-review pr 500413`
+Commit: [`46beb36834586420b76874a357d3ecbb1b0c3ac0`](https://github.com/NixOS/nixpkgs/commit/46beb36834586420b76874a357d3ecbb1b0c3ac0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46beb36834586420b76874a357d3ecbb1b0c3ac0..pull/500413/head))
+Merge: [`a6a1b01a32bfa6039ca4b145347818b764bee572`](https://github.com/NixOS/nixpkgs/commit/a6a1b01a32bfa6039ca4b145347818b764bee572)
+
+Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/23148813822
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
