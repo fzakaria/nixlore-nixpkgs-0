@@ -1,29 +1,29 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] python3Packages.django-ical: drop
-Date: Mon, 16 Mar 2026 04:12:12 +0000
-Message-ID: <500291.patch.03a66bad3008@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] python3Packages.django-mailbox: drop
+Date: Mon, 16 Mar 2026 04:12:13 +0000
+Message-ID: <500291.patch.e2f0b38c1b97@nixpkgs.nixlore.dev>
 In-Reply-To: <500291@nixpkgs.nixlore.dev>
 References: <500291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291/commits/03a66bad30083a8d106943a34cf7859c6a02d20e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291/commits/e2f0b38c1b9722a5587333db6df4c382808ad1ba
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-ical/default.nix    | 61 -------------------
+ .../python-modules/django-mailbox/default.nix | 50 -------------------
  pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 63 deletions(-)
- delete mode 100644 pkgs/development/python-modules/django-ical/default.nix
+ 2 files changed, 52 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django-mailbox/default.nix
 
-diff --git a/pkgs/development/python-modules/django-ical/default.nix b/pkgs/development/python-modules/django-ical/default.nix
+diff --git a/pkgs/development/python-modules/django-mailbox/default.nix b/pkgs/development/python-modules/django-mailbox/default.nix
 deleted file mode 100644
-index 78a74319752d..000000000000
---- a/pkgs/development/python-modules/django-ical/default.nix
+index a6f397145474..000000000000
+--- a/pkgs/development/python-modules/django-mailbox/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  buildPythonPackage,
 -  django,
@@ -31,70 +31,59 @@ index 78a74319752d..000000000000
 -  lib,
 -  pytest-django,
 -  pytestCheckHook,
--  setuptools-scm,
--  icalendar,
--  django-recurrence,
+-  setuptools,
+-  six,
 -  pythonOlder,
 -}:
 -buildPythonPackage rec {
--  pname = "django-ical";
--  version = "1.9.2";
+-  pname = "django-mailbox";
+-  version = "4.10.1";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "jazzband";
--    repo = "django-ical";
+-    owner = "coddingtonbear";
+-    repo = "django-mailbox";
 -    tag = version;
--    hash = "sha256-DUe0loayGcUS7MTyLn+g0KBxbIY7VsaoQNHGSMbMI3U=";
+-    hash = "sha256-7CBUnqveTSfdc+8x8sZUqvwYW3vKjZKfOPVWFSo4es0=";
 -  };
 -
--  disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.8";
 -
 -  dependencies = [
 -    django
--    django-recurrence
--    # Latest version didn't pass the test
--    (icalendar.overrideAttrs (old: rec {
--      version = "6.0.0";
--      src = old.src.override {
--        tag = "v${version}";
--        hash = "sha256-eWFDY/pNVfcUk3PfB0vXqh9swuSGtflUw44IMDJI+yI=";
--      };
--    }))
+-    six
 -  ];
 -
--  build-system = [ setuptools-scm ];
+-  build-system = [ setuptools ];
 -  doCheck = true;
 -  preCheck = ''
--    export DJANGO_SETTINGS_MODULE=test_settings
+-    substituteInPlace setup.cfg --replace-fail "pytest" "tool:pytest"
+-    export DJANGO_SETTINGS_MODULE=django_mailbox.tests.settings
 -  '';
--  pythonImportsCheck = [
--    "icalendar"
--    "django_ical"
--  ];
+-  pythonImportsCheck = [ "django_mailbox" ];
 -  nativeCheckInputs = [
 -    pytest-django
 -    pytestCheckHook
 -  ];
 -
 -  meta = with lib; {
--    description = "iCal feeds for Django based on Django's syndication feed framework.";
--    homepage = "https://github.com/jazzband/django-ical";
--    changelog = "https://github.com/jazzband/django-ical/releases/tag/${version}";
+-    description = "Import mail from POP3, IMAP, local email mailboxes or directly from Postfix or Exim4 into your Django application automatically.";
+-    homepage = "https://github.com/coddingtonbear/django-mailbox";
+-    changelog = "https://github.com/coddingtonbear/django-mailbox/releases/tag/${version}";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ kurogeek ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 230e3cf6ec68..7b98674ff23f 100644
+index 7b98674ff23f..023e3bc066a8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4216,8 +4216,6 @@ self: super: with self; {
+@@ -4244,8 +4244,6 @@ self: super: with self; {
+     callPackage ../development/python-modules/django-login-required-middleware
+       { };
  
-   django-i18nfield = callPackage ../development/python-modules/django-i18nfield { };
- 
--  django-ical = callPackage ../development/python-modules/django-ical { };
+-  django-mailbox = callPackage ../development/python-modules/django-mailbox { };
 -
-   django-import-export = callPackage ../development/python-modules/django-import-export { };
+   django-mailman3 = callPackage ../development/python-modules/django-mailman3 { };
  
-   django-ipware = callPackage ../development/python-modules/django-ipware { };
+   django-maintenance-mode = callPackage ../development/python-modules/django-maintenance-mode { };
