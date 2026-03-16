@@ -1,32 +1,47 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (SimpleEval) Objects (including modules) can leak dangerous modules through to direct access inside the sandbox.
-Date: Mon, 16 Mar 2026 10:07:58 +0000
-Message-ID: <500364@nixpkgs.nixlore.dev>
+Subject: Radare2 Mach-O File mach0.c walk_exports_trie resource consumption
+Date: Mon, 16 Mar 2026 10:08:02 +0000
+Message-ID: <500365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500365
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32640](https://nvd.nist.gov/vuln/detail/CVE-2026-32640)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0672)
-- affected package maintainers: cc @johbo
+- [CVE-2026-4174](https://nvd.nist.gov/vuln/detail/CVE-2026-4174)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0673)
+- affected package maintainers: cc @makefu, @7c6f434c, @azahi, @Mic92, @arkivm
 
 ## Description
 
-SimpleEval is a library for adding evaluatable expressions into python projects. Prior to 1.0.5, objects (including modules) can leak dangerous modules through to direct access inside the sandbox. If the objects you've passed in as names to SimpleEval have modules or other disallowed / dangerous objects available as attrs. Additionally, dangerous functions or modules could be accessed by passing them as callbacks to other safe functions to call. The latest version 1.0.5 has this issue fixed. This vulnerability is fixed in 1.0.5.
+A vulnerability has been found in Radare2 5.9.9. This issue affects the function walk_exports_trie of the file libr/bin/format/mach0/mach0.c of the component Mach-O File Parser. Such manipulation leads to resource consumption. The attack can only be performed from a local environment. The exploit has been disclosed to the public and may be used. The existence of this vulnerability is still disputed at present. Upgrading to version 6.1.2 is capable of addressing this issue. The name of the patch is 4371ae84c99c46b48cb21badbbef06b30757aba0. You should upgrade the affected component. The code maintainer states that, "[he] wont consider this bug a DoS".
+
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Official Fix (O)
+- Report Confidence (RC): Confirmed (C)
 
 Affected packages
-- `python312Packages.simpleeval` (1.0.3@nixos-25.11)
-- `python313Packages.simpleeval` (1.0.3@nixos-25.11, 1.0.3@nixos-unstable)
-- `python314Packages.simpleeval` (1.0.3@nixos-unstable)
+- `radare2` (6.0.4@nixos-25.11, 6.0.7@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/danthedeckie/simpleeval/security/advisories/GHSA-44vg-5wv2-h2hg
+Upstream issue: https://github.com/radareorg/radare2/issues/25482
+Upstream patch: https://github.com/radareorg/radare2/commit/4371ae84c99c46b48cb21badbbef06b30757aba0
+
+Upstream disputes the security issue: https://github.com/radareorg/radare2/issues/25482#issuecomment-3989318217
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500364
+GitHub: https://github.com/NixOS/nixpkgs/issues/500365
