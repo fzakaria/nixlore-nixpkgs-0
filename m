@@ -1,52 +1,39 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.supabase: 2.28.0 -> 2.28.3
-Date: Mon, 16 Mar 2026 15:01:22 +0000
-Message-ID: <500418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.postgrest: 2.28.0 -> 2.28.3
+Date: Mon, 16 Mar 2026 15:01:23 +0000
+Message-ID: <500418.patch.a12343aeae5e@nixpkgs.nixlore.dev>
+In-Reply-To: <500418@nixpkgs.nixlore.dev>
+References: <500418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500418/commits/a12343aeae5e9b89ac2516fd79c3d7a6736a342f
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the Supabase Python client stack to **v2.28.3** (original pr was for v2.28.2)
-
-Changelog:
-- https://github.com/supabase/supabase-py/blob/v2.28.3/CHANGELOG.md
-- https://github.com/supabase/supabase-py/releases/tag/v2.28.3
-
-closes https://github.com/NixOS/nixpkgs/pull/499998
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (NixOS)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-
-  Commands run:
-  - `nix build -L .#python3Packages.postgrest`
-  - `nix build -L .#python3Packages.supabase`
-  - `nix build -L .#python3Packages.realtime`
-  - `nix build -L .#python3Packages.storage3`
-  - `nix build -L .#python3Packages.supabase-auth`
-  - `nix build -L .#python3Packages.supabase-functions`
-
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500418
-base-commit: 8e781aae8c8d080d85ad144b42390894a8a1f8a2
+ pkgs/development/python-modules/postgrest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/postgrest/default.nix b/pkgs/development/python-modules/postgrest/default.nix
+index 89a92b980ce5..c43e09d93f3b 100644
+--- a/pkgs/development/python-modules/postgrest/default.nix
++++ b/pkgs/development/python-modules/postgrest/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "postgrest";
+-  version = "2.28.0";
++  version = "2.28.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "supabase";
+     repo = "supabase-py";
+     tag = "v${version}";
+-    hash = "sha256-nK+IZRrKjNy84EC8krBvAZll5E0+jV3bLJh8qIVRElI=";
++    hash = "sha256-Ra7Ig9IMWouMIadx6mg/pe8GlgLCavR6OsPjqgySTCw=";
+   };
+ 
+   sourceRoot = "${src.name}/src/postgrest";
