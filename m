@@ -1,88 +1,46 @@
-From: "ratoncionix" <ratoncionix@users.noreply.github.com>
+From: "Isomorph70" <Isomorph70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: electron-unwrapped: fails to build: 39-angle-patchdir.patch fails (breaks heroic)
-Date: Mon, 16 Mar 2026 19:16:26 +0000
-Message-ID: <500487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add isomorph70
+Date: Mon, 16 Mar 2026 19:22:56 +0000
+Message-ID: <500488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500487
-X-GitHub-Login: ratoncionix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500488
+X-GitHub-Login: Isomorph70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-Please select a version.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Describe the bug
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-`electron-unwrapped-39.8.2` is currently failing to build on the unstable channel. The builder exits with code 1 because `39-angle-patchdir.patch` fails to apply to `electron/patches/config.json` (Hunk #1 FAILED at 14).
-
-Because of this, packages that depend on this specific Electron version, such as `heroic`, are broken.
-
-
-### Steps to reproduce
-
-Simply try to run or build `heroic` (or the affected `electron` package directly) from the flake:
-
-```bash
-nix run nixpkgs#heroic
-
-### Expected behaviour
-
-The patches should apply cleanly, allowing electron and its dependents like heroic to build and run successfully.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-error: Cannot build '/nix/store/z80dglj9c6x9b3zgjnmlq10gbd1nd4ds-electron-unwrapped-39.8.2.drv'.
-       Reason: builder failed with exit code 1.
-       [...]
-       > applying patch /nix/store/mplyzscbw4g4fbfr9bhvy1wsncnpjfbv-39-angle-patchdir.patch
-       > patching file electron/patches/config.json
-       > Hunk #1 FAILED at 14.
-       > 1 out of 1 hunk FAILED -- saving rejects to file electron/patches/config.json.rej
-       For full logs, run:
-         nix log /nix/store/z80dglj9c6x9b3zgjnmlq10gbd1nd4ds-electron-unwrapped-39.8.2.drv
-error: Cannot build '/nix/store/shfmxwizhkx0zf5pj027a0sv95x13ajq-heroic-unwrapped-2.20.1.drv'.
-       Reason: 1 dependency failed.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `x86_64-linux` 
-- host os: `NixOS 26.05`
-- multi-user?: `yes`
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/500487
+GitHub: https://github.com/NixOS/nixpkgs/pull/500488
+base-commit: ca8ec8a5fa54f18f907fb5c8e3df63f60fa7e9c0
