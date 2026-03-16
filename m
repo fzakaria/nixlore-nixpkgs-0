@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "NullString1" <NullString1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.gtfs-realtime: init at 0.3.2
-Date: Mon, 16 Mar 2026 12:17:14 +0000
-Message-ID: <498348.c4067247936@nixpkgs.nixlore.dev>
-In-Reply-To: <498348@nixpkgs.nixlore.dev>
-References: <498348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] objection: fix missing android dependencies and objection agent
+Date: Mon, 16 Mar 2026 14:14:03 +0000
+Message-ID: <498541.c4067969223@nixpkgs.nixlore.dev>
+In-Reply-To: <498541@nixpkgs.nixlore.dev>
+References: <498541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498348#issuecomment-4067247936
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498541#issuecomment-4067969223
+X-GitHub-Login: NullString1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @mweinelt
+can we get this merged?
