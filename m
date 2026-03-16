@@ -1,30 +1,29 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] servo: remove supinie from maintainers
-Date: Mon, 16 Mar 2026 17:44:53 +0000
-Message-ID: <500469.patch.8a379bb63cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <500469@nixpkgs.nixlore.dev>
-References: <500469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprviz: 0.8.3 -> 0.8.4
+Date: Mon, 16 Mar 2026 17:48:16 +0000
+Message-ID: <500452.c4069514513@nixpkgs.nixlore.dev>
+In-Reply-To: <500452@nixpkgs.nixlore.dev>
+References: <500452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500469/commits/8a379bb63cf5742911658dca78b0fb80a26dd950
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500452#issuecomment-4069514513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/servo/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+@timasoft wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 7ce62bf3273f..c686d97ab69b 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -176,7 +176,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [
-       hexa
--      supinie
-     ];
-     teams = with lib.teams; [ ngi ];
-     mainProgram = "servo";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: timasoft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: timasoft is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
