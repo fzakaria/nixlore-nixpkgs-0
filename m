@@ -1,34 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix eval cycle when doCheck is enabled for cross
-Date: Mon, 16 Mar 2026 15:52:45 +0000
-Message-ID: <485817.rc2941294941@nixpkgs.nixlore.dev>
-In-Reply-To: <485817.rc2755533114@nixpkgs.nixlore.dev>
-References: <485817@nixpkgs.nixlore.dev> <485817.rc2755533114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
+Date: Mon, 16 Mar 2026 15:53:27 +0000
+Message-ID: <485812.rc2941299408@nixpkgs.nixlore.dev>
+In-Reply-To: <485812.patch.a0b297630fb1@nixpkgs.nixlore.dev>
+References: <485812@nixpkgs.nixlore.dev> <485812.patch.a0b297630fb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485817#discussion_r2941294941
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#discussion_r2941299408
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-> @@ -6,6 +6,16 @@ in
->  
->  with haskellLib;
->  
-> +let
-> +  # Avoid a cycle by disabling tests and the external interpreter for packages that are dependencies of iserv-proxy.
-> +  # These in particular can't rely on template haskell for cross-compilation anyway as they can't rely on iserv-proxy.
-> +  # Also disable tests during iserv-proxy bootstrap since test packages tend to rely on TH for discovering test cases
-> +  breakCrossCycle = lib.flip lib.pipe [
+> diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+> @@ -45,27 +48,32 @@ let
+> [...]
+> -    hash = "sha256-P2boCbGB66X8LB4sZHGFO8lqHbv6F4kqGVMGBd9yKu0=";
+> +    hash = "sha256-MoPwKb2ViEzWmnnNQsqT7uUra6zjfRbhVpcxmFORCYg=";
+> +  };
+> +
+> +  gtk-protocols = fetchurl {
+> +    url = "https://raw.githubusercontent.com/GNOME/gtk/refs/heads/main/gdk/wayland/protocol/gtk-shell.xml";
+> +    hash = "sha256-o92IsnRtYv9oOa1Bg5BuOG1PhqQ1p9iJXW658HhsX9M=";
+>    };
 
-> @sternenseemann IIRC you had some ideas on how to approach this bootstrap?
+If this is required, this is not a fixed output... So please make this a fixed output.
+```
+error: build of '/nix/store/dq91hk1dlq7pagv34b92gvhbygxfzmlc-gtk-shell.xml.drv' on 'ssh-ng://builder@linux-builder' failed: hash mismatch in fixed-output derivation '/nix/store/dq91hk1dlq7pagv34b92gvhbygxfzmlc-gtk-shell.xml.drv':
+         specified: sha256-o92IsnRtYv9oOa1Bg5BuOG1PhqQ1p9iJXW658HhsX9M=
+            got:    sha256-zCcXuiEYL2N4Q+WT96ouVDwdZVSohgU/QA2BkGlnZZ0=
+error: Cannot build '/nix/store/dq91hk1dlq7pagv34b92gvhbygxfzmlc-gtk-shell.xml.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/7p1ngs1f8zrxm498bsnrrzfrqsy85zki-gtk-shell.xml
+```
 
-I still have plans to clean up how the wrapper works, so that there's less special logic in generic-builder.nix, but that's unrelated pretty much.
+This has nothing to do with the ant wrapper... As you stated in the [comment](https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4063494267), but it fails much before that.
 
-I think there are basically three options:
-
-1. Create a staged bootstrap system for haskellPackages like stdenv has. This is a big investment (especially since we should try to keep eval times manageable), but arguably the cleanest solution. There would also be some long term benefit since it would make it easier to start using `cabal-install` for package builds (if we ever want to do that). I don't think it's the best course of action right now (especially since we should make the scope implementation we currently have less weird first), but probably good to keep in mind? I don't think anything but stdenv has such a system in Nixpkgs, though.
-2. Use `overrideScope` as @wolfgangwalther suggests. Should work perfectly fine.
-3. Keep disabling test suites globally. Saves on redundant builds of the same packages.
+**NOTE: I spent like 7-8 hours trying to debug/build this pr with nixpkgs-review...**
