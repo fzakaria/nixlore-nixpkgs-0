@@ -1,15 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool-tui: 0.8.0 -> 0.8.2
-Date: Mon, 16 Mar 2026 17:52:37 +0000
-Message-ID: <500459.c4069540531@nixpkgs.nixlore.dev>
-In-Reply-To: <500459@nixpkgs.nixlore.dev>
-References: <500459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprviz: 0.8.3 -> 0.8.4
+Date: Mon, 16 Mar 2026 17:53:46 +0000
+Message-ID: <500452.merged.1773683626@nixpkgs.nixlore.dev>
+In-Reply-To: <500452@nixpkgs.nixlore.dev>
+References: <500452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500459#issuecomment-4069540531
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3d880a886f9b1f29ffc33dd40e60f6f41e2a768c.
