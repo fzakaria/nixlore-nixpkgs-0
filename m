@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "solonovamax" <solonovamax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pychromecast: 14.0.9 -> 14.0.10
-Date: Mon, 16 Mar 2026 15:45:44 +0000
-Message-ID: <500423.merged.1773675944@nixpkgs.nixlore.dev>
-In-Reply-To: <500423@nixpkgs.nixlore.dev>
-References: <500423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] depthai-core: init at 3.5.0
+Date: Mon, 16 Mar 2026 15:46:03 +0000
+Message-ID: <500215.rc2941248612@nixpkgs.nixlore.dev>
+In-Reply-To: <500215.rc2938246562@nixpkgs.nixlore.dev>
+References: <500215@nixpkgs.nixlore.dev> <500215.rc2938246562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500423
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500215#discussion_r2941248612
+X-GitHub-Login: solonovamax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ad251033d8a63184e241d96201babc1bd584984.
+> diff --git a/pkgs/by-name/de/depthai-core/0001-all-patches.patch b/pkgs/by-name/de/depthai-core/0001-all-patches.patch
+> @@ -0,0 +1,525 @@
+> [...]
+> +@@ -257,7 +257,7 @@ bool DeviceGate::HTTPImpl::createSession(
+> +             }
+> + 
+> +             // TODO(themarpe) - Inefficient
+> +-            httplib::MultipartFormDataItems items = {
+> ++            httplib::UploadFormDataItems items = {
+> +                 {"file", std::string(package.begin(), package.end()), "depthai-device-kb-fwp.tar.xz", "application/octet-stream"},
+> +             };
+
+this is from a breaking change httplib made to their api
