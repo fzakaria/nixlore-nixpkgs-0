@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pascalj" <pascalj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwindows: 0-unstable-2026-02-22 -> 0-unstable-2026-03-14
-Date: Mon, 16 Mar 2026 19:47:29 +0000
-Message-ID: <497405.merged.1773690449@nixpkgs.nixlore.dev>
-In-Reply-To: <497405@nixpkgs.nixlore.dev>
-References: <497405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsign: 0.7 -> 0.9.1
+Date: Mon, 16 Mar 2026 21:54:38 +0000
+Message-ID: <497309.r3956879349@nixpkgs.nixlore.dev>
+In-Reply-To: <497309@nixpkgs.nixlore.dev>
+References: <497309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497309#pullrequestreview-3956879349
+X-GitHub-Login: pascalj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3b097d3d8e8acfe95ff0041a965330d08e6682f.
+Approved.
+
+LGTM, but upstream already released a few new versions.
+
+Reviewed-by: pascalj <pascalj@users.noreply.github.com>
