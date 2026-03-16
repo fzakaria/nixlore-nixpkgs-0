@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Inventree: init pkgs, modules
-Date: Mon, 16 Mar 2026 03:51:21 +0000
-Message-ID: <478011.rc2938004754@nixpkgs.nixlore.dev>
-In-Reply-To: <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
-References: <478011@nixpkgs.nixlore.dev> <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 03:51:32 +0000
+Message-ID: <478011.rc2938005101@nixpkgs.nixlore.dev>
+In-Reply-To: <478011.patch.fb334bd4638c@nixpkgs.nixlore.dev>
+References: <478011@nixpkgs.nixlore.dev> <478011.patch.fb334bd4638c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2938004754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2938005101
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
-> @@ -0,0 +1,291 @@
+> diff --git a/pkgs/development/python-modules/django-money/default.nix b/pkgs/development/python-modules/django-money/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +  nativeCheckInputs = with python3.pkgs; [
-> +    django-test-migrations
-> +    pytest-django
-> +    pytest-env
+> +  ];
+> +
+> +  build-system = [ setuptools ];
+> +  doCheck = true;
+> +  nativeCheckInputs = [
 > +    pytestCheckHook
-> +    invoke
-> +    coverage
+> +    pytest-django
 > +    pytest-cov
 
 ```suggestion
