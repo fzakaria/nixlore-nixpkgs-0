@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galaxy-buds-client: pin dotnet sdk to 10_0_1xx
-Date: Mon, 16 Mar 2026 15:23:15 +0000
-Message-ID: <500221.merged.1773674595@nixpkgs.nixlore.dev>
-In-Reply-To: <500221@nixpkgs.nixlore.dev>
-References: <500221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onedrive-personal-sdk: 0.1.6 -> 0.1.7
+Date: Mon, 16 Mar 2026 15:23:16 +0000
+Message-ID: <500420.r3954646727@nixpkgs.nixlore.dev>
+In-Reply-To: <500420@nixpkgs.nixlore.dev>
+References: <500420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500420#pullrequestreview-3954646727
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04dc2aa746a5bb5942b3072c48cd533350ecd35b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
