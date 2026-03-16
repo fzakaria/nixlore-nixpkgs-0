@@ -1,73 +1,77 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] python3Packages.ppf-datamatrix: drop
-Date: Mon, 16 Mar 2026 04:12:26 +0000
-Message-ID: <500291.patch.d0d0d59acdda@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] python3Packages.py-moneyed: drop
+Date: Mon, 16 Mar 2026 04:12:27 +0000
+Message-ID: <500291.patch.3603c9914c43@nixpkgs.nixlore.dev>
 In-Reply-To: <500291@nixpkgs.nixlore.dev>
 References: <500291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291/commits/d0d0d59acddae6d591aaf196978ce45ec7e8f5d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291/commits/3603c9914c43443042ed4331a33d56e4e665218c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ppf-datamatrix/default.nix | 34 -------------------
- pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ppf-datamatrix/default.nix
+ .../python-modules/py-moneyed/default.nix     | 38 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 40 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/py-moneyed/default.nix
 
-diff --git a/pkgs/development/python-modules/ppf-datamatrix/default.nix b/pkgs/development/python-modules/ppf-datamatrix/default.nix
+diff --git a/pkgs/development/python-modules/py-moneyed/default.nix b/pkgs/development/python-modules/py-moneyed/default.nix
 deleted file mode 100644
-index b4942912fbe4..000000000000
---- a/pkgs/development/python-modules/ppf-datamatrix/default.nix
+index e839d6ec1958..000000000000
+--- a/pkgs/development/python-modules/py-moneyed/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,38 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  setuptools-scm,
--  pythonOlder,
 -  fetchPypi,
--  pytestCheckHook,
+-  setuptools,
+-  babel,
+-  pythonOlder,
+-  typing-extensions,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "ppf-datamatrix";
--  version = "0.2";
+-  pname = "py-moneyed";
+-  version = "3.0";
 -  format = "pyproject";
 -
--  disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.7";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-jwNNnJDkCPYPixCic7qrgQFMmoHJg9wevcMdTKWsVYI=";
+-    hash = "sha256-SQbw8CzyuR7bouFW8tTpp48iQFmrjI+i/yYjDHXYlOg=";
 -  };
 -
--  doCheck = true;
--  pythonImportsCheck = [ "ppf.datamatrix" ];
--  nativeCheckInputs = [ pytestCheckHook ];
+-  dependencies = [
+-    babel
+-    typing-extensions
+-  ];
 -
--  build-system = [ setuptools-scm ];
+-  pythonImportsCheck = [ "moneyed" ];
+-
+-  build-system = [ setuptools ];
 -
 -  meta = {
--    description = "Pure-python package to generate data matrix codes.";
--    homepage = "https://github.com/adrianschlatter/ppf.datamatrix";
--    license = lib.licenses.mit;
+-    description = "Provides Currency and Money classes for use in your Python code.";
+-    homepage = "https://github.com/py-moneyed/py-moneyed";
+-    license = lib.licenses.bsd3;
 -    maintainers = with lib.maintainers; [ kurogeek ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 923ab072c4db..a3a8802df20f 100644
+index a3a8802df20f..cd681c56e654 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12727,8 +12727,6 @@ self: super: with self; {
+@@ -13090,8 +13090,6 @@ self: super: with self; {
  
-   ppdeep = callPackage ../development/python-modules/ppdeep { };
+   py-melissa-climate = callPackage ../development/python-modules/py-melissa-climate { };
  
--  ppf-datamatrix = callPackage ../development/python-modules/ppf-datamatrix { };
+-  py-moneyed = callPackage ../development/python-modules/py-moneyed { };
 -
-   ppft = callPackage ../development/python-modules/ppft { };
+   py-multiaddr = callPackage ../development/python-modules/py-multiaddr { };
  
-   ppk2-api = callPackage ../development/python-modules/ppk2-api { };
+   py-multibase = callPackage ../development/python-modules/py-multibase { };
