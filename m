@@ -1,50 +1,62 @@
 From: "Xesxen" <wouter@xesxen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] perlPackages.ZonemasterLDNS: 3.2.0 -> 5.0.2
-Date: Mon, 16 Mar 2026 21:40:13 +0000
-Message-ID: <500523.patch.d0eb10197c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] perlPackages.ZonemasterEngine: 4.6.1 -> 8.1.1
+Date: Mon, 16 Mar 2026 21:40:14 +0000
+Message-ID: <500523.patch.7412be45777a@nixpkgs.nixlore.dev>
 In-Reply-To: <500523@nixpkgs.nixlore.dev>
 References: <500523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500523/commits/d0eb10197c5f7a6c2dd9a99d8b8586e37dfb1f75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500523/commits/7412be45777aa97e9e9ef0190fcb274495aed323
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d0e21b3fed1d..b0a9a7bbe4ff 100644
+index b0a9a7bbe4ff..133b34ce8a97 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -39542,10 +39542,10 @@ with self;
+@@ -39502,13 +39502,15 @@ with self;
  
-   ZonemasterLDNS = buildPerlPackage {
-     pname = "Zonemaster-LDNS";
--    version = "3.2.0";
-+    version = "5.0.2";
+   ZonemasterEngine = buildPerlPackage {
+     pname = "Zonemaster-Engine";
+-    version = "4.6.1";
++    version = "8.1.1";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-LDNS-3.2.0.tar.gz";
--      hash = "sha256-BpsWQRcpX6gtJSlAocqLMIrYsfPocjvk6CaqqX9wbWw=";
-+      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-LDNS-5.0.2.tar.gz";
-+      hash = "sha256-IP1f+7SgnQ1vv9BjkBoSsa7rv9k3KoXOLUVcmkwJqYY=";
+-      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-Engine-v4.6.1.tar.gz";
+-      hash = "sha256-4AXo3bZTOLnnPjjX5KNb/2O7MRqcAtlqpz5sPwNN9b0=";
++      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-Engine-v8.1.1.tar.gz";
++      hash = "sha256-QlQQ+saL++8A1MW9dqMRzDNH6cydyQl9HB3cXanudGI=";
      };
-     env.NIX_CFLAGS_COMPILE = "-I${pkgs.openssl.dev}/include -I${pkgs.libidn2}.dev}/include";
-     env.NIX_CFLAGS_LINK = "-L${lib.getLib pkgs.openssl}/lib -L${lib.getLib pkgs.libidn2}/lib -lcrypto -lidn2";
-@@ -39555,10 +39555,13 @@ with self;
-     nativeBuildInputs = [ pkgs.pkg-config ];
      buildInputs = [
-       DevelChecklib
-+      ExtUtilsPkgConfig
-+      MIMEBase32
-       ModuleInstall
-       ModuleInstallXSUtil
-       TestFatal
++      LocalePO
+       PodCoverage
++      SubOverride
        TestDifferences
-+      TestException
-       pkgs.ldns
-       pkgs.libidn2
-       pkgs.openssl
+       TestException
+       TestFatal
+@@ -39522,15 +39524,17 @@ with self;
+       FileShareDir
+       FileSlurp
+       IOSocketINET6
++      ListCompare
+       ListMoreUtils
++      LogAny
++      MailSPF
+       ModuleFind
+-      Moose
+-      MooseXSingleton
+-      NetIP
++      NetDNS
+       NetIPXS
+       Readonly
+       TextCSV
+       ZonemasterLDNS
++      YAMLLibYAML
+       libintl-perl
+     ];
+ 
