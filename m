@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Wed, 04 Mar 2026 15:39:31 +0000
-Message-ID: <432957.rc2884508379@nixpkgs.nixlore.dev>
-In-Reply-To: <432957.rc2878916309@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev> <432957.rc2878916309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
+Date: Mon, 16 Mar 2026 08:30:35 +0000
+Message-ID: <432725.c4065958433@nixpkgs.nixlore.dev>
+In-Reply-To: <432725@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2884508379
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-4065958433
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybamboohr/default.nix b/pkgs/development/python-modules/pybamboohr/default.nix
-
-Yeah, this is my mistake… I am occasionally a noob with git worktrees, and this is me reusing one that I shouldn't have.
+I think, it's now mergable, because this pr don't depends on other pr's anymore
