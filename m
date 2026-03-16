@@ -1,56 +1,28 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siyuan: 3.5.10 -> 3.6.0
-Date: Mon, 16 Mar 2026 04:44:58 +0000
-Message-ID: <500300.patch.ee02688302e9@nixpkgs.nixlore.dev>
-In-Reply-To: <500300@nixpkgs.nixlore.dev>
-References: <500300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.elegoo_printer: 2.7.3 -> 2.7.5
+Date: Mon, 16 Mar 2026 04:45:04 +0000
+Message-ID: <500235.c4065019388@nixpkgs.nixlore.dev>
+In-Reply-To: <500235@nixpkgs.nixlore.dev>
+References: <500235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500300/commits/ee02688302e986ac507db6347298c524bf1250c5
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500235#issuecomment-4065019388
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/siyuan/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@typedrat wants to merge this PR.
 
-diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
-index a557adb1d2a9..6513cfe4d2c1 100644
---- a/pkgs/by-name/si/siyuan/package.nix
-+++ b/pkgs/by-name/si/siyuan/package.nix
-@@ -36,20 +36,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "siyuan";
--  version = "3.5.10";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "siyuan-note";
-     repo = "siyuan";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-IJKWrveUn7kvJjSu0YYGargGFY8T8gxAAh2fr0BnbUE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0CP9ypx1w2s949oDYYvv96p8xvhPZs5y1FLWoUBN5r4=";
-   };
- 
-   kernel = buildGoModule {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/kernel";
--    vendorHash = "sha256-JwtXllLj6+ALrDZMjFoX5TDwE3yMaij2a9t+T1F1hG0=";
-+    vendorHash = "sha256-IAkohYOF8s8NFsy/fagVXddtym6URop6tvEIB6H8gI0=";
- 
-     patches = [
-       (replaceVars ./set-pandoc-path.patch {
-@@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-KXSR2QCcYdUCaQhDZAF/4rwlAmn7GtUHVbP8xYKcxVI=";
-+    hash = "sha256-N/LKkE0I6sIiO0+wGvPZMgaWKUPcq7Gjpsw5Oj9cvqI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/app";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: typedrat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
