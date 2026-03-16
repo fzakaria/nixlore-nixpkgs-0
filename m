@@ -1,48 +1,70 @@
-From: "Benjamin" <erdle.benjamin@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] finalmouse-udev-rules: 2025-08-15 -> 2026-01-27
-Date: Mon, 16 Mar 2026 21:20:12 +0000
-Message-ID: <500517.patch.3873d90da466@nixpkgs.nixlore.dev>
-In-Reply-To: <500517@nixpkgs.nixlore.dev>
-References: <500517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vite-plus: init at 0.1.18
+Date: Mon, 16 Mar 2026 21:20:38 +0000
+Message-ID: <500492.c4070662393@nixpkgs.nixlore.dev>
+In-Reply-To: <500492@nixpkgs.nixlore.dev>
+References: <500492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500517/commits/3873d90da46630be639d514004f5f2d0671657db
-X-GitHub-Login: Loligh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500492#issuecomment-4070662393
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/finalmouse-udev-rules/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/finalmouse-udev-rules/package.nix b/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
-index d21d8e4bfb53..56c9935c2da8 100644
---- a/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
-+++ b/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation {
-   pname = "finalmouse-udev-rules";
--  version = "0-unstable-2025-08-15";
-+  version = "0-unstable-2026-01-27";
- 
-   src = fetchFromGitHub {
-     owner = "teamfinalmouse";
-     repo = "xpanel-linux-permissions";
--    rev = "6b200ec39f1fa31edf6648f5ec3d5738c3770530";
--    hash = "sha256-Bo8XBvrUlZe0eVQlNQGb0xuTb+wecipsHwLdZpK0dUQ=";
-+    rev = "13923c07d4739b3c698c3155e37e3770ba61705c";
-+    hash = "sha256-nBAXMsuJKasEccljZ97IL0eXtDK44pKba8IGGZlh7JU=";
-   };
- 
-   dontUnpack = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dpm644 $src/99-finalmouse.rules $out/lib/udev/rules.d/70-finalmouse.rules
-+    install -Dpm644 $src/70-finalmouse.rules $out/lib/udev/rules.d/70-finalmouse.rules
- 
-     runHook postInstall
-   '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500492`
+Commit: [`edc5e4a4ba9def5cf6c49c489c05faca3209d4cf`](https://github.com/NixOS/nixpkgs/commit/edc5e4a4ba9def5cf6c49c489c05faca3209d4cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/edc5e4a4ba9def5cf6c49c489c05faca3209d4cf..pull/500492/head))
+Merge: [`4c3eeab92109b39c0e636b314d4232ecd6a0eae3`](https://github.com/NixOS/nixpkgs/commit/4c3eeab92109b39c0e636b314d4232ecd6a0eae3)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/23165768752
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vite-plus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vite-plus
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- vite-plus
+
+---
+
+Error logs: `aarch64-darwin`
+
+vite-plus
+<pre>   Compiling supports-color v3.0.2
+   Compiling tracing-subscriber v0.3.22
+   Compiling fspy_shared_unix v0.0.0 (https://github.com/voidzero-dev/vite-task.git?rev=398a147fd1ed42a88585d3a9481f200c3e56a2f4#398a147f)
+   Compiling rand v0.9.2
+   Compiling darling_macro v0.20.11
+   Compiling directories v6.0.0
+error: failed to run custom build command for `fspy v0.1.0 (https://github.com/voidzero-dev/vite-task.git?rev=398a147fd1ed42a88585d3a9481f200c3e56a2f4#398a147f)`
+
+Caused by:
+  process didn&#x27;t exit successfully: `/nix/build/nix-30186-440898409/source/target/release/build/fspy-07313118a43b5ddf/build-script-build` (exit status: 1)
+  --- stdout
+  cargo:rerun-if-changed=build.rs
+
+  --- stderr
+  Error: Failed to fetch macOS binaries
+
+  Caused by:
+      0: Failed to get ok response from https://github.com/branchseer/oils-for-unix-build/releases/download/oils-for-unix-0.37.0/oils-for-unix-0.37.0-darwin-arm64.tar.gz
+      1: No such file or directory (os error 2)
+warning: build failed, waiting for other jobs to finish...</pre>
