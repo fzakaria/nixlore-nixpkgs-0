@@ -1,12 +1,12 @@
 From: "Awakened-Redstone" <Awakened-Redstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
-Date: Mon, 16 Mar 2026 17:09:39 +0000
-Message-ID: <485812.rc2941754427@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 19:11:22 +0000
+Message-ID: <485812.rc2942384570@nixpkgs.nixlore.dev>
 In-Reply-To: <485812.rc2941299408@nixpkgs.nixlore.dev>
 References: <485812@nixpkgs.nixlore.dev> <485812.rc2941299408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#discussion_r2941754427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#discussion_r2942384570
 X-GitHub-Login: Awakened-Redstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-o92IsnRtYv9oOa1Bg5BuOG1PhqQ1p9iJXW658HhsX9M=";
 >    };
 
-I'm not used to wayland, so if there are improvements that can be made around the changes related to it any help would be appreciated.
-
-This was added as compile was failing due to missing protocol definitions.
+I've updated it to use a fixed tag ref.
+Let me know if I can improve on it
