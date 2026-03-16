@@ -1,50 +1,223 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openloco: migrate to by-name
-Date: Mon, 16 Mar 2026 22:00:26 +0000
-Message-ID: <500530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openloco: migrate to by-name
+Date: Mon, 16 Mar 2026 22:00:27 +0000
+Message-ID: <500530.patch.f9dde9e2fa2d@nixpkgs.nixlore.dev>
+In-Reply-To: <500530@nixpkgs.nixlore.dev>
+References: <500530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500530/commits/f9dde9e2fa2dff0bba2390626d2354496a20d77e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request makes a minor change by removing the `openloco` package from the `pkgs/top-level/all-packages.nix` file. No other packages or logic are affected.
-
-* Removed the `openloco` package definition from the package set in `all-packages.nix`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500530
-base-commit: 3db7345e16858642385d900a5ff4662d557e4933
+ pkgs/by-name/op/openloco/package.nix | 88 ++++++++++++++++++++++++++++
+ pkgs/games/openloco/default.nix      | 88 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 88 insertions(+), 90 deletions(-)
+ create mode 100644 pkgs/by-name/op/openloco/package.nix
+ delete mode 100644 pkgs/games/openloco/default.nix
+
+diff --git a/pkgs/by-name/op/openloco/package.nix b/pkgs/by-name/op/openloco/package.nix
+new file mode 100644
+index 000000000000..88776fb9ece5
+--- /dev/null
++++ b/pkgs/by-name/op/openloco/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  sdl3,
++  cmake,
++  libpng,
++  libzip,
++  openal,
++  pkg-config,
++  yaml-cpp,
++  fmt_11,
++  libx11,
++}:
++let
++  sfl-src = fetchFromGitHub {
++    owner = "slavenf";
++    repo = "sfl-library";
++    tag = "2.2.0";
++    hash = "sha256-U1InclhSF3pte2AhKUVYBYOXZagksDMkUWgFn5ZB/tk=";
++  };
++
++  openloco-objects = fetchurl {
++    url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v0.1.8/objects.zip";
++    sha256 = "sha256-ZYiR2UpGBAt79x39fwG7wd2mRwcSyz3AdIKTH+tQE8c=";
++  };
++
++in
++stdenv.mkDerivation rec {
++  pname = "openloco";
++  version = "26.04";
++
++  src = fetchFromGitHub {
++    owner = "OpenLoco";
++    repo = "OpenLoco";
++    tag = "v${version}";
++    hash = "sha256-tOvqDJfF6iG05EatUdWGp4wv8UDXdDs1frQ9FMF5myU=";
++  };
++
++  postPatch = ''
++    # the upstream build process determines the version tag, branch
++    # and commit hash from git; since we are not using a git checkout,
++    # we patch it manually
++    sed -i '/#define OPENLOCO_NAME "OpenLoco"/a\
++    #define OPENLOCO_VERSION_TAG "${version}"\
++    #define OPENLOCO_BRANCH "master"\
++    #define OPENLOCO_COMMIT_SHA1_SHORT "b79ace0"'\
++      src/Version/include/OpenLoco/Version.hpp
++
++    # prefetch sfl header sources
++    grep -q 'GIT_TAG \+${sfl-src.tag}' thirdparty/CMakeLists.txt
++    sed -i 's#GIT_REPOSITORY \+https://github.com/slavenf/sfl-library#SOURCE_DIR ${sfl-src}#' thirdparty/CMakeLists.txt
++
++    # prefetch openloco-objects
++    sed -i 's#URL \+${openloco-objects.url}#URL ${openloco-objects}#' CMakeLists.txt
++  '';
++
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=null-dereference";
++
++  cmakeFlags = [
++    "-DOPENLOCO_BUILD_TESTS=NO"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    sdl3
++    libpng
++    libzip
++    openal
++    yaml-cpp
++    fmt_11
++    libx11
++  ];
++
++  meta = {
++    description = "Open source re-implementation of Chris Sawyer's Locomotion";
++    homepage = "https://github.com/OpenLoco/OpenLoco";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ icewind1991 ];
++    mainProgram = "OpenLoco";
++  };
++}
+diff --git a/pkgs/games/openloco/default.nix b/pkgs/games/openloco/default.nix
+deleted file mode 100644
+index 88776fb9ece5..000000000000
+--- a/pkgs/games/openloco/default.nix
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchurl,
+-  sdl3,
+-  cmake,
+-  libpng,
+-  libzip,
+-  openal,
+-  pkg-config,
+-  yaml-cpp,
+-  fmt_11,
+-  libx11,
+-}:
+-let
+-  sfl-src = fetchFromGitHub {
+-    owner = "slavenf";
+-    repo = "sfl-library";
+-    tag = "2.2.0";
+-    hash = "sha256-U1InclhSF3pte2AhKUVYBYOXZagksDMkUWgFn5ZB/tk=";
+-  };
+-
+-  openloco-objects = fetchurl {
+-    url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v0.1.8/objects.zip";
+-    sha256 = "sha256-ZYiR2UpGBAt79x39fwG7wd2mRwcSyz3AdIKTH+tQE8c=";
+-  };
+-
+-in
+-stdenv.mkDerivation rec {
+-  pname = "openloco";
+-  version = "26.04";
+-
+-  src = fetchFromGitHub {
+-    owner = "OpenLoco";
+-    repo = "OpenLoco";
+-    tag = "v${version}";
+-    hash = "sha256-tOvqDJfF6iG05EatUdWGp4wv8UDXdDs1frQ9FMF5myU=";
+-  };
+-
+-  postPatch = ''
+-    # the upstream build process determines the version tag, branch
+-    # and commit hash from git; since we are not using a git checkout,
+-    # we patch it manually
+-    sed -i '/#define OPENLOCO_NAME "OpenLoco"/a\
+-    #define OPENLOCO_VERSION_TAG "${version}"\
+-    #define OPENLOCO_BRANCH "master"\
+-    #define OPENLOCO_COMMIT_SHA1_SHORT "b79ace0"'\
+-      src/Version/include/OpenLoco/Version.hpp
+-
+-    # prefetch sfl header sources
+-    grep -q 'GIT_TAG \+${sfl-src.tag}' thirdparty/CMakeLists.txt
+-    sed -i 's#GIT_REPOSITORY \+https://github.com/slavenf/sfl-library#SOURCE_DIR ${sfl-src}#' thirdparty/CMakeLists.txt
+-
+-    # prefetch openloco-objects
+-    sed -i 's#URL \+${openloco-objects.url}#URL ${openloco-objects}#' CMakeLists.txt
+-  '';
+-
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=null-dereference";
+-
+-  cmakeFlags = [
+-    "-DOPENLOCO_BUILD_TESTS=NO"
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    sdl3
+-    libpng
+-    libzip
+-    openal
+-    yaml-cpp
+-    fmt_11
+-    libx11
+-  ];
+-
+-  meta = {
+-    description = "Open source re-implementation of Chris Sawyer's Locomotion";
+-    homepage = "https://github.com/OpenLoco/OpenLoco";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ icewind1991 ];
+-    mainProgram = "OpenLoco";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6372c205ee79..38c083353ba4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10620,8 +10620,6 @@ with pkgs;
+ 
+   run-npush = callPackage ../by-name/np/npush/run.nix { };
+ 
+-  openloco = pkgsi686Linux.callPackage ../games/openloco { };
+-
+   openraPackages_2019 = import ../games/openra_2019 {
+     inherit lib;
+     pkgs = pkgs.__splicedPackages;
