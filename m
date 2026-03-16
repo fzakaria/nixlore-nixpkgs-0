@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 11.82.1 -> 11.87.4
-Date: Sat, 14 Mar 2026 16:16:38 +0000
-Message-ID: <487019.merged.1773504998@nixpkgs.nixlore.dev>
-In-Reply-To: <487019@nixpkgs.nixlore.dev>
-References: <487019@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_staging-25.11]_gdk-pixbuf:_2.44.4_?= =?utf-8?q?=E2=86=92_2.44.5?=
+Date: Mon, 16 Mar 2026 07:00:38 +0000
+Message-ID: <486838.merged.1773644438@nixpkgs.nixlore.dev>
+In-Reply-To: <486838@nixpkgs.nixlore.dev>
+References: <486838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486838
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e899fb2e3da349fdc9e7d529c5e31f310bd0bd37.
+Merged into staging-25.11 as 05385e6f1c7025fa96a572aa7f03bfb24ca4ea7d.
