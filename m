@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: bump actions/download-artifact from 8.0.0 to 8.0.1
-Date: Mon, 16 Mar 2026 23:06:55 +0000
-Message-ID: <500375.merged.1773702415@nixpkgs.nixlore.dev>
-In-Reply-To: <500375@nixpkgs.nixlore.dev>
-References: <500375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] workflows/eval: bump actions/download-artifact from 8.0.0 to 8.0.1
+Date: Mon, 16 Mar 2026 23:07:38 +0000
+Message-ID: <500545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500375
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de26e416446d455e6038f3f2bdc0565f811dff50.
+Bot-based backport to `release-25.11`, triggered by a label in #500375.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500545
+base-commit: 507bd7bbe02904fe9afa9ab21b45f74824c15e8d
