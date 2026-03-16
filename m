@@ -1,36 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clzip: 1.15 -> 1.16
-Date: Mon, 16 Mar 2026 12:33:33 +0000
-Message-ID: <500386.patch.695906ba972c@nixpkgs.nixlore.dev>
-In-Reply-To: <500386@nixpkgs.nixlore.dev>
-References: <500386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update gigglesquid email
+Date: Mon, 16 Mar 2026 12:33:52 +0000
+Message-ID: <500383.c4067341577@nixpkgs.nixlore.dev>
+In-Reply-To: <500383@nixpkgs.nixlore.dev>
+References: <500383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500386/commits/695906ba972c355abf772dcae3419869f6d92287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500383#issuecomment-4067341577
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clzip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clzip/package.nix b/pkgs/by-name/cl/clzip/package.nix
-index 99b1d2a35eaf..e40f815c9867 100644
---- a/pkgs/by-name/cl/clzip/package.nix
-+++ b/pkgs/by-name/cl/clzip/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clzip";
--  version = "1.15";
-+  version = "1.16";
- 
-   src = fetchurl {
-     url = "mirror://savannah/lzip/clzip/clzip-${finalAttrs.version}.tar.gz";
--    hash = "sha256-KH6FFSaP+NFiRIeODi4tczwD2S3SsrhJFdde9N5sJh8=";
-+    hash = "sha256-8zmjpd/CIgUy3Db5N6eljjoyeLF08oFcxWFRB+VZZuQ=";
-   };
- 
-   meta = {
+Accidentally dropped a quote mark.
+Force pushed
