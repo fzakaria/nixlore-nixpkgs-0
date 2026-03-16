@@ -1,19 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dotnet: march 2026 releases
-Date: Mon, 16 Mar 2026 22:33:53 +0000
-Message-ID: <499865.c4071056590@nixpkgs.nixlore.dev>
-In-Reply-To: <499865@nixpkgs.nixlore.dev>
-References: <499865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 2.0.1 -> 3.0.0
+Date: Mon, 16 Mar 2026 22:42:39 +0000
+Message-ID: <499770.c4071100337@nixpkgs.nixlore.dev>
+In-Reply-To: <499770@nixpkgs.nixlore.dev>
+References: <499770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499865#issuecomment-4071056590
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499770#issuecomment-4071100337
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> azure-functions-core-tools
-> galaxy-buds-client
-> libation
-
-These have all been fixed with separate PRs.  The rest of the build failures seem to be pre-existing.
+https://github.com/NixOS/nixpkgs/pull/499810
