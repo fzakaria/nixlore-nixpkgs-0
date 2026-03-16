@@ -1,19 +1,23 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "f0rki" <f0rki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.709 -> 0.712
-Date: Mon, 16 Mar 2026 06:33:58 +0000
-Message-ID: <497322.r3951719590@nixpkgs.nixlore.dev>
-In-Reply-To: <497322@nixpkgs.nixlore.dev>
-References: <497322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.habanero: adding missing dependencies
+Date: Mon, 16 Mar 2026 06:35:27 +0000
+Message-ID: <497160.rc2938430232@nixpkgs.nixlore.dev>
+In-Reply-To: <497160.rc2937352584@nixpkgs.nixlore.dev>
+References: <497160@nixpkgs.nixlore.dev> <497160.rc2937352584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497322#pullrequestreview-3951719590
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497160#discussion_r2938430232
+X-GitHub-Login: f0rki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/habanero/default.nix b/pkgs/development/python-modules/habanero/default.nix
+> @@ -30,6 +32,8 @@ buildPythonPackage rec {
+>      httpx
+>      tqdm
+>      urllib3
+> +    packaging
+> +    pyyaml
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Is this true also for the latest release version 2.3.0? Haven't looked at the code yet, if there are any uses of pyyaml outside of tests.
