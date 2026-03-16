@@ -1,47 +1,17 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdfetch: 8.5.1 -> 8.5.4
-Date: Mon, 16 Mar 2026 02:57:34 +0000
-Message-ID: <500279.patch.bfa4863d312d@nixpkgs.nixlore.dev>
-In-Reply-To: <500279@nixpkgs.nixlore.dev>
-References: <500279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alcarin-tengwar: init at 0.83
+Date: Mon, 16 Mar 2026 02:58:20 +0000
+Message-ID: <500240.r3951195726@nixpkgs.nixlore.dev>
+In-Reply-To: <500240@nixpkgs.nixlore.dev>
+References: <500240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500279/commits/bfa4863d312d31485e9f286c171c4dc4ea1afe0d
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500240#pullrequestreview-3951195726
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerdfetch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ne/nerdfetch/package.nix b/pkgs/by-name/ne/nerdfetch/package.nix
-index 3db1d4bfbe80..807758ee402f 100644
---- a/pkgs/by-name/ne/nerdfetch/package.nix
-+++ b/pkgs/by-name/ne/nerdfetch/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "nerdfetch";
--  version = "8.5.1";
-+  version = "8.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "ThatOneCalculator";
-     repo = "NerdFetch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wt/VpieLuS8cAUlpCdiFysdrjXwgGZ436eMUycTl0S4=";
-+    hash = "sha256-tV8Ug7i/BTD+TxUCejwYdGLYauAYos18AnWQ1XgynWs=";
-   };
- 
-   dontUnpack = true;
-@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     description = "POSIX *nix (Linux, macOS, Android, *BSD, etc) fetch script using Nerdfonts";
-     homepage = "https://github.com/ThatOneCalculator/NerdFetch";
--    changelog = "https://github.com/ThatOneCalculator/NerdFetch/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/ThatOneCalculator/NerdFetch/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [ ByteSudoer ];
-     license = lib.licenses.mit;
-     mainProgram = "nerdfetch";
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
