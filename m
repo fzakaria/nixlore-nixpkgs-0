@@ -1,19 +1,19 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "fallenbagel" <fallenbagel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jellyseerr: rename jellyseerr to seerr
-Date: Mon, 16 Mar 2026 21:11:14 +0000
-Message-ID: <450093.c4070618773@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 23:38:41 +0000
+Message-ID: <450093.c4071329891@nixpkgs.nixlore.dev>
 In-Reply-To: <450093@nixpkgs.nixlore.dev>
 References: <450093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093#issuecomment-4070618773
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093#issuecomment-4071329891
+X-GitHub-Login: fallenbagel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently available 2.7.3 version is vulnerable to multiple CVE including one high that allows unauthenticated account registration
+Hey everyone, apologies for the lack of activity here. I'm currently stretched thin with personal commitments and don't have a clear timeline for when I can return to this.
 
-https://github.com/seerr-team/seerr/security/advisories/GHSA-rc4w-7m3r-c2f7
+That said, please feel free to pick up where I left off, I'd be happy to see someone else carry this forward, especially given the CVEs and the urgency of getting this updated.
 
-The latest version should be available in unstable and 25.11
+Thanks for your patience!
