@@ -1,39 +1,379 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-vpn-cli: 0.1.6 -> 0.1.7
-Date: Mon, 16 Mar 2026 00:33:41 +0000
-Message-ID: <500256.patch.e048ddcd361e@nixpkgs.nixlore.dev>
-In-Reply-To: <500256@nixpkgs.nixlore.dev>
-References: <500256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] capnproto: backport security fixes
+Date: Mon, 16 Mar 2026 00:38:08 +0000
+Message-ID: <500205.c4064336496@nixpkgs.nixlore.dev>
+In-Reply-To: <500205@nixpkgs.nixlore.dev>
+References: <500205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500256/commits/e048ddcd361e8f4994621f2261ae71b7f98c30f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500205#issuecomment-4064336496
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-vpn-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/proton-vpn-cli/package.nix b/pkgs/by-name/pr/proton-vpn-cli/package.nix
-index a7962fb10a01..2d40bff04b8e 100644
---- a/pkgs/by-name/pr/proton-vpn-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-vpn-cli/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "proton-vpn-cli";
--  version = "0.1.6";
-+  version = "0.1.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gx+Jy8oKj7gDqI2MKl7Q5wPpPQXODTMulgSlsqCo9bY=";
-+    hash = "sha256-imn2WpOIUwGlq4WxWnHMHXgTlHYhezN4JdLT5ejStPo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500205`
+Commit: `74b1d0b020d8389b64a72319b4934ca698a29831`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 353 packages built:
+
+- ants
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+- appcsxcad
+- bitcoin
+- bitcoind
+- brise
+- capnproto
+- capnproto-java
+- capnproto-rust
+- capnproto.debug
+- cargo-rr
+- cloudcompare
+- conmon-rs
+- csxcad
+- elmerfem
+- entwine
+- exhibit
+- ezminc
+- f3d
+- f3d.man
+- fcitx5-rime
+- flowgger
+- freecad
+- froide (python313Packages.froide)
+- froide-govplan
+- froide-govplan.dist
+- froide.dist (python313Packages.froide.dist)
+- g3proxy
+- gdal (python313Packages.gdal)
+- gdcm
+- gitbutler
+- gmt
+- gplates
+- grass
+- haskellPackages.hgdal
+- haskellPackages.hgdal.doc
+- ibus-engines.rime
+- itk (itk_5)
+- itk_5_2
+- laminar
+- laminar.doc
+- librime
+- lix (lixPackageSets.lix_2_93.lix, lixPackageSets.stable.lix)
+- lix.debug (lixPackageSets.lix_2_93.lix.debug, lixPackageSets.stable.lix.debug)
+- lix.dev (lixPackageSets.lix_2_93.lix.dev, lixPackageSets.stable.lix.dev)
+- lix.devdoc (lixPackageSets.lix_2_93.lix.devdoc, lixPackageSets.stable.lix.devdoc)
+- lix.doc (lixPackageSets.lix_2_93.lix.doc, lixPackageSets.stable.lix.doc)
+- lix.man (lixPackageSets.lix_2_93.lix.man, lixPackageSets.stable.lix.man)
+- lixPackageSets.git.colmena
+- lixPackageSets.git.lix
+- lixPackageSets.git.lix.debug
+- lixPackageSets.git.lix.dev
+- lixPackageSets.git.lix.devdoc
+- lixPackageSets.git.lix.doc
+- lixPackageSets.git.lix.man
+- lixPackageSets.git.nix-direnv
+- lixPackageSets.git.nix-eval-jobs
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.git.nix-fast-build.dist
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.git.nixpkgs-review
+- lixPackageSets.git.nixpkgs-review.dist
+- lixPackageSets.latest.colmena (lixPackageSets.lix_2_94.colmena)
+- lixPackageSets.latest.lix (lixPackageSets.lix_2_94.lix)
+- lixPackageSets.latest.lix.debug (lixPackageSets.lix_2_94.lix.debug)
+- lixPackageSets.latest.lix.dev (lixPackageSets.lix_2_94.lix.dev)
+- lixPackageSets.latest.lix.devdoc (lixPackageSets.lix_2_94.lix.devdoc)
+- lixPackageSets.latest.lix.doc (lixPackageSets.lix_2_94.lix.doc)
+- lixPackageSets.latest.lix.man (lixPackageSets.lix_2_94.lix.man)
+- lixPackageSets.latest.nix-direnv (lixPackageSets.lix_2_94.nix-direnv)
+- lixPackageSets.latest.nix-eval-jobs (lixPackageSets.lix_2_94.nix-eval-jobs)
+- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_94.nix-fast-build)
+- lixPackageSets.latest.nix-fast-build.dist (lixPackageSets.lix_2_94.nix-fast-build.dist)
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.latest.nixpkgs-review (lixPackageSets.lix_2_94.nixpkgs-review)
+- lixPackageSets.latest.nixpkgs-review.dist (lixPackageSets.lix_2_94.nixpkgs-review.dist)
+- lixPackageSets.stable.colmena (lixPackageSets.lix_2_93.colmena)
+- lixPackageSets.stable.nix-direnv (lixPackageSets.lix_2_93.nix-direnv)
+- lixPackageSets.stable.nix-eval-jobs (lixPackageSets.lix_2_93.nix-eval-jobs)
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_93.nix-fast-build)
+- lixPackageSets.stable.nix-fast-build.dist (lixPackageSets.lix_2_93.nix-fast-build.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- lixPackageSets.stable.nixpkgs-review (lixPackageSets.lix_2_93.nixpkgs-review)
+- lixPackageSets.stable.nixpkgs-review.dist (lixPackageSets.lix_2_93.nixpkgs-review.dist)
+- lixStatic
+- lixStatic.dev
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- mirtk
+- mysql-workbench
+- naja
+- naja.dev
+- naja.lib
+- notify-client
+- ocamlPackages.capnp
+- ocamlPackages.gdal
+- octavePackages.dicom
+- octavePackages.mapping
+- openems
+- openorienteering-mapper
+- osmscout-server
+- otb
+- paraview
+- parmmg
+- parmmg.dev
+- pcl
+- pdal
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- perlPackages.Tirex (perl540Packages.Tirex)
+- perlPackages.Tirex.devdoc (perl540Packages.Tirex.devdoc)
+- perses
+- perses.cue
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist
+- python312Packages.dicom2nifti
+- python312Packages.dicom2nifti.dist
+- python312Packages.django-bootstrap4
+- python312Packages.django-bootstrap4.dist
+- python312Packages.django-bootstrap5
+- python312Packages.django-bootstrap5.dist
+- python312Packages.drf-extra-fields
+- python312Packages.drf-extra-fields.dist
+- python312Packages.f3d
+- python312Packages.f3d.man
+- python312Packages.fast-simplification
+- python312Packages.fast-simplification.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+- python312Packages.gdal
+- python312Packages.gdcm
+- python312Packages.geoarrow-pyarrow
+- python312Packages.geoarrow-pyarrow.dist
+- python312Packages.geodatasets
+- python312Packages.geodatasets.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.geoparquet
+- python312Packages.geoparquet.dist
+- python312Packages.gstools
+- python312Packages.gstools.dist
+- python312Packages.inequality
+- python312Packages.inequality.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.momepy
+- python312Packages.momepy.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.odc-geo
+- python312Packages.odc-geo.dist
+- python312Packages.odc-loader
+- python312Packages.odc-loader.dist
+- python312Packages.odc-stac
+- python312Packages.odc-stac.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.pycapnp
+- python312Packages.pycapnp.dist
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+- python312Packages.pykrige
+- python312Packages.pykrige.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.pyogrio
+- python312Packages.pyogrio.dist
+- python312Packages.pyotb
+- python312Packages.pyotb.dist
+- python312Packages.python-csxcad
+- python312Packages.python-csxcad.dist
+- python312Packages.python-openems
+- python312Packages.python-openems.dist
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+- python312Packages.rio-stac
+- python312Packages.rio-stac.dist
+- python312Packages.rioxarray
+- python312Packages.rioxarray.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.tiledb
+- python312Packages.tiledb.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python312Packages.vtk
+- python312Packages.wktutils
+- python312Packages.wktutils.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.cartopy
+- python313Packages.cartopy.dist
+- python313Packages.dicom2nifti
+- python313Packages.dicom2nifti.dist
+- python313Packages.django-bootstrap4
+- python313Packages.django-bootstrap4.dist
+- python313Packages.django-bootstrap5
+- python313Packages.django-bootstrap5.dist
+- python313Packages.drf-extra-fields
+- python313Packages.drf-extra-fields.dist
+- python313Packages.f3d
+- python313Packages.f3d.man
+- python313Packages.fast-simplification
+- python313Packages.fast-simplification.dist
+- python313Packages.fiona
+- python313Packages.fiona.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.folium
+- python313Packages.folium.dist
+- python313Packages.gdcm
+- python313Packages.geoarrow-pyarrow
+- python313Packages.geoarrow-pyarrow.dist
+- python313Packages.geodatasets
+- python313Packages.geodatasets.dist
+- python313Packages.geopandas
+- python313Packages.geopandas.dist
+- python313Packages.geoparquet
+- python313Packages.geoparquet.dist
+- python313Packages.gstools
+- python313Packages.gstools.dist
+- python313Packages.inequality
+- python313Packages.inequality.dist
+- python313Packages.libpysal
+- python313Packages.libpysal.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.mapclassify
+- python313Packages.mapclassify.dist
+- python313Packages.mayavi
+- python313Packages.mayavi.dist
+- python313Packages.momepy
+- python313Packages.momepy.dist
+- python313Packages.morecantile
+- python313Packages.morecantile.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.odc-geo
+- python313Packages.odc-geo.dist
+- python313Packages.odc-loader
+- python313Packages.odc-loader.dist
+- python313Packages.odc-stac
+- python313Packages.odc-stac.dist
+- python313Packages.osmnx
+- python313Packages.osmnx.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+- python313Packages.pycapnp
+- python313Packages.pycapnp.dist
+- python313Packages.pygmt
+- python313Packages.pygmt.dist
+- python313Packages.pykrige
+- python313Packages.pykrige.dist
+- python313Packages.pyogrio
+- python313Packages.pyogrio.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
+- python313Packages.python-csxcad
+- python313Packages.python-csxcad.dist
+- python313Packages.pyvista
+- python313Packages.pyvista.dist
+- python313Packages.rasterio
+- python313Packages.rasterio.dist
+- python313Packages.rio-stac
+- python313Packages.rio-stac.dist
+- python313Packages.rioxarray
+- python313Packages.rioxarray.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.tiledb
+- python313Packages.tiledb.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.vtk
+- python313Packages.wktutils
+- python313Packages.wktutils.dist
+- pytrainer
+- pytrainer.dist
+- qcsxcad
+- qcsxcad.dev
+- qgis
+- qgis-ltr
+- qmapshack
+- rime-data
+- rime-ls
+- rr
+- rtabmap
+- saga
+- sequoia-sq
+- sh4d0wup
+- sonic-lineup
+- sonic-visualiser
+- sumo
+- supercell-wx
+- surelog
+- survex
+- therion
+- tiledb
+- tunnelx
+- turbo
+- turbo-unwrapped
+- uhdm
+- umap
+- umap.dist
+- valhalla
+- veilid
+- veilid.dev
+- veilid.lib
+- vpv
+- vtk (vtk_9_5)
+- vtk-dicom
+- vtk-full
+- vtkWithQt6
+- yosys-synlig
