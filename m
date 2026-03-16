@@ -1,23 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zeroclaw: add nixos module
-Date: Mon, 16 Mar 2026 15:17:30 +0000
-Message-ID: <500045.rc2941040883@nixpkgs.nixlore.dev>
-In-Reply-To: <500045.rc2936671171@nixpkgs.nixlore.dev>
-References: <500045@nixpkgs.nixlore.dev> <500045.rc2936671171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages: Migrate to rocm-systems/rocm-libraries monorepos
+Date: Mon, 16 Mar 2026 15:19:15 +0000
+Message-ID: <500021.c4068443344@nixpkgs.nixlore.dev>
+In-Reply-To: <500021@nixpkgs.nixlore.dev>
+References: <500021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2941040883
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500021#issuecomment-4068443344
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
-> @@ -23,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-6EVUk+wp3Rjhk/q2htXq41TMD+rGFO0nJbVWNbLWj5U=";
->    };
->  
-> +  patches = [ ./serde-default-autonomyconfig.patch ];
-> +
+Thanks for working on this. Definitely we should swap to fetching from the monorepos.
 
-I think it's better (and usually faster) if you open another PR to do it. If you do it in here, it might take much longer before it gets merged because of the module review.
+Not a fan of the extra custom mkDerivation wrapper. A custom impl for just our consumers that has a fairly simple usecase of filling in src info adds extra cognitive overhead learning a ROCm specific abstraction for anyone who wants to make a change here. Whenever you see a custom mkXXXDerivation it's unclear if it makes some trivial tweaks, has a wholly custom set of phases, etc, and then you read it and puzzle through the meta updates and src and see that it doesn't.
+
+The updater here is introducing new fiddly unsafeGetAttrPos work instead of the existing `update-source-version` helper. I see this is necessary to work around how you now have version in one place, so you have to handle updating *only* the hash, so the reusable in tree logic doesn't fit, but it's not a great tradeoff.
+
+**Why not just update the inline `fetchFromGitHub` in each package?**  
+What's the upside here? In what way does this abstraction make someone's life better working on the package set in the future?
+
+Alternatively, trying to imagine something in the direction of this PR that feels cleaner and skips much of the custom work, although I'm still unsure:
+
+1. A script that generates at top level in `rocm-modules` `src.json` or `src.nix`.
+  a. The update script could optionally fetch each monorepo fully once and generate the right hashes by using that tmp local clone as the remote for the subsequent sparse checkouts for speed.
+  b. Doesn't need unsafeGetAttrPos etc source updating reinvention because it's not updating hashes in place
+  c. Fairly similar to approaches we do have in-tree like `python-modules/torch/source/src.nix` and generated source trees in scopes.
+2. `rocmSources` is available in the scope, built from the `src.json`/`src.nix`
+3. Packages can `inherit (rocmSources.hipblaslt) src version sourceRoot;` instead of an inline definition. Packages stay standard mkDerivation.
+
+What do you think? This keeps the package structure closer to standard while still achieving some DRY.  
+@NixOS/rocm anyone else have thoughts here?
