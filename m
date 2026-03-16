@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_OwOCR_1.7.5-unstable-2024-06-26_=E2=86=92_1?= =?utf-8?q?.22.7?=
-Date: Mon, 16 Mar 2026 01:20:03 +0000
-Message-ID: <480058.closed.1773624003@nixpkgs.nixlore.dev>
-In-Reply-To: <480058@nixpkgs.nixlore.dev>
-References: <480058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voxtype: init at 0.4.14
+Date: Mon, 16 Mar 2026 14:46:18 +0000
+Message-ID: <480335.c4068210549@nixpkgs.nixlore.dev>
+In-Reply-To: <480335@nixpkgs.nixlore.dev>
+References: <480335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480058
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480335#issuecomment-4068210549
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+replaced by: https://github.com/NixOS/nixpkgs/pull/491124
