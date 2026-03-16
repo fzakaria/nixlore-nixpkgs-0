@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr2: 1.2.37 -> 1.2.38
-Date: Sun, 15 Mar 2026 13:25:40 +0000
-Message-ID: <482635.c4062986371@nixpkgs.nixlore.dev>
-In-Reply-To: <482635@nixpkgs.nixlore.dev>
-References: <482635@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate: flaky build failure "can't find crate for"
+Date: Mon, 16 Mar 2026 17:12:18 +0000
+Message-ID: <482646.c4069259012@nixpkgs.nixlore.dev>
+In-Reply-To: <482646@nixpkgs.nixlore.dev>
+References: <482646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482635#issuecomment-4062986371
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482646#issuecomment-4069259012
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can not test until at next weekend, so if someone else is approving the bump, don't wait for me
+Also running into this with `blitz` failing to find `anyrender_vello` with crate2nix and can't seem to find out how to rebuild it, or if it even can build successfully and reproducibly.
