@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pj: 1.13.0 -> 1.14.0
-Date: Mon, 16 Mar 2026 09:45:45 +0000
-Message-ID: <500347.patch.47df79e056c7@nixpkgs.nixlore.dev>
-In-Reply-To: <500347@nixpkgs.nixlore.dev>
-References: <500347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyaudiosync: add patch to stop using old ffmpeg functions
+Date: Mon, 16 Mar 2026 09:46:12 +0000
+Message-ID: <500219.c4066391001@nixpkgs.nixlore.dev>
+In-Reply-To: <500219@nixpkgs.nixlore.dev>
+References: <500219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500347/commits/47df79e056c77436adabc5f0865dc96d2e0f4312
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500219#issuecomment-4066391001
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pj/pj/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pj/pj/package.nix b/pkgs/by-name/pj/pj/package.nix
-index 5b48a60c27bc..42f65a474e6e 100644
---- a/pkgs/by-name/pj/pj/package.nix
-+++ b/pkgs/by-name/pj/pj/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pj";
--  version = "1.13.0";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "josephschmitt";
-     repo = "pj";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T09puEftbgvtXKcywJcXHfI+UTKGjyFaPMr7LEHDIUQ=";
-+    hash = "sha256-i6BYNKizpEE3OffkOuAShFow21sMMHPyCK5RMguXCCQ=";
-   };
- 
-   vendorHash = "sha256-rya2afSV9Y1hmUZU0wyR9NETBl3TXD/OTHv0zvVl8v8=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500219`
+Commit: [`843c0dc5c0ab7d74785a245cf3758191b72f464b`](https://github.com/NixOS/nixpkgs/commit/843c0dc5c0ab7d74785a245cf3758191b72f464b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/843c0dc5c0ab7d74785a245cf3758191b72f464b..pull/500219/head))
+Merge: [`1f95ff67f324ff52b5596785ab3bf883ec8b7e92`](https://github.com/NixOS/nixpkgs/commit/1f95ff67f324ff52b5596785ab3bf883ec8b7e92)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/23137141214
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- easyaudiosync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- easyaudiosync
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- easyaudiosync
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- easyaudiosync
