@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] qobuz-player: 0.7.2 -> 0.7.4
-Date: Mon, 16 Mar 2026 21:58:42 +0000
-Message-ID: <500528.patch.01633803b003@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] obs-studio: 32.0.4 -> 32.1.0
+Date: Mon, 16 Mar 2026 21:58:43 +0000
+Message-ID: <500528.patch.1fd029c84298@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/01633803b00367d8901d480b703ec2162fc336ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/1fd029c842980dd49269d0dda110584c2fb30190
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qo/qobuz-player/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/obs-studio/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/qo/qobuz-player/package.nix b/pkgs/by-name/qo/qobuz-player/package.nix
-index 433d03d51450..fe07042357ec 100644
---- a/pkgs/by-name/qo/qobuz-player/package.nix
-+++ b/pkgs/by-name/qo/qobuz-player/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qobuz-player";
--  version = "0.7.2";
-+  version = "0.7.4";
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index 363137c4bdad..f7b5e575c0e2 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -6,7 +6,6 @@
+   ninja,
+   nv-codec-headers-12,
+   fetchFromGitHub,
+-  fetchpatch2,
+   fetchurl,
+   addDriverRunpath,
+   autoAddDriverRunpath,
+@@ -99,13 +98,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-studio";
+-  version = "32.0.4";
++  version = "32.1.0";
  
    src = fetchFromGitHub {
-     owner = "SofusA";
-     repo = "qobuz-player";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PQhuMGUKKquxZn/Tru8rYapzcoWiZR2Q7q6R+XT2z1s=";
-+    hash = "sha256-1y4VvrxcUOCqOOcMgBuf7VsZ4CZTpF/3TQiVyZPZpcE=";
+     owner = "obsproject";
+     repo = "obs-studio";
+     rev = finalAttrs.version;
+-    hash = "sha256-OiLlYnHaW+ehHtz4N20ctkfL4WmCzI45+VUG5hHOga4=";
++    hash = "sha256-edmDqavmDT8+bl0nXmDqYPpkuitg9T8u2fI/j6mWoFc=";
+     fetchSubmodules = true;
    };
  
--  cargoHash = "sha256-H2dZJgNTMqLvQ4PMF0JRngTBK4hFF8a/Z/8jAhL7NDM=";
-+  cargoHash = "sha256-uOQflE3dYNOrpcg1W23MN7t8CW+3h4Z3Vp00LxBP0pk=";
+@@ -113,11 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./fix-nix-plugin-path.patch
+-    # Fix build with Qt 6.10 https://github.com/obsproject/obs-studio/pull/12328
+-    (fetchpatch2 {
+-      url = "https://github.com/obsproject/obs-studio/commit/26dfacbd4f5217258a2f1c5472a544c65a182d10.patch?full_index=1";
+-      hash = "sha256-gEWDzZ+GPCR+rmytXcbiBcvzLg8VwZCveMKkvho3COI=";
+-    })
+   ];
  
    nativeBuildInputs = [
-     pkg-config
