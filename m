@@ -1,17 +1,27 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Amronos" <Amronos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-03-03 -> musescore-evolution: 3.7.0-unstable-2026-03-11
-Date: Mon, 16 Mar 2026 07:52:48 +0000
-Message-ID: <500250.r3952000821@nixpkgs.nixlore.dev>
-In-Reply-To: <500250@nixpkgs.nixlore.dev>
-References: <500250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] depthai-core: init at 3.5.0
+Date: Mon, 16 Mar 2026 07:53:05 +0000
+Message-ID: <500215.rc2938702422@nixpkgs.nixlore.dev>
+In-Reply-To: <500215.rc2938246562@nixpkgs.nixlore.dev>
+References: <500215@nixpkgs.nixlore.dev> <500215.rc2938246562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500250#pullrequestreview-3952000821
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500215#discussion_r2938702422
+X-GitHub-Login: Amronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/de/depthai-core/0001-all-patches.patch b/pkgs/by-name/de/depthai-core/0001-all-patches.patch
+> @@ -0,0 +1,525 @@
+> [...]
+> +@@ -257,7 +257,7 @@ bool DeviceGate::HTTPImpl::createSession(
+> +             }
+> + 
+> +             // TODO(themarpe) - Inefficient
+> +-            httplib::MultipartFormDataItems items = {
+> ++            httplib::UploadFormDataItems items = {
+> +                 {"file", std::string(package.begin(), package.end()), "depthai-device-kb-fwp.tar.xz", "application/octet-stream"},
+> +             };
 
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+From my understanding, this is due to https://github.com/NixOS/nixpkgs/issues/475479.
