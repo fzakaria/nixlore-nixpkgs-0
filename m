@@ -1,30 +1,46 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] python313Packages.swh-journal: (re) adopt
-Date: Mon, 16 Mar 2026 07:08:25 +0000
-Message-ID: <500321.patch.56aca89e1c41@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] python313Packages.swh-model: switch to `finalAttrs` pattern
+Date: Mon, 16 Mar 2026 07:08:26 +0000
+Message-ID: <500321.patch.032321777cb9@nixpkgs.nixlore.dev>
 In-Reply-To: <500321@nixpkgs.nixlore.dev>
 References: <500321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321/commits/56aca89e1c416cb25ae060c21d88f5d0255b4bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321/commits/032321777cb91b9df4cbfa853ebedd4b0bfe9fd5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/swh-journal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/swh-model/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-journal/default.nix b/pkgs/development/python-modules/swh-journal/default.nix
-index c3088404113e..8db3234f03d7 100644
---- a/pkgs/development/python-modules/swh-journal/default.nix
-+++ b/pkgs/development/python-modules/swh-journal/default.nix
-@@ -60,6 +60,6 @@ buildPythonPackage (finalAttrs: {
-     description = "Persistent logger of changes to the archive, with publish-subscribe support";
-     homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-journal";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ drupol ];
+diff --git a/pkgs/development/python-modules/swh-model/default.nix b/pkgs/development/python-modules/swh-model/default.nix
+index cde19300c236..47fa3396efa5 100644
+--- a/pkgs/development/python-modules/swh-model/default.nix
++++ b/pkgs/development/python-modules/swh-model/default.nix
+@@ -24,7 +24,7 @@
+ 
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "swh-model";
+   version = "8.4.1";
+   pyproject = true;
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     group = "swh";
+     owner = "devel";
+     repo = "swh-model";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-v/vbY0mxvsbuLUAmDACW9brfVF5djMYyvv9Mf1VL6do=";
    };
- })
+ 
+@@ -81,4 +81,4 @@ buildPythonPackage rec {
+     license = lib.licenses.gpl3Only;
+     maintainers = [ ];
+   };
+-}
++})
