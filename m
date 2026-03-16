@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "donnismoore" <donnismoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bookstack: 25.12.8 -> 26.03.3
-Date: Mon, 16 Mar 2026 23:37:57 +0000
-Message-ID: <500552.patch.0b7034c1429e@nixpkgs.nixlore.dev>
-In-Reply-To: <500552@nixpkgs.nixlore.dev>
-References: <500552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fantasque-sans-mono: use installFonts hook
+Date: Mon, 16 Mar 2026 23:40:01 +0000
+Message-ID: <500553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500552/commits/0b7034c1429eb09a790c19bb7a60bd7219c4c850
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500553
+X-GitHub-Login: donnismoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bookstack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+As per Issue [#495640](https://github.com/NixOS/nixpkgs/issues/495640), updated fantasque-sans-mono to use the new installFonts hook. Pleasant side effect of this is that now .otf, .ttf, .woff, and .woff2 fonts are installed instead of just .otf fonts. Besides this the documentation now includes CHANGELOG.md and LICENSE.txt in addition to README.md which was previously included.
 
-diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
-index 5ba4ed54b7b4..33beabb316d1 100644
---- a/pkgs/by-name/bo/bookstack/package.nix
-+++ b/pkgs/by-name/bo/bookstack/package.nix
-@@ -8,16 +8,16 @@
- 
- php83.buildComposerProject2 (finalAttrs: {
-   pname = "bookstack";
--  version = "25.12.8";
-+  version = "26.03.3";
- 
-   src = fetchFromGitHub {
-     owner = "bookstackapp";
-     repo = "bookstack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1dyY66pU73IYa1sOvOn6HTvs1Cww06jvHJl5s/QB6r4=";
-+    hash = "sha256-HzFniRSt9lt5307K37sj1AbxCIPFVFvvYX1xo4qSSu0=";
-   };
- 
--  vendorHash = "sha256-sb5Tn/yPEQAVWwbC5AwXTU34Mc8aK5PDV5Wp+XH3ruk=";
-+  vendorHash = "sha256-ZNVJ38KqH1FEhrSlk8+0f3rjFT7FzMtTibmjxjNJFLY=";
- 
-   passthru = {
-     phpPackage = php83;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500553
+base-commit: 68846ccb9d77c4750e9a1328c47f47ae52b6a9fc
