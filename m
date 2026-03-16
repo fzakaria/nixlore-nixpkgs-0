@@ -1,29 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.6.6 -> 3.6.7
-Date: Mon, 16 Mar 2026 13:42:43 +0000
-Message-ID: <500401.c4067761481@nixpkgs.nixlore.dev>
-In-Reply-To: <500401@nixpkgs.nixlore.dev>
-References: <500401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: 4.4.12 -> 4.4.17
+Date: Mon, 16 Mar 2026 13:43:09 +0000
+Message-ID: <500373.c4067764165@nixpkgs.nixlore.dev>
+In-Reply-To: <500373@nixpkgs.nixlore.dev>
+References: <500373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500401#issuecomment-4067761481
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500373#issuecomment-4067764165
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JacoMalan1 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 500373`
+Commit: [`7ca848e6ed555382c037b6aebc67d4554a7f1cf0`](https://github.com/NixOS/nixpkgs/commit/7ca848e6ed555382c037b6aebc67d4554a7f1cf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ca848e6ed555382c037b6aebc67d4554a7f1cf0..pull/500373/head))
+Merge: [`e25c04f7abc756e39c48b5d7d3d5bc10b4ccb573`](https://github.com/NixOS/nixpkgs/commit/e25c04f7abc756e39c48b5d7d3d5bc10b4ccb573)
+
+Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/23146463529
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
