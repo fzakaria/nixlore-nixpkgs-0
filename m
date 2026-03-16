@@ -1,152 +1,52 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.47 -> 0.12.49
-Date: Mon, 16 Mar 2026 18:45:10 +0000
-Message-ID: <500334.c4069832868@nixpkgs.nixlore.dev>
-In-Reply-To: <500334@nixpkgs.nixlore.dev>
-References: <500334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mistral-vibe: 2.4.2 -> 2.5.0
+Date: Mon, 16 Mar 2026 18:45:26 +0000
+Message-ID: <500483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500334#issuecomment-4069832868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500483
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 500334`
-Commit: `b70f20a9a10b5c4950471ebfb6a54d4c3bf365dd`
+Diff: https://github.com/mistralai/mistral-vibe/compare/v2.4.2...v2.5.0
+Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.5.0/CHANGELOG.md
 
----
-### `x86_64-linux`
+cc @shikanime @mana-byte
 
-  :white_check_mark: 28 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- lasuite-docs
-- lasuite-docs.dist
-- open-webui
-- open-webui.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration.dist
-- python314Packages.jupyter-server-ydoc
-- python314Packages.jupyter-server-ydoc.dist
-- python314Packages.jupyter-ydoc
-- python314Packages.jupyter-ydoc.dist
-- python314Packages.pycrdt
-- python314Packages.pycrdt-store
-- python314Packages.pycrdt-store.dist
-- python314Packages.pycrdt-websocket
-- python314Packages.pycrdt-websocket.dist
-- python314Packages.pycrdt.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- lasuite-docs
-- lasuite-docs.dist
-- open-webui
-- open-webui.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration.dist
-- python314Packages.jupyter-server-ydoc
-- python314Packages.jupyter-server-ydoc.dist
-- python314Packages.jupyter-ydoc
-- python314Packages.jupyter-ydoc.dist
-- python314Packages.pycrdt
-- python314Packages.pycrdt-store
-- python314Packages.pycrdt-store.dist
-- python314Packages.pycrdt-websocket
-- python314Packages.pycrdt-websocket.dist
-- python314Packages.pycrdt.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 26 packages built:
-
-- lasuite-docs
-- lasuite-docs.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration.dist
-- python314Packages.jupyter-server-ydoc
-- python314Packages.jupyter-server-ydoc.dist
-- python314Packages.jupyter-ydoc
-- python314Packages.jupyter-ydoc.dist
-- python314Packages.pycrdt
-- python314Packages.pycrdt-store
-- python314Packages.pycrdt-store.dist
-- python314Packages.pycrdt-websocket
-- python314Packages.pycrdt-websocket.dist
-- python314Packages.pycrdt.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 26 packages built:
-
-- lasuite-docs
-- lasuite-docs.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration.dist
-- python314Packages.jupyter-server-ydoc
-- python314Packages.jupyter-server-ydoc.dist
-- python314Packages.jupyter-ydoc
-- python314Packages.jupyter-ydoc.dist
-- python314Packages.pycrdt
-- python314Packages.pycrdt-store
-- python314Packages.pycrdt-store.dist
-- python314Packages.pycrdt-websocket
-- python314Packages.pycrdt-websocket.dist
-- python314Packages.pycrdt.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/500483
+base-commit: e91b3f8cf6806d24af3328228a5a13d81585f582
