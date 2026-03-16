@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] glfw3-minecraft: expand Wayland window position patch
-Date: Mon, 16 Mar 2026 09:56:15 +0000
-Message-ID: <499671.merged.1773654975@nixpkgs.nixlore.dev>
-In-Reply-To: <499671@nixpkgs.nixlore.dev>
-References: <499671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylance: 2.0.1 -> 3.0.0
+Date: Mon, 16 Mar 2026 09:59:48 +0000
+Message-ID: <499810.merged.1773655188@nixpkgs.nixlore.dev>
+In-Reply-To: <499810@nixpkgs.nixlore.dev>
+References: <499810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499671
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499810
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 94e1dd41ee2e844b1a2c7bd9f6fd0b5e845392db.
+Merged into master as 0b8c746e3e619443bfeadfcfda7af094f251dc08.
