@@ -1,19 +1,27 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] quickemu: 4.9.7 -> 4.9.9
-Date: Mon, 16 Mar 2026 11:04:21 +0000
-Message-ID: <495308.r3953075308@nixpkgs.nixlore.dev>
-In-Reply-To: <495308@nixpkgs.nixlore.dev>
-References: <495308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rsshub: init module
+Date: Mon, 16 Mar 2026 11:58:57 +0000
+Message-ID: <495256.rc2939911665@nixpkgs.nixlore.dev>
+In-Reply-To: <495256.rc2938140620@nixpkgs.nixlore.dev>
+References: <495256@nixpkgs.nixlore.dev> <495256.rc2938140620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495308#pullrequestreview-3953075308
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r2939911665
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/rsshub.nix b/nixos/modules/services/web-apps/rsshub.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +      // cfg.environment;
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        DynamicUser = true;
+> +        DynamicGroup = true;
 
-All good, correct patch removal.
-
-Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
+You can find them in `man 5 systemd.exec`. `serviceConfig` is translated into service file directly.
