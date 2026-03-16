@@ -1,25 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: Adjust stdenv.*Platform.rust.rustcTargetSpec for ELFv2 glibc ppc64
-Date: Mon, 16 Mar 2026 15:23:16 +0000
-Message-ID: <493084.rc2941081016@nixpkgs.nixlore.dev>
-In-Reply-To: <493084.rc2911262657@nixpkgs.nixlore.dev>
-References: <493084@nixpkgs.nixlore.dev> <493084.rc2911262657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] recyclarr: 7.4.1 -> 8.5.1
+Date: Mon, 16 Mar 2026 16:22:44 +0000
+Message-ID: <493140.rc2941487916@nixpkgs.nixlore.dev>
+In-Reply-To: <493140.rc2936637682@nixpkgs.nixlore.dev>
+References: <493140@nixpkgs.nixlore.dev> <493140.rc2936637682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493084#discussion_r2941081016
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493140#discussion_r2941487916
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/rustc-target-specs/powerpc64-unknown-linux-gnuabielfv2/powerpc64-unknown-linux-gnu.json b/lib/systems/rustc-target-specs/powerpc64-unknown-linux-gnuabielfv2/powerpc64-unknown-linux-gnu.json
-> @@ -0,0 +1,48 @@
-> +{
-> +  "abi": "elfv2",
-> +  "arch": "powerpc64",
-> +  "cpu": "ppc64",
-> +  "crt-objects-fallback": "false",
-> +  "crt-static-respected": true,
-> +  "data-layout": "E-m:e-Fi64-i64:64-i128:128-n32:64-S128-v256:256:256-v512:512:512",
+> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
+> @@ -9,39 +9,42 @@
+> [...]
+> 
+> -    substituteInPlace src/Recyclarr.Cli/Console/Setup/ProgramInformationDisplayTask.cs \
+> -      --replace-fail 'GitVersionInformation.InformationalVersion' '"${finalAttrs.version}-nixpkgs"'
+> -
+> -    substituteInPlace Recyclarr.sln \
+> -      --replace-fail ".config\dotnet-tools.json = .config\dotnet-tools.json" ""
+> +    substituteInPlace Recyclarr.slnx \
+> +      --replace-fail "<File Path=\".config/dotnet-tools.json\" />" ""
 
-Our `llvm` default points to `llvm_21`, and our `rustc` build uses `llvm`. Guess this'll have to stay like this until we bump `llvm` to `llvm_22`.
+Without this line (and the following line `rm .config/dotnet-tools.json`), building the package produces an error:
+```
+> Executing dotnetConfigureHook
+       > =Version 1.2.6 of package csharpier is not found in NuGet feeds /nix/var/nix/builds/nix-71501-2891326944/nuget.4cfpOS/source.
+```
