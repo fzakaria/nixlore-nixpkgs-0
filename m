@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Allow direct access to pmem formatted as a filesystem
-Date: Mon, 16 Mar 2026 01:02:34 +0000
-Message-ID: <500028.closed.1773622954@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 01:02:36 +0000
+Message-ID: <500028.reopened.1773622956@nixpkgs.nixlore.dev>
 In-Reply-To: <500028@nixpkgs.nixlore.dev>
 References: <500028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
