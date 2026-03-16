@@ -1,37 +1,50 @@
-From: "PhilVoel" <philipp123.voeller@gmail.com>
+From: "pascalj" <pascalj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.tmux-session-manager: 1.1.1 -> 1.1.2
-Date: Mon, 16 Mar 2026 22:32:51 +0000
-Message-ID: <500535.patch.93a55d104ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <500535@nixpkgs.nixlore.dev>
-References: <500535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] distcc: 2021-03-11 -> 3.4
+Date: Mon, 16 Mar 2026 22:32:57 +0000
+Message-ID: <500536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500535/commits/93a55d104ea4da506ebc26a1286fcc4bd9ccc12a
-X-GitHub-Login: PhilVoel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500536
+X-GitHub-Login: pascalj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update distcc to version 3.4 proper. Also add an update script, since upstream is still active and a release might happen.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 565694bf71c1..c72903c8ee71 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -979,12 +979,12 @@ in
- 
-   tmux-session-manager = mkTmuxPlugin rec {
-     pluginName = "tmux-session-manager";
--    version = "1.1.1";
-+    version = "1.1.2";
-     src = fetchFromGitHub {
-       owner = "PhilVoel";
-       repo = "tmux-session-manager";
-       tag = "v${version}";
--      hash = "sha256-WzzqfMRAF8vxrnYnudD6CZVn52bZyCSRaByQRRRK9X8=";
-+      hash = "sha256-3uXl9N0LkS1txjaG8I+i1ACAW55tSNFzv358i3aRd/U=";
-     };
-     rtpFilePath = "session_manager.tmux";
-     meta = {
+The old revision happened just months before the actual release in 2021.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500536
+base-commit: d4e936b9c5362cc16c6e573ab680057c9ce55559
