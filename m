@@ -1,49 +1,35 @@
-From: "YutaUra" <YutaUra@users.noreply.github.com>
+From: "YutaUra" <yuuta3594@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zyouz: init at 0.2.0
-Date: Mon, 16 Mar 2026 01:15:12 +0000
-Message-ID: <500262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yutaura
+Date: Mon, 16 Mar 2026 01:15:13 +0000
+Message-ID: <500262.patch.b07bbe988c2f@nixpkgs.nixlore.dev>
+In-Reply-To: <500262@nixpkgs.nixlore.dev>
+References: <500262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500262/commits/b07bbe988c2f6dce7219b1738665422bf663e58c
 X-GitHub-Login: YutaUra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/YutaUra/zyouz
-
-A terminal multiplexer driven by a static config file. Similar to tmux/zellij but configured entirely through a declarative ZON config — no runtime commands needed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500262
-base-commit: efc9b9b562305aba77adcf1419aa23d41da31edd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bb37e0498980..3351ba2936b3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29895,6 +29895,12 @@
+     githubId = 22890520;
+     matrix = "@yusufraji49:matrix.org";
+   };
++  yutaura = {
++    email = "yuuta3594@gmail.com";
++    github = "YutaUra";
++    githubId = 45471709;
++    name = "Yuta Ura";
++  };
+   yvan-sraka = {
+     email = "yvan@sraka.xyz";
+     github = "yvan-sraka";
