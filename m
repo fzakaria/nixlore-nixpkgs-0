@@ -1,49 +1,18 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ob-xf: init at 1.0.3
-Date: Mon, 16 Mar 2026 13:01:56 +0000
-Message-ID: <500286.c4067506139@nixpkgs.nixlore.dev>
-In-Reply-To: <500286@nixpkgs.nixlore.dev>
-References: <500286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-14
+Date: Mon, 16 Mar 2026 13:03:15 +0000
+Message-ID: <500397.r3953725449@nixpkgs.nixlore.dev>
+In-Reply-To: <500397@nixpkgs.nixlore.dev>
+References: <500397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500286#issuecomment-4067506139
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500397#pullrequestreview-3953725449
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some fontconfig "errors", fix:
-
-```diff
-diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
-index c86b0ec7d4be..feabcd90da00 100644
---- a/pkgs/by-name/ob/ob-xf/package.nix
-+++ b/pkgs/by-name/ob/ob-xf/package.nix
-@@ -5,6 +5,7 @@
-   gitUpdater,
-   cmake,
-   pkg-config,
-+  writableTmpDirAsHomeHook,
-   alsa-lib,
-   freetype,
-   fontconfig,
-@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    writableTmpDirAsHomeHook
-   ];
- 
-   buildInputs = [
-@@ -64,6 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # JUCE dlopen's x11 at runtime, crashes without it
-   env.NIX_LDFLAGS = "-lX11";
- 
-+  # Fontconfig error: Cannot load default config file: No such file: (null)
-+  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
-+
-   installPhase = ''
-     runHook preInstall
- 
-
-```
+The PR's base branch is set to `release-25.11`, and this PR causes 722 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
+If it does not cause a mass rebuild, this message can be ignored.
