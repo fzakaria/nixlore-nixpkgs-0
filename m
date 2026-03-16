@@ -1,46 +1,46 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] python313Packages.swh-{*}: switch to `finalAttrs` pattern, (re) adopt
-Date: Mon, 16 Mar 2026 07:08:17 +0000
-Message-ID: <500321@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] python313Packages.swh-auth: switch to `finalAttrs` pattern
+Date: Mon, 16 Mar 2026 07:08:18 +0000
+Message-ID: <500321.patch.a21929e5e15a@nixpkgs.nixlore.dev>
+In-Reply-To: <500321@nixpkgs.nixlore.dev>
+References: <500321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321/commits/a21929e5e15a30d119c0cbb86bd1c1089e1d3b49
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500321
-base-commit: 0ea45c063dde58c29015ec36dfc201cf827d694f
+ pkgs/development/python-modules/swh-auth/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/swh-auth/default.nix b/pkgs/development/python-modules/swh-auth/default.nix
+index 3b4deea11320..7753b6e16535 100644
+--- a/pkgs/development/python-modules/swh-auth/default.nix
++++ b/pkgs/development/python-modules/swh-auth/default.nix
+@@ -19,7 +19,7 @@
+   starlette,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "swh-auth";
+   version = "0.10.0";
+   pyproject = true;
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     group = "swh";
+     owner = "devel";
+     repo = "swh-auth";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-8ctd5D7zT66oVNZlvRIs8pN7Fe2BhTgC+S9p1HBDO9E=";
+   };
+ 
+@@ -67,4 +67,4 @@ buildPythonPackage rec {
+     license = lib.licenses.gpl3Only;
+     maintainers = [ ];
+   };
+-}
++})
