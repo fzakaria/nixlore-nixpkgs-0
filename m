@@ -1,25 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] playwright: 1.57.0 -> 1.58.2
-Date: Mon, 16 Mar 2026 00:28:48 +0000
-Message-ID: <498142.rc2937628770@nixpkgs.nixlore.dev>
-In-Reply-To: <498142.rc2937348398@nixpkgs.nixlore.dev>
-References: <498142@nixpkgs.nixlore.dev> <498142.rc2937348398@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tamarin-prover:_1.10.0_=E2=86=92_1.12.0?=
+Date: Mon, 16 Mar 2026 08:20:19 +0000
+Message-ID: <498137.c4065888559@nixpkgs.nixlore.dev>
+In-Reply-To: <498137@nixpkgs.nixlore.dev>
+References: <498137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498142#discussion_r2937628770
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498137#issuecomment-4065888559
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -36,42 +47,39 @@ buildPythonPackage rec {
->      # - The setup script, which would try to download the driver package from
->      #   a CDN and patch wheels so that they include it. We don't want this
->      #   we have our own driver build.
-> -    ./driver-location.patch
-> +    (replaceVars ./driver-location.patch {
-> +      driver = "${driver}/cli.js";
-> +      inherit nodejs;
-
-Indeed. Fixed/
+Thanks for confirming that the frontend is now installed correctly. We can thus merge, I guess.
