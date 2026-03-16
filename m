@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.46.0 -> 0.46.1
-Date: Mon, 16 Mar 2026 17:19:46 +0000
-Message-ID: <500448.c4069306666@nixpkgs.nixlore.dev>
-In-Reply-To: <500448@nixpkgs.nixlore.dev>
-References: <500448@nixpkgs.nixlore.dev>
+Subject: Re: SFTPGo has a Path Traversal and Permission Bypass via Path Normalization Discrepancy
+Date: Mon, 16 Mar 2026 17:19:48 +0000
+Message-ID: <500145.closed.1773681588@nixpkgs.nixlore.dev>
+In-Reply-To: <500145@nixpkgs.nixlore.dev>
+References: <500145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500448#issuecomment-4069306666
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500145
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leiserfg wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: leiserfg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: leiserfg is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Closed.
