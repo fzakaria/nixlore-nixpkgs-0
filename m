@@ -1,43 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] oxigraph: 0.5.5 -> 0.5.6
-Date: Mon, 16 Mar 2026 21:57:52 +0000
-Message-ID: <500528.patch.d40a5dc393db@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] tailsnitch: 1.4.0 -> 1.5
+Date: Mon, 16 Mar 2026 21:57:53 +0000
+Message-ID: <500528.patch.8bc516646c09@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/d40a5dc393dbc01df1b1752a5efe14d2946689dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/8bc516646c09006ff8eb6e57877a483e6441e602
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ox/oxigraph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tailsnitch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ox/oxigraph/package.nix b/pkgs/by-name/ox/oxigraph/package.nix
-index 16bbe72c9a3e..45a8ea83c610 100644
---- a/pkgs/by-name/ox/oxigraph/package.nix
-+++ b/pkgs/by-name/ox/oxigraph/package.nix
-@@ -14,17 +14,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxigraph";
--  version = "0.5.5";
-+  version = "0.5.6";
+diff --git a/pkgs/by-name/ta/tailsnitch/package.nix b/pkgs/by-name/ta/tailsnitch/package.nix
+index 265f381d9f9a..d2bcb93cd7e2 100644
+--- a/pkgs/by-name/ta/tailsnitch/package.nix
++++ b/pkgs/by-name/ta/tailsnitch/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "tailsnitch";
+-  version = "1.4.0";
++  version = "1.5";
  
    src = fetchFromGitHub {
-     owner = "oxigraph";
-     repo = "oxigraph";
+     owner = "Adversis";
+     repo = "tailsnitch";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Sg4C9NW2grrlLFY2mDGOdsucX7cdT2028erJL8xaqLE=";
-+    hash = "sha256-EF4Lor7Z+ADsmTAswUtd8M+IIrMZIvQbrhj/vsX0afs=";
-     fetchSubmodules = true;
+-    hash = "sha256-LvAOIDM1YIB4LmOm6zXrzr5SOH7tyF4t79XCLDg6p2Q=";
++    hash = "sha256-5gS9IQfu525ZtNQ74WWLQoqfXPJ2clm3pCz+/Ujmr4Y=";
    };
  
--  cargoHash = "sha256-fR3s3RSYlpUVqsPOyPwZaCjTSNWoOYwFDBzcYxTE8kY=";
-+  cargoHash = "sha256-JAbGkVIkeku50c8WMLBgAsagIZT35AjYynD8k2gRAv0=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
+   vendorHash = "sha256-khw9K4sKhubhkccoC4f923Aw2Cj9eKpVqLHZICdkTXw=";
