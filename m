@@ -1,17 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] msbuild-structured-log-viewer: miscellaneous updates
-Date: Mon, 16 Mar 2026 22:26:18 +0000
-Message-ID: <500060.r3957026691@nixpkgs.nixlore.dev>
-In-Reply-To: <500060@nixpkgs.nixlore.dev>
-References: <500060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntpd-rs: cleanup, fetch upstream certificates patch
+Date: Mon, 16 Mar 2026 22:26:24 +0000
+Message-ID: <500513.rc2943299119@nixpkgs.nixlore.dev>
+In-Reply-To: <500513.patch.d8a7f344d2d9@nixpkgs.nixlore.dev>
+References: <500513@nixpkgs.nixlore.dev> <500513.patch.d8a7f344d2d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500060#pullrequestreview-3957026691
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500513#discussion_r2943299119
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
+> @@ -25,55 +25,60 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> -      nixos = lib.optionalAttrs stdenv.hostPlatform.isLinux nixosTests.ntpd-rs;
+> -      version = testers.testVersion {
+> -        package = ntpd-rs;
+> -        inherit (finalAttrs) version;
+> -      };
+> -    };
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+Might not be a good idea to use this over the standalone test, as it could cause the slightly expensive rebuilds to fail for benign reasons (i.e., someone overrides the package to an in-development version)
