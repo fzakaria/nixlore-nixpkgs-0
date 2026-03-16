@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iceshelf: 0-unstable-2025-06-29 -> 0-unstable-2026-04-21
-Date: Mon, 16 Mar 2026 03:59:29 +0000
-Message-ID: <500289.patch.24887e45aadf@nixpkgs.nixlore.dev>
-In-Reply-To: <500289@nixpkgs.nixlore.dev>
-References: <500289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wechat: 4.1.0.13 -> 4.1.1.4 on linux
+Date: Mon, 16 Mar 2026 04:05:24 +0000
+Message-ID: <500290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500289/commits/24887e45aadfd9663d4e7154ccec219123ab14b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500290
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/iceshelf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #498802.
 
-diff --git a/pkgs/by-name/ic/iceshelf/package.nix b/pkgs/by-name/ic/iceshelf/package.nix
-index 67de9f0768ae..a13d57321df5 100644
---- a/pkgs/by-name/ic/iceshelf/package.nix
-+++ b/pkgs/by-name/ic/iceshelf/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "iceshelf";
--  version = "0-unstable-2025-06-29";
-+  version = "0-unstable-2026-04-21";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "mrworf";
-     repo = "iceshelf";
--    rev = "5380c49e3f7f3df04b61a494b2d94db2f2c65e25";
--    sha256 = "hiJZX6HG6a9kUr8R7DdkPBcuH3tmVJthWXrPtCaVayU=";
-+    rev = "21bb140efc9b493b8f329315ca114d31b760ee47";
-+    sha256 = "vVTUeW3L0NR+FCZP83wSg2xEUapBAYWD8fLmFwttjL4=";
-   };
- 
-   propagatedBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500290
+base-commit: 9fe1300f4360e13f39d6d1d006e54fd5093e9ad5
