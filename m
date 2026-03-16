@@ -1,39 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.langchain-classic: 1.0.2 -> 1.0.3
-Date: Mon, 16 Mar 2026 23:19:19 +0000
-Message-ID: <500549.patch.416dabb3135f@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python3Packages.langchain-mistralai: 1.1.1 -> 1.1.2
+Date: Mon, 16 Mar 2026 23:19:20 +0000
+Message-ID: <500549.patch.f61d1a65892f@nixpkgs.nixlore.dev>
 In-Reply-To: <500549@nixpkgs.nixlore.dev>
 References: <500549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500549/commits/416dabb3135f5527eb3066a04deff57a054d271e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500549/commits/f61d1a65892fd54eef866852341263baf8b441be
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-classic/default.nix | 4 ++--
+ .../python-modules/langchain-mistralai/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
-index 4484a351fae5..a61b7276651f 100644
---- a/pkgs/development/python-modules/langchain-classic/default.nix
-+++ b/pkgs/development/python-modules/langchain-classic/default.nix
-@@ -42,14 +42,14 @@
+diff --git a/pkgs/development/python-modules/langchain-mistralai/default.nix b/pkgs/development/python-modules/langchain-mistralai/default.nix
+index b3e10c40b27d..0f33d0972672 100644
+--- a/pkgs/development/python-modules/langchain-mistralai/default.nix
++++ b/pkgs/development/python-modules/langchain-mistralai/default.nix
+@@ -24,14 +24,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-classic";
--  version = "1.0.2";
-+  version = "1.0.3";
+ buildPythonPackage rec {
+   pname = "langchain-mistralai";
+-  version = "1.1.1";
++  version = "1.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-classic==${finalAttrs.version}";
--    hash = "sha256-NH2l2Htt5nAzzvwKUgQNwvQBLxZKhOLxnxthvK/Yh4I=";
+     tag = "langchain-mistralai==${version}";
+-    hash = "sha256-cdUl6LusttH6c0tBvaxQR5UGHjwyubKELCDv61VQ6Qo=";
 +    hash = "sha256-vCYdBBN9vU8gWedCxKXnzLzZ5C7pYl3KyECBNAQggto=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/langchain";
+   sourceRoot = "${src.name}/libs/partners/mistralai";
