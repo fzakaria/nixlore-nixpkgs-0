@@ -1,34 +1,15 @@
-From: "0xda157" <da157@voidq.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: remove 0xda157 as maintainer
-Date: Mon, 16 Mar 2026 15:24:05 +0000
-Message-ID: <500429.patch.89e43b3dbf12@nixpkgs.nixlore.dev>
-In-Reply-To: <500429@nixpkgs.nixlore.dev>
-References: <500429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prmers: 4.16.11-alpha -> 4.18.00-alpha
+Date: Mon, 16 Mar 2026 15:26:17 +0000
+Message-ID: <500257.merged.1773674777@nixpkgs.nixlore.dev>
+In-Reply-To: <500257@nixpkgs.nixlore.dev>
+References: <500257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500429/commits/89e43b3dbf129fee6274f038ce386598c2164e39
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 10b001406bbf..d113cbf9a24d 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -46,10 +46,7 @@ appimageTools.wrapType2 rec {
-     changelog = "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-${version}";
-     license = lib.licenses.gpl3Only;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [
--      da157
--      s0ssh
--    ];
-+    maintainers = with lib.maintainers; [ s0ssh ];
-     mainProgram = "tutanota-desktop";
-     platforms = [ "x86_64-linux" ];
-   };
+Merged into master as 85658d693d8b3b58ddcf3d7d8b33a38c3b61214c.
