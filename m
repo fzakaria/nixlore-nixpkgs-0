@@ -1,15 +1,17 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgetx: 2.11.3 -> 2.11.5
-Date: Mon, 16 Mar 2026 10:49:04 +0000
-Message-ID: <500343.c4066774464@nixpkgs.nixlore.dev>
-In-Reply-To: <500343@nixpkgs.nixlore.dev>
-References: <500343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.21.5 -> 0.22.0
+Date: Mon, 16 Mar 2026 10:54:53 +0000
+Message-ID: <500254.r3953019167@nixpkgs.nixlore.dev>
+In-Reply-To: <500254@nixpkgs.nixlore.dev>
+References: <500254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500343#issuecomment-4066774464
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500254#pullrequestreview-3953019167
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also check that targets.nix is up-to-date with upstream? I seem to recall there were some new models in patch releases.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
