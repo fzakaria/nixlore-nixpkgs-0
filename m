@@ -1,19 +1,16 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.3.0 -> 5.4.1
-Date: Mon, 16 Mar 2026 15:03:37 +0000
-Message-ID: <498277.c4068335155@nixpkgs.nixlore.dev>
-In-Reply-To: <498277@nixpkgs.nixlore.dev>
-References: <498277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bleak-retry-connector: 4.5.0 -> 4.6.0, python3Packages.yalexs-ble: 3.2.7 -> 3.3.0
+Date: Mon, 16 Mar 2026 15:24:01 +0000
+Message-ID: <498546.c4068480053@nixpkgs.nixlore.dev>
+In-Reply-To: <498546@nixpkgs.nixlore.dev>
+References: <498546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498277#issuecomment-4068335155
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498546#issuecomment-4068480053
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for updating the PR to `v5.4.1` @Ramblurr.
-
-Also, I totally missed the `_secret` thing. But now I don't see any needed changes in the NixOS module.
-
-@NickCao can you clarify what you meant?
+Let's update yalexs-ble to 3.2.8 first: https://github.com/NixOS/nixpkgs/pull/500428
+This PR will be needed for Home Assistant 2026.4.0: https://github.com/home-assistant/core/pull/165168
