@@ -1,47 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.6 -> 4.0.7
-Date: Mon, 16 Mar 2026 15:33:55 +0000
-Message-ID: <500425.c4068556417@nixpkgs.nixlore.dev>
-In-Reply-To: <500425@nixpkgs.nixlore.dev>
-References: <500425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ical: 13.2.1 -> 13.2.2
+Date: Mon, 16 Mar 2026 15:34:06 +0000
+Message-ID: <500422.c4068557844@nixpkgs.nixlore.dev>
+In-Reply-To: <500422@nixpkgs.nixlore.dev>
+References: <500422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500425#issuecomment-4068556417
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500422#issuecomment-4068557844
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 500425`
-Commit: [`2df6431247ecc7b1fdca4a2de73bed375cbec817`](https://github.com/NixOS/nixpkgs/commit/2df6431247ecc7b1fdca4a2de73bed375cbec817) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2df6431247ecc7b1fdca4a2de73bed375cbec817..pull/500425/head))
-Merge: [`057f6c3d2d04ce36507249dcb9e22bb14d6eb8a5`](https://github.com/NixOS/nixpkgs/commit/057f6c3d2d04ce36507249dcb9e22bb14d6eb8a5)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23151114809
+Command: `nixpkgs-review pr 500422`
+Commit: `38e414aa240fea9922fa42281e8e61893007be5c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 22 packages built:
 
-- nextcloud-client
-- nextcloud-client.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nextcloud-client
-- nextcloud-client.dev
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- python313Packages.aioautomower
+- python313Packages.aioautomower.dist
+- python313Packages.gcal-sync
+- python313Packages.gcal-sync.dist
+- python313Packages.ical
+- python313Packages.ical.dist
+- python313Packages.pyrainbird
+- python313Packages.pyrainbird.dist
+- python314Packages.aioautomower
+- python314Packages.aioautomower.dist
+- python314Packages.gcal-sync
+- python314Packages.gcal-sync.dist
+- python314Packages.ical
+- python314Packages.ical.dist
+- python314Packages.pyrainbird
+- python314Packages.pyrainbird.dist
+- tests.home-assistant-component-tests.google
+- tests.home-assistant-component-tests.husqvarna_automower
+- tests.home-assistant-component-tests.local_calendar
+- tests.home-assistant-component-tests.local_todo
+- tests.home-assistant-component-tests.rainbird
+- tests.home-assistant-component-tests.remote_calendar
