@@ -1,19 +1,28 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.10.4 -> 12.11.0
-Date: Mon, 16 Mar 2026 08:30:19 +0000
-Message-ID: <499855.r3952186461@nixpkgs.nixlore.dev>
-In-Reply-To: <499855@nixpkgs.nixlore.dev>
-References: <499855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakefmt: 0.11.4 -> 0.11.5
+Date: Mon, 16 Mar 2026 08:34:49 +0000
+Message-ID: <499695.c4065979424@nixpkgs.nixlore.dev>
+In-Reply-To: <499695@nixpkgs.nixlore.dev>
+References: <499695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499855#pullrequestreview-3952186461
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499695#issuecomment-4065979424
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Smoke-test looks good as usual.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Command: `nixpkgs-review pr 499695`
+Commit: `c6973e02f9635f610cc23aa309fac857747a6146`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- snakefmt
+- snakefmt.dist
