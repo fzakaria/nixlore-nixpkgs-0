@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "olillin" <olillin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-cli: 0.4.0 -> 0.4.1
-Date: Mon, 16 Mar 2026 12:52:17 +0000
-Message-ID: <500393.patch.814997b6f77d@nixpkgs.nixlore.dev>
-In-Reply-To: <500393@nixpkgs.nixlore.dev>
-References: <500393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh-my-posh: 29.1.0 -> 29.9.0
+Date: Mon, 16 Mar 2026 12:55:54 +0000
+Message-ID: <500394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500393/commits/814997b6f77d2290c70258042bce74b1a6fa2593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500394
+X-GitHub-Login: olillin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+oh-my-posh: 29.1.0 -> 29.9.0
 
-diff --git a/pkgs/by-name/fo/forgejo-cli/package.nix b/pkgs/by-name/fo/forgejo-cli/package.nix
-index c3fb383b9465..1a80b2158a99 100644
---- a/pkgs/by-name/fo/forgejo-cli/package.nix
-+++ b/pkgs/by-name/fo/forgejo-cli/package.nix
-@@ -13,16 +13,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "forgejo-cli";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromCodeberg {
-     owner = "forgejo-contrib";
-     repo = "forgejo-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EJr/7me2wiOBSFw0VFSxyqnQKy3kpOMGJmxD7wxmWPc=";
-+    hash = "sha256-tWb5h0i3Z8qSHqFL7FofwljMdXgV1Z6x8ojut9pm6Yg=";
-   };
- 
--  cargoHash = "sha256-DpQt76o3ZnIJwHR1DQ/mn9f8XiWHKVB4h3NNbvCIMZ8=";
-+  cargoHash = "sha256-7gCzU7U8kIxWnwLksXIUkgfFWWjZ/0QiaHnCD+H8sGQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Release: https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v29.9.0
+
+This PR pins the Go builder to `buildGo126Module` since it is required in the package's `go.mod`. This should be removed when the standard `buildGoModule` updates to 1.26.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500394
+base-commit: e330da915688c3053b01cf61963f31b893d1282e
