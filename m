@@ -1,22 +1,28 @@
-From: "fuzzblob" <fuzzblob@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel 6.18.3: MT7925 WiFi driver missing (regression from 6.18.2)
-Date: Fri, 13 Mar 2026 14:14:01 +0000
-Message-ID: <477924.c4055416702@nixpkgs.nixlore.dev>
-In-Reply-To: <477924@nixpkgs.nixlore.dev>
-References: <477924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Inventree: init pkgs, modules
+Date: Mon, 16 Mar 2026 03:51:21 +0000
+Message-ID: <478011.rc2938004754@nixpkgs.nixlore.dev>
+In-Reply-To: <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
+References: <478011@nixpkgs.nixlore.dev> <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477924#issuecomment-4055416702
-X-GitHub-Login: fuzzblob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2938004754
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to resolve this by adding 
+> diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
+> @@ -0,0 +1,291 @@
+> [...]
+> +  nativeCheckInputs = with python3.pkgs; [
+> +    django-test-migrations
+> +    pytest-django
+> +    pytest-env
+> +    pytestCheckHook
+> +    invoke
+> +    coverage
+> +    pytest-cov
 
+```suggestion
 ```
-enableAllFirmware = true;
-firmware = with pkgs; [ linux-firmware ];
-```
-
-to my config
