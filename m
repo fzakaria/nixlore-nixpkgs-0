@@ -1,60 +1,57 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] aws-*: Update
-Date: Mon, 16 Mar 2026 21:13:05 +0000
-Message-ID: <500516@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] aws-c-auth: 0.9.1 -> 0.10.1
+Date: Mon, 16 Mar 2026 21:13:06 +0000
+Message-ID: <500516.patch.c558e3db102d@nixpkgs.nixlore.dev>
+In-Reply-To: <500516@nixpkgs.nixlore.dev>
+References: <500516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500516/commits/c558e3db102d865829b20d6e094535a0c706abce
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  - aws-c-auth: 0.9.1 -> 0.10.1
-  - aws-c-cal: 0.9.2 -> 0.9.13
-  - aws-c-common: 0.12.4 -> 0.12.6
-  - aws-c-compression: 0.3.1 -> 0.3.2
-  - aws-c-event-stream: 0.5.7 -> 0.6.0
-  - aws-c-http: 0.10.4 -> 0.10.11
-  - aws-c-io: 0.22.0 -> 0.26.1
-  - aws-c-mqtt: 0.13.3 -> 0.15.0
-  - aws-c-s3: 0.8.7 -> 0.11.5
-  - aws-checksums: 0.2.7 -> 0.2.10
-  - aws-crt-cpp: 0.34.3 -> 0.37.4
-  - aws-sdk-cpp: 1.11.647 -> 1.11.769
-  - s2n-tls: 1.6.4 -> 1.7.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/awslabs/aws-c-auth/compare/v0.9.1...v0.10.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500516
-base-commit: 27068439280b3c1f90ddf0bb1714cee9d76f6f4c
+ pkgs/by-name/aw/aws-c-auth/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-c-auth/package.nix b/pkgs/by-name/aw/aws-c-auth/package.nix
+index fd65cad5037f..bc9808c8f9cb 100644
+--- a/pkgs/by-name/aw/aws-c-auth/package.nix
++++ b/pkgs/by-name/aw/aws-c-auth/package.nix
+@@ -16,13 +16,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-c-auth";
+   # nixpkgs-update: no auto update
+-  version = "0.9.1";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-auth";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8oQTTqBuEzhBUWqXHVYrGtaX44SmB2sJQZchiweHekM=";
++    hash = "sha256-Yp+b4Fc1/oit4Qx9/+XvMg2Hwk1quCK0AhXU0AiYacg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_SHARED_LIBS=ON"
+   ];
+ 
++  # Tests require network access.
++  doCheck = false;
++
+   passthru.tests = {
+     inherit nix;
+   };
+@@ -53,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "C99 library implementation of AWS client-side authentication";
+     homepage = "https://github.com/awslabs/aws-c-auth";
++    changelog = "https://github.com/awslabs/aws-c-auth/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ r-burns ];
