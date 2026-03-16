@@ -1,15 +1,27 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-l2tp: 1.20.22 -> 1.52.0
-Date: Mon, 16 Mar 2026 10:52:35 +0000
-Message-ID: <478732.merged.1773658355@nixpkgs.nixlore.dev>
-In-Reply-To: <478732@nixpkgs.nixlore.dev>
-References: <478732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-iodine: 1.2.0-unstable-2025-12-22 -> 1.2.0-unstable-2026-03-14
+Date: Mon, 16 Mar 2026 11:52:56 +0000
+Message-ID: <478574.c4067114628@nixpkgs.nixlore.dev>
+In-Reply-To: <478574@nixpkgs.nixlore.dev>
+References: <478574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478732
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478574#issuecomment-4067114628
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8496ec1589b8f8fe4a32753b68a800656b45954.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478574`
+Commit: `f426528010730d0291356102134bc698553363e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- networkmanager-iodine
