@@ -1,26 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pear-desktop: add configurable launch flags
-Date: Mon, 16 Mar 2026 15:16:04 +0000
-Message-ID: <500157.rc2941032251@nixpkgs.nixlore.dev>
-In-Reply-To: <500157.patch.23fd78a26cf7@nixpkgs.nixlore.dev>
-References: <500157@nixpkgs.nixlore.dev> <500157.patch.23fd78a26cf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] botan3: 3.10.0 -> 3.11.0
+Date: Mon, 16 Mar 2026 15:17:31 +0000
+Message-ID: <500384.c4068430386@nixpkgs.nixlore.dev>
+In-Reply-To: <500384@nixpkgs.nixlore.dev>
+References: <500384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500157#discussion_r2941032251
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500384#issuecomment-4068430386
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/pear-desktop/package.nix b/pkgs/by-name/pe/pear-desktop/package.nix
-> @@ -12,6 +12,9 @@
->    pnpmConfigHook,
->    makeDesktopItem,
->    nix-update-script,
-> +
-> +  # Extra Chromium/Electron flags for driver-specific GPU tuning.
-> +  commandLineArgs ? "",
+Result of `nixpkgs-review pr 500384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  commandLineArgs ? [ ],
-```
+  28 packages built:
+
+- biboumi
+- botan3
+- botan3.bin
+- botan3.dev
+- botan3.doc
+- botan3.man
+- botanEsdm
+- botanEsdm.bin
+- botanEsdm.dev
+- botanEsdm.doc
+- botanEsdm.man
+- corectrl
+- emiluaPlugins.botan
+- esdm
+- haskellPackages.botan-bindings
+- haskellPackages.botan-bindings.doc
+- haskellPackages.botan-low
+- haskellPackages.botan-low.doc
+- keepassxc
+- python313Packages.botan3
+- python313Packages.botan3.dist
+- python314Packages.botan3
+- python314Packages.botan3.dist
+- qownnotes
+- rehex
+- rnp
+- rnp.dev
+- rnp.lib
