@@ -1,15 +1,15 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.elegoo_printer: 2.7.3 -> 2.7.5
-Date: Mon, 16 Mar 2026 04:28:37 +0000
-Message-ID: <500235.c4064978982@nixpkgs.nixlore.dev>
-In-Reply-To: <500235@nixpkgs.nixlore.dev>
-References: <500235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wechat: 4.1.0.13 -> 4.1.1.4 on linux
+Date: Mon, 16 Mar 2026 04:31:23 +0000
+Message-ID: <500290.merged.1773635483@nixpkgs.nixlore.dev>
+In-Reply-To: <500290@nixpkgs.nixlore.dev>
+References: <500290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500235#issuecomment-4064978982
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500290
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as dc970547c7a169c3f8c30f2bf6b5f547ba2aff82.
