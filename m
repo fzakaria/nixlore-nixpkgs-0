@@ -1,47 +1,59 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samloader-rs: init at 1.1.0
-Date: Mon, 16 Mar 2026 12:32:27 +0000
-Message-ID: <500385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samloader-rs: init at 1.1.0
+Date: Mon, 16 Mar 2026 12:32:28 +0000
+Message-ID: <500385.patch.02bbd59d1fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <500385@nixpkgs.nixlore.dev>
+References: <500385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500385/commits/02bbd59d1fc03c0d66874af99ea87fa88f598ed2
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add samloader-rs, a program for downloading firmware for Samsung devices.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500385
-base-commit: 58674b7ff1d32b5de4cc010d00421e6c9e29aff8
+ pkgs/by-name/sa/samloader-rs/package.nix | 33 ++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/sa/samloader-rs/package.nix
+
+diff --git a/pkgs/by-name/sa/samloader-rs/package.nix b/pkgs/by-name/sa/samloader-rs/package.nix
+new file mode 100644
+index 000000000000..37a1c4d40720
+--- /dev/null
++++ b/pkgs/by-name/sa/samloader-rs/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  perl,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "samloader-rs";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "topjohnwu";
++    repo = "samloader-rs";
++    tag = finalAttrs.version;
++    hash = "sha256-LgN/vGfb5hdy9/YH4x3+vFUjH97omGu2iNtkDJRMmsk=";
++  };
++
++  cargoHash = "sha256-o0+Kb8teYhuhvl8U6FiAq8Z6vd4IWA8k4Z104Z9BkMw=";
++
++  nativeBuildInputs = [ perl ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Download firmware for Samsung devices";
++    homepage = "https://github.com/topjohnwu/samloader-rs";
++    changelog = "https://github.com/topjohnwu/samloader-rs/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ungeskriptet ];
++    mainProgram = "samloader";
++  };
++})
