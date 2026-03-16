@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixpkgs-vet: add mdaniels5757 as co-maintainer
-Date: Mon, 16 Mar 2026 23:41:14 +0000
-Message-ID: <500554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-vet: add mdaniels5757 as co-maintainer
+Date: Mon, 16 Mar 2026 23:41:15 +0000
+Message-ID: <500554.patch.c19358e74d91@nixpkgs.nixlore.dev>
+In-Reply-To: <500554@nixpkgs.nixlore.dev>
+References: <500554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500554/commits/c19358e74d91763b9ae00b02f3ac44781644f628
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #500550.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a3a03d39d2f8ada8d482f1b3d7ee4fea8591fbab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500554
-base-commit: 5f31daf5ee37a2b19b92cfce99ae39ef3a41ee11
+ pkgs/by-name/ni/nixpkgs-vet/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+index b86de7fa4578..008784db740f 100644
+--- a/pkgs/by-name/ni/nixpkgs-vet/package.nix
++++ b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.mit;
+     mainProgram = "nixpkgs-vet";
+     maintainers = with lib.maintainers; [
++      mdaniels5757
+       philiptaron
+       willbush
+     ];
