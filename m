@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.1.40 -> 2.1.41
-Date: Mon, 16 Mar 2026 22:23:42 +0000
-Message-ID: <500499.merged.1773699822@nixpkgs.nixlore.dev>
-In-Reply-To: <500499@nixpkgs.nixlore.dev>
-References: <500499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] msbuild-structured-log-viewer: miscellaneous updates
+Date: Mon, 16 Mar 2026 22:26:18 +0000
+Message-ID: <500060.r3957026691@nixpkgs.nixlore.dev>
+In-Reply-To: <500060@nixpkgs.nixlore.dev>
+References: <500060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500499
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500060#pullrequestreview-3957026691
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4735dbadc78a2624b657e36deeec2a4413144d1.
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
