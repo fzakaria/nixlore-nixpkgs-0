@@ -1,42 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.zigpy: 1.1.0 -> 1.1.1
-Date: Mon, 16 Mar 2026 15:36:47 +0000
-Message-ID: <500433.patch.86386b75460e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] home-assistant.frontend: 20260304.0 -> 20260312.0
+Date: Mon, 16 Mar 2026 15:36:48 +0000
+Message-ID: <500433.patch.576c7ad287fe@nixpkgs.nixlore.dev>
 In-Reply-To: <500433@nixpkgs.nixlore.dev>
 References: <500433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500433/commits/86386b75460e463403ce71be93e48278970ddf82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500433/commits/576c7ad287fefabf281bb8e520ee0c0adb9054ac
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zigpy/compare/1.1.0...1.1.1
-
-Changelog: https://github.com/zigpy/zigpy/releases/tag/1.1.1
+Changelog: https://github.com/home-assistant/frontend/releases/tag/20260312.0
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 0c21c9ee94a2..d82ef94cfa61 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index 742b5798945b..408c6413c055 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -8,7 +8,7 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20260304.0";
++  version = "20260312.0";
+   format = "wheel";
  
- buildPythonPackage rec {
-   pname = "zigpy";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zigpy";
-     tag = version;
--    hash = "sha256-N0zGN8Ci6lEqZNuHUtKfB9fIkW3H8+LiAiXlKgtrx2I=";
-+    hash = "sha256-/KbWpXo+IsK2AdPN18aNorVtvcFHFx/Igg/0Mn8NsRM=";
+   src = fetchPypi {
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-GuKydiiyv5RrouSCJ+4P83j4atHdowXii/Ab72dB448=";
++    hash = "sha256-a4JOv5ZwF4qTNCMijtxgvOaT6hbpRJTEXtHhuR7qgow=";
    };
  
-   postPatch = ''
+   # there is nothing to strip in this package
