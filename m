@@ -1,24 +1,15 @@
-From: "remi-dupre" <remi-dupre@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dstask: add shell completion support
-Date: Mon, 16 Mar 2026 09:41:57 +0000
-Message-ID: <498792.rc2939212751@nixpkgs.nixlore.dev>
-In-Reply-To: <498792.rc2935398953@nixpkgs.nixlore.dev>
-References: <498792@nixpkgs.nixlore.dev> <498792.rc2935398953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: let c2hs use GNU17 standard with gcc 15
+Date: Mon, 16 Mar 2026 10:22:38 +0000
+Message-ID: <498799.c4066623570@nixpkgs.nixlore.dev>
+In-Reply-To: <498799@nixpkgs.nixlore.dev>
+References: <498799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498792#discussion_r2939212751
-X-GitHub-Login: remi-dupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498799#issuecomment-4066623570
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -22591,6 +22591,13 @@
->      githubId = 4196789;
->      name = "Nathan Ringo";
->    };
-> +  remidupre = {
-
-Hi!
-
-It should be good now 👍
+Addressed by https://github.com/NixOS/nixpkgs/pull/500056.
