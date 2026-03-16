@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.{langchain,langgraph,langsmith}: version bump
-Date: Mon, 16 Mar 2026 23:25:47 +0000
-Message-ID: <500549.c4071284855@nixpkgs.nixlore.dev>
-In-Reply-To: <500549@nixpkgs.nixlore.dev>
-References: <500549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mistral-vibe: 2.4.2 -> 2.5.0
+Date: Mon, 16 Mar 2026 23:27:46 +0000
+Message-ID: <500483.c4071291383@nixpkgs.nixlore.dev>
+In-Reply-To: <500483@nixpkgs.nixlore.dev>
+References: <500483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500549#issuecomment-4071284855
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500483#issuecomment-4071291383
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,198 +16,97 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 500549`
-Commit: `94384b6dcea189daf4001322ffb9c09f7ff0f4ea`
+Command: `nixpkgs-review pr 500483`
+Commit: `68be6e206894628900a0e9de1681e9132e2fc271`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 22 packages built:
 
-- python313Packages.executorch
-- python313Packages.executorch.dist
-
-  :white_check_mark: 156 packages built:
-
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mlflow-server
-- mlflow-server.dist
-- open-webui
-- open-webui.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-core
-- python313Packages.langchain-core.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-fireworks.dist
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-google-genai.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mistralai.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-perplexity.dist
-- python313Packages.langchain-tests
-- python313Packages.langchain-tests.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.langsmith
-- python313Packages.langsmith.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.great-tables
-- python314Packages.great-tables.dist
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-anthropic.dist
-- python314Packages.langchain-aws
-- python314Packages.langchain-aws.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-core
-- python314Packages.langchain-core.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-fireworks
-- python314Packages.langchain-fireworks.dist
-- python314Packages.langchain-google-genai
-- python314Packages.langchain-google-genai.dist
-- python314Packages.langchain-groq
-- python314Packages.langchain-groq.dist
-- python314Packages.langchain-huggingface
-- python314Packages.langchain-huggingface.dist
-- python314Packages.langchain-mistralai
-- python314Packages.langchain-mistralai.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-ollama
-- python314Packages.langchain-ollama.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-perplexity
-- python314Packages.langchain-perplexity.dist
-- python314Packages.langchain-tests
-- python314Packages.langchain-tests.dist
-- python314Packages.langchain-text-splitters
-- python314Packages.langchain-text-splitters.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langchain.dist
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-postgres.dist
-- python314Packages.langgraph-checkpoint-sqlite
-- python314Packages.langgraph-checkpoint-sqlite.dist
-- python314Packages.langgraph-checkpoint.dist
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-cli.dist
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-prebuilt.dist
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-runtime-inmem.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.langgraph.dist
-- python314Packages.langsmith
-- python314Packages.langsmith.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
-- python314Packages.shiny
-- python314Packages.shiny.dist
+- mistral-vibe
+- mistral-vibe.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.lmstudio
+- python313Packages.lmstudio.dist
+- python313Packages.mistralai
+- python313Packages.mistralai.dist
+- python313Packages.outlines
+- python313Packages.outlines-core
+- python313Packages.outlines-core.dist
+- python313Packages.outlines.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- vllm (python313Packages.vllm)
+- vllm.dist (python313Packages.vllm.dist)
+- python314Packages.lmstudio
+- python314Packages.lmstudio.dist
+- python314Packages.mistralai
+- python314Packages.mistralai.dist
+- python314Packages.outlines-core
+- python314Packages.outlines-core.dist
 
 ---
+### `aarch64-linux`
 
-Error logs: `x86_64-linux`
+  :white_check_mark: 16 packages built:
 
-python313Packages.executorch
-<pre>[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-pad/xx-pad-p4-scalar-u16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-transposev/xx-transposev-1x1-scalar-memcpy.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-4.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-8.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-32.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/vlog.c.o
-[ 97%] Linking C static library libxnnpack-microkernels-prod.a
-[ 97%] Built target xnnpack-microkernels-prod
-[ 97%] Linking CXX static library liboptimized_portable_kernels.a
-[ 97%] Built target optimized_portable_kernels
-make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
-make: *** [Makefile:221: portable_lib] Error 2
-error: command &#x27;/nix/store/csry57ibd85gpfl0w73kgpakyjc4i23p-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
+- mistral-vibe
+- mistral-vibe.dist
+- python313Packages.lmstudio
+- python313Packages.lmstudio.dist
+- python313Packages.mistralai
+- python313Packages.mistralai.dist
+- python313Packages.outlines
+- python313Packages.outlines-core
+- python313Packages.outlines-core.dist
+- python313Packages.outlines.dist
+- python314Packages.lmstudio
+- python314Packages.lmstudio.dist
+- python314Packages.mistralai
+- python314Packages.mistralai.dist
+- python314Packages.outlines-core
+- python314Packages.outlines-core.dist
 
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+- python313Packages.lmstudio
+- python313Packages.lmstudio.dist
+- python313Packages.mistralai
+- python313Packages.mistralai.dist
+- python313Packages.outlines-core
+- python313Packages.outlines-core.dist
+- python314Packages.lmstudio
+- python314Packages.lmstudio.dist
+- python314Packages.mistralai
+- python314Packages.mistralai.dist
+- python314Packages.outlines-core
+- python314Packages.outlines-core.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+- python313Packages.lmstudio
+- python313Packages.lmstudio.dist
+- python313Packages.mistralai
+- python313Packages.mistralai.dist
+- python313Packages.outlines
+- python313Packages.outlines-core
+- python313Packages.outlines-core.dist
+- python313Packages.outlines.dist
+- python314Packages.lmstudio
+- python314Packages.lmstudio.dist
+- python314Packages.mistralai
+- python314Packages.mistralai.dist
+- python314Packages.outlines-core
+- python314Packages.outlines-core.dist
