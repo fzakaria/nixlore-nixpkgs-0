@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] telegram-desktop: build with minizip-ng
-Date: Mon, 16 Mar 2026 21:56:51 +0000
-Message-ID: <499107.c4070861763@nixpkgs.nixlore.dev>
-In-Reply-To: <499107@nixpkgs.nixlore.dev>
-References: <499107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chart-studio: drop
+Date: Mon, 16 Mar 2026 21:58:14 +0000
+Message-ID: <499327.r3956897582@nixpkgs.nixlore.dev>
+In-Reply-To: <499327@nixpkgs.nixlore.dev>
+References: <499327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499107#issuecomment-4070861763
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499327#pullrequestreview-3956897582
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the last zlib update changed the pc file in an incompatible way.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
