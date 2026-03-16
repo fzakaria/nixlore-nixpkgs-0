@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] home-assistant: 2026.3.1 -> 2026.3.2
-Date: Mon, 16 Mar 2026 18:02:12 +0000
-Message-ID: <500433.c4069593624@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 18:02:17 +0000
+Message-ID: <500433.c4069594104@nixpkgs.nixlore.dev>
 In-Reply-To: <500433@nixpkgs.nixlore.dev>
 References: <500433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500433#issuecomment-4069593624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500433#issuecomment-4069594104
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
