@@ -1,33 +1,46 @@
-From: "solonovamax" <solonovamax@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] depthai-core: init at 3.5.0
-Date: Mon, 16 Mar 2026 05:10:21 +0000
-Message-ID: <500215.rc2938183781@nixpkgs.nixlore.dev>
-In-Reply-To: <500215.patch.876fedc7ccbe@nixpkgs.nixlore.dev>
-References: <500215@nixpkgs.nixlore.dev> <500215.patch.876fedc7ccbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weaver: 0.21.2 -> 0.22.1
+Date: Mon, 16 Mar 2026 05:17:28 +0000
+Message-ID: <500303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500215#discussion_r2938183781
-X-GitHub-Login: solonovamax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500303
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/depthai-core/package.nix b/pkgs/by-name/de/depthai-core/package.nix
-> @@ -0,0 +1,171 @@
-> [...]
-> +    (lib.cmakeBool "DEPTHAI_BUILD_PYTHON" buildPython)
-> +    (lib.cmakeBool "DEPTHAI_BUILD_TESTS" buildTests)
-> +    (lib.cmakeBool "DEPTHAI_BASALT_SUPPORT" basaltSupport)
-> +    (lib.cmakeBool "DEPTHAI_OPENCV_SUPPORT" opencvSupport)
-> +    (lib.cmakeBool "DEPTHAI_PCL_SUPPORT" pclSupport)
-> +    (lib.cmakeBool "DEPTHAI_RTABMAP_SUPPORT" rtabmapSupport)
-> +    (lib.cmakeBool "DEPTHAI_XTENSOR_SUPPORT" xtensorSupport)
-> +  ];
+## Things done
 
-phodina's PR has the following flags:
-- `DEPTHAI_XTENSOR_EXTERNAL`: this is still necessary if you want xtensor support: https://github.com/luxonis/depthai-core/blob/ca7d6dea147c525ee8c7638d4c266ce59810d519/cmake/depthaiDependencies.cmake#L94-L117
-- `DEPTHAI_JSON_EXTERNAL`: this is still necessary, otherwise it tries to use `FetchContent`: https://github.com/luxonis/depthai-core/blob/ca7d6dea147c525ee8c7638d4c266ce59810d519/cmake/depthaiDependencies.cmake#L127-L140
-- `DEPTHAI_LIBNOP_EXTERNAL`: this is still necessary, otherwise it tries to use `FetchContent`: https://github.com/luxonis/depthai-core/blob/ca7d6dea147c525ee8c7638d4c266ce59810d519/cmake/depthaiDependencies.cmake#L142-L160
-- `DEPTHAI_ENABLE_LIBUSB`: necessary if you want libusb. you want usb capabilities, right? you have libusb added as a dependency.
-- `DEPTHAI_ENABLE_BACKWARD`: necessary if you want to use backward-cpp, which you have added as a dependency.
-- `DEPTHAI_OPENCV_SUPPORT`: probably good to have a flag for this to enable/disable it?
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500303
+base-commit: 3e9e8f59f0cbbd2182574c732ae2689ee94b02f4
