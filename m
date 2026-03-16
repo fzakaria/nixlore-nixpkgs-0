@@ -1,39 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changedetection-io: 0.53.6 -> 0.60.10
-Date: Mon, 16 Mar 2026 06:45:55 +0000
-Message-ID: <500317.patch.951f6b68e38a@nixpkgs.nixlore.dev>
-In-Reply-To: <500317@nixpkgs.nixlore.dev>
-References: <500317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.8.3 -> 10.8.5
+Date: Mon, 16 Mar 2026 06:53:34 +0000
+Message-ID: <500315.c4065477219@nixpkgs.nixlore.dev>
+In-Reply-To: <500315@nixpkgs.nixlore.dev>
+References: <500315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500317/commits/951f6b68e38aa9332e3e18e9917bab8891ea6d01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500315#issuecomment-4065477219
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/changedetection-io/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
-index 5ea42955ee64..e0d17ac09980 100644
---- a/pkgs/by-name/ch/changedetection-io/package.nix
-+++ b/pkgs/by-name/ch/changedetection-io/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "changedetection-io";
--  version = "0.53.6";
-+  version = "0.60.10";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "dgtlmoon";
-     repo = "changedetection.io";
-     tag = version;
--    hash = "sha256-j7Dw6PLGt955wfQNriRHGtsJzCd50xpHJK0fqVvzIY4=";
-+    hash = "sha256-kLL4qEYhwAzfPm10LWGImq1M/Fympq7XI6uvZhven/0=";
-   };
- 
-   pythonRelaxDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500315 -p limine -p limine.passthru.tests`
+Commit: [`a9618c281f617bc58bce0007128e983b483b74e3`](https://github.com/NixOS/nixpkgs/commit/a9618c281f617bc58bce0007128e983b483b74e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9618c281f617bc58bce0007128e983b483b74e3..pull/500315/head))
+Merge: [`1b439e51d1122f3d6b25c95a7127610e14a795d7`](https://github.com/NixOS/nixpkgs/commit/1b439e51d1122f3d6b25c95a7127610e14a795d7)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23131354101
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
