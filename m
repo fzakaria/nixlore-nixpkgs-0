@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gt: 0-unstable-2022-05-08 -> 0-unstable-2025-06-26, libusbgx: 0-unstable-2021-10-31 -> 0.3.0
-Date: Sat, 14 Mar 2026 15:28:27 +0000
-Message-ID: <453965.c4060717812@nixpkgs.nixlore.dev>
-In-Reply-To: <453965@nixpkgs.nixlore.dev>
-References: <453965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ob-xf: init at 0-unstable-2025-11-17
+Date: Mon, 16 Mar 2026 12:35:10 +0000
+Message-ID: <453899.c4067348818@nixpkgs.nixlore.dev>
+In-Reply-To: <453899@nixpkgs.nixlore.dev>
+References: <453899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453965#issuecomment-4060717812
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453899#issuecomment-4067348818
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > But as it would be probably solved by PR
-> 
-> Could you please verify?
-
-Probably can but not soon
+Superseeded by https://github.com/NixOS/nixpkgs/pull/500286 😿
