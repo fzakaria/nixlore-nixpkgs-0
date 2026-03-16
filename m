@@ -1,22 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] traefik: 3.6.8 -> 3.6.10
-Date: Mon, 16 Mar 2026 09:09:08 +0000
-Message-ID: <499102.r3952380034@nixpkgs.nixlore.dev>
-In-Reply-To: <499102@nixpkgs.nixlore.dev>
-References: <499102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: remove icon from non spec-compliant location
+Date: Mon, 16 Mar 2026 10:09:34 +0000
+Message-ID: <499516.c4066549783@nixpkgs.nixlore.dev>
+In-Reply-To: <499516@nixpkgs.nixlore.dev>
+References: <499516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499102#pullrequestreview-3952380034
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499516#issuecomment-4066549783
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Can we `cherry-pick -x` the 2 commits instead of bundling them into one single commit to ensure traceability?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-f0a10e19685dc5e5934e6aedab511d9f817fa2b2 and ec23e8451b5cde3a2a73a1db5f93d81df2cdfd49
+Command: `nixpkgs-review pr 499516`
+Commit: [`8f675a22bba0d57b7fdb12961ac77c9c1332056d`](https://github.com/NixOS/nixpkgs/commit/8f675a22bba0d57b7fdb12961ac77c9c1332056d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f675a22bba0d57b7fdb12961ac77c9c1332056d..pull/499516/head))
+Merge: [`8bdb13697974840169be6cb66a8fe9a6708affea`](https://github.com/NixOS/nixpkgs/commit/8bdb13697974840169be6cb66a8fe9a6708affea)
 
-That's why the CI is unhappy
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/23138327615
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reqable
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
