@@ -1,26 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix eval cycle when doCheck is enabled for cross
-Date: Mon, 16 Mar 2026 02:58:16 +0000
-Message-ID: <485817.rc2937906698@nixpkgs.nixlore.dev>
-In-Reply-To: <485817.rc2755533114@nixpkgs.nixlore.dev>
-References: <485817@nixpkgs.nixlore.dev> <485817.rc2755533114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
+Date: Mon, 16 Mar 2026 05:54:10 +0000
+Message-ID: <485812.c4065224947@nixpkgs.nixlore.dev>
+In-Reply-To: <485812@nixpkgs.nixlore.dev>
+References: <485812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485817#discussion_r2937906698
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4065224947
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-> @@ -6,6 +6,16 @@ in
->  
->  with haskellLib;
->  
-> +let
-> +  # Avoid a cycle by disabling tests and the external interpreter for packages that are dependencies of iserv-proxy.
-> +  # These in particular can't rely on template haskell for cross-compilation anyway as they can't rely on iserv-proxy.
-> +  # Also disable tests during iserv-proxy bootstrap since test packages tend to rely on TH for discovering test cases
-> +  breakCrossCycle = lib.flip lib.pipe [
+> Right, the ant PR got rolled back, so the now build fails as I dropped the fix commit. Should I make the ant wrapper fix a separate PR, as it likely affects Java 25 in general?
 
-Bump
+It seems like when I was building this, I have ran out of space...  even on a 1tb macbook. Oh never mind, it's the linux builder itself has ran out of storage.
