@@ -1,15 +1,26 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] boost 1.89 update build failures
-Date: Mon, 16 Mar 2026 02:43:54 +0000
-Message-ID: <485826.c4064701761@nixpkgs.nixlore.dev>
-In-Reply-To: <485826@nixpkgs.nixlore.dev>
-References: <485826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: fix eval cycle when doCheck is enabled for cross
+Date: Mon, 16 Mar 2026 02:58:16 +0000
+Message-ID: <485817.rc2937906698@nixpkgs.nixlore.dev>
+In-Reply-To: <485817.rc2755533114@nixpkgs.nixlore.dev>
+References: <485817@nixpkgs.nixlore.dev> <485817.rc2755533114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485826#issuecomment-4064701761
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485817#discussion_r2937906698
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also affects ieda.
+> diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
+> @@ -6,6 +6,16 @@ in
+>  
+>  with haskellLib;
+>  
+> +let
+> +  # Avoid a cycle by disabling tests and the external interpreter for packages that are dependencies of iserv-proxy.
+> +  # These in particular can't rely on template haskell for cross-compilation anyway as they can't rely on iserv-proxy.
+> +  # Also disable tests during iserv-proxy bootstrap since test packages tend to rely on TH for discovering test cases
+> +  breakCrossCycle = lib.flip lib.pipe [
+
+Bump
