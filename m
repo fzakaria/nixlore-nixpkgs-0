@@ -1,15 +1,33 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] universal-android-debloater: add missing dbus dependency
-Date: Mon, 16 Mar 2026 12:44:22 +0000
-Message-ID: <488224.c4067398080@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 13:00:22 +0000
+Message-ID: <488224.c4067496657@nixpkgs.nixlore.dev>
 In-Reply-To: <488224@nixpkgs.nixlore.dev>
 References: <488224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488224#issuecomment-4067398080
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488224#issuecomment-4067496657
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@aaravrav wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: aaravrav is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: aaravrav is a maintainer of all touched packages.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - lavafroth
+
+:x: Pull Request could not be merged (#305350)
