@@ -1,105 +1,120 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] python3Packages.django-stdimage: drop
-Date: Mon, 16 Mar 2026 04:12:18 +0000
-Message-ID: <500291.patch.064446a5931d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] python3Packages.django-structlog: drop
+Date: Mon, 16 Mar 2026 04:12:19 +0000
+Message-ID: <500291.patch.1817eb9ba7a7@nixpkgs.nixlore.dev>
 In-Reply-To: <500291@nixpkgs.nixlore.dev>
 References: <500291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291/commits/064446a5931de3c65ecd0950f33db36e53391e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291/commits/1817eb9ba7a79a5dbae8d50dce16a817b56c9f5d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-stdimage/default.nix               | 63 -------------------
- pkgs/top-level/python-packages.nix            |  5 --
- 2 files changed, 68 deletions(-)
- delete mode 100644 pkgs/development/python-modules/django-stdimage/default.nix
+ .../django-structlog/default.nix              | 81 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 83 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django-structlog/default.nix
 
-diff --git a/pkgs/development/python-modules/django-stdimage/default.nix b/pkgs/development/python-modules/django-stdimage/default.nix
+diff --git a/pkgs/development/python-modules/django-structlog/default.nix b/pkgs/development/python-modules/django-structlog/default.nix
 deleted file mode 100644
-index b3fed998628d..000000000000
---- a/pkgs/development/python-modules/django-stdimage/default.nix
+index 55f207871db1..000000000000
+--- a/pkgs/development/python-modules/django-structlog/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,81 +0,0 @@
 -{
 -  buildPythonPackage,
--  django,
 -  fetchFromGitHub,
 -  lib,
--  pytest-django,
--  pytestCheckHook,
--  setuptools-scm,
--  pillow,
--  pytest-cov,
--  gettext,
--  pythonOlder,
--  pythonAtLeast,
+-  setuptools,
+-  python,
+-  pkgs,
 -}:
 -buildPythonPackage rec {
--  pname = "django-stdimage";
--  version = "6.0.2";
+-  pname = "django-structlog";
+-  version = "10.0.0";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "codingjoe";
--    repo = "django-stdimage";
+-    owner = "jrobichaud";
+-    repo = "django-structlog";
 -    tag = version;
--    hash = "sha256-uwVU3Huc5fitAweShJjcMW//GBeIpJcxqKKLGo/EdIs=";
+-    hash = "sha256-BNZ+nk2NK5x2YsTDZjH5BVizXAyLZhKp8zRvkWi068k=";
 -  };
 -
--  disabled = pythonOlder "3.8" || pythonAtLeast "3.13";
--
--  dependencies = [
+-  dependencies = with python.pkgs; [
+-    colorama
 -    django
--    pillow
+-    django-allauth
+-    crispy-bootstrap5
+-    django-crispy-forms
+-    django-environ
+-    django-extensions
+-    django-ipware
+-    django-model-utils
+-    django-ninja
+-    django-redis
+-    djangorestframework
+-    structlog
 -  ];
 -
--  build-system = [ setuptools-scm ];
--  nativeBuildInputs = [ gettext ];
+-  optional-dependencies.celery = with python.pkgs; [ celery ];
 -
+-  build-system = [ setuptools ];
 -  doCheck = true;
 -  preCheck = ''
--    export DJANGO_SETTINGS_MODULE=tests.settings
+-    export DJANGO_SETTINGS_MODULE=config.settings.test_demo_app
+-
+-    ${pkgs.valkey}/bin/redis-server &
+-    REDIS_PID=$!
 -  '';
--  disabledTests = [
--    # SuspiciousFileOperation: Detected path traversal attempt (Even appear in upstream)
--    "test_variations_override"
+-  postCheck = ''
+-    kill $REDIS_PID
+-  '';
+-
+-  pytestFlags = [
+-    "-x"
+-    "--cov=./django_structlog_demo_project"
+-    "--cov-append django_structlog_demo_project"
 -  ];
 -  pythonImportsCheck = [
--    "stdimage"
--    "stdimage.validators"
--    "stdimage.models"
+-    "structlog"
+-    "django_structlog"
 -  ];
--  nativeCheckInputs = [
--    pytest-django
+-
+-  nativeCheckInputs = with python.pkgs; [
+-    celery
+-    factory-boy
+-    pytest-asyncio
 -    pytest-cov
+-    pytest-django
+-    pytest-mock
+-    pytest-sugar
 -    pytestCheckHook
 -  ];
 -
+-  __darwinAllowLocalNetworking = true;
+-
 -  meta = with lib; {
--    description = "Django Standardized Image Field";
--    homepage = "https://github.com/codingjoe/django-stdimage";
--    changelog = "https://github.com/codingjoe/django-stdimage/releases/tag/${version}";
+-    description = "Structured Logging for Django";
+-    homepage = "https://github.com/jrobichaud/django-structlog";
+-    changelog = "https://github.com/jrobichaud/django-structlog/releases/tag/${version}";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ kurogeek ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c5e7da2bb30..6201e135d0ca 100644
+index 6201e135d0ca..9980a978f563 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4378,11 +4378,6 @@ self: super: with self; {
+@@ -4380,8 +4380,6 @@ self: super: with self; {
  
-   django-statici18n = callPackage ../development/python-modules/django-statici18n { };
- 
--  django-stdimage = callPackage ../development/python-modules/django-stdimage {
--    django = django_4;
--    pytest-django = pytest-django.override { django = django_4; };
--  };
--
    django-storages = callPackage ../development/python-modules/django-storages { };
  
-   django-structlog = callPackage ../development/python-modules/django-structlog { };
+-  django-structlog = callPackage ../development/python-modules/django-structlog { };
+-
+   django-stubs = callPackage ../development/python-modules/django-stubs { };
+ 
+   django-stubs-ext = callPackage ../development/python-modules/django-stubs-ext { };
