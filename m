@@ -1,36 +1,68 @@
 From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dotnetCorePackages.autoPatchcilHook: don't crash on empty libs
-Date: Mon, 16 Mar 2026 20:48:38 +0000
-Message-ID: <500511.patch.833350c8af51@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
+Date: Mon, 16 Mar 2026 20:48:39 +0000
+Message-ID: <500511.patch.fe1475054aac@nixpkgs.nixlore.dev>
 In-Reply-To: <500511@nixpkgs.nixlore.dev>
 References: <500511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511/commits/833350c8af51a92e004a8dd69995a49cd111792b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511/commits/fe1475054aac539eeb12a1891ab5f250ec51c11f
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../dotnet/fetch-nupkg/overrides.nix          | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh b/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
-index 205262e11160..39497845d46e 100644
---- a/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
-+++ b/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
-@@ -90,9 +90,12 @@ autoPatchcil() {
-         --rid "$rid"
-         "${ignoreMissingDepsArray[@]}"
-         --paths "$@"
--        --libs "${autoPatchcilLibs[@]}"
-     )
- 
-+    if (( ${#autoPatchcilLibs[@]} > 0 )); then
-+        autoPatchcilFlags+=(--libs "${autoPatchcilLibs[@]}")
-+    fi
+diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+index 89f8308802cc..4e3fbc37e093 100644
+--- a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
++++ b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+@@ -6,6 +6,13 @@
+   libice,
+   libsm,
+   libx11,
++  libxcursor,
++  libxext,
++  libxi,
++  libxrandr,
++  gtk3,
++  libGL,
++  vulkan-loader,
+   stdenv,
+   writeText,
+ }:
+@@ -54,12 +61,25 @@
+     package.overrideAttrs (
+       old:
+       lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
+-        setupHook = writeText "setupHook.sh" ''
+-          prependToVar dotnetRuntimeDeps \
+-            "${lib.getLib libice}" \
+-            "${lib.getLib libsm}" \
+-            "${lib.getLib libx11}"
+-        '';
++        nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ dotnetCorePackages.autoPatchcilHook ];
 +
-     # shellcheck disable=SC2016
-     echoCmd 'patchcil auto flags' "${autoPatchcilFlags[@]}"
-     @patchcil@ auto "${autoPatchcilFlags[@]}"
++        buildInputs = old.buildInputs or [ ] ++ [
++          libice
++          libsm
++          libx11
++          libxcursor
++          libxext
++          libxi
++          libxrandr
++          gtk3
++          libGL
++          vulkan-loader
++        ];
++
++        autoPatchcilRuntimeId = dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system;
++        autoPatchcilIgnoreMissingDeps = [
++          "libc"
++        ];
+       }
+     );
+ 
