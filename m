@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Inventree: init pkgs, modules
-Date: Mon, 16 Mar 2026 04:10:41 +0000
-Message-ID: <478011.rc2938041734@nixpkgs.nixlore.dev>
-In-Reply-To: <478011.patch.1d2048f5a87e@nixpkgs.nixlore.dev>
-References: <478011@nixpkgs.nixlore.dev> <478011.patch.1d2048f5a87e@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 09:35:42 +0000
+Message-ID: <478011.c4066322094@nixpkgs.nixlore.dev>
+In-Reply-To: <478011@nixpkgs.nixlore.dev>
+References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2938041734
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#issuecomment-4066322094
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-system-metrics/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-system-metrics/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    opentelemetry-test-utils
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [ "opentelemetry.instrumentation.system_metrics" ];
-> +
-> +  meta = opentelemetry-instrumentation.meta // {
-
-You should add yourself as maintainer.
+Sorry for mistakes I have made. @dasJ made a PR fixing some of those here #499577 . Can I fix all of those you mention and submit a PR again? Please advise @dotlambda
