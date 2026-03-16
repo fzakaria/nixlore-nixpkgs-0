@@ -1,42 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.iamdata: 0.1.202603151 -> 0.1.202603161
-Date: Mon, 16 Mar 2026 21:58:34 +0000
-Message-ID: <500528.patch.a04dc68e7422@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.mlx-lm: 0.31.0 -> 0.31.1
+Date: Mon, 16 Mar 2026 21:58:35 +0000
+Message-ID: <500528.patch.ec37061636b7@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/a04dc68e7422abba5d3bc39313e502ce6a65f819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/ec37061636b71aa51d649a2febd53126563842fd
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202603151...v0.1.202603161
-
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202603161
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ pkgs/development/python-modules/mlx-lm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 9c8938660083..906d45383c30 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+index 468fad747d7f..f46a8786a06d 100644
+--- a/pkgs/development/python-modules/mlx-lm/default.nix
++++ b/pkgs/development/python-modules/mlx-lm/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202603151";
-+  version = "0.1.202603161";
+   pname = "mlx-lm";
+-  version = "0.31.0";
++  version = "0.31.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
+     owner = "ml-explore";
+     repo = "mlx-lm";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-V4+X7VRTUlX2iXapty+VZDqtcw9q6eudbmLfGQkjkDQ=";
-+    hash = "sha256-8s/E3s8EGGYaHQLOw0MZYas6EZhj+kU9Wr+HQvlSn1Y=";
+-    hash = "sha256-1YZt2HtHyhP4h3WOcSytbN0sN2x58OYAmQtoxisNt1o=";
++    hash = "sha256-5KGXLpzGEmyay6HvEM8qOe5zUmFRo1VbZKzOQvfr7Sk=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   build-system = [
