@@ -1,17 +1,24 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "remi-dupre" <remi-dupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ec: 0.2.0 -> 0.3.1
-Date: Mon, 16 Mar 2026 07:57:41 +0000
-Message-ID: <498703.r3952019987@nixpkgs.nixlore.dev>
-In-Reply-To: <498703@nixpkgs.nixlore.dev>
-References: <498703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dstask: add shell completion support
+Date: Mon, 16 Mar 2026 09:41:57 +0000
+Message-ID: <498792.rc2939212751@nixpkgs.nixlore.dev>
+In-Reply-To: <498792.rc2935398953@nixpkgs.nixlore.dev>
+References: <498792@nixpkgs.nixlore.dev> <498792.rc2935398953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498703#pullrequestreview-3952019987
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498792#discussion_r2939212751
+X-GitHub-Login: remi-dupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -22591,6 +22591,13 @@
+>      githubId = 4196789;
+>      name = "Nathan Ringo";
+>    };
+> +  remidupre = {
 
-Reviewed-by: kpbaks <kpbaks@users.noreply.github.com>
+Hi!
+
+It should be good now 👍
