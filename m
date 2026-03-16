@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dosage-tracker: 2.1.3 -> 2.1.4
-Date: Mon, 16 Mar 2026 03:54:52 +0000
-Message-ID: <500288.patch.e41e3a09c0ef@nixpkgs.nixlore.dev>
-In-Reply-To: <500288@nixpkgs.nixlore.dev>
-References: <500288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] contracts RFC - alternate implementation using generated options
+Date: Mon, 16 Mar 2026 03:55:27 +0000
+Message-ID: <500287.c4064889121@nixpkgs.nixlore.dev>
+In-Reply-To: <500287@nixpkgs.nixlore.dev>
+References: <500287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500288/commits/e41e3a09c0ef8ec58717daaa81f3db6af0a45b8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500287#issuecomment-4064889121
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
-index 8b52081296b5..a6f69e4f19c1 100644
---- a/pkgs/by-name/do/dosage-tracker/package.nix
-+++ b/pkgs/by-name/do/dosage-tracker/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dosage";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "diegopvlk";
-     repo = "Dosage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nQbW2UUzd/Nz9NNjwQfbmbE/ywHSmadUmGJ/BDy/IuY=";
-+    hash = "sha256-fp+BXT/HpoceFogn8oeRVEKGCqOVLTc8lca2epn3D78=";
-   };
- 
-   # https://github.com/NixOS/nixpkgs/issues/318830
+https://discourse.nixos.org/t/self-host-blocks-building-blocks-for-self-hosting-with-best-practices/26963/42
