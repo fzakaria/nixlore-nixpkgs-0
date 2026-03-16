@@ -1,29 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock-plugin: 1.8.5 -> 1.8.6
-Date: Mon, 16 Mar 2026 07:26:57 +0000
-Message-ID: <500190.c4065637687@nixpkgs.nixlore.dev>
-In-Reply-To: <500190@nixpkgs.nixlore.dev>
-References: <500190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.52.0 -> 0.52.1
+Date: Mon, 16 Mar 2026 07:29:55 +0000
+Message-ID: <500255.r3951913276@nixpkgs.nixlore.dev>
+In-Reply-To: <500255@nixpkgs.nixlore.dev>
+References: <500255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500190#issuecomment-4065637687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500255#pullrequestreview-3951913276
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+Even though version 0.53.0 is out, it is still worth updating to this version.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500255`
+Commit: `be91ece632ac662fc8301ade399814c454eb07c0`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
