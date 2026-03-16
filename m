@@ -1,27 +1,29 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan3: 3.10.0 -> 3.11.0
-Date: Mon, 16 Mar 2026 14:14:56 +0000
-Message-ID: <500384.rc2940660123@nixpkgs.nixlore.dev>
-In-Reply-To: <500384@nixpkgs.nixlore.dev>
-References: <500384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.6.7 -> 3.7.0
+Date: Mon, 16 Mar 2026 14:17:07 +0000
+Message-ID: <500407.c4067991491@nixpkgs.nixlore.dev>
+In-Reply-To: <500407@nixpkgs.nixlore.dev>
+References: <500407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500384#discussion_r2940660123
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500407#issuecomment-4067991491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-> @@ -19,13 +19,18 @@
-> [...]
->      url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
-> -    hash = "sha256-bweV/rDRZIm7QJr9RwcycMOYti5nZGAClvAgA4KsPP4=";
-> +    hash = "sha256-g4lLGNVEN6w5BQdVhGXq9qMOs71v72kVQMBgVVTo49M=";
->    };
->  
-> +  patches = [
-> +    # tracked in https://github.com/pbek/QOwnNotes/pull/3500
-> +    ./0001-fix-build-with-Botan-3.11.0.patch
+@JacoMalan1 wants to merge this PR.
 
-I'll release QOwnNotes 26.3.12 later this day with the fix, then we don't need a patch.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
