@@ -1,17 +1,27 @@
-From: "solonovamax" <solonovamax@users.noreply.github.com>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] depthai-core: init at 3.5.0
-Date: Mon, 16 Mar 2026 04:47:28 +0000
-Message-ID: <500215.rc2938124413@nixpkgs.nixlore.dev>
-In-Reply-To: <500215.r3951402496@nixpkgs.nixlore.dev>
-References: <500215@nixpkgs.nixlore.dev> <500215.r3951402496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterdisplay: 4.0.4 -> 4.2.3
+Date: Mon, 16 Mar 2026 04:50:10 +0000
+Message-ID: <500299.c4065032128@nixpkgs.nixlore.dev>
+In-Reply-To: <500299@nixpkgs.nixlore.dev>
+References: <500299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500215#discussion_r2938124413
-X-GitHub-Login: solonovamax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500299#issuecomment-4065032128
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/depthai-core/0001-all-patches.patch b/pkgs/by-name/de/depthai-core/0001-all-patches.patch
+## `nixpkgs-review` result
 
-the patches should probably be split up, no?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500299`
+Commit: `1717091b1fcbcfea3b108b9238617e4d4231dcab`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- betterdisplay
