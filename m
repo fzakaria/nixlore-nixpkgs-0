@@ -1,41 +1,39 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] easyeffects: fix wrapper for non-gnome environments
-Date: Mon, 16 Mar 2026 14:25:12 +0000
-Message-ID: <500413.patch.46beb3683458@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] easyeffects: 8.1.2 -> 8.1.4
+Date: Mon, 16 Mar 2026 14:25:13 +0000
+Message-ID: <500413.patch.995a2cc5a9e3@nixpkgs.nixlore.dev>
 In-Reply-To: <500413@nixpkgs.nixlore.dev>
 References: <500413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500413/commits/46beb36834586420b76874a357d3ecbb1b0c3ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500413/commits/995a2cc5a9e31c22aecc5a48d66d44bc863e26dc
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 40a40fe335de5de3018d328213909521e62c2934)
+(cherry picked from commit 5dd6b56abd286d914716a9776966922852a324e3)
 ---
  pkgs/by-name/ea/easyeffects/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
-index 6412a4612fbf..63939a626928 100644
+index 63939a626928..80cfae155401 100644
 --- a/pkgs/by-name/ea/easyeffects/package.nix
 +++ b/pkgs/by-name/ea/easyeffects/package.nix
-@@ -35,7 +35,7 @@
-   webrtc-audio-processing,
-   zam-plugins,
-   zita-convolver,
--  wrapGAppsNoGuiHook,
-+  wrapGAppsHook3,
- }:
+@@ -59,13 +59,13 @@ in
  
- let
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-     intltool
-     ninja
-     pkg-config
--    wrapGAppsNoGuiHook
-+    wrapGAppsHook3
-     wrapQtAppsHook
-   ];
+ stdenv.mkDerivation rec {
+   pname = "easyeffects";
+-  version = "8.1.2";
++  version = "8.1.4";
  
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "easyeffects";
+     tag = "v${version}";
+-    hash = "sha256-Tz14pjI5pNJOQH0KFaf9mJkFdup1GVxlkMnzVQusx/M=";
++    hash = "sha256-0/xbvmj7p8JE3aH84SrcEf8kr+0X1KgHMRkBca+2rtY=";
+   };
+ 
+   patches = [ ./qmlmodule-fix.patch ];
