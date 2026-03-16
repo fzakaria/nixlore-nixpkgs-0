@@ -1,21 +1,50 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] inventree: drop
-Date: Mon, 16 Mar 2026 09:31:58 +0000
-Message-ID: <500291.c4066298987@nixpkgs.nixlore.dev>
-In-Reply-To: <500291@nixpkgs.nixlore.dev>
-References: <500291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zabbix: Multiple versions
+Date: Mon, 16 Mar 2026 09:32:22 +0000
+Message-ID: <500344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500291#issuecomment-4066298987
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500344
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking the time to review and explain your concerns. I do appreciate the detailed feedback.
+zabbix: 6.0.44 -> 6.0.45 https://www.zabbix.com/rn/rn6.0.45
+zabbix70: 7.0.23 -> 7.0.24 https://www.zabbix.com/rn/rn7.0.24
+zabbix74: 7.4.7 -> 7.4.8 https://www.zabbix.com/rn/rn7.4.8
 
-You're absolutely right that your points about the Python packaging aspects are valid. You're clearly more experienced in the Python + nixpkgs ecosystem than I am, and those improvements would definitely be valuable.
+## Things done
 
-My main concern here is that the package was merged after being open for quite a while, receiving multiple reviews, and having the reported issues addressed. Ideally, the improvements you mentioned could have been incorporated in #499577 (which also bumps the Python version), instead of removing the package entirely.
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Given the effort that @DavHau and @kurogeek already invested in getting this packaged, it would be great if there could have been an interative process rather than dropping it altogether. Especially since you took the time to point out a lot of issues that are now straightforward to fix.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500344
+base-commit: a499dfba7b52aac86504356512836550e9d49a5a
