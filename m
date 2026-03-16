@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] qobuz-player: 0.7.2 -> 0.7.4
-Date: Mon, 16 Mar 2026 20:42:37 +0000
-Message-ID: <500500.c4070477037@nixpkgs.nixlore.dev>
-In-Reply-To: <500500@nixpkgs.nixlore.dev>
-References: <500500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.14.0 -> 1.15.0
+Date: Mon, 16 Mar 2026 20:42:40 +0000
+Message-ID: <500475.r3956556311@nixpkgs.nixlore.dev>
+In-Reply-To: <500475@nixpkgs.nixlore.dev>
+References: <500475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500500#issuecomment-4070477037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500475#pullrequestreview-3956556311
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixsinger is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Bit late, but builds and works for me locally. Thanks for the quick PR and merge!
