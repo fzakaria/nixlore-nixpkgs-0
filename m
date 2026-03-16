@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goofcord: 1.7.1 -> 2.2.0
-Date: Sun, 15 Mar 2026 14:02:45 +0000
-Message-ID: <487177.c4063054093@nixpkgs.nixlore.dev>
-In-Reply-To: <487177@nixpkgs.nixlore.dev>
-References: <487177@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qq(linux):_3.2.23-2026-01-08_->_3.2.25-2026-02-?= =?utf-8?q?05;_qq(darwin):_6.9.87=E2=80=A6?=
+Date: Mon, 16 Mar 2026 06:40:35 +0000
+Message-ID: <487229.c4065431538@nixpkgs.nixlore.dev>
+In-Reply-To: <487229@nixpkgs.nixlore.dev>
+References: <487229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487177#issuecomment-4063054093
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487229#issuecomment-4065431538
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting us know. I’ll make sure to migrate to that after the new release is out.
+https://github.com/NixOS/nixpkgs/pull/494588
