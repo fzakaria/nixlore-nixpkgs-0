@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.39.0 -> 3.41.0
-Date: Sun, 15 Mar 2026 13:47:35 +0000
-Message-ID: <482530.merged.1773582455@nixpkgs.nixlore.dev>
-In-Reply-To: <482530@nixpkgs.nixlore.dev>
-References: <482530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.6.4 -> 3.6.6
+Date: Mon, 16 Mar 2026 12:41:50 +0000
+Message-ID: <482502.c4067384799@nixpkgs.nixlore.dev>
+In-Reply-To: <482502@nixpkgs.nixlore.dev>
+References: <482502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482502#issuecomment-4067384799
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e5e6ca728749c0796ff22a606d5450752eaecaf.
+Successfully created backport PR for `release-25.11`:
+- #500389
