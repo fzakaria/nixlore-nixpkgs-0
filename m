@@ -1,46 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-swiftclient: don't test coverage
-Date: Mon, 16 Mar 2026 03:39:22 +0000
-Message-ID: <500283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-swiftclient: don't test coverage
+Date: Mon, 16 Mar 2026 03:39:23 +0000
+Message-ID: <500283.patch.dd9c42b77c19@nixpkgs.nixlore.dev>
+In-Reply-To: <500283@nixpkgs.nixlore.dev>
+References: <500283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500283/commits/dd9c42b77c1984c2f13adc5d39eaea94a9e69f2f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500283
-base-commit: 88a50cd292baa82adacb7c13725b3ad833e665d5
+ pkgs/development/python-modules/python-swiftclient/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-swiftclient/default.nix b/pkgs/development/python-modules/python-swiftclient/default.nix
+index 72bea8934f72..de6d3f3cde01 100644
+--- a/pkgs/development/python-modules/python-swiftclient/default.nix
++++ b/pkgs/development/python-modules/python-swiftclient/default.nix
+@@ -13,7 +13,6 @@
+   stestrCheckHook,
+   versionCheckHook,
+   hacking,
+-  coverage,
+   keystoneauth1,
+   stestr,
+   openstacksdk,
+@@ -60,7 +59,6 @@ buildPythonPackage (finalAttrs: {
+     stestrCheckHook
+     openstacksdk
+     hacking
+-    coverage
+     keystoneauth1
+     stestr
+     openstacksdk
