@@ -1,60 +1,15 @@
-From: "lrs955" <lrs955@users.noreply.github.com>
+From: "Bergschrat1" <Bergschrat1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_profile-sync-daemon_6.50_=E2=86=92_7.00?=
-Date: Mon, 16 Mar 2026 20:28:00 +0000
-Message-ID: <500504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 1.4.4 -> 1.5.0
+Date: Mon, 16 Mar 2026 20:28:22 +0000
+Message-ID: <500502.closed.1773692902@nixpkgs.nixlore.dev>
+In-Reply-To: <500502@nixpkgs.nixlore.dev>
+References: <500502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500504
-X-GitHub-Login: lrs955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500502
+X-GitHub-Login: Bergschrat1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.11)
-
-### Package name
-
-profile-sync-daemon
-
-### Upstream version
-
-7.00
-
-### Nixpkgs version
-
-6.50
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@prikhi 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/500504
+Closed without merging.
