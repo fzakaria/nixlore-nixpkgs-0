@@ -1,49 +1,29 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] easyeffects: 8.0.9 -> 8.1.2
-Date: Mon, 16 Mar 2026 14:46:12 +0000
-Message-ID: <500413.c4068209900@nixpkgs.nixlore.dev>
-In-Reply-To: <500413@nixpkgs.nixlore.dev>
-References: <500413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcp: 0.22.8 -> 0.22.9
+Date: Mon, 16 Mar 2026 14:47:28 +0000
+Message-ID: <500201.c4068217969@nixpkgs.nixlore.dev>
+In-Reply-To: <500201@nixpkgs.nixlore.dev>
+References: <500201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500413#issuecomment-4068209900
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500201#issuecomment-4068217969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@schonfinkel wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: schonfinkel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: schonfinkel is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 500413`
-Commit: [`46beb36834586420b76874a357d3ecbb1b0c3ac0`](https://github.com/NixOS/nixpkgs/commit/46beb36834586420b76874a357d3ecbb1b0c3ac0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46beb36834586420b76874a357d3ecbb1b0c3ac0..pull/500413/head))
-Merge: [`a6a1b01a32bfa6039ca4b145347818b764bee572`](https://github.com/NixOS/nixpkgs/commit/a6a1b01a32bfa6039ca4b145347818b764bee572)
-
-Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/23148813822
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- easyeffects
-- easyeffects.debug
-- gnomeExtensions.easyeffects-preset-selector
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- easyeffects
-- easyeffects.debug
-- gnomeExtensions.easyeffects-preset-selector
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
