@@ -1,46 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.14.0 -> 1.15.0
-Date: Mon, 16 Mar 2026 18:20:32 +0000
-Message-ID: <500475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gleam: 1.14.0 -> 1.15.0
+Date: Mon, 16 Mar 2026 18:20:33 +0000
+Message-ID: <500475.patch.e4cacf3debb1@nixpkgs.nixlore.dev>
+In-Reply-To: <500475@nixpkgs.nixlore.dev>
+References: <500475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500475/commits/e4cacf3debb14c8603b9bd7ad62f502a2f3b12bc
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500475
-base-commit: e20b1678e027fc22809927f71362479798727a69
+ pkgs/by-name/gl/gleam/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
+index e6ee6cc036e4..419f9672fbea 100644
+--- a/pkgs/by-name/gl/gleam/package.nix
++++ b/pkgs/by-name/gl/gleam/package.nix
+@@ -16,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gleam";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = "gleam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KAk5tz7Dlq6cxNv3CTd8lOx7lxuK5do6aSajp0NFBw0=";
++    hash = "sha256-y4D4e2zpa3WxUcO0XtuiY8KP+Y1LkNHKK675ZqbOHDU=";
+   };
+ 
+-  cargoHash = "sha256-v7+D8mlvJbEjJZinLYHum93PuHOWBVzJKno19qPbZWs=";
++  cargoHash = "sha256-e0MwqNJHiKoPaWxI38codA3BcYp3j1kcnrvFzPc8roE=";
+ 
+   nativeBuildInputs = [
+     pkg-config
