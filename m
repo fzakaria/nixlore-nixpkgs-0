@@ -1,48 +1,47 @@
-From: "msyds" <msyds@users.noreply.github.com>
+From: =?utf-8?q?Madeleine_Sydney_=C5=9Alaga?= <msyds@deertopia.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bepasty: fix dependencies
-Date: Mon, 16 Mar 2026 20:38:15 +0000
-Message-ID: <500508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bepasty: fix dependencies
+Date: Mon, 16 Mar 2026 20:38:16 +0000
+Message-ID: <500508.patch.c0f11db39530@nixpkgs.nixlore.dev>
+In-Reply-To: <500508@nixpkgs.nixlore.dev>
+References: <500508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500508/commits/c0f11db39530de9cc88874f1bab2bb239f92144e
 X-GitHub-Login: msyds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, bepasty would fail to build due to Nixpkgs' version of xstatic-bootstrap escaping bepasty's required bounds.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Previously, bepasty would fail to build due to Nixpkgs' version of
+xstatic-bootstrap escaping bepasty's required bounds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500508
-base-commit: 437539d8554c38df910d3d990824fafcc5d0b5a3
+ pkgs/by-name/be/bepasty/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/be/bepasty/package.nix b/pkgs/by-name/be/bepasty/package.nix
+index fafc239d3aaf..64cfe4ad6e34 100644
+--- a/pkgs/by-name/be/bepasty/package.nix
++++ b/pkgs/by-name/be/bepasty/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   python3,
+   fetchPypi,
++  fetchzip,
+ }:
+ 
+ let
+@@ -10,6 +11,14 @@ let
+   bepastyPython = python3.override {
+     self = bepastyPython;
+     packageOverrides = self: super: {
++      xstatic-bootstrap = super.xstatic-bootstrap.overridePythonAttrs (oldAttrs: rec {
++        version = "4.5.3.1";
++        src = oldAttrs.src.override {
++          pname = "XStatic-Bootstrap";
++          inherit version;
++          hash = "sha256-z2fSBUN7MlCKiLaafnxbviylqK5xCXORpqb1EOv9KCA=";
++        };
++      });
+       xstatic-font-awesome = super.xstatic-font-awesome.overridePythonAttrs (oldAttrs: rec {
+         version = "4.7.0.0";
+         src = oldAttrs.src.override {
