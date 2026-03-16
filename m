@@ -1,36 +1,50 @@
-From: "redianthus" <l@ndrs.fr>
+From: "danielpza" <danielpza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.frama-c-lannotate: 0.2.4 -> 0.2.5
-Date: Mon, 16 Mar 2026 12:40:59 +0000
-Message-ID: <500387.patch.0e4fc460cf7a@nixpkgs.nixlore.dev>
-In-Reply-To: <500387@nixpkgs.nixlore.dev>
-References: <500387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/searx: add openFirewall option
+Date: Mon, 16 Mar 2026 12:41:02 +0000
+Message-ID: <500388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500387/commits/0e4fc460cf7a0369bc8a62220a8db6a82a739196
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500388
+X-GitHub-Login: danielpza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/frama-c-lannotate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added an `openFirewall` option to searx module, similar to many other modules.
 
-diff --git a/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix b/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
-index 2c3ddf58b9c5..c6401c1d1a1d 100644
---- a/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
-+++ b/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
-@@ -8,11 +8,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "frama-c-lannotate";
--  version = "0.2.4";
-+  version = "0.2.5";
- 
-   src = fetchzip {
-     url = "https://git.frama-c.com/pub/ltest/lannotate/-/archive/${finalAttrs.version}/lannotate-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-JoD2M3R3/DcUMt33QOvwqHg4eToCgjB8riKc09TWdyc=";
-+    hash = "sha256-S7/So+1HBdkeq4k7BisEe2gpzW4vHFi6x8J8evaPgRw=";
-   };
- 
-   propagatedBuildInputs = [
+This option adds the specified port from `settings.server.port` to `networking.firewall.allowedTCPPorts`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500388
+base-commit: 37623ad7aa9f7c72310fbcf61f9db20f25afea93
