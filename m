@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rumqttd: init at 0.20.0
-Date: Sun, 15 Mar 2026 13:14:25 +0000
-Message-ID: <490629.c4062966305@nixpkgs.nixlore.dev>
-In-Reply-To: <490629@nixpkgs.nixlore.dev>
-References: <490629@nixpkgs.nixlore.dev>
+Subject: Re: libjxl: Uninitialized memory read in decoder due to incorrect optimization in patch handling
+Date: Mon, 16 Mar 2026 07:05:33 +0000
+Message-ID: <490675.c4065552099@nixpkgs.nixlore.dev>
+In-Reply-To: <490675@nixpkgs.nixlore.dev>
+References: <490675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490629#issuecomment-4062966305
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490675#issuecomment-4065552099
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@griffi-gh wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: griffi-gh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: griffi-gh is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+This is fixed in *-unstable.  For 25.11 it's just waiting to go through `staging-next-25.11` which should finish about the end of the month.
