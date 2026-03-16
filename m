@@ -1,19 +1,19 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trace-cmd: 3.3.3 -> 3.4
-Date: Mon, 16 Mar 2026 08:13:26 +0000
-Message-ID: <499711.r3952095160@nixpkgs.nixlore.dev>
-In-Reply-To: <499711@nixpkgs.nixlore.dev>
-References: <499711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.10.4 -> 12.11.0
+Date: Mon, 16 Mar 2026 08:30:19 +0000
+Message-ID: <499855.r3952186461@nixpkgs.nixlore.dev>
+In-Reply-To: <499855@nixpkgs.nixlore.dev>
+References: <499855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499711#pullrequestreview-3952095160
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499855#pullrequestreview-3952186461
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested it by tracing a simple program. Works well. New features like `trace-cmd list --proto -f` work correctly.
+Smoke-test looks good as usual.
 
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
