@@ -1,32 +1,27 @@
-From: "LyonSyonII" <LyonSyonII@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] recyclarr: 7.4.1 -> 8.5.1
-Date: Mon, 16 Mar 2026 19:32:49 +0000
-Message-ID: <493140.rc2942482142@nixpkgs.nixlore.dev>
-In-Reply-To: <493140.rc2936637682@nixpkgs.nixlore.dev>
-References: <493140@nixpkgs.nixlore.dev> <493140.rc2936637682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
+Date: Mon, 16 Mar 2026 20:11:43 +0000
+Message-ID: <493229.rc2942720373@nixpkgs.nixlore.dev>
+In-Reply-To: <493229.patch.fadc273dd040@nixpkgs.nixlore.dev>
+References: <493229@nixpkgs.nixlore.dev> <493229.patch.fadc273dd040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493140#discussion_r2942482142
-X-GitHub-Login: LyonSyonII
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2942720373
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
-> @@ -9,39 +9,42 @@
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -4,6 +4,37 @@
 > [...]
-> 
-> -    substituteInPlace src/Recyclarr.Cli/Console/Setup/ProgramInformationDisplayTask.cs \
-> -      --replace-fail 'GitVersionInformation.InformationalVersion' '"${finalAttrs.version}-nixpkgs"'
-> -
-> -    substituteInPlace Recyclarr.sln \
-> -      --replace-fail ".config\dotnet-tools.json = .config\dotnet-tools.json" ""
-> +    substituteInPlace Recyclarr.slnx \
-> +      --replace-fail "<File Path=\".config/dotnet-tools.json\" />" ""
+> +  ```
+> +
+> +  The default location of system.nix is `/etc/nixos/system.nix` and can be changed by setting the `<nixos-system>` search path.
+> +  If present, a system.nix file in the current directory will be used instead.
+> +
+> +  Note: before this change `nixos-rebuild` and `nixos-install` would load a default.nix file in the current directory.
+> +  This file is now deprecated and support for it will be removed in the future.
+> +  This was done to avoid confusion and prevent accidentally loading default.nix files that are unrelated to NixOS.
 
-I'm trying to build the package locally, but it fails with a very strange error `The process cannot access the file '/build/source/src/Recyclarr.Api.Sonarr/bin/Release/net10.0/Recyclarr.Api.Sonarr.deps.json' because it is being used by another process. [/build/source/src/Recyclarr.Api.Sonarr/Recyclarr.Api.Sonarr.csproj]`.  
-
-Seems like it also fails to get all the other "XXX.deps.json".  
-
-I have the `deps.json` file present in the same directory as `package.nix`.  
-Am I missing something?
+Can we remove those 2 lines?
