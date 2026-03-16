@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.sonarsource.sonarlint-vscode: 4.44.0 -> 4.45.0
-Date: Mon, 16 Mar 2026 13:07:30 +0000
-Message-ID: <500400.patch.734917ceecec@nixpkgs.nixlore.dev>
-In-Reply-To: <500400@nixpkgs.nixlore.dev>
-References: <500400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.elegoo_printer: 2.7.3 -> 2.7.5
+Date: Mon, 16 Mar 2026 13:09:14 +0000
+Message-ID: <500235.merged.1773666554@nixpkgs.nixlore.dev>
+In-Reply-To: <500235@nixpkgs.nixlore.dev>
+References: <500235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500400/commits/734917ceecec22ebd98bd37aa33adc32501aec60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500235
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 784e28523ed6..1ad0bc86a6a5 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4324,8 +4324,8 @@ let
-         mktplcRef = {
-           publisher = "sonarsource";
-           name = "sonarlint-vscode";
--          version = "4.44.0";
--          hash = "sha256-6P29hCcOpEWNXSArnMPiWVwbbyhzlS1LCh3uSDWEfJo=";
-+          version = "4.45.0";
-+          hash = "sha256-itrjHAA3gseflNzOd8UKB8DbhwJ/cWkGuuopLOD83GM=";
-         };
-         meta.license = lib.licenses.lgpl3Only;
-       };
+Merged into master as c6b046bb5f709ec4b2f54c04a6b9acc56a9a7290.
