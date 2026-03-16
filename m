@@ -1,58 +1,237 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] unigine-{tropics,sanctuary,superposition}: migrate to by-name, use multilib, modernize derivation
-Date: Mon, 16 Mar 2026 16:09:09 +0000
-Message-ID: <500442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] unigine-tropics: migrate to by-name, switch to multilib
+Date: Mon, 16 Mar 2026 16:09:10 +0000
+Message-ID: <500442.patch.357e0a3b7085@nixpkgs.nixlore.dev>
+In-Reply-To: <500442@nixpkgs.nixlore.dev>
+References: <500442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500442/commits/357e0a3b70853ce85fa8ee9ecb617ad07b5217b7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors and improves the packaging of several UNIGINE GPU benchmarking tools in Nixpkgs. The main changes involve moving the `unigine-tropics` and `unigine-superposition` packages to the `pkgs/by-name/un/` directory, updating their build logic to consistently use `pkgsi686Linux` dependencies, and introducing a new package for `unigine-sanctuary`. Additionally, references to the old package locations are removed from `all-packages.nix`.
-
-**Packaging improvements and refactoring:**
-
-* Moved `unigine-tropics` and `unigine-superposition` packages from `pkgs/applications/graphics/` to `pkgs/by-name/un/`, and updated their build scripts to use `pkgsi686Linux` consistently for all dependencies and build inputs.
-
-* Added a new package definition for `unigine-sanctuary` at `pkgs/by-name/un/unigine-sanctuary/package.nix`, including all necessary build steps, dependency handling, icon generation, and desktop integration.
-
-**Maintenance and cleanup:**
-
-* Removed the old references to `unigine-tropics`, `unigine-sanctuary`, and `unigine-superposition` from `pkgs/top-level/all-packages.nix`, as these are now managed in the new location and structure.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500442
-base-commit: 38bba8d156fd2ff30e9a87eeb8a525bd49ba488a
+ .../graphics/unigine-tropics/default.nix      | 101 ------------------
+ pkgs/by-name/un/unigine-tropics/package.nix   |  89 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 89 insertions(+), 103 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/unigine-tropics/default.nix
+ create mode 100644 pkgs/by-name/un/unigine-tropics/package.nix
+
+diff --git a/pkgs/applications/graphics/unigine-tropics/default.nix b/pkgs/applications/graphics/unigine-tropics/default.nix
+deleted file mode 100644
+index 67cea522ae00..000000000000
+--- a/pkgs/applications/graphics/unigine-tropics/default.nix
++++ /dev/null
+@@ -1,101 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  makeWrapper,
+-  autoPatchelfHook,
+-  libx11,
+-  libxext,
+-  libxrandr,
+-  libxinerama,
+-  libglvnd,
+-  openal,
+-  glibc,
+-  makeDesktopItem,
+-  copyDesktopItems,
+-  imagemagick,
+-}:
+-let
+-  version = "1.3";
+-in
+-stdenv.mkDerivation {
+-  pname = "unigine-tropics";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "https://assets.unigine.com/d/Unigine_Tropics-${version}.run";
+-    sha256 = "sha256-/eA1i42/PMcoBbUJIGS66j7QpZ13oPkOi1Y6Q27TikU=";
+-  };
+-
+-  libPath = lib.makeLibraryPath [
+-    libglvnd
+-    openal
+-    glibc
+-  ];
+-
+-  installPhase = ''
+-    bash $src --target $name
+-
+-    install -D -m 0755 $name/bin/libUnigine_x86.so $out/lib/unigine/tropics/bin/libUnigine_x86.so
+-    install -D -m 0755 $name/bin/Tropics $out/lib/unigine/tropics/bin/Tropics
+-    install -D -m 0755 $name/1024x768_windowed.sh $out/bin/Tropics
+-
+-    cp -R $name/data $out/lib/unigine/tropics
+-
+-    wrapProgram $out/bin/Tropics \
+-      --prefix LD_LIBRARY_PATH : $libPath:$out/lib/unigine/tropics/bin \
+-      --run "cd $out/lib/unigine/tropics"
+-
+-    convert -size 256x256 xc:Transparent -fill gradient:'dodgerblue-white' -stroke Transparent -draw "roundrectangle 0,0 256,256 50,50"  $name/icon.png
+-    convert $name/icon.png -fill white -stroke white -draw "polygon  69.2564,84.1261 117.9,84.1261 117.9,206.56 138.1,206.56 138.1,84.1261 186.744,84.1261 186.744,65.9877 69.2564,65.9877 69.2564,84.1261" $name/icon.png
+-
+-    for RES in 16 24 32 48 64 128 256
+-    do
+-        mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
+-        convert $name/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Tropics.png
+-    done
+-    convert $name/icon.png -resize 128x128 $out/share/icons/Tropics.png
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "Tropics";
+-      exec = "Tropics";
+-      genericName = "A GPU Stress test tool from the UNIGINE";
+-      icon = "Tropics";
+-      desktopName = "Tropics Benchmark";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    makeWrapper
+-    imagemagick
+-    copyDesktopItems
+-  ];
+-
+-  buildInputs = [
+-    stdenv.cc.cc
+-    libx11
+-    libxext
+-    libxrandr
+-    libxinerama
+-  ];
+-
+-  dontUnpack = true;
+-
+-  meta = {
+-    description = "Unigine Heaven GPU benchmarking tool";
+-    homepage = "https://benchmark.unigine.com/tropics";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = [ ];
+-    platforms = [
+-      "x86_64-linux"
+-      "i686-linux"
+-    ];
+-    mainProgram = "Tropics";
+-  };
+-}
+diff --git a/pkgs/by-name/un/unigine-tropics/package.nix b/pkgs/by-name/un/unigine-tropics/package.nix
+new file mode 100644
+index 000000000000..589d8b0e989c
+--- /dev/null
++++ b/pkgs/by-name/un/unigine-tropics/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  fetchurl,
++  pkgsi686Linux,
++}:
++let
++  version = "1.3";
++in
++pkgsi686Linux.stdenv.mkDerivation {
++  pname = "unigine-tropics";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://assets.unigine.com/d/Unigine_Tropics-${version}.run";
++    sha256 = "sha256-/eA1i42/PMcoBbUJIGS66j7QpZ13oPkOi1Y6Q27TikU=";
++  };
++
++  libPath = lib.makeLibraryPath [
++    pkgsi686Linux.libglvnd
++    pkgsi686Linux.openal
++    pkgsi686Linux.glibc
++  ];
++
++  installPhase = ''
++    bash $src --target $name
++
++    install -D -m 0755 $name/bin/libUnigine_x86.so $out/lib/unigine/tropics/bin/libUnigine_x86.so
++    install -D -m 0755 $name/bin/Tropics $out/lib/unigine/tropics/bin/Tropics
++    install -D -m 0755 $name/1024x768_windowed.sh $out/bin/Tropics
++
++    cp -R $name/data $out/lib/unigine/tropics
++
++    wrapProgram $out/bin/Tropics \
++      --prefix LD_LIBRARY_PATH : $libPath:$out/lib/unigine/tropics/bin \
++      --run "cd $out/lib/unigine/tropics"
++
++    convert -size 256x256 xc:Transparent -fill gradient:'dodgerblue-white' -stroke Transparent -draw "roundrectangle 0,0 256,256 50,50"  $name/icon.png
++    convert $name/icon.png -fill white -stroke white -draw "polygon  69.2564,84.1261 117.9,84.1261 117.9,206.56 138.1,206.56 138.1,84.1261 186.744,84.1261 186.744,65.9877 69.2564,65.9877 69.2564,84.1261" $name/icon.png
++
++    for RES in 16 24 32 48 64 128 256
++    do
++        mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
++        convert $name/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Tropics.png
++    done
++    convert $name/icon.png -resize 128x128 $out/share/icons/Tropics.png
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (pkgsi686Linux.makeDesktopItem {
++      name = "Tropics";
++      exec = "Tropics";
++      genericName = "A GPU Stress test tool from the UNIGINE";
++      icon = "Tropics";
++      desktopName = "Tropics Benchmark";
++    })
++  ];
++
++  nativeBuildInputs = [
++    pkgsi686Linux.autoPatchelfHook
++    pkgsi686Linux.makeWrapper
++    pkgsi686Linux.imagemagick
++    pkgsi686Linux.copyDesktopItems
++  ];
++
++  buildInputs = [
++    pkgsi686Linux.stdenv.cc.cc
++    pkgsi686Linux.libx11
++    pkgsi686Linux.libxext
++    pkgsi686Linux.libxrandr
++    pkgsi686Linux.libxinerama
++  ];
++
++  dontUnpack = true;
++
++  meta = {
++    description = "Unigine Heaven GPU benchmarking tool";
++    homepage = "https://benchmark.unigine.com/tropics";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = [ ];
++    platforms = [
++      "x86_64-linux"
++      "i686-linux"
++    ];
++    mainProgram = "Tropics";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97c27a7fd487..df64e11b009c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9427,8 +9427,6 @@ with pkgs;
+     }
+   );
+ 
+-  unigine-tropics = pkgsi686Linux.callPackage ../applications/graphics/unigine-tropics { };
+-
+   unigine-sanctuary = pkgsi686Linux.callPackage ../applications/graphics/unigine-sanctuary { };
+ 
+   uuagc = haskell.lib.compose.justStaticExecutables haskellPackages.uuagc;
