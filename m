@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: 2.12 -> 2.14
-Date: Mon, 16 Mar 2026 08:04:53 +0000
-Message-ID: <500333.r3952054097@nixpkgs.nixlore.dev>
-In-Reply-To: <500333@nixpkgs.nixlore.dev>
-References: <500333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.52.0 -> 0.52.1
+Date: Mon, 16 Mar 2026 08:05:23 +0000
+Message-ID: <500255.merged.1773648323@nixpkgs.nixlore.dev>
+In-Reply-To: <500255@nixpkgs.nixlore.dev>
+References: <500255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500333#pullrequestreview-3952054097
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500255
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as 0db0e2d8146f6f1a073b5e433b38706e3143a2da.
