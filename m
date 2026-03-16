@@ -1,88 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] unigine-sanctuary: modernize derivation
+Subject: [PATCH 1/1] libheif: 1.20.2 -> 1.21.2
 Date: Mon, 16 Mar 2026 16:09:13 +0000
-Message-ID: <500442.patch.5d01ea9c8137@nixpkgs.nixlore.dev>
-In-Reply-To: <500442@nixpkgs.nixlore.dev>
-References: <500442@nixpkgs.nixlore.dev>
+Message-ID: <500443.patch.d93d078ce161@nixpkgs.nixlore.dev>
+In-Reply-To: <500443@nixpkgs.nixlore.dev>
+References: <500443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500442/commits/5d01ea9c81373b717ff30b92492c67144673909a
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500443/commits/d93d078ce161de169a221dd5ae5645a34d6b2c1a
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unigine-sanctuary/package.nix | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/by-name/li/libheif/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/un/unigine-sanctuary/package.nix b/pkgs/by-name/un/unigine-sanctuary/package.nix
-index ce3eaecef54a..92ababdaffc7 100644
---- a/pkgs/by-name/un/unigine-sanctuary/package.nix
-+++ b/pkgs/by-name/un/unigine-sanctuary/package.nix
-@@ -4,13 +4,13 @@
-   pkgsi686Linux,
- }:
+diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
+index 9c3bb60b8015..a725c95d42bc 100644
+--- a/pkgs/by-name/li/libheif/package.nix
++++ b/pkgs/by-name/li/libheif/package.nix
+@@ -25,7 +25,7 @@
  
--pkgsi686Linux.stdenv.mkDerivation rec {
-+pkgsi686Linux.stdenv.mkDerivation (finalAttrs: {
-   pname = "unigine-sanctuary";
-   version = "2.3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libheif";
+-  version = "1.20.2";
++  version = "1.21.2";
  
-   src = fetchurl {
--    url = "https://assets.unigine.com/d/Unigine_Sanctuary-${version}.run";
--    sha256 = "sha256-KKi70ctkEm+tx0kjBMWVKMLDrJ1TsPH+CKLDMXA6OdU=";
-+    url = "https://assets.unigine.com/d/Unigine_Sanctuary-${finalAttrs.version}.run";
-+    hash = "sha256-KKi70ctkEm+tx0kjBMWVKMLDrJ1TsPH+CKLDMXA6OdU=";
+   outputs = [
+     "bin"
+@@ -39,18 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-PVfdX3/Oe3DXpYU5WMnCSi2p9X4fPszq2X3uuyh8RVU=";
++    hash = "sha256-odkJ0wZSGoZ7mX9fkaNREDpMvQuQA9HKaf3so1dYrbc=";
    };
  
-   libPath = lib.makeLibraryPath [
-@@ -20,31 +20,31 @@ pkgsi686Linux.stdenv.mkDerivation rec {
-   ];
- 
-   installPhase = ''
--    bash $src --target ${pname}-${version}
-+    bash $src --target unigine-sanctuary-${finalAttrs.version}
- 
--    install -D -m 0755 ${pname}-${version}/bin/libUnigine_x86.so $out/lib/unigine/sanctuary/bin/libUnigine_x86.so
--    install -D -m 0755 ${pname}-${version}/bin/Sanctuary $out/lib/unigine/sanctuary/bin/Sanctuary
--    install -D -m 0755 ${pname}-${version}/1024x768_windowed.sh $out/bin/Sanctuary
-+    install -D -m 0755 unigine-sanctuary-${finalAttrs.version}/bin/libUnigine_x86.so $out/lib/unigine/sanctuary/bin/libUnigine_x86.so
-+    install -D -m 0755 unigine-sanctuary-${finalAttrs.version}/bin/Sanctuary $out/lib/unigine/sanctuary/bin/Sanctuary
-+    install -D -m 0755 unigine-sanctuary-${finalAttrs.version}/1024x768_windowed.sh $out/bin/Sanctuary
- 
--    cp -R ${pname}-${version}/data $out/lib/unigine/sanctuary
-+    cp -R unigine-sanctuary-${finalAttrs.version}/data $out/lib/unigine/sanctuary
- 
-     wrapProgram $out/bin/Sanctuary \
--      --prefix LD_LIBRARY_PATH : ${libPath}:$out/lib/unigine/sanctuary/bin \
-+      --prefix LD_LIBRARY_PATH : ${finalAttrs.libPath}:$out/lib/unigine/sanctuary/bin \
-       --run "cd $out/lib/unigine/sanctuary"
- 
-     convert -size 256x256 xc:Transparent -define gradient:center="128,128" -define gradient:vector="128,128 128,128" \
-       -define gradient:radii="128,128" -fill radial-gradient:'rgb(164,0,0)-rgb(67,1,3)' \
--      -draw "roundRectangle 0,0 256,256 50,50" ${pname}-${version}/icon.png
--    convert ${pname}-${version}/icon.png -size 181.991x181.991 -font ${pkgsi686Linux.liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf \
-+      -draw "roundRectangle 0,0 256,256 50,50" unigine-sanctuary-${finalAttrs.version}/icon.png
-+    convert unigine-sanctuary-${finalAttrs.version}/icon.png -size 181.991x181.991 -font ${pkgsi686Linux.liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf \
-       -pointsize 181.991 -define gradient:center="128,128" -define gradient:vector="128,128 128,128" \
-       -define gradient:radii="46.6974,46.6974" -fill radial-gradient:'rgb(249,197,46)-rgb(218,144,31)' \
--      -stroke none -strokewidth 4.54977 -draw 'text 69.3061,194.247 "S"' ${pname}-${version}/icon.png
-+      -stroke none -strokewidth 4.54977 -draw 'text 69.3061,194.247 "S"' unigine-sanctuary-${finalAttrs.version}/icon.png
- 
-     for RES in 16 24 32 48 64 128 256; do
-       mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
--      convert ${pname}-${version}/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Sanctuary.png
-+      convert unigine-sanctuary-${finalAttrs.version}/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Sanctuary.png
-     done
--    convert ${pname}-${version}/icon.png -resize 128x128 $out/share/icons/Sanctuary.png
-+    convert unigine-sanctuary-${finalAttrs.version}/icon.png -resize 128x128 $out/share/icons/Sanctuary.png
- 
-     runHook postInstall
-   '';
-@@ -88,4 +88,4 @@ pkgsi686Linux.stdenv.mkDerivation rec {
-     ];
-     mainProgram = "Sanctuary";
-   };
--}
-+})
+-  patches = [
+-    # CVE-2025-68431 (https://github.com/strukturag/libheif/security/advisories/GHSA-j87x-4gmq-cqfq)
+-    (fetchpatch {
+-      name = "001-fix-wrong-copy-width-in-overlay-images.patch";
+-      url = "https://github.com/strukturag/libheif/commit/b8c12a7b70f46c9516711a988483bed377b78d46.patch";
+-      hash = "sha256-PzGfcbdWAPdfExbSrPQwpk4v++TcNCXOhtwhgLGM13c=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     cmake
