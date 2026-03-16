@@ -1,15 +1,19 @@
-From: "NullString1" <NullString1@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] objection: fix missing android dependencies and objection agent
-Date: Mon, 16 Mar 2026 14:14:03 +0000
-Message-ID: <498541.c4067969223@nixpkgs.nixlore.dev>
-In-Reply-To: <498541@nixpkgs.nixlore.dev>
-References: <498541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: 5.3.0 -> 5.4.1
+Date: Mon, 16 Mar 2026 15:03:37 +0000
+Message-ID: <498277.c4068335155@nixpkgs.nixlore.dev>
+In-Reply-To: <498277@nixpkgs.nixlore.dev>
+References: <498277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498541#issuecomment-4067969223
-X-GitHub-Login: NullString1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498277#issuecomment-4068335155
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we get this merged?
+Thanks for updating the PR to `v5.4.1` @Ramblurr.
+
+Also, I totally missed the `_secret` thing. But now I don't see any needed changes in the NixOS module.
+
+@NickCao can you clarify what you meant?
