@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gotenberg-client: 0.13.1 -> 0.14.0
-Date: Mon, 16 Mar 2026 06:44:28 +0000
-Message-ID: <500316.patch.587ea6e226bc@nixpkgs.nixlore.dev>
-In-Reply-To: <500316@nixpkgs.nixlore.dev>
-References: <500316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-03-14
+Date: Mon, 16 Mar 2026 06:45:48 +0000
+Message-ID: <500314.r3951757420@nixpkgs.nixlore.dev>
+In-Reply-To: <500314@nixpkgs.nixlore.dev>
+References: <500314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500316/commits/587ea6e226bc29d65964ec7cd01e38d2f2b053a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500314#pullrequestreview-3951757420
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gotenberg-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gotenberg-client/default.nix b/pkgs/development/python-modules/gotenberg-client/default.nix
-index 1570fd1e254a..36cc2a81e674 100644
---- a/pkgs/development/python-modules/gotenberg-client/default.nix
-+++ b/pkgs/development/python-modules/gotenberg-client/default.nix
-@@ -7,14 +7,14 @@
- }:
- buildPythonPackage rec {
-   pname = "gotenberg-client";
--  version = "0.13.1";
-+  version = "0.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "stumpylog";
-     repo = "gotenberg-client";
-     tag = version;
--    hash = "sha256-JYb0+Dj4QowcN+I6MMoWlv+Q5YoK4nfzYB/UNwhnRu8=";
-+    hash = "sha256-BS/QGapok9iaFNfI3G55F0H4CKHPHS85Qs4G6nt043s=";
-   };
- 
-   build-system = [ hatchling ];
+The PR's base branch is set to `master`, and this PR causes 732 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
