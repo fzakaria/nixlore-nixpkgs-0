@@ -1,50 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pychromecast: 14.0.9 -> 14.0.10
-Date: Mon, 16 Mar 2026 15:34:42 +0000
-Message-ID: <500423.c4068562560@nixpkgs.nixlore.dev>
-In-Reply-To: <500423@nixpkgs.nixlore.dev>
-References: <500423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atuin: add nushell-integration test
+Date: Mon, 16 Mar 2026 15:35:41 +0000
+Message-ID: <500432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500423#issuecomment-4068562560
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500432
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A follow-up to #381384.
+This PR adds a `passtru.tests.nushell-integration` for `atuin`.
+The goal is to catch incompatibilities caused by the fact that nushell releases breaking changes frequently.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 500423`
-Commit: `57b0f1c5dccd4e38182a8ab804872041351a7dbe`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+cc @SuperSandro2000 @sciencentistguy @r-vdp
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- catt
-- catt.dist
-- displaycal
-- displaycal.dist
-- ghost
-- ghost.dist
-- gnomecast
-- gnomecast.dist
-- mkchromecast
-- mkchromecast.dist
-- pulseaudio-dlna
-- pulseaudio-dlna.dist
-- python313Packages.pex-entysec
-- python313Packages.pex-entysec.dist
-- python313Packages.pychromecast
-- python313Packages.pychromecast.dist
-- python314Packages.pex-entysec
-- python314Packages.pex-entysec.dist
-- python314Packages.pychromecast
-- python314Packages.pychromecast.dist
-- tauon
-- tauon.dist
-- tests.home-assistant-component-tests.cast
-- tests.home-assistant-component-tests.lovelace
+GitHub: https://github.com/NixOS/nixpkgs/pull/500432
+base-commit: 2e17b494199c1fdfc22ab32343c190e9bf26ede9
