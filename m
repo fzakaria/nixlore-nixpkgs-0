@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] unityhub: 3.14.0 -> 3.15.4
-Date: Mon, 16 Mar 2026 20:29:52 +0000
-Message-ID: <500503.c4070413208@nixpkgs.nixlore.dev>
-In-Reply-To: <500503@nixpkgs.nixlore.dev>
-References: <500503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add isomorph70
+Date: Mon, 16 Mar 2026 20:30:12 +0000
+Message-ID: <500488.c4070414788@nixpkgs.nixlore.dev>
+In-Reply-To: <500488@nixpkgs.nixlore.dev>
+References: <500488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500503#issuecomment-4070413208
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500488#issuecomment-4070414788
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it just be easier to open a manual PR to go to latest
+Thank you for your understanding.
