@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-web: 1.3.13 -> 1.3.24
-Date: Sun, 15 Mar 2026 20:40:52 +0000
-Message-ID: <495113.rc2937322188@nixpkgs.nixlore.dev>
-In-Reply-To: <495113.patch.c6aac500b1a3@nixpkgs.nixlore.dev>
-References: <495113@nixpkgs.nixlore.dev> <495113.patch.c6aac500b1a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rsshub: init module
+Date: Mon, 16 Mar 2026 04:44:57 +0000
+Message-ID: <495256.rc2938119183@nixpkgs.nixlore.dev>
+In-Reply-To: <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
+References: <495256@nixpkgs.nixlore.dev> <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495113#discussion_r2937322188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r2938119183
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -106,12 +106,74 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/services/web-apps/rsshub.nix b/nixos/modules/services/web-apps/rsshub.nix
+> @@ -0,0 +1,141 @@
 > [...]
+> +      '';
+> +    };
 > +
-> +    # Construct new attribute name
-> +    wasm_bindgen_attr="wasm-bindgen-cli_''${wasm_bindgen_version//./_}"
-> +
-> +    # 6. Replace old attribute name in file
-> +    sed -i "s/wasm-bindgen-cli_[0-9_]\+/$wasm_bindgen_attr/g" "$file_path"
-> +
-> +    echo "Successfully updated wasm-bindgen-cli to $wasm_bindgen_attr"
+> +    redis = {
+> +      enable = lib.mkEnableOption "Redis for RSSHub";
+> +      createLocally = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = false;
 
-note: this may require manual interventaion as not every version is packaged.
+Should we make this local by default? And maybe adding some assertions like https://github.com/NixOS/nixpkgs/blob/09612cb5a0972cf82bfadb2a63872376bbf00d2d/nixos/modules/services/misc/db-rest.nix#L100-L113 would be helpful
