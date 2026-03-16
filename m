@@ -1,17 +1,32 @@
-From: "thenonameguy" <thenonameguy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpgo: 2.7.0 -> 2.7.1
-Date: Mon, 16 Mar 2026 10:00:35 +0000
-Message-ID: <499718.r3952703410@nixpkgs.nixlore.dev>
-In-Reply-To: <499718@nixpkgs.nixlore.dev>
-References: <499718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 11.87.4 -> 11.88.3
+Date: Mon, 16 Mar 2026 10:11:46 +0000
+Message-ID: <499965.c4066561963@nixpkgs.nixlore.dev>
+In-Reply-To: <499965@nixpkgs.nixlore.dev>
+References: <499965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499718#pullrequestreview-3952703410
-X-GitHub-Login: thenonameguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499965#issuecomment-4066561963
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@tricktron wants to merge this PR.
 
-Reviewed-by: thenonameguy <thenonameguy@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tricktron is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tricktron is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
