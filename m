@@ -1,41 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] tigerbeetle: 0.16.75 -> 0.16.76
+Subject: [PATCH 1/1] automatic-timezoned: 2.0.122 -> 2.0.123
 Date: Mon, 16 Mar 2026 21:57:24 +0000
-Message-ID: <500528.patch.6406186fb1da@nixpkgs.nixlore.dev>
-In-Reply-To: <500528@nixpkgs.nixlore.dev>
-References: <500528@nixpkgs.nixlore.dev>
+Message-ID: <500529.patch.aa9156542387@nixpkgs.nixlore.dev>
+In-Reply-To: <500529@nixpkgs.nixlore.dev>
+References: <500529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/6406186fb1daa933034dcdbcef56c73e126ddc50
-X-GitHub-Login: xesxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500529/commits/aa9156542387f8c3467e24eadc5c87b635994c10
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tigerbeetle/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-index 7818dd74ba4c..2a497759271e 100644
---- a/pkgs/by-name/ti/tigerbeetle/package.nix
-+++ b/pkgs/by-name/ti/tigerbeetle/package.nix
-@@ -10,14 +10,14 @@ let
-   platform =
-     if stdenvNoCC.hostPlatform.isDarwin then "universal-macos" else stdenvNoCC.hostPlatform.system;
-   hash = builtins.getAttr platform {
--    "universal-macos" = "sha256-zunGCwesR0Twx83q0/2xj1z0ejVJ/7wseR65udTe9Jg=";
--    "x86_64-linux" = "sha256-31RabUcONzxt4E3FkHXHjuq9cCYYjlYt/8C7ElWO8zo=";
--    "aarch64-linux" = "sha256-rAgXpuWHcQL3bUcqKKfmCC+Zq4XoegDUyYn0TrVBgk4=";
-+    "universal-macos" = "sha256-yUiw0y2unr65LUkin0NvdzjCer5YilmRPCmpdoLqWlU=";
-+    "x86_64-linux" = "sha256-GgmjNac0Y+8z45+6er8UvmZ74I0i92Yamkei0D66q+k=";
-+    "aarch64-linux" = "sha256-zh0qTdvifjjCSyIyIUYrqE6RZ23sln0AZAC2Te1ZWRY=";
-   };
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tigerbeetle";
--  version = "0.16.75";
-+  version = "0.16.76";
+diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
+index 50d95ad67b82..672bc93211d3 100644
+--- a/pkgs/by-name/au/automatic-timezoned/package.nix
++++ b/pkgs/by-name/au/automatic-timezoned/package.nix
+@@ -7,16 +7,16 @@
  
-   src = fetchzip {
-     url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/${finalAttrs.version}/tigerbeetle-${platform}.zip";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "automatic-timezoned";
+-  version = "2.0.122";
++  version = "2.0.123";
+ 
+   src = fetchFromGitHub {
+     owner = "maxbrunet";
+     repo = "automatic-timezoned";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-jUmcAAh4gp4uAtwle4GdnVvV82tCyOVLddDKB6IH+gA=";
++    sha256 = "sha256-Czewvy/IJluulgvfnSQDA+FKiHD/13fE5i2wz0AaVxs=";
+   };
+ 
+-  cargoHash = "sha256-vbOlpFUYbHxG397wqiD9ZqmLshhX9lkkdIsFQ7hIX88=";
++  cargoHash = "sha256-C5HT5u4Z7kJm550VfApr2IfMNk4Lhw8nQCNlZzqYeKk=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
