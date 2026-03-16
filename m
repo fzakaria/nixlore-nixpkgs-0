@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meson: 1.10.1 -> 1.10.2
-Date: Mon, 16 Mar 2026 00:50:36 +0000
-Message-ID: <500258.patch.87183d59c1d2@nixpkgs.nixlore.dev>
-In-Reply-To: <500258@nixpkgs.nixlore.dev>
-References: <500258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-functions-core-tools: use runtime packages from sdk
+Date: Mon, 16 Mar 2026 00:54:56 +0000
+Message-ID: <500220.c4064377918@nixpkgs.nixlore.dev>
+In-Reply-To: <500220@nixpkgs.nixlore.dev>
+References: <500220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500258/commits/87183d59c1d2628715d22633c67286b2a8583f33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500220#issuecomment-4064377918
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-index 44662e9b51b9..4f48831753c4 100644
---- a/pkgs/by-name/me/meson/package.nix
-+++ b/pkgs/by-name/me/meson/package.nix
-@@ -16,14 +16,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "1.10.1";
-+  version = "1.10.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "mesonbuild";
-     repo = "meson";
-     tag = version;
--    hash = "sha256-UeSD3lIZ5hz3UsxZ1sCPzUhiekr3WIEiGxu+inyV8vo=";
-+    hash = "sha256-3Zeavn6aW6920gM7yE73Ms1RPCP2GjX9IUL9YGmISfY=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500220`
+Commit: [`d471cf5bd7c0e7ebc25873e5bb9c86091a4badc6`](https://github.com/NixOS/nixpkgs/commit/d471cf5bd7c0e7ebc25873e5bb9c86091a4badc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d471cf5bd7c0e7ebc25873e5bb9c86091a4badc6..pull/500220/head))
+Merge: [`5a58334eab9a9e5de5f986203a242ce4d27d40e7`](https://github.com/NixOS/nixpkgs/commit/5a58334eab9a9e5de5f986203a242ce4d27d40e7)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/23120176278
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azure-functions-core-tools
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- azure-functions-core-tools
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- azure-functions-core-tools
