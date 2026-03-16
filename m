@@ -1,70 +1,24 @@
-From: "Daniel Perez" <danielpza@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/searx: add openFirewall option
-Date: Mon, 16 Mar 2026 12:41:03 +0000
-Message-ID: <500388.patch.abd4cb9ecfa0@nixpkgs.nixlore.dev>
-In-Reply-To: <500388@nixpkgs.nixlore.dev>
-References: <500388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.6.4 -> 3.6.6
+Date: Mon, 16 Mar 2026 12:41:49 +0000
+Message-ID: <500389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500388/commits/abd4cb9ecfa04cad6147dd6c8a093edd7a9a4add
-X-GitHub-Login: danielpza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500389
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an `openFirewall` option to searx module, similar to many other
-modules.
+Bot-based backport to `release-25.11`, triggered by a label in #482502.
 
-This option adds the specified port from `settings.server.port` to
-`networking.firewall.allowedTCPPorts`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/services/networking/searx.nix | 22 +++++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
-diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index 8f09ad170ac7..da48474d776c 100644
---- a/nixos/modules/services/networking/searx.nix
-+++ b/nixos/modules/services/networking/searx.nix
-@@ -54,6 +54,19 @@ in
-         description = "Whether to enable Searx, the meta search engine.";
-       };
- 
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to open the port in the firewall.
-+          Enabling this option adds the port specified in {option}`services.settings.server.port` to {option}`networking.firewall.allowedTCPPorts`.
-+
-+          ::: {.note}
-+          When this option is set to true, {option}`services.settings.server.port` must be set as well or an error will be thrown.
-+          :::
-+        '';
-+      };
-+
-       domain = mkOption {
-         type = types.str;
-         description = ''
-@@ -244,6 +257,13 @@ in
-   ];
- 
-   config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.openFirewall -> cfg.settings ? server.port;
-+        message = "services.searx.settings.server.port must be set when openFirewall is enabled.";
-+      }
-+    ];
-+
-     environment = {
-       etc = {
-         "searxng/favicons.toml" = lib.mkIf (cfg.faviconsSettings != { }) {
-@@ -392,6 +412,8 @@ in
-         isSystemUser = true;
-       };
-     };
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.settings.server.port ]; };
-   };
- 
-   meta.maintainers = with maintainers; [
+GitHub: https://github.com/NixOS/nixpkgs/pull/500389
+base-commit: 94e1dd41ee2e844b1a2c7bd9f6fd0b5e845392db
