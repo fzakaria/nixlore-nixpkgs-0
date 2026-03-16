@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: bump actions/download-artifact from 8.0.0 to 8.0.1
-Date: Mon, 16 Mar 2026 22:09:13 +0000
-Message-ID: <500375.c4070944778@nixpkgs.nixlore.dev>
-In-Reply-To: <500375@nixpkgs.nixlore.dev>
-References: <500375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] python313Packages.swh-{*}: switch to `finalAttrs` pattern, (re) adopt
+Date: Mon, 16 Mar 2026 22:11:17 +0000
+Message-ID: <500321.merged.1773699077@nixpkgs.nixlore.dev>
+In-Reply-To: <500321@nixpkgs.nixlore.dev>
+References: <500321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500375#issuecomment-4070944778
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dependabot recreate
+Merged into master as 9dcdce2ddcdbcbd7b5cf42987f47914ed29642f5.
