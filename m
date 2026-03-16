@@ -1,46 +1,47 @@
 From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerdfetch: 8.5.1 -> 8.5.4
-Date: Mon, 16 Mar 2026 02:57:33 +0000
-Message-ID: <500279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nerdfetch: 8.5.1 -> 8.5.4
+Date: Mon, 16 Mar 2026 02:57:34 +0000
+Message-ID: <500279.patch.bfa4863d312d@nixpkgs.nixlore.dev>
+In-Reply-To: <500279@nixpkgs.nixlore.dev>
+References: <500279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500279/commits/bfa4863d312d31485e9f286c171c4dc4ea1afe0d
 X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [X] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500279
-base-commit: ceba5492e740d491489b5009d2ec46d5ceae57a7
+ pkgs/by-name/ne/nerdfetch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nerdfetch/package.nix b/pkgs/by-name/ne/nerdfetch/package.nix
+index 3db1d4bfbe80..807758ee402f 100644
+--- a/pkgs/by-name/ne/nerdfetch/package.nix
++++ b/pkgs/by-name/ne/nerdfetch/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "nerdfetch";
+-  version = "8.5.1";
++  version = "8.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ThatOneCalculator";
+     repo = "NerdFetch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wt/VpieLuS8cAUlpCdiFysdrjXwgGZ436eMUycTl0S4=";
++    hash = "sha256-tV8Ug7i/BTD+TxUCejwYdGLYauAYos18AnWQ1XgynWs=";
+   };
+ 
+   dontUnpack = true;
+@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "POSIX *nix (Linux, macOS, Android, *BSD, etc) fetch script using Nerdfonts";
+     homepage = "https://github.com/ThatOneCalculator/NerdFetch";
+-    changelog = "https://github.com/ThatOneCalculator/NerdFetch/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/ThatOneCalculator/NerdFetch/releases/tag/${finalAttrs.src.tag}";
+     maintainers = with lib.maintainers; [ ByteSudoer ];
+     license = lib.licenses.mit;
+     mainProgram = "nerdfetch";
