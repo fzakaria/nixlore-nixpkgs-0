@@ -1,30 +1,53 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] python313Packages.swh-model: (re) adopt
-Date: Mon, 16 Mar 2026 07:08:27 +0000
-Message-ID: <500321.patch.b77713276eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] python313Packages.swh-objstorage: switch to `finalAttrs` pattern
+Date: Mon, 16 Mar 2026 07:08:28 +0000
+Message-ID: <500321.patch.77663020a99f@nixpkgs.nixlore.dev>
 In-Reply-To: <500321@nixpkgs.nixlore.dev>
 References: <500321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321/commits/b77713276eeec8d52130fb5d0695ebdb29c32fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321/commits/77663020a99f38b61680f720f4077d149e367427
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/swh-model/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/python-modules/swh-objstorage/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-model/default.nix b/pkgs/development/python-modules/swh-model/default.nix
-index 47fa3396efa5..c93484a07e52 100644
---- a/pkgs/development/python-modules/swh-model/default.nix
-+++ b/pkgs/development/python-modules/swh-model/default.nix
-@@ -79,6 +79,6 @@ buildPythonPackage (finalAttrs: {
-     description = "Implementation of the Data model of the Software Heritage project, used to archive source code artifacts";
-     homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-model";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ drupol ];
+diff --git a/pkgs/development/python-modules/swh-objstorage/default.nix b/pkgs/development/python-modules/swh-objstorage/default.nix
+index 6f127367c293..c0a7bb55d277 100644
+--- a/pkgs/development/python-modules/swh-objstorage/default.nix
++++ b/pkgs/development/python-modules/swh-objstorage/default.nix
+@@ -38,7 +38,7 @@
+   util-linux,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "swh-objstorage";
+   version = "5.1.0";
+   pyproject = true;
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+     group = "swh";
+     owner = "devel";
+     repo = "swh-objstorage";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-NnNT9Lt/LGDIJpUmfkfPn6JnF3k8Usf2UVa88zHPKlg=";
    };
- })
+ 
+@@ -113,10 +113,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-objstorage/-/tags/${src.tag}";
++    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-objstorage/-/tags/${finalAttrs.src.tag}";
+     description = "Content-addressable object storage for the Software Heritage project";
+     homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-objstorage";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ ];
+   };
+-}
++})
