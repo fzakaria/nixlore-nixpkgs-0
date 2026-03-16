@@ -1,27 +1,66 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
-Date: Mon, 16 Mar 2026 20:56:08 +0000
-Message-ID: <500511.rc2942931715@nixpkgs.nixlore.dev>
-In-Reply-To: <500511.patch.fe1475054aac@nixpkgs.nixlore.dev>
-References: <500511@nixpkgs.nixlore.dev> <500511.patch.fe1475054aac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compressed-tensors: 0.14.0 -> 0.14.0.1
+Date: Mon, 16 Mar 2026 21:00:39 +0000
+Message-ID: <500453.c4070568407@nixpkgs.nixlore.dev>
+In-Reply-To: <500453@nixpkgs.nixlore.dev>
+References: <500453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511#discussion_r2942931715
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500453#issuecomment-4070568407
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
-> @@ -54,12 +61,25 @@
-> [...]
-> +          gtk3
-> +          libGL
-> +          vulkan-loader
-> +        ];
-> +
-> +        autoPatchcilRuntimeId = dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system;
-> +        autoPatchcilIgnoreMissingDeps = [
-> +          "libc"
+## `nixpkgs-review` result
 
-@GGG-KILLER `libc` as a library name is special cased by .NET runtimes, so it should probably be ignored by default?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500453`
+Commit: `737d2d821535574eb933a1560322692cf5b50ab3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.compressed-tensors
+- python313Packages.compressed-tensors.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- vllm (python313Packages.vllm)
+- vllm.dist (python313Packages.vllm.dist)
+- python314Packages.compressed-tensors
+- python314Packages.compressed-tensors.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.compressed-tensors
+- python313Packages.compressed-tensors.dist
+- python314Packages.compressed-tensors
+- python314Packages.compressed-tensors.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.compressed-tensors
+- python313Packages.compressed-tensors.dist
+- python314Packages.compressed-tensors
+- python314Packages.compressed-tensors.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.compressed-tensors
+- python313Packages.compressed-tensors.dist
+- python314Packages.compressed-tensors
+- python314Packages.compressed-tensors.dist
