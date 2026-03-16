@@ -1,27 +1,29 @@
-From: "solonovamax" <solonovamax@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] depthai-core: init at 3.5.0
-Date: Mon, 16 Mar 2026 05:30:39 +0000
-Message-ID: <500215.rc2938246562@nixpkgs.nixlore.dev>
-In-Reply-To: <500215.r3951402496@nixpkgs.nixlore.dev>
-References: <500215@nixpkgs.nixlore.dev> <500215.r3951402496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.87.192 -> 1.88.132
+Date: Mon, 16 Mar 2026 05:31:41 +0000
+Message-ID: <500154.c4065151549@nixpkgs.nixlore.dev>
+In-Reply-To: <500154@nixpkgs.nixlore.dev>
+References: <500154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500215#discussion_r2938246562
-X-GitHub-Login: solonovamax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500154#issuecomment-4065151549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/depthai-core/0001-all-patches.patch b/pkgs/by-name/de/depthai-core/0001-all-patches.patch
-> @@ -0,0 +1,525 @@
-> [...]
-> +@@ -257,7 +257,7 @@ bool DeviceGate::HTTPImpl::createSession(
-> +             }
-> + 
-> +             // TODO(themarpe) - Inefficient
-> +-            httplib::MultipartFormDataItems items = {
-> ++            httplib::UploadFormDataItems items = {
-> +                 {"file", std::string(package.begin(), package.end()), "depthai-device-kb-fwp.tar.xz", "application/octet-stream"},
-> +             };
+@buckley310 wants to merge this PR.
 
-should be upstreamed in a PR then pull the patch from the PR, so it can be dropped when merged.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: buckley310 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: buckley310 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
