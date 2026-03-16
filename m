@@ -1,33 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] grafanaPlugins.grafana-lokiexplore-app: 1.0.39 -> 1.0.41
-Date: Mon, 16 Mar 2026 21:58:44 +0000
-Message-ID: <500528.patch.6dc0c02b71da@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] gleam: 1.14.0 -> 1.15.0
+Date: Mon, 16 Mar 2026 21:58:45 +0000
+Message-ID: <500528.patch.e4cacf3debb1@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/6dc0c02b71da58688c14b78046c0782f783e4744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/e4cacf3debb14c8603b9bd7ad62f502a2f3b12bc
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana/plugins/grafana-lokiexplore-app/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gl/gleam/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-index d9d1cddb1661..614e1816d0d5 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
+index e6ee6cc036e4..419f9672fbea 100644
+--- a/pkgs/by-name/gl/gleam/package.nix
++++ b/pkgs/by-name/gl/gleam/package.nix
+@@ -16,16 +16,16 @@
  
- grafanaPlugin {
-   pname = "grafana-lokiexplore-app";
--  version = "1.0.39";
--  zipHash = "sha256-wQihdZ2Oj3ukdNvZP1hFWx4vI882GLWDhGCqzFAuSC0=";
-+  version = "1.0.41";
-+  zipHash = "sha256-hOsiRHj32ydvNsSugFviw4NMVqjg11n7hIxVNr9dcA0=";
-   meta = {
-     description = "Browse Loki logs without the need for writing complex queries";
-     license = lib.licenses.agpl3Only;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gleam";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = "gleam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KAk5tz7Dlq6cxNv3CTd8lOx7lxuK5do6aSajp0NFBw0=";
++    hash = "sha256-y4D4e2zpa3WxUcO0XtuiY8KP+Y1LkNHKK675ZqbOHDU=";
+   };
+ 
+-  cargoHash = "sha256-v7+D8mlvJbEjJZinLYHum93PuHOWBVzJKno19qPbZWs=";
++  cargoHash = "sha256-e0MwqNJHiKoPaWxI38codA3BcYp3j1kcnrvFzPc8roE=";
+ 
+   nativeBuildInputs = [
+     pkg-config
