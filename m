@@ -1,15 +1,24 @@
-From: "xesxen" <xesxen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ldns: 1.8.4 -> 1.9.0
-Date: Mon, 16 Mar 2026 22:15:33 +0000
-Message-ID: <500528.closed.1773699333@nixpkgs.nixlore.dev>
-In-Reply-To: <500528@nixpkgs.nixlore.dev>
-References: <500528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
+Date: Mon, 16 Mar 2026 22:18:32 +0000
+Message-ID: <500534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528
-X-GitHub-Login: xesxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.11`, triggered by a label in #498332.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500534
+base-commit: 4a70bc0aad3268534a958948c168f1562f2c5e86
