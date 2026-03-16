@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] openpgp-card-tools: 0.11.11 -> 0.11.12
-Date: Mon, 16 Mar 2026 21:57:58 +0000
-Message-ID: <500528.patch.9db626130941@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] glrnvim: 1.5.0 -> 1.6.0
+Date: Mon, 16 Mar 2026 21:57:59 +0000
+Message-ID: <500528.patch.101684f21415@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/9db62613094137500e45323c2fbe565f102646d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/101684f21415891e6d938958693425905746f4b7
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openpgp-card-tools/package.nix | 6 +++---
+ pkgs/by-name/gl/glrnvim/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openpgp-card-tools/package.nix b/pkgs/by-name/op/openpgp-card-tools/package.nix
-index 74d9d1c303f5..20e2eeafd1a7 100644
---- a/pkgs/by-name/op/openpgp-card-tools/package.nix
-+++ b/pkgs/by-name/op/openpgp-card-tools/package.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/by-name/gl/glrnvim/package.nix b/pkgs/by-name/gl/glrnvim/package.nix
+index a876d7e362df..2f4277a315cc 100644
+--- a/pkgs/by-name/gl/glrnvim/package.nix
++++ b/pkgs/by-name/gl/glrnvim/package.nix
+@@ -6,16 +6,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "openpgp-card-tools";
--  version = "0.11.11";
-+  version = "0.11.12";
+   pname = "glrnvim";
+-  version = "1.5.0";
++  version = "1.6.0";
  
-   src = fetchFromCodeberg {
-     owner = "openpgp-card";
-     repo = "openpgp-card-tools";
+   src = fetchFromGitHub {
+     owner = "beeender";
+     repo = "glrnvim";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-4kmBWbfB9A36359zhR5fz0XFcN839gTtJFRFhJL1lL0=";
-+    hash = "sha256-vnyDgFs195QMZtcjBu/fOj5YnqpF1jyCS0KzR1k2HWM=";
+-    hash = "sha256-fyJ3k1CBrxL6It8x9jNumzCuhXug6eB/fuvPUQYEc4A=";
++    hash = "sha256-gfcSii45EH6+3nwoUqZv47EPh3ISQE7SeHJWeTXOQz8=";
    };
  
--  cargoHash = "sha256-kXBPDwHkoB/W2sSIjChf4VnoNykvIKSSIv8YsW3iu1Y=";
-+  cargoHash = "sha256-T0ehazHODSMpQqVx/6rQS+1cWNaYaojLyiHOYwchuwY=";
+-  cargoHash = "sha256-xDa2aMWx09dEbRDops2HwYSl/KMA7CeFqS2bnxX/8w8=";
++  cargoHash = "sha256-8sKY5uqWap01klJlZ3CnLAqRFeRSbt7K7jRL8XPDBQ4=";
  
-   nativeBuildInputs = [
-     installShellFiles
+   postInstall = ''
+     install -Dm644 glrnvim.desktop -t $out/share/applications
