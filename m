@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: pin python-roborock to 4.15.0 for 2026.2.x compatibility
-Date: Mon, 16 Mar 2026 15:22:52 +0000
-Message-ID: <500419.c4068469575@nixpkgs.nixlore.dev>
-In-Reply-To: <500419@nixpkgs.nixlore.dev>
-References: <500419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galaxy-buds-client: pin dotnet sdk to 10_0_1xx
+Date: Mon, 16 Mar 2026 15:23:15 +0000
+Message-ID: <500221.merged.1773674595@nixpkgs.nixlore.dev>
+In-Reply-To: <500221@nixpkgs.nixlore.dev>
+References: <500221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500419#issuecomment-4068469575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500221
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2026.3.1 is already on the way, so I would suggest to just sit it out until then.
-
-https://github.com/NixOS/nixpkgs/pull/496442 and #497493
+Merged into master as 04dc2aa746a5bb5942b3072c48cd533350ecd35b.
