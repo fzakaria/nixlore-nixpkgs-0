@@ -1,22 +1,17 @@
-From: "rprije" <rprije@users.noreply.github.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium,google-chrome,electron: Gets stuck on `Etc/Unknown` (UTC) if `systemd-timedated` sets `/etc/localtime`
-Date: Mon, 16 Mar 2026 01:09:05 +0000
-Message-ID: <499098.c4064435003@nixpkgs.nixlore.dev>
-In-Reply-To: <499098@nixpkgs.nixlore.dev>
-References: <499098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-structlog: 9.1.1 -> 10.0.0
+Date: Mon, 16 Mar 2026 02:37:15 +0000
+Message-ID: <499432.c4064681527@nixpkgs.nixlore.dev>
+In-Reply-To: <499432@nixpkgs.nixlore.dev>
+References: <499432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499098#issuecomment-4064435003
-X-GitHub-Login: rprije
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499432#issuecomment-4064681527
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```$ echo $TZ
-$ echo ${TZ:-not set}
-not set
-$```
+> inventree is broken on master.
 
-```$ file -L /etc/localtime 
-/etc/localtime: timezone data (fat), version 2, no gmt time flags, 4 std time flags, no leap seconds, 154 transition times, 4 local time types, 14 abbreviation chars
-```
+Yes, I will fix it
