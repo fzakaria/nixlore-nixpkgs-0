@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: 3.7.1 -> 3.7.2
-Date: Mon, 16 Mar 2026 13:04:45 +0000
-Message-ID: <500398.patch.e7bca6cdcc37@nixpkgs.nixlore.dev>
-In-Reply-To: <500398@nixpkgs.nixlore.dev>
-References: <500398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.6.4 -> 3.6.6
+Date: Mon, 16 Mar 2026 13:05:37 +0000
+Message-ID: <500389.merged.1773666337@nixpkgs.nixlore.dev>
+In-Reply-To: <500389@nixpkgs.nixlore.dev>
+References: <500389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500398/commits/e7bca6cdcc3756aca9f906ec53b78b6f97e33317
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500389
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-loki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gr/grafana-loki/package.nix b/pkgs/by-name/gr/grafana-loki/package.nix
-index cbe588cfb5b4..c712c39e49eb 100644
---- a/pkgs/by-name/gr/grafana-loki/package.nix
-+++ b/pkgs/by-name/gr/grafana-loki/package.nix
-@@ -9,14 +9,14 @@
- }:
- 
- buildGoModule (finalAttrs: {
--  version = "3.7.1";
-+  version = "3.7.2";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-SSsTwqk6Cebk5dtSdPQzn3jrwMluoQgsd8JsV2WhaTY=";
-+    hash = "sha256-2VM5/SMgjxHraP+7H+AmDor9g4r+xglhqd/cVL7mCgQ=";
-   };
- 
-   vendorHash = null;
+Merged into release-25.11 as c772ccd234d5b13c44eda923c48457e1fd3c7d8b.
