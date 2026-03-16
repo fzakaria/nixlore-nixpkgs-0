@@ -1,133 +1,119 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.lmstudio: init at 1.5.0
-Date: Mon, 16 Mar 2026 18:45:30 +0000
-Message-ID: <500483.patch.aed1aaa09a2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.outlines: 1.2.9 -> 1.2.12
+Date: Mon, 16 Mar 2026 18:45:31 +0000
+Message-ID: <500483.patch.4176f9ee65f5@nixpkgs.nixlore.dev>
 In-Reply-To: <500483@nixpkgs.nixlore.dev>
 References: <500483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500483/commits/aed1aaa09a2ac35996b58afb96d757cef512fca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500483/commits/4176f9ee65f5a14c5089be55dcb226cf3f6a9feb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lmstudio/default.nix       | 94 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 96 insertions(+)
- create mode 100644 pkgs/development/python-modules/lmstudio/default.nix
+Diff: https://github.com/outlines-dev/outlines/compare/1.2.9...1.2.12
 
-diff --git a/pkgs/development/python-modules/lmstudio/default.nix b/pkgs/development/python-modules/lmstudio/default.nix
-new file mode 100644
-index 000000000000..10fce8805d42
---- /dev/null
-+++ b/pkgs/development/python-modules/lmstudio/default.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  pdm-backend,
-+
-+  # dependencies
-+  anyio,
-+  httpx,
-+  httpx-ws,
-+  msgspec,
-+  typing-extensions,
-+
-+  # tests
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
-+
+Changelog: https://github.com/dottxt-ai/outlines/releases/tag/1.2.12
+---
+ .../python-modules/outlines/default.nix       | 41 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
+index c954547e11ec..3b30f9a8e0ab 100644
+--- a/pkgs/development/python-modules/outlines/default.nix
++++ b/pkgs/development/python-modules/outlines/default.nix
+@@ -31,6 +31,7 @@
+   google-genai,
+   iso3166,
+   jax,
++  lmstudio,
+   llama-cpp-python,
+   mistralai,
+   ollama,
+@@ -41,26 +42,41 @@
+   tensorflow,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "lmstudio";
-+  version = "1.5.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lmstudio-ai";
-+    repo = "lmstudio-python";
+   pname = "outlines";
+-  version = "1.2.9";
++  version = "1.2.12";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "outlines-dev";
+     repo = "outlines";
+-    tag = version;
+-    hash = "sha256-QuS8IokiOPJeh59+W4FLoE9dvBCChf2li70+Ex3aIwg=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-3LOoCWoQ7eXRPXHRio9Rtle07HcV3ZrWkrtVVY6mvfI=";
-+  };
++    hash = "sha256-DPxtvaEbPv3go2WD9lqXB6AfTSmIA+MsqZwxXVcpyXk=";
+   };
+ 
++  # Fix mistralai>=2.0 compatibility
++  postPatch = ''
++    substituteInPlace tests/models/test_mistral_type_adapter.py \
++      --replace-fail \
++        "from mistralai import (" \
++        "from mistralai.client.models import ("
 +
-+  build-system = [
-+    pdm-backend
-+  ];
++    substituteInPlace outlines/models/mistral.py \
++      --replace-fail \
++        "from mistralai import UserMessage" \
++        "from mistralai.client.models import UserMessage"
 +
-+  dependencies = [
-+    anyio
-+    httpx
-+    httpx-ws
-+    msgspec
-+    typing-extensions
-+  ];
++    substituteInPlace outlines/models/mistral.py tests/models/test_mistral.py \
++      --replace-fail \
++        "from mistralai import Mistral" \
++        "from mistralai.client import Mistral"
++  '';
 +
-+  pythonImportsCheck = [ "lmstudio" ];
+   build-system = [
+     setuptools
+     setuptools-scm
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "outlines_core"
+-  ];
+   dependencies = [
+     cloudpickle
+     datasets
+@@ -94,6 +110,7 @@ buildPythonPackage rec {
+     iso3166
+     jax
+     llama-cpp-python
++    lmstudio
+     mistralai
+     ollama
+     openai
+@@ -109,11 +126,17 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
++    # Incompatible with latest mistralai (AssertionError: assert False)
++    "test_mistral_type_adapter_input_chat"
++    "test_mistral_type_adapter_input_list"
++    "test_mistral_type_adapter_input_text"
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # lmstudio.LMStudioRuntimeError: Local API host port is not yet resolved.
-+    "test_session_disconnected_async"
-+  ];
-+
-+  disabledTestPaths = [
-+    # ModuleNotFoundError: No module named 'pytest_subtests'
-+    "tests/async/test_model_catalog_async.py"
-+    "tests/sync/test_model_catalog_sync.py"
-+    "tests/test_inference.py"
-+
-+    # lmstudio.LMStudioRuntimeError: Local API host port is not yet resolved.
-+    "tests/async/test_embedding_async.py"
-+    "tests/async/test_images_async.py"
-+    "tests/async/test_inference_async.py"
-+    "tests/async/test_llm_async.py"
-+    "tests/async/test_model_handles_async.py"
-+    "tests/async/test_repository_async.py"
-+    "tests/async/test_sdk_bypass_async.py"
-+    "tests/sync/test_embedding_sync.py"
-+    "tests/sync/test_images_sync.py"
-+    "tests/sync/test_inference_sync.py"
-+    "tests/sync/test_llm_sync.py"
-+    "tests/sync/test_model_handles_sync.py"
-+    "tests/sync/test_repository_sync.py"
-+    "tests/sync/test_sdk_bypass_sync.py"
-+    "tests/test_convenience_api.py"
-+    "tests/test_logging.py"
-+    "tests/test_plugin_examples.py"
-+    "tests/test_sessions.py"
-+    "tests/test_timeouts.py"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "LM Studio Python SDK";
-+    homepage = "https://github.com/lmstudio-ai/lmstudio-python";
-+    changelog = "https://github.com/lmstudio-ai/lmstudio-python/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
+     # Try to dowload models from Hugging Face Hub
+     "test_application_callable_call"
+     "test_application_generator_reuse"
+     "test_application_template_call"
+     "test_application_template_error"
++    "test_check_hf_chat_template"
+     "test_generator_black_box_async_processor"
+     "test_generator_black_box_sync_processor"
+     "test_generator_init_multiple_output_type"
+@@ -226,8 +249,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Structured text generation";
+     homepage = "https://github.com/outlines-dev/outlines";
+-    changelog = "https://github.com/dottxt-ai/outlines/releases/tag/${version}";
++    changelog = "https://github.com/dottxt-ai/outlines/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ lach ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 426268b1a572..59ff11bcb22c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9209,6 +9209,8 @@ self: super: with self; {
- 
-   lmnotify = callPackage ../development/python-modules/lmnotify { };
- 
-+  lmstudio = callPackage ../development/python-modules/lmstudio { };
-+
-   lmtpd = callPackage ../development/python-modules/lmtpd { };
- 
-   lnkparse3 = callPackage ../development/python-modules/lnkparse3 { };
