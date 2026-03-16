@@ -1,67 +1,46 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntpd-rs: cleanup, fetch upstream certificates patch
-Date: Mon, 16 Mar 2026 22:52:01 +0000
-Message-ID: <500513.rc2943419504@nixpkgs.nixlore.dev>
-In-Reply-To: <500513.patch.d8a7f344d2d9@nixpkgs.nixlore.dev>
-References: <500513@nixpkgs.nixlore.dev> <500513.patch.d8a7f344d2d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.11] telegram-desktop: 6.4.1 -> 6.6.2, _64gram: 1.1.93 -> 1.1.94
+Date: Mon, 16 Mar 2026 22:52:51 +0000
+Message-ID: <500542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500513#discussion_r2943419504
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500542
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
-> @@ -25,55 +25,60 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  ];
-> +
-> +  # Remove after ntpd-rs > 1.7.1
-> +  patches = [
-> +    (fetchpatch2 {
-> +      url = "https://github.com/pendulum-project/ntpd-rs/commit/1df0cc959248612faf705f2fd69f53057fd0372e.patch";
-> +      sha256 = "sha256-2Yicq8P4TQJbhOSOVOXGmVAWEJdsDdaXKiQX40Z/oZY=";
-> +    })
+## Things done
 
-I had applied this patch the other day and tests failed. The same seems to happen here
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-## `nixpkgs-review` result
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 500513`
-Commit: `b5e1ec3dc29634f3ab4e6a9a7946fd685f03b96b`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- ntpd-rs
-- ntpd-rs.man
-
----
-
-Error logs: `x86_64-linux`
-
-ntpd-rs
-<pre>
----- daemon::ntp_source::tests::test_deny_stops_poll stdout ----
-
-thread &#x27;daemon::ntp_source::tests::test_deny_stops_poll&#x27; (4460) panicked at ntpd/src/daemon/ntp_source.rs:753:13:
-assertion failed: timestamp.is_some()
-
----- daemon::server::tests::test_server_serves stdout ----
-
-thread &#x27;daemon::server::tests::test_server_serves&#x27; (4465) panicked at ntpd/src/daemon/server.rs:331:14:
-called `Result::unwrap()` on an `Err` value: Elapsed(())
-
-failures:
-    daemon::ntp_source::tests::test_deny_stops_poll
-    daemon::ntp_source::tests::test_timeroundtrip
-    daemon::server::tests::test_server_serves
-
-test result: FAILED. 60 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s
-
-error: test failed, to rerun pass `-p ntpd --lib`</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/500542
+base-commit: 507bd7bbe02904fe9afa9ab21b45f74824c15e8d
