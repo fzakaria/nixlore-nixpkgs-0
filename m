@@ -1,19 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 8.2.0 -> 8.2.1
-Date: Mon, 16 Mar 2026 22:21:23 +0000
-Message-ID: <500518.r3956998050@nixpkgs.nixlore.dev>
-In-Reply-To: <500518@nixpkgs.nixlore.dev>
-References: <500518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsign: 0.7 -> 0.9.6
+Date: Mon, 16 Mar 2026 22:23:35 +0000
+Message-ID: <500527.r3957010952@nixpkgs.nixlore.dev>
+In-Reply-To: <500527@nixpkgs.nixlore.dev>
+References: <500527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500518#pullrequestreview-3956998050
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500527#pullrequestreview-3957010952
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Runs fine on `x86_64-linux`.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
