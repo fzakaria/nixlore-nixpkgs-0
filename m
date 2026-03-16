@@ -1,23 +1,15 @@
-From: "f0rki" <f0rki@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.habanero: adding missing dependencies
-Date: Mon, 16 Mar 2026 06:35:27 +0000
-Message-ID: <497160.rc2938430232@nixpkgs.nixlore.dev>
-In-Reply-To: <497160.rc2937352584@nixpkgs.nixlore.dev>
-References: <497160@nixpkgs.nixlore.dev> <497160.rc2937352584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.709 -> 0.712
+Date: Mon, 16 Mar 2026 06:39:18 +0000
+Message-ID: <497322.merged.1773643158@nixpkgs.nixlore.dev>
+In-Reply-To: <497322@nixpkgs.nixlore.dev>
+References: <497322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497160#discussion_r2938430232
-X-GitHub-Login: f0rki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497322
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/habanero/default.nix b/pkgs/development/python-modules/habanero/default.nix
-> @@ -30,6 +32,8 @@ buildPythonPackage rec {
->      httpx
->      tqdm
->      urllib3
-> +    packaging
-> +    pyyaml
-
-Is this true also for the latest release version 2.3.0? Haven't looked at the code yet, if there are any uses of pyyaml outside of tests.
+Merged into master as 5b013e02ceb1aa0a8059817b1a8ab46dab86f4b4.
