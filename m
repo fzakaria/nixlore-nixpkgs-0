@@ -1,39 +1,63 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.langchain: 1.2.10 -> 1.2.12
-Date: Mon, 16 Mar 2026 23:19:15 +0000
-Message-ID: <500549.patch.c9e7ce083acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.langchain-aws: 1.3.1 -> 1.4.0
+Date: Mon, 16 Mar 2026 23:19:16 +0000
+Message-ID: <500549.patch.69ce1dce7020@nixpkgs.nixlore.dev>
 In-Reply-To: <500549@nixpkgs.nixlore.dev>
 References: <500549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500549/commits/c9e7ce083acb0e9d78c2d7c78319c62d703d150c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500549/commits/69ce1dce702059555e10ae47182f326fd38a0c7e
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langchain-aws/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index cb439c307d79..c8443c4360ef 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -46,14 +46,14 @@
+diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+index a1b15105683a..8234d482ebdf 100644
+--- a/pkgs/development/python-modules/langchain-aws/default.nix
++++ b/pkgs/development/python-modules/langchain-aws/default.nix
+@@ -8,13 +8,14 @@
+ 
+   # dependencies
+   boto3,
++  langchain,
+   langchain-core,
+   numpy,
+   pydantic,
+ 
+   # optional-dependencies
+-  langchain-anthropic,
+   anthropic,
++  langchain-anthropic,
+ 
+   # tests
+   langchain-tests,
+@@ -28,14 +29,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain";
--  version = "1.2.10";
-+  version = "1.2.12";
+   pname = "langchain-aws";
+-  version = "1.3.1";
++  version = "1.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain==${finalAttrs.version}";
--    hash = "sha256-Icgka7z1wLuxEjUO5baxMya7KfltYsK8TXtCMg73E1Q=";
-+    hash = "sha256-Z0noVsSu0OZchynlJSkIe0p076/0nay+1uS2ZXnztns=";
+     repo = "langchain-aws";
+     tag = "langchain-aws==${finalAttrs.version}";
+-    hash = "sha256-hKMTzN2NVMSMCVsFroFFUM0embz8KHbDnmunwOb9ofw=";
++    hash = "sha256-1zeZsLff0dcn9rJZu6zR6l/oXvXPXNTqKo0Ma+cXafo=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/langchain_v1";
+   postPatch = ''
+@@ -49,6 +50,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     boto3
++    langchain
+     langchain-core
+     numpy
+     pydantic
