@@ -1,17 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.iserv-proxy: fix on GHC 9.6
-Date: Mon, 16 Mar 2026 10:27:14 +0000
-Message-ID: <488080.r3952860758@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 12:18:41 +0000
+Message-ID: <488080.c4067255439@nixpkgs.nixlore.dev>
 In-Reply-To: <488080@nixpkgs.nixlore.dev>
 References: <488080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488080#pullrequestreview-3952860758
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488080#issuecomment-4067255439
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488080`
+Commit: `8a5a110275962ad1fa8295f973797238399142fe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.iserv-proxy
+- haskellPackages.iserv-proxy.doc
