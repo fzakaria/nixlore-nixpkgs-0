@@ -1,12 +1,12 @@
 From: "arch-fan" <arch-fan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pear-desktop: add configurable launch flags
-Date: Mon, 16 Mar 2026 15:31:45 +0000
-Message-ID: <500157.rc2941146800@nixpkgs.nixlore.dev>
-In-Reply-To: <500157.rc2941031482@nixpkgs.nixlore.dev>
-References: <500157@nixpkgs.nixlore.dev> <500157.rc2941031482@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 15:31:55 +0000
+Message-ID: <500157.rc2941148449@nixpkgs.nixlore.dev>
+In-Reply-To: <500157.rc2941032251@nixpkgs.nixlore.dev>
+References: <500157@nixpkgs.nixlore.dev> <500157.rc2941032251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500157#discussion_r2941146800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500157#discussion_r2941148449
 X-GitHub-Login: arch-fan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    nix-update-script,
 > +
 > +  # Extra Chromium/Electron flags for driver-specific GPU tuning.
+> +  commandLineArgs ? "",
 
 Done
