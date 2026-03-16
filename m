@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] dosage-tracker: 2.1.3 -> 2.1.4
-Date: Mon, 16 Mar 2026 21:58:30 +0000
-Message-ID: <500528.patch.e41e3a09c0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] soco-cli: 0.4.82 -> 0.4.83
+Date: Mon, 16 Mar 2026 21:58:31 +0000
+Message-ID: <500528.patch.f9af5f050cbb@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/e41e3a09c0ef8ec58717daaa81f3db6af0a45b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/f9af5f050cbbbcba6f5b4dd147f1e6f47b6b3a61
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
+ pkgs/by-name/so/soco-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
-index 8b52081296b5..a6f69e4f19c1 100644
---- a/pkgs/by-name/do/dosage-tracker/package.nix
-+++ b/pkgs/by-name/do/dosage-tracker/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/so/soco-cli/package.nix b/pkgs/by-name/so/soco-cli/package.nix
+index 164b03a09991..64b24edf3b52 100644
+--- a/pkgs/by-name/so/soco-cli/package.nix
++++ b/pkgs/by-name/so/soco-cli/package.nix
+@@ -6,14 +6,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dosage";
--  version = "2.1.3";
-+  version = "2.1.4";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "soco-cli";
+-  version = "0.4.82";
++  version = "0.4.83";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "diegopvlk";
-     repo = "Dosage";
+     owner = "avantrec";
+     repo = "soco-cli";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-nQbW2UUzd/Nz9NNjwQfbmbE/ywHSmadUmGJ/BDy/IuY=";
-+    hash = "sha256-fp+BXT/HpoceFogn8oeRVEKGCqOVLTc8lca2epn3D78=";
+-    hash = "sha256-kD+78dNQ/dff8y9/A3qdIrARStkal3Eu7/plG0T1CrQ=";
++    hash = "sha256-sVu6mizqUy9AdwGRciez1wnBPTnUcIRBjkAM+IY3n0E=";
    };
  
-   # https://github.com/NixOS/nixpkgs/issues/318830
+   build-system = with python3.pkgs; [ setuptools ];
