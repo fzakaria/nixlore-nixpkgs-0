@@ -1,42 +1,34 @@
-From: "Bergschrat1" <Bergschrat1@users.noreply.github.com>
+From: "Josua Kehlenbach" <dev@josuakehlenbach.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckdb: 1.4.4 -> 1.5.0
-Date: Mon, 16 Mar 2026 20:23:20 +0000
-Message-ID: <500502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckdb: 1.4.4 -> 1.5.0
+Date: Mon, 16 Mar 2026 20:23:21 +0000
+Message-ID: <500502.patch.303d86bde475@nixpkgs.nixlore.dev>
+In-Reply-To: <500502@nixpkgs.nixlore.dev>
+References: <500502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500502/commits/303d86bde4759f875728e481de91b2b936540635
 X-GitHub-Login: Bergschrat1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
   https://github.com/duckdb/duckdb/releases/tag/v1.5.0
-
-Updating to duckdb v1.5.0 (https://duckdb.org/2026/03/09/announcing-duckdb-150)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500502
-base-commit: af171fec303734c30ae247a5b6f353bb3f44b872
+ pkgs/by-name/du/duckdb/versions.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/du/duckdb/versions.json b/pkgs/by-name/du/duckdb/versions.json
+index c570a27d61ca..7eba751dbcf1 100644
+--- a/pkgs/by-name/du/duckdb/versions.json
++++ b/pkgs/by-name/du/duckdb/versions.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "1.4.4",
+-  "rev": "6ddac802ffa9bcfbcc3f5f0d71de5dff9b0bc250",
+-  "hash": "sha256-h9Mldv29u47DnFOCN28HBHWz8daFGE/Nj1JcnNhhQ5Q=",
+-  "python_hash": "sha256-860KbaM7Ojp4Qwm5x5WPQg176XKOYayk8pLVaUAuC4M="
++  "version": "1.5.0",
++  "rev": "3a3967aa8190d0a2d1931d4ca4f5d920760030b4",
++  "hash": "sha256-nTtLs3we5LVV1yBRWqJJDCBVxA+TPKwW+t/5oONUSS4=",
++  "python_hash": "sha256-zQM5I61GBzEM3Hm0J/ZFxE9jzLq78poTf3kcSS0MaFw="
+ }
