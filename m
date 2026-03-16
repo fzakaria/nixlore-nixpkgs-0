@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pykka: 4.4.1 -> 4.4.2
-Date: Mon, 16 Mar 2026 11:53:23 +0000
-Message-ID: <500381.patch.a468c13a407c@nixpkgs.nixlore.dev>
-In-Reply-To: <500381@nixpkgs.nixlore.dev>
-References: <500381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vulkan-caps-viewer: 4.03 -> 4.11, fix license and move to pkgs/by-name
+Date: Mon, 16 Mar 2026 11:56:53 +0000
+Message-ID: <500097.c4067135386@nixpkgs.nixlore.dev>
+In-Reply-To: <500097@nixpkgs.nixlore.dev>
+References: <500097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500381/commits/a468c13a407c7e781b84b80d494b3585f74fd652
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500097#issuecomment-4067135386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pykka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@PedroHLC wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
-index 35954461182e..96b37163576f 100644
---- a/pkgs/development/python-modules/pykka/default.nix
-+++ b/pkgs/development/python-modules/pykka/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pykka";
--  version = "4.4.1";
-+  version = "4.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jodal";
-     repo = "pykka";
-     tag = "v${version}";
--    hash = "sha256-61Dr8V2LILGNveVi6eD0OODXF/a8m8I5/H9MfyIr9Dg=";
-+    hash = "sha256-ij5djc+6CjIC9HLxOJorMFdNRnxOoS37+oAmI8Lo5pc=";
-   };
- 
-   build-system = [ hatchling ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PedroHLC is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
