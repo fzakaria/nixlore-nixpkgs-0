@@ -1,24 +1,24 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GStreamer DVB Subtitles Out-Of-Bounds Write Remote Code Execution Vulnerability
-Date: Mon, 16 Mar 2026 10:07:40 +0000
-Message-ID: <500357@nixpkgs.nixlore.dev>
+Subject: GStreamer rtpqdm2depay Heap-based Buffer Overflow Remote Code Execution Vulnerability
+Date: Mon, 16 Mar 2026 10:07:43 +0000
+Message-ID: <500358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500358
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-2923](https://nvd.nist.gov/vuln/detail/CVE-2026-2923)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0666)
+- [CVE-2026-3085](https://nvd.nist.gov/vuln/detail/CVE-2026-3085)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0667)
 - affected package maintainers: cc @ttuegel, @matthewbauer
 
 ## Description
 
-GStreamer DVB Subtitles Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.
+GStreamer rtpqdm2depay Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.
 
-The specific flaw exists within the handling of coordinates. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28838.
+The specific flaw exists within the processing of X-QDM RTP payloads. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28851.
 
 Affected packages
 - `gst_all_1.gstreamer` (1.26.5@nixos-25.11, 1.26.5@nixos-unstable)
@@ -29,4 +29,4 @@ OSS Sec announcement: https://www.openwall.com/lists/oss-security/2026/03/16/2
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500357
+GitHub: https://github.com/NixOS/nixpkgs/issues/500358
