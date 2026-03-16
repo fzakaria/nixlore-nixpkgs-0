@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.python-roborock: Incompatible with home-assistant 2026.2.x, requires 2026.3.x
-Date: Mon, 16 Mar 2026 15:47:40 +0000
-Message-ID: <500395.c4068662322@nixpkgs.nixlore.dev>
-In-Reply-To: <500395@nixpkgs.nixlore.dev>
-References: <500395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-cli: 0.4.0 -> 0.4.1
+Date: Mon, 16 Mar 2026 15:48:24 +0000
+Message-ID: <500393.c4068667458@nixpkgs.nixlore.dev>
+In-Reply-To: <500393@nixpkgs.nixlore.dev>
+References: <500393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500395#issuecomment-4068662322
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500393#issuecomment-4068667458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`home-assistant.tests.components.roborock` builds successfully. I suggest you add a test upstream that would help us detect this in the future.
+@0xda157 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: 0xda157 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0xda157 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
