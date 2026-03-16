@@ -1,46 +1,35 @@
-From: "Isomorph70" <Isomorph70@users.noreply.github.com>
+From: =?utf-8?q?Svend_Haugaard_S=C3=B8rensen?= <shs@demosophia.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cups-fuji-xerox-c525-a: init at 1.0-2_i386
-Date: Mon, 16 Mar 2026 22:03:57 +0000
-Message-ID: <500532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add isomorph70
+Date: Mon, 16 Mar 2026 22:03:58 +0000
+Message-ID: <500532.patch.bf01cd4ddff4@nixpkgs.nixlore.dev>
+In-Reply-To: <500532@nixpkgs.nixlore.dev>
+References: <500532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500532/commits/bf01cd4ddff4f589c08d6623d038eb5fbc373513
 X-GitHub-Login: Isomorph70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500532
-base-commit: 9fb474db1fbb8abd43847d799ae5d69ca6421128
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc686617e69b..cae32b4de46b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11553,6 +11553,12 @@
+     githubId = 13622947;
+     keys = [ { fingerprint = "1412 816B A9FA F62F D051 1975 D3E1 B013 B463 1293"; } ];
+   };
++  isomorph70 = {
++    name = "Svend Haugaard Sørensen";
++    github = "Isomorph70";
++    githubId = 37809106;
++    email = "isomorph70+os@gmail.com";
++  };
+   isotoxal = {
+     name = "Abhinav Kuruvila Joseph";
+     email = "abhinavkuruvila@proton.me";
