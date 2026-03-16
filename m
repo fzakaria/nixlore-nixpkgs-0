@@ -1,15 +1,32 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rakudo_2025.12_=E2=86=92_2026.02?=
-Date: Mon, 16 Mar 2026 12:56:26 +0000
-Message-ID: <496308.closed.1773665786@nixpkgs.nixlore.dev>
-In-Reply-To: <496308@nixpkgs.nixlore.dev>
-References: <496308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
+Date: Mon, 16 Mar 2026 22:00:43 +0000
+Message-ID: <496325.rc2943200057@nixpkgs.nixlore.dev>
+In-Reply-To: <496325.patch.f7767d001de0@nixpkgs.nixlore.dev>
+References: <496325@nixpkgs.nixlore.dev> <496325.patch.f7767d001de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496308
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#discussion_r2943200057
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
+> @@ -0,0 +1,299 @@
+> [...]
+> +
+> +            environment = optionalAttrs wantsPodman {
+> +              DOCKER_HOST = "unix:///run/podman/podman.sock";
+> +            };
+> +
+> +            path = [ pkgs.coreutils ] ++ lib.optionals wantsHost instance.hostPackages;
+> +
+> +            serviceConfig = {
+
+As per discussion on matrix:
+Maybe we should add something like `ExecPaths = lib.optionals wantsHost [ "<working dir>" ];`?
+
+As far as I can tell this is not documented anywhere, but systemd will by default remount home directory of the `DynamicUser`, and will do so with `noexec`, unless said path is inside `ExecPaths`. This is problematic when running on `host`, because trying to execute any binary file that's inside `/var/lib/forgejo-runner` will result in a permission denied.
+
+Another potential approach would be to disable `DynamicUser`, not sure what the security implications are.
