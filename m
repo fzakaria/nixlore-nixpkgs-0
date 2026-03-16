@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Split7fire" <Split7fire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 2.75.0 -> 2.84.2
-Date: Mon, 16 Mar 2026 10:18:17 +0000
-Message-ID: <500367.patch.d3bbb517a443@nixpkgs.nixlore.dev>
-In-Reply-To: <500367@nixpkgs.nixlore.dev>
-References: <500367@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.nextcloud.notify_push: push server can't connect to the Nextcloud server
+Date: Mon, 16 Mar 2026 10:20:01 +0000
+Message-ID: <500282.c4066608988@nixpkgs.nixlore.dev>
+In-Reply-To: <500282@nixpkgs.nixlore.dev>
+References: <500282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500367/commits/d3bbb517a4430910e9eed25a24048fa450909070
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500282#issuecomment-4066608988
+X-GitHub-Login: Split7fire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It seems to work, if I further switch to nginx from caddy. Now:
+```
+Mar 16 17:14:36 neovi nextcloud-occ[1605855]: ✓ redis is configured
+Mar 16 17:14:36 neovi nextcloud-occ[1605855]: ✓ push server is receiving redis messages
+Mar 16 17:14:36 neovi nextcloud-occ[1605855]: ✓ push server can load mount info from database
+Mar 16 17:14:36 neovi nextcloud-occ[1605855]: ✓ push server can connect to the Nextcloud server
+Mar 16 17:14:36 neovi nextcloud-occ[1605855]: ✓ push server is a trusted proxy
+Mar 16 17:14:37 neovi nextcloud-occ[1605855]: ✓ push server is running the same version as the app
+Mar 16 17:14:37 neovi nextcloud-occ[1605855]:   configuration saved
+Mar 16 17:14:37 neovi systemd[1]: nextcloud-notify_push_setup.service: Deactivated successfully.
+Mar 16 17:14:37 neovi systemd[1]: Finished nextcloud-notify_push_setup.service.
+```
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index e1880be3dbac..fc1e90e768a8 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "supabase-cli";
--  version = "2.75.0";
-+  version = "2.84.2";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-AroDni0IQ6jMn5mOXt4+8j5tTwEk1upIUo2qvbWY9Jo=";
-+    hash = "sha256-0S+FV1aty/RzkLA6WK4Me/eKEr4LduDfIVdruQO9ZrM=";
-   };
- 
--  vendorHash = "sha256-+qFZHCBcZ8tfSrDoYzw7wrVhZM+cUU5okiii8eeDCek=";
-+  vendorHash = "sha256-7BkSPFR5ciEVA/i1gy53SZu26MMkZNC+VwRHMoLJSxI=";
- 
-   ldflags = [
-     "-s"
+`nextcloud-occ notify_push:metrics
+` gives me:
+
+```
+Active connection count: 1
+Active user count: 1
+Total connection count: 1
+Total database query count: 1
+Events received: 9
+Messages sent: 0
+Messages sent (file): 0
+Messages sent (notification): 0
+Messages sent (activity): 0
+Messages sent (custom): 0
+```
+
+Is it supposed to work that way?
