@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/zeroclaw: add nixos module
-Date: Mon, 16 Mar 2026 10:59:10 +0000
-Message-ID: <500045.rc2939630403@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 10:59:39 +0000
+Message-ID: <500045.rc2939632797@nixpkgs.nixlore.dev>
 In-Reply-To: <500045.rc2936671171@nixpkgs.nixlore.dev>
 References: <500045@nixpkgs.nixlore.dev> <500045.rc2936671171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2939630403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2939632797
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [ ./serde-default-autonomyconfig.patch ];
 > +
 
-Thank you!
+We can now remove the local patch and use the one from upstream ?
