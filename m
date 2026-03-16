@@ -1,36 +1,46 @@
-From: "Ryan Braley" <email@ryanbraley.com>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openra: add aarch64-linux support
-Date: Mon, 16 Mar 2026 04:42:22 +0000
-Message-ID: <500298.patch.0193af7ce69c@nixpkgs.nixlore.dev>
-In-Reply-To: <500298@nixpkgs.nixlore.dev>
-References: <500298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] betterdisplay: 4.0.4 -> 4.2.3
+Date: Mon, 16 Mar 2026 04:44:19 +0000
+Message-ID: <500299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500298/commits/0193af7ce69cf00fbec2951ce13d80e6f5ecbbc5
-X-GitHub-Login: rbraley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500299
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was tested with `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-shell -p openra --impure` on
-an aarch64-linux machine and it works fine, totally playable. I think we can add the platform.
----
- pkgs/games/openra/build-engine.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/games/openra/build-engine.nix b/pkgs/games/openra/build-engine.nix
-index 7d03e94caa1f..a30bd064dfd9 100644
---- a/pkgs/games/openra/build-engine.nix
-+++ b/pkgs/games/openra/build-engine.nix
-@@ -100,7 +100,10 @@ buildDotnetModule {
-     homepage = "https://www.openra.net/";
-     license = lib.licenses.gpl3;
-     maintainers = [ lib.maintainers.mdarocha ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-     mainProgram = "openra-ra";
-   };
- }
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500299
+base-commit: 09612cb5a0972cf82bfadb2a63872376bbf00d2d
