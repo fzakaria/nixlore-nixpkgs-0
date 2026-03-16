@@ -1,58 +1,24 @@
-From: "Pascal Jungblut" <mail@pascalj.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distcc: 2021-03-11 -> 3.4
-Date: Mon, 16 Mar 2026 22:32:58 +0000
-Message-ID: <500536.patch.8a8ff586cccb@nixpkgs.nixlore.dev>
-In-Reply-To: <500536@nixpkgs.nixlore.dev>
-References: <500536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] msbuild-structured-log-viewer: miscellaneous updates
+Date: Mon, 16 Mar 2026 22:35:18 +0000
+Message-ID: <500537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500536/commits/8a8ff586cccbec8954052427f6023873897dc490
-X-GitHub-Login: pascalj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500537
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/distcc/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #500060.
 
-diff --git a/pkgs/development/tools/misc/distcc/default.nix b/pkgs/development/tools/misc/distcc/default.nix
-index 51541298b9bc..26d7a72f675b 100644
---- a/pkgs/development/tools/misc/distcc/default.nix
-+++ b/pkgs/development/tools/misc/distcc/default.nix
-@@ -15,20 +15,21 @@
-   procps,
-   libiberty_static,
-   runtimeShell,
-+  gitUpdater,
-   sysconfDir ? "", # set this parameter to override the default value $out/etc
-   static ? false,
- }:
- 
- let
-   pname = "distcc";
--  version = "2021-03-11";
-+  version = "3.4";
-   distcc = stdenv.mkDerivation {
-     inherit pname version;
-     src = fetchFromGitHub {
-       owner = "distcc";
-       repo = "distcc";
--      rev = "de21b1a43737fbcf47967a706dab4c60521dbbb1";
--      sha256 = "0zjba1090awxkmgifr9jnjkxf41zhzc4f6mrnbayn3v6s77ca9x4";
-+      tag = "v${version}";
-+      hash = "sha256-S3EHJ8s+bYWBmOfKP5ErNSa+UIalIK82MgKhWvPnwFo=";
-     };
- 
-     nativeBuildInputs = [
-@@ -95,6 +96,10 @@ let
-             chmod +x $out/bin/g++
-           fi
-         '');
-+
-+      updateScript = gitUpdater {
-+        rev-prefix = "v";
-+      };
-     };
- 
-     meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500537
+base-commit: f5b2f0f5c7e77b6f7720d952fe4ae3546daec17e
