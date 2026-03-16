@@ -1,59 +1,51 @@
-From: "dxshie" <dxshie@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pam: security.pam.services.<name>.logFailures option does not work - pam_faillock misconfigured
-Date: Mon, 16 Mar 2026 16:16:46 +0000
-Message-ID: <486259.c4068898348@nixpkgs.nixlore.dev>
-In-Reply-To: <486259@nixpkgs.nixlore.dev>
-References: <486259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sprite: init at 0.0.1-rc41
+Date: Mon, 16 Mar 2026 22:41:32 +0000
+Message-ID: <486489.c4071094311@nixpkgs.nixlore.dev>
+In-Reply-To: <486489@nixpkgs.nixlore.dev>
+References: <486489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486259#issuecomment-4068898348
-X-GitHub-Login: dxshie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486489#issuecomment-4071094311
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this does indeed not work.
-The required folder structure for `faillock` and `faillog` does not exist.
-As I was trying to add a feature that shutsdown the system on to many login attempts for hyprlock i figured some workarounds
+## `nixpkgs-review` result
 
-this is my solution
-```nix
-{ pkgs, username, ... }:
-let
-  check-failed-logins = pkgs.writeScriptBin "check-failed-logins" ''
-    #!${pkgs.bash}/bin/bash
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-    failures=$(${pkgs.pam}/bin/faillock --user "$PAM_USER" | ${pkgs.gnugrep}/bin/grep -c "SVC")
+Command: `nixpkgs-review pr 486489`
+Commit: [`b7a6c4e95b86b3118e512284e0b9afe5cdf6227c`](https://github.com/NixOS/nixpkgs/commit/b7a6c4e95b86b3118e512284e0b9afe5cdf6227c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7a6c4e95b86b3118e512284e0b9afe5cdf6227c..pull/486489/head))
+Merge: [`e7f001ff8981f736618cc73a570bccee02245f6c`](https://github.com/NixOS/nixpkgs/commit/e7f001ff8981f736618cc73a570bccee02245f6c)
 
-    if [ "$failures" -ge 3 ]; then
-        ${pkgs.systemd}/bin/systemctl poweroff
-    fi
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23169177346
 
-    exit 0
-  '';
-in
-{
-  environment.systemPackages = [
-    check-failed-logins
-  ];
-  systemd.tmpfiles.rules = [
-    "d /var/log/faillog 0755 ${username} wheel -"
-    "d /var/run/faillock 0755 ${username} wheel -"
-    "f /var/run/faillock/${username} 0755 ${username} wheel -"
-  ];
-  security.pam.services.hyprlock.text = ''
-    # Faillock checks before actual auth
-    auth required pam_faillock.so preauth silent deny=3 fail_interval=600 unlock_time=0
-    auth [success=1 default=bad] pam_unix.so try_first_pass
-    auth required pam_faillock.so authfail deny=3 fail_interval=600 unlock_time=0
+---
+### `x86_64-linux`
 
-    # Run script only if auth fails after all checks
-    auth [default=ignore] pam_exec.so /run/current-system/sw/bin/check-failed-logins
+  :white_check_mark: 1 package built:
 
-    # Include the usual account/password/session modules
-    account include common-account
-    password include common-password
-    session include common-session
-  '';
-}
-```
+- sprite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sprite
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sprite
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sprite
