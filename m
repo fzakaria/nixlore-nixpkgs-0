@@ -1,39 +1,50 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.langchain-mistralai: 1.1.1 -> 1.1.2
-Date: Mon, 16 Mar 2026 23:19:20 +0000
-Message-ID: <500549.patch.f61d1a65892f@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.langsmith: 0.7.17 -> 0.7.18
+Date: Mon, 16 Mar 2026 23:19:21 +0000
+Message-ID: <500549.patch.94384b6dcea1@nixpkgs.nixlore.dev>
 In-Reply-To: <500549@nixpkgs.nixlore.dev>
 References: <500549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500549/commits/f61d1a65892fd54eef866852341263baf8b441be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500549/commits/94384b6dcea189daf4001322ffb9c09f7ff0f4ea
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-mistralai/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langsmith/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-mistralai/default.nix b/pkgs/development/python-modules/langchain-mistralai/default.nix
-index b3e10c40b27d..0f33d0972672 100644
---- a/pkgs/development/python-modules/langchain-mistralai/default.nix
-+++ b/pkgs/development/python-modules/langchain-mistralai/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index 4cc538825f26..14d61d68dbab 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -31,14 +31,14 @@
  
- buildPythonPackage rec {
-   pname = "langchain-mistralai";
--  version = "1.1.1";
-+  version = "1.1.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "langsmith";
+-  version = "0.7.14";
++  version = "0.7.18";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-mistralai==${version}";
--    hash = "sha256-cdUl6LusttH6c0tBvaxQR5UGHjwyubKELCDv61VQ6Qo=";
-+    hash = "sha256-vCYdBBN9vU8gWedCxKXnzLzZ5C7pYl3KyECBNAQggto=";
+     repo = "langsmith-sdk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uoWevYxIjslOKzsbVaYc3KZjpG9703S/ucVaCK85R5M=";
++    hash = "sha256-praKCpNzZ8e+QEU9Ji9ryspzIiF9X98rUOvMbwjMZho=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/mistralai";
+   sourceRoot = "${finalAttrs.src.name}/python";
+@@ -93,9 +93,7 @@ buildPythonPackage (finalAttrs: {
+     # due to circular import
+     "tests/unit_tests/test_client.py"
+     "tests/unit_tests/evaluation/test_runner.py"
+-    # flaky time comparisons
+-    # https://github.com/langchain-ai/langsmith-sdk/issues/2245
+-    "tests/unit_tests/test_uuid_v7.py"
++
+     # google-adk isn't packaged (and has an enormous number of dependencies)
+     "tests/unit_tests/wrappers/test_google_adk.py"
+   ];
