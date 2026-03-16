@@ -1,70 +1,29 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workmux: init at 0.1.138
-Date: Mon, 16 Mar 2026 20:41:43 +0000
-Message-ID: <500510.patch.5d6b03392b79@nixpkgs.nixlore.dev>
-In-Reply-To: <500510@nixpkgs.nixlore.dev>
-References: <500510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qobuz-player: 0.7.2 -> 0.7.4
+Date: Mon, 16 Mar 2026 20:42:37 +0000
+Message-ID: <500500.c4070477037@nixpkgs.nixlore.dev>
+In-Reply-To: <500500@nixpkgs.nixlore.dev>
+References: <500500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500510/commits/5d6b03392b79b279f32204a475367284d792af46
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500500#issuecomment-4070477037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
----
- pkgs/by-name/wo/workmux/package.nix | 44 +++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/wo/workmux/package.nix
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/wo/workmux/package.nix b/pkgs/by-name/wo/workmux/package.nix
-new file mode 100644
-index 000000000000..456395d535d3
---- /dev/null
-+++ b/pkgs/by-name/wo/workmux/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  installShellFiles,
-+  git,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "workmux";
-+  version = "0.1.138";
-+
-+  src = fetchFromGitHub {
-+    owner = "raine";
-+    repo = "workmux";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FOKbfRmFTvK2exQfy+5DHHdlCwtsZuueZrcPNvHSncI=";
-+  };
-+
-+  cargoHash = "sha256-Mil5l/VZLTQmhDGEXCTFNH1L4mGjt1wOLV11h2mn8pY=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    git
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    export HOME=$TMPDIR
-+    installShellCompletion --cmd workmux \
-+      --bash <($out/bin/workmux completions bash) \
-+      --fish <($out/bin/workmux completions fish) \
-+      --zsh <($out/bin/workmux completions zsh)
-+  '';
-+
-+  meta = {
-+    description = "Orchestrate git worktrees and terminal multiplexer windows as isolated development environments";
-+    homepage = "https://github.com/raine/workmux";
-+    changelog = "https://github.com/raine/workmux/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ cpcloud ];
-+    mainProgram = "workmux";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
