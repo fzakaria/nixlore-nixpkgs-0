@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalexs-ble: 3.2.7 -> 3.2.8
-Date: Mon, 16 Mar 2026 17:14:37 +0000
-Message-ID: <500428.merged.1773681277@nixpkgs.nixlore.dev>
-In-Reply-To: <500428@nixpkgs.nixlore.dev>
-References: <500428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qobuz-player: 0.7.2 -> 0.7.4
+Date: Mon, 16 Mar 2026 17:15:06 +0000
+Message-ID: <500447.c4069276312@nixpkgs.nixlore.dev>
+In-Reply-To: <500447@nixpkgs.nixlore.dev>
+References: <500447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500428
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500447#issuecomment-4069276312
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38b785eab75c0f7231be82a9837b21543f849c3d.
+@NixOS/nixpkgs-merge-bot merge
