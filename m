@@ -1,63 +1,53 @@
 From: "Lord-Valen" <lord_valen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] guitarix: fix cross-compilation
-Date: Mon, 16 Mar 2026 21:49:22 +0000
-Message-ID: <500525.patch.0b0fd890c833@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] guitarix: fix build with boost 1.89
+Date: Mon, 16 Mar 2026 21:49:23 +0000
+Message-ID: <500525.patch.872d5b645456@nixpkgs.nixlore.dev>
 In-Reply-To: <500525@nixpkgs.nixlore.dev>
 References: <500525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500525/commits/0b0fd890c833d21e4bb07c0ac90d587953a43904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500525/commits/872d5b64545635245f49aa1e26e13f704a307ac8
 X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21b26027c9b8dcdf2a0d1a65a7e02fb301d962d2)
+(cherry picked from commit d304fa415953fcabda31c7e9a4bb13cfe82e8668)
 ---
- pkgs/by-name/gu/guitarix/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/gu/guitarix/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/by-name/gu/guitarix/package.nix b/pkgs/by-name/gu/guitarix/package.nix
-index ebe5c1f5077a..33009903f357 100644
+index 33009903f357..a1cc284088ce 100644
 --- a/pkgs/by-name/gu/guitarix/package.nix
 +++ b/pkgs/by-name/gu/guitarix/package.nix
-@@ -42,6 +42,7 @@
-     else
-       false,
-   enableNSM ? true, # Enables NSM support
-+  enableSse ? stdenv.hostPlatform.isx86, # Enables support for SSE CPU extensions
-   optimizationSupport ? null,
-   withAvahi ? true,
-   withBluez ? stdenv.hostPlatform.isLinux,
-@@ -66,12 +67,15 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -8,6 +8,7 @@
+   curl,
+   eigen,
+   faust,
++  fetchpatch2,
+   fftwSinglePrec,
+   gettext,
+   glib,
+@@ -109,6 +110,21 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withZitaConvolver zita-convolver
+   ++ lib.optional withZitaResampler zita-resampler;
  
-   sourceRoot = "${finalAttrs.src.name}/trunk";
- 
-+  strictDeps = true;
++  patchFlags = [ "-p2" ];
++  patches = [
++    # Remove the mandatory check for `boost_system` which was removed in boost 1.89
++    (fetchpatch2 {
++      name = "make-boost-system-stub-optional.patch";
++      url = "https://github.com/brummer10/guitarix/compare/v0.47.0..187670358ffc47a0fa09e140586b2e88dfdcf043.patch?full_index=1";
++      hash = "sha256-9Z0sAM/oTm3ejv9chDbXEpkjNvlX/SN+k48XaJTqdy0=";
++      includes = [
++        "trunk/waf"
++        "*/wscript"
++        "trunk/waftools/*.py"
++      ];
++    })
++  ];
 +
-   nativeBuildInputs = [
-     gettext
-     hicolor-icon-theme
-     intltool
-     pkg-config
-     python3
-+    sassc
-     wafHook
-     wrapGAppsHook3
-   ]
-@@ -98,7 +102,6 @@ stdenv.mkDerivation (finalAttrs: {
-     lilv
-     lrdf
-     lv2
--    sassc
-   ]
-   ++ lib.optional withAvahi avahi
-   ++ lib.optional withBluez bluez
-@@ -124,6 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional (!enableFaust) "--no-faust"
-   ++ lib.optional (!enableNSM) "--no-nsm"
-   ++ lib.optional enableOptimization "--optimization"
-+  ++ lib.optional (!enableSse) "--disable-sse"
-   ++ lib.optional (!withAvahi) "--no-avahi"
-   ++ lib.optional (!withBluez) "--no-bluez"
-   ++ lib.optional (!withZitaConvolver) "--includeconvolver"
+   # There are many bad shebangs which can fail builds.
+   # See `https://github.com/brummer10/guitarix/issues/246`.
+   postPatch = ''
