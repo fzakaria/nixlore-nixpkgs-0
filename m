@@ -1,19 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] traefik: 3.6.8 -> 3.6.10
-Date: Mon, 16 Mar 2026 22:47:17 +0000
-Message-ID: <499102.r3957158622@nixpkgs.nixlore.dev>
-In-Reply-To: <499102@nixpkgs.nixlore.dev>
-References: <499102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{audio-metadata,tbm-utils}: drop
+Date: Mon, 16 Mar 2026 22:48:03 +0000
+Message-ID: <499459.merged.1773701283@nixpkgs.nixlore.dev>
+In-Reply-To: <499459@nixpkgs.nixlore.dev>
+References: <499459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499102#pullrequestreview-3957158622
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499459
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This has been resolved: https://github.com/NixOS/nixpkgs/pull/499102#pullrequestreview-3952380034 So probably either needs a dismissal or re-review.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Merged into master as 7fd234dfc4d7291fa2b16f5cadba492cf7aee7ee.
