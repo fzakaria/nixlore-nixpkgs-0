@@ -1,42 +1,66 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] glrnvim: 1.5.0 -> 1.6.0
-Date: Mon, 16 Mar 2026 21:57:59 +0000
-Message-ID: <500528.patch.101684f21415@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] fishnet: 2.13.1 -> 2.13.2
+Date: Mon, 16 Mar 2026 21:58:00 +0000
+Message-ID: <500528.patch.c739e9ba7378@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/101684f21415891e6d938958693425905746f4b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/c739e9ba7378c356c55296434beb64176975b6b0
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glrnvim/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fi/fishnet/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glrnvim/package.nix b/pkgs/by-name/gl/glrnvim/package.nix
-index a876d7e362df..2f4277a315cc 100644
---- a/pkgs/by-name/gl/glrnvim/package.nix
-+++ b/pkgs/by-name/gl/glrnvim/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
+index 21f0eb67e920..cc6adf916652 100644
+--- a/pkgs/by-name/fi/fishnet/package.nix
++++ b/pkgs/by-name/fi/fishnet/package.nix
+@@ -13,14 +13,14 @@
  
+ let
+   # These files can be found in Stockfish/src/evaluate.h
+-  nnueBigFile = "nn-7e1657811c6d.nnue";
+-  nnueBigHash = "sha256-fhZXgRxtckbnYk49wbxfUwnmzqctY+yJM706ewrUv6s=";
++  nnueBigFile = "nn-9a0cc2a62c52.nnue";
++  nnueBigHash = "sha256-mgzCpixSClN6rTrG6QiowJiqkAidyny8h0zCGXYYvyM=";
+   nnueBig = fetchurl {
+     url = "https://tests.stockfishchess.org/api/nn/${nnueBigFile}";
+     hash = nnueBigHash;
+   };
+-  nnueSmallFile = "nn-37f18f62d772.nnue";
+-  nnueSmallHash = "sha256-N/GPYtdy8xB+HWqso4mMEww8hvKrY+ZVX7vKIGNaiZ0=";
++  nnueSmallFile = "nn-47fc8b7fff06.nnue";
++  nnueSmallHash = "sha256-R/yLf/8GfSQEdJO4TkKrhVwPzrUFjAFsafjuXE7kvWk=";
+   nnueSmall = fetchurl {
+     url = "https://tests.stockfishchess.org/api/nn/${nnueSmallFile}";
+     hash = nnueSmallHash;
+@@ -28,13 +28,13 @@ let
+ in
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "glrnvim";
--  version = "1.5.0";
-+  version = "1.6.0";
+   pname = "fishnet";
+-  version = "2.13.1";
++  version = "2.13.2";
  
    src = fetchFromGitHub {
-     owner = "beeender";
-     repo = "glrnvim";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fyJ3k1CBrxL6It8x9jNumzCuhXug6eB/fuvPUQYEc4A=";
-+    hash = "sha256-gfcSii45EH6+3nwoUqZv47EPh3ISQE7SeHJWeTXOQz8=";
+     owner = "lichess-org";
+     repo = "fishnet";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-59hAohEw6TQU8rKbYx9LdZKWaE5HNOWiYMouTqj4Hjo=";
++    hash = "sha256-0ArTovfr9znjudo53W5hnnSZlzfEnAd7E+7DXTqtN6w=";
+     fetchSubmodules = true;
    };
  
--  cargoHash = "sha256-xDa2aMWx09dEbRDops2HwYSl/KMA7CeFqS2bnxX/8w8=";
-+  cargoHash = "sha256-8sKY5uqWap01klJlZ3CnLAqRFeRSbt7K7jRL8XPDBQ4=";
+@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cp -v '${nnueSmall}' 'Fairy-Stockfish/src/${nnueSmallFile}'
+   '';
  
-   postInstall = ''
-     install -Dm644 glrnvim.desktop -t $out/share/applications
+-  cargoHash = "sha256-lI+1HVR8xQwAgH3CB1Y9JQmfw0taoLBTEz14zFxeiCg=";
++  cargoHash = "sha256-mkioBmawYR5GvR0WSlaicGyXV4EVVVQuai5UF5+Thk8=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
