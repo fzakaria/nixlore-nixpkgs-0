@@ -1,13 +1,13 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] playwright: 1.57.0 -> 1.58.2
-Date: Sun, 15 Mar 2026 21:03:06 +0000
-Message-ID: <498142.rc2937348398@nixpkgs.nixlore.dev>
-In-Reply-To: <498142.patch.3bd96aa63b45@nixpkgs.nixlore.dev>
-References: <498142@nixpkgs.nixlore.dev> <498142.patch.3bd96aa63b45@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 00:28:48 +0000
+Message-ID: <498142.rc2937628770@nixpkgs.nixlore.dev>
+In-Reply-To: <498142.rc2937348398@nixpkgs.nixlore.dev>
+References: <498142@nixpkgs.nixlore.dev> <498142.rc2937348398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498142#discussion_r2937348398
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498142#discussion_r2937628770
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      driver = "${driver}/cli.js";
 > +      inherit nodejs;
 
-@GaetanLepage I believe this will result in a path to the nodejs directory, you should use getExe nodejs to pass path to the binary
+Indeed. Fixed/
