@@ -1,37 +1,31 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] swh: use `lib.getExe'`
-Date: Mon, 16 Mar 2026 07:08:40 +0000
-Message-ID: <500321.patch.4cd88f726b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <500321@nixpkgs.nixlore.dev>
-References: <500321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bpftrace: 0.24.2 -> 0.25.0
+Date: Mon, 16 Mar 2026 07:13:31 +0000
+Message-ID: <500268.c4065583468@nixpkgs.nixlore.dev>
+In-Reply-To: <500268@nixpkgs.nixlore.dev>
+References: <500268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500321/commits/4cd88f726b4f06d7cde14028339304500ff15b25
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500268#issuecomment-4065583468
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swh/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sw/swh/package.nix b/pkgs/by-name/sw/swh/package.nix
-index 95828a6665d4..b8492d8c4803 100644
---- a/pkgs/by-name/sw/swh/package.nix
-+++ b/pkgs/by-name/sw/swh/package.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   python3Packages,
-   writeShellApplication,
-   withSwhPythonPackages ? [
-@@ -19,7 +20,7 @@ in
- writeShellApplication {
-   name = "swh";
-   text = ''
--    ${python3'}/bin/swh "$@"
-+    ${lib.getExe' python3' "swh"} "$@"
-   '';
-   meta = {
-     inherit (python3Packages.swh-core.meta) license mainProgram platforms;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500268`
+Commit: `5b645a652bb2619c99cecc2935cbd4d0749b9887`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bpftrace (linuxKernel.packages.linux_5_10.bpftrace, linuxKernel.packages.linux_5_15.bpftrace, linuxKernel.packages.linux_6_1.bpftrace, linuxKernel.packages.linux_6_12.bpftrace, linuxKernel.packages.linux_6_12_hardened.bpftrace, linuxKernel.packages.linux_6_18.bpftrace, linuxKernel.packages.linux_6_19.bpftrace, linuxKernel.packages.linux_6_6.bpftrace, linuxKernel.packages.linux_hardened.bpftrace, linuxKernel.packages.linux_xanmod.bpftrace, linuxKernel.packages.linux_xanmod_latest.bpftrace, linuxKernel.packages.linux_xanmod_stable.bpftrace, linuxKernel.packages.linux_zen.bpftrace, linuxPackages.bpftrace, linuxPackages_latest.bpftrace, linuxPackages_xanmod.bpftrace, linuxPackages_xanmod_latest.bpftrace, linuxPackages_xanmod_stable.bpftrace, linuxPackages_zen.bpftrace)
+- bpftrace.man (linuxKernel.packages.linux_5_10.bpftrace.man, linuxKernel.packages.linux_5_15.bpftrace.man, linuxKernel.packages.linux_6_1.bpftrace.man, linuxKernel.packages.linux_6_12.bpftrace.man, linuxKernel.packages.linux_6_12_hardened.bpftrace.man, linuxKernel.packages.linux_6_18.bpftrace.man, linuxKernel.packages.linux_6_19.bpftrace.man, linuxKernel.packages.linux_6_6.bpftrace.man, linuxKernel.packages.linux_hardened.bpftrace.man, linuxKernel.packages.linux_xanmod.bpftrace.man, linuxKernel.packages.linux_xanmod_latest.bpftrace.man, linuxKernel.packages.linux_xanmod_stable.bpftrace.man, linuxKernel.packages.linux_zen.bpftrace.man, linuxPackages.bpftrace.man, linuxPackages_latest.bpftrace.man, linuxPackages_xanmod.bpftrace.man, linuxPackages_xanmod_latest.bpftrace.man, linuxPackages_xanmod_stable.bpftrace.man, linuxPackages_zen.bpftrace.man)
+- fence
+
+Tested Locally
