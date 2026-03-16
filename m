@@ -1,46 +1,38 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
-Date: Mon, 16 Mar 2026 20:48:36 +0000
-Message-ID: <500511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dotnetCorePackages.autoPatchcilHook: fix conflict with autoPatchelfHook
+Date: Mon, 16 Mar 2026 20:48:37 +0000
+Message-ID: <500511.patch.9b876096f988@nixpkgs.nixlore.dev>
+In-Reply-To: <500511@nixpkgs.nixlore.dev>
+References: <500511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511/commits/9b876096f98857f73fd632cb46095447130a6937
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500511
-base-commit: 437539d8554c38df910d3d990824fafcc5d0b5a3
+ pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh b/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
+index 898ad68cb969..205262e11160 100644
+--- a/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
++++ b/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
+@@ -4,13 +4,13 @@
+ declare -a autoPatchcilLibs
+ declare -a extraAutoPatchcilLibs
+ 
+-gatherLibraries() {
++gatherAutoPatchcilLibraries() {
+     if [ -d "$1/lib" ]; then
+         autoPatchcilLibs+=("$1/lib")
+     fi
+ }
+ 
+-addEnvHooks "${targetOffset:?}" gatherLibraries
++addEnvHooks "${targetOffset:?}" gatherAutoPatchcilLibraries
+ 
+ # Can be used to manually add additional directories with shared object files
+ # to be included for the next autoPatchcil invocation.
