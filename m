@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Amronos" <Amronos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mssql_jdbc: 13.2.1 -> 13.4.0
-Date: Mon, 16 Mar 2026 07:51:40 +0000
-Message-ID: <500329.patch.0c11e21c5ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <500329@nixpkgs.nixlore.dev>
-References: <500329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] depthai-core: init at 3.5.0
+Date: Mon, 16 Mar 2026 07:52:04 +0000
+Message-ID: <500215.rc2938698667@nixpkgs.nixlore.dev>
+In-Reply-To: <500215.rc2938222381@nixpkgs.nixlore.dev>
+References: <500215@nixpkgs.nixlore.dev> <500215.rc2938222381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500329/commits/0c11e21c5ac26880d4ce6b8bb2b18a9253eb2ecd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500215#discussion_r2938698667
+X-GitHub-Login: Amronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mssql/jdbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/de/depthai-core/package.nix b/pkgs/by-name/de/depthai-core/package.nix
+> @@ -0,0 +1,171 @@
+> [...]
+> +    zlib
+> +  ]
+> +  ++ lib.optional opencvSupport (
+> +    opencv4.override {
+> +      enableGtk2 = true;
+> +      enableGtk3 = true;
+> +    }
+> +  );
 
-diff --git a/pkgs/servers/sql/mssql/jdbc/default.nix b/pkgs/servers/sql/mssql/jdbc/default.nix
-index b3cee0fa68a2..dbcd455fb4fc 100644
---- a/pkgs/servers/sql/mssql/jdbc/default.nix
-+++ b/pkgs/servers/sql/mssql/jdbc/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mssql-jdbc";
--  version = "13.2.1";
-+  version = "13.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Microsoft/mssql-jdbc/releases/download/v${version}/mssql-jdbc-${version}.jre8.jar";
--    sha256 = "sha256-dgOW6pYXDM7p60FoQjFBdbZUoUhDmjSmH+0Ud2SFsBk=";
-+    sha256 = "sha256-gba5hgxxO1PCN70x9tZQJRUXgYqD2T5emf3/JQol+NM=";
-   };
- 
-   dontUnpack = true;
+Foxglove and xtl are cloned as [submodules](https://github.com/luxonis/depthai-core/tree/main/3rdparty) in the depthAI build process.
+The base depthAI package seems to build fine without nanorpc and mcap, they are probably required for the tests or examples.
