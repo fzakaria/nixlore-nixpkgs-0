@@ -1,67 +1,32 @@
-From: "VZstless" <i@vzstless.moe>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snmalloc: init at 0.7.4
-Date: Mon, 16 Mar 2026 10:07:48 +0000
-Message-ID: <500360.patch.1b3b41288caf@nixpkgs.nixlore.dev>
-In-Reply-To: <500360@nixpkgs.nixlore.dev>
-References: <500360@nixpkgs.nixlore.dev>
+Subject: GStreamer H.266 Codec Parser Out-Of-Bounds Write Remote Code Execution Vulnerability
+Date: Mon, 16 Mar 2026 10:07:52 +0000
+Message-ID: <500361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500360/commits/1b3b41288caf7b6c928c46b7b48d4e3e24e607b6
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500361
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snmalloc/package.nix | 42 ++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/sn/snmalloc/package.nix
+- [CVE-2026-3086](https://nvd.nist.gov/vuln/detail/CVE-2026-3086)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0669)
+- affected package maintainers: cc @ttuegel, @matthewbauer
 
-diff --git a/pkgs/by-name/sn/snmalloc/package.nix b/pkgs/by-name/sn/snmalloc/package.nix
-new file mode 100644
-index 000000000000..aaf7544b655b
---- /dev/null
-+++ b/pkgs/by-name/sn/snmalloc/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  clangStdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  nix-update-script,
-+}:
-+
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "snmalloc";
-+  version = "0.7.4";
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "snmalloc";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+UCqUrfvhnB4leiYCnGJ8ORfVkTaGimaErP56XCJ5PM=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Message passing based memory allocator";
-+    homepage = "https://github.com/microsoft/snmalloc";
-+    downloadPage = "https://github.com/microsoft/snmalloc/releases";
-+    changelog = "https://github.com/microsoft/snmalloc/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ VZstless ];
-+  };
-+})
+## Description
+
+GStreamer H.266 Codec Parser Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.
+
+The specific flaw exists within the processing of APS units. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28911.
+
+Affected packages
+- `gst_all_1.gstreamer` (1.26.5@nixos-25.11, 1.26.5@nixos-unstable)
+
+## Additional comment
+```
+OSS Sec announcement: https://www.openwall.com/lists/oss-security/2026/03/16/2
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500361
