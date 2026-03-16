@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LyonSyonII" <LyonSyonII@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
-Date: Mon, 16 Mar 2026 20:42:39 +0000
-Message-ID: <493229.rc2942871547@nixpkgs.nixlore.dev>
-In-Reply-To: <493229.rc2942765879@nixpkgs.nixlore.dev>
-References: <493229@nixpkgs.nixlore.dev> <493229.rc2942765879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] recyclarr: 7.4.1 -> 8.5.1
+Date: Mon, 16 Mar 2026 21:16:35 +0000
+Message-ID: <493140.rc2943020153@nixpkgs.nixlore.dev>
+In-Reply-To: <493140.rc2936637682@nixpkgs.nixlore.dev>
+References: <493140@nixpkgs.nixlore.dev> <493140.rc2936637682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2942871547
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493140#discussion_r2943020153
+X-GitHub-Login: LyonSyonII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-> @@ -58,9 +62,36 @@ def to_attr(self, *attrs: str) -> str:
+> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
+> @@ -9,39 +9,42 @@
 > [...]
-> +        elif Path("/etc/nixos/system.nix").exists():
-> +            if Path("/etc/nixos/default.nix").exists():
-> +                logger.warning(
-> +                    "Using /etc/nixos/system.nix, but a /etc/nixos/default.nix"
-> +                    " file was also found. You should merge or delete one."
-> +                )
-> +            return cls(Path("/etc/nixos/system.nix"), attr)
-> +        elif Path("default.nix").exists():
+> 
+> -    substituteInPlace src/Recyclarr.Cli/Console/Setup/ProgramInformationDisplayTask.cs \
+> -      --replace-fail 'GitVersionInformation.InformationalVersion' '"${finalAttrs.version}-nixpkgs"'
+> -
+> -    substituteInPlace Recyclarr.sln \
+> -      --replace-fail ".config\dotnet-tools.json = .config\dotnet-tools.json" ""
+> +    substituteInPlace Recyclarr.slnx \
+> +      --replace-fail "<File Path=\".config/dotnet-tools.json\" />" ""
 
-This case is even more problematic because it is very common for repositores to have `flake.nix` and `default.nix`, this is why I am interested here.
+Fixed for me 👌🏼
