@@ -1,86 +1,40 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] rWrapper,radianWrapper,rstudioWrapper,rstudioServerWrapper: use makeBinaryWrapper
-Date: Mon, 16 Mar 2026 23:09:17 +0000
-Message-ID: <500546.patch.0998cf85d072@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] R: 4.5.2 -> 4.5.3
+Date: Mon, 16 Mar 2026 23:09:18 +0000
+Message-ID: <500546.patch.9771742bda2f@nixpkgs.nixlore.dev>
 In-Reply-To: <500546@nixpkgs.nixlore.dev>
 References: <500546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500546/commits/0998cf85d07207fecf8896b93996ae912e279252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500546/commits/9771742bda2fdc5a22ddfe2ef40b5eca9bc9eb20
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/wrapper-radian.nix  | 4 ++--
- pkgs/development/r-modules/wrapper-rstudio.nix | 4 ++--
- pkgs/development/r-modules/wrapper.nix         | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/science/math/R/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/r-modules/wrapper-radian.nix b/pkgs/development/r-modules/wrapper-radian.nix
-index 3b9938b78db6..1c340b18fcfd 100644
---- a/pkgs/development/r-modules/wrapper-radian.nix
-+++ b/pkgs/development/r-modules/wrapper-radian.nix
-@@ -3,7 +3,7 @@
-   runCommand,
-   R,
-   radian,
--  makeWrapper,
-+  makeBinaryWrapper,
-   recommendedPackages,
-   packages,
-   wrapR ? false,
-@@ -21,7 +21,7 @@ runCommand (radian.name + "-wrapper")
-     ++ recommendedPackages
-     ++ packages;
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 405e14d8ab42..3df0435e5926 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -46,7 +46,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
  
--    nativeBuildInputs = [ makeWrapper ];
-+    nativeBuildInputs = [ makeBinaryWrapper ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "R";
+-  version = "4.5.2";
++  version = "4.5.3";
  
-     passthru = { inherit recommendedPackages; };
+   src =
+     let
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     in
+     fetchurl {
+       url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
+-      hash = "sha256-DXH/cQbsac18Z+HpXtGjzuNViAkx8ut4xTABSp43nyA=";
++      hash = "sha256-qlwe1Ck8cnGsUT1lRnA1asDopq1eQr4BQ2XREVC1uPI=";
+     };
  
-diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
-index c306e83edcac..2c920ad425b6 100644
---- a/pkgs/development/r-modules/wrapper-rstudio.nix
-+++ b/pkgs/development/r-modules/wrapper-rstudio.nix
-@@ -4,7 +4,7 @@
-   runCommand,
-   R,
-   rstudio,
--  makeWrapper,
-+  makeBinaryWrapper,
-   recommendedPackages,
-   packages,
-   fontconfig,
-@@ -15,7 +15,7 @@ runCommand (rstudio.name + "-wrapper")
-     preferLocalBuild = true;
-     allowSubstitutes = false;
- 
--    nativeBuildInputs = [ makeWrapper ];
-+    nativeBuildInputs = [ makeBinaryWrapper ];
-     dontWrapQtApps = true;
- 
-     buildInputs = [
-diff --git a/pkgs/development/r-modules/wrapper.nix b/pkgs/development/r-modules/wrapper.nix
-index e1b96aecfe28..05545f71f678 100644
---- a/pkgs/development/r-modules/wrapper.nix
-+++ b/pkgs/development/r-modules/wrapper.nix
-@@ -2,7 +2,7 @@
-   lib,
-   symlinkJoin,
-   R,
--  makeWrapper,
-+  makeBinaryWrapper,
-   recommendedPackages,
-   packages,
- }:
-@@ -19,7 +19,7 @@ symlinkJoin {
-   buildInputs = [ R ] ++ recommendedPackages ++ packages;
-   paths = [ R ];
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeBinaryWrapper ];
- 
-   postBuild = ''
-     cd ${R}/bin
+   outputs = [
