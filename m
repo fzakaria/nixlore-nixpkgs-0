@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.onedrive-personal-sdk: 0.1.6 -> 0.1.7
-Date: Mon, 16 Mar 2026 15:02:11 +0000
-Message-ID: <500420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.onedrive-personal-sdk: 0.1.6 -> 0.1.7
+Date: Mon, 16 Mar 2026 15:02:12 +0000
+Message-ID: <500420.patch.cd1fe6dd1a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <500420@nixpkgs.nixlore.dev>
+References: <500420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500420/commits/cd1fe6dd1a1deff37127290ff3f3e58094a88d43
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zweckj/onedrive-personal-sdk/compare/v0.1.6...v0.1.7
 
 Changelog: https://github.com/zweckj/onedrive-personal-sdk/releases/tag/v0.1.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500420
-base-commit: 5907801284cd12cc2173a9727741a9044a0b4f08
+ .../python-modules/onedrive-personal-sdk/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+index ee2fbd18f4a8..a8c0e4075e5b 100644
+--- a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
++++ b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "onedrive-personal-sdk";
+-  version = "0.1.6";
++  version = "0.1.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zweckj";
+     repo = "onedrive-personal-sdk";
+     tag = "v${version}";
+-    hash = "sha256-vNC7fXsTVCYizQnucyWOanYRoDCTfCfGD0zxGyigizk=";
++    hash = "sha256-V95lfq8GnuitdFbY8MPpX0kyvj8Gx24W2NFeKp0FsSo=";
+   };
+ 
+   build-system = [ setuptools ];
