@@ -1,19 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add isomorph70
-Date: Mon, 16 Mar 2026 20:24:02 +0000
-Message-ID: <500488.c4070384885@nixpkgs.nixlore.dev>
-In-Reply-To: <500488@nixpkgs.nixlore.dev>
-References: <500488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: 0.1.8 -> 0.3.2
+Date: Mon, 16 Mar 2026 20:25:11 +0000
+Message-ID: <500426.c4070390858@nixpkgs.nixlore.dev>
+In-Reply-To: <500426@nixpkgs.nixlore.dev>
+References: <500426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500488#issuecomment-4070384885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500426#issuecomment-4070390858
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea ! Thank you for this already.
+I tried to run multiple times a `nixpkgs-review` but it's doesn't go through: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23154993030 (only on aarch64-linux).
 
-In that case, may I suggest to add yourself in the PR related to the driver you want to introduce and close this PR ?
-
-Please add the link to the driver PR in a comment as well.
+Merging.
