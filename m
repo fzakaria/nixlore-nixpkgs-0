@@ -1,46 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-25.11] telegram-desktop: 6.4.1 -> 6.6.2, _64gram: 1.1.93 -> 1.1.94
-Date: Mon, 16 Mar 2026 22:52:51 +0000
-Message-ID: <500542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] telegram-desktop.tg_owt: 0-unstable-2025-06-02 -> 0-unstable-2025-12-12
+Date: Mon, 16 Mar 2026 22:52:52 +0000
+Message-ID: <500542.patch.4f9ab19ec9f4@nixpkgs.nixlore.dev>
+In-Reply-To: <500542@nixpkgs.nixlore.dev>
+References: <500542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500542/commits/4f9ab19ec9f4d25d4db5c1d5ae741a86d227b081
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/desktop-app/tg_owt/compare/62321fd7128ab2650b459d4195781af8185e46b5...d888bc3f79b4aa80333d8903410fa439db5f6696
+(cherry picked from commit 52f7ddcb4222fc6adbe25a8a90ccd3f2d3c768e8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500542
-base-commit: 507bd7bbe02904fe9afa9ab21b45f74824c15e8d
+ .../instant-messengers/telegram/telegram-desktop/tg_owt.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+index 606260896580..58cf79a8e637 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+@@ -33,13 +33,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tg_owt";
+-  version = "0-unstable-2025-06-02";
++  version = "0-unstable-2025-12-12";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop-app";
+     repo = "tg_owt";
+-    rev = "62321fd7128ab2650b459d4195781af8185e46b5";
+-    hash = "sha256-l6EdHJLd42TU+4pLakdU3a5PLVxrxjta0CSRy5hVBFU=";
++    rev = "d888bc3f79b4aa80333d8903410fa439db5f6696";
++    hash = "sha256-ZiZ0HD4UNPJj1ZtoGroJRQBYeL/nwpp4B9GtXFcCA7M=";
+     fetchSubmodules = true;
+   };
+ 
