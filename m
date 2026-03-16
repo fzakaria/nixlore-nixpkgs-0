@@ -1,46 +1,40 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.glaxnimate: 0.5.80 -> 0.6.0
-Date: Mon, 16 Mar 2026 21:44:02 +0000
-Message-ID: <500524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.glaxnimate: 0.5.80 -> 0.6.0
+Date: Mon, 16 Mar 2026 21:44:03 +0000
+Message-ID: <500524.patch.8e143bdbcbee@nixpkgs.nixlore.dev>
+In-Reply-To: <500524@nixpkgs.nixlore.dev>
+References: <500524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500524/commits/8e143bdbcbee0d0dad3a68637ed276af01631457
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500524
-base-commit: 0e6f256297889f691fb8bc2cdc53b77a65c6601e
+ pkgs/kde/misc/glaxnimate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/kde/misc/glaxnimate/default.nix b/pkgs/kde/misc/glaxnimate/default.nix
+index 310d9d9d4185..130589b0f34f 100644
+--- a/pkgs/kde/misc/glaxnimate/default.nix
++++ b/pkgs/kde/misc/glaxnimate/default.nix
+@@ -14,7 +14,7 @@
+ 
+ mkKdeDerivation rec {
+   pname = "glaxnimate";
+-  version = "0.5.80";
++  version = "0.6.0";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+@@ -22,7 +22,7 @@ mkKdeDerivation rec {
+     repo = "glaxnimate";
+     tag = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+4vvp9nxtpKUOojgQL9T5Eyv9eMCGGwmDAex91XPwyA=";
++    hash = "sha256-hHAe/xF6QDjiC2JqCUB1FngLsMSelMqEdHjXJwjTVjk=";
+   };
+ 
+   extraBuildInputs = [
