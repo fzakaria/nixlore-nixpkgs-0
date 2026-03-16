@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dms-greeter: skip invalid customThemeFile in preStart
-Date: Mon, 16 Mar 2026 19:26:19 +0000
-Message-ID: <500091.merged.1773689179@nixpkgs.nixlore.dev>
-In-Reply-To: <500091@nixpkgs.nixlore.dev>
-References: <500091@nixpkgs.nixlore.dev>
+Subject: Re: electron-unwrapped: fails to build: 39-angle-patchdir.patch fails (breaks heroic)
+Date: Mon, 16 Mar 2026 19:28:05 +0000
+Message-ID: <500487.c4070059949@nixpkgs.nixlore.dev>
+In-Reply-To: <500487@nixpkgs.nixlore.dev>
+References: <500487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500091
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500487#issuecomment-4070059949
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d0b31f9847299e3afb8b172d85fa39a8d0b6d8b.
+Maybe a dupe of #500399. Looks like this has been fixed and is on staging-master.
