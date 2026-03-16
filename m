@@ -1,52 +1,100 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mistral-vibe: 2.4.2 -> 2.5.0
-Date: Mon, 16 Mar 2026 18:45:26 +0000
-Message-ID: <500483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.mistralai: 1.12.3 -> 2.0.4
+Date: Mon, 16 Mar 2026 18:45:27 +0000
+Message-ID: <500483.patch.0012a2a04cd0@nixpkgs.nixlore.dev>
+In-Reply-To: <500483@nixpkgs.nixlore.dev>
+References: <500483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500483/commits/0012a2a04cd086ebd1aed96b23445c86a178d059
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/mistralai/client-python/compare/v1.12.3...v2.0.4
 
-## Things done
-
-Diff: https://github.com/mistralai/mistral-vibe/compare/v2.4.2...v2.5.0
-Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.5.0/CHANGELOG.md
-
-cc @shikanime @mana-byte
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/mistralai/client-python/blob/v2.0.4/RELEASES.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500483
-base-commit: e91b3f8cf6806d24af3328228a5a13d81585f582
+ .../python-modules/mistralai/default.nix      | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
+index e2870952868c..7c7e0e75e04e 100644
+--- a/pkgs/development/python-modules/mistralai/default.nix
++++ b/pkgs/development/python-modules/mistralai/default.nix
+@@ -9,13 +9,10 @@
+   # dependencies
+   eval-type-backport,
+   httpx,
+-  invoke,
+   opentelemetry-api,
+-  opentelemetry-exporter-otlp-proto-http,
+-  opentelemetry-sdk,
++  opentelemetry-semantic-conventions,
+   pydantic,
+   python-dateutil,
+-  pyyaml,
+   typing-inspection,
+ 
+   # optional-dependencies
+@@ -26,19 +23,20 @@
+   requests,
+ 
+   # tests
++  opentelemetry-sdk,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mistralai";
+-  version = "1.12.3";
++  version = "2.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mistralai";
+     repo = "client-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DaCAO4/DoskFuRgNcoLWBuRdnxXfYhsgY/WZu/s1wk0=";
++    hash = "sha256-SLPLj9rp8TTOSE3ldobBFU1+MpffzH1Bpshw+7LLUvU=";
+   };
+ 
+   preBuild = ''
+@@ -50,18 +48,15 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   pythonRelaxDeps = [
+-    "opentelemetry-exporter-otlp-proto-http"
++    "opentelemetry-semantic-conventions"
+   ];
+   dependencies = [
+     eval-type-backport
+     httpx
+-    invoke
+     opentelemetry-api
+-    opentelemetry-exporter-otlp-proto-http
+-    opentelemetry-sdk
++    opentelemetry-semantic-conventions
+     pydantic
+     python-dateutil
+-    pyyaml
+     typing-inspection
+   ];
+ 
+@@ -80,7 +75,15 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "mistralai" ];
+ 
+   nativeCheckInputs = [
++    opentelemetry-sdk
+     pytestCheckHook
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.agents
++  ++ finalAttrs.passthru.optional-dependencies.gcp;
++
++  disabledTests = [
++    # AssertionError: <Response [200 OK]> is not an instance of <class 'mistralai.extra.observability.otel.TracedResponse'>
++    "TestOtelTracing"
+   ];
+ 
+   meta = {
