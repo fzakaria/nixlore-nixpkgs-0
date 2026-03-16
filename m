@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcpcd: 10.3.0 -> 10.3.1
-Date: Mon, 16 Mar 2026 20:40:10 +0000
-Message-ID: <500509.patch.601566155bc2@nixpkgs.nixlore.dev>
-In-Reply-To: <500509@nixpkgs.nixlore.dev>
-References: <500509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] unityhub: 3.14.0 -> 3.15.4
+Date: Mon, 16 Mar 2026 20:40:19 +0000
+Message-ID: <500503.c4070466016@nixpkgs.nixlore.dev>
+In-Reply-To: <500503@nixpkgs.nixlore.dev>
+References: <500503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500509/commits/601566155bc2d4689bd97d7ca1fe30489fcb6ee9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500503#issuecomment-4070466016
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dh/dhcpcd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index 87cc09b8c36f..fd0119918706 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dhcpcd";
--  version = "10.3.0";
-+  version = "10.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "NetworkConfiguration";
-     repo = "dhcpcd";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-XbXZkws1eHvN7OEq7clq2kziwwdk04lNrWbJ9RdHExU=";
-+    sha256 = "sha256-L2rR6/qMHWVth2GR3VAoBZmhA6lmCLddbi0VvEG5r70=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+It would be easier in terms of amounts of clicks, but we couldnt merge them ourselves and would have to wait for a commiter to help with that. That can take a day, sometimes 2 weeks. So i personally rather press the same 4 buttons 4 times and be able to merge it ourselves and fast
