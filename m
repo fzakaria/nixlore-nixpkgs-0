@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-studio: 0.1.50 -> 0.1.51
-Date: Mon, 16 Mar 2026 11:27:27 +0000
-Message-ID: <500374.patch.fa7af7fa557a@nixpkgs.nixlore.dev>
-In-Reply-To: <500374@nixpkgs.nixlore.dev>
-References: <500374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: bump actions/download-artifact from 8.0.0 to 8.0.1
+Date: Mon, 16 Mar 2026 11:37:42 +0000
+Message-ID: <500375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500374/commits/fa7af7fa557a1f95875d25d2bf1f3edc84b448f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500375
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-studio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bumps [actions/download-artifact](https://github.com/actions/download-artifact) from 8.0.0 to 8.0.1.
 
-diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
-index 6b6a2dc5a31a..24d603e9232d 100644
---- a/pkgs/by-name/sq/sql-studio/package.nix
-+++ b/pkgs/by-name/sq/sql-studio/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "sql-studio";
--  version = "0.1.50";
-+  version = "0.1.51";
- 
-   src = fetchFromGitHub {
-     owner = "frectonz";
-     repo = "sql-studio";
-     tag = version;
--    hash = "sha256-sXlOnqzi3N+56sdJdkpcVq1mKgdhhu0KdU1Xdoyr10w=";
-+    hash = "sha256-LooRM7KlNmRHG5M18MLnV+hraQ1kRVEZp2GVYnwNScI=";
-   };
- 
-   ui = buildNpmPackage {
-@@ -35,7 +35,7 @@ in
- rustPlatform.buildRustPackage {
-   inherit pname version src;
- 
--  cargoHash = "sha256-+hf0GtD5lfa//JYFQZFvO+2m9FgOn9jV6NQ0rQejRXg=";
-+  cargoHash = "sha256-SJiPVvRYRkMHprGXtObNVSsO//2VNTpouCB+qcXlbjc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Release notes
+*Sourced from actions/download-artifact's releases <https://github.com/actions/download-artifact/releases>.*
+<blockquote>
+<h2>v8.0.1</h2>
+<h2>What's Changed</h2>
+
+- Support for CJK characters in the artifact name by `@​danwkennedy` <https://github.com/danwkennedy> in actions/download-artifact#471 <https://redirect.github.com/actions/download-artifact/pull/471>
+- Add a regression test for artifact name + content-type mismatches by `@​danwkennedy` <https://github.com/danwkennedy> in actions/download-artifact#472 <https://redirect.github.com/actions/download-artifact/pull/472>
+
+**Full Changelog**: https://github.com/actions/download-artifact/compare/v8...v8.0.1 <https://github.com/actions/download-artifact/compare/v8...v8.0.1>
+</blockquote>
+
+Commits
+
+- `3e5f45b` <https://github.com/actions/download-artifact/commit/3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c> Add regression tests for CJK characters (#471 <https://redirect.github.com/actions/download-artifact/issues/471>)
+- `e6d03f6` <https://github.com/actions/download-artifact/commit/e6d03f67377d4412c7aa56a8e2e4988e6ec479dd> Add a regression test for artifact name + content-type mismatches (#472 <https://redirect.github.com/actions/download-artifact/issues/472>)
+- See full diff in compare view <https://github.com/actions/download-artifact/compare/70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3...3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/download-artifact&package-manager=github_actions&previous-version=8.0.0&new-version=8.0.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500375
+base-commit: 9dcdce2ddcdbcbd7b5cf42987f47914ed29642f5
