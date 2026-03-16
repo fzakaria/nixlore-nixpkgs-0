@@ -1,28 +1,26 @@
-From: "Awakened-Redstone" <Awakened-Redstone@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
-Date: Mon, 16 Mar 2026 19:11:22 +0000
-Message-ID: <485812.rc2942384570@nixpkgs.nixlore.dev>
-In-Reply-To: <485812.rc2941299408@nixpkgs.nixlore.dev>
-References: <485812@nixpkgs.nixlore.dev> <485812.rc2941299408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: fix eval cycle when doCheck is enabled for cross
+Date: Mon, 16 Mar 2026 22:59:12 +0000
+Message-ID: <485817.rc2943453810@nixpkgs.nixlore.dev>
+In-Reply-To: <485817.rc2755533114@nixpkgs.nixlore.dev>
+References: <485817@nixpkgs.nixlore.dev> <485817.rc2755533114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#discussion_r2942384570
-X-GitHub-Login: Awakened-Redstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485817#discussion_r2943453810
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-> @@ -45,27 +48,32 @@ let
-> [...]
-> -    hash = "sha256-P2boCbGB66X8LB4sZHGFO8lqHbv6F4kqGVMGBd9yKu0=";
-> +    hash = "sha256-MoPwKb2ViEzWmnnNQsqT7uUra6zjfRbhVpcxmFORCYg=";
-> +  };
-> +
-> +  gtk-protocols = fetchurl {
-> +    url = "https://raw.githubusercontent.com/GNOME/gtk/refs/heads/main/gdk/wayland/protocol/gtk-shell.xml";
-> +    hash = "sha256-o92IsnRtYv9oOa1Bg5BuOG1PhqQ1p9iJXW658HhsX9M=";
->    };
+> diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
+> @@ -6,6 +6,16 @@ in
+>  
+>  with haskellLib;
+>  
+> +let
+> +  # Avoid a cycle by disabling tests and the external interpreter for packages that are dependencies of iserv-proxy.
+> +  # These in particular can't rely on template haskell for cross-compilation anyway as they can't rely on iserv-proxy.
+> +  # Also disable tests during iserv-proxy bootstrap since test packages tend to rely on TH for discovering test cases
+> +  breakCrossCycle = lib.flip lib.pipe [
 
-I've updated it to use a fixed tag ref.
-Let me know if I can improve on it
+I choose door number 2
