@@ -1,56 +1,56 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] aws-c-mqtt: 0.13.3 -> 0.15.0
-Date: Mon, 16 Mar 2026 21:13:13 +0000
-Message-ID: <500516.patch.b24f2f7598ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] aws-c-s3: 0.8.7 -> 0.11.5
+Date: Mon, 16 Mar 2026 21:13:14 +0000
+Message-ID: <500516.patch.982a228d5c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <500516@nixpkgs.nixlore.dev>
 References: <500516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500516/commits/b24f2f7598ea6cba41d035ee420c06e4c9bb7170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500516/commits/982a228d5c5c4290f193b556163fd5a11a128fa0
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-mqtt/compare/v0.13.3...v0.15.0
 ---
- pkgs/by-name/aw/aws-c-mqtt/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/aw/aws-c-s3/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-mqtt/package.nix b/pkgs/by-name/aw/aws-c-mqtt/package.nix
-index 4afa38301a65..ac3410d21e30 100644
---- a/pkgs/by-name/aw/aws-c-mqtt/package.nix
-+++ b/pkgs/by-name/aw/aws-c-mqtt/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/aw/aws-c-s3/package.nix b/pkgs/by-name/aw/aws-c-s3/package.nix
+index 9a732bf9237d..6d09cc3f3d91 100644
+--- a/pkgs/by-name/aw/aws-c-s3/package.nix
++++ b/pkgs/by-name/aw/aws-c-s3/package.nix
+@@ -17,13 +17,13 @@
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-mqtt";
+   pname = "aws-c-s3";
    # nixpkgs-update: no auto update
--  version = "0.13.3";
-+  version = "0.15.0";
+-  version = "0.8.7";
++  version = "0.11.5";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-mqtt";
+     repo = "aws-c-s3";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-Nf8c5iVl+NOPZFjsAPCMOGq2e7D8e7PafuMQh6t0DYw=";
-+    hash = "sha256-50b8TLQvaSaawKsGbm4fSCRoTfolAlF7ZwMdNmZ8wQo=";
+-    hash = "sha256-8yUwgiZ50BiItapeg0zIc5vr0+OFHvzIRrwWH4lQFBM=";
++    hash = "sha256-/0zWzpWiowrFM5/j41QSp2xcTC0xK29+dId8ya/EYG8=";
    };
  
    nativeBuildInputs = [
-@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -45,6 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
      "-DBUILD_SHARED_LIBS=ON"
    ];
  
-+  doCheck = true;
++  # Tests require network access.
++  doCheck = false;
 +
    passthru.tests = {
      inherit nix;
    };
-@@ -48,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -52,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
-     description = "C99 implementation of the MQTT 3.1.1 specification";
-     homepage = "https://github.com/awslabs/aws-c-mqtt";
-+    changelog = "https://github.com/awslabs/aws-c-mqtt/releases/tag/v${finalAttrs.version}";
+     description = "C99 library implementation for communicating with the S3 service";
+     homepage = "https://github.com/awslabs/aws-c-s3";
++    changelog = "https://github.com/awslabs/aws-c-s3/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.asl20;
-     platforms = lib.platforms.unix;
      maintainers = with lib.maintainers; [ r-burns ];
+     mainProgram = "s3";
