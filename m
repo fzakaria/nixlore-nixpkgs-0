@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] swh: unbreak on `aarch64-darwin`
-Date: Mon, 16 Mar 2026 07:24:36 +0000
-Message-ID: <498641.rc2938596566@nixpkgs.nixlore.dev>
-In-Reply-To: <498641.rc2937662235@nixpkgs.nixlore.dev>
-References: <498641@nixpkgs.nixlore.dev> <498641.rc2937662235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beads: 0.42.0 -> 1.0.0
+Date: Mon, 16 Mar 2026 07:51:41 +0000
+Message-ID: <498876.c4065743602@nixpkgs.nixlore.dev>
+In-Reply-To: <498876@nixpkgs.nixlore.dev>
+References: <498876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498641#discussion_r2938596566
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498876#issuecomment-4065743602
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swh-scanner/default.nix b/pkgs/development/python-modules/swh-scanner/default.nix
-> @@ -65,6 +66,13 @@ buildPythonPackage rec {
->      types-requests
->    ];
->  
-> +  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin) [
-
-Fixed in https://github.com/NixOS/nixpkgs/pull/500321
+@kedry could you take a look?
