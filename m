@@ -1,46 +1,36 @@
-From: "blackxored" <blackxored@users.noreply.github.com>
+From: "Adrian Perez" <blackxored@noreply.codeberg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterdisplay: 4.0.4 -> 4.2.3
-Date: Mon, 16 Mar 2026 04:44:19 +0000
-Message-ID: <500299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterdisplay: 4.0.4 -> 4.2.3
+Date: Mon, 16 Mar 2026 04:44:20 +0000
+Message-ID: <500299.patch.1717091b1fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <500299@nixpkgs.nixlore.dev>
+References: <500299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500299/commits/1717091b1fcbcfea3b108b9238617e4d4231dcab
 X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500299
-base-commit: 09612cb5a0972cf82bfadb2a63872376bbf00d2d
+ pkgs/by-name/be/betterdisplay/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/be/betterdisplay/package.nix b/pkgs/by-name/be/betterdisplay/package.nix
+index fa2c511d2b8c..27664dad1cbe 100644
+--- a/pkgs/by-name/be/betterdisplay/package.nix
++++ b/pkgs/by-name/be/betterdisplay/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "betterdisplay";
+-  version = "4.0.4";
++  version = "4.2.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/waydabber/BetterDisplay/releases/download/v${finalAttrs.version}/BetterDisplay-v${finalAttrs.version}.dmg";
+-    hash = "sha256-njk1epuekOiBN8Exkxs9J2OHVP4xu4on42F+TPlW75M=";
++    hash = "sha256-keJkdMDO213DUl2LAVqtx1joAmcUpU336Tj8AldCoKo=";
+   };
+ 
+   dontPatch = true;
