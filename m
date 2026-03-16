@@ -1,28 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ob-xf: init at 1.0.3
-Date: Mon, 16 Mar 2026 13:54:06 +0000
-Message-ID: <500286.rc2940533834@nixpkgs.nixlore.dev>
-In-Reply-To: <500286.rc2940181205@nixpkgs.nixlore.dev>
-References: <500286@nixpkgs.nixlore.dev> <500286.rc2940181205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.6.7 -> 3.7.0
+Date: Mon, 16 Mar 2026 13:54:22 +0000
+Message-ID: <500407.r3954040368@nixpkgs.nixlore.dev>
+In-Reply-To: <500407@nixpkgs.nixlore.dev>
+References: <500407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500286#discussion_r2940533834
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500407#pullrequestreview-3954040368
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  env.NIX_LDFLAGS = toString [
-> +    "-lX11"
-> +    "-lXext"
-> +    "-lXcursor"
-> +    "-lXinerama"
-> +    "-lXrandr"
-> +  ];
-> +  installPhase = ''
+Approved.
 
-Good catch!
-How did you find out?
+Tested and working
+
+Reviewed-by: JacoMalan1 <JacoMalan1@users.noreply.github.com>
