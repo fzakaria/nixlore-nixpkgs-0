@@ -1,32 +1,45 @@
-From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor-fhs: fix Codex CLI library dependencies
-Date: Mon, 16 Mar 2026 10:44:26 +0000
-Message-ID: <500369.patch.747f6acea613@nixpkgs.nixlore.dev>
-In-Reply-To: <500369@nixpkgs.nixlore.dev>
-References: <500369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgetx: 2.11.3 -> 2.11.5
+Date: Mon, 16 Mar 2026 10:46:06 +0000
+Message-ID: <500343.c4066758257@nixpkgs.nixlore.dev>
+In-Reply-To: <500343@nixpkgs.nixlore.dev>
+References: <500343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500369/commits/747f6acea613aa86c26f1daf76b7b79dfa523b09
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500343#issuecomment-4066758257
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index abe3df7ace7f..ed6229c0c826 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -75,6 +75,9 @@ let
-           glibc
-           # required by at least https://github.com/zed-industries/package-version-server
-           openssl
-+          # required by at least the Codex CLI agent
-+          libcap
-+          zlib
-         ])
-         ++ additionalPkgs pkgs;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500343`
+Commit: [`f890b3dad9e52f54a2d639a3c28e802746f365b9`](https://github.com/NixOS/nixpkgs/commit/f890b3dad9e52f54a2d639a3c28e802746f365b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f890b3dad9e52f54a2d639a3c28e802746f365b9..pull/500343/head))
+Merge: [`71bfc40fb4e46c49c77891478239f2f13999d840`](https://github.com/NixOS/nixpkgs/commit/71bfc40fb4e46c49c77891478239f2f13999d840)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23136698184
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- edgetx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- edgetx
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
