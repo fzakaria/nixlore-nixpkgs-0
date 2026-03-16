@@ -1,93 +1,38 @@
-From: "LuckShiba" <luckshiba@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] dms-greeter: fix auto login
-Date: Mon, 16 Mar 2026 21:57:22 +0000
-Message-ID: <500528.patch.0a7ed9485dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] doublecmd: 1.2.1 -> 1.2.3
+Date: Mon, 16 Mar 2026 21:57:23 +0000
+Message-ID: <500528.patch.e4f673d1c0e2@nixpkgs.nixlore.dev>
 In-Reply-To: <500528@nixpkgs.nixlore.dev>
 References: <500528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/0a7ed9485dbce78ea0e9a4488a9b7880f9630da8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500528/commits/e4f673d1c0e24b30b1d9cd7438a93c8dda07a224
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/display-managers/dms-greeter.nix | 43 ++++++++++++++++++-
- 1 file changed, 42 insertions(+), 1 deletion(-)
+ pkgs/by-name/do/doublecmd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
-index d049daa9b24f..8ec9879323b9 100644
---- a/nixos/modules/services/display-managers/dms-greeter.nix
-+++ b/nixos/modules/services/display-managers/dms-greeter.nix
-@@ -22,6 +22,7 @@ let
-   cfg = config.services.displayManager.dms-greeter;
-   cfgDms = config.programs.dms-shell;
-   cfgAutoLogin = config.services.displayManager.autoLogin;
-+  sessionData = config.services.displayManager.sessionData;
+diff --git a/pkgs/by-name/do/doublecmd/package.nix b/pkgs/by-name/do/doublecmd/package.nix
+index 0579c318570d..bb6009c46336 100644
+--- a/pkgs/by-name/do/doublecmd/package.nix
++++ b/pkgs/by-name/do/doublecmd/package.nix
+@@ -14,13 +14,13 @@
  
-   cacheDir = "/var/lib/dms-greeter";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "doublecmd";
+-  version = "1.2.1";
++  version = "1.2.3";
  
-@@ -52,6 +53,38 @@ let
-     } ${optionalString cfg.logs.save "> ${cfg.logs.path} 2>&1"}
-   '';
+   src = fetchFromGitHub {
+     owner = "doublecmd";
+     repo = "doublecmd";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/R13Fwn3019uy+UUtih/CLiXHpFBSKKKKVYdOp29eXs=";
++    hash = "sha256-tnPNq6Ms5hzu5FLVg7QCzSMfRbfZ/HRPfitJI6zP8+8=";
+   };
  
-+  autoLoginCommand =
-+    pkgs.runCommand "dms-greeter-autologin-command"
-+      {
-+        nativeBuildInputs = [
-+          pkgs.gnugrep
-+          pkgs.coreutils
-+        ];
-+      }
-+      ''
-+        set -euo pipefail
-+
-+        session="${sessionData.autologinSession}"
-+        desktops="${sessionData.desktops}"
-+
-+        for sessionFile in \
-+          "$desktops/share/wayland-sessions/$session.desktop" \
-+          "$desktops/share/xsessions/$session.desktop"
-+        do
-+          if [ -f "$sessionFile" ]; then
-+            command="$(grep -m1 '^Exec=' "$sessionFile" | cut -d= -f2- || true)"
-+
-+            if [ -n "$command" ]; then
-+              printf '%s\n' "$command" > "$out"
-+              exit 0
-+            fi
-+          fi
-+        done
-+
-+        echo "dms-greeter autologin: could not resolve Exec for session '$session'" >&2
-+        exit 1
-+      '';
-+
-   jq = getExe pkgs.jq;
- 
-   configFilesFromHome =
-@@ -217,6 +250,13 @@ in
-             programs.${cfg.compositor.name}.enable = true;
-         '';
-       }
-+      {
-+        assertion = cfgAutoLogin.enable -> sessionData.autologinSession != null;
-+        message = ''
-+          dms-greeter auto-login requires services.displayManager.defaultSession to be set,
-+          or at least one session in services.displayManager.sessionPackages.
-+        '';
-+      }
-     ];
- 
-     services.greetd = {
-@@ -227,7 +267,8 @@ in
-           command = getExe greeterScript;
-         };
-         initial_session = mkIf (cfgAutoLogin.enable && (cfgAutoLogin.user != null)) {
--          inherit (cfgAutoLogin) user command;
-+          inherit (cfgAutoLogin) user;
-+          command = ''${getExe pkgs.bash} -lc "${pkgs.systemd}/bin/systemd-cat $(<${autoLoginCommand})"'';
-         };
-       };
-     };
+   nativeBuildInputs = [
