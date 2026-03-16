@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microclaw: init at 0.9.0
-Date: Mon, 16 Mar 2026 23:12:06 +0000
-Message-ID: <498144.reopened.1773702726@nixpkgs.nixlore.dev>
-In-Reply-To: <498144@nixpkgs.nixlore.dev>
-References: <498144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jwtcat: init at 0-unstable-2022-10-15
+Date: Mon, 16 Mar 2026 23:12:50 +0000
+Message-ID: <498143.rc2943501118@nixpkgs.nixlore.dev>
+In-Reply-To: <498143.patch.58a2e2f971cf@nixpkgs.nixlore.dev>
+References: <498143@nixpkgs.nixlore.dev> <498143.patch.58a2e2f971cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498144
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498143#discussion_r2943501118
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/jw/jwtcat/package.nix b/pkgs/by-name/jw/jwtcat/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3Packages.buildPythonApplication {
+> +  pname = "jwtcat";
+> +  version = "0-unstable-2022-10-15";
+> +  format = "other";
+
+```suggestion
+  pyproject = false;
+```
