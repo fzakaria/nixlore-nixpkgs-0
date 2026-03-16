@@ -1,36 +1,29 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 2.3.10 -> 2.3.20
-Date: Mon, 16 Mar 2026 18:12:06 +0000
-Message-ID: <500408.r3955745829@nixpkgs.nixlore.dev>
-In-Reply-To: <500408@nixpkgs.nixlore.dev>
-References: <500408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-tool-tui: 0.8.0 -> 0.8.2
+Date: Mon, 16 Mar 2026 18:14:23 +0000
+Message-ID: <500459.c4069663948@nixpkgs.nixlore.dev>
+In-Reply-To: <500459@nixpkgs.nixlore.dev>
+References: <500459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500408#pullrequestreview-3955745829
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500459#issuecomment-4069663948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@griffi-gh wants to merge this PR.
 
-## `nixpkgs-review` result
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: griffi-gh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: griffi-gh is a maintainer of all touched packages.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 500408`
-Commit: `d6d053a0f45d4a6f3656252aae425b90e5ec4fdf`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- kotlin
-- pkl
-```bash
-[nix-shell:~/.cache/nixpkgs-review/pr-500408]$ kotlin -version
-Kotlin version 2.3.20-release-208 (JRE 17.0.18+8-LTS)
-```
-
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
