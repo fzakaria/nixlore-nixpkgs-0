@@ -1,15 +1,15 @@
-From: "james7132" <james7132@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libretranslate: Perpetual memory leak, not set up for production use.
-Date: Mon, 16 Mar 2026 00:57:09 +0000
-Message-ID: <498500.c4064388687@nixpkgs.nixlore.dev>
-In-Reply-To: <498500@nixpkgs.nixlore.dev>
-References: <498500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gerbonara: 1.6.1 -> 1.6.2
+Date: Mon, 16 Mar 2026 02:52:52 +0000
+Message-ID: <498391.merged.1773629572@nixpkgs.nixlore.dev>
+In-Reply-To: <498391@nixpkgs.nixlore.dev>
+References: <498391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498500#issuecomment-4064388687
-X-GitHub-Login: james7132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498391
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it has. I'm still needing to restart the service periodically to prevent it from killing my other services.
+Merged into master as ceba5492e740d491489b5009d2ec46d5ceae57a7.
