@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.14.0 -> 1.15.0
-Date: Mon, 16 Mar 2026 20:25:32 +0000
-Message-ID: <500475.merged.1773692732@nixpkgs.nixlore.dev>
-In-Reply-To: <500475@nixpkgs.nixlore.dev>
-References: <500475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] unityhub: 3.14.0 -> 3.15.4
+Date: Mon, 16 Mar 2026 20:26:26 +0000
+Message-ID: <500503.c4070396845@nixpkgs.nixlore.dev>
+In-Reply-To: <500503@nixpkgs.nixlore.dev>
+References: <500503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500475
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500503#issuecomment-4070396845
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f15e81efef571c84cb8a598646f0bc278a44609d.
+I noticed that the last 4 updates to the package were never backported, but i couldnt find any reason for that, so since it seems to be just a thing that was forgotten, here an automatic backport. If this one gets merged there is 3 more PRs that can be backported automatically and merged without a committers help
