@@ -1,51 +1,47 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apx-gui: 1.0.6 -> 1.1.0
-Date: Mon, 16 Mar 2026 20:15:04 +0000
-Message-ID: <500501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apx-gui: 1.0.6 -> 1.1.0
+Date: Mon, 16 Mar 2026 20:15:05 +0000
+Message-ID: <500501.patch.2a769e97e5b5@nixpkgs.nixlore.dev>
+In-Reply-To: <500501@nixpkgs.nixlore.dev>
+References: <500501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500501/commits/2a769e97e5b52499cba877149abc63a7e00e5b98
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- 1.0.6 -> 1.1.0
-- `python.requests` no longer needed
-`python.podman` new requirement
-
-Replaces r-rytantm PR https://github.com/NixOS/nixpkgs/pull/500474 (which didn't contain `python.podman` so doesn't run).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500501
-base-commit: e2969b7980e50b102a88ea76d6d065aaa7bb209c
+ pkgs/by-name/ap/apx-gui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apx-gui/package.nix b/pkgs/by-name/ap/apx-gui/package.nix
+index 5fd380c541e4..7b8a6a54148b 100644
+--- a/pkgs/by-name/ap/apx-gui/package.nix
++++ b/pkgs/by-name/ap/apx-gui/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "apx-gui";
+-  version = "1.0.6";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Vanilla-OS";
+     repo = "apx-gui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qcuc7qVfI/mMhR8lNW8m3oBTMzjzlcycRL7Kvvf5N3o=";
++    hash = "sha256-FE/QoDzpTMez0nQWsIe8HTkwtXBGiQvZKyjfui6sqhY=";
+   };
+ 
+   strictDeps = true;
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (python3.withPackages (ps: [
+       ps.pygobject3
+       ps.pyyaml
+-      ps.requests
++      ps.podman
+     ]))
+     wrapGAppsHook4
+   ];
