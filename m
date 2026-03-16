@@ -1,56 +1,36 @@
 From: "redianthus" <l@ndrs.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] framac: 31.0 -> 32.0
-Date: Mon, 16 Mar 2026 12:40:58 +0000
-Message-ID: <500387.patch.f8997124b69e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.frama-c-lannotate: 0.2.4 -> 0.2.5
+Date: Mon, 16 Mar 2026 12:40:59 +0000
+Message-ID: <500387.patch.0e4fc460cf7a@nixpkgs.nixlore.dev>
 In-Reply-To: <500387@nixpkgs.nixlore.dev>
 References: <500387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500387/commits/f8997124b69e2f3f7689962fca002cb208504450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500387/commits/0e4fc460cf7a0369bc8a62220a8db6a82a739196
 X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/framac/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/frama-c-lannotate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/framac/package.nix b/pkgs/by-name/fr/framac/package.nix
-index ea5adb45c59b..e1d610d45c07 100644
---- a/pkgs/by-name/fr/framac/package.nix
-+++ b/pkgs/by-name/fr/framac/package.nix
-@@ -45,14 +45,14 @@ let
-   ocamlpath = lib.concatMapStringsSep ":" mkocamlpath runtimeDeps;
- in
+diff --git a/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix b/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
+index 2c3ddf58b9c5..c6401c1d1a1d 100644
+--- a/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
++++ b/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
+@@ -8,11 +8,11 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "frama-c";
--  version = "31.0";
--  slang = "Gallium";
-+  version = "32.0";
-+  slang = "Germanium";
+ buildDunePackage (finalAttrs: {
+   pname = "frama-c-lannotate";
+-  version = "0.2.4";
++  version = "0.2.5";
  
-   src = fetchurl {
--    url = "https://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
--    hash = "sha256-qUOE8A1TeRy7S02Dq0Fge8cZYtQkYfAtcRFsT/bcpWc=";
-+    url = "https://frama-c.com/download/frama-c-${finalAttrs.version}-${finalAttrs.slang}.tar.gz";
-+    hash = "sha256-rQNWLRpS0cIAkS0OhLxwDnov+ju14yqi81fIzUljDHs=";
+   src = fetchzip {
+     url = "https://git.frama-c.com/pub/ltest/lannotate/-/archive/${finalAttrs.version}/lannotate-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-JoD2M3R3/DcUMt33QOvwqHg4eToCgjB8riKc09TWdyc=";
++    hash = "sha256-S7/So+1HBdkeq4k7BisEe2gpzW4vHFi6x8J8evaPgRw=";
    };
  
-   preConfigure = ''
-@@ -92,6 +92,7 @@ stdenv.mkDerivation rec {
-     ppx_deriving
-     ppx_deriving_yaml
-     ppx_deriving_yojson
-+    ppx_inline_test
-     gdk-pixbuf
-     unionFind
-   ];
-@@ -140,4 +141,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.unix;
-     broken = !lib.versionAtLeast ocamlPackages.ocaml.version "4.14";
-   };
--}
-+})
+   propagatedBuildInputs = [
