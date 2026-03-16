@@ -1,30 +1,31 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unityhub: add p7zip as dependency to allow Unity Hub to extract Windows Build Support
-Date: Mon, 16 Mar 2026 15:33:34 +0000
-Message-ID: <500431.patch.138757acab42@nixpkgs.nixlore.dev>
-In-Reply-To: <500431@nixpkgs.nixlore.dev>
-References: <500431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyjvcprojector: 2.0.1 -> 2.0.3
+Date: Mon, 16 Mar 2026 15:33:38 +0000
+Message-ID: <500424.c4068554216@nixpkgs.nixlore.dev>
+In-Reply-To: <500424@nixpkgs.nixlore.dev>
+References: <500424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500431/commits/138757acab4243cd6c5a76d3c5e1789dbf0e89eb
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500424#issuecomment-4068554216
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unityhub/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/un/unityhub/package.nix b/pkgs/by-name/un/unityhub/package.nix
-index b63409e0f537..3ec610804e7c 100644
---- a/pkgs/by-name/un/unityhub/package.nix
-+++ b/pkgs/by-name/un/unityhub/package.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-         # Unity Hub binary dependencies
-         libxrandr
-         xdg-utils
-+        p7zip
- 
-         # GTK filepicker
-         gsettings-desktop-schemas
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500424`
+Commit: `333043cccaa73abecbf99edeeb7e1667fa84c6de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pyjvcprojector
+- python313Packages.pyjvcprojector.dist
+- python314Packages.pyjvcprojector
+- python314Packages.pyjvcprojector.dist
+- tests.home-assistant-component-tests.jvc_projector
