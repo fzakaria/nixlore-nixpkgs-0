@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyjvcprojector: 2.0.1 -> 2.0.3
-Date: Mon, 16 Mar 2026 15:14:33 +0000
-Message-ID: <500424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyjvcprojector: 2.0.1 -> 2.0.3
+Date: Mon, 16 Mar 2026 15:14:34 +0000
+Message-ID: <500424.patch.333043cccaa7@nixpkgs.nixlore.dev>
+In-Reply-To: <500424@nixpkgs.nixlore.dev>
+References: <500424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500424/commits/333043cccaa73abecbf99edeeb7e1667fa84c6de
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/SteveEasley/pyjvcprojector/compare/v2.0.1...v2.0.3
 
 Changelog: https://github.com/SteveEasley/pyjvcprojector/releases/tag/v2.0.3
-
-closes https://github.com/NixOS/nixpkgs/pull/480512
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500424
-base-commit: 5457ed6dd5cfb8b0f2eda53e05790139a992247f
+ pkgs/development/python-modules/pyjvcprojector/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyjvcprojector/default.nix b/pkgs/development/python-modules/pyjvcprojector/default.nix
+index b7bd3c02c849..3af5ddde1e5e 100644
+--- a/pkgs/development/python-modules/pyjvcprojector/default.nix
++++ b/pkgs/development/python-modules/pyjvcprojector/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyjvcprojector";
+-  version = "2.0.1";
++  version = "2.0.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SteveEasley";
+     repo = "pyjvcprojector";
+     tag = "v${version}";
+-    hash = "sha256-GKtBAW7opa6EQ+O3XfAi7D0V2KLWf+c+ECpBLbgVA9w=";
++    hash = "sha256-AXBayuGR8FxamyNMXzMO0sLaQNEmxkSbn/dcZxmLNG4=";
+   };
+ 
+   build-system = [ setuptools ];
