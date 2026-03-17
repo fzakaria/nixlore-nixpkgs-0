@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.glaxnimate: 0.5.80 -> 0.6.0
-Date: Tue, 17 Mar 2026 05:54:11 +0000
-Message-ID: <500524.merged.1773726851@nixpkgs.nixlore.dev>
-In-Reply-To: <500524@nixpkgs.nixlore.dev>
-References: <500524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
+Date: Tue, 17 Mar 2026 06:45:15 +0000
+Message-ID: <500271.c4072760007@nixpkgs.nixlore.dev>
+In-Reply-To: <500271@nixpkgs.nixlore.dev>
+References: <500271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500524
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4072760007
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6049235002a1c729b365ecfbb20fe9bfd985205.
+My mail server is now up and running with this as opposed to the previous PR. Nice.
