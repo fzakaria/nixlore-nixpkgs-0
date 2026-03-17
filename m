@@ -1,17 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 26.05.37020.3 -> 26.09.37435.1
-Date: Tue, 17 Mar 2026 22:17:03 +0000
-Message-ID: <500819.r3964032504@nixpkgs.nixlore.dev>
-In-Reply-To: <500819@nixpkgs.nixlore.dev>
-References: <500819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtar: fix cross-compilation by removing hardcoded strip from install
+Date: Tue, 17 Mar 2026 22:20:32 +0000
+Message-ID: <500846.c4078327863@nixpkgs.nixlore.dev>
+In-Reply-To: <500846@nixpkgs.nixlore.dev>
+References: <500846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500819#pullrequestreview-3964032504
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500846#issuecomment-4078327863
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500846`
+Commit: `404d45e9a9c51f782a4c194e9f89321745eb2d16`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- frog
+- libfolia
+- libtar
+- mbt
+- nixpkgs-manual
+- ticcutils
+- timbl
+- timblserver
+- ucto
