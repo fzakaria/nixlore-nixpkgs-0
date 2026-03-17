@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.posthog: 7.9.8 -> 7.9.12
-Date: Tue, 17 Mar 2026 14:29:16 +0000
-Message-ID: <500737.patch.5912357082f6@nixpkgs.nixlore.dev>
-In-Reply-To: <500737@nixpkgs.nixlore.dev>
-References: <500737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.multipart: 1.3.0 -> 1.3.1
+Date: Tue, 17 Mar 2026 14:30:29 +0000
+Message-ID: <500602.merged.1773757829@nixpkgs.nixlore.dev>
+In-Reply-To: <500602@nixpkgs.nixlore.dev>
+References: <500602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500737/commits/5912357082f69bbf2f17abc5bc8e418469ff575a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500602
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/posthog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
-index 50d0c294bf44..745d577be944 100644
---- a/pkgs/development/python-modules/posthog/default.nix
-+++ b/pkgs/development/python-modules/posthog/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "posthog";
--  version = "7.9.8";
-+  version = "7.9.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PostHog";
-     repo = "posthog-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iVtAQHhl48cR+Rh3voNBDzpalvqL11R9H4uYmw+0Zgc=";
-+    hash = "sha256-RW6klOCYJMyuiPniMfQDNwYAP0Qkjy9m0ztljoPmC0w=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into staging-25.11 as 5f76a8b0c13315005f1b65b215c887f918fc8f1e.
