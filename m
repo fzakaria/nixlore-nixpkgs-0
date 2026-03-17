@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 1.5.0 -> 1.6.0
-Date: Tue, 17 Mar 2026 16:52:08 +0000
-Message-ID: <500681.merged.1773766328@nixpkgs.nixlore.dev>
-In-Reply-To: <500681@nixpkgs.nixlore.dev>
-References: <500681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
+Date: Tue, 17 Mar 2026 16:56:07 +0000
+Message-ID: <500756.c4076491314@nixpkgs.nixlore.dev>
+In-Reply-To: <500756@nixpkgs.nixlore.dev>
+References: <500756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500681
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500756#issuecomment-4076491314
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29e994cc947ffcae1c4e613b48e2eaa9cc51c5cc.
+@NixOS/nixpkgs-merge-bot merge
