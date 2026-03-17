@@ -1,27 +1,17 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] searchix: 0.4.4 -> 0.4.5
-Date: Tue, 17 Mar 2026 17:26:14 +0000
-Message-ID: <499349.c4076707494@nixpkgs.nixlore.dev>
-In-Reply-To: <499349@nixpkgs.nixlore.dev>
-References: <499349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpp2plantuml: fix build
+Date: Tue, 17 Mar 2026 17:51:43 +0000
+Message-ID: <499196.c4076865993@nixpkgs.nixlore.dev>
+In-Reply-To: <499196@nixpkgs.nixlore.dev>
+References: <499196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499349#issuecomment-4076707494
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499196#issuecomment-4076865993
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 499349`
-Commit: `de83df9c184064f8ee32ed2b0f38c9aee58bfff5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- searchix
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6562
