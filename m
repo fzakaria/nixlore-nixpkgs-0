@@ -1,31 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
-Date: Tue, 17 Mar 2026 22:29:22 +0000
-Message-ID: <500851.patch.46794759d54a@nixpkgs.nixlore.dev>
-In-Reply-To: <500851@nixpkgs.nixlore.dev>
-References: <500851@nixpkgs.nixlore.dev>
+Subject: Re: nixos/scx: extraArgs are incorrectly quoted when passed to the scheduler via systemd Environment
+Date: Tue, 17 Mar 2026 22:31:25 +0000
+Message-ID: <500842.c4078382197@nixpkgs.nixlore.dev>
+In-Reply-To: <500842@nixpkgs.nixlore.dev>
+References: <500842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500851/commits/46794759d54a40195eb6b4f1cef968263504126e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500842#issuecomment-4078382197
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datalad-gooey/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/user-attachments/assets/b54f966a-302b-4fec-97de-e4e6db1e1fba
 
-diff --git a/pkgs/development/python-modules/datalad-gooey/default.nix b/pkgs/development/python-modules/datalad-gooey/default.nix
-index df045bd99945..6069fdd509f4 100644
---- a/pkgs/development/python-modules/datalad-gooey/default.nix
-+++ b/pkgs/development/python-modules/datalad-gooey/default.nix
-@@ -18,7 +18,7 @@
- buildPythonPackage {
-   pname = "datalad-gooey";
-   # many bug fixes on `master` but no new release
--  version = "unstable-2024-02-20";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+a "simple fix" lol
+opening PR
