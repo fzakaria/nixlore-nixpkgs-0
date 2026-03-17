@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "szympajka" <szympajka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ioctl-opt: 1.3 -> 1.3.1
-Date: Tue, 17 Mar 2026 09:08:32 +0000
-Message-ID: <497485.merged.1773738512@nixpkgs.nixlore.dev>
-In-Reply-To: <497485@nixpkgs.nixlore.dev>
-References: <497485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sshpiper: init at 1.5.3
+Date: Tue, 17 Mar 2026 10:10:49 +0000
+Message-ID: <497076.c4073791876@nixpkgs.nixlore.dev>
+In-Reply-To: <497076@nixpkgs.nixlore.dev>
+References: <497076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497485
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497076#issuecomment-4073791876
+X-GitHub-Login: szympajka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41a2715cc472025a19bc0eb9dc4ee8b7406bfa6f.
+Hey @cashmeredev, your description should use https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md, otherwise people will not want to review it.
