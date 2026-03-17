@@ -1,87 +1,48 @@
-From: "kurogeek" <kurogeek@lmvhaus.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.py-moneyed: init at 3.0
-Date: Tue, 17 Mar 2026 06:49:20 +0000
-Message-ID: <500647.patch.1dfc6e226fee@nixpkgs.nixlore.dev>
-In-Reply-To: <500647@nixpkgs.nixlore.dev>
-References: <500647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] scx: split C and Rust versions, Rust 1.0.20 -> 1.1.0, C 1.0.20 -> unstable
+Date: Tue, 17 Mar 2026 06:50:03 +0000
+Message-ID: <500648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500647/commits/1dfc6e226fee9fd1febb601239522000fe17ff85
-X-GitHub-Login: kurogeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500648
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: dotlambda <github@dotlambda.de>
----
- .../python-modules/py-moneyed/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-moneyed/default.nix
+The C schedulers were moved into their own separate repo to clearly indicate that they're not to be used. We should probably deprecate those at some point.
 
-diff --git a/pkgs/development/python-modules/py-moneyed/default.nix b/pkgs/development/python-modules/py-moneyed/default.nix
-new file mode 100644
-index 000000000000..40397825058f
---- /dev/null
-+++ b/pkgs/development/python-modules/py-moneyed/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  babel,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytestCheckHook,
-+  setuptools,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "py-moneyed";
-+  version = "3.0";
-+
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "py-moneyed";
-+    repo = "py-moneyed";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-k0ZbLwog6TYxKDLZV7eH1Br8buMPfpOkgp+pMN/qdB8=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    babel
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    # babel has more currencies than defined in the package
-+    "test_all_babel_currencies"
-+  ];
-+
-+  pythonImportsCheck = [ "moneyed" ];
-+
-+  meta = {
-+    description = "Provides Currency and Money classes for use in your Python code";
-+    homepage = "https://github.com/py-moneyed/py-moneyed";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ kurogeek ];
-+    changelog = "https://github.com/py-moneyed/py-moneyed/blob/${finalAttrs.src.tag}/CHANGES.rst";
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01d9a6cbedd2..a5a0f4d7b2f9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13086,6 +13086,8 @@ self: super: with self; {
- 
-   py-melissa-climate = callPackage ../development/python-modules/py-melissa-climate { };
- 
-+  py-moneyed = callPackage ../development/python-modules/py-moneyed { };
-+
-   py-multiaddr = callPackage ../development/python-modules/py-multiaddr { };
- 
-   py-multibase = callPackage ../development/python-modules/py-multibase { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500648
+base-commit: 3a1184bdf3931bc101a7c1f58075cada9f736341
