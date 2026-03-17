@@ -1,41 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-16 -> 7.1.2-17
-Date: Tue, 17 Mar 2026 03:58:33 +0000
-Message-ID: <500621.patch.273bca2481ff@nixpkgs.nixlore.dev>
-In-Reply-To: <500621@nixpkgs.nixlore.dev>
-References: <500621@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vscode-extensions.kilocode.kilo-code_4.124.0_?= =?utf-8?q?=E2=86=92_7.0.47?=
+Date: Tue, 17 Mar 2026 04:00:07 +0000
+Message-ID: <500622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500621/commits/273bca2481ffca5973e66dc168ca272de6e0b074
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500622
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-16...7.1.2-17
+### Nixpkgs version
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+- Unstable (26.05)
+
+### Package name
+
+vscode-extensions.kilocode.kilo-code
+
+### Upstream version
+
+7.0.47
+
+### Nixpkgs version
+
+4.124.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@xiaoxiangmoe
+
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 249f279384a9..2f62b0ba131e 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -86,13 +86,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-16";
-+  version = "7.1.2-17";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-tuCJgns/ecbRbN0OwAZt3E65usA0ZyNLkIey4eQfzOg=";
-+    hash = "sha256-niqHdNrFMwIr+9560vceRn0LyJPi6DIp6qCn5GlcVjY=";
-   };
- 
-   outputs = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500622
