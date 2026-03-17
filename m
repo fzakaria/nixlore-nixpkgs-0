@@ -1,29 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
-Date: Tue, 17 Mar 2026 16:45:07 +0000
-Message-ID: <500756.c4076409915@nixpkgs.nixlore.dev>
-In-Reply-To: <500756@nixpkgs.nixlore.dev>
-References: <500756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] keycloak.plugins.keycloak-discord: 0.6.1 -> 1.3.1, migrate to iForged fork
+Date: Tue, 17 Mar 2026 16:45:31 +0000
+Message-ID: <500762.c4076412331@nixpkgs.nixlore.dev>
+In-Reply-To: <500762@nixpkgs.nixlore.dev>
+References: <500762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500756#issuecomment-4076409915
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500762#issuecomment-4076412331
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rebmit wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: rebmit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rebmit is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 500762`
+Commit: [`2cb18b6abe11077c13cdc0642325be05750dc3c6`](https://github.com/NixOS/nixpkgs/commit/2cb18b6abe11077c13cdc0642325be05750dc3c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2cb18b6abe11077c13cdc0642325be05750dc3c6..pull/500762/head))
+Merge: [`37f0ff7e0c345f861ec466402341a22a697fccf5`](https://github.com/NixOS/nixpkgs/commit/37f0ff7e0c345f861ec466402341a22a697fccf5)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/23205467206
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
