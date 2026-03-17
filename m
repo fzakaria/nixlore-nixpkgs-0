@@ -1,52 +1,53 @@
-From: "Philip Taron" <philip@qumulo.com>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-env: add nodejs.npm to buildInputs when available
-Date: Tue, 17 Mar 2026 21:12:29 +0000
-Message-ID: <500835.patch.d2b638e0f36d@nixpkgs.nixlore.dev>
-In-Reply-To: <500835@nixpkgs.nixlore.dev>
-References: <500835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hubstaff: fix missing desktop icon
+Date: Tue, 17 Mar 2026 21:12:55 +0000
+Message-ID: <500836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500835/commits/d2b638e0f36db6c7a26644297d91e09a4b177bf2
-X-GitHub-Login: PhilipTaronQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500836
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 7459fe949f29 (nodejs: make nodejs_* depend on nodejs-slim_*),
-npm was split into a separate output on nodejs-slim. The passthru.pkgs
-in nodejs.nix passes nodejs = self (slim) to node-env.nix, so npm was
-absent from buildInputs, causing "npm: command not found" during builds.
+- Symlinked the `hubstaff-color.png` files directly into `$out/share/icons/hicolor/` for all provided resolutions, so desktop environments can properly locate the application icon.
+- Updated the `icon` attribute in `makeDesktopItem` from `hubstaff` to `hubstaff-color` to accurately match the filenames provided in the package.
 
-Fix by adding nodejs.npm to buildInputs when the attribute exists.
+Tested successfully for NixOS stable Cinnamon
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+cc @michalrus
+
 ---
- pkgs/development/node-packages/node-env.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-index 55d96e0b4a93..072350d4ae36 100644
---- a/pkgs/development/node-packages/node-env.nix
-+++ b/pkgs/development/node-packages/node-env.nix
-@@ -547,6 +547,7 @@ let
-           python
-           nodejs
-         ]
-+        ++ lib.optional (nodejs ? npm) nodejs.npm
-         ++ lib.optional (stdenv.hostPlatform.isLinux) pkgs.util-linux
-         ++ lib.optional (stdenv.hostPlatform.isDarwin) libtool
-         ++ buildInputs;
-@@ -669,6 +670,7 @@ let
-           python
-           nodejs
-         ]
-+        ++ lib.optional (nodejs ? npm) nodejs.npm
-         ++ lib.optional (stdenv.hostPlatform.isLinux) pkgs.util-linux
-         ++ lib.optional (stdenv.hostPlatform.isDarwin) libtool
-         ++ buildInputs;
-@@ -768,6 +770,7 @@ let
-           python
-           nodejs
-         ]
-+        ++ lib.optional (nodejs ? npm) nodejs.npm
-         ++ lib.optional (stdenv.hostPlatform.isLinux) pkgs.util-linux
-         ++ buildInputs;
-         buildCommand = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/500836
+base-commit: 83c33782124d439367416adb93e31bb57efa4d23
