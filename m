@@ -1,19 +1,19 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-ly: add yiyu as maintainer, cleanup
-Date: Tue, 17 Mar 2026 20:32:38 +0000
-Message-ID: <498736.rc2949415534@nixpkgs.nixlore.dev>
-In-Reply-To: <498736.patch.90e4e9a25bea@nixpkgs.nixlore.dev>
-References: <498736@nixpkgs.nixlore.dev> <498736.patch.90e4e9a25bea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-03-11
+Date: Tue, 17 Mar 2026 20:50:48 +0000
+Message-ID: <498682.r3963696838@nixpkgs.nixlore.dev>
+In-Reply-To: <498682@nixpkgs.nixlore.dev>
+References: <498682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498736#discussion_r2949415534
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498682#pullrequestreview-3963696838
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ly/default.nix b/pkgs/development/python-modules/python-ly/default.nix
-> @@ -29,11 +30,25 @@ buildPythonPackage rec {
->      pytestCheckHook
+Approved.
 
-If the tests don't work just remove nativeCheckInputs.
+No problem
+
+Reviewed-by: kanashimia <kanashimia@users.noreply.github.com>
