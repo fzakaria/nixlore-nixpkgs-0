@@ -1,40 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.identify: 2.6.17 -> 2.6.18
-Date: Tue, 17 Mar 2026 18:40:42 +0000
-Message-ID: <500789.patch.a9bf2bbc3797@nixpkgs.nixlore.dev>
-In-Reply-To: <500789@nixpkgs.nixlore.dev>
-References: <500789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix-apple: init at 3.13.0
+Date: Tue, 17 Mar 2026 18:41:06 +0000
+Message-ID: <500784.c4077209039@nixpkgs.nixlore.dev>
+In-Reply-To: <500784@nixpkgs.nixlore.dev>
+References: <500784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500789/commits/a9bf2bbc3797474877c68756f267973d6acf9efd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500784#issuecomment-4077209039
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pre-commit/identify/compare/v2.6.17...v2.6.18
----
- pkgs/development/python-modules/identify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index 095c740c5dd1..f7111651b85f 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "identify";
--  version = "2.6.17";
-+  version = "2.6.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pre-commit";
-     repo = "identify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hnVG1TRkq605uFk3PmzqFwnzcYru/4OYbrJYAtDuo0g=";
-+    hash = "sha256-Va1aWNeavA0iR/gKSrheJI/PIIy+KfmjEK1I97n9V/c=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500784`
+Commit: [`c1c7e6162ef1f7e443ec0074c2498338d37f5c01`](https://github.com/NixOS/nixpkgs/commit/c1c7e6162ef1f7e443ec0074c2498338d37f5c01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1c7e6162ef1f7e443ec0074c2498338d37f5c01..pull/500784/head))
+Merge: [`7547d0196520238d4128b99f33435c3b356413fa`](https://github.com/NixOS/nixpkgs/commit/7547d0196520238d4128b99f33435c3b356413fa)
+
+Logs: https://github.com/MysteryBlokHed/nixpkgs-review-gha/actions/runs/23210435576
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kiwix-apple
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kiwix-apple
