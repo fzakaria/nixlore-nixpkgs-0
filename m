@@ -1,31 +1,66 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "notgne2" <notgne2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Tue, 17 Mar 2026 09:23:36 +0000
-Message-ID: <494583.c4073500538@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 12:48:08 +0000
+Message-ID: <494583.c4074713640@nixpkgs.nixlore.dev>
 In-Reply-To: <494583@nixpkgs.nixlore.dev>
 References: <494583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-4073500538
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-4074713640
+X-GitHub-Login: notgne2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ceph Tentacle checklist:
+It appears there may be an issue with the dashboard actually, pretty sure that worked before this upgrade. It seems to be an issue with `python3` binary missing somehow? Everything else I'm using seems to work fine though
 
-- [x] in-place upgrade from squid to tentacle
-- [x] rbd (tested via: incus container on rbd)
-  - not tested: snapshots
-- [x] cephfs (tested via: filesystem access, media playback, video games)
-  - not tested: snapshots, excessive write load
-- [x] radosgw (tested via: hydra writing nix cache to s3, media playback, multi-site replication)
-  - if you are using accounts (rather than users) and are using replication, [you may want to revert](https://git.shell.bsocat.net/infra/commit/?h=a1a5b02690d697bfe972f417f0f31eb04aa6cc46) some [upstream changes](https://redirect.github.com/ceph/ceph/pull/59913#issuecomment-4073334045) since that is disabled currently
-  - completely unrelated: if anyone has information on whether or not, and how, [role based s3 replication](https://github.com/awsdocs/amazon-s3-developer-guide/blob/master/doc_source/replication-walkthrough1.md) works with radosgw, please ping me
-- [x] osd (tested via: cryptsetup osds on hdd and ssd)
-  - not tested: the new ec optimization feature, split data/wal/db devices
-- [x] mgr (tested via: normal operations, prometheus metrics, dashboard tests)
-  - not tested: cephadm (not that cephadm makes sense on NixOS anyway)
-
-If there's anything you'd like to see tested, say something.
-Otherwise I'll keep these two clusters running for now and I'll check back in a few days and report on how things are going, but everything looks good for now.
+Error logs
+```
+2026-03-17T12:43:14.207+0000 7f3b9837f6c0  0 [balancer INFO root] prepared 0/10 upmap changes
+2026-03-17T12:43:14.289+0000 7f3b6c9ff6c0  0 [dashboard WARNING ceph.cryptotools.remote] CryptoCaller will run: ['python3', '-m', 'ceph.cryptotools.cryptotools', 'password_hash']
+2026-03-17T12:43:14.291+0000 7f3b6c9ff6c0  0 [dashboard ERROR exception] Internal Server Error
+Traceback (most recent call last):
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/dashboard/services/exception.py", line 47, in dashboard_exception_handler
+    return handler(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/n4pjacfw8dwb10flc4szxl0pp9ksj599-python3-3.12.12-env/lib/python3.12/site-packages/cherrypy/_cpdispatch.py", line 54, in __call__
+    return self.callable(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/dashboard/controllers/_base_controller.py", line 264, in inner
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/dashboard/controllers/_rest_controller.py", line 193, in wrapper
+    return func(*vpath, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/dashboard/controllers/auth.py", line 61, in create
+    user_data = AuthManager.authenticate(username, password)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/dashboard/services/auth/auth.py", line 301, in authenticate
+    return cls.AUTH_PROVIDER.authenticate(username, password)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/dashboard/services/access_control.py", line 975, in authenticate
+    if user.enabled and user.compare_password(password) \
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/dashboard/services/access_control.py", line 388, in compare_password
+    pass_hash = password_hash(password, salt_password=self.password)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mlkhqarqngpdhni62rq7z7jmx8gambbl-ceph-20.2.0-lib/lib/ceph/mgr/mgr_util.py", line 930, in password_hash
+    return cc.password_hash(password, salt_password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/87sp70d6k4671mfv15kgvn8nq19adiyy-ceph-20.2.0/lib/python3.12/site-packages/ceph/cryptotools/remote.py", line 158, in password_hash
+    result = self._run(
+             ^^^^^^^^^^
+  File "/nix/store/87sp70d6k4671mfv15kgvn8nq19adiyy-ceph-20.2.0/lib/python3.12/site-packages/ceph/cryptotools/remote.py", line 68, in _run
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/nix/store/flbw79qdmvzbdrafd93avy5a7d29m2vb-python3-3.12.12/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/flbw79qdmvzbdrafd93avy5a7d29m2vb-python3-3.12.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/nix/store/flbw79qdmvzbdrafd93avy5a7d29m2vb-python3-3.12.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'python3'
+2026-03-17T12:43:14.291+0000 7f3b6c9ff6c0  0 [dashboard ERROR request] [::ffff:100.64.0.3:33390] [POST] [500] [0.003s] [513.0B] [b020199d-38f4-4b0c-94ec-3461442fd602] /api/auth
+2026-03-17T12:43:14.291+0000 7f3b6c9ff6c0  0 [dashboard ERROR request] [b'{"status": "500 Internal Server Error", "detail": "The server encountered an unexpected condition which prevented it from fulfilling the request.", "request_id": "b020199d-38f4-4b0c-94ec-3461442fd602"}
+```
