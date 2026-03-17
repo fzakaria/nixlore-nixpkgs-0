@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postmoogle: 0.9.28 -> 0.9.29
-Date: Tue, 17 Mar 2026 16:26:11 +0000
-Message-ID: <500335.merged.1773764771@nixpkgs.nixlore.dev>
-In-Reply-To: <500335@nixpkgs.nixlore.dev>
-References: <500335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.modules: default to `emptyValue`
+Date: Tue, 17 Mar 2026 16:26:18 +0000
+Message-ID: <500104.c4076283497@nixpkgs.nixlore.dev>
+In-Reply-To: <500104@nixpkgs.nixlore.dev>
+References: <500104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500335
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500104#issuecomment-4076283497
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be80397636657811537486bed95f1da9b4b16d72.
+The only thing I can think of is modules that rely on the unset error to get the user to read the docs for it before setting a value. I think we should really have a way to customize the error thrown by options if unset though, which would override emptyValue, but that wouldn't conflict with this work, so this seems fine.
