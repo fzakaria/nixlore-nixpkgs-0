@@ -1,71 +1,51 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-markdown-builder: 0.6.9 -> 0.6.10
-Date: Tue, 17 Mar 2026 08:36:27 +0000
-Message-ID: <500585.r3959004630@nixpkgs.nixlore.dev>
-In-Reply-To: <500585@nixpkgs.nixlore.dev>
-References: <500585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] oci-cli: 3.74.0 -> 3.76.0; Minor improvements
+Date: Tue, 17 Mar 2026 08:38:43 +0000
+Message-ID: <500664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500585#pullrequestreview-3959004630
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500664
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Release: https://github.com/oracle/oci-cli/releases/tag/v3.76.0
+Diff: https://github.com/oracle/oci-cli/compare/v3.74.0...v3.76.0
 
-## `nixpkgs-review` result for [#500585](https://github.com/NixOS/nixpkgs/pull/500585)
+Additionally, migrate to finalAttrs, add version checks and add meta.changelog.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 500585`
-Commit: [`79b148c9971c8b62cad049f8070d38243298e265`](https://github.com/NixOS/nixpkgs/commit/79b148c9971c8b62cad049f8070d38243298e265) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79b148c9971c8b62cad049f8070d38243298e265..pull/500585/head))
-Merge: [`d909981ac60345ab4d15fc2c323419139929afcf`](https://github.com/NixOS/nixpkgs/commit/d909981ac60345ab4d15fc2c323419139929afcf)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/23184900771
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.sphinx-markdown-builder
-- python313Packages.sphinx-markdown-builder.dist
-- python314Packages.sphinx-markdown-builder
-- python314Packages.sphinx-markdown-builder.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.sphinx-markdown-builder
-- python313Packages.sphinx-markdown-builder.dist
-- python314Packages.sphinx-markdown-builder
-- python314Packages.sphinx-markdown-builder.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.sphinx-markdown-builder
-- python313Packages.sphinx-markdown-builder.dist
-- python314Packages.sphinx-markdown-builder
-- python314Packages.sphinx-markdown-builder.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.sphinx-markdown-builder
-- python313Packages.sphinx-markdown-builder.dist
-- python314Packages.sphinx-markdown-builder
-- python314Packages.sphinx-markdown-builder.dist
-
----
-
-Diff: https://github.com/liran-funaro/sphinx-markdown-builder/compare/0.6.9...0.6.10
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/500664
+base-commit: bc3609d7901854247073f8fa443ee8c634556d77
