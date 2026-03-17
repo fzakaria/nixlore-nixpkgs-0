@@ -1,48 +1,48 @@
-From: "Else Someone" <else@someonex.net>
+From: "pgattic" <pgattic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! nix-required-mounts: fix symlink_parents()
-Date: Tue, 17 Mar 2026 17:41:52 +0000
-Message-ID: <500772.patch.3b46d2340484@nixpkgs.nixlore.dev>
-In-Reply-To: <500772@nixpkgs.nixlore.dev>
-References: <500772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rgbds: 0.9.4 -> 1.0.1
+Date: Tue, 17 Mar 2026 17:42:23 +0000
+Message-ID: <500773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500772/commits/3b46d2340484af49781c2694e74a2311217122c2
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500773
+X-GitHub-Login: pgattic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nix-required-mounts/nix_required_mounts.py   | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+This provides an update to rgbds, the GameBoy/GameBoy Color assembly toolchain. I found no other changes required for this update.
 
-diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-index 1b870dcd527e..9d41d905c790 100644
---- a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-+++ b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-@@ -57,11 +57,23 @@ def symlink_targets(p: Path) -> List[Path]:
-     ...     Path(d, "a").touch()
-     ...     Path(d, "b").symlink_to("a")
-     ...     Path(d, "c").symlink_to(Path(d, "b"))
--    ...     targets = [str(p).replace(d, "$TMPDIR") for p in symlink_targets(Path(d, "c"))]
--    >>> targets
-+    ...     targets = symlink_targets(Path(d, "c"))
-+    >>> [str(p).replace(d, "$TMPDIR") for p in targets]
-     ['$TMPDIR/b', '$TMPDIR/a']
-+    >>> with TemporaryDirectory() as d:
-+    ...     Path(d, "a").symlink_to("b")
-+    ...     Path(d, "b").symlink_to("a")
-+    ...     targets = symlink_targets(Path(d, "b"))
-+    >>> [str(p).replace(d, "$TMPDIR") for p in targets]
-+    ['$TMPDIR/a', '$TMPDIR/b']
-+    >>> with TemporaryDirectory() as d:
-+    ...     Path(d, "a").touch()
-+    ...     targets = symlink_targets(Path(d, "a"))
-+    >>> targets
-+    []
-     """
-     out = []
-+    p = p.absolute()
-     while p.is_symlink():
-         target = p.readlink()
-         if target.is_absolute():
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500773
+base-commit: 922114cf0f5d806ea7ff8fb99ee20bbc7c602718
