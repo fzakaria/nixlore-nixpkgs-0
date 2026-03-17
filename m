@@ -1,17 +1,30 @@
-From: "zhengweipeng-ctw" <zhengweipeng-ctw@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.9.5 -> 0.9.6
-Date: Tue, 17 Mar 2026 09:43:53 +0000
-Message-ID: <500582.r3959405214@nixpkgs.nixlore.dev>
-In-Reply-To: <500582@nixpkgs.nixlore.dev>
-References: <500582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.21.14 -> 0.22.1
+Date: Tue, 17 Mar 2026 09:44:08 +0000
+Message-ID: <500650.c4073623506@nixpkgs.nixlore.dev>
+In-Reply-To: <500650@nixpkgs.nixlore.dev>
+References: <500650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500582#pullrequestreview-3959405214
-X-GitHub-Login: zhengweipeng-ctw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500650#issuecomment-4073623506
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: zhengweipeng-ctw <zhengweipeng-ctw@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500650`
+Commit: `d39ac21f4ea0b134d1a288dfa3a36db168936762`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- postgresql15Packages.pg_search
+- postgresql16Packages.pg_search
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresql18Packages.pg_search
