@@ -1,46 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jaraco-test: use pytest 8.3
-Date: Tue, 17 Mar 2026 21:21:56 +0000
-Message-ID: <500838.patch.f10907412f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <500838@nixpkgs.nixlore.dev>
-References: <500838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.20.1 -> 1.21.5
+Date: Tue, 17 Mar 2026 21:23:16 +0000
+Message-ID: <500833.c4078085870@nixpkgs.nixlore.dev>
+In-Reply-To: <500833@nixpkgs.nixlore.dev>
+References: <500833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500838/commits/f10907412f8bec7fc8b2aabad770ae1aa5f14af3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500833#issuecomment-4078085870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise python312Packages.jaraco-test fails to build with
+@supermarin wants to merge this PR.
 
-    INTERNALERROR>   File "/nix/store/fhvb4szwz30rh249avxqlr0i6r53pk1n-python3.12-pytest-9.0.2/lib/python3.12/site-packages/_pytest/reports.py", line 420, in from_item_and_call
-    INTERNALERROR>     assert line is not None
-    INTERNALERROR>            ^^^^^^^^^^^^^^^^
-    INTERNALERROR> AssertionError
----
- pkgs/development/python-modules/jaraco-test/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: supermarin is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/python-modules/jaraco-test/default.nix b/pkgs/development/python-modules/jaraco-test/default.nix
-index 8b4d3572c249..fb486648941d 100644
---- a/pkgs/development/python-modules/jaraco-test/default.nix
-+++ b/pkgs/development/python-modules/jaraco-test/default.nix
-@@ -6,7 +6,7 @@
-   jaraco-functools,
-   jaraco-context,
-   jaraco-collections,
--  pytestCheckHook,
-+  pytest8_3CheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     jaraco-collections
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [ pytest8_3CheckHook ];
- 
-   pythonImportsCheck = [ "jaraco.test" ];
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
