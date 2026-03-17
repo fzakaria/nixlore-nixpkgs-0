@@ -1,25 +1,22 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Tue, 17 Mar 2026 23:11:38 +0000
-Message-ID: <500271.c4078565014@nixpkgs.nixlore.dev>
-In-Reply-To: <500271@nixpkgs.nixlore.dev>
-References: <500271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbolyze: 3.1.9 -> 3.2.0
+Date: Tue, 17 Mar 2026 23:27:23 +0000
+Message-ID: <500277.rc2950048857@nixpkgs.nixlore.dev>
+In-Reply-To: <500277.rc2937936778@nixpkgs.nixlore.dev>
+References: <500277@nixpkgs.nixlore.dev> <500277.rc2937936778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4078565014
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500277#discussion_r2950048857
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't we just direct users to `dovecot2.settings.sieve_pipe_bin_dir` and remove the `services.dovecot2.sieve.*` options for 2.4? See https://doc.dovecot.org/2.4.0/core/summaries/settings.html#sieve_pipe_bin_dir
+> diff --git a/pkgs/by-name/ge/gerbolyze/package.nix b/pkgs/by-name/ge/gerbolyze/package.nix
+> @@ -58,20 +58,9 @@ python3Packages.buildPythonApplication rec {
+>      python-slugify
+>      lxml
+>      gerbonara
+> +    resvg-wasi
 
-Hm, I guess we could. The reason I left it is because the single option isn't composable, you can set it in one place and that's it, which is the reason these options were there in the first place. In contrary to the other ones that are disallowed with 2.4 because the new config format does make them composable.
-
-> I seem to recall this branch having an `extraConfig` option at some point: do we still want this as an 'escape hatch' / in case someone thinks of something that cannot be done via `settings`?
-
-I removed it earlier today. We have includeFiles for that now.
-
-> that one regex filter was changed (it used to be `builtins.match "[[]definition .*[]].*" name` iirc) - if that's intentional then all good, just wanted to make sure (I can't immediately figure out how I tested this in `nix repl`)
-
-[]] parses as "a character class containing only ]", which is equivalent to just writing ], so I removed the extra [].
+Upstream has confirmed that these should have been optional in [#55](https://github.com/jaseg/gerbolyze/issues/55). I would strongly prefer this gets patched out, such that a native `resvg` binary is used.
