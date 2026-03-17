@@ -1,15 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 26.05.37020.3 -> 26.09.37435.1
-Date: Tue, 17 Mar 2026 22:22:44 +0000
-Message-ID: <500819.merged.1773786164@nixpkgs.nixlore.dev>
-In-Reply-To: <500819@nixpkgs.nixlore.dev>
-References: <500819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix-apple: init at 3.13.0
+Date: Tue, 17 Mar 2026 22:24:29 +0000
+Message-ID: <500784.rc2949856830@nixpkgs.nixlore.dev>
+In-Reply-To: <500784.patch.dc943556f246@nixpkgs.nixlore.dev>
+References: <500784@nixpkgs.nixlore.dev> <500784.patch.dc943556f246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500819
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500784#discussion_r2949856830
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbe2b76406d5567bfc9a9a6eca0320885bc108c4.
+> diff --git a/pkgs/by-name/ki/kiwix-apple/package.nix b/pkgs/by-name/ki/kiwix-apple/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    description = "Offline reader for Web content";
+> +    mainProgram = "kiwix";
+> +    platforms = lib.platforms.darwin;
+> +    homepage = "https://get.kiwix.org/en/solutions/applications/";
+> +    downloadPage = "https://get.kiwix.org/en/solutions/applications/kiwix-reader/";
+> +    changelog = "https://github.com/kiwix/kiwix-apple/releases/tag/${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ MysteryBlokHed ];
+
+```suggestion
+    changelog = "https://github.com/kiwix/kiwix-apple/blob/${finalAttrs.version}/CHANGELOG.md";
+    description = "Offline reader for Web content";
+    downloadPage = "https://get.kiwix.org/en/solutions/applications/kiwix-reader";
+    homepage = "https://get.kiwix.org/en/solutions/applications";
+    license = lib.licenses.gpl3Plus;
+    mainProgram = "kiwix";
+    maintainers = with lib.maintainers; [ MysteryBlokHed ];
+    platforms = lib.platforms.darwin;
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+```
+
+Fix changelog link and add `sourceProvenance`.
