@@ -1,30 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.robotframework-databaselibrary: add meta.changelog
-Date: Tue, 17 Mar 2026 04:29:29 +0000
-Message-ID: <500627.patch.785d9a450a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <500627@nixpkgs.nixlore.dev>
-References: <500627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcmidi: 2025.11.26 -> 2026.02.24
+Date: Tue, 17 Mar 2026 04:31:07 +0000
+Message-ID: <500619.c4072267861@nixpkgs.nixlore.dev>
+In-Reply-To: <500619@nixpkgs.nixlore.dev>
+References: <500619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500627/commits/785d9a450a7e15b0ee4176fcae3e9fe3ac3112c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500619#issuecomment-4072267861
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/robotframework-databaselibrary/default.nix    | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-index bf12e9b89d7c..f20ec8f29cbb 100644
---- a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-+++ b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-@@ -36,6 +36,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-+    changelog = "https://github.com/MarketSquare/Robotframework-Database-Library/releases/tag/${src.tag}";
-     description = "Database Library contains utilities meant for Robot Framework";
-     homepage = "https://github.com/MarketSquare/Robotframework-Database-Library";
-     license = lib.licenses.asl20;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500619`
+Commit: `2630620617505ba83a934ea4bbc7eeda353baea7`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- easyabc
+
+  :white_check_mark: 1 package built:
+
+- abcmidi
