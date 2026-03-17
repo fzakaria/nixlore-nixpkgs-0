@@ -1,31 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] recyclarr: 7.4.1 -> 8.5.1
-Date: Mon, 16 Mar 2026 22:30:32 +0000
-Message-ID: <493140.rc2943318212@nixpkgs.nixlore.dev>
-In-Reply-To: <493140.rc2936637682@nixpkgs.nixlore.dev>
-References: <493140@nixpkgs.nixlore.dev> <493140.rc2936637682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
+Date: Tue, 17 Mar 2026 06:31:01 +0000
+Message-ID: <493229.rc2944676734@nixpkgs.nixlore.dev>
+In-Reply-To: <493229.rc2942764061@nixpkgs.nixlore.dev>
+References: <493229@nixpkgs.nixlore.dev> <493229.rc2942764061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493140#discussion_r2943318212
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2944676734
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
-> @@ -9,39 +9,42 @@
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+> @@ -58,9 +62,36 @@ def to_attr(self, *attrs: str) -> str:
 > [...]
+> +        elif Path("system.nix").exists():
+> +            return cls(Path("system.nix"), attr)
+> +        elif nix.find_file("nixos-system"):
+> +            return cls("<nixos-system>", attr)
+> +        elif Path("/etc/nixos/system.nix").exists():
+> +            if Path("/etc/nixos/default.nix").exists():
+> +                logger.warning(
+> +                    "Using /etc/nixos/system.nix, but a /etc/nixos/default.nix"
+
+> Still, even if we decide not to deprecated default.nix, we should still warn if both /etc/nixos/{default.nix,system.nix} exist.
 > 
-> -    substituteInPlace src/Recyclarr.Cli/Console/Setup/ProgramInformationDisplayTask.cs \
-> -      --replace-fail 'GitVersionInformation.InformationalVersion' '"${finalAttrs.version}-nixpkgs"'
-> -
-> -    substituteInPlace Recyclarr.sln \
-> -      --replace-fail ".config\dotnet-tools.json = .config\dotnet-tools.json" ""
-> +    substituteInPlace Recyclarr.slnx \
-> +      --replace-fail "<File Path=\".config/dotnet-tools.json\" />" ""
+> > That is fair.
 
-> @corngood I have no clue how no other package that builds a solution hit this before?
-
-I think there are some dotnet packages that disable parallel building for this exact reason.
-
-I always thought it was a known problem upstream, and never made the connection with `SelfContained`.
+This is the case where both file exists and there is an ambiguity.
