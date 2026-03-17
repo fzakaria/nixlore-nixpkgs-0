@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Traefik has a kubernetes gateway rule injection via unescaped backticks in HTTPRoute match values
-Date: Tue, 17 Mar 2026 13:42:21 +0000
-Message-ID: <500140.closed.1773754941@nixpkgs.nixlore.dev>
-In-Reply-To: <500140@nixpkgs.nixlore.dev>
-References: <500140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 9.4.0 -> 9.5.0
+Date: Tue, 17 Mar 2026 13:44:24 +0000
+Message-ID: <500106.c4075069986@nixpkgs.nixlore.dev>
+In-Reply-To: <500106@nixpkgs.nixlore.dev>
+References: <500106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500140
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500106#issuecomment-4075069986
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Security because http://tracker.security.nixos.org/issues/NIXPKGS-2026-0656
