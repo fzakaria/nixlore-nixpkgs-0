@@ -1,80 +1,27 @@
-From: "Fabio Batista" <fabio@atelie.dev.br>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mgccli: init at 0.61.2
-Date: Tue, 17 Mar 2026 17:43:04 +0000
-Message-ID: <500774.patch.245dbc348f57@nixpkgs.nixlore.dev>
-In-Reply-To: <500774@nixpkgs.nixlore.dev>
-References: <500774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-required-mounts: correctly handle relative paths in symlink_targets()
+Date: Tue, 17 Mar 2026 17:44:40 +0000
+Message-ID: <500772.rc2948501748@nixpkgs.nixlore.dev>
+In-Reply-To: <500772.patch.3b46d2340484@nixpkgs.nixlore.dev>
+References: <500772@nixpkgs.nixlore.dev> <500772.patch.3b46d2340484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500774/commits/245dbc348f57bb379cad8fba828c76e1b8d31f90
-X-GitHub-Login: fabiob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500772#discussion_r2948501748
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mg/mgccli/package.nix | 55 ++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/mg/mgccli/package.nix
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -49,14 +49,28 @@ class Pattern(TypedDict):
+> [...]
+> -            p = p / parent
+> +    while p.is_symlink():
+> +        target = p.readlink()
+> +        if target.is_absolute():
+> +            p = target
+>          else:
+> -            p = parent
+> +            p = p.parent / target
 
-diff --git a/pkgs/by-name/mg/mgccli/package.nix b/pkgs/by-name/mg/mgccli/package.nix
-new file mode 100644
-index 000000000000..3776f4462d3b
---- /dev/null
-+++ b/pkgs/by-name/mg/mgccli/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  runCommand,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "mgc";
-+  version = "0.61.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "MagaluCloud";
-+    repo = "magalu";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-quDsKFpGbTjtuez4PbdxLtWfBzflxfrfa8gbrxRj9zs=";
-+  };
-+
-+  modRoot = "./mgc/cli";
-+
-+  proxyVendor = true;
-+  vendorHash = "sha256-4DkEG7hCcSRmKsOrURql9jq8jGxzc/gVGxCyUBsA0F8=";
-+
-+  tags = [ "embed" ];
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X"
-+    "main.RawVersion=v${finalAttrs.version}"
-+  ];
-+  subPackages = [ "." ];
-+
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/mgc
-+  '';
-+
-+  passthru.tests = {
-+    simple = runCommand "${finalAttrs.pname}-test" { } ''
-+      ${finalAttrs.finalPackage}/bin/mgc --version
-+      touch $out
-+    '';
-+  };
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = with lib; {
-+    description = "Interact with Magalu Cloud (MGC) services through the command line";
-+    license = licenses.gpl3Plus;
-+    homepage = "https://github.com/MagaluCloud/mgccli";
-+    mainProgram = "mgc";
-+    maintainers = with maintainers; [ fabiob ];
-+  };
-+})
+this will not work. i have a branch with tests and other fixes online. i suggest we discuss that in a meeting this week to get on the same page because i have found multiple issues with the app. https://github.com/tfc/nixpkgs/tree/unwhack-nrm but i am currently still working on that, so expect changes in the next minutes
