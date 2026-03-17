@@ -1,49 +1,23 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bisq2: 2.1.9 -> 2.1.10
-Date: Tue, 17 Mar 2026 17:44:46 +0000
-Message-ID: <500775.patch.23b59a318908@nixpkgs.nixlore.dev>
-In-Reply-To: <500775@nixpkgs.nixlore.dev>
-References: <500775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-required-mounts: correctly handle relative paths in symlink_targets()
+Date: Tue, 17 Mar 2026 17:45:40 +0000
+Message-ID: <500772.rc2948507357@nixpkgs.nixlore.dev>
+In-Reply-To: <500772.patch.3b46d2340484@nixpkgs.nixlore.dev>
+References: <500772@nixpkgs.nixlore.dev> <500772.patch.3b46d2340484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500775/commits/23b59a318908abe51657f9af5bb0ee99d7bac897
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500772#discussion_r2948507357
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bisq2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -149,13 +171,17 @@ def entrypoint():
+>  
+>      parsed_drv = parsed_drv[canon_drv_path]
+>      required_features = get_required_system_features(parsed_drv)
+> -    required_features = list(filter(known_features.__contains__, required_features))
+> +    required_features = list(
 
-diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
-index 1b8ed0fc5a92..4e20c8f99e03 100644
---- a/pkgs/by-name/bi/bisq2/package.nix
-+++ b/pkgs/by-name/bi/bisq2/package.nix
-@@ -24,7 +24,7 @@
- }:
- 
- let
--  version = "2.1.9";
-+  version = "2.1.10";
- 
-   jdk = zulu25.override { enableJavaFX = true; };
- 
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # nixpkgs-update: no auto update
-   src = fetchurl {
-     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb";
--    hash = "sha256-E7GV4YGbF0Nj6aWVqJNUUpwLH1G5v5bEQamHP7OUzQY=";
-+    hash = "sha256-e1b2F4JKm7i7iMEqi+OTBryScWWhdvLJW3iKecQgqvg=";
- 
-     # Verify the upstream Debian package prior to extraction.
-     # See https://bisq.wiki/Bisq_2#Installation
-@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   signature = fetchurl {
-     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb.asc";
--    hash = "sha256-bNZNRbm9uNGfLzGvshXNaRLUNX38Uz58GGy6WqJwV1E=";
-+    hash = "sha256-2B8rmNwCcJ/cSv7P0FYi2DlRcWkG0o0lMFPsr5zaoIk=";
-   };
- 
-   nativeBuildInputs = [
+Uh, accidentally ran `black`, maybe let it be
