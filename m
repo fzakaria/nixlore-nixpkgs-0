@@ -1,42 +1,31 @@
-From: "Philip Taron" <philip@qumulo.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtar: fix cross-compilation by removing hardcoded strip from install
-Date: Tue, 17 Mar 2026 21:46:22 +0000
-Message-ID: <500846.patch.404d45e9a9c5@nixpkgs.nixlore.dev>
-In-Reply-To: <500846@nixpkgs.nixlore.dev>
-References: <500846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: add shell completions
+Date: Tue, 17 Mar 2026 21:46:44 +0000
+Message-ID: <500840.r3963934569@nixpkgs.nixlore.dev>
+In-Reply-To: <500840@nixpkgs.nixlore.dev>
+References: <500840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500846/commits/404d45e9a9c51f782a4c194e9f89321745eb2d16
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500840#pullrequestreview-3963934569
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libtar/Makefile.in hardcodes `INSTALL_PROGRAM = @INSTALL_PROGRAM@ -s`, which runs bare `strip` during `make install`. This fails in cross builds where only the target-prefixed strip is available in PATH.
+Approved.
 
-Nix's fixup phase already handles stripping with the correct tool, so the flag is redundant even for native builds.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `NIXPKGS_ALLOW_INSECURE=1 nixpkgs-review pr 500840`
+Commit: `b16f46999058180e2ca0cc02da7505765a03cb51`
+
 ---
- pkgs/by-name/li/libtar/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libtar/package.nix b/pkgs/by-name/li/libtar/package.nix
-index 9045a2c5d3cd..3611ddf6ae6e 100644
---- a/pkgs/by-name/li/libtar/package.nix
-+++ b/pkgs/by-name/li/libtar/package.nix
-@@ -49,6 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
-+  # libtar/Makefile.in hardcodes `INSTALL_PROGRAM = @INSTALL_PROGRAM@ -s`,
-+  # which runs bare `strip` during `make install`. This fails in cross builds
-+  # where only the prefixed strip (e.g. aarch64-unknown-linux-gnu-strip) is
-+  # available. Nix's fixup phase handles stripping with the correct tool, so
-+  # just remove the flag.
-+  postPatch = ''
-+    substituteInPlace libtar/Makefile.in \
-+      --replace-fail '@INSTALL_PROGRAM@ -s' '@INSTALL_PROGRAM@'
-+  '';
-+
-   meta = {
-     description = "C library for manipulating POSIX tar files";
-     mainProgram = "libtar";
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+Reviewed-by: chrisportela <chrisportela@users.noreply.github.com>
