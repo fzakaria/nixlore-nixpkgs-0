@@ -1,113 +1,50 @@
-From: "XYenon" <i@xyenon.bid>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_search: 0.21.14 -> 0.22.1
-Date: Tue, 17 Mar 2026 06:58:06 +0000
-Message-ID: <500650.patch.ce39a7a6e109@nixpkgs.nixlore.dev>
-In-Reply-To: <500650@nixpkgs.nixlore.dev>
-References: <500650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] claude-code: 2.1.76 -> 2.1.77
+Date: Tue, 17 Mar 2026 07:01:17 +0000
+Message-ID: <500651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500650/commits/ce39a7a6e109b9c9d79583bc134b9827ea315db5
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500651
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_search.nix | 29 +++++++++----------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+Update claude-code, claude-code-bin, and vscode-extensions.anthropic.claude-code to 2.1.77.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
-index 46c1ac58baa7..21541d38b34a 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_search.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_search.nix
-@@ -1,23 +1,22 @@
- {
-   buildPgrxExtension,
--  cargo-pgrx_0_16_1,
-+  cargo-pgrx_0_17_0,
-   fetchFromGitHub,
-   fetchurl,
-   lib,
-   nix-update-script,
-   pkg-config,
-   postgresql,
--  stdenv,
- }:
- 
- let
--  # https://github.com/paradedb/paradedb/blob/v0.21.13/Cargo.lock#L3431-L3460
--  linderaVersion = "1.5.1";
-+  # https://github.com/paradedb/paradedb/blob/v0.22.1/Cargo.lock#L4239-L4269
-+  linderaVersion = "1.4.1";
-   linderaWebsite = "https://lindera.dev";
- 
-   # pg_search's tokenizer uses several language dictionaries used by the Lindera crate
-   dictionaries = {
--    # https://github.com/lindera/lindera/blob/v1.5.1/lindera-ko-dic/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v1.4.1/lindera-ko-dic/build.rs#L15-L22
-     lindera-ko-dic = rec {
-       language = "Korean";
-       filename = "mecab-ko-dic-2.1.1-20180720.tar.gz";
-@@ -27,7 +26,7 @@ let
-       };
-     };
- 
--    # https://github.com/lindera/lindera/blob/v1.5.1/lindera-cc-cedict/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v1.4.1/lindera-cc-cedict/build.rs#L15-L22
-     lindera-cc-cedict = rec {
-       language = "Chinese";
-       filename = "CC-CEDICT-MeCab-0.1.0-20200409.tar.gz";
-@@ -37,7 +36,7 @@ let
-       };
-     };
- 
--    # https://github.com/lindera/lindera/blob/v1.5.1/lindera-ipadic/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v1.4.1/lindera-ipadic/build.rs#L15-L22
-     lindera-ipadic = rec {
-       language = "Japanese";
-       filename = "mecab-ipadic-2.7.0-20250920.tar.gz";
-@@ -50,16 +49,16 @@ let
- in
- buildPgrxExtension (finalAttrs: {
-   pname = "pg_search";
--  version = "0.21.14";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "paradedb";
-     repo = "paradedb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uXEtb9e9YgNuPOO9O8nPbCvG+MSwYiKFifI/GJqE9i8=";
-+    hash = "sha256-HR0L3KuVDkk2xPyuIH89SWWOX4bqwFDYxaLz6+4h5tI=";
-   };
- 
--  cargoHash = "sha256-sTkbpnB/N5eDfTCk86TIM6BZQ20hdHUqSbRFo4Wyo68=";
-+  cargoHash = "sha256-6TUi+DSu3BI63JXvMEksOcu6zjWWUD5dzLxwzv+Jydw=";
- 
-   inherit postgresql;
- 
-@@ -79,10 +78,10 @@ buildPgrxExtension (finalAttrs: {
-     echo "Lindera cache prepared at $LINDERA_CACHE"
-   '';
- 
--  # https://github.com/paradedb/paradedb/blob/v0.21.13/Cargo.toml#L38-L39
--  cargo-pgrx = cargo-pgrx_0_16_1;
-+  # https://github.com/paradedb/paradedb/blob/v0.22.1/Cargo.toml#L38-L39
-+  cargo-pgrx = cargo-pgrx_0_17_0;
- 
--  # https://github.com/paradedb/paradedb/tree/v0.21.13/pg_search
-+  # https://github.com/paradedb/paradedb/tree/v0.22.1/pg_search
-   cargoPgrxFlags = [
-     "--package"
-     "pg_search"
-@@ -103,8 +102,8 @@ buildPgrxExtension (finalAttrs: {
-     changelog = "https://github.com/paradedb/paradedb/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.agpl3Only;
-     maintainers = [ lib.maintainers.lucperkins ];
--    # https://github.com/paradedb/paradedb/blob/v0.21.13/pg_search/Cargo.toml#L14-L18
--    broken = lib.versionOlder postgresql.version "14";
-+    # https://github.com/paradedb/paradedb/blob/v0.22.1/pg_search/Cargo.toml#L14-L17
-+    broken = lib.versionOlder postgresql.version "15";
-     platforms = postgresql.meta.platforms;
-   };
- })
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500651
+base-commit: 3a1184bdf3931bc101a7c1f58075cada9f736341
