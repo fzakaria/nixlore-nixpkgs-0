@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boinc: 8.2.8 -> 8.2.10
-Date: Tue, 17 Mar 2026 12:38:26 +0000
-Message-ID: <500716.patch.f52eea3e9ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <500716@nixpkgs.nixlore.dev>
-References: <500716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freecad: workaround for transparency problems on wayland
+Date: Tue, 17 Mar 2026 12:38:41 +0000
+Message-ID: <500717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500716/commits/f52eea3e9ae1bb52b06f8ecdf7ca4080948b9254
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500717
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boinc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pulls in an upstream patch that fixes transparency issues on wayland. It's included in 1.1 (which is due to be released Soon™, but I don't think there's a firm date yet), but wasn't cherry-picked for 1.0.2 by upstream for some reason. Applies cleanly and works (or at least: I was unable to reproduce the problem).
 
-diff --git a/pkgs/by-name/bo/boinc/package.nix b/pkgs/by-name/bo/boinc/package.nix
-index 1b170dfb5137..7d16cae6f317 100644
---- a/pkgs/by-name/bo/boinc/package.nix
-+++ b/pkgs/by-name/bo/boinc/package.nix
-@@ -28,14 +28,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boinc";
--  version = "8.2.8";
-+  version = "8.2.10";
- 
-   src = fetchFromGitHub {
-     name = "${pname}-${version}-src";
-     owner = "BOINC";
-     repo = "boinc";
-     rev = "client_release/${lib.versions.majorMinor version}/${version}";
--    hash = "sha256-yCsqkC6kle2oE29KP5qILe0F+5AOpFl2S3s2c09x7N4=";
-+    hash = "sha256-+/EuGJluTXhEWZT97P60vE6e8uX3+GdCyJwf9nzsh4E=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500717
+base-commit: 1fe306e29f2950d927b1a82bd4d21806f32b2513
