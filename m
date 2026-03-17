@@ -1,29 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-dbbackup: init at 5.2.0
-Date: Tue, 17 Mar 2026 14:15:13 +0000
-Message-ID: <500634.rc2947093831@nixpkgs.nixlore.dev>
-In-Reply-To: <500634.patch.93f0956ac297@nixpkgs.nixlore.dev>
-References: <500634@nixpkgs.nixlore.dev> <500634.patch.93f0956ac297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.46.0 -> 1.47.1
+Date: Tue, 17 Mar 2026 14:15:23 +0000
+Message-ID: <500558.r3961119335@nixpkgs.nixlore.dev>
+In-Reply-To: <500558@nixpkgs.nixlore.dev>
+References: <500558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500634#discussion_r2947093831
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500558#pullrequestreview-3961119335
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-dbbackup/default.nix b/pkgs/development/python-modules/django-dbbackup/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    python-gnupg
-> +    pytz
-> +  ];
-> +
-> +  build-system = [ setuptools ];
-> +  preCheck = ''
-> +    tempDir=$(mktemp -d)
-> +    export HOME=$tempDir
+Approved.
 
-```suggestion
-```
-Use `writableTmpDirAsHomeHook`.
+Thanks
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
