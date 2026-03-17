@@ -1,90 +1,50 @@
-From: "Kalle Virtaneva" <kallev@mercury.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] betterleaks: init at 1.1.1
-Date: Tue, 17 Mar 2026 23:38:24 +0000
-Message-ID: <500863.patch.101bc3041979@nixpkgs.nixlore.dev>
-In-Reply-To: <500863@nixpkgs.nixlore.dev>
-References: <500863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus: tests: ui: fix race conditions in Selenium assertions
+Date: Tue, 17 Mar 2026 23:40:42 +0000
+Message-ID: <500864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500863/commits/101bc304197985fd94e7dd673290363093f53157
-X-GitHub-Login: kallevmercury
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500864
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betterleaks/package.nix | 65 +++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/be/betterleaks/package.nix
+Use explicit WebDriverWait conditions instead of immediate assertions for elements whose content is populated asynchronously by JavaScript. URL redirects, query results, health status, and version info may not be ready immediately, causing flaky failures. Also replace locate_with relative locator with a direct XPath selector for the version check.
 
-diff --git a/pkgs/by-name/be/betterleaks/package.nix b/pkgs/by-name/be/betterleaks/package.nix
-new file mode 100644
-index 000000000000..54df5aff27b4
---- /dev/null
-+++ b/pkgs/by-name/be/betterleaks/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+  versionCheckHook,
-+  gitMinimal,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "betterleaks";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "betterleaks";
-+    repo = "betterleaks";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PJGFvm+QoExUMliL6rvBAKKjt8Ce5VZfQxCYbpXUXfU=";
-+  };
-+
-+  vendorHash = "sha256-lIblIctRnq//ic+most3g9Ff92XhfqbFfHrLdI0beQQ=";
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/betterleaks/betterleaks/version.Version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    versionCheckHook
-+  ];
-+
-+  nativeCheckInputs = [ gitMinimal ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd betterleaks \
-+      --bash <($out/bin/betterleaks completion bash) \
-+      --fish <($out/bin/betterleaks completion fish) \
-+      --zsh <($out/bin/betterleaks completion zsh)
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Scan git repos (or files) for secrets";
-+    longDescription = ''
-+      Betterleaks is a secrets scanner that detects passwords, API keys, and
-+      tokens in git repositories and files. It is a drop-in replacement for
-+      gitleaks, built by the same authors with improved performance and
-+      additional detection features.
-+    '';
-+    homepage = "https://github.com/betterleaks/betterleaks";
-+    changelog = "https://github.com/betterleaks/betterleaks/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kallevmercury ];
-+    mainProgram = "betterleaks";
-+  };
-+})
+First spotted in [here](https://github.com/NixOS/nixpkgs/pull/455341#issuecomment-3684114701) and also seen in [Hydra](https://hydra.nixos.org/build/323806745/log).
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500864
+base-commit: 745da47169ec3a17edb6ad6bc7fcb013fdf098a4
