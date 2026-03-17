@@ -1,40 +1,29 @@
-From: "LunaFox" <awakenedredstone@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ant: fix wrapper to not pass blank library path
-Date: Tue, 17 Mar 2026 16:14:35 +0000
-Message-ID: <500759.patch.97c99a946dac@nixpkgs.nixlore.dev>
-In-Reply-To: <500759@nixpkgs.nixlore.dev>
-References: <500759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rinf_cli: 8.9.1 -> 8.10.0
+Date: Tue, 17 Mar 2026 16:16:03 +0000
+Message-ID: <500689.c4076212336@nixpkgs.nixlore.dev>
+In-Reply-To: <500689@nixpkgs.nixlore.dev>
+References: <500689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500759/commits/97c99a946dac0816e925ada8ed6020c7f4509a42
-X-GitHub-Login: Awakened-Redstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500689#issuecomment-4076212336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Java 25 seem to have changed behavior around empty paths, with it now being interpreted as `$HOME`. Previously, whatever the empty string resolved to, would fail ant's `exists` check, and so would be ignored, but with it now pointing to the user home, ant tries to use it as the library path.
----
- pkgs/by-name/an/ant/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+@Noah765 wants to merge this PR.
 
-diff --git a/pkgs/by-name/an/ant/package.nix b/pkgs/by-name/an/ant/package.nix
-index d008fc95e832..490faa1d12bb 100644
---- a/pkgs/by-name/an/ant/package.nix
-+++ b/pkgs/by-name/an/ant/package.nix
-@@ -66,9 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     LOCALCLASSPATH="\$ANT_HOME/lib/ant-launcher.jar\''${LOCALCLASSPATH:+:}\$LOCALCLASSPATH"
- 
--    exec \$NIX_JVM \$NIX_ANT_OPTS \$ANT_OPTS -classpath "\$LOCALCLASSPATH" \
--        -Dant.home=\$ANT_HOME -Dant.library.dir="\$ANT_LIB" \
--        org.apache.tools.ant.launch.Launcher \$NIX_ANT_ARGS \$ANT_ARGS \
-+    if [ -n "\$ANT_LIB" ]; then
-+        ANT_LIB_ARG="-Dant.library.dir=\$ANT_LIB"
-+    fi
-+
-+    exec \$NIX_JVM \$NIX_ANT_OPTS \$ANT_OPTS -classpath "\$LOCALCLASSPATH" \\
-+        -Dant.home=\$ANT_HOME \''${ANT_LIB_ARG:+"\$ANT_LIB_ARG"} \\
-+        org.apache.tools.ant.launch.Launcher \$NIX_ANT_ARGS \$ANT_ARGS \\
-         -cp "\$CLASSPATH" "\$@"
-     EOF
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Noah765 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Noah765 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
