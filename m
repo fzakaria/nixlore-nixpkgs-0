@@ -1,27 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] home-assistant-custom-components.gtfs-realtime: init at 0.3.2
-Date: Tue, 17 Mar 2026 15:01:59 +0000
-Message-ID: <498348.rc2947446228@nixpkgs.nixlore.dev>
-In-Reply-To: <498348.rc2946208375@nixpkgs.nixlore.dev>
-References: <498348@nixpkgs.nixlore.dev> <498348.rc2946208375@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 15:02:12 +0000
+Message-ID: <498348.r3961511890@nixpkgs.nixlore.dev>
+In-Reply-To: <498348@nixpkgs.nixlore.dev>
+References: <498348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498348#discussion_r2947446228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498348#pullrequestreview-3961511890
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
-> +
-> +  disabledTests = [
-> +    # upstream snapshot is stale
-> +    "test_diagnostics"
-> +  ];
-> +
-> +  ignoreVersionRequirement = [ "gtfs_station_stop" ];
+Approved.
 
-OK. Fine with me.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
