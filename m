@@ -1,8 +1,8 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport staging-25.11] cairosvg: 2.8.2 -> 2.9.0
-Date: Tue, 17 Mar 2026 17:29:10 +0000
-Message-ID: <500763.closed.1773768550@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 17:29:14 +0000
+Message-ID: <500763.reopened.1773768554@nixpkgs.nixlore.dev>
 In-Reply-To: <500763@nixpkgs.nixlore.dev>
 References: <500763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
