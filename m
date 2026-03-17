@@ -1,50 +1,42 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atuin: 18.12.1 -> 18.13.3
-Date: Tue, 17 Mar 2026 11:57:12 +0000
-Message-ID: <500706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atuin: 18.12.1 -> 18.13.3
+Date: Tue, 17 Mar 2026 11:57:13 +0000
+Message-ID: <500706.patch.ae5aa47673dc@nixpkgs.nixlore.dev>
+In-Reply-To: <500706@nixpkgs.nixlore.dev>
+References: <500706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500706/commits/ae5aa47673dc8d12e16b78d45ff42fb7dc1fe06f
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Requires rustc 1.94.0, which we only have on staging currently.
-Couldn't build binaries or tests yet because of breakage on staging.
-
-Release notes: https://github.com/atuinsh/atuin/releases/tag/v18.13.3
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500706
-base-commit: c74b34219bfa39ae5e08798e9b3dc8bd3543b487
+ pkgs/by-name/at/atuin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+index adbdc2974326..3630d8620b38 100644
+--- a/pkgs/by-name/at/atuin/package.nix
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "atuin";
+-  version = "18.12.1";
++  version = "18.13.3";
+ 
+   src = fetchFromGitHub {
+     owner = "atuinsh";
+     repo = "atuin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ojIL8Iy74UgFE4Mp75oHWbZDsFRKRhOBdkPP/TtZpz4=";
++    hash = "sha256-hLt6CDHEPV8BVpOADVn4bLNcBz89eC2jKtIexHG0yAY=";
+   };
+ 
+-  cargoHash = "sha256-KamAFi6OHE38ss8rIncNecNMVjd8gAeSWMh8G7Yb/rQ=";
++  cargoHash = "sha256-VYwzMnfc/a4Sghmr5oMfhvoMkaWlY4w4e4Flu8MWQg0=";
+ 
+   # atuin's default features include 'check-updates', which do not make sense
+   # for distribution builds. List all other default features.
