@@ -1,43 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rinf_cli: 8.9.1 -> 8.10.0
-Date: Tue, 17 Mar 2026 10:22:13 +0000
-Message-ID: <500689.patch.bb30eea9d026@nixpkgs.nixlore.dev>
-In-Reply-To: <500689@nixpkgs.nixlore.dev>
-References: <500689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-custom-tags-attributes: 0.3.2 -> 0.3.3
+Date: Tue, 17 Mar 2026 10:23:26 +0000
+Message-ID: <500687.c4073878123@nixpkgs.nixlore.dev>
+In-Reply-To: <500687@nixpkgs.nixlore.dev>
+References: <500687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500689/commits/bb30eea9d026eaa1ef5e25c83982ab992f9dad4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500687#issuecomment-4073878123
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rinf_cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rinf_cli/package.nix b/pkgs/by-name/ri/rinf_cli/package.nix
-index 05eeec62af8c..47678933462a 100644
---- a/pkgs/by-name/ri/rinf_cli/package.nix
-+++ b/pkgs/by-name/ri/rinf_cli/package.nix
-@@ -5,17 +5,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rinf_cli";
--  version = "8.9.1";
-+  version = "8.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "cunarist";
-     repo = "rinf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-N34Lys5P/3Os2yEl8x1LOJXhcTxp07V8J3B+DMlK3qk=";
-+    hash = "sha256-ivfair5NC8RtxhOsHXlzR/AN28bZoEJDLg/9/2eSBIU=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/rust_crate_cli";
- 
--  cargoHash = "sha256-vnJloz0wUsJbLbAoiIMNxSUZmibRIF/eLIuqkEXbZp8=";
-+  cargoHash = "sha256-0vhayxwQoeMuvvYImFsBiOQEqxub/hIipQrqpRaGXq0=";
- 
-   meta = {
-     description = "Framework for creating cross-platform Rust apps leveraging Flutter";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500687`
+Commit: [`4a1f7be76b818bed625376e9c5fde96cc575304f`](https://github.com/NixOS/nixpkgs/commit/4a1f7be76b818bed625376e9c5fde96cc575304f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a1f7be76b818bed625376e9c5fde96cc575304f..pull/500687/head))
+Merge: [`426172d859a4b6c24b9955b2ac64d70e85ad4100`](https://github.com/NixOS/nixpkgs/commit/426172d859a4b6c24b9955b2ac64d70e85ad4100)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23189318538
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.mkdocs-custom-tags-attributes
+- python313Packages.mkdocs-custom-tags-attributes.dist
+- python313Packages.mkdocs-embed-file-plugin
+- python313Packages.mkdocs-embed-file-plugin.dist
+- python314Packages.mkdocs-custom-tags-attributes
+- python314Packages.mkdocs-custom-tags-attributes.dist
+- python314Packages.mkdocs-embed-file-plugin
+- python314Packages.mkdocs-embed-file-plugin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.mkdocs-custom-tags-attributes
+- python313Packages.mkdocs-custom-tags-attributes.dist
+- python313Packages.mkdocs-embed-file-plugin
+- python313Packages.mkdocs-embed-file-plugin.dist
+- python314Packages.mkdocs-custom-tags-attributes
+- python314Packages.mkdocs-custom-tags-attributes.dist
+- python314Packages.mkdocs-embed-file-plugin
+- python314Packages.mkdocs-embed-file-plugin.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.mkdocs-custom-tags-attributes
+- python313Packages.mkdocs-custom-tags-attributes.dist
+- python313Packages.mkdocs-embed-file-plugin
+- python313Packages.mkdocs-embed-file-plugin.dist
+- python314Packages.mkdocs-custom-tags-attributes
+- python314Packages.mkdocs-custom-tags-attributes.dist
+- python314Packages.mkdocs-embed-file-plugin
+- python314Packages.mkdocs-embed-file-plugin.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.mkdocs-custom-tags-attributes
+- python313Packages.mkdocs-custom-tags-attributes.dist
+- python313Packages.mkdocs-embed-file-plugin
+- python313Packages.mkdocs-embed-file-plugin.dist
+- python314Packages.mkdocs-custom-tags-attributes
+- python314Packages.mkdocs-custom-tags-attributes.dist
+- python314Packages.mkdocs-embed-file-plugin
+- python314Packages.mkdocs-embed-file-plugin.dist
