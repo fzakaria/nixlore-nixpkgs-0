@@ -1,49 +1,35 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "VZstless" <i@vzstless.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stoolap: init at 0.3.7
-Date: Tue, 17 Mar 2026 13:55:16 +0000
-Message-ID: <500725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add VZstless
+Date: Tue, 17 Mar 2026 13:55:17 +0000
+Message-ID: <500725.patch.cb3490463746@nixpkgs.nixlore.dev>
+In-Reply-To: <500725@nixpkgs.nixlore.dev>
+References: <500725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500725/commits/cb3490463746b69188f993026c1a3ca1efb04d84
 X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this package may need a long time to compile, especially compiling `sqllogictest` crate.
-due to performance reason, this package is built using NixOS docker image on a debian build machine.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500725
-base-commit: 89a9e7a4e1b061ac79d0b6702102fc40be8a94c2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc686617e69b..2c8da5cd25e2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28724,6 +28724,12 @@
+     githubId = 988849;
+     name = "Vasiliy Yorkin";
+   };
++  VZstless = {
++    name = "VZstless";
++    email = "i@vzstless.moe";
++    github = "atlarator";
++    githubId = 233668878;
++  };
+   w-lfchen = {
+     email = "w-lfchen@posteo.net";
+     github = "w-lfchen";
