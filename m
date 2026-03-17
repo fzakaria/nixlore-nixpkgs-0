@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.11.86 -> 0.11.88
-Date: Tue, 17 Mar 2026 20:51:59 +0000
-Message-ID: <500633.merged.1773780719@nixpkgs.nixlore.dev>
-In-Reply-To: <500633@nixpkgs.nixlore.dev>
-References: <500633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: use separateDebugInfo
+Date: Tue, 17 Mar 2026 20:53:41 +0000
+Message-ID: <500826.r3963711336@nixpkgs.nixlore.dev>
+In-Reply-To: <500826@nixpkgs.nixlore.dev>
+References: <500826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500633
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500826#pullrequestreview-3963711336
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c61e176a116ba19728b8f6722ebb64905e7d2fe.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
