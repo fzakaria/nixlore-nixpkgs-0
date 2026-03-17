@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-clasp: 3.2.0 -> 3.3.0
-Date: Tue, 17 Mar 2026 02:01:30 +0000
-Message-ID: <500599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-clasp: 3.2.0 -> 3.3.0
+Date: Tue, 17 Mar 2026 02:01:31 +0000
+Message-ID: <500599.patch.c28533fdcf18@nixpkgs.nixlore.dev>
+In-Reply-To: <500599@nixpkgs.nixlore.dev>
+References: <500599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500599/commits/c28533fdcf1810b68a4edd5abf5c2d872d2c8075
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/google/clasp/compare/v3.2.0...v3.3.0
 
 Changelog: https://github.com/google/clasp/releases/tag/v3.3.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500599
-base-commit: 6f8661da7fd7796e7241ffc8acc435f17abf1d42
+ pkgs/by-name/go/google-clasp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/google-clasp/package.nix b/pkgs/by-name/go/google-clasp/package.nix
+index 71117e6a036d..bb216343bc6b 100644
+--- a/pkgs/by-name/go/google-clasp/package.nix
++++ b/pkgs/by-name/go/google-clasp/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "clasp";
+-  version = "3.2.0";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "clasp";
+     tag = "v${version}";
+-    hash = "sha256-JLfkGxUHvde5RXlIWH+raBvTwqvpHOR/ul4yArLFj28=";
++    hash = "sha256-6HHkGcWzzrfIjQUPycSkF4pM/vrOo9rvWUnhHrA4LJ8=";
+   };
+ 
+-  npmDepsHash = "sha256-dT0HA21wvU+wP5/9juMYinY60Fq5ngWl5dgj0JJi9hM=";
++  npmDepsHash = "sha256-zQt+diejFiG1oEkXxN5/X9rh33wHenk+iWeHsack/kY=";
+ 
+   # `npm run build` tries installing clasp globally
+   npmBuildScript = [ "compile" ];
