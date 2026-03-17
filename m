@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeditor: 1.4.5 -> 1.4.7
-Date: Tue, 17 Mar 2026 16:38:30 +0000
-Message-ID: <496955.merged.1773765510@nixpkgs.nixlore.dev>
-In-Reply-To: <496955@nixpkgs.nixlore.dev>
-References: <496955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gotenberg: 8.25.1 -> 8.27.0; Migrate to finalAttrs
+Date: Tue, 17 Mar 2026 16:40:20 +0000
+Message-ID: <496891.rc2948121410@nixpkgs.nixlore.dev>
+In-Reply-To: <496891.rc2948108114@nixpkgs.nixlore.dev>
+References: <496891@nixpkgs.nixlore.dev> <496891.rc2948108114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496891#discussion_r2948121410
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92cd42ec55e029b7eed89b580a64ebdf1be03cf1.
+> diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
+> @@ -100,7 +100,9 @@ buildGo125Module rec {
+>        --set PDFCPU_BIN_PATH "${getExe pdfcpu}" \
+>        --set PDFTK_BIN_PATH "${getExe pdftk}" \
+>        --set QPDF_BIN_PATH "${getExe qpdf}" \
+> -      --set UNOCONVERTER_BIN_PATH "${getExe unoconv}"
+> +      --set UNOCONVERTER_BIN_PATH "${getExe unoconv}" \
+> +      --set CHROMIUM_BIN_PATH "${getExe chromium}" \
+> +      --set LIBREOFFICE_BIN_PATH "${libreoffice'}"
+
+https://github.com/NixOS/nixpkgs/pull/500766
