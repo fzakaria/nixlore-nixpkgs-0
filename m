@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
-Date: Tue, 17 Mar 2026 15:42:37 +0000
-Message-ID: <498877.r3961808475@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 15:48:24 +0000
+Message-ID: <498877.merged.1773762504@nixpkgs.nixlore.dev>
 In-Reply-To: <498877@nixpkgs.nixlore.dev>
 References: <498877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498877#pullrequestreview-3961808475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498877
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as eaeded1f53770ae97dcd10edf37235172b0059d6.
