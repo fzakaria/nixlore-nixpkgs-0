@@ -1,42 +1,27 @@
-From: "c6rg0" <gdrozbik08@gmail.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.10.10 -> 0.10.11
-Date: Tue, 17 Mar 2026 23:05:55 +0000
-Message-ID: <500860.patch.6049239d980c@nixpkgs.nixlore.dev>
-In-Reply-To: <500860@nixpkgs.nixlore.dev>
-References: <500860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix-apple: init at 3.13.0
+Date: Tue, 17 Mar 2026 23:20:22 +0000
+Message-ID: <500784.rc2950028650@nixpkgs.nixlore.dev>
+In-Reply-To: <500784.rc2949911354@nixpkgs.nixlore.dev>
+References: <500784@nixpkgs.nixlore.dev> <500784.rc2949911354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500860/commits/6049239d980cae1567a3122c096d2c6aa3828fa0
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500784#discussion_r2950028650
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ki/kiwix-apple/package.nix b/pkgs/by-name/ki/kiwix-apple/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    undmg
+> +    makeWrapper
+> +  ];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/{Applications,bin}
+> +    mv Kiwix.app $out/Applications/
+> +    makeWrapper $out/Applications/Kiwix.app/Contents/MacOS/Kiwix $out/bin/kiwix
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 746015692610..1638f4082361 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.10.10";
-+  version = "0.10.11";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-axDmf81Hiv/Pw5tHXh0X+mA8b9zp2YUFdJBgOADxJms=";
-+    hash = "sha256-eQ/MUMnFo3GptiC45GtC0A4+zWjJSiNpkhDyArxznPE=";
-   };
- 
--  cargoHash = "sha256-ZhRZIpsz/7monrs80Y/WHiErulT0sQut0RIAnqBWcmk=";
-+  cargoHash = "sha256-s5dvDU5kOD/T+UA+sfouZSrmsA5YGzNpO2gb3YISxgE=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Is there any particular preference for using short flags (`-p`, `-r`) vs. the full name (`--parents`, `--recursive`)? `mkdir -p`, for example, seems much more commonly used in the repo than `mkdir --parents`
