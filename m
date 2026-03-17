@@ -1,35 +1,16 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.llhttp: fix building static archives
-Date: Tue, 17 Mar 2026 14:18:23 +0000
-Message-ID: <500733.patch.ba03f57c1746@nixpkgs.nixlore.dev>
-In-Reply-To: <500733@nixpkgs.nixlore.dev>
-References: <500733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-dbbackup: init at 5.2.0
+Date: Tue, 17 Mar 2026 14:18:24 +0000
+Message-ID: <500634.r3961117916@nixpkgs.nixlore.dev>
+In-Reply-To: <500634@nixpkgs.nixlore.dev>
+References: <500634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500733/commits/ba03f57c17460d36dc222dcb3aae46b1e6dc173e
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500634#pullrequestreview-3961117916
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cmake options were changed in https://github.com/nodejs/llhttp/commit/b671ac107bd09b1415095aa3dbe34a2f9cb80ad3.
-This should unbreak `nixStatic`.
----
- pkgs/by-name/ll/llhttp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
-index 8c6b30e0230b..eab40942b392 100644
---- a/pkgs/by-name/ll/llhttp/package.nix
-+++ b/pkgs/by-name/ll/llhttp/package.nix
-@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
--    (lib.cmakeBool "BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic)
-+    (lib.cmakeBool "LLHTTP_BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "LLHTTP_BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic)
-   ];
- 
-   passthru.updateScript = nix-update-script {
+Please check which test dependencies are actually needed.
+Also, we usually leave empty lines between attributes.
