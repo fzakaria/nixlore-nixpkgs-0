@@ -1,15 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voxtype: init at 0.4.16
-Date: Mon, 16 Mar 2026 14:45:57 +0000
-Message-ID: <478040.closed.1773672357@nixpkgs.nixlore.dev>
-In-Reply-To: <478040@nixpkgs.nixlore.dev>
-References: <478040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Inventree: init pkgs, modules
+Date: Tue, 17 Mar 2026 06:50:53 +0000
+Message-ID: <478011.c4072780834@nixpkgs.nixlore.dev>
+In-Reply-To: <478011@nixpkgs.nixlore.dev>
+References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478040
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#issuecomment-4072780834
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#500634
