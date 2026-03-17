@@ -1,21 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Sun, 15 Mar 2026 15:02:14 +0000
-Message-ID: <463029.c4063177434@nixpkgs.nixlore.dev>
-In-Reply-To: <463029@nixpkgs.nixlore.dev>
-References: <463029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpegli: init at 0-unstable-2025-02-11
+Date: Tue, 17 Mar 2026 14:45:51 +0000
+Message-ID: <462987.r3961354964@nixpkgs.nixlore.dev>
+In-Reply-To: <462987@nixpkgs.nixlore.dev>
+References: <462987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#issuecomment-4063177434
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462987#pullrequestreview-3961354964
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am also seeing the issue with newlines not acting as carriage returns, as in @r-vdp's screenshot. Was this not noticed, or does it only happen under certain circumstances?
+Approved.
 
-It doesn't happen for me somehow
+Diff LGTM.
 
-> I think this should be reverted in the meantime.
+Tested to be working just fine. Updating this to something more recent can happen in a separate (possibly even automated) PR.
 
-The revert is already merged to `staging-nixos` (#499837)
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
