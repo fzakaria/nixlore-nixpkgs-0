@@ -1,48 +1,105 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scx: split C and Rust versions, Rust 1.0.20 -> 1.1.0, C 1.0.20 -> unstable
-Date: Tue, 17 Mar 2026 06:50:03 +0000
-Message-ID: <500648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scx: split C and Rust versions, Rust 1.0.20 -> 1.1.0, C 1.0.20 -> unstable
+Date: Tue, 17 Mar 2026 06:50:04 +0000
+Message-ID: <500648.patch.748361e0015a@nixpkgs.nixlore.dev>
+In-Reply-To: <500648@nixpkgs.nixlore.dev>
+References: <500648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500648/commits/748361e0015ad1b259c70831c3aee38596e353b5
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The C schedulers were moved into their own separate repo to clearly indicate that they're not to be used. We should probably deprecate those at some point.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500648
-base-commit: 3a1184bdf3931bc101a7c1f58075cada9f736341
+ pkgs/os-specific/linux/scx/scx_cscheds.nix    | 17 ++++++++++++----
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 20 ++++++-------------
+ 2 files changed, 19 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+index c9f419c59b3c..51f9431fbc27 100644
+--- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+@@ -1,4 +1,5 @@
+ {
++  fetchFromGitHub,
+   llvmPackages,
+   libbpf,
+   pkg-config,
+@@ -12,7 +13,14 @@
+ 
+ llvmPackages.stdenv.mkDerivation {
+   pname = "scx_cscheds";
+-  inherit (scx.rustscheds) version src;
++  version = "0-unstable-2026-01-13";
++
++  src = fetchFromGitHub {
++    owner = "sched-ext";
++    repo = "scx-c-examples";
++    rev = "82c692afe32ed4e79fd047a93d3ff316bf399287";
++    hash = "sha256-buXwId/4TwDfo/5mApMAEWHri92bW9x3jLEE5rawS3w=";
++  };
+ 
+   postPatch = ''
+     substituteInPlace ./scheds/c/Makefile \
+@@ -47,10 +55,11 @@ llvmPackages.stdenv.mkDerivation {
+   };
+ 
+   meta = scx.rustscheds.meta // {
+-    description = "Sched-ext C userspace schedulers";
++    description = "Sched-ext C example schedulers";
+     longDescription = ''
+-      This includes C based schedulers such as scx_central, scx_flatcg,
+-      scx_nest, scx_pair, scx_qmap, scx_simple, scx_userland.
++      This includes C based example schedulers such as scx_central, scx_flatcg,
++      scx_nest, scx_pair, scx_qmap, scx_simple, scx_userland. These are examples,
++      and generally not recommended for end users.
+ 
+       ::: {.note}
+       Sched-ext schedulers are only available on kernels version 6.12 or later.
+diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+index 565a760563b6..9814a2b02149 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+@@ -14,16 +14,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "scx_rustscheds";
+-  version = "1.0.20";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sched-ext";
+     repo = "scx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MUWbNsxmbCRCOWB2dHpi5dEY2rNRrINxJSyl5SNSO9Y=";
++    hash = "sha256-kPOAiy2siIKZ6/zz43qPW7bp27T98MOhwmZMxpVpito=";
+   };
+ 
+-  cargoHash = "sha256-H58wschck+l41fQh9W5SNVb5g9lAnw90SOSd/RtGXyw=";
++  cargoHash = "sha256-nXiprz5ryGJeTy9nnKaLSKE0FSl17YE88xFt9bUTTL8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -51,17 +51,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "zerocallusedregs"
+   ];
+ 
+-  doCheck = true;
+-  checkFlags = [
+-    "--skip=compat::tests::test_ksym_exists"
+-    "--skip=compat::tests::test_read_enum"
+-    "--skip=compat::tests::test_struct_has_field"
+-    "--skip=cpumask"
+-    "--skip=topology"
+-    "--skip=proc_data::tests::test_thread_operations"
+-    "--skip=json::tests::test_with_resources"
+-    "--skip=json::tests::test_with_dir"
+-  ];
++  # most of the tests rely on system CPU topology info,
++  # which is not available in the sandbox
++  doCheck = false;
+ 
+   passthru.tests.basic = nixosTests.scx;
+   passthru.updateScript = nix-update-script { };
