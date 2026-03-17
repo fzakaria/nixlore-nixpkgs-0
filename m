@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 148.0-1 -> 148.0.2-2
-Date: Tue, 17 Mar 2026 19:41:37 +0000
-Message-ID: <500760.c4077562273@nixpkgs.nixlore.dev>
-In-Reply-To: <500760@nixpkgs.nixlore.dev>
-References: <500760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipelight: migrate to by-name, modernize derivation
+Date: Tue, 17 Mar 2026 19:45:30 +0000
+Message-ID: <500753.merged.1773776730@nixpkgs.nixlore.dev>
+In-Reply-To: <500753@nixpkgs.nixlore.dev>
+References: <500753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500760#issuecomment-4077562273
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500753
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 20d8be36df63b94d1dcb87ec78e592be374de0c3.
