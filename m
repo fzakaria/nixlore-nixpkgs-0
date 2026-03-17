@@ -1,43 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiocomelit: 2.0.0 -> 2.0.1
-Date: Tue, 17 Mar 2026 18:42:11 +0000
-Message-ID: <500793.patch.ff810ae053f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiocomelit: migrate to finalAttrs
+Date: Tue, 17 Mar 2026 18:42:12 +0000
+Message-ID: <500793.patch.563a53da242c@nixpkgs.nixlore.dev>
 In-Reply-To: <500793@nixpkgs.nixlore.dev>
 References: <500793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500793/commits/ff810ae053f2b205301978de44710e519284d8df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500793/commits/563a53da242ca02026b8385d3e8e50b77d7fdea0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chemelli74/aiocomelit/compare/v2.0.0...v2.0.1
-
-Changelog: https://github.com/chemelli74/aiocomelit/blob/v2.0.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiocomelit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/aiocomelit/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
-index bb7202500c83..a8d2f270535c 100644
+index a8d2f270535c..b15126a60229 100644
 --- a/pkgs/development/python-modules/aiocomelit/default.nix
 +++ b/pkgs/development/python-modules/aiocomelit/default.nix
-@@ -13,7 +13,7 @@
+@@ -8,20 +8,17 @@
+   poetry-core,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "aiocomelit";
--  version = "2.0.0";
-+  version = "2.0.1";
+   version = "2.0.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.12";
+-
+   src = fetchFromGitHub {
      owner = "chemelli74";
      repo = "aiocomelit";
-     tag = "v${version}";
--    hash = "sha256-gk/WYeSl+962Nd0V3VQOy1aYDaSH82qjW1VU2siqU98=";
-+    hash = "sha256-RlSDSxJZ6xD0ifqGT4l2Jkfzo64rrrLCE/yykeJNaYs=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-RlSDSxJZ6xD0ifqGT4l2Jkfzo64rrrLCE/yykeJNaYs=";
    };
  
-   build-system = [ poetry-core ];
+@@ -43,8 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to control Comelit Simplehome";
+     homepage = "https://github.com/chemelli74/aiocomelit";
+-    changelog = "https://github.com/chemelli74/aiocomelit/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/chemelli74/aiocomelit/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
