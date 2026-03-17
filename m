@@ -1,39 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2025.11.26 -> 2026.02.24
-Date: Tue, 17 Mar 2026 03:52:49 +0000
-Message-ID: <500619.patch.263062061750@nixpkgs.nixlore.dev>
-In-Reply-To: <500619@nixpkgs.nixlore.dev>
-References: <500619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/systems: fix `qemuArch` for `aarch64_be`
+Date: Tue, 17 Mar 2026 03:53:24 +0000
+Message-ID: <500620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500619/commits/2630620617505ba83a934ea4bbc7eeda353baea7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500620
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sshlien/abcmidi/compare/2025.11.26...2026.02.24
----
- pkgs/by-name/ab/abcmidi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`qemuArch` returned "aarch64" for both LE and BE, causing binfmt to
+register `qemu-aarch64` for `aarch64_be` binaries. QEMU ships separate
+`qemu-aarch64` and `qemu-aarch64_be` binaries, so the wrong interpreter
+was used, failing with "Invalid ELF image for this architecture".
 
-diff --git a/pkgs/by-name/ab/abcmidi/package.nix b/pkgs/by-name/ab/abcmidi/package.nix
-index 94562d1bb5da..6d5dd308d444 100644
---- a/pkgs/by-name/ab/abcmidi/package.nix
-+++ b/pkgs/by-name/ab/abcmidi/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "abcmidi";
--  version = "2025.11.26";
-+  version = "2026.02.24";
- 
-   src = fetchFromGitHub {
-     owner = "sshlien";
-     repo = "abcmidi";
-     tag = finalAttrs.version;
--    hash = "sha256-OBlkk5Fq3ep+wZqFfSXNqrXtznisNFjn9uDVj/Q4Odk=";
-+    hash = "sha256-Hy0ICuMK4pCaJn/36QwkCfEI5kgmkWyr9V4RhMpGQes=";
-   };
- 
-   # TODO: remove once https://github.com/sshlien/abcmidi/pull/15 merged
+Since QEMU distinguishes endianness in the binary name, this adds the
+"_be" suffix via `isBigEndian`, which is similar to the approach MIPS 
+uses a few lines below.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500620
+base-commit: f2b33993c481335d262fc7d9cd54c6d2a639076d
