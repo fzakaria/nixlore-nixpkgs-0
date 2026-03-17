@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pybind11: 3.0.1 -> 3.0.2
-Date: Tue, 17 Mar 2026 05:07:05 +0000
-Message-ID: <500636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pybind11: 3.0.1 -> 3.0.2
+Date: Tue, 17 Mar 2026 05:07:06 +0000
+Message-ID: <500636.patch.c5b713f266a3@nixpkgs.nixlore.dev>
+In-Reply-To: <500636@nixpkgs.nixlore.dev>
+References: <500636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500636/commits/c5b713f266a3cb5f44af27029e259cd3ad7ba659
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/pybind/pybind11/compare/v3.0.1...v3.0.2
 
 Changelog: https://github.com/pybind/pybind11/blob/v3.0.2/docs/changelog.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500636
-base-commit: e443f8e2e58d92889df4f0cd09e0f2cba0ba8f97
+ pkgs/development/python-modules/pybind11/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+index c4505f01ea50..a4aec5b80ec7 100644
+--- a/pkgs/development/python-modules/pybind11/default.nix
++++ b/pkgs/development/python-modules/pybind11/default.nix
+@@ -31,14 +31,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pybind11";
+-  version = "3.0.1";
++  version = "3.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pybind";
+     repo = "pybind11";
+     tag = "v${version}";
+-    hash = "sha256-ZiwNGsE1FOkhnWv/1ib1akhQ4FZvrXRCDnnBZoPp6r4=";
++    hash = "sha256-T09+cS8J3wG1NisgwBUh6g5KreOp9d5U1qOKS6x1pKk=";
+   };
+ 
+   build-system = [
+@@ -105,7 +105,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://github.com/pybind/pybind11";
+-    changelog = "https://github.com/pybind/pybind11/blob/${src.rev}/docs/changelog.rst";
++    changelog = "https://github.com/pybind/pybind11/blob/${src.tag}/docs/changelog.md";
+     description = "Seamless operability between C++11 and Python";
+     mainProgram = "pybind11-config";
+     longDescription = ''
