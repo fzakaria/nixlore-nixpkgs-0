@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima-full: 2.0.3 -> 2.1.1
-Date: Tue, 17 Mar 2026 07:45:34 +0000
-Message-ID: <500658.patch.3582fabbd194@nixpkgs.nixlore.dev>
-In-Reply-To: <500658@nixpkgs.nixlore.dev>
-References: <500658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 4.2.4 -> 4.2.5
+Date: Tue, 17 Mar 2026 07:45:50 +0000
+Message-ID: <500600.c4072998795@nixpkgs.nixlore.dev>
+In-Reply-To: <500600@nixpkgs.nixlore.dev>
+References: <500600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500658/commits/3582fabbd1941c9ed5fa071b4188287218df59ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500600#issuecomment-4072998795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lima/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@samueltardieu wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/lima/source.nix b/pkgs/by-name/li/lima/source.nix
-index 99259ed5e823..7b989f69319e 100644
---- a/pkgs/by-name/li/lima/source.nix
-+++ b/pkgs/by-name/li/lima/source.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "2.0.3";
-+  version = "2.1.1";
- in
- {
-   inherit version;
-@@ -13,10 +13,10 @@ in
-     owner = "lima-vm";
-     repo = "lima";
-     tag = "v${version}";
--    hash = "sha256-NoHNmJ6z7eZTzjl8ps3wFY2e68FcoBsu5ZhE0NXt95g=";
-+    hash = "sha256-U054xA3utBcSfpyvsZi4MvgJGNa7QyAYJf9usNXpgXg=";
-   };
- 
--  vendorHash = "sha256-SeLYVQI+ZIbR9qVaNyF89VUvXdfv1M5iM+Cbas6e2E0=";
-+  vendorHash = "sha256-C4YCuFVXkL5vS6lWZCGkEeZQgAkP55buPDGZ/wvMnAA=";
- 
-   meta = {
-     homepage = "https://github.com/lima-vm/lima";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: samueltardieu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: samueltardieu is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
