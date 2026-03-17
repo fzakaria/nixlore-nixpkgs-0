@@ -1,16 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] routersploit, python3Packages.threat9-test-bed: fixes
-Date: Tue, 17 Mar 2026 20:42:11 +0000
-Message-ID: <499454.r3963494873@nixpkgs.nixlore.dev>
-In-Reply-To: <499454@nixpkgs.nixlore.dev>
-References: <499454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11]: k3s: update all packages
+Date: Tue, 17 Mar 2026 21:02:34 +0000
+Message-ID: <499260.c4077991612@nixpkgs.nixlore.dev>
+In-Reply-To: <499260@nixpkgs.nixlore.dev>
+References: <499260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#pullrequestreview-3963494873
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499260#issuecomment-4077991612
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- First commit message should probably say `python3Packages.threat9-test-bed`, not `python3Packages.threat9-test-bad`.
-- `rsf` binary fails to run with `ModuleNotFoundError: No module named 'telnetlib'`. standard-telnetlib should do the trick. Upstream uses telnetlib3 (not in nixpkgs) but [apparently](https://pypi.org/project/telnetlib3/) they also just distribute the old stdlib module as-is.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499260`
+Commit: `fcb9ed2ba2757dff76ddc7698609e03e7fb738c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- k3s (k3s_1_34)
+- k3s_1_32
+- k3s_1_33
