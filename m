@@ -1,40 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonup-rs: 0.10.0 -> 0.12.1
-Date: Tue, 17 Mar 2026 19:34:57 +0000
-Message-ID: <500808.patch.0caf6059bdd5@nixpkgs.nixlore.dev>
-In-Reply-To: <500808@nixpkgs.nixlore.dev>
-References: <500808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] triton-llvm: build with BUILD_SHARED_LIBS to reduce output size
+Date: Tue, 17 Mar 2026 19:35:58 +0000
+Message-ID: <500596.c4077534373@nixpkgs.nixlore.dev>
+In-Reply-To: <500596@nixpkgs.nixlore.dev>
+References: <500596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500808/commits/0caf6059bdd5acf1e9a615927539a0da8f4c2c30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500596#issuecomment-4077534373
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protonup-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/protonup-rs/package.nix b/pkgs/by-name/pr/protonup-rs/package.nix
-index 75c6276a9317..9e1bf58a2ef7 100644
---- a/pkgs/by-name/pr/protonup-rs/package.nix
-+++ b/pkgs/by-name/pr/protonup-rs/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "protonup-rs";
--  version = "0.10.0";
-+  version = "0.12.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-Ro5bYnmWs+Yjj6x5qkY2X1qBuQlvV7WIw4Oluvono54=";
-+    hash = "sha256-tudrn2BeTB7+3DQmVxCMv+5vpIv3BwJ8sJqKwX+vHQU=";
-   };
- 
--  cargoHash = "sha256-w6SBIsyxtbRtWRocskAG/UqBVRSvLoVS2fy9pTpWL4U=";
-+  cargoHash = "sha256-kgSMfEQHxOWBQSb1PMYU4HmYzQwrECiFAKKwq4d6vwc=";
- 
-   checkFlags = [
-     # Requires internet access
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500596 --extra-nixpkgs-config '{ allowUnfree = true;}' --package pkgsRocm.python3Packages.xformers --package pkgsCuda.python3Packages.torchvision --package pkgsRocm.vllm --package python3Packages.torchaudio --package pkgsCuda.vllm --package python3Packages.xformers --package python3Packages.torchvision --package pkgsRocm.python3Packages.torchaudio --package pkgsRocm.python3Packages.torchvision --package pkgsRocm.python3Packages.einops --package python3Packages.torch --package python3Packages.einops --package pkgsCuda.python3Packages.einops --package pkgsCuda.python3Packages.xformers --package pkgsCuda.python3Packages.torchaudio --package pkgsCuda.python3Packages.torch --package pkgsRocm.python3Packages.torch`
+Commit: `9a527eb639273c7e45387e83e65656c1cbb5221e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 43 packages built:
+
+- pkgsCuda.python3Packages.einops
+- pkgsCuda.python3Packages.einops.dist (pkgsCuda.python3Packages.einops.dist.dist)
+- pkgsCuda.python3Packages.torch
+- pkgsCuda.python3Packages.torch.cxxdev (pkgsCuda.python3Packages.torch.cxxdev.cxxdev, pkgsCuda.python3Packages.torch.cxxdev.dev, pkgsCuda.python3Packages.torch.cxxdev.dist, pkgsCuda.python3Packages.torch.cxxdev.lib)
+- pkgsCuda.python3Packages.torch.dev (pkgsCuda.python3Packages.torch.dev.cxxdev, pkgsCuda.python3Packages.torch.dev.dev, pkgsCuda.python3Packages.torch.dev.dist, pkgsCuda.python3Packages.torch.dev.lib)
+- pkgsCuda.python3Packages.torch.dist (pkgsCuda.python3Packages.torch.dist.cxxdev, pkgsCuda.python3Packages.torch.dist.dev, pkgsCuda.python3Packages.torch.dist.dist, pkgsCuda.python3Packages.torch.dist.lib)
+- pkgsCuda.python3Packages.torch.lib (pkgsCuda.python3Packages.torch.lib.cxxdev, pkgsCuda.python3Packages.torch.lib.dev, pkgsCuda.python3Packages.torch.lib.dist, pkgsCuda.python3Packages.torch.lib.lib)
+- pkgsCuda.python3Packages.torchaudio
+- pkgsCuda.python3Packages.torchaudio.dist (pkgsCuda.python3Packages.torchaudio.dist.dist)
+- pkgsCuda.python3Packages.torchvision
+- pkgsCuda.python3Packages.torchvision.dist (pkgsCuda.python3Packages.torchvision.dist.dist)
+- pkgsCuda.python3Packages.xformers
+- pkgsCuda.python3Packages.xformers.dist (pkgsCuda.python3Packages.xformers.dist.dist)
+- pkgsCuda.vllm
+- pkgsCuda.vllm.dist (pkgsCuda.vllm.dist.dist)
+- pkgsRocm.python3Packages.einops
+- pkgsRocm.python3Packages.einops.dist (pkgsRocm.python3Packages.einops.dist.dist)
+- pkgsRocm.python3Packages.torch
+- pkgsRocm.python3Packages.torch.cxxdev (pkgsRocm.python3Packages.torch.cxxdev.cxxdev, pkgsRocm.python3Packages.torch.cxxdev.dev, pkgsRocm.python3Packages.torch.cxxdev.dist, pkgsRocm.python3Packages.torch.cxxdev.lib)
+- pkgsRocm.python3Packages.torch.dev (pkgsRocm.python3Packages.torch.dev.cxxdev, pkgsRocm.python3Packages.torch.dev.dev, pkgsRocm.python3Packages.torch.dev.dist, pkgsRocm.python3Packages.torch.dev.lib)
+- pkgsRocm.python3Packages.torch.dist (pkgsRocm.python3Packages.torch.dist.cxxdev, pkgsRocm.python3Packages.torch.dist.dev, pkgsRocm.python3Packages.torch.dist.dist, pkgsRocm.python3Packages.torch.dist.lib)
+- pkgsRocm.python3Packages.torch.lib (pkgsRocm.python3Packages.torch.lib.cxxdev, pkgsRocm.python3Packages.torch.lib.dev, pkgsRocm.python3Packages.torch.lib.dist, pkgsRocm.python3Packages.torch.lib.lib)
+- pkgsRocm.python3Packages.torchaudio
+- pkgsRocm.python3Packages.torchaudio.dist (pkgsRocm.python3Packages.torchaudio.dist.dist)
+- pkgsRocm.python3Packages.torchvision
+- pkgsRocm.python3Packages.torchvision.dist (pkgsRocm.python3Packages.torchvision.dist.dist)
+- pkgsRocm.python3Packages.xformers
+- pkgsRocm.python3Packages.xformers.dist (pkgsRocm.python3Packages.xformers.dist.dist)
+- pkgsRocm.vllm
+- pkgsRocm.vllm.dist (pkgsRocm.vllm.dist.dist)
+- python3Packages.einops
+- python3Packages.einops.dist (python3Packages.einops.dist.dist)
+- python3Packages.torch
+- python3Packages.torch.cxxdev (python3Packages.torch.cxxdev.cxxdev, python3Packages.torch.cxxdev.dev, python3Packages.torch.cxxdev.dist, python3Packages.torch.cxxdev.lib)
+- python3Packages.torch.dev (python3Packages.torch.dev.cxxdev, python3Packages.torch.dev.dev, python3Packages.torch.dev.dist, python3Packages.torch.dev.lib)
+- python3Packages.torch.dist (python3Packages.torch.dist.cxxdev, python3Packages.torch.dist.dev, python3Packages.torch.dist.dist, python3Packages.torch.dist.lib)
+- python3Packages.torch.lib (python3Packages.torch.lib.cxxdev, python3Packages.torch.lib.dev, python3Packages.torch.lib.dist, python3Packages.torch.lib.lib)
+- python3Packages.torchaudio
+- python3Packages.torchaudio.dist (python3Packages.torchaudio.dist.dist)
+- python3Packages.torchvision
+- python3Packages.torchvision.dist (python3Packages.torchvision.dist.dist)
+- python3Packages.xformers
+- python3Packages.xformers.dist (python3Packages.xformers.dist.dist)
