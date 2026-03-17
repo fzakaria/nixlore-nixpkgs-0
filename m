@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "three" <three@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] erlang: 28.4 -> 28.4.1
-Date: Tue, 17 Mar 2026 01:06:33 +0000
-Message-ID: <499598.merged.1773709593@nixpkgs.nixlore.dev>
-In-Reply-To: <499598@nixpkgs.nixlore.dev>
-References: <499598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: refresh patch
+Date: Tue, 17 Mar 2026 01:19:04 +0000
+Message-ID: <499933.c4071689184@nixpkgs.nixlore.dev>
+In-Reply-To: <499933@nixpkgs.nixlore.dev>
+References: <499933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499598
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499933#issuecomment-4071689184
+X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c7c307e95919837b94825cfefebfeabae123d5c0.
+792c4b5677e8ce0f3a2c15b778b5447c31012682 might be a less brittle approach. Line numbers in transpiled js are likely to change often. I'll see if I can get this working.
