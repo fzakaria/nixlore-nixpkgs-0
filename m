@@ -1,15 +1,27 @@
-From: "pho3nixf1re" <pho3nixf1re@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python31{2,3}Packages.localstack-ext: build error due to missing dependencies
-Date: Tue, 17 Mar 2026 18:22:49 +0000
-Message-ID: <497663.c4077069727@nixpkgs.nixlore.dev>
-In-Reply-To: <497663@nixpkgs.nixlore.dev>
-References: <497663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quaver: init at 1.7.2.0
+Date: Tue, 17 Mar 2026 20:49:03 +0000
+Message-ID: <497714.rc2949489226@nixpkgs.nixlore.dev>
+In-Reply-To: <497714.rc2933706968@nixpkgs.nixlore.dev>
+References: <497714@nixpkgs.nixlore.dev> <497714.rc2933706968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497663#issuecomment-4077069727
-X-GitHub-Login: pho3nixf1re
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497714#discussion_r2949489226
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I brought in the suggested changes by @SuperSandro2000 but have not yet validated them. I will do that tonight and update as necessary. Seems I also need to update the inputs.
+> diff --git a/pkgs/by-name/qu/quaver/package.nix b/pkgs/by-name/qu/quaver/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +        Quaver.API Quaver.Dependencies Quaver.Resources Wobble
+> +    '';
+> +    hash = "sha256-vGPwck/QwcE3XMf+FTnHnz3dA0ZUEm5s6TqyckopSGI=";
+> +  };
+> +
+> +  patches = [
+> +    # Put data in a writable location (XDG_DATA_HOME or ~/.local/share) instead of the installation directory
+> +    ./writable-path.patch
+
+On second thought I can cache the working dir path. I opened a PR to upstream.
