@@ -1,48 +1,47 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] oci-cli: 3.74.0 -> 3.76.0
-Date: Tue, 17 Mar 2026 08:38:44 +0000
-Message-ID: <500664.patch.bb913ad5207b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] oci-cli: implement version check
+Date: Tue, 17 Mar 2026 08:38:45 +0000
+Message-ID: <500664.patch.a609ef1413d6@nixpkgs.nixlore.dev>
 In-Reply-To: <500664@nixpkgs.nixlore.dev>
 References: <500664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500664/commits/bb913ad5207b677e922a649201fed06a7cf33ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500664/commits/a609ef1413d6fd8603281ff7beca2482d4ae2d23
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oc/oci-cli/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/oc/oci-cli/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
-index afa934a652cf..3153bacce25b 100644
+index 3153bacce25b..7b5a62c7c004 100644
 --- a/pkgs/by-name/oc/oci-cli/package.nix
 +++ b/pkgs/by-name/oc/oci-cli/package.nix
-@@ -25,14 +25,14 @@ in
+@@ -4,6 +4,7 @@
+   python3,
+   installShellFiles,
+   nix-update-script,
++  versionCheckHook,
+ }:
  
- py.pkgs.buildPythonApplication rec {
-   pname = "oci-cli";
--  version = "3.74.0";
-+  version = "3.76.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "oci-cli";
-     tag = "v${version}";
--    hash = "sha256-s2mE3aE0QJqyvzD7eL7MoRBRopWFGUVFZ7d3pRwF7gA=";
-+    hash = "sha256-3fmehq8jM9S2ICxD+4+bEEJqtn/bgV5UW3mveJl+Z7A=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -66,6 +66,8 @@ py.pkgs.buildPythonApplication rec {
-     "prompt-toolkit"
-     "pyOpenSSL"
-     "terminaltables"
-+    "certifi"
-+    "pytz"
+ let
+@@ -100,6 +101,8 @@ py.pkgs.buildPythonApplication rec {
+     "oci_cli"
    ];
  
-   # Propagating dependencies leaks them through $PYTHONPATH which causes issues
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+@@ -109,6 +112,7 @@ py.pkgs.buildPythonApplication rec {
+       asl20 # or
+       upl
+     ];
++    mainProgram = "oci";
+     maintainers = with lib.maintainers; [
+       ilian
+       FKouhai
