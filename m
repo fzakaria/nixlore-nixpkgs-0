@@ -1,58 +1,50 @@
-From: "storytyler" <storytyler@users.noreply.github.com>
+From: "arntanguy" <arntanguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Insecure allow requires versioned package name.
-Date: Tue, 17 Mar 2026 17:45:51 +0000
-Message-ID: <500776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mujoco: add missing libGL to propagatedBuildInputs
+Date: Tue, 17 Mar 2026 17:48:15 +0000
+Message-ID: <500777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500776
-X-GitHub-Login: storytyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500777
+X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey All, I recognise this is a small issue but nonetheless:
+Adds `libGL` to `propagatedBuildInputs`. This is needed when consuming MuJoCo with `find_package(mujoco)` as it explicitely checks for `find_dependency(OpenGL)` in its `mujocoConfig.cmake` file [here](https://github.com/google-deepmind/mujoco/blob/c0ab1cc130d0937974e881b0c22c6464d5d3be7e/cmake/mujocoConfig.cmake.in#L18).
 
-In order to add the package to a host config 'permittedInsecurePackages' is required and building without it returns the following as suggested:
+This is my first contribution here, please bear with me if this was not done following the proper guidelines.
 
-build fail error
-...
-       Known issues:
-        - Project uses LLMs to parse untrusted content, making it vulnerable to prompt injection, while having full access to system by default.
+## Things done
 
-       You can install it anyway by allowing this package, using the
-       following methods:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       a) To temporarily allow all insecure packages, you can use an environment
-          variable for a single invocation of the nix tools:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-            $ export NIXPKGS_ALLOW_INSECURE=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) for `nixos-rebuild` you can add ‘openclaw-2026.3.12’ to
-          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-          like so:
-
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "openclaw-2026.3.12"
-              ];
-            }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘openclaw-2026.3.12’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
-
-            {
-              permittedInsecurePackages = [
-                "openclaw-2026.3.12"
-              ];
-            }
-
-No biggie, configuring as per the suggestion does build the package. My concern is that 'openclaw'/'openclaw-latest' cause build fails when used as the permitted package - leading me to believe that there is not currently a method for automating the update as the package name would have to be changed each time. 
-
-Apologies if I'm missing something, it's an unstable package so perhaps this is something that will resolve itself once available in stable, and I may just not be using the proper package name to allow the permission with the updates. Or it may even be more secure this way so nobody gets an unexpected update to a tool that has had some security concerns. I have no idea! I was just considering diving into the weeds on this one when I saw somebody had uploaded a package. Many thanks friends, you're doing great work.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/500776
+GitHub: https://github.com/NixOS/nixpkgs/pull/500777
+base-commit: 922114cf0f5d806ea7ff8fb99ee20bbc7c602718
