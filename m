@@ -1,86 +1,30 @@
-From: "MaxWolf-01" <MaxWolf-01@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?pihole-ftl-setup:_lists_fail_to_add_=E2=80=94_type_sent_in_JSON?= =?utf-8?q?_body_instead_of_query_parameter?=
-Date: Tue, 17 Mar 2026 22:32:28 +0000
-Message-ID: <500852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4-{mac,qt,qt5}: enable mac gui
+Date: Tue, 17 Mar 2026 22:33:42 +0000
+Message-ID: <500850.c4078394112@nixpkgs.nixlore.dev>
+In-Reply-To: <500850@nixpkgs.nixlore.dev>
+References: <500850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500852
-X-GitHub-Login: MaxWolf-01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#issuecomment-4078394112
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-The `pihole-ftl-setup` service fails to add blocklists configured via `services.pihole-ftl.lists`. The Pi-hole v6 API expects the `type` parameter (`allow`/`block`) as a **query parameter**, but the setup script sends it in the JSON body.
-
-## Error
-
+I'm lost with a remaining issue here, so calling for some (incorrect group pinged, sorry!) help.
+The package builds, but at startup crashes with:
 ```
-Adding list: {"address":"https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt","comment":"Hagezi Pro","enabled":true,"type":"block"}
-Error: {
-  "key": "bad_request",
-  "message": "Invalid request: Specify type parameter (should be either \"allow\" or \"block\")",
-  "hint": null
-}
+dyld[29494]: Symbol not found: _iconv
+  Referenced from: <BC1AA429-C103-3C34-B328-4B9CB6254891> /nix/store/i12b5gv28yf29xym1z00w5jmiafyv7gq-transmission-4.1.1/Applications/Transmission.app/Contents/MacOS/libintl.8.dylib
+  Expected in:     <F26E4150-36D4-3931-B661-CD3465C3529D> /nix/store/i12b5gv28yf29xym1z00w5jmiafyv7gq-transmission-4.1.1/Applications/Transmission.app/Contents/MacOS/libiconv.2.dylib
+[1]    29494 abort      ./result/Applications/Transmission.app/Contents/MacOS/Transmission
 ```
-
-The service exits with status 1, gravity has 0 domains, and nothing is blocked.
-
-## Root cause
-
-In `pihole-ftl-setup-script.nix`, the `addList` function calls:
-
-```bash
-local result=$(PostFTLData "lists" "$payload")
+and fair - the symbol is actually not there:
 ```
-
-This POSTs to `/api/lists` with `type` in the JSON body. The Pi-hole v6 API expects `type` as a query parameter: `/api/lists?type=block`.
-
-`PostFTLData` (from Pi-hole's `api.sh`) sends the second argument as `--data-raw`, so `type` ends up in the body where the API doesn't look for it.
-
-## Suggested fix
-
-In `pihole-ftl-setup-script.nix`:
-
-1. Extract `type` from the payload before sending
-2. Append it as a query parameter: `PostFTLData "lists?type=${type}" "$payload_without_type"`
-
-Or adjust `makePayload` to exclude `type` from the JSON and pass it separately.
-
-## Steps to reproduce
-
-```nix
-services.pihole-ftl = {
-  enable = true;
-  settings.dns.upstreams = [ "1.1.1.1" ];
-  lists = [{
-    url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt";
-    type = "block";
-    enabled = true;
-    description = "test";
-  }];
-};
-
-services.pihole-web = {
-  enable = true;
-  ports = [ "8053s" ];
-};
+nm -a /nix/store/i12b5gv28yf29xym1z00w5jmiafyv7gq-transmission-4.1.1/Applications/Transmission.app/Contents/MacOS/libiconv.2.dylib | grep _iconv
+00000000000052a8 T _iconv_canonicalize
 ```
+But how did it compile/link in the first place? What magic am I missing here?
 
-After `nixos-rebuild switch`:
-```bash
-systemctl status pihole-ftl-setup.service  # failed
-journalctl -u pihole-ftl-setup.service     # shows the error above
-```
-
-## Metadata
-
-- **NixOS version**: unstable (nixos-26.05)
-- **pihole-ftl**: 6.4.1
-- **pihole**: 6.1.4
-- **Module file**: `nixos/modules/services/networking/pihole-ftl-setup-script.nix`
-- **Maintainer**: @averyvigolo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/500852
+None of the libiconv libraries on my system seems to have that symbol. But the libintl also comes from nix store... (transmission copies the `.dylib`s rather than linking them, that's an issue for another day)
