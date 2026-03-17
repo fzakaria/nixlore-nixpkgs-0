@@ -1,49 +1,53 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xen: patch with XSA-480 and XSA-481
-Date: Tue, 17 Mar 2026 12:13:55 +0000
-Message-ID: <500711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xen: patch with XSA-480
+Date: Tue, 17 Mar 2026 12:13:56 +0000
+Message-ID: <500711.patch.a8cdacffc2cf@nixpkgs.nixlore.dev>
+In-Reply-To: <500711@nixpkgs.nixlore.dev>
+References: <500711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500711/commits/a8cdacffc2cf6ef449a913ba86eed7a1f3220aea
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://xenbits.xenproject.org/xsa/advisory-480.html
-https://xenbits.xenproject.org/xsa/advisory-481.html
+            Xen Security Advisory CVE-2026-23554 / XSA-480
+                               version 3
 
-## Things done
+              Use after free of paging structures in EPT
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+The Intel EPT paging code uses an optimization to defer flushing of any cached
+EPT state until the p2m lock is dropped, so that multiple modifications done
+under the same locked region only issue a single flush.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Freeing of paging structures however is not deferred until the flushing is
+done, and can result in freed pages transiently being present in cached state.
+Such stale entries can point to memory ranges not owned by the guest, thus
+allowing access to unintended memory regions.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Privilege escalation, Denial of Service (DoS) affecting the entire host,
+and information leaks are possible impacts of this vulnerability.
 
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500711
-base-commit: 35740f0044d94033cdae5838524a7bb9ed342d65
+ pkgs/by-name/xe/xen/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 08e60651d81c..737d93638b19 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -198,6 +198,12 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-2o6RYyT4Nrg1le6BUOQ3AwedorCvxvKao2uMYWrUV1Y=";
+     })
+ 
++    # XSA #480
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa480.patch";
++      hash = "sha256-mHoY+Y8klwLYOo4LZCwYcNsB1BcBbSa1nQOn3NueDdI=";
++    })
++
+     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
+     (fetchpatch {
+       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
