@@ -1,13 +1,13 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitleaks: add gitleaks.toml configuration to package outputs
-Date: Mon, 16 Mar 2026 18:29:08 +0000
-Message-ID: <466763.rc2942175664@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 07:27:43 +0000
+Message-ID: <466763.rc2944880902@nixpkgs.nixlore.dev>
 In-Reply-To: <466763.rc2594907441@nixpkgs.nixlore.dev>
 References: <466763@nixpkgs.nixlore.dev> <466763.rc2594907441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466763#discussion_r2942175664
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466763#discussion_r2944880902
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p "$out/etc"
 > +    cp config/gitleaks.toml $out/etc/gitleaks.toml
 
-Doesn't `useDefault` cover that use case?
-
-```toml
-[extend]
-useDefault = true
-```
+Absolutely solves the problem, I didn't know this existed!
