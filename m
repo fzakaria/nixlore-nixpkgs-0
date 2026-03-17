@@ -1,46 +1,64 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnumeric: fix build for unkown bool error
-Date: Tue, 17 Mar 2026 03:23:22 +0000
-Message-ID: <500614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnumeric: fix build for unkown bool error
+Date: Tue, 17 Mar 2026 03:23:23 +0000
+Message-ID: <500614.patch.52980ff9ec9c@nixpkgs.nixlore.dev>
+In-Reply-To: <500614@nixpkgs.nixlore.dev>
+References: <500614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500614/commits/52980ff9ec9c005732e0532c1880d221b6eb5fd2
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500614
-base-commit: cc39e09b15caf5bdceb342483054e0b21eebccb7
+ pkgs/by-name/gn/gnumeric/package.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnumeric/package.nix b/pkgs/by-name/gn/gnumeric/package.nix
+index e83fa1a42754..c970c80a1bf2 100644
+--- a/pkgs/by-name/gn/gnumeric/package.nix
++++ b/pkgs/by-name/gn/gnumeric/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchpatch,
+   pkg-config,
+   intltool,
+   libxml2,
+@@ -37,6 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-fv4RlIfJiLY3MbsAsgRgJ010/Ob1X1be29XfoweCMpI=";
+   };
+ 
++  patches = [
++    # Replace bool type with gboolean.
++    # See https://gitlab.gnome.org/GNOME/gnumeric/-/merge_requests/39.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnumeric/-/commit/dee6523426b75c10c36b188fafe6e7a27b6631e3.patch";
++      hash = "sha256-a4KgxsrU9m/dZqu2LNC+jWiXvCTcRPzZW/67pg8yLGY=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace-fail 'GLIB_COMPILE_RESOURCES=' 'GLIB_COMPILE_RESOURCES="glib-compile-resources"#'
++  '';
++
+   preConfigure = ''
+     ./autogen.sh
+   '';
+@@ -74,11 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  postPatch = ''
+-    substituteInPlace configure.ac \
+-      --replace-fail 'GLIB_COMPILE_RESOURCES=' 'GLIB_COMPILE_RESOURCES="glib-compile-resources"#'
+-  '';
+-
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "gnumeric";
