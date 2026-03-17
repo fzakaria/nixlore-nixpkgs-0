@@ -1,27 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "donnismoore" <donnismoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Tue, 17 Mar 2026 01:14:09 +0000
-Message-ID: <500271.rc2943832264@nixpkgs.nixlore.dev>
-In-Reply-To: <500271.rc2943635601@nixpkgs.nixlore.dev>
-References: <500271@nixpkgs.nixlore.dev> <500271.rc2943635601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fantasque-sans-mono: use installFonts hook
+Date: Tue, 17 Mar 2026 01:22:03 +0000
+Message-ID: <500553.rc2943849672@nixpkgs.nixlore.dev>
+In-Reply-To: <500553.rc2943588901@nixpkgs.nixlore.dev>
+References: <500553@nixpkgs.nixlore.dev> <500553.rc2943588901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#discussion_r2943832264
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500553#discussion_r2943849672
+X-GitHub-Login: donnismoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -624,37 +655,121 @@ in
+> diff --git a/pkgs/by-name/fa/fantasque-sans-mono/package.nix b/pkgs/by-name/fa/fantasque-sans-mono/package.nix
+> @@ -2,23 +2,31 @@
 > [...]
-> +        });
+> +  nativeBuildInputs = [ installFonts ];
 > +
-> +        mail_plugins = mkDefault "$mail_plugins ${concatStringsSep " " cfg.mailPlugins.globally.enable}";
-> +
-> +        plugin = lib.mapAttrs (_: mkDefault) (
-> +          optionalAttrs (cfg.imapsieve.mailbox != [ ]) imapSieveMailboxSettings
-> +          // optionalAttrs (cfg.sieve.scripts != { }) sieveScriptSettings
-> +          // optionalAttrs (cfg.sieve.plugins != [ ]) { "sieve_plugins" = sievePlugins; }
+>    installPhase = ''
+>      runHook preInstall
+>  
+> -    install -Dm644 OTF/*.otf -t $out/share/fonts/opentype
+> -    install -Dm644 README.md -t $out/share/doc/${pname}-${version}
+> +    install -m644 -Dt $doc/${finalAttrs.pname}-${finalAttrs.version} {*.md,*.txt}
 
-Good catch, I don't think this is intended. I hope I can re-do this in a better way, I did want to clean this up anyway.
+You are correct, I miss understood https://nixos.org/manual/nixpkgs/stable/#sec-multiple-outputs-using-split-packages and more specifically https://nixos.org/manual/nixpkgs/stable/#outputdoc. Due to that I thought that "$doc" would be symlinked to the path "/run/current-system/sw/share/run" thanks for the clarification I reviewed [builder.pl](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/buildenv/builder.pl) and this makes much more sense. TLDR commit amended
