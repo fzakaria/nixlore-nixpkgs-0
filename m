@@ -1,282 +1,309 @@
 From: "Ludovic Ortega" <ludovic.ortega@adminafk.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] jellyseerr: rename jellyseerr package to seerr, 2.7.3 -> 3.1.0
-Date: Tue, 17 Mar 2026 18:26:21 +0000
-Message-ID: <500782.patch.42d2e1ccf6e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/jellyseerr: rename jellyseerr module to seerr
+Date: Tue, 17 Mar 2026 18:26:22 +0000
+Message-ID: <500782.patch.849bac24f8d1@nixpkgs.nixlore.dev>
 In-Reply-To: <500782@nixpkgs.nixlore.dev>
 References: <500782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782/commits/42d2e1ccf6e50d11ddc6a6523a00346e1f9456f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782/commits/849bac24f8d11284a4e598a0c45ab1221e51baba
 X-GitHub-Login: nicdumz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only the package is being renamed, nixos module will change in
-subsequent changes.
+Paths are purposedly not changing for now.
 
 Signed-off-by: Ludovic Ortega <ludovic.ortega@adminafk.fr>
 Signed-off-by: Nicolas Dumazet <nicdumz.commits@gmail.com>
 ---
- doc/release-notes/rl-2605.section.md       |   2 +
- nixos/modules/services/misc/jellyseerr.nix |   2 +-
- pkgs/by-name/je/jellyseerr/package.nix     | 104 ---------------------
- pkgs/by-name/se/seerr/package.nix          |  99 ++++++++++++++++++++
- pkgs/top-level/aliases.nix                 |   1 +
- 5 files changed, 103 insertions(+), 105 deletions(-)
- delete mode 100644 pkgs/by-name/je/jellyseerr/package.nix
- create mode 100644 pkgs/by-name/se/seerr/package.nix
+ .../manual/release-notes/rl-2305.section.md   |  2 +-
+ .../manual/release-notes/rl-2605.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  2 +-
+ nixos/modules/services/misc/jellyseerr.nix    | 73 ------------------
+ nixos/modules/services/misc/seerr.nix         | 77 +++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  2 +-
+ nixos/tests/jellyseerr.nix                    | 18 -----
+ nixos/tests/seerr.nix                         | 18 +++++
+ 8 files changed, 100 insertions(+), 94 deletions(-)
+ delete mode 100644 nixos/modules/services/misc/jellyseerr.nix
+ create mode 100644 nixos/modules/services/misc/seerr.nix
+ delete mode 100644 nixos/tests/jellyseerr.nix
+ create mode 100644 nixos/tests/seerr.nix
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index a66e6abcd87a..98ba8f368c8b 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -226,6 +226,8 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index ac0a647e66a2..ba9a0c4d0ead 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -105,7 +105,7 @@ In addition to numerous new and updated packages, this release has the following
  
- - `services.taskchampion-sync-server` module have been added an option `services.taskchampion-sync-server.dynamicUser` to use systemd's DynamicUser feature. This is enabled by default when stateVersion is at least 26.05, and disabled otherwise. If you need this feature, you need to set `services.taskchampion-sync-server.dynamicUser` to `true` and migrate `/var/lib/taskchampion-sync-server` to `/var/lib/private/taskchampion-sync-server`.
+ - [vmalert](https://victoriametrics.com/), an alerting engine for VictoriaMetrics. Available as [services.vmalert.instances](#opt-services.vmalert.instances._name_.enable).
  
-+- Package `jellyseerr` has been renamed to `seerr` following the upstream rename.
+-- [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as [services.jellyseerr](#opt-services.jellyseerr.enable).
++- [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as `services.jellyseerr`.
+ 
+ - [kavita](https://kavitareader.com), a self-hosted digital library. Available as [services.kavita](options.html#opt-services.kavita.enable).
+ 
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 44054818178c..9f5c2cc648e6 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -211,6 +211,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
+ 
+ - `geph` package's built-in GUI `geph5-client-gui` has been [removed](https://github.com/geph-official/geph5/commit/f2221fb8386312daf2cef05483ebb353ff48bdb4) by the upstream. All users who wish to continue using the GUI should install the `gephgui-wry`, which is consistent with the official release version.
+ 
++- `services.jellyseerr` has been renamed to `services.seerr` following the upstream changes. Service name changed accordingly.
 +
- - The default packages in `services.jenkins.packages` have been dropped, since not every Jenkins installation needs any package at all. It's more reasonable to leave it empty and let users configure what they need.
- 
- ## Other Notable Changes {#sec-nixpkgs-release-26.05-notable-changes}
+ - `services.vikunja` has been updated to Vikunja [v1.0.0](https://vikunja.io/changelog/whats-new-in-vikunja-1.0.0/), which introduces multiple breaking changes.
+   Notable breaking changes:
+   - CORS is enabled by default. The module now sets
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 40727ab76b38..16a24430d4bc 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -884,7 +884,6 @@
+   ./services/misc/irkerd.nix
+   ./services/misc/jackett.nix
+   ./services/misc/jellyfin.nix
+-  ./services/misc/jellyseerr.nix
+   ./services/misc/kiwix-serve.nix
+   ./services/misc/klipper.nix
+   ./services/misc/languagetool.nix
+@@ -950,6 +949,7 @@
+   ./services/misc/rumno.nix
+   ./services/misc/safeeyes.nix
+   ./services/misc/sdrplay.nix
++  ./services/misc/seerr.nix
+   ./services/misc/servarr/lidarr.nix
+   ./services/misc/servarr/prowlarr.nix
+   ./services/misc/servarr/radarr.nix
 diff --git a/nixos/modules/services/misc/jellyseerr.nix b/nixos/modules/services/misc/jellyseerr.nix
-index e1276c1937bf..d475ff56fb38 100644
---- a/nixos/modules/services/misc/jellyseerr.nix
-+++ b/nixos/modules/services/misc/jellyseerr.nix
-@@ -12,7 +12,7 @@ in
- 
-   options.services.jellyseerr = {
-     enable = lib.mkEnableOption "Jellyseerr, a requests manager for Jellyfin";
--    package = lib.mkPackageOption pkgs "jellyseerr" { };
-+    package = lib.mkPackageOption pkgs "seerr" { };
- 
-     openFirewall = lib.mkOption {
-       type = lib.types.bool;
-diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
 deleted file mode 100644
-index 6cb7b8b855e4..000000000000
---- a/pkgs/by-name/je/jellyseerr/package.nix
+index d475ff56fb38..000000000000
+--- a/nixos/modules/services/misc/jellyseerr.nix
 +++ /dev/null
-@@ -1,104 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
+-  config,
+-  pkgs,
 -  lib,
--  pnpm_9,
--  fetchPnpmDeps,
--  pnpmConfigHook,
--  fetchFromGitHub,
--  stdenv,
--  makeWrapper,
--  nodejs_22,
--  python3,
--  python3Packages,
--  sqlite,
--  nix-update-script,
--  nixosTests,
+-  ...
 -}:
--
 -let
--  nodejs = nodejs_22;
--  pnpm = pnpm_9.override { inherit nodejs; };
+-  cfg = config.services.jellyseerr;
 -in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "jellyseerr";
--  version = "2.7.3";
+-{
+-  meta.maintainers = [ lib.maintainers.camillemndn ];
 -
--  src = fetchFromGitHub {
--    owner = "Fallenbagel";
--    repo = "jellyseerr";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-a3lhQ33Zb+vSu1sQjuqO3bITiQEIOVyFTecmJAhJROU=";
+-  options.services.jellyseerr = {
+-    enable = lib.mkEnableOption "Jellyseerr, a requests manager for Jellyfin";
+-    package = lib.mkPackageOption pkgs "seerr" { };
+-
+-    openFirewall = lib.mkOption {
+-      type = lib.types.bool;
+-      default = false;
+-      description = "Open port in the firewall for the Jellyseerr web interface.";
+-    };
+-
+-    port = lib.mkOption {
+-      type = lib.types.port;
+-      default = 5055;
+-      description = "The port which the Jellyseerr web UI should listen to.";
+-    };
+-
+-    configDir = lib.mkOption {
+-      type = lib.types.path;
+-      default = "/var/lib/jellyseerr/config";
+-      description = "Config data directory";
+-    };
 -  };
 -
--  pnpmDeps = fetchPnpmDeps {
--    inherit (finalAttrs) pname version src;
--    inherit pnpm;
--    fetcherVersion = 3;
--    hash = "sha256-kCM6oNfBlVsjItzBDxSbeLu0+53I5XzxcerpCTEvZ0M=";
+-  config = lib.mkIf cfg.enable {
+-    systemd.services.jellyseerr = {
+-      description = "Jellyseerr, a requests manager for Jellyfin";
+-      after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+-      environment = {
+-        PORT = toString cfg.port;
+-        CONFIG_DIRECTORY = cfg.configDir;
+-      };
+-      serviceConfig = {
+-        Type = "exec";
+-        StateDirectory = "jellyseerr";
+-        DynamicUser = true;
+-        ExecStart = lib.getExe cfg.package;
+-        Restart = "on-failure";
+-        ProtectHome = true;
+-        ProtectSystem = "strict";
+-        PrivateTmp = true;
+-        PrivateDevices = true;
+-        ProtectHostname = true;
+-        ProtectClock = true;
+-        ProtectKernelTunables = true;
+-        ProtectKernelModules = true;
+-        ProtectKernelLogs = true;
+-        ProtectControlGroups = true;
+-        NoNewPrivileges = true;
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-        RemoveIPC = true;
+-        PrivateMounts = true;
+-      };
+-    };
+-
+-    networking.firewall = lib.mkIf cfg.openFirewall {
+-      allowedTCPPorts = [ cfg.port ];
+-    };
 -  };
--
--  buildInputs = [ sqlite ];
--
--  nativeBuildInputs = [
--    python3
--    python3Packages.distutils
--    nodejs
--    makeWrapper
--    pnpmConfigHook
--    pnpm
--  ];
--
--  preBuild = ''
--    export npm_config_nodedir=${nodejs}
--    pushd node_modules
--    pnpm rebuild bcrypt sqlite3
--    popd
--  '';
--
--  buildPhase = ''
--    runHook preBuild
--
--    pnpm build
--    CI=true pnpm prune --prod --ignore-scripts
--    rm -rf .next/cache
--
--    # Clean up broken symlinks left behind by `pnpm prune`
--    # https://github.com/pnpm/pnpm/issues/3645
--    find node_modules -xtype l -delete
--
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/share
--    cp -r -t $out/share .next node_modules dist public package.json jellyseerr-api.yml
--    runHook postInstall
--  '';
--
--  postInstall = ''
--    mkdir -p $out/bin
--    makeWrapper '${nodejs}/bin/node' "$out/bin/jellyseerr" \
--      --add-flags "$out/share/dist/index.js" \
--      --chdir "$out/share" \
--      --set NODE_ENV production
--  '';
--
--  passthru = {
--    inherit (nixosTests) jellyseerr;
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "Fork of overseerr for jellyfin support";
--    homepage = "https://github.com/Fallenbagel/jellyseerr";
--    longDescription = ''
--      Jellyseerr is a free and open source software application for managing
--      requests for your media library. It is a a fork of Overseerr built to
--      bring support for Jellyfin & Emby media servers!
--    '';
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.camillemndn ];
--    platforms = lib.platforms.linux;
--    mainProgram = "jellyseerr";
--  };
--})
-diff --git a/pkgs/by-name/se/seerr/package.nix b/pkgs/by-name/se/seerr/package.nix
+-}
+diff --git a/nixos/modules/services/misc/seerr.nix b/nixos/modules/services/misc/seerr.nix
 new file mode 100644
-index 000000000000..e8d2d3f52bcb
+index 000000000000..cd8f40d7158a
 --- /dev/null
-+++ b/pkgs/by-name/se/seerr/package.nix
-@@ -0,0 +1,99 @@
++++ b/nixos/modules/services/misc/seerr.nix
+@@ -0,0 +1,77 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  pnpm_10,
-+  fetchFromGitHub,
-+  stdenv,
-+  makeWrapper,
-+  nodejs_22,
-+  python3,
-+  python3Packages,
-+  sqlite,
-+  nix-update-script,
-+  nixosTests,
++  ...
 +}:
-+
 +let
-+  nodejs = nodejs_22;
-+  pnpm = pnpm_10.override { inherit nodejs; };
++  cfg = config.services.seerr;
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "seerr";
-+  version = "3.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "seerr-team";
-+    repo = "seerr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-POmxXuuxATWyNLnKKNO7W3BZ1WL0t0/0IoOpzqKs4oQ=";
-+  };
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    inherit pnpm;
-+    fetcherVersion = 3;
-+    hash = "sha256-p45B6hp0BsSCAeOL7miVzVMG84UW24uUf2OpbH+xQuw=";
-+  };
-+
-+  buildInputs = [ sqlite ];
-+
-+  nativeBuildInputs = [
-+    python3
-+    python3Packages.distutils
-+    nodejs
-+    makeWrapper
-+    pnpmConfigHook
-+    pnpm
++{
++  imports = [
++    (lib.mkRenamedOptionModule [ "services" "jellyseerr" ] [ "services" "seerr" ])
 +  ];
 +
-+  preBuild = ''
-+    export npm_config_nodedir=${nodejs}
-+    pushd node_modules
-+    pnpm rebuild bcrypt sqlite3
-+    popd
-+  '';
++  meta.maintainers = [ lib.maintainers.camillemndn ];
 +
-+  buildPhase = ''
-+    runHook preBuild
++  options.services.seerr = {
++    enable = lib.mkEnableOption "Seerr, a requests manager for Jellyfin";
++    package = lib.mkPackageOption pkgs "seerr" { };
 +
-+    pnpm build
-+    CI=true pnpm prune --prod --ignore-scripts
-+    rm -rf .next/cache
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Open port in the firewall for the Seerr web interface.";
++    };
 +
-+    # Clean up broken symlinks left behind by `pnpm prune`
-+    # https://github.com/pnpm/pnpm/issues/3645
-+    find node_modules -xtype l -delete
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 5055;
++      description = "The port which the Seerr web UI should listen to.";
++    };
 +
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share
-+    cp -r -t $out/share .next node_modules dist public package.json seerr-api.yml
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    makeWrapper '${nodejs}/bin/node' "$out/bin/seerr" \
-+      --add-flags "$out/share/dist/index.js" \
-+      --chdir "$out/share" \
-+      --set NODE_ENV production
-+  '';
-+
-+  passthru = {
-+    inherit (nixosTests) seerr;
-+    updateScript = nix-update-script { };
++    configDir = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/jellyseerr/config";
++      description = "Config data directory";
++    };
 +  };
 +
-+  meta = {
-+    description = "Open-source media request and discovery manager for Jellyfin, Plex, and Emby";
-+    homepage = "https://github.com/seerr-team/seerr";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ camillemndn ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "seerr";
++  config = lib.mkIf cfg.enable {
++    systemd.services.seerr = {
++      description = "Seerr, a requests manager for Jellyfin";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      environment = {
++        PORT = toString cfg.port;
++        CONFIG_DIRECTORY = cfg.configDir;
++      };
++      serviceConfig = {
++        Type = "exec";
++        StateDirectory = "jellyseerr";
++        DynamicUser = true;
++        ExecStart = lib.getExe cfg.package;
++        Restart = "on-failure";
++        ProtectHome = true;
++        ProtectSystem = "strict";
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectHostname = true;
++        ProtectClock = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        NoNewPrivileges = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        RemoveIPC = true;
++        PrivateMounts = true;
++      };
++    };
++
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port ];
++    };
 +  };
-+})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9718610bf171..9eae7cbd6793 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -953,6 +953,7 @@ mapAliases {
-   jdk24 = throw "OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-10-04
-   jdk24_headless = throw "OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-10-04
-   jellyfin-media-player = jellyfin-desktop; # Added 2025-12-14
-+  jellyseerr = warnAlias "'jellyseerr' has been renamed to 'seerr'" seerr; # Added 2026-03-17
-   jesec-rtorrent = throw "'jesec-rtorrent' has been removed due to lack of maintenance upstream."; # Added 2025-11-20
-   jhentai = throw "'jhentai' has been removed, as it is unmaintained"; # Added 2026-01-25
-   jikespg = throw "'jikespg' has been removed due to lack of maintenance upstream."; # Added 2025-06-10
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 638afcb5f721..b532e85a261d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -793,7 +793,6 @@ in
+   isso = runTest ./isso.nix;
+   jackett = runTest ./jackett.nix;
+   jellyfin = runTest ./jellyfin.nix;
+-  jellyseerr = runTest ./jellyseerr.nix;
+   jenkins = runTest ./jenkins.nix;
+   jenkins-cli = runTest ./jenkins-cli.nix;
+   jibri = runTest ./jibri.nix;
+@@ -1451,6 +1450,7 @@ in
+   sdl3 = runTest ./sdl3.nix;
+   searx = runTest ./searx.nix;
+   seatd = runTest ./seatd.nix;
++  seerr = runTest ./seerr.nix;
+   send = runTest ./send.nix;
+   service-runner = runTest ./service-runner.nix;
+   servo = runTest ./servo.nix;
+diff --git a/nixos/tests/jellyseerr.nix b/nixos/tests/jellyseerr.nix
+deleted file mode 100644
+index 6fb0c2c9dd4b..000000000000
+--- a/nixos/tests/jellyseerr.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{ lib, ... }:
+-{
+-  name = "jellyseerr";
+-  meta.maintainers = with lib.maintainers; [ matteopacini ];
+-
+-  nodes.machine =
+-    { pkgs, ... }:
+-    {
+-      services.jellyseerr.enable = true;
+-    };
+-
+-  testScript = ''
+-    machine.start()
+-    machine.wait_for_unit("jellyseerr.service")
+-    machine.wait_for_open_port(5055)
+-    machine.succeed("curl --fail http://localhost:5055/")
+-  '';
+-}
+diff --git a/nixos/tests/seerr.nix b/nixos/tests/seerr.nix
+new file mode 100644
+index 000000000000..7fc2aef08219
+--- /dev/null
++++ b/nixos/tests/seerr.nix
+@@ -0,0 +1,18 @@
++{ lib, ... }:
++{
++  name = "seerr";
++  meta.maintainers = with lib.maintainers; [ matteopacini ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.seerr.enable = true;
++    };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("seerr.service")
++    machine.wait_for_open_port(5055)
++    machine.succeed("curl --fail http://localhost:5055/")
++  '';
++}
