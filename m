@@ -1,30 +1,48 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "mattcurrie" <mattcurrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.21.14 -> 0.22.1
-Date: Tue, 17 Mar 2026 09:44:08 +0000
-Message-ID: <500650.c4073623506@nixpkgs.nixlore.dev>
-In-Reply-To: <500650@nixpkgs.nixlore.dev>
-References: <500650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add mattcurrie
+Date: Tue, 17 Mar 2026 09:44:35 +0000
+Message-ID: <500678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500650#issuecomment-4073623506
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500678
+X-GitHub-Login: mattcurrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds `mattcurrie` to `maintainers/maintainer-list.nix` and as a maintainer for the `rgbds` package.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 500650`
-Commit: `d39ac21f4ea0b134d1a288dfa3a36db168936762`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- postgresql15Packages.pg_search
-- postgresql16Packages.pg_search
-- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
-- postgresql18Packages.pg_search
+GitHub: https://github.com/NixOS/nixpkgs/pull/500678
+base-commit: 41a2715cc472025a19bc0eb9dc4ee8b7406bfa6f
