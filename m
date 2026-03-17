@@ -1,47 +1,49 @@
-From: "james7132" <james7132@users.noreply.github.com>
+From: "james7132" <contact@no-bull.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grafana: Add environmentFiles option
-Date: Tue, 17 Mar 2026 09:15:06 +0000
-Message-ID: <500670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grafana: Add environmentFiles option
+Date: Tue, 17 Mar 2026 09:15:07 +0000
+Message-ID: <500670.patch.6f3bc3c96421@nixpkgs.nixlore.dev>
+In-Reply-To: <500670@nixpkgs.nixlore.dev>
+References: <500670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500670/commits/6f3bc3c964212ff5bc2bf9d4002c1bca89b22802
 X-GitHub-Login: james7132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Added an option to Grafana to allow adding an systemd environment file to [configure Grafana](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#override-configuration-with-environment-variables). This would be a sops-nix/agenix friendly way of hiding secrets from the nix store (i.e. the Grafana database password).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500670
-base-commit: 41a2715cc472025a19bc0eb9dc4ee8b7406bfa6f
+ nixos/modules/services/monitoring/grafana.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 0d6c7eb055d4..e81b6520e7b2 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -440,6 +440,18 @@ in
+       type = types.path;
+     };
+ 
++    environmentFiles = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      default = [ ];
++      example = [ "/run/keys/grafana.env" ];
++      description = ''
++        List of paths to files to load as systemd environment files.
++        This is useful to avoid putting secrets into the nix store.
++        See <https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#override-configuration-with-environment-variables/>
++        for more information.
++      '';
++    };
++
+     openFirewall = mkOption {
+       type = types.bool;
+       default = false;
+@@ -2097,6 +2109,7 @@ in
+         WorkingDirectory = cfg.dataDir;
+         User = "grafana";
+         Restart = "on-failure";
++        EnvironmentFile = cfg.environmentFiles;
+         RuntimeDirectory = "grafana";
+         RuntimeDirectoryMode = "0755";
+         # Hardening
