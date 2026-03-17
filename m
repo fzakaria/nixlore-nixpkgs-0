@@ -1,47 +1,24 @@
-From: "gquetel" <quetel.gregor@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 1.5.0 -> 1.6.0
-Date: Tue, 17 Mar 2026 10:03:02 +0000
-Message-ID: <500681.patch.f965a6e69091@nixpkgs.nixlore.dev>
-In-Reply-To: <500681@nixpkgs.nixlore.dev>
-References: <500681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.137.0 -> 1.138.0
+Date: Tue, 17 Mar 2026 10:03:29 +0000
+Message-ID: <500682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500681/commits/f965a6e690914f0231e36bb4e10c4226b84f043a
-X-GitHub-Login: gquetel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ou/outline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #500435.
 
-diff --git a/pkgs/by-name/ou/outline/package.nix b/pkgs/by-name/ou/outline/package.nix
-index ce2fd40ec676..65e4aca3dc9c 100644
---- a/pkgs/by-name/ou/outline/package.nix
-+++ b/pkgs/by-name/ou/outline/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "outline";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-q/T1smxmWotXBbwKXNmKqTYYRNV2ne9PfhVM2Lj7BiE=";
-+    hash = "sha256-tGKnn+pzo9uzHR0L3cmsfnihW/Zd3zGC0Ju0gbA8Srk=";
-   };
- 
-   missingHashes = ./missing-hashes.json;
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-R5fRNtMV8K4NJ4MOx49m0RZGIdhtJVAwFaVMaDdPkGQ=";
-+    hash = "sha256-4JmXn8/R0IssZrVyk6OMo5ZsSdo+Wmcr6cvuviMi4GA=";
-   };
- 
-   buildPhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500682
+base-commit: d4dbd0044e225d5d57acb91a6a9270e60ee7f0b2
