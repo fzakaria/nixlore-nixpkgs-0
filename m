@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] yubihsm-shell: fix checkPhase race condition
-Date: Tue, 17 Mar 2026 01:35:33 +0000
-Message-ID: <500584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubihsm-shell: fix checkPhase race condition
+Date: Tue, 17 Mar 2026 01:35:34 +0000
+Message-ID: <500584.patch.1362be99eab3@nixpkgs.nixlore.dev>
+In-Reply-To: <500584@nixpkgs.nixlore.dev>
+References: <500584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500584/commits/1362be99eab3c86b36e4d2e1efe6fd5d8d436890
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #499485.
+This passed locally but failed on hydra, guess my machine was too fast.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4182634002188c3c35aa2da2ab1102445010c030)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500584
-base-commit: efa5d7e7cdc21ca82c28a9460449dba73f528aae
+ pkgs/by-name/yu/yubihsm-shell/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/yu/yubihsm-shell/package.nix b/pkgs/by-name/yu/yubihsm-shell/package.nix
+index 3cec92b5d7b7..f9214e5c4231 100644
+--- a/pkgs/by-name/yu/yubihsm-shell/package.nix
++++ b/pkgs/by-name/yu/yubihsm-shell/package.nix
+@@ -94,6 +94,12 @@ stdenv.mkDerivation (finalAttrs: {
+     # so we expect a failure here, but it should at least try to connect
+     yubihsm-connector -d </dev/null 1>&2 2>connector.log &
+     yubihsm_pid=$!
++    idx=0
++    while ! grep takeoff connector.log >/dev/null && [ $idx -lt 10 ]; do
++      idx=$((idx+1))
++      echo "Waiting for yubihsm-connector startup (try: $idx)" >&2
++      sleep 1
++    done
+     $out/bin/yubihsm-shell -Pv1 </dev/null || true
+     kill -INT "$yubihsm_pid" && { wait "$yubihsm_pid" || true; }
+     cat connector.log >&2
