@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.26.9.17 -> 2.26.10.18
-Date: Tue, 17 Mar 2026 20:12:24 +0000
-Message-ID: <500540.r3963498453@nixpkgs.nixlore.dev>
-In-Reply-To: <500540@nixpkgs.nixlore.dev>
-References: <500540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-01-23 -> 0-unstable-2026-03-14
+Date: Tue, 17 Mar 2026 20:13:14 +0000
+Message-ID: <500543.r3963502520@nixpkgs.nixlore.dev>
+In-Reply-To: <500543@nixpkgs.nixlore.dev>
+References: <500543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500540#pullrequestreview-3963498453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500543#pullrequestreview-3963502520
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
