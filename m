@@ -1,15 +1,29 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: make it possible to use `impureEnvVars` for username and token
-Date: Tue, 17 Mar 2026 10:16:28 +0000
-Message-ID: <491792.c4073828268@nixpkgs.nixlore.dev>
-In-Reply-To: <491792@nixpkgs.nixlore.dev>
-References: <491792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.5.2 -> 14.6.1
+Date: Tue, 17 Mar 2026 10:28:07 +0000
+Message-ID: <492010.c4073906433@nixpkgs.nixlore.dev>
+In-Reply-To: <492010@nixpkgs.nixlore.dev>
+References: <492010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491792#issuecomment-4073828268
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492010#issuecomment-4073906433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, and i can't rebuild my system, I have my envfile in /etc/nixos to test
+@s1341 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: s1341 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: s1341 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
