@@ -1,45 +1,17 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-copilot-cli: 1.0.4 update broke the app entirely
-Date: Tue, 17 Mar 2026 13:53:52 +0000
-Message-ID: <500198.c4075139038@nixpkgs.nixlore.dev>
-In-Reply-To: <500198@nixpkgs.nixlore.dev>
-References: <500198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 16.3.2 -> 16.4.0
+Date: Tue, 17 Mar 2026 14:06:05 +0000
+Message-ID: <500464.r3961050085@nixpkgs.nixlore.dev>
+In-Reply-To: <500464@nixpkgs.nixlore.dev>
+References: <500464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500198#issuecomment-4075139038
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500464#pullrequestreview-3961050085
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Workaround
-> 
->     (github-copilot-cli.overrideAttrs (oldAttrs: {
->       postInstall = ''
->       '';
->     }))
+Approved.
 
-This does not work for me:
-```diff
-diff --git a/modules/github-copilot-cli.nix b/modules/github-copilot-cli.nix
-index 549d939..ee35546 100644
---- a/modules/github-copilot-cli.nix
-+++ b/modules/github-copilot-cli.nix
-@@ -1,15 +1,15 @@
- { lib, ... }@flake-parts:
- {
-   nixpkgs.allowedUnfreePackages = [ "github-copilot-cli" ];
-   nixpkgs.overlays = [
-     (_: prev: {
-       github-copilot-cli = prev.github-copilot-cli.overrideAttrs (old: {
--        postInstall = (old.postInstall or "") + ''
-+        postInstall = ''
-           wrapProgram $out/bin/copilot \
-             --suffix PATH : ${prev.bash}/bin
-         '';
-       });
-     })
-   ];
-   flake.modules = lib.mkMerge [
-     (flake-parts.config.x10.lib.addPackagesToAll "base" (pkgs: [ pkgs.github-copilot-cli ]))
-```
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
