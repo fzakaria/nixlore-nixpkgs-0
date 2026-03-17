@@ -1,48 +1,38 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxfmt: update description and homepage
-Date: Tue, 17 Mar 2026 14:26:05 +0000
-Message-ID: <500735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxfmt: update description and homepage
+Date: Tue, 17 Mar 2026 14:26:06 +0000
+Message-ID: <500735.patch.b50f2be0d813@nixpkgs.nixlore.dev>
+In-Reply-To: <500735@nixpkgs.nixlore.dev>
+References: <500735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500735/commits/b50f2be0d813c8223fcdbaa0675e0ed81b6813cb
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This description is taken from the project website—there is no prettier integration. I've also linked to the website instead of the oxc monorepo.
+This description is taken from the project website. I've also linked to
+the website instead of the oxc monorepo.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500735
-base-commit: 672cdb174f256a4aa6b4edc1608785593b19a029
+ pkgs/by-name/ox/oxfmt/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ox/oxfmt/package.nix b/pkgs/by-name/ox/oxfmt/package.nix
+index ac3a4efa04b8..fdbacb66033c 100644
+--- a/pkgs/by-name/ox/oxfmt/package.nix
++++ b/pkgs/by-name/ox/oxfmt/package.nix
+@@ -94,8 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "JavaScript formatter with Prettier integration";
+-    homepage = "https://github.com/oxc-project/oxc";
++    description = "High-performance formatter for the JavaScript ecosystem";
++    homepage = "https://oxc.rs/docs/guide/usage/formatter";
++    downloadPage = "https://github.com/oxc-project/oxc";
+     changelog = "https://github.com/oxc-project/oxc/blob/${finalAttrs.src.tag}/apps/oxfmt/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ natsukium ];
