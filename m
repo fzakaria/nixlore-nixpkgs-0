@@ -1,48 +1,33 @@
-From: "shaunren" <shaunren@users.noreply.github.com>
+From: "Shaun Ren" <shaun@sren.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinyauth: Fix version and commit hash build strings
-Date: Tue, 17 Mar 2026 01:17:26 +0000
-Message-ID: <500578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinyauth: Fix version and commit hash build strings
+Date: Tue, 17 Mar 2026 01:17:27 +0000
+Message-ID: <500578.patch.e20605363bba@nixpkgs.nixlore.dev>
+In-Reply-To: <500578@nixpkgs.nixlore.dev>
+References: <500578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500578/commits/e20605363bba5974a8acf851392acf7582332451
 X-GitHub-Login: shaunren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Their variable paths have been changed upstream.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500578
-base-commit: 68846ccb9d77c4750e9a1328c47f47ae52b6a9fc
+ pkgs/by-name/ti/tinyauth/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinyauth/package.nix b/pkgs/by-name/ti/tinyauth/package.nix
+index 65e28ee19ad5..434490b60a87 100644
+--- a/pkgs/by-name/ti/tinyauth/package.nix
++++ b/pkgs/by-name/ti/tinyauth/package.nix
+@@ -29,8 +29,8 @@ buildGoModule (finalAttrs: {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X tinyauth/internal/config.Version=v${finalAttrs.version}"
+-    "-X tinyauth/internal/config.CommitHash=${finalAttrs.src.rev}"
++    "-X github.com/steveiliop56/tinyauth/internal/config.Version=v${finalAttrs.version}"
++    "-X github.com/steveiliop56/tinyauth/internal/config.CommitHash=${finalAttrs.src.rev}"
+   ];
+ 
+   preBuild = ''
