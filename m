@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sil-padauk: 5.100 -> 6.000
-Date: Tue, 17 Mar 2026 12:34:38 +0000
-Message-ID: <500714.patch.fd7249c43713@nixpkgs.nixlore.dev>
-In-Reply-To: <500714@nixpkgs.nixlore.dev>
-References: <500714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] calibre: apply fix for CVE-2026-30853
+Date: Tue, 17 Mar 2026 12:37:06 +0000
+Message-ID: <500715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500714/commits/fd7249c4371386309b6ad5c76064ade83ed5d598
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500715
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sil-padauk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Back at it again. Another CVE for calibre, backporting the fixes to #500148. No commit specified in the security issue, but there was only one commit since 9.4.0 to the relevant file, and it applies correctly.
 
-diff --git a/pkgs/by-name/si/sil-padauk/package.nix b/pkgs/by-name/si/sil-padauk/package.nix
-index d77733d52b91..871bfcb469b0 100644
---- a/pkgs/by-name/si/sil-padauk/package.nix
-+++ b/pkgs/by-name/si/sil-padauk/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "sil-padauk";
--  version = "5.100";
-+  version = "6.000";
- 
-   src = fetchzip {
-     url = "https://software.sil.org/downloads/r/padauk/Padauk-${version}.zip";
--    hash = "sha256-Y4ZcxbPcgF349wDuT352xqaJji+FMfBH6P7WSWOw2iI=";
-+    hash = "sha256-zxhYMQ+Go00vETokHpPHIqrVLxuM0F8OKIXATtE3S2s=";
-   };
- 
-   installPhase = ''
+Edit: The unstable package will be fixed by the version bump in #500106
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500715
+base-commit: cd883ce098f99526062e57e0878b718005c2e960
