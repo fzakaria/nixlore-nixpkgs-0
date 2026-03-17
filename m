@@ -1,46 +1,29 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtraceevent: fix update-bot error
-Date: Tue, 17 Mar 2026 16:44:46 +0000
-Message-ID: <500768.patch.52c949ec4d06@nixpkgs.nixlore.dev>
-In-Reply-To: <500768@nixpkgs.nixlore.dev>
-References: <500768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
+Date: Tue, 17 Mar 2026 16:45:07 +0000
+Message-ID: <500756.c4076409915@nixpkgs.nixlore.dev>
+In-Reply-To: <500756@nixpkgs.nixlore.dev>
+References: <500756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500768/commits/52c949ec4d060cc959854a40437513caf718db65
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500756#issuecomment-4076409915
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The udpate-bot complains about the used version number:
-https://nixpkgs-update-logs.nix-community.org/libtraceevent/2026-03-17.log
+@rebmit wants to merge this PR.
 
-The tag present in the upstream repository is 1.9.0, not 1.9. I'm not
-sure how could the previous derivation work, but perhaps the tag
-"libtraceevent-1.9" was deleted from the repository and replaced with
-the 1.9.0 after the source was cached by cache.nixos.org.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rebmit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rebmit is a maintainer of all touched packages.
 
-Fix the version number to match upstream and also update fetchgit
-argument from rev to tag, which is the preferred way nowadays.
----
- pkgs/by-name/li/libtraceevent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libtraceevent/package.nix b/pkgs/by-name/li/libtraceevent/package.nix
-index 0e4f075a3905..74825f37cc0c 100644
---- a/pkgs/by-name/li/libtraceevent/package.nix
-+++ b/pkgs/by-name/li/libtraceevent/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtraceevent";
--  version = "1.9";
-+  version = "1.9.0";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git";
--    rev = "libtraceevent-${finalAttrs.version}";
-+    tag = "libtraceevent-${finalAttrs.version}";
-     hash = "sha256-4KuF+UNMWxfxXYVlS0cBY5/p242UQ/NoRRVK+wmn04E=";
-   };
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
