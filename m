@@ -1,17 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan3: 3.10.0 -> 3.11.0
-Date: Tue, 17 Mar 2026 10:24:44 +0000
-Message-ID: <500384.r3959672840@nixpkgs.nixlore.dev>
-In-Reply-To: <500384@nixpkgs.nixlore.dev>
-References: <500384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codd: 0.1.6 -> 0.1.8
+Date: Tue, 17 Mar 2026 10:32:25 +0000
+Message-ID: <500494.rc2945820836@nixpkgs.nixlore.dev>
+In-Reply-To: <500494.r3959724483@nixpkgs.nixlore.dev>
+References: <500494@nixpkgs.nixlore.dev> <500494.r3959724483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500384#pullrequestreview-3959672840
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500494#discussion_r2945820836
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/codd/package.nix b/pkgs/by-name/co/codd/package.nix
 
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+You'll need to update the hash, too, otherwise you will still actually build 0.1.6.
