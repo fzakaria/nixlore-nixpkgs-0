@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-cloud-firestore: 2.23.0 -> 2.26.0
-Date: Tue, 17 Mar 2026 16:50:06 +0000
-Message-ID: <473614.c4076441944@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 17:01:36 +0000
+Message-ID: <473614.c4076540513@nixpkgs.nixlore.dev>
 In-Reply-To: <473614@nixpkgs.nixlore.dev>
 References: <473614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473614#issuecomment-4076441944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473614#issuecomment-4076540513
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,28 +20,32 @@ Command: `nixpkgs-review pr 473614`
 Commit: `db4ff925a313c03c8d914de3172e6a41b2dc7cf3`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 2 packages failed to build:
-
-- lasuite-docs
-- lasuite-docs.dist
-
-  :white_check_mark: 66 packages built:
+  :white_check_mark: 78 packages built:
 
 - dvc (python313Packages.dvc)
 - dvc-with-remotes
 - dvc-with-remotes.dist
 - dvc.dist (python313Packages.dvc.dist)
+- froide
 - froide-govplan
 - froide-govplan.dist
+- froide.dist
 - glitchtip
+- lasuite-docs
+- lasuite-docs.dist
 - lasuite-meet
 - lasuite-meet.dist
 - mediagoblin
 - mediagoblin.dist
 - paperless-ngx
 - paperless-ngx.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
 - python313Packages.celery
 - python313Packages.celery-batches
 - python313Packages.celery-batches.dist
@@ -95,29 +99,6 @@ Commit: `db4ff925a313c03c8d914de3172e6a41b2dc7cf3`
 - python314Packages.google-cloud-firestore
 - python314Packages.google-cloud-firestore.dist
 - swh
-
----
-
-Error logs: `aarch64-darwin`
-
-lasuite-docs
-<pre>    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 919, in _load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 879, in _load_backward_compatible
-  File &quot;/nix/store/csvgwaxnw0xysl412nx6m8vqc6f1p05f-python3.13-django-configurations-2.5.1/lib/python3.13/site-packages/configurations/importer.py&quot;, line 152, in load_module
-    self.spec.loader.exec_module(mod)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
-  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
-  File &quot;/nix/var/nix/b/10fvblwjvjfib39bwjz3fn7saw/source/src/backend/impress/settings.py&quot;, line 1042, in &lt;module&gt;
-    class Production(Base):
-    ...&lt;95 lines&gt;...
-        }
-  File &quot;/nix/var/nix/b/10fvblwjvjfib39bwjz3fn7saw/source/src/backend/impress/settings.py&quot;, line 1057, in Production
-    gethostbyname(gethostname() + &#x27;.local&#x27;),
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno 8] nodename nor servname provided, or not known</pre>
+- weblate
+- weblate.dist
+- weblate.static
