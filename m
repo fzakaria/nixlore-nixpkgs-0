@@ -1,23 +1,58 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "storytyler" <storytyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-required-mounts: correctly handle relative paths in symlink_targets()
-Date: Tue, 17 Mar 2026 17:45:40 +0000
-Message-ID: <500772.rc2948507357@nixpkgs.nixlore.dev>
-In-Reply-To: <500772.patch.3b46d2340484@nixpkgs.nixlore.dev>
-References: <500772@nixpkgs.nixlore.dev> <500772.patch.3b46d2340484@nixpkgs.nixlore.dev>
+Subject: Insecure allow requires versioned package name.
+Date: Tue, 17 Mar 2026 17:45:51 +0000
+Message-ID: <500776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500772#discussion_r2948507357
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500776
+X-GitHub-Login: storytyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-> @@ -149,13 +171,17 @@ def entrypoint():
->  
->      parsed_drv = parsed_drv[canon_drv_path]
->      required_features = get_required_system_features(parsed_drv)
-> -    required_features = list(filter(known_features.__contains__, required_features))
-> +    required_features = list(
+Hey All, I recognise this is a small issue but nonetheless:
 
-Uh, accidentally ran `black`, maybe let it be
+In order to add the package to a host config 'permittedInsecurePackages' is required and building without it returns the following as suggested:
+
+build fail error
+...
+       Known issues:
+        - Project uses LLMs to parse untrusted content, making it vulnerable to prompt injection, while having full access to system by default.
+
+       You can install it anyway by allowing this package, using the
+       following methods:
+
+       a) To temporarily allow all insecure packages, you can use an environment
+          variable for a single invocation of the nix tools:
+
+            $ export NIXPKGS_ALLOW_INSECURE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) for `nixos-rebuild` you can add ‘openclaw-2026.3.12’ to
+          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+          like so:
+
+            {
+              nixpkgs.config.permittedInsecurePackages = [
+                "openclaw-2026.3.12"
+              ];
+            }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+          ‘openclaw-2026.3.12’ to `permittedInsecurePackages` in
+          ~/.config/nixpkgs/config.nix, like so:
+
+            {
+              permittedInsecurePackages = [
+                "openclaw-2026.3.12"
+              ];
+            }
+
+No biggie, configuring as per the suggestion does build the package. My concern is that 'openclaw'/'openclaw-latest' cause build fails when used as the permitted package - leading me to believe that there is not currently a method for automating the update as the package name would have to be changed each time. 
+
+Apologies if I'm missing something, it's an unstable package so perhaps this is something that will resolve itself once available in stable, and I may just not be using the proper package name to allow the permission with the updates. Or it may even be more secure this way so nobody gets an unexpected update to a tool that has had some security concerns. I have no idea! I was just considering diving into the weeds on this one when I saw somebody had uploaded a package. Many thanks friends, you're doing great work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/500776
