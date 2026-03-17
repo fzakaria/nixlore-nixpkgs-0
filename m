@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ucloud_ucloud: 1.39.2 -> 1.39.3
-Date: Tue, 17 Mar 2026 01:33:38 +0000
-Message-ID: <500576.merged.1773711218@nixpkgs.nixlore.dev>
-In-Reply-To: <500576@nixpkgs.nixlore.dev>
-References: <500576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] yubihsm-shell: fix checkPhase race condition
+Date: Tue, 17 Mar 2026 01:35:33 +0000
+Message-ID: <500584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500576
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5932b5a1224efa545873dc77e6399f11f28d0459.
+Bot-based backport to `release-25.11`, triggered by a label in #499485.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500584
+base-commit: efa5d7e7cdc21ca82c28a9460449dba73f528aae
