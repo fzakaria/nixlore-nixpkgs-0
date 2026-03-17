@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polarity: latest-unstable-2026-03-07 -> latest-unstable-2026-03-16
-Date: Tue, 17 Mar 2026 10:10:02 +0000
-Message-ID: <500685.patch.c81fad804cf7@nixpkgs.nixlore.dev>
-In-Reply-To: <500685@nixpkgs.nixlore.dev>
-References: <500685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.mypy-boto3-ecs: 1.42.58 -> 1.42.69, python314Packages.boto3-stubs: 1.42.68 -> 1.42.69
+Date: Tue, 17 Mar 2026 10:10:23 +0000
+Message-ID: <500686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500685/commits/c81fad804cf72c1e93aeee101be07de1b045e9c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500686
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polarity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/po/polarity/package.nix b/pkgs/by-name/po/polarity/package.nix
-index bc4ac72b559b..36386fd15804 100644
---- a/pkgs/by-name/po/polarity/package.nix
-+++ b/pkgs/by-name/po/polarity/package.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "polarity";
--  version = "latest-unstable-2026-03-07";
-+  version = "latest-unstable-2026-03-16";
- 
-   src = fetchFromGitHub {
-     owner = "polarity-lang";
-     repo = "polarity";
--    rev = "589d3efe086b78cc095af4b745cf61e61f93fb2a";
--    hash = "sha256-dssf0sTRQYRfggftd3eSlkEu2ZwFglk8thmDFnL6odA=";
-+    rev = "02610d9df01cd3297fc68d0df6b63a9eaa37585e";
-+    hash = "sha256-37/dcuaN1QoCvjzrHin1PFzzFvpH5prQHonsX9WLq0o=";
-   };
- 
-   cargoHash = "sha256-FrCOsgbb0xQH3cKnWqa2n17uDpppnSd0PyVrrCPXCYw=";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500686
+base-commit: 33870c677e3f6e50437d5879555a9b329c145411
