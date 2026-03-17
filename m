@@ -1,29 +1,16 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obdautodoctor: init at 5.1.8
-Date: Tue, 17 Mar 2026 14:07:07 +0000
-Message-ID: <500692.rc2947037715@nixpkgs.nixlore.dev>
-In-Reply-To: <500692.patch.224ac92e9aec@nixpkgs.nixlore.dev>
-References: <500692@nixpkgs.nixlore.dev> <500692.patch.224ac92e9aec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: workaround for transparency problems on wayland
+Date: Tue, 17 Mar 2026 14:07:19 +0000
+Message-ID: <500717.c4075236201@nixpkgs.nixlore.dev>
+In-Reply-To: <500717@nixpkgs.nixlore.dev>
+References: <500717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500692#discussion_r2947037715
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500717#issuecomment-4075236201
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/obdautodoctor/package.nix b/pkgs/by-name/ob/obdautodoctor/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = libs;
-> +  nativeBuildInputs = [ kdePackages.wrapQtAppsHook ];
-> +  dontBuild = true;
-> +
-> +  src = fetchzip {
-> +    url = "https://cdn2.obdautodoctor.com/release/obd-auto-doctor_${version}_amd64.tar.gz";
-
-```suggestion
-    url = "https://cdn2.obdautodoctor.com/release/obd-auto-doctor_${finalAttrs.version}_amd64.tar.gz";
-```
+And an example of the issue occurring:
+https://github.com/user-attachments/assets/3ddb5e06-53bf-48cf-8ab0-3d98bcc32327
