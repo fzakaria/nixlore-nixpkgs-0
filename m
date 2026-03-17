@@ -1,27 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Tue, 17 Mar 2026 16:39:25 +0000
-Message-ID: <500271.rc2948115979@nixpkgs.nixlore.dev>
-In-Reply-To: <500271.rc2946093427@nixpkgs.nixlore.dev>
-References: <500271@nixpkgs.nixlore.dev> <500271.rc2946093427@nixpkgs.nixlore.dev>
+Subject: Re: easyeffects: QLocalSocket Device Does Not Open
+Date: Tue, 17 Mar 2026 16:40:01 +0000
+Message-ID: <500246.c4076378448@nixpkgs.nixlore.dev>
+In-Reply-To: <500246@nixpkgs.nixlore.dev>
+References: <500246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#discussion_r2948115979
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500246#issuecomment-4076378448
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -791,29 +908,70 @@ in
-> [...]
->  
-> -    warnings = warnAboutExtraConfigCollisions;
-> +    warnings = optional isPre24 ''
-> +      While Dovecot 2.3 is not yet deprecated or EOL,
-> +      there is a newer version available in Nixpkgs (Dovecot 2.4).
-> +      Check https://doc.dovecot.org/2.4.0/installation/upgrade/2.3-to-2.4.html
-> +      before upgrading.
-> +    '';
-
-Yeah, looking for 2_3 will work for that (that's added by the other PR and doesn't currently exist).
+Can you try and see if it's still an issue with https://github.com/NixOS/nixpkgs/pull/500413?
