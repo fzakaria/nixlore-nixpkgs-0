@@ -1,27 +1,29 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan3: 3.10.0 -> 3.11.0
-Date: Tue, 17 Mar 2026 08:57:43 +0000
-Message-ID: <500384.rc2945280666@nixpkgs.nixlore.dev>
-In-Reply-To: <500384.rc2940660123@nixpkgs.nixlore.dev>
-References: <500384@nixpkgs.nixlore.dev> <500384.rc2940660123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/searx: add openFirewall option
+Date: Tue, 17 Mar 2026 09:00:18 +0000
+Message-ID: <500388.rc2945293836@nixpkgs.nixlore.dev>
+In-Reply-To: <500388.patch.abd4cb9ecfa0@nixpkgs.nixlore.dev>
+References: <500388@nixpkgs.nixlore.dev> <500388.patch.abd4cb9ecfa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500384#discussion_r2945280666
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500388#discussion_r2945293836
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-> @@ -19,13 +19,18 @@
-> [...]
->      url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
-> -    hash = "sha256-bweV/rDRZIm7QJr9RwcycMOYti5nZGAClvAgA4KsPP4=";
-> +    hash = "sha256-g4lLGNVEN6w5BQdVhGXq9qMOs71v72kVQMBgVVTo49M=";
->    };
+> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
+> @@ -54,6 +54,14 @@ in
+>          description = "Whether to enable Searx, the meta search engine.";
+>        };
 >  
-> +  patches = [
-> +    # tracked in https://github.com/pbek/QOwnNotes/pull/3500
-> +    ./0001-fix-build-with-Botan-3.11.0.patch
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Whether to open the port in the firewall.
 
-Thanks for this. PR was updated accordingly.
+It would be nice to explain what it is going to do here.
+
+1. Make sure that `settings.server.port` exists
+2. Add the port in `networking.firewall.allowedTCPPorts`
