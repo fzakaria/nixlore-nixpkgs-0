@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postmoogle: 0.9.28 -> 0.9.29
-Date: Tue, 17 Mar 2026 16:16:02 +0000
-Message-ID: <500335.c4076212210@nixpkgs.nixlore.dev>
-In-Reply-To: <500335@nixpkgs.nixlore.dev>
-References: <500335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
+Date: Tue, 17 Mar 2026 16:17:47 +0000
+Message-ID: <500271.rc2947979550@nixpkgs.nixlore.dev>
+In-Reply-To: <500271.rc2946093427@nixpkgs.nixlore.dev>
+References: <500271@nixpkgs.nixlore.dev> <500271.rc2946093427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500335#issuecomment-4076212210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#discussion_r2947979550
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amuckstot30 wants to merge this PR.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -791,29 +908,70 @@ in
+> [...]
+>  
+> -    warnings = warnAboutExtraConfigCollisions;
+> +    warnings = optional isPre24 ''
+> +      While Dovecot 2.3 is not yet deprecated or EOL,
+> +      there is a newer version available in Nixpkgs (Dovecot 2.4).
+> +      Check https://doc.dovecot.org/2.4.0/installation/upgrade/2.3-to-2.4.html
+> +      before upgrading.
+> +    '';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: amuckstot30 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: amuckstot30 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The idea is that we don't warn unless the user can actually switch. If the plan is to merge these in close succession that's of course fine, and we can resolve this conversation.
