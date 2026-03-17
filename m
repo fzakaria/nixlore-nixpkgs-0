@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkNodeModulesHook: replace symlinks atomically
-Date: Tue, 17 Mar 2026 21:35:01 +0000
-Message-ID: <499199.merged.1773783301@nixpkgs.nixlore.dev>
-In-Reply-To: <499199@nixpkgs.nixlore.dev>
-References: <499199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] cockpit-zfs, fzf-zsh-plugin, jmc2obj, melos: add update script and update
+Date: Tue, 17 Mar 2026 21:39:01 +0000
+Message-ID: <499297.c4078157270@nixpkgs.nixlore.dev>
+In-Reply-To: <499297@nixpkgs.nixlore.dev>
+References: <499297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499199
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499297#issuecomment-4078157270
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ce2e95433585ee87818a9af3a84718acb83c32e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6564
