@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cliamp: init at 1.20.1
-Date: Tue, 17 Mar 2026 16:21:43 +0000
-Message-ID: <497321.merged.1773764503@nixpkgs.nixlore.dev>
-In-Reply-To: <497321@nixpkgs.nixlore.dev>
-References: <497321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ckzg: 2.1.5 -> 2.1.7
+Date: Tue, 17 Mar 2026 19:35:01 +0000
+Message-ID: <497203.c4077529368@nixpkgs.nixlore.dev>
+In-Reply-To: <497203@nixpkgs.nixlore.dev>
+References: <497203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497321
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497203#issuecomment-4077529368
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97f9ae06c2c29ad759c86b9dbff3b8acc794715b.
+@NixOS/nixpkgs-merge-bot merge
