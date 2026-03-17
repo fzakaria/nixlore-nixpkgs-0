@@ -1,15 +1,17 @@
-From: "code-instable" <code-instable@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-03-11
-Date: Tue, 17 Mar 2026 15:15:54 +0000
-Message-ID: <498682.c4075769363@nixpkgs.nixlore.dev>
-In-Reply-To: <498682@nixpkgs.nixlore.dev>
-References: <498682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
+Date: Tue, 17 Mar 2026 15:42:37 +0000
+Message-ID: <498877.r3961808475@nixpkgs.nixlore.dev>
+In-Reply-To: <498877@nixpkgs.nixlore.dev>
+References: <498877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498682#issuecomment-4075769363
-X-GitHub-Login: code-instable
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498877#pullrequestreview-3961808475
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, is there any problem left for this PR to get merged @kanashimia ?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
