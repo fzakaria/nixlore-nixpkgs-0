@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 2026.3.1 -> 2026.3.2
-Date: Tue, 17 Mar 2026 02:29:30 +0000
-Message-ID: <500433.merged.1773714570@nixpkgs.nixlore.dev>
-In-Reply-To: <500433@nixpkgs.nixlore.dev>
-References: <500433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosage-tracker: 2.1.3 -> 2.1.4
+Date: Tue, 17 Mar 2026 02:34:13 +0000
+Message-ID: <500288.c4071930223@nixpkgs.nixlore.dev>
+In-Reply-To: <500288@nixpkgs.nixlore.dev>
+References: <500288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500433
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500288#issuecomment-4071930223
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e635f5a08eb394266168dffbd6b18b63f932a819.
+Successfully created backport PR for `release-25.11`:
+- #500604
