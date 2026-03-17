@@ -1,37 +1,29 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: add package.path only when necessary
-Date: Tue, 17 Mar 2026 10:56:27 +0000
-Message-ID: <500694.patch.b94600dc0f7a@nixpkgs.nixlore.dev>
-In-Reply-To: <500694@nixpkgs.nixlore.dev>
-References: <500694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2026-03-07 -> latest-unstable-2026-03-16
+Date: Tue, 17 Mar 2026 10:57:38 +0000
+Message-ID: <500685.c4074097247@nixpkgs.nixlore.dev>
+In-Reply-To: <500685@nixpkgs.nixlore.dev>
+References: <500685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500694/commits/b94600dc0f7a04a85867a155253bfd40009476e7
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500685#issuecomment-4074097247
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying to leverage `extraLuaPackages`  in HM and it was adding
-empty lines
----
- pkgs/applications/editors/neovim/wrapper.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+@MangoIV wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index fe461dd08977..129828bb033f 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -122,10 +122,8 @@ let
-           '';
- 
-         rcContent = lib.concatStringsSep "\n" (
--          [
--            luaPathLuaRc
--            providerLuaRc
--          ]
-+          lib.optional (extraLuaPackages lua.pkgs != [ ]) luaPathLuaRc
-+          ++ [ providerLuaRc ]
-           ++ lib.optional (luaRcContent != "") luaRcContent
-           ++ lib.optional (neovimRcContent' != "") ''
-             vim.cmd.source "${writeText "init.vim" neovimRcContent'}"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MangoIV is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MangoIV is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
