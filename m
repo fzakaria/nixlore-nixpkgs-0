@@ -1,40 +1,24 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pepit: 0.5.0 -> 0.5.1
-Date: Tue, 17 Mar 2026 01:49:46 +0000
-Message-ID: <500592.patch.74129d6e5603@nixpkgs.nixlore.dev>
-In-Reply-To: <500592@nixpkgs.nixlore.dev>
-References: <500592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] annotator: 2.0.0 -> 2.0.2
+Date: Tue, 17 Mar 2026 01:52:44 +0000
+Message-ID: <500593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500592/commits/74129d6e5603b44341678cc3d9095d2fa9ce84bd
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PerformanceEstimation/PEPit/compare/0.5.0...0.5.1
----
- pkgs/development/python-modules/pepit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #497439.
 
-diff --git a/pkgs/development/python-modules/pepit/default.nix b/pkgs/development/python-modules/pepit/default.nix
-index 73209de67941..9326ceb91816 100644
---- a/pkgs/development/python-modules/pepit/default.nix
-+++ b/pkgs/development/python-modules/pepit/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pepit";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PerformanceEstimation";
-     repo = "PEPit";
-     tag = version;
--    hash = "sha256-JwJGJhBC7fS10D6cUkQwhwoT932Pi4oPTtNLNwyM3Q4=";
-+    hash = "sha256-PCWYfJ1h4P0X4KLNdIivLrPVAR7205K1Ii5ROuGHULo=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500593
+base-commit: efa5d7e7cdc21ca82c28a9460449dba73f528aae
