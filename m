@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlax: 2.2.1 -> 2.2.2
-Date: Tue, 17 Mar 2026 18:21:34 +0000
-Message-ID: <500392.merged.1773771694@nixpkgs.nixlore.dev>
-In-Reply-To: <500392@nixpkgs.nixlore.dev>
-References: <500392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
+Date: Tue, 17 Mar 2026 18:57:08 +0000
+Message-ID: <500271.c4077305438@nixpkgs.nixlore.dev>
+In-Reply-To: <500271@nixpkgs.nixlore.dev>
+References: <500271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500392
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4077305438
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f84c6d42566835e4701afeef7644a3fd4281d0bd.
+I think that's it from me unless I notice anything else. @Jappie3 still had some changes he wanted to add, so let's wait for those.
