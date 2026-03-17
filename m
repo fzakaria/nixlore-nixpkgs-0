@@ -1,17 +1,17 @@
-From: "ismay-tue" <ismay-tue@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amnezia-vpn: fails to connect using subscription keys and configuration files
-Date: Sun, 15 Mar 2026 20:07:48 +0000
-Message-ID: <474746.c4063793142@nixpkgs.nixlore.dev>
-In-Reply-To: <474746@nixpkgs.nixlore.dev>
-References: <474746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-switch: init at 3.8.3
+Date: Tue, 17 Mar 2026 02:20:17 +0000
+Message-ID: <474728.c4071890291@nixpkgs.nixlore.dev>
+In-Reply-To: <474728@nixpkgs.nixlore.dev>
+References: <474728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474746#issuecomment-4063793142
-X-GitHub-Login: ismay-tue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474728#issuecomment-4071890291
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also having connection issues with amnezia-vpn. This is when connecting to a self hosted amnezia server. Connecting with awg-quick from the same machine, with the same config file works just fine. But with amnezia-vpn the handshake doesn't even complete.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Might just be an upstream bug though, not sure.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6560
