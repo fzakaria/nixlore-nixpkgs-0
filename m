@@ -1,64 +1,17 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbox: 1.3.54 -> 1.4.0
-Date: Tue, 17 Mar 2026 17:09:07 +0000
-Message-ID: <500770.patch.eb3b32391263@nixpkgs.nixlore.dev>
-In-Reply-To: <500770@nixpkgs.nixlore.dev>
-References: <500770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoolap: init at 0.3.7
+Date: Tue, 17 Mar 2026 17:11:21 +0000
+Message-ID: <500725.rc2948315627@nixpkgs.nixlore.dev>
+In-Reply-To: <500725.rc2948263732@nixpkgs.nixlore.dev>
+References: <500725@nixpkgs.nixlore.dev> <500725.rc2948263732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500770/commits/eb3b323912638a922e1cf4c5285ef8c5f9e1d249
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500725#discussion_r2948315627
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contains a dependency change from `glog` -> `abseil-cpp`, which
-@r-ryantm would fail to do automatically.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Therefore, this commit uprevs and fixes the package manually.
----
- pkgs/by-name/bu/buildbox/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
-index 1b3513cb66cf..cd9ef119ae58 100644
---- a/pkgs/by-name/bu/buildbox/package.nix
-+++ b/pkgs/by-name/bu/buildbox/package.nix
-@@ -11,7 +11,7 @@
-   gbenchmark,
-   gtest,
-   protobuf,
--  glog,
-+  abseil-cpp,
-   nlohmann_json,
-   zlib,
-   openssl,
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buildbox";
--  version = "1.3.54";
-+  version = "1.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "BuildGrid";
-     repo = "buildbox/buildbox";
-     tag = finalAttrs.version;
--    hash = "sha256-5IJHXgDeedh0FMxupokB0BRo0ZrchEo/Lba6ifeeFBg=";
-+    hash = "sha256-yZux8uXjv9kQPGGL+y0p+1pURauFHhLpCAfjvOVMGmg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,11 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    abseil-cpp
-     bubblewrap
-     curl
-     fuse3
-     gbenchmark
--    glog
-     grpc
-     gtest
-     libuuid
+copy, it's early morning in UTC+8 and I'll modify this tomorrow
