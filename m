@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.10.4 -> 12.11.0
-Date: Tue, 17 Mar 2026 10:06:16 +0000
-Message-ID: <499855.c4073764156@nixpkgs.nixlore.dev>
-In-Reply-To: <499855@nixpkgs.nixlore.dev>
-References: <499855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: use isType for optionType
+Date: Tue, 17 Mar 2026 11:15:19 +0000
+Message-ID: <499943.r3959998501@nixpkgs.nixlore.dev>
+In-Reply-To: <499943@nixpkgs.nixlore.dev>
+References: <499943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499855#issuecomment-4073764156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499943#pullrequestreview-3959998501
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #500683
+Approved.
+
+Lgtm.
+
+The change from `or null` to `or ""` should not matter for the public api
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
