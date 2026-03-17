@@ -2,14 +2,14 @@ From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oxlint: 1.55 -> 1.56
 Date: Tue, 17 Mar 2026 19:21:55 +0000
-Message-ID: <500466.c4077453827@nixpkgs.nixlore.dev>
+Message-ID: <500466.closed.1773775315@nixpkgs.nixlore.dev>
 In-Reply-To: <500466@nixpkgs.nixlore.dev>
 References: <500466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500466#issuecomment-4077453827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500466
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/500787
+Closed without merging.
