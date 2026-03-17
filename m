@@ -1,13 +1,13 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/rsshub: init module
-Date: Tue, 17 Mar 2026 00:11:13 +0000
-Message-ID: <495256.rc2943662225@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 02:09:34 +0000
+Message-ID: <495256.rc2943965012@nixpkgs.nixlore.dev>
 In-Reply-To: <495256.rc2938140620@nixpkgs.nixlore.dev>
 References: <495256@nixpkgs.nixlore.dev> <495256.rc2938140620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r2943662225
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r2943965012
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        DynamicUser = true;
 > +        DynamicGroup = true;
 
-```
-[Service]
-DynamicUser=true
-DynamicGroup=true
-```
-
-```
-> systemd-analyze verify test.service
-/home/xin@auth.xiny.li/repo/personal/nixos-config/test.service:3: Unknown key 'DynamicGroup' in section [Service], ignoring
-```
+Its my fault. There is no DynamicGroup. Thanks.
