@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] cinny-{unwrapped,desktop}: 4.10.5 -> 4.11.1
-Date: Tue, 17 Mar 2026 17:19:41 +0000
-Message-ID: <500756.merged.1773767981@nixpkgs.nixlore.dev>
-In-Reply-To: <500756@nixpkgs.nixlore.dev>
-References: <500756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-vec: 0.1.6 -> 0.1.9
+Date: Tue, 17 Mar 2026 17:20:56 +0000
+Message-ID: <500665.r3962476744@nixpkgs.nixlore.dev>
+In-Reply-To: <500665@nixpkgs.nixlore.dev>
+References: <500665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500665#pullrequestreview-3962476744
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ebfc644fb16bab57ba54317c0b4de02ab3a42e70.
+Approved.
+
+LGTM
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
