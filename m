@@ -1,13 +1,13 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipelight: migrate to by-name, modernize derivation
-Date: Tue, 17 Mar 2026 15:34:07 +0000
-Message-ID: <500753.c4075899674@nixpkgs.nixlore.dev>
-In-Reply-To: <500753@nixpkgs.nixlore.dev>
-References: <500753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitoxide: 0.50.0 -> 0.52.0, adopt
+Date: Tue, 17 Mar 2026 15:36:31 +0000
+Message-ID: <500748.c4075916131@nixpkgs.nixlore.dev>
+In-Reply-To: <500748@nixpkgs.nixlore.dev>
+References: <500748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500753#issuecomment-4075899674
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500748#issuecomment-4075916131
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,25 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 500753`
-Commit: [`d8cc28922dd58b51a88323dccc0f6505485de25f`](https://github.com/NixOS/nixpkgs/commit/d8cc28922dd58b51a88323dccc0f6505485de25f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8cc28922dd58b51a88323dccc0f6505485de25f..pull/500753/head))
-Merge: [`393c3b6c9203e3b65eefb788b5a9d2274296f69c`](https://github.com/NixOS/nixpkgs/commit/393c3b6c9203e3b65eefb788b5a9d2274296f69c)
+Command: `nixpkgs-review pr 500748`
+Commit: [`13f55e7bdd59d09482def68a1d2c1a563650786c`](https://github.com/NixOS/nixpkgs/commit/13f55e7bdd59d09482def68a1d2c1a563650786c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13f55e7bdd59d09482def68a1d2c1a563650786c..pull/500748/head))
+Merge: [`ae163e11c72f7a4406151b43c5c8615c918dcba3`](https://github.com/NixOS/nixpkgs/commit/ae163e11c72f7a4406151b43c5c8615c918dcba3)
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23202076493
-
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23403317704
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- gitoxide
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- gitoxide
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitoxide
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitoxide
