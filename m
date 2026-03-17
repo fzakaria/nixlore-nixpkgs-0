@@ -1,35 +1,36 @@
 From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nim: huge refactor of packages
-Date: Tue, 17 Mar 2026 19:47:24 +0000
-Message-ID: <496960.rc2949200255@nixpkgs.nixlore.dev>
-In-Reply-To: <496960.patch.80f829b69a5c@nixpkgs.nixlore.dev>
-References: <496960@nixpkgs.nixlore.dev> <496960.patch.80f829b69a5c@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 20:10:27 +0000
+Message-ID: <496960.rc2949311979@nixpkgs.nixlore.dev>
+In-Reply-To: <496960.patch.eec3e392d186@nixpkgs.nixlore.dev>
+References: <496960@nixpkgs.nixlore.dev> <496960.patch.eec3e392d186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#discussion_r2949200255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#discussion_r2949311979
 X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nim_lk/nil.patch b/pkgs/by-name/ni/nim_lk/nil.patch
+> diff --git a/pkgs/by-name/ni/nim-unwrapped/package.nix b/pkgs/by-name/ni/nim-unwrapped/package.nix
 
-Seems like maybe you misunderstood the error here...
-
-the removed procedure was the `isNil` for strings which was only on line 570:
+I think it's worthwhile in this PR to switch to an actually bootstrapped compiler:
 
 ```patch
-diff --git a/src/nim_lk.nim b/src/nim_lk.nim
-index 24be263796..92ea1d4e96 100644
---- a/src/nim_lk.nim
-+++ b/src/nim_lk.nim
-@@ -567,7 +567,7 @@
-   let comp = bom.getComponent(bomRef, byName)
-   assert not comp.isNil
-   var bomRef = comp{"bom-ref"}.getStr
--  assert not bomRef.isNil
-+  assert bomRef != ""
-   var suitableRefFound = false
-   let extRefs = comp{"externalReferences"}
-   for extRef in extRefs.elems:
+diff --git a/pkgs/by-name/ni/nim-unwrapped/package.nix b/pkgs/by-name/ni/nim-unwrapped/package.nix
+index 2436e4e707..19b6c3c30e 100644
+--- a/pkgs/by-name/ni/nim-unwrapped/package.nix
++++ b/pkgs/by-name/ni/nim-unwrapped/package.nix
+@@ -120,6 +120,11 @@
+         pname = "nim-bootstrap";
+         inherit (finalAttrs) version src preBuild;
+         enableParallelBuilding = true;
++        buildPhase = ''
++          runHook preBuild
++          ./build.sh
++          runHook postBuild
++        '';
+         installPhase = ''
+           runHook preInstall
+           install -Dt $out/bin bin/nim
 ```
