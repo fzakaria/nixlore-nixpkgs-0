@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtier-benchmark: 2.4.1 -> 2.4.2
-Date: Tue, 17 Mar 2026 19:50:28 +0000
-Message-ID: <500813.patch.e3b886d9a29f@nixpkgs.nixlore.dev>
-In-Reply-To: <500813@nixpkgs.nixlore.dev>
-References: <500813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] incus-lts: 6.0.5-unstable-2026-01-23 -> 6.0.6
+Date: Tue, 17 Mar 2026 19:57:36 +0000
+Message-ID: <500807.c4077643589@nixpkgs.nixlore.dev>
+In-Reply-To: <500807@nixpkgs.nixlore.dev>
+References: <500807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500813/commits/e3b886d9a29fe61bba42add701c4009ad418c278
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500807#issuecomment-4077643589
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memtier-benchmark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/memtier-benchmark/package.nix b/pkgs/by-name/me/memtier-benchmark/package.nix
-index e37df1419c59..4af517778434 100644
---- a/pkgs/by-name/me/memtier-benchmark/package.nix
-+++ b/pkgs/by-name/me/memtier-benchmark/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "memtier-benchmark";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "memtier_benchmark";
-     tag = finalAttrs.version;
--    hash = "sha256-pvi5p/0HZIiZYi5+eqcAu4MMrF0Hh42ByPEHuA9jcug=";
-+    hash = "sha256-0whioOhzs5aLu/fjRJvybZ8UYE5Lv1VnQDmgikC3tEA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500807 --additional-package incus.passthru.tests --additional-package incus-lts.passthru.tests`
+Commit: `87dc501bfde5a68ab8014a8571ded21d4d9f6c3a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
+- incus-lts.passthru.tests
+- incus.passthru.tests
