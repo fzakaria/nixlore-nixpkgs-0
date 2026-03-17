@@ -1,48 +1,29 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pymupdf: 1.27.1 -> 1.27.2
-Date: Tue, 17 Mar 2026 10:23:56 +0000
-Message-ID: <500690.patch.cba8e8906540@nixpkgs.nixlore.dev>
-In-Reply-To: <500690@nixpkgs.nixlore.dev>
-References: <500690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-dnscollector: 2.1.0 -> 2.2.0
+Date: Tue, 17 Mar 2026 10:24:00 +0000
+Message-ID: <500688.c4073882094@nixpkgs.nixlore.dev>
+In-Reply-To: <500688@nixpkgs.nixlore.dev>
+References: <500688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500690/commits/cba8e89065401e9786aa66507f1ad5dd2ab3b97c
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500688#issuecomment-4073882094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymupdf/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+@shift wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 29ae26cd4837..a1e0c482e340 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -44,14 +44,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "pymupdf";
--  version = "1.27.1";
-+  version = "1.27.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymupdf";
-     repo = "PyMuPDF";
-     tag = finalAttrs.version;
--    hash = "sha256-Ebvdkvp0y7seG0sciMMnztflIBVRHh/Cowpw/lSLYLE=";
-+    hash = "sha256-7Bnu5AG1b5v4hd85xzyFvjsqXl5Lqltbb2NcmkTQwaE=";
-   };
- 
-   patches = [
-@@ -136,6 +136,8 @@ buildPythonPackage (finalAttrs: {
-     "test_4702"
-     # Not a git repository, so git ls-files fails
-     "test_open2"
-+    # Segfaults in test_general.py::test_4907 with system MuPDF
-+    "test_4907"
-   ];
- 
-   disabledTestPaths = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: shift is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shift is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
