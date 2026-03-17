@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-dashboard: fix SPA routing by falling back to index.html
-Date: Tue, 17 Mar 2026 19:01:40 +0000
-Message-ID: <500798.reopened.1773774100@nixpkgs.nixlore.dev>
-In-Reply-To: <500798@nixpkgs.nixlore.dev>
-References: <500798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.55.0 -> 1.56.0
+Date: Tue, 17 Mar 2026 19:03:09 +0000
+Message-ID: <500787.c4077341023@nixpkgs.nixlore.dev>
+In-Reply-To: <500787@nixpkgs.nixlore.dev>
+References: <500787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500798
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500787#issuecomment-4077341023
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
