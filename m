@@ -1,50 +1,55 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "Chris Portela" <chris@chrisportela.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openclaw: fix update script for insecure package
-Date: Tue, 17 Mar 2026 21:41:38 +0000
-Message-ID: <500841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openclaw: fix update script for insecure package
+Date: Tue, 17 Mar 2026 21:41:39 +0000
+Message-ID: <500841.patch.1694229b5446@nixpkgs.nixlore.dev>
+In-Reply-To: <500841@nixpkgs.nixlore.dev>
+References: <500841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500841/commits/1694229b544628c832b8b8f9408d798a0701f165
 X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes updating script to run even though package is insecure.
-
-Allows me, package maintainer, to approve the routine openclaw updates without someone who has committer rights needing to approve my PRs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500841
-base-commit: 4ce2e95433585ee87818a9af3a84718acb83c32e
+ pkgs/by-name/op/openclaw/package.nix | 3 +--
+ pkgs/by-name/op/openclaw/update.sh   | 8 ++++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+ create mode 100755 pkgs/by-name/op/openclaw/update.sh
+
+diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+index db326603938d..2dabb1d8b445 100644
+--- a/pkgs/by-name/op/openclaw/package.nix
++++ b/pkgs/by-name/op/openclaw/package.nix
+@@ -8,7 +8,6 @@
+   nodejs_22,
+   makeWrapper,
+   versionCheckHook,
+-  nix-update-script,
+   rolldown,
+   version ? "2026.3.12",
+ }:
+@@ -85,7 +84,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     description = "Self-hosted, open-source AI assistant/agent";
+diff --git a/pkgs/by-name/op/openclaw/update.sh b/pkgs/by-name/op/openclaw/update.sh
+new file mode 100755
+index 000000000000..8075ad23540a
+--- /dev/null
++++ b/pkgs/by-name/op/openclaw/update.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p nix-update
++#shellcheck shell=bash
++
++set -euo pipefail
++
++export NIXPKGS_ALLOW_INSECURE=1 # package has knownVulnerabilities
++nix-update "$UPDATE_NIX_ATTR_PATH"
