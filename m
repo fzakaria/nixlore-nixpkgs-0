@@ -1,48 +1,42 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] just-lsp: 0.3.4 -> 0.4.0
-Date: Tue, 17 Mar 2026 00:29:20 +0000
-Message-ID: <500568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] just-lsp: 0.3.4 -> 0.4.0
+Date: Tue, 17 Mar 2026 00:29:21 +0000
+Message-ID: <500568.patch.9cfa63fffadd@nixpkgs.nixlore.dev>
+In-Reply-To: <500568@nixpkgs.nixlore.dev>
+References: <500568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500568/commits/9cfa63fffadd5895dfead401819bb10a1c6ce6fa
 X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: `just-lsp 0.4.0` supports syntax introduced in `just >= 1.47` (e.g. guards and lazy evaluation), which is being updated in #500558.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500568
-base-commit: 12f1211cb6138e69fe9885b3427e0561e4b8d269
+ pkgs/by-name/ju/just-lsp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
+index a2d68e8400e5..93f9db9c619f 100644
+--- a/pkgs/by-name/ju/just-lsp/package.nix
++++ b/pkgs/by-name/ju/just-lsp/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "just-lsp";
+-  version = "0.3.4";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "terror";
+     repo = "just-lsp";
+     tag = finalAttrs.version;
+-    hash = "sha256-5tjyn27PhxVmWPesoFJXoF5yq1j4LUqaF8+XyR1PWfY=";
++    hash = "sha256-Ic/IRJhyKBqniQUeEME0z2ywUFqLXTWg9XtnkQbGi8U=";
+   };
+ 
+-  cargoHash = "sha256-8Jz7neEcmTDag2GaJqWHsZ8IPF/zIwU47vQ+0sPI9w8=";
++  cargoHash = "sha256-dskTlKEEekfutV8WPJ3XOIszMSShzjPbRPxSEN3jbgQ=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
