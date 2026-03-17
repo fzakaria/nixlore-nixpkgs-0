@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.14.190 -> 3.17.20
-Date: Mon, 09 Mar 2026 08:52:16 +0000
-Message-ID: <465527.c4022141833@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2026 06:22:16 +0000
+Message-ID: <465527.c4072667456@nixpkgs.nixlore.dev>
 In-Reply-To: <465527@nixpkgs.nixlore.dev>
 References: <465527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465527#issuecomment-4022141833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465527#issuecomment-4072667456
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,8 +33,8 @@ meta.changelog for vscode-extensions.danielsanmedium.dscodegpt is: https://marke
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.16.33 with grep in /nix/store/wc6gi28ikbkpbg7ayac4zhsqnc3jixpw-vscode-extension-DanielSanMedium-dscodegpt-3.16.33
-- found 3.16.33 in filename of file in /nix/store/wc6gi28ikbkpbg7ayac4zhsqnc3jixpw-vscode-extension-DanielSanMedium-dscodegpt-3.16.33
+- found 3.16.42 with grep in /nix/store/jjg61w2cy66af71grhfhj71g4nnvb6p2-vscode-extension-DanielSanMedium-dscodegpt-3.16.42
+- found 3.16.42 in filename of file in /nix/store/jjg61w2cy66af71grhfhj71g4nnvb6p2-vscode-extension-DanielSanMedium-dscodegpt-3.16.42
 
 ---
 
@@ -53,7 +53,7 @@ vscode-extensions.danielsanmedium.dscodegpt
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/wc6gi28ikbkpbg7ayac4zhsqnc3jixpw-vscode-extension-DanielSanMedium-dscodegpt-3.16.33 \
+nix-store -r /nix/store/jjg61w2cy66af71grhfhj71g4nnvb6p2-vscode-extension-DanielSanMedium-dscodegpt-3.16.42 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A vscode-extensions.danielsanmedium.dscodegpt https://github.com/r-ryantm/nixpkgs/archive/521720dd8e3aaa42d2942d80e0acc01734c78662.tar.gz
+nix-build -A vscode-extensions.danielsanmedium.dscodegpt https://github.com/r-ryantm/nixpkgs/archive/634a3d3e7e6f58d902ba39c2c73d7fda8e0800e1.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/521720dd8e3aaa42d2942d80e0acc01734c78662#vscode-extensions.danielsanmedium.dscodegpt
+nix build github:r-ryantm/nixpkgs/634a3d3e7e6f58d902ba39c2c73d7fda8e0800e1#vscode-extensions.danielsanmedium.dscodegpt
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/wc6gi28ikbkpbg7ayac4zhsqnc3jixpw-vscode-extension-DanielSanMedium-dscodegpt-3.16.33
-ls -la /nix/store/wc6gi28ikbkpbg7ayac4zhsqnc3jixpw-vscode-extension-DanielSanMedium-dscodegpt-3.16.33/bin
+ls -la /nix/store/jjg61w2cy66af71grhfhj71g4nnvb6p2-vscode-extension-DanielSanMedium-dscodegpt-3.16.42
+ls -la /nix/store/jjg61w2cy66af71grhfhj71g4nnvb6p2-vscode-extension-DanielSanMedium-dscodegpt-3.16.42/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `521720dd8e3aaa42d2942d80e0acc01734c78662`
+Commit: `634a3d3e7e6f58d902ba39c2c73d7fda8e0800e1`
 
 ---
 ### `x86_64-linux`
