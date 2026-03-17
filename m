@@ -1,17 +1,50 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] triton-llvm: build with BUILD_SHARED_LIBS to reduce output size
-Date: Tue, 17 Mar 2026 01:59:24 +0000
-Message-ID: <500596.c4071817096@nixpkgs.nixlore.dev>
-In-Reply-To: <500596@nixpkgs.nixlore.dev>
-References: <500596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.20.4 -> 0.21.0
+Date: Tue, 17 Mar 2026 01:59:31 +0000
+Message-ID: <500570.c4071817463@nixpkgs.nixlore.dev>
+In-Reply-To: <500570@nixpkgs.nixlore.dev>
+References: <500570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500596#issuecomment-4071817096
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500570#issuecomment-4071817463
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/build-323969803-of-job-nixpkgstriton-llvm-aarch64-linux/76299/4
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500570`
+Commit: `5727c8737ae02e151a0218044c51b7b758e6abde`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- python314Packages.marimo
+- python314Packages.marimo.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- python314Packages.marimo
+- python314Packages.marimo.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- python314Packages.marimo
+- python314Packages.marimo.dist
