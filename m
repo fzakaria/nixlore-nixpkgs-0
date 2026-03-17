@@ -1,49 +1,55 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntpd-rs: skip tests depending on timestamped certs
-Date: Tue, 17 Mar 2026 01:33:07 +0000
-Message-ID: <500583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntpd-rs: skip tests depending on timestamped certs
+Date: Tue, 17 Mar 2026 01:33:08 +0000
+Message-ID: <500583.patch.1c55bd150229@nixpkgs.nixlore.dev>
+In-Reply-To: <500583@nixpkgs.nixlore.dev>
+References: <500583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500583/commits/1c55bd150229154bbae38d9718900c1d96e774a5
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/497682
-Supersedes https://github.com/NixOS/nixpkgs/pull/500513
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These cause consistent test failures when the bundled certs happen to
+expire. Upstream's response (so far) is to simply bump the expiration
+date of these certs by another year, so it's probably best to just avoid
+these until a more permanent solution is found
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500583
-base-commit: be7cfa781bd4481e91da79499f8f85bbe70f6e73
+ pkgs/by-name/nt/ntpd-rs/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
+index 080cacb0f99f..ceacf343dc40 100644
+--- a/pkgs/by-name/nt/ntpd-rs/package.nix
++++ b/pkgs/by-name/nt/ntpd-rs/package.nix
+@@ -29,6 +29,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+   ];
+ 
++  # These fail based on timestamp issues with bundled certificates
++  # See https://github.com/NixOS/nixpkgs/issues/497682 & https://github.com/pendulum-project/ntpd-rs/pull/2133
++  checkFlags = [
++    "--skip=daemon::keyexchange::tests::key_exchange_connection_limiter"
++    "--skip=daemon::keyexchange::tests::key_exchange_roundtrip_with_port_server"
++    "--skip=daemon::ntp_source::tests::test_deny_stops_poll"
++    "--skip=daemon::ntp_source::tests::test_timeroundtrip"
++    "--skip=daemon::server::tests::test_server_serves"
++    "--skip=nts::tests::test_key_exchange_roundtrip_no_cookies"
++    "--skip=nts::tests::test_keyexchange_fixed_key_no_permission"
++    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key"
++    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key_keep_alive"
++    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key_no_permit"
++    "--skip=nts::tests::test_keyexchange_roundtrip_no_proto_overlap"
++    "--skip=nts::tests::test_keyexchange_roundtrip_no_upgrade_possible"
++    "--skip=nts::tests::test_keyexchange_roundtrip_supports"
++    "--skip=nts::tests::test_keyexchange_roundtrip_upgrading"
++    "--skip=nts::tests::test_keyexchange_roundtrip_v4"
++    "--skip=nts::tests::test_keyexchange_roundtrip_v5"
++    "--skip=nts::tests::test_keyexchange_supports_no_permission"
++  ];
++
+   postPatch = ''
+     substituteInPlace utils/generate-man.sh \
+       --replace-fail 'utils/pandoc.sh' 'pandoc'
