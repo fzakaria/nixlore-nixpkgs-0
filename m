@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] radicle-node: 1.6.1 -> 1.7.0; radicle-node-unstable: 1.7.0-rc.1 -> 1.7.0
-Date: Wed, 18 Mar 2026 18:59:14 +0000
-Message-ID: <501103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/radicle: enable ssh backdoor in interactive mode
+Date: Wed, 18 Mar 2026 18:59:15 +0000
+Message-ID: <501103.patch.32dc851f7be3@nixpkgs.nixlore.dev>
+In-Reply-To: <501103@nixpkgs.nixlore.dev>
+References: <501103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501103/commits/32dc851f7be31c77171cbf1485146cedfbf8cff6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #501062.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9c21a895a542d1c879b55e00b5f897dff5635344)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501103
-base-commit: 2bcfa9c8a034e85f5cf05194e6bc7205ce333ec8
+ nixos/tests/radicle.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+index 21fc208d8255..d3c1136a70bf 100644
+--- a/nixos/tests/radicle.nix
++++ b/nixos/tests/radicle.nix
+@@ -120,6 +120,9 @@ in
+     };
+   };
+ 
++  interactive.sshBackdoor.enable = true;
++  interactive.defaults.virtualisation.graphics = false;
++
+   testScript =
+     { nodes, ... }@args:
+     ''
