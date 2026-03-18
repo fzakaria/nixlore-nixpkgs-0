@@ -1,34 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zxtune: add pbsds to maintainers
-Date: Wed, 18 Mar 2026 00:11:51 +0000
-Message-ID: <500867.patch.caf761612122@nixpkgs.nixlore.dev>
-In-Reply-To: <500867@nixpkgs.nixlore.dev>
-References: <500867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-weather: 0-unstable-2026-03-05 -> 0-unstable-2026-03-11
+Date: Wed, 18 Mar 2026 00:12:43 +0000
+Message-ID: <500847.merged.1773792763@nixpkgs.nixlore.dev>
+In-Reply-To: <500847@nixpkgs.nixlore.dev>
+References: <500847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500867/commits/caf761612122de68f314a96ffbc0deeb15ee6116
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500847
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zx/zxtune/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/zx/zxtune/package.nix b/pkgs/by-name/zx/zxtune/package.nix
-index efdbe73d2aea..fe9d2bfcb86a 100644
---- a/pkgs/by-name/zx/zxtune/package.nix
-+++ b/pkgs/by-name/zx/zxtune/package.nix
-@@ -193,7 +193,10 @@ stdenv.mkDerivation rec {
-     # zxtune supports mac and windows, but more work will be needed to
-     # integrate with the custom make system (see platformName above)
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ EBADBEEF ];
-+    maintainers = with lib.maintainers; [
-+      pbsds
-+      EBADBEEF
-+    ];
-     mainProgram = if withQt then "zxtune-qt" else "zxtune123";
-   };
- }
+Merged into master as 387c9d3d618f8c650c2a0e2c40e689e5fc6daeca.
