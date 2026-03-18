@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.fcitx5-unikey: 5.1.9 -> 5.1.10
-Date: Wed, 18 Mar 2026 12:41:51 +0000
-Message-ID: <501010.patch.12646071f0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <501010@nixpkgs.nixlore.dev>
-References: <501010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Wed, 18 Mar 2026 12:43:18 +0000
+Message-ID: <500971.rc2953191323@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.patch.7a9bf2776062@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.patch.7a9bf2776062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501010/commits/12646071f0ca41ed8c6ea3fb12ae43bf423187bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2953191323
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -51,13 +61,22 @@ class Pattern(TypedDict):
+>  
+>  def symlink_parents(p: Path) -> List[Path]:
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-index 00f1fe10342b..9d72e72cbf16 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-unikey";
--  version = "5.1.9";
-+  version = "5.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-unikey";
-     rev = version;
--    hash = "sha256-tTJPoFmhILPvKNwut0vLohkvm+nJzX8VrMVTopfmF1Q=";
-+    hash = "sha256-g4RK1OCRQJoLv5fLR/O2GghgBIWOKzhRbkuijIgpr7U=";
-   };
- 
-   nativeBuildInputs = [
+Maybe add a comment clarifying what this function does, along the lines of:
+
+```python
+"""Traverses a chain of symlinks to collect every intermediate path up to the final destination."""
+```
+
+Alternatively, we could call the function `resolve_symlink_targets` or `get_symlink_chain` (and the local variable `target` instead of ~`parent`~). As I see it, it has more to do with symlink targets than with actual path parents (as in `p.parent` or `p/..`).
