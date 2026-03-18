@@ -1,27 +1,27 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tdarr: init module
-Date: Wed, 18 Mar 2026 20:49:27 +0000
-Message-ID: <495417.rc2956169507@nixpkgs.nixlore.dev>
-In-Reply-To: <495417.rc2881140793@nixpkgs.nixlore.dev>
-References: <495417@nixpkgs.nixlore.dev> <495417.rc2881140793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rsshub: init module
+Date: Wed, 18 Mar 2026 20:53:54 +0000
+Message-ID: <495256.rc2956199207@nixpkgs.nixlore.dev>
+In-Reply-To: <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
+References: <495256@nixpkgs.nixlore.dev> <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495417#discussion_r2956169507
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r2956199207
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tdarr/node.nix b/nixos/modules/services/misc/tdarr/node.nix
-> @@ -0,0 +1,237 @@
+> diff --git a/nixos/modules/services/web-apps/rsshub.nix b/nixos/modules/services/web-apps/rsshub.nix
+> @@ -0,0 +1,121 @@
 > [...]
-> +          Type = "simple";
-> +          User = cfg.user;
-> +          Group = cfg.group;
-> +          ExecStartPre = pkgs.writeShellScript "tdarr-node-${nodeId}-pre" ''
-> +            ${pkgs.coreutils}/bin/install -m 644 \
-> +              ${nodeConfigFile} \
-> +              ${toString nodeCfg.dataDir}/configs/Tdarr_Node_Config.json
-> +          '';
+> +      '';
+> +      description = ''
+> +        Environment variables for RSSHub.
+> +        See <https://docs.rsshub.app/deploy/config> for available options.
+> +      '';
+> +    };
+> +
+> +    secretsFiles = lib.mkOption {
 
-is there a reason why this was marked as resolved, but not addressed?
+as far as i can tell i can see the naming convention for this to be `secrets` or `secretFiles`
