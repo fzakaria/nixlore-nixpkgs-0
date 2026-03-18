@@ -1,46 +1,95 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinx-markdown-builder: remove superfluous dependencies
-Date: Wed, 18 Mar 2026 02:30:27 +0000
-Message-ID: <500903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx-markdown-builder: remove superfluous dependencies
+Date: Wed, 18 Mar 2026 02:30:28 +0000
+Message-ID: <500903.patch.016be4bbe4d5@nixpkgs.nixlore.dev>
+In-Reply-To: <500903@nixpkgs.nixlore.dev>
+References: <500903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500903/commits/016be4bbe4d56d4f404995abf36e90839fe92e29
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500903
-base-commit: 05a926254b9b18c0393a5b21e9715ffbca84dca1
+ .../sphinx-markdown-builder/default.nix       | 36 +------------------
+ 1 file changed, 1 insertion(+), 35 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sphinx-markdown-builder/default.nix b/pkgs/development/python-modules/sphinx-markdown-builder/default.nix
+index 2b5477295a76..10b206c89783 100644
+--- a/pkgs/development/python-modules/sphinx-markdown-builder/default.nix
++++ b/pkgs/development/python-modules/sphinx-markdown-builder/default.nix
+@@ -6,7 +6,6 @@
+ 
+   # build system
+   setuptools,
+-  wheel,
+ 
+   # deps
+   docutils,
+@@ -15,19 +14,7 @@
+ 
+   # tests
+   pytestCheckHook,
+-
+-  # optional deps
+-  black,
+-  bumpver,
+-  coveralls,
+-  flake8,
+-  isort,
+-  pip-tools,
+-  pylint,
+-  pytest,
+-  pytest-cov,
+   sphinxcontrib-httpdomain,
+-  sphinxcontrib-plantuml,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -44,7 +31,6 @@ buildPythonPackage rec {
+ 
+   build-system = [
+     setuptools
+-    wheel
+   ];
+ 
+   dependencies = [
+@@ -53,35 +39,15 @@ buildPythonPackage rec {
+     tabulate
+   ];
+ 
+-  optional-dependencies = {
+-    dev = [
+-      black
+-      bumpver
+-      coveralls
+-      flake8
+-      isort
+-      pip-tools
+-      pylint
+-      pytest
+-      pytest-cov
+-      sphinx
+-      sphinxcontrib-httpdomain
+-      sphinxcontrib-plantuml
+-    ];
+-  };
+-
+   pythonImportsCheck = [
+     "sphinx_markdown_builder"
+   ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    sphinxcontrib-httpdomain
+   ];
+ 
+-  # NOTE: not sure why, but a `Missing dependencies: wheel` error happens when
+-  # `black` is included here, with python3.13
+-  checkInputs = lib.remove black optional-dependencies.dev;
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
