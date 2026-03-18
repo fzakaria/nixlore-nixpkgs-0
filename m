@@ -1,15 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.telethon, mautrix-telethon: fix build
-Date: Wed, 18 Mar 2026 21:59:20 +0000
-Message-ID: <499456.merged.1773871160@nixpkgs.nixlore.dev>
-In-Reply-To: <499456@nixpkgs.nixlore.dev>
-References: <499456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] routersploit, python3Packages.threat9-test-bed: fixes
+Date: Wed, 18 Mar 2026 22:29:31 +0000
+Message-ID: <499454.r3971208603@nixpkgs.nixlore.dev>
+In-Reply-To: <499454@nixpkgs.nixlore.dev>
+References: <499454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499456
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#pullrequestreview-3971208603
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a64ad35de917929712138e31f5dff8de7af52803.
+Approved.
+
+- Diff LGTM now
+- Verified that all of `python3{12,13,14}Packages.threat9-test-bed` and `routersploit` build on `x86_64-linux`
+- Verified that the `rsf` binary doesn't crash immediately anymore on `x86_64-linux`
+
+Thank you! :)
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
