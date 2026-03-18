@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.94.2 -> 1.96.2
-Date: Wed, 18 Mar 2026 19:53:14 +0000
-Message-ID: <501105.merged.1773863594@nixpkgs.nixlore.dev>
-In-Reply-To: <501105@nixpkgs.nixlore.dev>
-References: <501105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] radicle-node: 1.6.1 -> 1.7.0; radicle-node-unstable: 1.7.0-rc.1 -> 1.7.0
+Date: Wed, 18 Mar 2026 19:53:36 +0000
+Message-ID: <501103.r3970445152@nixpkgs.nixlore.dev>
+In-Reply-To: <501103@nixpkgs.nixlore.dev>
+References: <501103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501105
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501103#pullrequestreview-3970445152
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3ed40b81aa1b226981dd6929cc64422cd9ef6e5.
+Approved.
+
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
