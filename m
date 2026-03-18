@@ -1,15 +1,19 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-dashboard: 2.32.5 -> 2.34.2
-Date: Wed, 18 Mar 2026 10:23:58 +0000
-Message-ID: <500657.c4081354210@nixpkgs.nixlore.dev>
-In-Reply-To: <500657@nixpkgs.nixlore.dev>
-References: <500657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] penelope: 0.18.0 -> 0.19.1
+Date: Wed, 18 Mar 2026 10:24:10 +0000
+Message-ID: <500977.r3966668267@nixpkgs.nixlore.dev>
+In-Reply-To: <500977@nixpkgs.nixlore.dev>
+References: <500977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500657#issuecomment-4081354210
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500977#pullrequestreview-3966668267
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
