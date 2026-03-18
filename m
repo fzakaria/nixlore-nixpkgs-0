@@ -1,27 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {coq,rocq}Packages.mk{Coq,Rocq}Derivation: move env variables into env for structuredAttrs
-Date: Wed, 18 Mar 2026 19:54:20 +0000
-Message-ID: <492142.rc2955875845@nixpkgs.nixlore.dev>
-In-Reply-To: <492142.patch.8ad58c00a89c@nixpkgs.nixlore.dev>
-References: <492142@nixpkgs.nixlore.dev> <492142.patch.8ad58c00a89c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] org-freedesktop-filemanager1-common: init at 0-unstable-2025-10-12
+Date: Wed, 18 Mar 2026 21:23:17 +0000
+Message-ID: <492161.merged.1773868997@nixpkgs.nixlore.dev>
+In-Reply-To: <492161@nixpkgs.nixlore.dev>
+References: <492161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492142#discussion_r2955875845
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-> @@ -207,6 +208,15 @@ stdenv.mkDerivation (
-> [...]
-> +      env =
-> +        optionalAttrs setCOQBIN {
-> +          COQBIN = "${coq}/bin/";
-> +        }
-> +        // optionalAttrs (args ? useMelquiondRemake) {
-> +          inherit COQUSERCONTRIB;
-> +        }
-> +        // (args.env or { });
-
-Should the `args.env` be at the end (making the variables above overridable), or at the top?
+Merged into master as 7e3e7429e3bacf2297bf83b0ca980764e155d0a5.
