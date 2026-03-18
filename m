@@ -1,37 +1,63 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton10-32 -> GE-Proton10-33
-Date: Wed, 18 Mar 2026 18:11:50 +0000
-Message-ID: <501087.patch.e1201c6483a1@nixpkgs.nixlore.dev>
-In-Reply-To: <501087@nixpkgs.nixlore.dev>
-References: <501087@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_keymap-drawer:_0.22.1_=E2=86=92_0.23.0?=
+Date: Wed, 18 Mar 2026 18:15:22 +0000
+Message-ID: <501083.c4084644947@nixpkgs.nixlore.dev>
+In-Reply-To: <501083@nixpkgs.nixlore.dev>
+References: <501083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501087/commits/e1201c6483a1a89fc677d3d7b086cfeb41db3923
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501083#issuecomment-4084644947
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 715e47a520cbe77d800ee4783b750a25949f2424)
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index e5f0ce0ffb01..cf6d69f37aa1 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-32";
-+  version = "GE-Proton10-33";
- 
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-NxZ4OJUYQdRNQTb62jRET6Ef14LEhynOASIMPvwWeNA=";
-+    hash = "sha256-vuPqz9vD/B1H6IFA7Wi/YEPbklNTbVbEZ2Erm62kBnk=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501083`
+Commit: [`6ce04193e59b8af9a2808c713aea29fa95fa2705`](https://github.com/NixOS/nixpkgs/commit/6ce04193e59b8af9a2808c713aea29fa95fa2705) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ce04193e59b8af9a2808c713aea29fa95fa2705..pull/501083/head))
+Merge: [`8efcbb35ff44b560c97d6074606fc590bbe5e442`](https://github.com/NixOS/nixpkgs/commit/8efcbb35ff44b560c97d6074606fc590bbe5e442)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/23259722042
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- keymap-drawer (python313Packages.keymap-drawer)
+- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
+- python314Packages.keymap-drawer
+- python314Packages.keymap-drawer.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- keymap-drawer (python313Packages.keymap-drawer)
+- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
+- python314Packages.keymap-drawer
+- python314Packages.keymap-drawer.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- keymap-drawer (python313Packages.keymap-drawer)
+- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
+- python314Packages.keymap-drawer
+- python314Packages.keymap-drawer.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- keymap-drawer (python313Packages.keymap-drawer)
+- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
+- python314Packages.keymap-drawer
+- python314Packages.keymap-drawer.dist
