@@ -1,27 +1,37 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/goupile: init; goupile: init at 3.12.1
-Date: Wed, 18 Mar 2026 11:40:05 +0000
-Message-ID: <470416.rc2952806240@nixpkgs.nixlore.dev>
-In-Reply-To: <470416.patch.7203310af608@nixpkgs.nixlore.dev>
-References: <470416@nixpkgs.nixlore.dev> <470416.patch.7203310af608@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 11:40:56 +0000
+Message-ID: <470416.c4081836015@nixpkgs.nixlore.dev>
+In-Reply-To: <470416@nixpkgs.nixlore.dev>
+References: <470416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470416#discussion_r2952806240
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470416#issuecomment-4081836015
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/goupile/default.nix b/nixos/tests/web-apps/goupile/default.nix
-> @@ -0,0 +1,151 @@
-> [...]
-> +      };
-> +
-> +      # goupile tries to resolve it at runtime, resolve it instead of patching it out
-> +      # as the dns resolution step serves a purpose, to force glibc to load NSS libraries
-> +      # see server/goupile.cc and search for getaddrinfo or www.example.com
-> +      networking.extraHosts = ''
-> +        127.0.0.1 www.example.com
-> +      '';
+## `nixpkgs-review` result
 
-If this is useful / necessary for the normal use of the service then we'd probably want to include it in the nixos modules?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 470416 --package goupile.passthru.tests`
+Commit: [`c5020dc4ebce715d56b385d50800e11e572d7774`](https://github.com/NixOS/nixpkgs/commit/c5020dc4ebce715d56b385d50800e11e572d7774) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5020dc4ebce715d56b385d50800e11e572d7774..pull/470416/head))
+Merge: [`468a7084628bfbd87169cdf3b2ebd8821faf8bf2`](https://github.com/NixOS/nixpkgs/commit/468a7084628bfbd87169cdf3b2ebd8821faf8bf2)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23242562385
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goupile.passthru.tests.goupile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goupile.passthru.tests.goupile
