@@ -1,88 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.genai-prices: init at 0.0.55
-Date: Wed, 18 Mar 2026 20:33:13 +0000
-Message-ID: <501138.patch.17b0635ee936@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.griffelib: init at 2.0.0
+Date: Wed, 18 Mar 2026 20:33:14 +0000
+Message-ID: <501138.patch.4d86e3321e64@nixpkgs.nixlore.dev>
 In-Reply-To: <501138@nixpkgs.nixlore.dev>
 References: <501138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/17b0635ee936d03b41d5fe5759845e1c8d402f06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/4d86e3321e64c94c557408bf54c5bb2cda6de6b7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/genai-prices/default.nix   | 49 +++++++++++++++++++
+ .../python-modules/griffelib/default.nix      | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/genai-prices/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/griffelib/default.nix
 
-diff --git a/pkgs/development/python-modules/genai-prices/default.nix b/pkgs/development/python-modules/genai-prices/default.nix
+diff --git a/pkgs/development/python-modules/griffelib/default.nix b/pkgs/development/python-modules/griffelib/default.nix
 new file mode 100644
-index 000000000000..777e35e4edf9
+index 000000000000..5e01d59bc861
 --- /dev/null
-+++ b/pkgs/development/python-modules/genai-prices/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/griffelib/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  uv-build,
++  hatchling,
++  pdm-backend,
++  uv-dynamic-versioning,
 +
-+  # dependencies
-+  httpx,
-+  pydantic,
++  # optional-dependencies
++  pip,
++  platformdirs,
++  wheel,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "genai-prices";
-+  version = "0.0.55";
++  pname = "griffelib";
++  version = "2.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pydantic";
-+    repo = "genai-prices";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FxHBVroKC9tgYJ+a429cnv7UVWMBoeTX+BEah7eD9Us=";
++    owner = "mkdocstrings";
++    repo = "griffe";
++    tag = finalAttrs.version;
++    hash = "sha256-SiUkgkaHtq2aWraL5BJvItOExTGUQ+e6pQVXEwTM0mk=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/packages/python";
++  sourceRoot = "${finalAttrs.src.name}/packages/griffelib";
 +
 +  build-system = [
-+    uv-build
++    hatchling
++    pdm-backend
++    uv-dynamic-versioning
 +  ];
 +
-+  dependencies = [
-+    httpx
-+    pydantic
++  optional-dependencies.pypi = [
++    pip
++    platformdirs
++    wheel
 +  ];
 +
 +  pythonImportsCheck = [
-+    "genai_prices"
++    "griffe"
 +  ];
 +
-+  doCheck = false; # no tests
-+
 +  meta = {
-+    description = "Calculate prices for calling LLM inference APIs";
-+    homepage = "https://github.com/pydantic/genai-prices";
-+    license = lib.licenses.mit;
++    description = "Signatures for entire Python programs. Extract the structure, the frame, the skeleton of your project, to generate API documentation or find breaking changes in your API";
++    homepage = "https://github.com/mkdocstrings/griffe";
++    license = lib.licenses.isc;
 +    maintainers = with lib.maintainers; [ hexa ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 426268b1a572..50226bd2c521 100644
+index 50226bd2c521..532813458f9d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6088,6 +6088,8 @@ self: super: with self; {
-     }
-   );
+@@ -6708,6 +6708,8 @@ self: super: with self; {
  
-+  genai-prices = callPackage ../development/python-modules/genai-prices { };
+   griffe = callPackage ../development/python-modules/griffe { };
+ 
++  griffelib = callPackage ../development/python-modules/griffelib { };
 +
-   genanki = callPackage ../development/python-modules/genanki { };
+   grip = callPackage ../development/python-modules/grip { };
  
-   general-sam = callPackage ../development/python-modules/general-sam { };
+   groestlcoin-hash = callPackage ../development/python-modules/groestlcoin-hash { };
