@@ -1,48 +1,46 @@
-From: "TanelDettenborn" <TanelDettenborn@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sd-image: add preBuildCommands option
-Date: Wed, 18 Mar 2026 22:13:12 +0000
-Message-ID: <501160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/sd-image: add type and improve postBuildCommands description
+Date: Wed, 18 Mar 2026 22:13:13 +0000
+Message-ID: <501160.patch.2e7d15303cd9@nixpkgs.nixlore.dev>
+In-Reply-To: <501160@nixpkgs.nixlore.dev>
+References: <501160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501160/commits/2e7d15303cd9f208ac698a0ea25c7be056e38c89
 X-GitHub-Login: TanelDettenborn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add option to execute commands before image build (e.g., for rootfs adjustment).
+The option was missing a type declaration. Use types.lines so multiple
+modules can contribute commands that get merged with newlines.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+While at it, document the $img shell variable so users do not have to
+read the module source to discover it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501160
-base-commit: d16f40b3e386552221dbff36b4ca965ab791b00f
+ nixos/modules/installer/sd-card/sd-image.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+index b3251f9c6e1d..223961228ba5 100644
+--- a/nixos/modules/installer/sd-card/sd-image.nix
++++ b/nixos/modules/installer/sd-card/sd-image.nix
+@@ -180,11 +180,16 @@ in
+     };
+ 
+     postBuildCommands = mkOption {
++      type = types.lines;
+       example = literalExpression "'' dd if=\${pkgs.myBootLoader}/SPL of=$img bs=1024 seek=1 conv=notrunc ''";
+       default = "";
+       description = ''
+-        Shell commands to run after the image is built.
+-        Can be used for boards requiring to dd u-boot SPL before actual partitions.
++        Shell commands to run after the SD image has been assembled.
++
++        The path to the image is available in the {var}`img` shell
++        variable. This hook is typically used for boards that require
++        writing a bootloader (such as u-boot SPL) to a fixed offset
++        before the first partition.
+       '';
+     };
+ 
