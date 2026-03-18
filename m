@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] style50: 2.10.4 -> 2.11.0
-Date: Wed, 18 Mar 2026 22:56:32 +0000
-Message-ID: <501166.patch.e16f09b48657@nixpkgs.nixlore.dev>
-In-Reply-To: <501166@nixpkgs.nixlore.dev>
-References: <501166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.104.6 -> 1.104.10
+Date: Wed, 18 Mar 2026 22:57:23 +0000
+Message-ID: <501149.c4086110063@nixpkgs.nixlore.dev>
+In-Reply-To: <501149@nixpkgs.nixlore.dev>
+References: <501149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501166/commits/e16f09b48657a83536aa83d723230beb0f696475
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501149#issuecomment-4086110063
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/style50/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/style50/package.nix b/pkgs/by-name/st/style50/package.nix
-index 6f9bc3d3191b..f9397b5b806b 100644
---- a/pkgs/by-name/st/style50/package.nix
-+++ b/pkgs/by-name/st/style50/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "style50";
--  version = "2.10.4";
-+  version = "2.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cs50";
-     repo = "style50";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-59V3QZMYH5edBXv1GNdoaQxerDfKmLKUZ7VL3cvDvuE=";
-+    hash = "sha256-THmxq69peJwT3XQKEpT+ooBYaDDkn1HHGVH5rvM/FF8=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501149`
+Commit: [`8b06611525b19c96ae8f86c2a283e46c3567d629`](https://github.com/NixOS/nixpkgs/commit/8b06611525b19c96ae8f86c2a283e46c3567d629) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b06611525b19c96ae8f86c2a283e46c3567d629..pull/501149/head))
+Merge: [`1ec274d288bb1b28c8ff44e5d75abe755c990cd3`](https://github.com/NixOS/nixpkgs/commit/1ec274d288bb1b28c8ff44e5d75abe755c990cd3)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/23270990754
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- raycast
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- raycast
