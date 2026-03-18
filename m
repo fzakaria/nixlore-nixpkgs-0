@@ -1,32 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composer-require-checker: 4.21.0 -> 4.22.0
-Date: Wed, 18 Mar 2026 15:12:20 +0000
-Message-ID: <501002.c4083324348@nixpkgs.nixlore.dev>
-In-Reply-To: <501002@nixpkgs.nixlore.dev>
-References: <501002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubiswitch: init at 0.18
+Date: Wed, 18 Mar 2026 15:13:38 +0000
+Message-ID: <500994.rc2954186598@nixpkgs.nixlore.dev>
+In-Reply-To: <500994.patch.979150fce920@nixpkgs.nixlore.dev>
+References: <500994@nixpkgs.nixlore.dev> <500994.patch.979150fce920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501002#issuecomment-4083324348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500994#discussion_r2954186598
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@patka-123 wants to merge this PR.
+> diff --git a/pkgs/by-name/yu/yubiswitch/package.nix b/pkgs/by-name/yu/yubiswitch/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +    mkdir -p "$out/Applications"
+> +    cp -R *.app "$out/Applications"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: patka-123 is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+I can't test changes on darwin but this package is probably required to have `meta.mainProgram` set (see https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes).
