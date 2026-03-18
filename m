@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] volanta: 1.15.3 -> 1.16.3
-Date: Wed, 18 Mar 2026 20:20:20 +0000
-Message-ID: <501134.patch.6661ac75e3f0@nixpkgs.nixlore.dev>
-In-Reply-To: <501134@nixpkgs.nixlore.dev>
-References: <501134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fx: skip flaky test on x86_64-darwin
+Date: Wed, 18 Mar 2026 20:20:34 +0000
+Message-ID: <501126.c4085344924@nixpkgs.nixlore.dev>
+In-Reply-To: <501126@nixpkgs.nixlore.dev>
+References: <501126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501134/commits/6661ac75e3f09c1b6156f57b9ed6777f2db6c83a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501126#issuecomment-4085344924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/volanta/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
-index 50e195594a5e..49710588a6b8 100644
---- a/pkgs/by-name/vo/volanta/package.nix
-+++ b/pkgs/by-name/vo/volanta/package.nix
-@@ -9,11 +9,11 @@
- }:
- let
-   pname = "volanta";
--  version = "1.15.3";
--  build = "64ba2e0c";
-+  version = "1.16.3";
-+  build = "581a1e68";
-   src = fetchurl {
-     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
--    hash = "sha256-rTonFExYHXLuRWf98IsNE7KqGrRMRC+Hke6CGKJWLAA=";
-+    hash = "sha256-5187tE37dRyqjBa8P0Jwio2lBd8qd+tEZgl/98nGQy8=";
-   };
-   appImageContents = appimageTools.extract { inherit pname version src; };
- in
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
