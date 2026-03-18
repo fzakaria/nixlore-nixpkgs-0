@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-readers-database: 0.5.1 -> 0.6.0
-Date: Wed, 18 Mar 2026 00:41:15 +0000
-Message-ID: <500875.patch.5967bd99d7b5@nixpkgs.nixlore.dev>
-In-Reply-To: <500875@nixpkgs.nixlore.dev>
-References: <500875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pkginfo2: disable failing test
+Date: Wed, 18 Mar 2026 00:41:23 +0000
+Message-ID: <500871.c4078892046@nixpkgs.nixlore.dev>
+In-Reply-To: <500871@nixpkgs.nixlore.dev>
+References: <500871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500875/commits/5967bd99d7b5751c47e35108cd504e7431df7849
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500871#issuecomment-4078892046
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-readers-database/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-database/default.nix b/pkgs/development/python-modules/llama-index-readers-database/default.nix
-index 64019f9155fd..c88e18d5419f 100644
---- a/pkgs/development/python-modules/llama-index-readers-database/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-database/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-readers-database";
--  version = "0.5.1";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_readers_database";
-     inherit version;
--    hash = "sha256-9hMQJ0DdMIADJ5Mtjx7PIq6pOHjUmCceecuPev10d/8=";
-+    hash = "sha256-LDxPRKd+i4zwGArLW8b8URtBc9Y+id/uKEybnsW4c5U=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500871`
+Commit: `2c9a88bc6b37e385662734c482b6ae6f1e60b341`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.scancode-toolkit
+- python313Packages.scancode-toolkit.dist
+- python314Packages.scancode-toolkit
+- python314Packages.scancode-toolkit.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pkginfo2
+- python313Packages.pkginfo2.dist
+- python314Packages.pkginfo2
+- python314Packages.pkginfo2.dist
