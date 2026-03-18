@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
-Date: Tue, 17 Mar 2026 21:11:22 +0000
-Message-ID: <493229.rc2949593049@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 07:00:03 +0000
+Message-ID: <493229.rc2951334066@nixpkgs.nixlore.dev>
 In-Reply-To: <493229.rc2942760983@nixpkgs.nixlore.dev>
 References: <493229@nixpkgs.nixlore.dev> <493229.rc2942760983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2949593049
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2951334066
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,18 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        elif Path("system.nix").exists():
 > +            return cls(Path("system.nix"), attr)
 
-> I don't think this comparison makes sense: nix build is an experimental flake-only command, it only loads a flake.nix (technically nix has a --file, but it's seriously broken for non-flakes) and it ignores default.nix.
+> If it makes sense for non Flakes it makes sense for Flakes, again the feature set should be ortogonal.
 
-We can argue here if it makes sense or not but I don't think it is very productive. The fact that `nix build` is "experimental" doesn't really matter IMO, considering Flakes is probably more used then classic Nix nowadays.
+The point I'm making is that a flake.nix is more likely to hold non-NixOS stuff, while system.nix is guaranteed to be a NixOS system (default.nix is equally bad in this regard and I would have deprecated it). So, by reading a flake.nix by default you increase the chance of loading an unrelated file. Unless... we evaluate it and check if it contains some NixOS configurations. Having `nixos-rebuild` pick a flake.nix over system.nix and the immediately fail because it doesn't contain a NixOS configuration would be pretty stupid.
 
-> Does this even make sense for flakes? A flake.nix can contain a NixOS configuration but it's more general, while system.nix specifically holds a NixOS system.
+> Also, let's go back to nix build: it does build the packages.<system>.default if a flake.nix
 
-If it makes sense for non Flakes it makes sense for Flakes, again the feature set should be ortogonal.
-
-Also, let's go back to `nix build`: it does build the `packages.<system>.default` if a `flake.nix` exist in the current directory and no parameters are passed. So yes, IMO it makes lots of sense to also do the same for `nixos-rebuild`, if the argument here to do it for `system.nix` is "this is similar to what `nix-build` do".
-
-> Still, doing so kind of defeats the purpose of the original PR, which is making nixos-rebuild behave like nix-build.
-
-I can only optinate about the changes in `nixos-rebuild`, but again, this whole "implicitly load a file from the current directory" seems a way to at least break a few existing systems.
-
-I can definitely imagine someone having an update script that expects to load their configuration from `/etc/nixos` suddenly failing because they mistakenly run this from a directory that includes a `system.nix` or `default.nix` file.
+It would have helped us if `nix build` had handled both flakes and non-flakes. I wonder what the `nix` command would do once it's fully stabilised. Probably it will load both but give flake.nix priority over default.nix.
