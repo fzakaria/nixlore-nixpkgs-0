@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomore403: 1.2.0 -> 1.3.0
-Date: Wed, 18 Mar 2026 09:38:26 +0000
-Message-ID: <500799.c4081093662@nixpkgs.nixlore.dev>
-In-Reply-To: <500799@nixpkgs.nixlore.dev>
-References: <500799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.21.14 -> 0.22.1
+Date: Wed, 18 Mar 2026 09:38:30 +0000
+Message-ID: <500650.c4081094051@nixpkgs.nixlore.dev>
+In-Reply-To: <500650@nixpkgs.nixlore.dev>
+References: <500650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500799#issuecomment-4081093662
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500650#issuecomment-4081094051
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 500799`
-Commit: `b14db8a12991c82a33944a7e47b06025f4cc0083`
+Command: `nixpkgs-review pr 500650`
+Commit: `ce39a7a6e109b9c9d79583bc134b9827ea315db5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- nomore403
+- postgresql15Packages.pg_search
+- postgresql16Packages.pg_search
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresql18Packages.pg_search
