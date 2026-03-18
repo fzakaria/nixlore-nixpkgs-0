@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
-Date: Sat, 14 Mar 2026 08:27:03 +0000
-Message-ID: <477199.reopened.1773476823@nixpkgs.nixlore.dev>
-In-Reply-To: <477199@nixpkgs.nixlore.dev>
-References: <477199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.8.4 -> 3.8.6
+Date: Wed, 18 Mar 2026 15:54:02 +0000
+Message-ID: <477164.r3968945611@nixpkgs.nixlore.dev>
+In-Reply-To: <477164@nixpkgs.nixlore.dev>
+References: <477164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477164#pullrequestreview-3968945611
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+This update fixes https://github.com/NixOS/nixpkgs/issues/500366.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
