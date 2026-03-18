@@ -1,25 +1,15 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxfmt: update description and homepage
-Date: Wed, 18 Mar 2026 21:20:49 +0000
-Message-ID: <500735.rc2956321787@nixpkgs.nixlore.dev>
-In-Reply-To: <500735.rc2956252611@nixpkgs.nixlore.dev>
-References: <500735@nixpkgs.nixlore.dev> <500735.rc2956252611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm: 0.28 -> 0.29
+Date: Wed, 18 Mar 2026 21:23:34 +0000
+Message-ID: <500895.merged.1773869014@nixpkgs.nixlore.dev>
+In-Reply-To: <500895@nixpkgs.nixlore.dev>
+References: <500895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500735#discussion_r2956321787
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500895
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ox/oxfmt/package.nix b/pkgs/by-name/ox/oxfmt/package.nix
-> @@ -94,8 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    meta = {
-> -    description = "JavaScript formatter with Prettier integration";
-> -    homepage = "https://github.com/oxc-project/oxc";
-> +    description = "A high-performance formatter for the JavaScript ecosystem.";
-> +    homepage = "https://oxc.rs/docs/guide/usage/formatter";
-
-TIL!
+Merged into master as c77388131850439c7b3da868baa1d21d91220afe.
