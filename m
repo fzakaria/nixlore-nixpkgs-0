@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] censor: 0.4.0 -> 0.6.0
-Date: Wed, 18 Mar 2026 03:44:56 +0000
-Message-ID: <500916.patch.f05d5ce625ee@nixpkgs.nixlore.dev>
-In-Reply-To: <500916@nixpkgs.nixlore.dev>
-References: <500916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ntpd-rs: skip tests depending on timestamped certs
+Date: Wed, 18 Mar 2026 03:48:24 +0000
+Message-ID: <500917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500916/commits/f05d5ce625ee165f9a1b12c18402d92a3b0f5879
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/censor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #500583.
 
-diff --git a/pkgs/by-name/ce/censor/package.nix b/pkgs/by-name/ce/censor/package.nix
-index c94bc9c46ef1..d26bea105cec 100644
---- a/pkgs/by-name/ce/censor/package.nix
-+++ b/pkgs/by-name/ce/censor/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "censor";
--  version = "0.4.0";
-+  version = "0.6.0";
-   pyproject = false;
- 
-   src = fetchFromCodeberg {
-     owner = "censor";
-     repo = "Censor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-piRIa/weDhSve+NCtwq9vhzGyC7jmtyJ/x//llPGQn8=";
-+    hash = "sha256-r5GhPr7dFLVy8nyKWg0poZSjWVrLrpnUHhe4MdEThvM=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500917
+base-commit: b698a48cb52def46f61bc9b51e8c4ba4306b0a01
