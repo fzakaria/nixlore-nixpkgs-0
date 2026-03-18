@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: 2026.03.13 -> 2026.03.17; python3Packages.yt-dlp-ejs: 0.7.0 -> 0.8.0
-Date: Wed, 18 Mar 2026 12:58:17 +0000
-Message-ID: <500930.r3967634098@nixpkgs.nixlore.dev>
-In-Reply-To: <500930@nixpkgs.nixlore.dev>
-References: <500930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-chewing: 5.1.10 -> 5.1.11
+Date: Wed, 18 Mar 2026 13:00:22 +0000
+Message-ID: <501012.c4082350669@nixpkgs.nixlore.dev>
+In-Reply-To: <501012@nixpkgs.nixlore.dev>
+References: <501012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500930#pullrequestreview-3967634098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501012#issuecomment-4082350669
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
