@@ -1,23 +1,23 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: add gitleaks.toml configuration to package outputs
-Date: Tue, 17 Mar 2026 07:27:43 +0000
-Message-ID: <466763.rc2944880902@nixpkgs.nixlore.dev>
-In-Reply-To: <466763.rc2594907441@nixpkgs.nixlore.dev>
-References: <466763@nixpkgs.nixlore.dev> <466763.rc2594907441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 5.5.2 -> 5.8.0
+Date: Wed, 18 Mar 2026 15:11:23 +0000
+Message-ID: <466872.r3968604279@nixpkgs.nixlore.dev>
+In-Reply-To: <466872@nixpkgs.nixlore.dev>
+References: <466872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466763#discussion_r2944880902
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466872#pullrequestreview-3968604279
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
-> @@ -36,6 +36,9 @@ buildGoModule rec {
->    nativeCheckInputs = [ git ];
->  
->    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    mkdir -p "$out/etc"
-> +    cp config/gitleaks.toml $out/etc/gitleaks.toml
+Approved.
 
-Absolutely solves the problem, I didn't know this existed!
+- code LGTM
+- nixpkgs tests pass
+- fc-nixos extended tests pass
+- inspected matomo changelog, no breaking changes
+- includes some (minor) security fixes => mandates backport to stable
+
+Reviewed-by: osnyx <osnyx@users.noreply.github.com>
