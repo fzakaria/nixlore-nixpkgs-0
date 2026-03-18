@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosmee: 0.29.0 -> 0.30.0
-Date: Wed, 18 Mar 2026 07:22:44 +0000
-Message-ID: <500945.patch.37699dd10291@nixpkgs.nixlore.dev>
-In-Reply-To: <500945@nixpkgs.nixlore.dev>
-References: <500945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn(linux): 12.1.2.24722 -> 12.1.2.24730; wpsoffice-cn(darwin): 12.1.25195 -> 12.1.25205
+Date: Wed, 18 Mar 2026 07:23:07 +0000
+Message-ID: <500915.r3965621183@nixpkgs.nixlore.dev>
+In-Reply-To: <500915@nixpkgs.nixlore.dev>
+References: <500915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500945/commits/37699dd10291737bdc2853c705fc7e0065c7ecbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500915#pullrequestreview-3965621183
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gosmee/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/gosmee/package.nix b/pkgs/by-name/go/gosmee/package.nix
-index 83de29895977..490cf06357f0 100644
---- a/pkgs/by-name/go/gosmee/package.nix
-+++ b/pkgs/by-name/go/gosmee/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gosmee";
--  version = "0.29.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "chmouel";
-     repo = "gosmee";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-93KO0rKyNlc1gxmG/4uWJUC6KccW5pBfxl/a/x1B9f8=";
-+    hash = "sha256-IOxUpZUIIts2MU9YwHmzVDgyO1oV8sWzi3nOWogYJTQ=";
-   };
- 
-   vendorHash = null;
+Tested on x86_64-linux. i cannot modify the pr title, which would be `wpsoffice-cn(linux): 12.1.2.24722 -> 12.1.2.24730; wpsoffice-cn(darwin): 12.1.25195 -> 12.1.25205`
+
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
