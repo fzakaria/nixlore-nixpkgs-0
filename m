@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] quaver: init at 1.7.2.0
-Date: Wed, 18 Mar 2026 20:25:50 +0000
-Message-ID: <497714.rc2956034136@nixpkgs.nixlore.dev>
-In-Reply-To: <497714.patch.03a94c158b6f@nixpkgs.nixlore.dev>
-References: <497714@nixpkgs.nixlore.dev> <497714.patch.03a94c158b6f@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 20:29:12 +0000
+Message-ID: <497714.rc2956048737@nixpkgs.nixlore.dev>
+In-Reply-To: <497714.rc2956034136@nixpkgs.nixlore.dev>
+References: <497714@nixpkgs.nixlore.dev> <497714.rc2956034136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497714#discussion_r2956034136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497714#discussion_r2956048737
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/Quaver/Wobble/commit/3f4fee109a5b512779970e30fed63d4d0a05f39e.patch";
 
-That PR is not yet merged, so with the newer rules we must vendor it and cannot fetch it. Sorry.
+That's okay. Would you mind linking the documentation about the new rule?
