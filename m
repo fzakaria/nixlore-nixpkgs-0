@@ -1,63 +1,46 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_keymap-drawer:_0.22.1_=E2=86=92_0.23.0?=
-Date: Wed, 18 Mar 2026 18:15:22 +0000
-Message-ID: <501083.c4084644947@nixpkgs.nixlore.dev>
-In-Reply-To: <501083@nixpkgs.nixlore.dev>
-References: <501083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ledfx: use finalAttrs; fix meta.chaneglog 404s
+Date: Wed, 18 Mar 2026 18:16:51 +0000
+Message-ID: <501088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501083#issuecomment-4084644947
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501088
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 501083`
-Commit: [`6ce04193e59b8af9a2808c713aea29fa95fa2705`](https://github.com/NixOS/nixpkgs/commit/6ce04193e59b8af9a2808c713aea29fa95fa2705) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ce04193e59b8af9a2808c713aea29fa95fa2705..pull/501083/head))
-Merge: [`8efcbb35ff44b560c97d6074606fc590bbe5e442`](https://github.com/NixOS/nixpkgs/commit/8efcbb35ff44b560c97d6074606fc590bbe5e442)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/23259722042
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- keymap-drawer (python313Packages.keymap-drawer)
-- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
-- python314Packages.keymap-drawer
-- python314Packages.keymap-drawer.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- keymap-drawer (python313Packages.keymap-drawer)
-- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
-- python314Packages.keymap-drawer
-- python314Packages.keymap-drawer.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- keymap-drawer (python313Packages.keymap-drawer)
-- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
-- python314Packages.keymap-drawer
-- python314Packages.keymap-drawer.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- keymap-drawer (python313Packages.keymap-drawer)
-- keymap-drawer.dist (python313Packages.keymap-drawer.dist)
-- python314Packages.keymap-drawer
-- python314Packages.keymap-drawer.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/501088
+base-commit: 3eb8e7da4479843b650e592445fc19476086df3d
