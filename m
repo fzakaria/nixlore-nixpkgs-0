@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.77 -> 2.1.78
-Date: Wed, 18 Mar 2026 17:42:05 +0000
-Message-ID: <500938.merged.1773855725@nixpkgs.nixlore.dev>
-In-Reply-To: <500938@nixpkgs.nixlore.dev>
-References: <500938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.nefrob.vscode-just-syntax: 0.9.0 -> 0.9.1
+Date: Wed, 18 Mar 2026 17:44:22 +0000
+Message-ID: <500906.merged.1773855862@nixpkgs.nixlore.dev>
+In-Reply-To: <500906@nixpkgs.nixlore.dev>
+References: <500906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500906
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a119c1b2fa73120ed3e26277100c6bbcae65248.
+Merged into master as 6a7c24e111fc42b08733ea5e54712c63a7a415c1.
