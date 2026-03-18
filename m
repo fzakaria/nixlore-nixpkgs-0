@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nelm: 1.20.1 -> 1.21.0
-Date: Wed, 18 Mar 2026 21:15:03 +0000
-Message-ID: <501118.merged.1773868503@nixpkgs.nixlore.dev>
-In-Reply-To: <501118@nixpkgs.nixlore.dev>
-References: <501118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "triton-llvm: build with BUILD_SHARED_LIBS to reduce output size"
+Date: Wed, 18 Mar 2026 21:18:24 +0000
+Message-ID: <501146.merged.1773868704@nixpkgs.nixlore.dev>
+In-Reply-To: <501146@nixpkgs.nixlore.dev>
+References: <501146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501118
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501146
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beaff06adbc11e67d90fbdcb8f4f3933d76f43b7.
+Merged into master as cdd81409bc6de1e6c4715931e83568b628244836.
