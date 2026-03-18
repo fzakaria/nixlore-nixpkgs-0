@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libusb-package: hardcode library path
-Date: Wed, 18 Mar 2026 20:13:05 +0000
-Message-ID: <500849.merged.1773864785@nixpkgs.nixlore.dev>
-In-Reply-To: <500849@nixpkgs.nixlore.dev>
-References: <500849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: 1.4.17 -> 1.4.22
+Date: Wed, 18 Mar 2026 20:13:11 +0000
+Message-ID: <500913.r3970549794@nixpkgs.nixlore.dev>
+In-Reply-To: <500913@nixpkgs.nixlore.dev>
+References: <500913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500849
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500913#pullrequestreview-3970549794
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e22409b2ae8c58b6da8ad53f4d97800c9a3e646.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
