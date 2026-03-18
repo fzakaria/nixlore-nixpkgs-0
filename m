@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nftables: replace script with file
-Date: Wed, 18 Mar 2026 14:35:12 +0000
-Message-ID: <494143.rc2953880030@nixpkgs.nixlore.dev>
-In-Reply-To: <494143.patch.dc49e8c9c5c3@nixpkgs.nixlore.dev>
-References: <494143@nixpkgs.nixlore.dev> <494143.patch.dc49e8c9c5c3@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 23:24:40 +0000
+Message-ID: <494143.rc2956807123@nixpkgs.nixlore.dev>
+In-Reply-To: <494143.rc2953880030@nixpkgs.nixlore.dev>
+References: <494143@nixpkgs.nixlore.dev> <494143.rc2953880030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494143#discussion_r2953880030
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494143#discussion_r2956807123
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,9 @@ Content-Transfer-Encoding: 8bit
 >              saveDeletionsScript
 > +            "false"
 
-What is this for?
+I dont think there is any reason for this line to exist and it shouldnt be there.
+
+I suspect it got left over from a previous version of the patch or me testin something. 
+It appears to effectively be a noop. 
+
+Sorry, i guess didnt notice it since it didnt break `nixosTests.nftables` or when applying it to my systems..
