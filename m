@@ -1,15 +1,24 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intune: Bump intune to 1.2511.11
-Date: Tue, 17 Mar 2026 22:11:06 +0000
-Message-ID: <489778.c4078286970@nixpkgs.nixlore.dev>
-In-Reply-To: <489778@nixpkgs.nixlore.dev>
-References: <489778@nixpkgs.nixlore.dev>
+Subject: Re: buku 5.1: bukuserver fails with "No module named 'flask_admin.theme'"
+Date: Wed, 18 Mar 2026 12:59:36 +0000
+Message-ID: <489688.c4082341922@nixpkgs.nixlore.dev>
+In-Reply-To: <489688@nixpkgs.nixlore.dev>
+References: <489688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489778#issuecomment-4078286970
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489688#issuecomment-4082341922
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has something changed that required the services to be started, they have previously been activated automatically, last time I checked the upstream units they used dbus activation to start when they got a message
+Maybe I'm holding it wrong, but it seems to fail differently with your workaround:
+```
+Mar 18 13:57:11 bukuserver[1026574]:   File "/nix/store/9xd2399a8bp61d70vmy3f191nb0494bd-buku-5.0/lib/python3.13/site-packages/bukuserver/server.py", line 149, in create_app
+Mar 18 13:57:11 bukuserver[1026574]:     admin = Admin(
+Mar 18 13:57:11 bukuserver[1026574]:         app, name='buku server', template_mode='bootstrap3',
+Mar 18 13:57:11 bukuserver[1026574]:     ...<2 lines>...
+Mar 18 13:57:11 bukuserver[1026574]:         )
+Mar 18 13:57:11 bukuserver[1026574]:     )
+Mar 18 13:57:11 bukuserver[1026574]: TypeError: Admin.__init__() got an unexpected keyword argument 'template_mode'
+```
