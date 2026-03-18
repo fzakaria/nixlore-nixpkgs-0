@@ -1,15 +1,15 @@
-From: "james7132" <james7132@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: Add environmentFiles option
-Date: Wed, 18 Mar 2026 05:33:04 +0000
-Message-ID: <500670.c4079864272@nixpkgs.nixlore.dev>
-In-Reply-To: <500670@nixpkgs.nixlore.dev>
-References: <500670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/scx: double quoting fix
+Date: Wed, 18 Mar 2026 05:49:55 +0000
+Message-ID: <500854.merged.1773812995@nixpkgs.nixlore.dev>
+In-Reply-To: <500854@nixpkgs.nixlore.dev>
+References: <500854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500670#issuecomment-4079864272
-X-GitHub-Login: james7132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500854
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, if there's a better way to handle this (i.e. the aforementioned `LoadCredential`), let's go implement that instead, unless there's not a well established common way to handle this. Is there common docs for best practices across NixOS?
+Merged into master as 06e6ee997b23fe9524239f99d9434f971efdd3e1.
