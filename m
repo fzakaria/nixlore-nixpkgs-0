@@ -1,29 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] padthv1: 1.4.0 -> 1.4.1
-Date: Wed, 18 Mar 2026 14:00:02 +0000
-Message-ID: <501015.c4082786465@nixpkgs.nixlore.dev>
-In-Reply-To: <501015@nixpkgs.nixlore.dev>
-References: <501015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-scheduler-hook: 0.6.1 -> 0.7.2, add updateScript
+Date: Wed, 18 Mar 2026 14:00:51 +0000
+Message-ID: <501018.rc2953654448@nixpkgs.nixlore.dev>
+In-Reply-To: <501018.rc2953398744@nixpkgs.nixlore.dev>
+References: <501018@nixpkgs.nixlore.dev> <501018.rc2953398744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501015#issuecomment-4082786465
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501018#discussion_r2953654448
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+> diff --git a/pkgs/by-name/ni/nix-scheduler-hook/package.nix b/pkgs/by-name/ni/nix-scheduler-hook/package.nix
+> @@ -73,6 +76,16 @@ stdenv.mkDerivation rec {
+>      mv subprojects/restclient-cpp/librestclient_cpp.so!(*p) $out/lib
+>    '';
+>  
+> +  passthru = {
+> +    updateScript = writeScript "update-nix-scheduler-hook" ''
+> +      #!${runtimeShell}
+> +      set -eu -o pipefail
+> +      latest_version=$(curl -s https://api.github.com/repos/lisanna-dettwyler/nix-scheduler-hook/tags | jq --raw-output '.[0].name' | sed -e 's/^v//')
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+`gitUpdater` should work fine for this.
