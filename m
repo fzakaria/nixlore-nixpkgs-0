@@ -1,29 +1,79 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morse-linux: 2.6 -> 2.7
-Date: Wed, 18 Mar 2026 06:46:47 +0000
-Message-ID: <500872.c4080135919@nixpkgs.nixlore.dev>
-In-Reply-To: <500872@nixpkgs.nixlore.dev>
-References: <500872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dovecot: init at 2.4.2
+Date: Wed, 18 Mar 2026 06:50:40 +0000
+Message-ID: <500892.c4080151523@nixpkgs.nixlore.dev>
+In-Reply-To: <500892@nixpkgs.nixlore.dev>
+References: <500892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500872#issuecomment-4080135919
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500892#issuecomment-4080151523
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarcasticadmin wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: sarcasticadmin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sarcasticadmin is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 500892`
+Commit: [`2a103554f443e67b9ffefe20dcf407d280037937`](https://github.com/NixOS/nixpkgs/commit/2a103554f443e67b9ffefe20dcf407d280037937) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a103554f443e67b9ffefe20dcf407d280037937..pull/500892/head))
+Merge: [`40f9cedb5de0978c30e55cf308a74c2707aaaba8`](https://github.com/NixOS/nixpkgs/commit/40f9cedb5de0978c30e55cf308a74c2707aaaba8)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23231010625
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- dovecot_pigeonhole_2_4
+
+  :white_check_mark: 4 packages built:
+
+- dovecot (dovecot_2_3)
+- dovecot-fts-flatcurve
+- dovecot_2_4
+- dovecot_pigeonhole (dovecot_pigeonhole_0_5)
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- dovecot_pigeonhole_2_4
+
+  :white_check_mark: 4 packages built:
+
+- dovecot (dovecot_2_3)
+- dovecot-fts-flatcurve
+- dovecot_2_4
+- dovecot_pigeonhole (dovecot_pigeonhole_0_5)
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- dovecot_pigeonhole_2_4
+
+  :white_check_mark: 4 packages built:
+
+- dovecot (dovecot_2_3)
+- dovecot-fts-flatcurve
+- dovecot_2_4
+- dovecot_pigeonhole (dovecot_pigeonhole_0_5)
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- dovecot_pigeonhole_2_4
+
+  :white_check_mark: 4 packages built:
+
+- dovecot (dovecot_2_3)
+- dovecot-fts-flatcurve
+- dovecot_2_4
+- dovecot_pigeonhole (dovecot_pigeonhole_0_5)
