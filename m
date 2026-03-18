@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actool: init at 1.3.0
-Date: Wed, 18 Mar 2026 08:42:04 +0000
-Message-ID: <500966.c4080729842@nixpkgs.nixlore.dev>
-In-Reply-To: <500966@nixpkgs.nixlore.dev>
-References: <500966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: add sempiternal-aurora as maintainer
+Date: Wed, 18 Mar 2026 08:44:15 +0000
+Message-ID: <500720.r3966043196@nixpkgs.nixlore.dev>
+In-Reply-To: <500720@nixpkgs.nixlore.dev>
+References: <500720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500966#issuecomment-4080729842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500720#pullrequestreview-3966043196
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/ibtool-replacement/55397/14
+Reviewed-by: pSub <pSub@users.noreply.github.com>
