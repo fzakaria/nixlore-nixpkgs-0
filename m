@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptyxis: 49.3 -> 50.1
-Date: Wed, 18 Mar 2026 02:53:46 +0000
-Message-ID: <500898.merged.1773802426@nixpkgs.nixlore.dev>
-In-Reply-To: <500898@nixpkgs.nixlore.dev>
-References: <500898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: fix update script to handle new download page format
+Date: Wed, 18 Mar 2026 02:54:16 +0000
+Message-ID: <500896.rc2950565530@nixpkgs.nixlore.dev>
+In-Reply-To: <500896.rc2950425034@nixpkgs.nixlore.dev>
+References: <500896@nixpkgs.nixlore.dev> <500896.rc2950425034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500898
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500896#discussion_r2950565530
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c239275f343ee553111fcfd1186daa78e8a2cc71.
+> diff --git a/pkgs/applications/editors/eclipse/update.sh b/pkgs/applications/editors/eclipse/update.sh
+> @@ -1,31 +1,31 @@
+>  #!/usr/bin/env nix-shell
+> -#! nix-shell -i bash --pure -p curl cacert libxml2 yq nix jq
+> -#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/3c7487575d9445185249a159046cc02ff364bff8.tar.gz
+> +#! nix-shell -i bash --pure -p curl cacert libxml2 nix jq
+
+sure can; done!
