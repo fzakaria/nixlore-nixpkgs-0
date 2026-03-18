@@ -1,51 +1,47 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 2.0.3 -> 2.0.5
-Date: Wed, 18 Mar 2026 19:52:27 +0000
-Message-ID: <501081.c4085198657@nixpkgs.nixlore.dev>
-In-Reply-To: <501081@nixpkgs.nixlore.dev>
-References: <501081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scipp: 26.3.0 -> 26.3.1
+Date: Wed, 18 Mar 2026 19:53:10 +0000
+Message-ID: <501125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501081#issuecomment-4085198657
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501125
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 501081`
-Commit: [`cea664087c46026d2273c8657f3aca6b16e84a95`](https://github.com/NixOS/nixpkgs/commit/cea664087c46026d2273c8657f3aca6b16e84a95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cea664087c46026d2273c8657f3aca6b16e84a95..pull/501081/head))
-Merge: [`63b7d32eae7da2a98671a92701cb4b8da4d0f7bc`](https://github.com/NixOS/nixpkgs/commit/63b7d32eae7da2a98671a92701cb4b8da4d0f7bc)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/23261408758
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spacetimedb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spacetimedb
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- spacetimedb
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- spacetimedb
+GitHub: https://github.com/NixOS/nixpkgs/pull/501125
+base-commit: 8b8c5268dcbfe0200dd54d09a5a5d18f9c400ab6
