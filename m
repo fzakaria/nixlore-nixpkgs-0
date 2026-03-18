@@ -1,26 +1,22 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy-typing-compat: fix build
-Date: Wed, 18 Mar 2026 22:57:27 +0000
-Message-ID: <500986.rc2956694169@nixpkgs.nixlore.dev>
-In-Reply-To: <500986.patch.fa2f1c52c992@nixpkgs.nixlore.dev>
-References: <500986@nixpkgs.nixlore.dev> <500986.patch.fa2f1c52c992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: dashboard integration tests
+Date: Wed, 18 Mar 2026 22:57:49 +0000
+Message-ID: <500909.rc2956695912@nixpkgs.nixlore.dev>
+In-Reply-To: <500909.patch.5d2db0b956d3@nixpkgs.nixlore.dev>
+References: <500909@nixpkgs.nixlore.dev> <500909.patch.5d2db0b956d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500986#discussion_r2956694169
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500909#discussion_r2956695912
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy-typing-compat/default.nix b/pkgs/development/python-modules/numpy-typing-compat/default.nix
-> @@ -17,6 +17,10 @@ buildPythonPackage rec {
->      hash = "sha256-WYgtI6r/BUolNtqAVkASzc4zSHZXvk15xZJbuHBfyrw=";
->    };
-> 
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml --replace-fail "uv_build>=0.9,<0.10" "uv_build>=0.9,<=0.10"
+> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+> @@ -61,6 +61,7 @@ let
+>            5;
+>        startLimitIntervalSec = 60 * 30; # 30 mins
+>  
+> +      path = [ ceph.out ];
 
-I think we could remove the constraint entirely here?
-```suggestion
-    substituteInPlace pyproject.toml --replace-fail "uv_build>=0.9,<=0.10" "uv_build"
-```
+Wouldn't it be more correct to wrap the radosgw binary to append the ceph bin path to the PATH variable when running it?
