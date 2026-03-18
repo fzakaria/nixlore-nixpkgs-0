@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubiswitch: init at 0.18
-Date: Wed, 18 Mar 2026 13:25:40 +0000
-Message-ID: <500994.c4082556824@nixpkgs.nixlore.dev>
-In-Reply-To: <500994@nixpkgs.nixlore.dev>
-References: <500994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-dbbackup: init at 5.2.0
+Date: Wed, 18 Mar 2026 13:26:09 +0000
+Message-ID: <500634.rc2953434649@nixpkgs.nixlore.dev>
+In-Reply-To: <500634.patch.93f0956ac297@nixpkgs.nixlore.dev>
+References: <500634@nixpkgs.nixlore.dev> <500634.patch.93f0956ac297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500994#issuecomment-4082556824
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500634#discussion_r2953434649
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/django-dbbackup/default.nix b/pkgs/development/python-modules/django-dbbackup/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    "dbbackup/tests/test_utils.py::Encrypt_FileTest::test_func"
+> +    "dbbackup/tests/test_utils.py::Compress_FileTest::test_func"
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    django-storages
+> +    gnupg
+> +    pep8
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6568
+shouldn't be needed
