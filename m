@@ -1,15 +1,39 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scx: split C and Rust versions, Rust 1.0.20 -> 1.1.0, C 1.0.20 -> unstable
-Date: Wed, 18 Mar 2026 06:58:59 +0000
-Message-ID: <500648.c4080183208@nixpkgs.nixlore.dev>
-In-Reply-To: <500648@nixpkgs.nixlore.dev>
-References: <500648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] godot-mcp: init at 0-unstable-2026-01-30
+Date: Wed, 18 Mar 2026 07:01:14 +0000
+Message-ID: <500941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500648#issuecomment-4080183208
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500941
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I resurrected a little trick we used to do in Jovian to spare anyone in the future from having to deal with this - the scheduler packages now know what schedulers are in them, and will fail to build if the list isn't up to date; the module can then just pull from the configured package's list of schedulers - as a nice bonus, should you ever want to provide a different version or whatever, it'll still do the right thing.
+A new Model Context Protocol (MCP) server for interacting with the Godot game engine. Enables AI assistants to launch the Godot editor, run projects, capture debug output, and control project execution.
+
+Homepage: https://github.com/Coding-Solo/godot-mcp
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500941
+base-commit: 3a813e37cc79a85eace0be43a9928b88b40b3383
