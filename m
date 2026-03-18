@@ -1,30 +1,31 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stoolap: init at 0.3.7
-Date: Wed, 18 Mar 2026 15:50:38 +0000
-Message-ID: <500725.c4083617284@nixpkgs.nixlore.dev>
-In-Reply-To: <500725@nixpkgs.nixlore.dev>
-References: <500725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-flags: init at 5.2.0
+Date: Wed, 18 Mar 2026 15:51:02 +0000
+Message-ID: <500984.rc2954459930@nixpkgs.nixlore.dev>
+In-Reply-To: <500984.patch.5bbf25571d5c@nixpkgs.nixlore.dev>
+References: <500984@nixpkgs.nixlore.dev> <500984.patch.5bbf25571d5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500725#issuecomment-4083617284
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500984#discussion_r2954459930
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/django-flags/default.nix b/pkgs/development/python-modules/django-flags/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    pytest-django
+> +    pytestCheckHook
+> +  ];
+> +
+> +  meta = {
+> +    description = "Feature flags for Django projects";
+> +    homepage = "https://github.com/cfpb/django-flags";
+> +    changelog = "https://github.com/cfpb/django-flags/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This file doesn't exist?
 
-Command: `nixpkgs-review pr 500725`
-Commit: [`ffece1b268b97b5038276728540bf788db466102`](https://github.com/NixOS/nixpkgs/commit/ffece1b268b97b5038276728540bf788db466102) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffece1b268b97b5038276728540bf788db466102..pull/500725/head))
-Merge: [`c300728e97dcf5b566e3cd93664216ebd13165f3`](https://github.com/NixOS/nixpkgs/commit/c300728e97dcf5b566e3cd93664216ebd13165f3)
-
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/23253232341
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- stoolap
+```suggestion
+    changelog = "https://github.com/cfpb/django-flags/releases/tag/${finalAttrs.src.tag}";
+```
