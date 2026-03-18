@@ -1,46 +1,65 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubiswitch: init at 0.18
-Date: Wed, 18 Mar 2026 11:26:32 +0000
-Message-ID: <500994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubiswitch: init at 0.18
+Date: Wed, 18 Mar 2026 11:26:33 +0000
+Message-ID: <500994.patch.979150fce920@nixpkgs.nixlore.dev>
+In-Reply-To: <500994@nixpkgs.nixlore.dev>
+References: <500994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500994/commits/979150fce920e5e656fb705f0a3d4398af86768b
 X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500994
-base-commit: 0152d05236f71273a58de76a4f92f92e254dc00f
+ pkgs/by-name/yu/yubiswitch/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/yu/yubiswitch/package.nix
+
+diff --git a/pkgs/by-name/yu/yubiswitch/package.nix b/pkgs/by-name/yu/yubiswitch/package.nix
+new file mode 100644
+index 000000000000..2132f42e99d2
+--- /dev/null
++++ b/pkgs/by-name/yu/yubiswitch/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  _7zz,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "yubiswitch";
++  version = "0.18";
++
++  src = fetchurl {
++    url = "https://github.com/pallotron/yubiswitch/releases/download/v${finalAttrs.version}/yubiswitch_${finalAttrs.version}.dmg";
++    hash = "sha256-ee7l8jj1pJdj+SjMNWcLfHV//G0FG9bdBkNcxUh8Zuk=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ _7zz ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -R yubiswitch.app "$out/Applications"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "macOS status bar application to enable/disable a Yubikey Nano";
++    homepage = "https://github.com/pallotron/yubiswitch";
++    changelog = "https://github.com/pallotron/yubiswitch/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = lib.platforms.darwin;
++    maintainers = with lib.maintainers; [ sheeeng ];
++  };
++})
