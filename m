@@ -1,101 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.pydantic-ai-slim: init at 1.70.0
-Date: Wed, 18 Mar 2026 20:33:16 +0000
-Message-ID: <501138.patch.371c12a45278@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] lasuite-docs: 4.5.0 -> 4.8.1
+Date: Wed, 18 Mar 2026 20:33:17 +0000
+Message-ID: <501138.patch.4cd4933941d6@nixpkgs.nixlore.dev>
 In-Reply-To: <501138@nixpkgs.nixlore.dev>
 References: <501138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/371c12a452788fb39ec18778877542f80041b2cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/4cd4933941d685ca8729c2ec04cec6385f89d891
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/suitenumerique/docs/blob/v4.8.1/CHANGELOG.md
 ---
- .../pydantic-ai-slim/default.nix              | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-ai-slim/default.nix
+ pkgs/by-name/la/lasuite-docs/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-new file mode 100644
-index 000000000000..c001a34f2069
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  hatchling,
-+  uv-dynamic-versioning,
-+
-+  # dependencies
-+  genai-prices,
-+  griffelib,
-+  httpx,
-+  opentelemetry-api,
-+  pydantic-graph,
-+  pydantic,
-+  typing-inspection,
-+
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-ai-slim";
-+  version = "1.70.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pydantic";
-+    repo = "pydantic-ai";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eG+v5/v8PxGjTVdUcrwhWfIWHFXwNOLMFHsNK9zH7Wo=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
-+
-+  build-system = [
-+    hatchling
-+    uv-dynamic-versioning
-+  ];
-+
-+  dependencies = [
-+    genai-prices
-+    griffelib
-+    httpx
-+    opentelemetry-api
-+    pydantic-graph
-+    pydantic
-+    typing-inspection
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pydantic_ai"
-+  ];
-+
-+  doCheck = false;
-+
-+  meta = {
-+    description = "GenAI Agent Framework, the Pydantic way";
-+    homepage = "https://github.com/pydantic/pydantic-ai";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 04c4ad4095b3..c4ed227d3bee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13493,6 +13493,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
+index 47e7e5759664..e38e23cd5c02 100644
+--- a/pkgs/by-name/la/lasuite-docs/package.nix
++++ b/pkgs/by-name/la/lasuite-docs/package.nix
+@@ -11,12 +11,12 @@
+   yarnConfigHook,
+ }:
+ let
+-  version = "4.5.0";
++  version = "4.8.1";
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "docs";
+     tag = "v${version}";
+-    hash = "sha256-/mI11ldbYa051WA2hkV7fnc8CJOb0jHra0FJ+eVCqVs=";
++    hash = "sha256-R8DO7hsWt8+aKnHFEoZ06f1f+r8dNmNoPZRVBfr9VCY=";
+   };
  
-   pydantic = callPackage ../development/python-modules/pydantic { };
+   mail-templates = stdenv.mkDerivation {
+@@ -29,7 +29,7 @@ let
  
-+  pydantic-ai-slim = callPackage ../development/python-modules/pydantic-ai-slim { };
-+
-   pydantic-argparse-extensible =
-     callPackage ../development/python-modules/pydantic-argparse-extensible
-       { };
+     offlineCache = fetchYarnDeps {
+       yarnLock = "${src}/src/mail/yarn.lock";
+-      hash = "sha256-g71OGg0PAo60h0bC+oOyvLvPOCg0pYXuYD8vsR5X9/k=";
++      hash = "sha256-ag9+g48dWl5Ww/78qqgtcKwiyPVlpNiJ7w7+DPaar2U=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -47,7 +47,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   pyproject = true;
+   inherit version src;
+ 
+-  sourceRoot = "source/src/backend";
++  sourceRoot = "${finalAttrs.src.name}/src/backend";
+ 
+   patches = [
+     # Support configuration throught environment variables for SECURE_*
+@@ -104,12 +104,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       openai
+       psycopg
+       pycrdt
++      pydantic-ai-slim
+       pyjwt
+       pyopenssl
+       python-magic
+       redis
+       requests
+       sentry-sdk
++      uvicorn
+       whitenoise
+     ]
+     ++ celery.optional-dependencies.redis
