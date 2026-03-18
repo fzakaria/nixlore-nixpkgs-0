@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] composer-require-checker: 4.21.0 -> 4.22.0
-Date: Wed, 18 Mar 2026 12:17:17 +0000
-Message-ID: <501002.patch.9aad2eaca23b@nixpkgs.nixlore.dev>
-In-Reply-To: <501002@nixpkgs.nixlore.dev>
-References: <501002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.71.0 -> 3.73.0
+Date: Wed, 18 Mar 2026 12:20:29 +0000
+Message-ID: <500740.c4082111293@nixpkgs.nixlore.dev>
+In-Reply-To: <500740@nixpkgs.nixlore.dev>
+References: <500740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501002/commits/9aad2eaca23bec0d313d569f4909c97e03895410
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500740#issuecomment-4082111293
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/composer-require-checker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/composer-require-checker/package.nix b/pkgs/by-name/co/composer-require-checker/package.nix
-index 985d8f1249f9..b66eaa36c5fc 100644
---- a/pkgs/by-name/co/composer-require-checker/package.nix
-+++ b/pkgs/by-name/co/composer-require-checker/package.nix
-@@ -7,16 +7,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "composer-require-checker";
--  version = "4.21.0";
-+  version = "4.22.0";
- 
-   # Upstream no longer provides the composer.lock in their release artifact
-   src = fetchgit {
-     url = "https://github.com/maglnet/ComposerRequireChecker";
-     tag = finalAttrs.version;
--    hash = "sha256-Vr87mIljmov6owtQ8vo3e4bTOQx2x0zDtcyEUSt+ti0=";
-+    hash = "sha256-L/jhVJxZOa3oIahVI85VoueFHUIuzKsQGum4127Psbg=";
-   };
- 
--  vendorHash = "sha256-0hJu+k0iYdj0WnsFVuXdGQy5J82xKCGF3qg/zNsgj5s=";
-+  vendorHash = "sha256-aAXFEtlQ89k7GjSQOPkN5kRg0GbAO46MACSzDL9LK34=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500740`
+Commit: [`d6f022f06c1c05ce50625c82a06042f40578d2a1`](https://github.com/NixOS/nixpkgs/commit/d6f022f06c1c05ce50625c82a06042f40578d2a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6f022f06c1c05ce50625c82a06042f40578d2a1..pull/500740/head))
+Merge: [`7b10ef9ca0e3ded3e49304046bb84be1f7bf20ae`](https://github.com/NixOS/nixpkgs/commit/7b10ef9ca0e3ded3e49304046bb84be1f7bf20ae)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/23244245550
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
