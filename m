@@ -1,52 +1,65 @@
-From: "three" <three@users.noreply.github.com>
+From: "Eric Roberts" <eric@ericroberts.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karakeep: use substituteInPlace for cache behavior
-Date: Wed, 18 Mar 2026 01:41:57 +0000
-Message-ID: <500893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karakeep: use substituteInPlace for cache behavior
+Date: Wed, 18 Mar 2026 01:41:58 +0000
+Message-ID: <500893.patch.6a044b9a3a98@nixpkgs.nixlore.dev>
+In-Reply-To: <500893@nixpkgs.nixlore.dev>
+References: <500893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500893/commits/6a044b9a3a981dd9da649574d7cd8c3ce31c7b38
 X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR changes how we patch caching behavior in nextjs's image optimizer to match nextjs-ollama-llm-ui (see https://github.com/NixOS/nixpkgs/pull/366977). This replaces the current use of a patch file introduced in https://github.com/NixOS/nixpkgs/pull/416531.
-
-Additional Background: The image optimizer in Nextjs uses a non-configurable path for caching, which is set relative to where code is stored. This makes caching impossible in nix without hacks, since this path will inevitably be in the nix store. When Karakeep was first introduced in https://github.com/NixOS/nixpkgs/pull/374312 the broken cache functionality was noted (it still works with a broken cache). To fix, we need to patch transpiled Nextjs source code, which we started doing in https://github.com/NixOS/nixpkgs/pull/416531 (which also modifies the nixos module to take advantage of this). Since the code we are patching is transpiled the use of a patch file has proven brittle, and we've already needed to change it once.
-
-I have some confidence in nextjs-ollama-llm-ui's approach since the relevant code has been unchanged there for over a year.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500893
-base-commit: be29174967dfb7a9205386cb0149c88fd72a9cba
+ pkgs/by-name/ka/karakeep/package.nix               | 11 +++++------
+ .../patches/cache-from-env-not-nix-store.patch     | 14 --------------
+ 2 files changed, 5 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/by-name/ka/karakeep/patches/cache-from-env-not-nix-store.patch
+
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index c4c19194f9ef..3455e7397dd4 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -96,15 +96,14 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
+-  preInstall = ''
+-    # provide a environment variable to override the cache directory
+-    # https://github.com/vercel/next.js/discussions/58864
+-    patch -p1 -i ${./patches/cache-from-env-not-nix-store.patch}
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
++    # Provide an environment variable to override the cache directory.
++    # https://github.com/vercel/next.js/discussions/58864
++    substituteInPlace apps/web/.next/standalone/node_modules/next/dist/server/image-optimizer.js \
++      --replace '_path.join)(distDir,' '_path.join)(process.env["NEXT_CACHE_DIR"] || distDir,'
++
+     mkdir -p $out/share/doc/karakeep
+     cp README.md LICENSE $out/share/doc/karakeep
+ 
+diff --git a/pkgs/by-name/ka/karakeep/patches/cache-from-env-not-nix-store.patch b/pkgs/by-name/ka/karakeep/patches/cache-from-env-not-nix-store.patch
+deleted file mode 100644
+index cdae13c94a2e..000000000000
+--- a/pkgs/by-name/ka/karakeep/patches/cache-from-env-not-nix-store.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/apps/web/.next/standalone/node_modules/next/dist/server/image-optimizer.js b/apps/web/.next/standalone/node_modules/next/dist/server/image-optimizer.js
+-index cba8876..c3d7c43 100644
+---- a/apps/web/.next/standalone/node_modules/next/dist/server/image-optimizer.js
+-+++ b/apps/web/.next/standalone/node_modules/next/dist/server/image-optimizer.js
+-@@ -495,7 +495,8 @@ class ImageOptimizerCache {
+-         ]);
+-     }
+-     constructor({ distDir, nextConfig }){
+--        this.cacheDir = (0, _path.join)(distDir, 'cache', 'images');
+-+        const cacheDir = process.env['NEXT_CACHE_DIR'] || (0, _path.join)(distDir, 'cache');
+-+        this.cacheDir = (0, _path.join)(cacheDir, 'images');
+-         this.nextConfig = nextConfig;
+-     }
+-     async get(cacheKey) {
