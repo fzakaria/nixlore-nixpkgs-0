@@ -1,34 +1,24 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport release-25.11] redmine: 6.1.1 -> 6.1.2
-Date: Wed, 18 Mar 2026 15:51:43 +0000
-Message-ID: <501056.c4083625831@nixpkgs.nixlore.dev>
-In-Reply-To: <501056@nixpkgs.nixlore.dev>
-References: <501056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matomo: 5.5.2 -> 5.8.0
+Date: Wed, 18 Mar 2026 15:52:48 +0000
+Message-ID: <501057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501056#issuecomment-4083625831
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #466872.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 501056 --package redmine --additional-package nixosTests.redmine`
-Commit: `205e95f30684ec0885398e06626ad8ac6f7aab48`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.redmine.mysql
-- nixosTests.redmine.pgsql
-- nixosTests.redmine.restart
-- nixosTests.redmine.sqlite3
-
-  :white_check_mark: 1 package built:
-
-- redmine
+GitHub: https://github.com/NixOS/nixpkgs/pull/501057
+base-commit: 5ad12721bb1fbf4031f54ec1b6bdfab1f41b8b49
