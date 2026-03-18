@@ -1,29 +1,29 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.pydantic-graph: init at 1.70.0
-Date: Wed, 18 Mar 2026 20:33:15 +0000
-Message-ID: <501138.patch.935f6b4e926c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.pydantic-ai-slim: init at 1.70.0
+Date: Wed, 18 Mar 2026 20:33:16 +0000
+Message-ID: <501138.patch.371c12a45278@nixpkgs.nixlore.dev>
 In-Reply-To: <501138@nixpkgs.nixlore.dev>
 References: <501138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/935f6b4e926c430f9f2e9b7be4edc5b523b018d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/371c12a452788fb39ec18778877542f80041b2cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydantic-graph/default.nix | 55 +++++++++++++++++++
+ .../pydantic-ai-slim/default.nix              | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-graph/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydantic-ai-slim/default.nix
 
-diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
+diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
 new file mode 100644
-index 000000000000..5e169ea7ad97
+index 000000000000..c001a34f2069
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-graph/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,14 +34,18 @@ index 000000000000..5e169ea7ad97
 +  uv-dynamic-versioning,
 +
 +  # dependencies
++  genai-prices,
++  griffelib,
 +  httpx,
-+  logfire-api,
++  opentelemetry-api,
++  pydantic-graph,
 +  pydantic,
 +  typing-inspection,
++
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-graph";
++  pname = "pydantic-ai-slim";
 +  version = "1.70.0";
 +  pyproject = true;
 +
@@ -52,7 +56,7 @@ index 000000000000..5e169ea7ad97
 +    hash = "sha256-eG+v5/v8PxGjTVdUcrwhWfIWHFXwNOLMFHsNK9zH7Wo=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/pydantic_graph";
++  sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
 +
 +  build-system = [
 +    hatchling
@@ -60,17 +64,20 @@ index 000000000000..5e169ea7ad97
 +  ];
 +
 +  dependencies = [
++    genai-prices
++    griffelib
 +    httpx
-+    logfire-api
++    opentelemetry-api
++    pydantic-graph
 +    pydantic
 +    typing-inspection
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pydantic_graph"
++    "pydantic_ai"
 +  ];
 +
-+  doCheck = false; # no tests
++  doCheck = false;
 +
 +  meta = {
 +    description = "GenAI Agent Framework, the Pydantic way";
@@ -80,15 +87,15 @@ index 000000000000..5e169ea7ad97
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 532813458f9d..04c4ad4095b3 100644
+index 04c4ad4095b3..c4ed227d3bee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13503,6 +13503,8 @@ self: super: with self; {
+@@ -13493,6 +13493,8 @@ self: super: with self; {
  
-   pydantic-extra-types = callPackage ../development/python-modules/pydantic-extra-types { };
+   pydantic = callPackage ../development/python-modules/pydantic { };
  
-+  pydantic-graph = callPackage ../development/python-modules/pydantic-graph { };
++  pydantic-ai-slim = callPackage ../development/python-modules/pydantic-ai-slim { };
 +
-   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
- 
-   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
+   pydantic-argparse-extensible =
+     callPackage ../development/python-modules/pydantic-argparse-extensible
+       { };
