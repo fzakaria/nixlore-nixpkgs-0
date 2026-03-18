@@ -1,67 +1,257 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eclipses: fix update script to handle new download page format
-Date: Wed, 18 Mar 2026 01:50:52 +0000
-Message-ID: <500896.patch.7038374093d5@nixpkgs.nixlore.dev>
-In-Reply-To: <500896@nixpkgs.nixlore.dev>
-References: <500896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-25.11] dotnet: march 2026 releases
+Date: Wed, 18 Mar 2026 01:53:45 +0000
+Message-ID: <500779.c4079103539@nixpkgs.nixlore.dev>
+In-Reply-To: <500779@nixpkgs.nixlore.dev>
+References: <500779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500896/commits/7038374093d588d17cff2b572980001bd721bedc
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500779#issuecomment-4079103539
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is now a convenient data.json that makes scraping much easier
----
- pkgs/applications/editors/eclipse/update.sh | 24 ++++++++++-----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/eclipse/update.sh b/pkgs/applications/editors/eclipse/update.sh
-index 92a7814a1307..75d75a9c4c30 100755
---- a/pkgs/applications/editors/eclipse/update.sh
-+++ b/pkgs/applications/editors/eclipse/update.sh
-@@ -1,31 +1,31 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i bash --pure -p curl cacert libxml2 yq nix jq
--#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/3c7487575d9445185249a159046cc02ff364bff8.tar.gz
-+#! nix-shell -i bash --pure -p curl cacert nix jq
-+#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/5b2c2d84341b2afb5647081c1386a80d7a8d8605.tar.gz
- #                                                                ^
- #                                                                |
--#                   nixos-unstable ~ 2023-07-06 -----------------/
-+#                   nixos-unstable ~ 2026-03-16 -----------------/
- 
- set -o errexit
- set -o nounset
- 
- # scrape the downloads page for release info
- 
--curl -s -o eclipse-dl.html https://download.eclipse.org/eclipse/downloads/
--trap "rm eclipse-dl.html" EXIT
-+curl -s -O https://download.eclipse.org/eclipse/downloads/data.json
-+trap "rm data.json" EXIT
- 
- dlquery() {
--    q=$1
--    xmllint --html eclipse-dl.html --xmlout 2>/dev/null | xq -r ".html.body.main.div.table[3].tr[1].td[0].a${q}";
-+    q="$1"
-+    cat data.json | jq -r ".releases[0] | $q";
- }
- 
- # extract release info from download page HTML
- 
--platform_major=$(dlquery '."#text" | split(".") | .[0]' -r);
--platform_minor=$(dlquery '."#text" | split(".") | .[1]' -r);
-+platform_major=$(dlquery '.label | split(".") | .[0]');
-+platform_minor=$(dlquery '.label | split(".") | .[1]');
- 
--year=$(dlquery '."@href" | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[0:4]')
--buildmonth=$(dlquery '."@href" | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[4:6]')
--builddaytime=$(dlquery '."@href" | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[6:12]')
-+year=$(dlquery '.path | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[0:4]')
-+buildmonth=$(dlquery '.path | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[4:6]')
-+builddaytime=$(dlquery '.path | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[6:12]')
- timestamp="${year}${buildmonth}${builddaytime}";
- 
- # account for possible release-month vs. build-month mismatches
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500779`
+Commit: `85d9b4ce0eb9201f66d097cfa3f4b5b328e8ab8c`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- python313Packages.pythonnet
+- python313Packages.pythonnet.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist
+
+  :white_check_mark: 169 packages built:
+
+- archisteamfarm
+- assetripper
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- avalonia-ilspy
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- bililiverecorder
+- binary-object-scanner
+- blendfarm
+- bms-to-osu
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- btcpayserver-altcoins
+- changedetection-io
+- changedetection-io.dist
+- ciderpress2
+- clps2c-compiler
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- docfx
+- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
+- dotnet-aspnetcore.man (dotnet-aspnetcore_8.man, dotnetCorePackages.aspnetcore_8_0.man, dotnetCorePackages.dotnet_8.aspnetcore.man)
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10_0_2xx.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10_0_2xx.aspnetcore.man)
+- dotnet-aspnetcore_11 (dotnetCorePackages.aspnetcore_11_0, dotnetCorePackages.dotnet_11.aspnetcore)
+- dotnet-aspnetcore_11.man (dotnetCorePackages.aspnetcore_11_0.man, dotnetCorePackages.dotnet_11.aspnetcore.man)
+- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
+- dotnet-aspnetcore_9.man (dotnetCorePackages.aspnetcore_9_0.man, dotnetCorePackages.dotnet_9.aspnetcore.man)
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
+- dotnet-runtime.man (dotnet-runtime_8.man, dotnetCorePackages.dotnet_8.runtime.man, dotnetCorePackages.runtime_8_0.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10_0_2xx.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10_0_2xx.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-runtime_11 (dotnetCorePackages.dotnet_11.runtime, dotnetCorePackages.runtime_11_0)
+- dotnet-runtime_11.man (dotnetCorePackages.dotnet_11.runtime.man, dotnetCorePackages.runtime_11_0.man)
+- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
+- dotnet-runtime_9.man (dotnetCorePackages.dotnet_9.runtime.man, dotnetCorePackages.runtime_9_0.man)
+- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10_0_2xx.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0_2xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10_0_2xx.sdk.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_2xx.man)
+- dotnet-sdk_11 (dotnetCorePackages.dotnet_11.sdk, dotnetCorePackages.sdk_11_0, dotnetCorePackages.sdk_11_0-source, dotnetCorePackages.sdk_11_0_1xx)
+- dotnet-sdk_11.man (dotnetCorePackages.dotnet_11.sdk.man, dotnetCorePackages.sdk_11_0-source.man, dotnetCorePackages.sdk_11_0.man, dotnetCorePackages.sdk_11_0_1xx.man)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_3xx)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.aspnetcore_11_0-bin
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.dotnet_10.aspnetcore
+- dotnetCorePackages.dotnet_10.aspnetcore.man
+- dotnetCorePackages.dotnet_10.runtime
+- dotnetCorePackages.dotnet_10.runtime.man
+- dotnetCorePackages.sdk_10_0_1xx (dotnetCorePackages.dotnet_10.sdk)
+- dotnetCorePackages.sdk_10_0_1xx.man (dotnetCorePackages.dotnet_10.sdk.man)
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.dotnet_10_0_2xx.vmr
+- dotnetCorePackages.dotnet_10_0_2xx.vmr.man
+- dotnetCorePackages.dotnet_11.vmr
+- dotnetCorePackages.dotnet_11.vmr.man
+- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
+- dotnetCorePackages.sdk_8_0_1xx.man (dotnetCorePackages.dotnet_8.sdk.man)
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
+- dotnetCorePackages.sdk_9_0_1xx.man (dotnetCorePackages.dotnet_9.sdk.man)
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.runtime_11_0-bin
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_2xx-bin)
+- dotnetCorePackages.sdk_10_0_1xx-bin
+- dotnetCorePackages.sdk_11_0-bin (dotnetCorePackages.sdk_11_0_1xx-bin)
+- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_3xx-bin)
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- ersatztv
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- ilspycmd
+- imewlconverter
+- jackett
+- jellyfin
+- juniper
+- knossosnet
+- libation
+- liborbispkg-pkgtool
+- lidarr
+- lubelogger
+- marksman
+- mesen
+- msbuild
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- nbxplorer
+- netcoredbg
+- obj2tiles
+- omnisharp-roslyn
+- openutau
+- patchcil
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps2patchelf
+- python312Packages.pyppeteer-ng
+- python312Packages.pyppeteer-ng.dist
+- python313Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng.dist
+- radarr
+- recyclarr
+- rockstarlang
+- roslyn
+- roslyn-ls
+- ryubing
+- rzls
+- sbom-tool
+- seq-cli
+- skeditor
+- slsk-batchdl
+- smtp4dev
+- sonarr
+- sourcegit
+- spotlight-downloader
+- steam-lancache-prefill
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.nuget-deps.derivation
+- tests.dotnet.nuget-deps.json-file
+- tests.dotnet.nuget-deps.list
+- tests.dotnet.nuget-deps.nix-file
+- tests.dotnet.nuget-deps.null
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tests.writers.simple.fsharpNoNugetDeps
+- tkmm
+- tone
+- torrentstream
+- tt-smi
+- tt-smi.dist
+- upgrade-assistant
+- vrcadvert
+- vscode-extensions.ms-azuretools.vscode-bicep
+- whisparr
+- wiseunpacker
+- yafc-ce
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.clr-loader
+<pre>/nix/store/k2yh63ppl7v3g7cisyfwxbfip1nl5jxj-python3-3.12.12/lib/python3.12/multiprocessing/popen_spawn_posix.py:32: in __init__
+    super().__init__(process_obj)
+/nix/store/k2yh63ppl7v3g7cisyfwxbfip1nl5jxj-python3-3.12.12/lib/python3.12/multiprocessing/popen_fork.py:19: in __init__
+    self._launch(process_obj)
+/nix/store/k2yh63ppl7v3g7cisyfwxbfip1nl5jxj-python3-3.12.12/lib/python3.12/multiprocessing/popen_spawn_posix.py:47: in _launch
+    reduction.dump(process_obj, fp)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+obj = &lt;SpawnProcess name=&#x27;SpawnProcess-1&#x27; parent=55114 initial&gt;
+file = &lt;_io.BytesIO object at 0x10612fce0&gt;, protocol = None
+
+    def dump(obj, file, protocol=None):
+        &#x27;&#x27;&#x27;Replacement for pickle.dump() using ForkingPickler.&#x27;&#x27;&#x27;
+&gt;       ForkingPickler(file, protocol).dump(obj)
+E       _pickle.PicklingError: Can&#x27;t pickle &lt;function example_netstandard at 0x105d725c0&gt;: it&#x27;s not the same object as test_common.example_netstandard
+
+/nix/store/k2yh63ppl7v3g7cisyfwxbfip1nl5jxj-python3-3.12.12/lib/python3.12/multiprocessing/reduction.py:60: PicklingError
+=========================== short test summary info ============================
+FAILED tests/test_common.py::test_coreclr_properties - _pickle.PicklingError: Can&#x27;t pickle &lt;function example_netstandard at 0x105d...
+============= 1 failed, 2 passed, 3 skipped, 4 deselected in 1.80s =============</pre>
+
+python313Packages.clr-loader
+<pre>/nix/store/zbcd1vkil51sfl628pbh2b5z59fibv1r-python3-3.13.12/lib/python3.13/multiprocessing/popen_spawn_posix.py:32: in __init__
+    super().__init__(process_obj)
+/nix/store/zbcd1vkil51sfl628pbh2b5z59fibv1r-python3-3.13.12/lib/python3.13/multiprocessing/popen_fork.py:20: in __init__
+    self._launch(process_obj)
+/nix/store/zbcd1vkil51sfl628pbh2b5z59fibv1r-python3-3.13.12/lib/python3.13/multiprocessing/popen_spawn_posix.py:47: in _launch
+    reduction.dump(process_obj, fp)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+obj = &lt;SpawnProcess name=&#x27;SpawnProcess-1&#x27; parent=55688 initial&gt;
+file = &lt;_io.BytesIO object at 0x105b1bb50&gt;, protocol = None
+
+    def dump(obj, file, protocol=None):
+        &#x27;&#x27;&#x27;Replacement for pickle.dump() using ForkingPickler.&#x27;&#x27;&#x27;
+&gt;       ForkingPickler(file, protocol).dump(obj)
+E       _pickle.PicklingError: Can&#x27;t pickle &lt;function example_netstandard at 0x105747d80&gt;: it&#x27;s not the same object as test_common.example_netstandard
+
+/nix/store/zbcd1vkil51sfl628pbh2b5z59fibv1r-python3-3.13.12/lib/python3.13/multiprocessing/reduction.py:60: PicklingError
+=========================== short test summary info ============================
+FAILED tests/test_common.py::test_coreclr_properties - _pickle.PicklingError: Can&#x27;t pickle &lt;function example_netstandard at 0x1057...
+============= 1 failed, 2 passed, 3 skipped, 4 deselected in 1.84s =============</pre>
