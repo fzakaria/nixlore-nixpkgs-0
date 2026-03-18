@@ -1,33 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenvx: 1.51.1 -> 1.57.2
-Date: Wed, 18 Mar 2026 08:58:02 +0000
-Message-ID: <500959.c4080824718@nixpkgs.nixlore.dev>
-In-Reply-To: <500959@nixpkgs.nixlore.dev>
-References: <500959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.4.2 -> 1.4.3
+Date: Wed, 18 Mar 2026 08:58:18 +0000
+Message-ID: <500928.c4080826261@nixpkgs.nixlore.dev>
+In-Reply-To: <500928@nixpkgs.nixlore.dev>
+References: <500928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500959#issuecomment-4080824718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500928#issuecomment-4080826261
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: kaynetik is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - natsukium
+Command: `nixpkgs-review pr 500928`
+Commit: [`e5392a4c81fb560ee8d61a662c9319ece44a6817`](https://github.com/NixOS/nixpkgs/commit/e5392a4c81fb560ee8d61a662c9319ece44a6817) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5392a4c81fb560ee8d61a662c9319ece44a6817..pull/500928/head))
+Merge: [`f84db8d44662870e273d234f27f369056bb78cd3`](https://github.com/NixOS/nixpkgs/commit/f84db8d44662870e273d234f27f369056bb78cd3)
 
-:x: Pull Request could not be merged (#305350)
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/23236212549
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
