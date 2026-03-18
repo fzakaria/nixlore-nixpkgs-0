@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-*: update
-Date: Wed, 18 Mar 2026 19:12:21 +0000
-Message-ID: <501074.c4084998102@nixpkgs.nixlore.dev>
-In-Reply-To: <501074@nixpkgs.nixlore.dev>
-References: <501074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.garth: 0.6.3 -> 0.7.9
+Date: Wed, 18 Mar 2026 19:14:08 +0000
+Message-ID: <501075.c4085006651@nixpkgs.nixlore.dev>
+In-Reply-To: <501075@nixpkgs.nixlore.dev>
+References: <501075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501074#issuecomment-4084998102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501075#issuecomment-4085006651
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 501074`
-Commit: `97a4776ffcf6deab914445ec829766267d5ee889`
+Command: `nixpkgs-review pr 501075`
+Commit: `84f7e4607f1cb30f4c2f401e0d99ac3d223da988`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 17 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-emr
-- python313Packages.mypy-boto3-emr.dist
-- python313Packages.mypy-boto3-glue
-- python313Packages.mypy-boto3-glue.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.mypy-boto3-emr
-- python314Packages.mypy-boto3-emr.dist
-- python314Packages.mypy-boto3-glue
-- python314Packages.mypy-boto3-glue.dist
+- garmin-grafana
+- garmin-grafana.dist
+- garmindb
+- garmindb.dist
+- home-assistant-custom-components.garmin_connect
+- python313Packages.garminconnect
+- python313Packages.garminconnect.dist
+- python313Packages.garth
+- python313Packages.garth.dist
+- python313Packages.withings-sync
+- python313Packages.withings-sync.dist
+- python314Packages.garminconnect
+- python314Packages.garminconnect.dist
+- python314Packages.garth
+- python314Packages.garth.dist
+- python314Packages.withings-sync
+- python314Packages.withings-sync.dist
