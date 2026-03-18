@@ -1,17 +1,29 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kara: 0.8.0 -> 1.0.0
-Date: Wed, 18 Mar 2026 15:56:30 +0000
-Message-ID: <500751.r3968961894@nixpkgs.nixlore.dev>
-In-Reply-To: <500751@nixpkgs.nixlore.dev>
-References: <500751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mailbox: init at 4.10.1
+Date: Wed, 18 Mar 2026 15:57:31 +0000
+Message-ID: <501014.rc2954500861@nixpkgs.nixlore.dev>
+In-Reply-To: <501014.patch.ea44abfe24c0@nixpkgs.nixlore.dev>
+References: <501014@nixpkgs.nixlore.dev> <501014.patch.ea44abfe24c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500751#pullrequestreview-3968961894
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501014#discussion_r2954500861
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/django-mailbox/default.nix b/pkgs/development/python-modules/django-mailbox/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+> +    django
+> +    six
+> +  ];
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+```suggestion
+```
+Upstream's `setup.py` has no `install_requires`. Are these required to import the module?
