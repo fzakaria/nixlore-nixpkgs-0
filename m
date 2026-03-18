@@ -1,20 +1,50 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vcs2l: init at 1.1.7. vcstool: drop
-Date: Wed, 18 Mar 2026 08:06:44 +0000
-Message-ID: <499630.r3965806100@nixpkgs.nixlore.dev>
-In-Reply-To: <499630@nixpkgs.nixlore.dev>
-References: <499630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-25.11] electron_{39,40}: updates, electron_41: init at 41.0.2
+Date: Wed, 18 Mar 2026 09:03:49 +0000
+Message-ID: <499929.c4080859220@nixpkgs.nixlore.dev>
+In-Reply-To: <499929@nixpkgs.nixlore.dev>
+References: <499929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499630#pullrequestreview-3965806100
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499929#issuecomment-4080859220
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
-However, I am not a committer; you will have to wait for a committer's attention.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: hatch01 <hatch01@users.noreply.github.com>
+Command: `nixpkgs-review pr 499929`
+Commit: `d2ddb53aada4a7172d2e599f208d93b923ff023e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- deltachat-desktop
+- electron-chromedriver_39
+- electron-chromedriver_40
+- electron-chromedriver_41
+- electron_39
+- electron_39-bin
+- electron_40
+- electron_40-bin
+- electron_41
+- electron_41-bin
+- element-desktop
+- feishin
+- heroic
+- heroic-unwrapped
+- lx-music-desktop
+- netron
+- shogihome
+- signal-desktop
+- teams-for-linux
+- trilium-desktop
+- vrcx
+- webcord
+- webcord-vencord
+- zulip
