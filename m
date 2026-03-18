@@ -1,27 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 18.8.0 -> 18.9.0
-Date: Wed, 18 Mar 2026 17:35:20 +0000
-Message-ID: <501023.rc2955127853@nixpkgs.nixlore.dev>
-In-Reply-To: <501023@nixpkgs.nixlore.dev>
-References: <501023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity: 1.20.5 -> 1.20.6
+Date: Wed, 18 Mar 2026 17:41:16 +0000
+Message-ID: <500965.merged.1773855676@nixpkgs.nixlore.dev>
+In-Reply-To: <500965@nixpkgs.nixlore.dev>
+References: <500965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501023#discussion_r2955127853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500965
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-runner/fixup-script-legacy-tests.patch b/pkgs/by-name/gi/gitlab-runner/fixup-script-legacy-tests.patch
-> @@ -0,0 +1,15 @@
-> [...]
-> +@@ -59,7 +59,9 @@ func (e *Executor) Execute(ctx context.Context, script string) error {
-> + 	cmd.Stdout = e.config.Stdout
-> + 	cmd.Stderr = e.config.Stderr
-> + 	cmd.Env = e.config.Env
-> +-	cmd.Dir = e.config.WorkDir
-> ++	// On NixOS, that would be `/homeless-shelter` during the build.
-> ++	// Run the tests on the tmp directory instead.
-> ++	cmd.Dir = os.TempDir()
-
-Perhaps this is not even needed, you could add `writableTmpDirAsHomeHook` for example ?
+Merged into master as f452676bed57f6014f0ced7a580a4b67c453f92b.
