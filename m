@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: fix darwin build, add missing platform wheels
-Date: Wed, 18 Mar 2026 03:04:06 +0000
-Message-ID: <499992.merged.1773803046@nixpkgs.nixlore.dev>
-In-Reply-To: <499992@nixpkgs.nixlore.dev>
-References: <499992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgpdump: fix build
+Date: Wed, 18 Mar 2026 06:42:00 +0000
+Message-ID: <499558.merged.1773816120@nixpkgs.nixlore.dev>
+In-Reply-To: <499558@nixpkgs.nixlore.dev>
+References: <499558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499992
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499558
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a214160f092d5a3eacd6831237db8fad6f578d4a.
+Merged into master as 933382ab9c1d3d2fd2ad783a29539ef58f8f5e3d.
