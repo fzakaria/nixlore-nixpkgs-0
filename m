@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluxcd: 2.8.2 -> 2.8.3
-Date: Wed, 18 Mar 2026 11:42:06 +0000
-Message-ID: <500409.c4081843613@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 11:43:46 +0000
+Message-ID: <500409.r3967143823@nixpkgs.nixlore.dev>
 In-Reply-To: <500409@nixpkgs.nixlore.dev>
 References: <500409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500409#issuecomment-4081843613
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500409#pullrequestreview-3967143823
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @ulrikstrid
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
