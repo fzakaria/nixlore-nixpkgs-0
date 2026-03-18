@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dlms-cosem: 25.1.0 -> 2026.1.0
-Date: Wed, 18 Mar 2026 19:36:37 +0000
-Message-ID: <501115.patch.cc4044541642@nixpkgs.nixlore.dev>
-In-Reply-To: <501115@nixpkgs.nixlore.dev>
-References: <501115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport release-25.11] redmine: 6.1.1 -> 6.1.2
+Date: Wed, 18 Mar 2026 19:37:12 +0000
+Message-ID: <501056.c4085119840@nixpkgs.nixlore.dev>
+In-Reply-To: <501056@nixpkgs.nixlore.dev>
+References: <501056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501115/commits/cc404454164227024c5fc1c7873c1c0c0d87c84e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501056#issuecomment-4085119840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dlms-cosem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/dlms-cosem/default.nix b/pkgs/development/python-modules/dlms-cosem/default.nix
-index 43a2da0ef092..6d8c47105e05 100644
---- a/pkgs/development/python-modules/dlms-cosem/default.nix
-+++ b/pkgs/development/python-modules/dlms-cosem/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "dlms-cosem";
--  version = "25.1.0";
-+  version = "2026.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pwitab";
-     repo = "dlms-cosem";
-     tag = version;
--    hash = "sha256-ZsF+GUVG9bZNZE5daROQJIZZgqpjAkB/bFyre2oGu+E=";
-+    hash = "sha256-HlOU/yOED7HqjeYDIsXA6nWBBrywKdLaWe/uan57jIw=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
