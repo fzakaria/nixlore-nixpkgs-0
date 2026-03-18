@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Wed, 18 Mar 2026 23:24:19 +0000
-Message-ID: <500971.r3971356883@nixpkgs.nixlore.dev>
-In-Reply-To: <500971@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless: enforce data directory presence
+Date: Wed, 18 Mar 2026 23:25:44 +0000
+Message-ID: <500824.merged.1773876344@nixpkgs.nixlore.dev>
+In-Reply-To: <500824@nixpkgs.nixlore.dev>
+References: <500824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#pullrequestreview-3971356883
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for making tests! I only had the chance to read through part of it (apologies) and left a few comments.
+Merged into master as 5ccc71a127aacb4ecef996b188a2d4e248df65cb.
