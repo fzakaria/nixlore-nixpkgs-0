@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.15.211 -> 2.15.220
+Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-*: update
 Date: Wed, 18 Mar 2026 20:40:38 +0000
-Message-ID: <501072.merged.1773866438@nixpkgs.nixlore.dev>
-In-Reply-To: <501072@nixpkgs.nixlore.dev>
-References: <501072@nixpkgs.nixlore.dev>
+Message-ID: <501074.merged.1773866438@nixpkgs.nixlore.dev>
+In-Reply-To: <501074@nixpkgs.nixlore.dev>
+References: <501074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501074
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fcdb595c62eaccd00aa3a6e5069eef1b7edc1b3.
+Merged into master as d10666a36b96b6add6f8dbf8eb0c6aee9d1a9be5.
