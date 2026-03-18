@@ -1,18 +1,27 @@
-From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm: unable to log in
-Date: Tue, 17 Mar 2026 09:09:56 +0000
-Message-ID: <490431.c4073413297@nixpkgs.nixlore.dev>
-In-Reply-To: <490431@nixpkgs.nixlore.dev>
-References: <490431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: compile rpy files in the build phase
+Date: Wed, 18 Mar 2026 22:05:45 +0000
+Message-ID: <490290.rc2956498302@nixpkgs.nixlore.dev>
+In-Reply-To: <490290.patch.d3fb03603571@nixpkgs.nixlore.dev>
+References: <490290@nixpkgs.nixlore.dev> <490290.patch.d3fb03603571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490431#issuecomment-4073413297
-X-GitHub-Login: TheStachelfisch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490290#discussion_r2956498302
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have the same issue as well. I thought it was my configuration but it seems it's more widespread than anticipated.
-> I haven't done the debugging steps such as disabling all extensions and whatnot but I'm seeing the same logs making me believe it's not related to something I installed directly.
+> diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+> @@ -34,16 +34,34 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -  dontBuild = true;
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +
+> +    substituteInPlace game/config.rpy --replace-fail 0.0.0-localbuild ${finalAttrs.version}
+> +
+> +    runHook postConfigure
+> +  '';
 
-From my testing and debugging, the extensions did not affect the issue nor did any dconf settings.
+That is not a configurePhase but postPatch instead.
