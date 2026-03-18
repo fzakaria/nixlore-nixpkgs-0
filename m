@@ -1,21 +1,56 @@
-From: "sheevy" <sheevy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siomon: init at 0.2.2
-Date: Wed, 18 Mar 2026 17:25:55 +0000
-Message-ID: <501034.c4084292120@nixpkgs.nixlore.dev>
-In-Reply-To: <501034@nixpkgs.nixlore.dev>
-References: <501034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.10.10 -> 0.10.11
+Date: Wed, 18 Mar 2026 17:27:55 +0000
+Message-ID: <500860.c4084305953@nixpkgs.nixlore.dev>
+In-Reply-To: <500860@nixpkgs.nixlore.dev>
+References: <500860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501034#issuecomment-4084292120
-X-GitHub-Login: sheevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500860#issuecomment-4084305953
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hekazu Shall I add `passthru.updateScript = nix-update-script { };` to get [r-ryantm](https://wiki.nixos.org/wiki/R-ryantm) to update this package automatically? Will that work?
+## `nixpkgs-review` result
 
-EDIT:
-ok, I managed to locally run `nix-shell maintainers/scripts/update.nix --argstr package siomon` to replicate (hopefully) what the bot does. And it worked.
-So I'll add that, to ease maintenance burden.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I would appreciate if you could re-approve after those changes
+Command: `nixpkgs-review pr 500860 --package uv --package uv.tests`
+Commit: `6049239d980cae1567a3122c096d2c6aa3828fa0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
