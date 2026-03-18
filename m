@@ -1,50 +1,68 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xprin: init at 0.2.0
-Date: Wed, 18 Mar 2026 10:51:00 +0000
-Message-ID: <500985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xprin: init at 0.2.0
+Date: Wed, 18 Mar 2026 10:51:01 +0000
+Message-ID: <500985.patch.aa286def5daf@nixpkgs.nixlore.dev>
+In-Reply-To: <500985@nixpkgs.nixlore.dev>
+References: <500985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500985/commits/aa286def5dafebe4b4f1518bb957883352b57d7d
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Crossplane testing framework for render and schema validation
-
-https://github.com/crossplane-contrib/xprin
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500985
-base-commit: b77216976be24d39f8b12a68ba42e1f69503b491
+ pkgs/by-name/xp/xprin/package.nix | 43 +++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/xp/xprin/package.nix
+
+diff --git a/pkgs/by-name/xp/xprin/package.nix b/pkgs/by-name/xp/xprin/package.nix
+new file mode 100644
+index 000000000000..4935d1e2b3b9
+--- /dev/null
++++ b/pkgs/by-name/xp/xprin/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "xprin";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "crossplane-contrib";
++    repo = "xprin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5qRPzrMAW7gw5fv5rgR9hOrZreeWXj/UFyMQAzpCA0s=";
++  };
++
++  vendorHash = "sha256-mFICxQ0WHPFxHJ5wmElqcRMOvExKWmX2XXCRQCWbXoI=";
++
++  subPackages = [
++    "cmd/xprin"
++    "cmd/xprin-helpers"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/crossplane-contrib/xprin/internal/version.version=v${finalAttrs.version}"
++  ];
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Crossplane testing framework for render and schema validation";
++    homepage = "https://github.com/crossplane-contrib/xprin";
++    changelog = "https://github.com/crossplane-contrib/xprin/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      LorenzBischof
++    ];
++    mainProgram = "xprin";
++  };
++})
