@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/24] cups-brother-hl1210w: migrate to by-name, use autoPatchelfHook
-Date: Wed, 18 Mar 2026 01:21:40 +0000
-Message-ID: <500886.patch.de61c5c27874@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/24] cups-brother-hl2260d: migrate to by-name, use autoPatchelfHook
+Date: Wed, 18 Mar 2026 01:21:41 +0000
+Message-ID: <500886.patch.5a78d5abd4b4@nixpkgs.nixlore.dev>
 In-Reply-To: <500886@nixpkgs.nixlore.dev>
 References: <500886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/de61c5c278744e313f90b38ac5d575ddc6eadf43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/5a78d5abd4b4efc13d3fed3fa8fc5018d69da09c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,239 +14,264 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Gemini 3.1 Pro
 ---
- .../cu/cups-brother-hl1210w/package.nix       |  98 ++++++++++++++++
- pkgs/misc/cups/drivers/hl1210w/default.nix    | 106 ------------------
+ .../cu/cups-brother-hl2260d/package.nix       | 107 +++++++++++++++
+ pkgs/misc/cups/drivers/hl2260d/default.nix    | 122 ------------------
  pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 98 insertions(+), 108 deletions(-)
- create mode 100644 pkgs/by-name/cu/cups-brother-hl1210w/package.nix
- delete mode 100644 pkgs/misc/cups/drivers/hl1210w/default.nix
+ 3 files changed, 107 insertions(+), 124 deletions(-)
+ create mode 100644 pkgs/by-name/cu/cups-brother-hl2260d/package.nix
+ delete mode 100644 pkgs/misc/cups/drivers/hl2260d/default.nix
 
-diff --git a/pkgs/by-name/cu/cups-brother-hl1210w/package.nix b/pkgs/by-name/cu/cups-brother-hl1210w/package.nix
+diff --git a/pkgs/by-name/cu/cups-brother-hl2260d/package.nix b/pkgs/by-name/cu/cups-brother-hl2260d/package.nix
 new file mode 100644
-index 000000000000..b557ce54efad
+index 000000000000..49f3eb54feb0
 --- /dev/null
-+++ b/pkgs/by-name/cu/cups-brother-hl1210w/package.nix
-@@ -0,0 +1,98 @@
++++ b/pkgs/by-name/cu/cups-brother-hl2260d/package.nix
+@@ -0,0 +1,107 @@
 +{
 +  lib,
-+  pkgsi686Linux,
 +  fetchurl,
++  debugLvl ? "0",
++  pkgsi686Linux,
 +}:
 +
 +let
-+  version = "3.0.1-1";
-+  cupsdeb = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf101546/hl1210wcupswrapper-${version}.i386.deb";
-+    sha256 = "0395mnw6c7qpjgjch9in5q9p2fjdqvz9bwfwp6q1hzhs08ryk7w0";
-+  };
++  version = "3.2.0-1";
 +  lprdeb = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf101547/hl1210wlpr-${version}.i386.deb";
-+    sha256 = "1sl3g2cd4a2gygryrr27ax3qaa65cbirz3kzskd8afkwqpmjyv7j";
++    url = "https://download.brother.com/welcome/dlf102692/hl2260dlpr-${version}.i386.deb";
++    hash = "sha256-R+cM2SKc/MP6keo3PUrKXPC6a2dEQQdBunrpNtAHlH0=";
++  };
++
++  cupsdeb = fetchurl {
++    url = "https://download.brother.com/welcome/dlf102693/hl2260dcupswrapper-${version}.i386.deb";
++    hash = "sha256-k6+ulZVoFTpEY6WJ9TO9Rzp2c4dwPqL3NY5/XYJpvOc=";
 +  };
 +in
 +pkgsi686Linux.stdenv.mkDerivation {
-+  pname = "cups-brother-hl1210W";
++  pname = "cups-brother-hl2260d";
 +  inherit version;
-+
-+  srcs = [
-+    lprdeb
-+    cupsdeb
-+  ];
 +
 +  nativeBuildInputs = [
 +    pkgsi686Linux.makeWrapper
-+    pkgsi686Linux.autoPatchelfHook
 +    pkgsi686Linux.dpkg
++    pkgsi686Linux.autoPatchelfHook
 +  ];
 +
 +  buildInputs = [
 +    pkgsi686Linux.cups
 +    pkgsi686Linux.ghostscript
-+    pkgsi686Linux.a2ps
++    pkgsi686Linux.perl
 +  ];
 +
-+  dontUnpack = true;
++  dontBuild = true;
++
++  unpackPhase = ''
++    mkdir -p $out
++    dpkg-deb -x ${cupsdeb} $out
++    dpkg-deb -x ${lprdeb} $out
++  '';
++
++  patchPhase = ''
++    # Patch lpr
++    INFDIR=$out/opt/brother/Printers/HL2260D/inf
++    LPDDIR=$out/opt/brother/Printers/HL2260D/lpd
++
++    substituteInPlace $LPDDIR/filter_HL2260D \
++      --replace-fail "BR_PRT_PATH =~" "BR_PRT_PATH = \"$out/opt/brother/Printers/HL2260D\"; #" \
++      --replace-fail "PRINTER =~" "PRINTER = \"HL2260D\"; #"
++
++    # Patch cupswrapper
++    WRAPPER=$out/opt/brother/Printers/HL2260D/cupswrapper/brother_lpdwrapper_HL2260D
++    PAPER_CFG=$out/opt/brother/Printers/HL2260D/cupswrapper/paperconfigml1
++
++    substituteInPlace $WRAPPER \
++      --replace-fail "basedir =~" "basedir = \"$out/opt/brother/Printers/HL2260D\"; #" \
++      --replace-fail "PRINTER =~" "PRINTER = \"HL2260D\"; #" \
++      --replace-fail "\$DEBUG=0;" "\$DEBUG=${debugLvl};"
++    substituteInPlace $WRAPPER \
++      --replace-fail "\`cp " "\`cp -p " \
++      --replace-fail "\$TEMPRC\`" "\$TEMPRC; chmod a+rw \$TEMPRC\`" \
++      --replace-fail "\`mv " "\`cp -p "
++    # This config script make this assumption that the *.ppd are found in a global location `/etc/cups/ppd`.
++    substituteInPlace $PAPER_CFG \
++      --replace-fail "/etc/cups/ppd" "$out/share/cups/model"
++  '';
 +
 +  installPhase = ''
-+    # install lpr
-+    dpkg-deb -x ${lprdeb} $out
++    mkdir -p $out/share/cups/model
++    ln -s $out/opt/brother/Printers/HL2260D/cupswrapper/brother-HL2260D-cups-en.ppd $out/share/cups/model
 +
-+    substituteInPlace $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
-+      --replace /opt "$out/opt"
-+
-+    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1210W/lpd/psconvert2
-+
-+    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/psconvert2 \
-+      --prefix PATH ":" ${
++    mkdir -p $out/lib/cups/filter/
++    makeWrapper \
++      $out/opt/brother/Printers/HL2260D/cupswrapper/brother_lpdwrapper_HL2260D \
++      $out/lib/cups/filter/brother_lpdwrapper_HL2260D \
++      --prefix PATH : ${
 +        lib.makeBinPath [
-+          pkgsi686Linux.gnused
 +          pkgsi686Linux.coreutils
-+          pkgsi686Linux.gawk
++          pkgsi686Linux.gnugrep
++          pkgsi686Linux.gnused
 +        ]
 +      }
-+    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
++
++    wrapProgram $out/opt/brother/Printers/HL2260D/lpd/filter_HL2260D \
 +      --prefix PATH ":" ${
 +        lib.makeBinPath [
 +          pkgsi686Linux.ghostscript
-+          pkgsi686Linux.a2ps
-+          pkgsi686Linux.file
-+          pkgsi686Linux.gnused
-+          pkgsi686Linux.coreutils
-+        ]
-+      }
-+
-+    # install cups
-+    dpkg-deb -x ${cupsdeb} $out
-+
-+    substituteInPlace $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W --replace /opt "$out/opt"
-+
-+    mkdir -p $out/lib/cups/filter $out/share/cups/model
-+    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W $out/lib/cups/filter/brother_lpdwrapper_HL1210W
-+    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother-HL1210W-cups-en.ppd $out/share/cups/model/
-+    # cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
-+    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
-+
-+    wrapProgram $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W \
-+      --prefix PATH ":" ${
-+        lib.makeBinPath [
-+          pkgsi686Linux.gnused
-+          pkgsi686Linux.coreutils
-+          pkgsi686Linux.gawk
++          pkgsi686Linux.which
 +        ]
 +      }
 +  '';
 +
 +  meta = {
 +    homepage = "http://www.brother.com/";
-+    description = "Brother HL1210W printer driver";
++    description = "Brother HL-2260D printer driver";
 +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +    license = lib.licenses.unfree;
-+    platforms = lib.platforms.linux;
-+    downloadPage = "https://support.brother.com/g/b/downloadlist.aspx?c=nz&lang=en&prod=hl1210w_eu_as&os=128";
++    platforms = [
++      "x86_64-linux"
++      "i686-linux"
++    ];
++    downloadPage = "https://support.brother.com/g/b/downloadtop.aspx?c=cn_ot&lang=en&prod=hl2260d_cn";
++    maintainers = with lib.maintainers; [ u2x1 ];
 +  };
 +}
-diff --git a/pkgs/misc/cups/drivers/hl1210w/default.nix b/pkgs/misc/cups/drivers/hl1210w/default.nix
+diff --git a/pkgs/misc/cups/drivers/hl2260d/default.nix b/pkgs/misc/cups/drivers/hl2260d/default.nix
 deleted file mode 100644
-index 9dbe1ffe56a7..000000000000
---- a/pkgs/misc/cups/drivers/hl1210w/default.nix
+index 7b7b5928550d..000000000000
+--- a/pkgs/misc/cups/drivers/hl2260d/default.nix
 +++ /dev/null
-@@ -1,106 +0,0 @@
+@@ -1,122 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  pkgsi686Linux,
 -  fetchurl,
 -  cups,
 -  dpkg,
 -  gnused,
 -  makeWrapper,
 -  ghostscript,
--  file,
--  a2ps,
 -  coreutils,
--  gawk,
+-  perl,
+-  gnugrep,
+-  which,
+-  debugLvl ? "0",
 -}:
 -
 -let
--  version = "3.0.1-1";
--  cupsdeb = fetchurl {
--    url = "https://download.brother.com/welcome/dlf101546/hl1210wcupswrapper-${version}.i386.deb";
--    sha256 = "0395mnw6c7qpjgjch9in5q9p2fjdqvz9bwfwp6q1hzhs08ryk7w0";
--  };
+-  version = "3.2.0-1";
 -  lprdeb = fetchurl {
--    url = "https://download.brother.com/welcome/dlf101547/hl1210wlpr-${version}.i386.deb";
--    sha256 = "1sl3g2cd4a2gygryrr27ax3qaa65cbirz3kzskd8afkwqpmjyv7j";
+-    url = "https://download.brother.com/welcome/dlf102692/hl2260dlpr-${version}.i386.deb";
+-    hash = "sha256-R+cM2SKc/MP6keo3PUrKXPC6a2dEQQdBunrpNtAHlH0=";
+-  };
+-
+-  cupsdeb = fetchurl {
+-    url = "https://download.brother.com/welcome/dlf102693/hl2260dcupswrapper-${version}.i386.deb";
+-    hash = "sha256-k6+ulZVoFTpEY6WJ9TO9Rzp2c4dwPqL3NY5/XYJpvOc=";
 -  };
 -in
 -stdenv.mkDerivation {
--  pname = "cups-brother-hl1210W";
+-  pname = "cups-brother-hl2260d";
 -  inherit version;
 -
--  srcs = [
--    lprdeb
--    cupsdeb
+-  nativeBuildInputs = [
+-    makeWrapper
+-    dpkg
 -  ];
--  nativeBuildInputs = [ makeWrapper ];
 -  buildInputs = [
 -    cups
 -    ghostscript
--    dpkg
--    a2ps
+-    perl
 -  ];
--  dontUnpack = true;
+-
+-  dontPatchELF = true;
+-  dontBuild = true;
+-
+-  unpackPhase = ''
+-    mkdir -p $out
+-    dpkg-deb -x ${cupsdeb} $out
+-    dpkg-deb -x ${lprdeb} $out
+-  '';
+-
+-  patchPhase = ''
+-    # Patch lpr
+-    INFDIR=$out/opt/brother/Printers/HL2260D/inf
+-    LPDDIR=$out/opt/brother/Printers/HL2260D/lpd
+-
+-    substituteInPlace $LPDDIR/filter_HL2260D \
+-      --replace "BR_PRT_PATH =~" "BR_PRT_PATH = \"$out/opt/brother/Printers/HL2260D\"; #" \
+-      --replace "PRINTER =~" "PRINTER = \"HL2260D\"; #"
+-
+-    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-      $INFDIR/braddprinter
+-    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-      $LPDDIR/brprintconflsr3
+-    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-      $LPDDIR/rawtobr3
+-
+-    # Patch cupswrapper
+-    WRAPPER=$out/opt/brother/Printers/HL2260D/cupswrapper/brother_lpdwrapper_HL2260D
+-    PAPER_CFG=$out/opt/brother/Printers/HL2260D/cupswrapper/paperconfigml1
+-
+-    substituteInPlace $WRAPPER \
+-      --replace "basedir =~" "basedir = \"$out/opt/brother/Printers/HL2260D\"; #" \
+-      --replace "PRINTER =~" "PRINTER = \"HL2260D\"; #" \
+-      --replace "\$DEBUG=0;" "\$DEBUG=${debugLvl};"
+-    substituteInPlace $WRAPPER \
+-      --replace "\`cp " "\`cp -p " \
+-      --replace "\$TEMPRC\`" "\$TEMPRC; chmod a+rw \$TEMPRC\`" \
+-      --replace "\`mv " "\`cp -p "
+-    # This config script make this assumption that the *.ppd are found in a global location `/etc/cups/ppd`.
+-    substituteInPlace $PAPER_CFG \
+-      --replace "/etc/cups/ppd" "$out/share/cups/model"
+-  '';
 -
 -  installPhase = ''
--    # install lpr
--    dpkg-deb -x ${lprdeb} $out
+-    mkdir -p $out/share/cups/model
+-    ln -s $out/opt/brother/Printers/HL2260D/cupswrapper/brother-HL2260D-cups-en.ppd $out/share/cups/model
 -
--    substituteInPlace $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
--      --replace /opt "$out/opt"
--
--    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1210W/lpd/psconvert2
--
--    patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1210W/lpd/brprintconflsr3
--    patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1210W/lpd/rawtobr3
--    patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1210W/inf/braddprinter
--
--    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/psconvert2 \
--      --prefix PATH ":" ${
+-    mkdir -p $out/lib/cups/filter/
+-    makeWrapper \
+-      $out/opt/brother/Printers/HL2260D/cupswrapper/brother_lpdwrapper_HL2260D \
+-      $out/lib/cups/filter/brother_lpdwrapper_HL2260D \
+-      --prefix PATH : ${
 -        lib.makeBinPath [
--          gnused
 -          coreutils
--          gawk
+-          gnugrep
+-          gnused
 -        ]
 -      }
--    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
+-
+-    wrapProgram $out/opt/brother/Printers/HL2260D/lpd/filter_HL2260D \
 -      --prefix PATH ":" ${
 -        lib.makeBinPath [
 -          ghostscript
--          a2ps
--          file
--          gnused
--          coreutils
--        ]
--      }
--
--    # install cups
--    dpkg-deb -x ${cupsdeb} $out
--
--    substituteInPlace $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W --replace /opt "$out/opt"
--
--    mkdir -p $out/lib/cups/filter $out/share/cups/model
--    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W $out/lib/cups/filter/brother_lpdwrapper_HL1210W
--    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother-HL1210W-cups-en.ppd $out/share/cups/model/
--    # cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
--    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
--
--    wrapProgram $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W \
--      --prefix PATH ":" ${
--        lib.makeBinPath [
--          gnused
--          coreutils
--          gawk
+-          which
 -        ]
 -      }
 -  '';
 -
 -  meta = {
 -    homepage = "http://www.brother.com/";
--    description = "Brother HL1210W printer driver";
+-    description = "Brother HL-2260D printer driver";
 -    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 -    license = lib.licenses.unfree;
--    platforms = lib.platforms.linux;
--    downloadPage = "https://support.brother.com/g/b/downloadlist.aspx?c=nz&lang=en&prod=hl1210w_eu_as&os=128";
+-    platforms = [
+-      "x86_64-linux"
+-      "i686-linux"
+-    ];
+-    downloadPage = "https://support.brother.com/g/b/downloadtop.aspx?c=cn_ot&lang=en&prod=hl2260d_cn";
+-    maintainers = with lib.maintainers; [ u2x1 ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d56546c2cc4..68364b6063f9 100644
+index 68364b6063f9..53738193d825 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -11113,8 +11113,6 @@ with pkgs;
  
    dcpj785dw-cupswrapper = (callPackage ../misc/cups/drivers/brother/dcpj785dw { }).cupswrapper;
  
--  cups-brother-hl1210w = pkgsi686Linux.callPackage ../misc/cups/drivers/hl1210w { };
+-  cups-brother-hl2260d = pkgsi686Linux.callPackage ../misc/cups/drivers/hl2260d { };
 -
-   cups-brother-hl2260d = pkgsi686Linux.callPackage ../misc/cups/drivers/hl2260d { };
- 
    cups-brother-hl3140cw = pkgsi686Linux.callPackage ../misc/cups/drivers/hl3140cw { };
+ 
+   cups-brother-hll2340dw = pkgsi686Linux.callPackage ../misc/cups/drivers/hll2340dw { };
