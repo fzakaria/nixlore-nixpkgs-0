@@ -1,25 +1,28 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Wed, 18 Mar 2026 03:27:19 +0000
-Message-ID: <500271.c4079370435@nixpkgs.nixlore.dev>
-In-Reply-To: <500271@nixpkgs.nixlore.dev>
-References: <500271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bpftrace: 0.24.2 -> 0.25.0
+Date: Wed, 18 Mar 2026 03:34:16 +0000
+Message-ID: <500268.c4079389420@nixpkgs.nixlore.dev>
+In-Reply-To: <500268@nixpkgs.nixlore.dev>
+References: <500268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4079370435
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500268#issuecomment-4079389420
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven't looked at sieve in 2.4 yet
+@illustris wants to merge this PR.
 
-FWIW Sieve/IMAPSieve is fine in 2.4 with just the settings options for what I'm using it for minus sieve.pipeBins, see for example [my configuration](https://git.dblsaiko.net/systems/tree/configurations/polaris/dovecot.nix#n120). They added [sieve_script_bin_path](https://doc.dovecot.org/main/core/plugins/sieve.html#sieve_script_bin_path) which is really nice (and also works correctly now as opposed to when 2.4 initially released). I haven't used sieve.scripts before but considering I copied what it was doing wrt the file copying when I added imapsieve.mailbox and that isn't necessary anymore, that should also be fine for 2.4. I think pipeBins is the only thing worth keeping for 2.4.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: illustris is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-> The `enableImap`, `enablePop3`, `enableLmtp` options can go, too.
-
-Good point, they add nothing of value now. Away they go.
-
-> I have strong opinions about `enablePAM` too, if you want to hear them.
-
-Sure, what about it?
+:x: Pull Request could not be merged (#305350)
