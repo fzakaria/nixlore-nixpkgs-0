@@ -1,19 +1,17 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dovecot: init at 2.4.2
-Date: Wed, 18 Mar 2026 04:50:56 +0000
-Message-ID: <500892.r3965013192@nixpkgs.nixlore.dev>
-In-Reply-To: <500892@nixpkgs.nixlore.dev>
-References: <500892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: skip flaky test on macOS
+Date: Wed, 18 Mar 2026 04:53:01 +0000
+Message-ID: <500926.r3965023389@nixpkgs.nixlore.dev>
+In-Reply-To: <500926@nixpkgs.nixlore.dev>
+References: <500926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500892#pullrequestreview-3965013192
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500926#pullrequestreview-3965023389
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't think there's much to say about this one. LGTM
-
-Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 1388 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
