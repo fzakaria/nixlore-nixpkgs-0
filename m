@@ -1,33 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.garminconnect: 0.2.38 -> 0.2.40
-Date: Wed, 18 Mar 2026 09:25:13 +0000
-Message-ID: <500788.c4080996944@nixpkgs.nixlore.dev>
-In-Reply-To: <500788@nixpkgs.nixlore.dev>
-References: <500788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextpnr: 0.9-unstable-2026-02-08 -> 0.10
+Date: Wed, 18 Mar 2026 09:26:06 +0000
+Message-ID: <500969.r3966319655@nixpkgs.nixlore.dev>
+In-Reply-To: <500969@nixpkgs.nixlore.dev>
+References: <500969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500788#issuecomment-4080996944
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500969#pullrequestreview-3966319655
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 500788`
-Commit: `88742887ec5654e27349f14fb716946b13ee333d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- garmin-grafana
-- garmin-grafana.dist
-- home-assistant-custom-components.garmin_connect
-- python313Packages.garminconnect
-- python313Packages.garminconnect.dist
-- python314Packages.garminconnect
-- python314Packages.garminconnect.dist
+Reviewed-by: gonsolo <gonsolo@users.noreply.github.com>
