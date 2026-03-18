@@ -1,20 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "agersant" <agersant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.devpi-server: 6.19.1 -> 6.19.2
-Date: Wed, 18 Mar 2026 18:55:09 +0000
-Message-ID: <500882.rc2955582730@nixpkgs.nixlore.dev>
-In-Reply-To: <500882.patch.8587acb79f65@nixpkgs.nixlore.dev>
-References: <500882@nixpkgs.nixlore.dev> <500882.patch.8587acb79f65@nixpkgs.nixlore.dev>
+Subject: Re: gpu-screen-recorder-gtk: cannot record, `kms server died or never started`
+Date: Wed, 18 Mar 2026 18:58:10 +0000
+Message-ID: <500936.c4084924715@nixpkgs.nixlore.dev>
+In-Reply-To: <500936@nixpkgs.nixlore.dev>
+References: <500936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500882#discussion_r2955582730
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500936#issuecomment-4084924715
+X-GitHub-Login: agersant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-
-```suggestion
-    packaging
-    packaging-legacy
-```
+Thank you again! I do have `programs.nushell.enable` turned on, but it's the [home-manager option](https://github.com/nix-community/home-manager/blob/release-25.11/modules/programs/nushell.nix) of the same name. Sorry for the beginner question: I'm not sure if this is user-error of if I should expect the home-manager option to update `environment.shells` (in which case I can open a ticket there).
