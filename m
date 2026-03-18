@@ -1,15 +1,24 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nim: huge refactor of packages
-Date: Wed, 18 Mar 2026 13:04:04 +0000
-Message-ID: <496960.c4082389103@nixpkgs.nixlore.dev>
-In-Reply-To: <496960@nixpkgs.nixlore.dev>
-References: <496960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compress-pptx: init at 1.3.1
+Date: Wed, 18 Mar 2026 16:47:28 +0000
+Message-ID: <496652.rc2954834347@nixpkgs.nixlore.dev>
+In-Reply-To: <496652.patch.a670cfb10050@nixpkgs.nixlore.dev>
+References: <496652@nixpkgs.nixlore.dev> <496652.patch.a670cfb10050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#issuecomment-4082389103
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496652#discussion_r2954834347
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 should this be added to the tracing issue of 26.05, instead of the milestone?
+> diff --git a/pkgs/by-name/co/compress-pptx/package.nix b/pkgs/by-name/co/compress-pptx/package.nix
+> @@ -0,0 +1,50 @@
+> +{
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +  lib,
+> +  pkgs,
+> +}:
+
+Avoid taking the entire `pkgs` set just to access `ffmpeg`/`imagemagick`. In `pkgs/by-name/*/package.nix` the common pattern is to pass runtime deps as explicit function arguments (e.g. `ffmpeg`) to keep the derivation interface small and reduce accidental coupling to `pkgs`.
