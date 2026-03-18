@@ -1,77 +1,698 @@
 From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libbassopus: init at 2.4.3.1
-Date: Wed, 18 Mar 2026 16:32:35 +0000
-Message-ID: <501068.patch.92c5ec27800d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rizu: init at 0-unstable-2026-11-02
+Date: Wed, 18 Mar 2026 16:32:36 +0000
+Message-ID: <501068.patch.3d8dd0a6cdc2@nixpkgs.nixlore.dev>
 In-Reply-To: <501068@nixpkgs.nixlore.dev>
 References: <501068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501068/commits/92c5ec27800d559d2e3927b32af7fe0643157c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501068/commits/3d8dd0a6cdc208152d1ae444534ecd5bdad881f6
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
- .../libraries/audio/libbass/default.nix       | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 29 insertions(+)
+ pkgs/by-name/ri/rizu/keep-search-path.patch  |  66 +++
+ pkgs/by-name/ri/rizu/package.nix             | 464 +++++++++++++++++++
+ pkgs/by-name/ri/rizu/update.sh               |  42 ++
+ pkgs/by-name/ri/rizu/urls.lua                |   1 +
+ pkgs/by-name/ri/rizu/writable-userdata.patch |  67 +++
+ 5 files changed, 640 insertions(+)
+ create mode 100644 pkgs/by-name/ri/rizu/keep-search-path.patch
+ create mode 100644 pkgs/by-name/ri/rizu/package.nix
+ create mode 100755 pkgs/by-name/ri/rizu/update.sh
+ create mode 100644 pkgs/by-name/ri/rizu/urls.lua
+ create mode 100644 pkgs/by-name/ri/rizu/writable-userdata.patch
 
-diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
-index 020f7aa1f095..e82ce43dbe80 100644
---- a/pkgs/development/libraries/audio/libbass/default.nix
-+++ b/pkgs/development/libraries/audio/libbass/default.nix
-@@ -114,6 +114,31 @@ let
-       };
-       buildInputs = [ libbass ];
-     };
+diff --git a/pkgs/by-name/ri/rizu/keep-search-path.patch b/pkgs/by-name/ri/rizu/keep-search-path.patch
+new file mode 100644
+index 000000000000..67e2565144ad
+--- /dev/null
++++ b/pkgs/by-name/ri/rizu/keep-search-path.patch
+@@ -0,0 +1,66 @@
++--- a/main.lua
+++++ b/main.lua
++@@ -1,3 +1,10 @@
+++-- The launcher supplies this LÖVE option; keep it out of the game's raw arguments.
+++for i = #arg, 1, -1 do
+++	if arg[i] == "--fused" then
+++		table.remove(arg, i)
+++	end
+++end
+++
++ if arg[2] == "cli" then
++ 	table.remove(arg, 1)
++ 	table.remove(arg, 1)
++@@ -66,32 +73,6 @@
++ else
++ 	print("starting from current directory")
++ 	root = source
++-end
++-
++-if jit.os == "Windows" then
++-	local winapi = require("winapi")
++-	winapi.putenv("PATH", ("%s;%s"):format(winapi.getenv("PATH"), root .. "/bin/win64"))
++-	winapi.chdir(root)
++-elseif jit.os == "Linux" then
++-	local ldlp = os.getenv("LD_LIBRARY_PATH")
++-	if not ldlp or not ldlp:find("bin/linux64") then
++-		ffi.cdef("int setenv(const char *name, const char *value, int overwrite);")
++-		ffi.C.setenv("LD_LIBRARY_PATH", (ldlp or "") .. ":" .. root .. "/bin/linux64", true)
++-		os.execute(("%q %q &"):format(arg[-2], arg[1]))
++-		return os.exit()
++-	end
++-	ffi.cdef("int chdir(const char *path);")
++-	ffi.C.chdir(root)
++-elseif jit.os == "OSX" then
++-	local ldlp = os.getenv("DYLD_FALLBACK_LIBRARY_PATH")
++-	if not ldlp or not ldlp:find("bin/mac64") then
++-		ffi.cdef("int setenv(const char *name, const char *value, int overwrite);")
++-		ffi.C.setenv("DYLD_FALLBACK_LIBRARY_PATH", root .. "/bin/mac64", true)
++-		--os.execute(("%q %q &"):format(arg[-2], arg[1]))
++-		--return os.exit()
++-	end
++-	ffi.cdef("int chdir(const char *path);")
++-	ffi.C.chdir(root)
++ end
++ 
++ love.errorhandler = require("errhand")
++--- a/aqua/pkg.lua
+++++ b/aqua/pkg.lua
++@@ -105,13 +105,13 @@
++ end
++ 
++ function pkg.export_lua()
++-	package.path = pkg.compile_path()
++-	package.cpath = pkg.compile_cpath()
+++	package.path = pkg.compile_path() .. ";" .. package.path
+++	package.cpath = pkg.compile_cpath() .. ";" .. package.cpath
++ end
++ 
++ function pkg.export_love()
++-	love.filesystem.setRequirePath(pkg.compile_path())
++-	love.filesystem.setCRequirePath(pkg.compile_cpath())
+++	love.filesystem.setRequirePath(pkg.compile_path() .. ";" .. love.filesystem.getRequirePath())
+++	love.filesystem.setCRequirePath(pkg.compile_cpath() .. ";" .. love.filesystem.getCRequirePath())
++ end
++ 
++ ---@param package_path string
+diff --git a/pkgs/by-name/ri/rizu/package.nix b/pkgs/by-name/ri/rizu/package.nix
+new file mode 100644
+index 000000000000..fe251ecaafb6
+--- /dev/null
++++ b/pkgs/by-name/ri/rizu/package.nix
+@@ -0,0 +1,464 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  makeWrapper,
++  coreutils,
++  cacert,
++  makeDesktopItem,
++  copyDesktopItems,
++  desktopToDarwinBundle,
++  love,
++  sdl3,
++  harfbuzz,
++  openal,
++  luajit,
++  imagemagick,
++  ffmpeg,
++  zlib,
++  libbass,
++  libbass_fx,
++  libbassmix,
++  libbassopus,
++  discord-rpc,
++  fftw,
++  libiconvReal,
++  rtmidi,
++  sqlite,
++  p7zip,
++  sse2neon,
++}:
 +
-+    bassopus = {
-+      h = {
-+        linux = "c/bassopus.h";
-+        darwin = "c/bassopus.h";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rizu";
++  version = "0-unstable-2026-11-02";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "semyon422";
++    repo = "rizu";
++    # to get the commit hash of the latest version:
++    # download https://dl.rizu.su/rizu.zip and extract version.lua from the bundled .love file
++    rev = "cf4603379dcab949d3510b8c31d1d3e421df6ec0";
++    fetchSubmodules = true;
++    postCheckout = "git -C $out show -s --format=%ct HEAD > $out/.gitdate";
++    hash = "sha256-/QaXIXrSNMKIm5zb2XwobseptTHI0ncrldVIvzXgcqg=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++    imagemagick
++  ]
++  ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
++
++  patches = [
++    # Keep game assets read-only and write user data to the LÖVE save directory.
++    ./writable-userdata.patch
++
++    # do not change LD_LIBRARY_PATH, LUA_PATH, and LUA_CPATH
++    ./keep-search-path.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace version.lua \
++      --replace-fail 'commit = ""' 'commit = "${finalAttrs.src.rev}"' \
++      --replace-fail 'date = ""' "date = \"$(date -u -d @$(cat .gitdate))\""
++
++    cp ${finalAttrs.passthru.urls} sphere/persistence/ConfigModel/urls.lua
++
++    substituteInPlace rizu/config/Settings.lua \
++      --replace-fail 'config:setDefaultBoolean(m.auto_update, true)' \
++        'config:setDefaultBoolean(m.auto_update, false)'
++
++    substituteInPlace rizu/net/NetworkService{,_test}.lua \
++      --replace-fail '"resources/certs/cacert.pem"' '"${cacert}/etc/ssl/certs/ca-bundle.crt"'
++  '';
++
++  # The upstream Makefile manages server deployment rather than building the game.
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    phome=$out/share/rizu
++    mkdir -p $phome
++
++    find -type f \( -name '*.c' -o -name '*.lua' -o -name '*.sql' \) -exec cp -a --parents {} $phome \;
++    # This Markdown file is loaded at startup, alongside the Lua modules.
++    cp --parents rizu/ai/SystemPrompt.md $phome
++    cp -a resources $phome
++    cp -a userdata $out/share/rizu-userdata
++
++    makeWrapper ${lib.getExe finalAttrs.passthru.love} $out/bin/rizu \
++      --add-flags $phome \
++      --add-flags --fused \
++      --set RIZU_DISABLE_UPDATE 1 \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          coreutils
++          ffmpeg
++        ]
++      }" \
++      --prefix LUA_PATH ";" "$phome/?.lua;$phome/?/init.lua;$phome/aqua/?.lua;$phome/aqua/?/init.lua;${
++        lib.concatMapStringsSep ";" luajit.pkgs.getLuaPath finalAttrs.passthru.luaModules
++      }" \
++      --prefix LUA_CPATH ";" "${
++        lib.concatMapStringsSep ";" luajit.pkgs.getLuaCPath finalAttrs.passthru.luaModules
++      };${finalAttrs.passthru.video}/lib/?.so;${finalAttrs.passthru.lovemidi}/lib/?${stdenv.hostPlatform.extensions.sharedLibrary}" \
++      --suffix ${
++        if stdenv.hostPlatform.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH" else "LD_LIBRARY_PATH"
++      } : "${
++        # https://github.com/semyon422/rizu/tree/110f01ef82bc3f137433bab98fac505ee8fd9dca/bin/linux64
++        lib.makeLibraryPath [
++          zlib
++          libbass
++          libbass_fx
++          libbassmix
++          libbassopus
++          discord-rpc
++          fftw
++          libiconvReal
++          rtmidi
++          sqlite
++          finalAttrs.passthru.minacalc
++          finalAttrs.passthru.lovemidi
++          finalAttrs.passthru.lib7z
++          finalAttrs.passthru.needle
++          finalAttrs.passthru.video
++        ]
++      }" \
++      --run '
++        ${
++          if stdenv.hostPlatform.isDarwin then
++            ''rizu_data="$HOME/Library/Application Support/rizu"''
++          else
++            ''rizu_data="''${XDG_DATA_HOME:-$HOME/.local/share}/rizu"''
++        }
++        if [ ! -d "$rizu_data/userdata" ]; then
++          mkdir -p "$rizu_data" || exit 1
++          cp -r '$out/share/rizu-userdata' "$rizu_data/userdata" || exit 1
++          chmod -R u+w "$rizu_data/userdata" || exit 1
++        fi
++        cd "$rizu_data" || exit 1
++      '
++
++    mkdir -p $out/share/icons/hicolor/512x512/apps
++    ln -s $phome/resources/logo.png $out/share/icons/hicolor/512x512/apps/rizu.png
++    for size in 16 32 48 64 128 256; do
++      dir=$out/share/icons/hicolor/''${size}x$size/apps
++      mkdir -p "$dir"
++      magick $phome/resources/logo.png -resize ''${size}x$size "$dir/rizu.png"
++    done
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "rizu";
++      desktopName = "Rizu";
++      comment = finalAttrs.meta.description;
++      exec = "rizu %U";
++      icon = "rizu";
++      categories = [ "Game" ];
++    })
++  ];
++
++  passthru = {
++    # Rizu uses filesystem and graphics APIs from LÖVE 12 nightly builds.
++    # Remove when LOVE 12 is released and is packaged in nixpkgs.
++    love =
++      (love.override {
++        inherit luajit;
++        SDL2 = sdl3;
++        withLuajit = true;
++      }).overrideAttrs
++        (oldAttrs: {
++          version = "11.5-unstable-2026-10-29";
++
++          src = fetchFromGitHub {
++            owner = "love2d";
++            repo = "love";
++            rev = "f50dadd5cede6c5a4db4f7623ca43c15a8ca888a";
++            hash = "sha256-CWtwrHk6d9l0KBPtxRtAcWRm20B4lbKWphoZKNXqzks=";
++          };
++
++          postPatch =
++            (oldAttrs.postPatch or "")
++            + lib.optionalString stdenv.hostPlatform.isDarwin ''
++              # https://github.com/love2d/love/issues/2354
++              echo 'target_compile_options(love_graphics_metal PRIVATE -fobjc-arc)' >> CMakeLists.txt
++            '';
++
++          buildInputs = oldAttrs.buildInputs ++ [
++            harfbuzz
++            zlib
++          ];
++
++          # Apple's OpenAL framework lacks the OpenAL Soft extension headers
++          cmakeFlags =
++            oldAttrs.cmakeFlags
++            ++ lib.optionals stdenv.hostPlatform.isDarwin [
++              (lib.cmakeFeature "OPENAL_INCLUDE_DIR" "${lib.getDev openal}/include/AL")
++              (lib.cmakeFeature "OPENAL_LIBRARY" "${lib.getLib openal}/lib/libopenal.dylib")
++            ];
++
++          # LÖVE 12 provides a Linux install target and a versioned library name.
++          installPhase =
++            if stdenv.hostPlatform.isLinux then
++              ''
++                runHook preInstall
++
++                cmake --install .
++
++                runHook postInstall
++              ''
++            else
++              oldAttrs.installPhase;
++        });
++
++    luaModules = luajit.pkgs.requiredLuaModules (
++      with luajit.pkgs;
++      [
++        luasocket
++        luaossl
++        luasec
++        bcrypt
++        md5
++        utf8
++        lsqlite3
++        etlua
++        luacov
++        luacov-reporter-lcov
++        nginx-lua-prometheus
++        enet
++      ]
++    );
++
++    needle = stdenv.mkDerivation {
++      pname = "rizu-needle";
++      inherit (finalAttrs) version;
++      src = "${finalAttrs.src}/aqua/ai/needle/src";
++
++      buildPhase = ''
++        runHook preBuild
++
++        $CC -std=c11 -shared -fPIC -fvisibility=hidden -DNEEDLE_RUNTIME_BUILD \
++          needle_runtime.c needle_tokenizer.c needle_kernels.c -lm \
++          -o libneedle_runtime${stdenv.hostPlatform.extensions.sharedLibrary}
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        install -Dm755 libneedle_runtime${stdenv.hostPlatform.extensions.sharedLibrary} \
++          $out/lib/libneedle_runtime${stdenv.hostPlatform.extensions.sharedLibrary}
++
++        runHook postInstall
++      '';
++
++      meta = {
++        platforms = lib.platforms.unix;
++        inherit (finalAttrs.meta) maintainers license;
 +      };
-+      version = "2.4.3.1";
-+      so = {
-+        i686_linux = "libs/x86/libbassopus.so";
-+        x86_64-linux = "libs/x86_64/libbassopus.so";
-+        armv7l-linux = "libs/armhf/libbassopus.so";
-+        aarch64-linux = "libs/aarch64/libbassopus.so";
-+        x86_64-darwin = "libbassopus.dylib";
-+        aarch64-darwin = "libbassopus.dylib";
-+      };
-+      url = {
-+        linux = "https://web.archive.org/web/20260318004727/https://www.un4seen.com/files/bassopus24-linux.zip";
-+        darwin = "https://web.archive.org/web/20260319021519/https://www.un4seen.com/files/bassopus24-osx.zip";
-+      };
-+      hash = {
-+        linux = "sha256-eFqgsUjyypCqXohySCCq5OKPijTA+XulhQzQsMnaX1E=";
-+        darwin = "sha256-g19vA+FdGSbBuiH9OG+4zZL4QZnHYADSDMVEaiIny64=";
-+      };
-+      buildInputs = [ libbass ];
 +    };
-   };
- 
-   dropBass =
-@@ -122,6 +147,9 @@ let
-       pname = "lib${name}";
-       inherit (bass) version;
- 
-+      __structuredAttrs = true;
-+      strictDeps = true;
 +
-       src = fetchurl {
-         url = bass.url.${stdenv.hostPlatform.parsed.kernel.name};
-         hash = bass.hash.${stdenv.hostPlatform.parsed.kernel.name};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15a349229925..9db00abe5dd9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5469,6 +5469,7 @@ with pkgs;
-   libbass_fx = (callPackage ../development/libraries/audio/libbass { }).bass_fx;
-   libbassmidi = (callPackage ../development/libraries/audio/libbass { }).bassmidi;
-   libbassmix = (callPackage ../development/libraries/audio/libbass { }).bassmix;
-+  libbassopus = (callPackage ../development/libraries/audio/libbass { }).bassopus;
- 
-   libcamera-qcam = callPackage ../by-name/li/libcamera/package.nix { withQcam = true; };
- 
++    lib7z = stdenv.mkDerivation {
++      pname = "rizu-lib7z";
++      version = finalAttrs.version;
++
++      src = fetchurl {
++        url = "https://www.7-zip.org/a/lzma2600.7z";
++        hash = "sha256-a30MjtGmcRLVM35FMuzcuf0uq4sfa7VBmfm2pie1Bsw=";
++        meta.license = lib.licenses.publicDomain;
++      };
++
++      nativeBuildInputs = [ p7zip ];
++      unpackCmd = "7z x $curSrc C && cp ${finalAttrs.src}/aqua/7z.c C/7z.c";
++
++      buildPhase = ''
++        runHook preBuild
++
++        # https://github.com/semyon422/aqua/blob/20b8a7d9f582b7b7a5da22646676303df561320b/7z.c#L11-L15
++        $CC ${lib.optionalString stdenv.hostPlatform.isLinux "-D_GNU_SOURCE "}-shared -fPIC \
++          -o lib7z.${if stdenv.hostPlatform.isDarwin then "dylib" else "so"} 7z.c
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        lib=lib7z.${if stdenv.hostPlatform.isDarwin then "dylib" else "so"}
++        install -Dm644 $lib $out/lib/$lib
++
++        runHook postInstall
++      '';
++
++      meta = {
++        platforms = lib.platforms.unix;
++        inherit (finalAttrs.meta) maintainers license;
++      };
++    };
++
++    video = stdenv.mkDerivation {
++      pname = "rizu-video";
++      version = finalAttrs.version;
++
++      src = "${finalAttrs.src}/aqua/video.c";
++      unpackCmd = "mkdir source && cp $curSrc source/video.c";
++
++      buildInputs = [
++        ffmpeg
++        luajit
++      ];
++
++      buildPhase = ''
++        runHook preBuild
++
++        # https://github.com/semyon422/aqua/blob/20b8a7d9f582b7b7a5da22646676303df561320b/video.c#L3
++        $CC -fPIC -shared -o video.so video.c \
++          -lavformat -lavcodec -lswscale -lavutil -lluajit-5.1 -lm
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        mkdir -p $out/lib
++        cp video.so $out/lib
++
++        runHook postInstall
++      '';
++
++      meta = {
++        platforms = lib.platforms.unix;
++        inherit (finalAttrs.meta) maintainers license;
++      };
++    };
++
++    minacalc = stdenv.mkDerivation {
++      pname = "minacalc";
++      version = "0-unstable-2025-07-06";
++
++      src = fetchFromGitHub {
++        owner = "Nimue-lua";
++        repo = "minacalc-standalone";
++        rev = "ffff66ace74fc77c779a0f1f0cca62740dd90a60";
++        hash = "sha256-/G2pPrX2qnSUd7DqE47ln2E9lEjYKV5rImjapCrUuno=";
++      };
++
++      # https://github.com/Nimue-lua/minacalc-standalone/blob/ffff66ace74fc77c779a0f1f0cca62740dd90a60/MinaCalc/PatternModHelpers.h#L6-L11
++      buildInputs = lib.optional stdenv.hostPlatform.isAarch64 sse2neon;
++
++      buildPhase = ''
++        runHook preBuild
++
++        $CXX -DSTANDALONE_CALC -std=c++20 -shared -fPIC \
++          MinaCalc/MinaCalc.cpp API.cpp -lm \
++          -o libminacalc${stdenv.hostPlatform.extensions.sharedLibrary}
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        lib=libminacalc${stdenv.hostPlatform.extensions.sharedLibrary}
++        install -Dm644 $lib $out/lib/$lib
++
++        runHook postInstall
++      '';
++
++      meta = {
++        description = "Standalone version of MinaCalc along with a C API for easy access and bindings";
++        homepage = "https://github.com/Nimue-lua/minacalc-standalone";
++        # https://github.com/kangalio/minacalc-standalone/blob/38687d1fc43994652e9808eae4e9d63b167bc27b/LICENSE.txt
++        license = lib.licenses.mit;
++        inherit (finalAttrs.meta) maintainers;
++        platforms = lib.platforms.unix;
++      };
++    };
++
++    lovemidi = stdenv.mkDerivation {
++      pname = "lovemidi";
++      version = "0-unstable-2024-02-26";
++
++      src = fetchFromGitHub {
++        owner = "SiENcE";
++        repo = "lovemidi";
++        rev = "9c4e2a17c7abc3a8eaf068d24c85cc4ab87f30cf";
++        hash = "sha256-Cw1j7aDY8PA/HFv6xYI4XJFSDr1qVYkHU6o56JUZ+k4=";
++      };
++
++      postPatch = ''
++        substituteInPlace src/luamidi.cpp --replace-fail '#include "RtMidi.h"' '#include <rtmidi/RtMidi.h>'
++      '';
++
++      buildInputs = [
++        rtmidi
++        luajit
++      ];
++
++      buildPhase = ''
++        runHook preBuild
++
++        $CXX -DluaL_reg=luaL_Reg -shared -fPIC src/luamidi.cpp -lluajit-5.1 -lrtmidi \
++          -o luamidi.${if stdenv.hostPlatform.isDarwin then "0.1.dylib" else "so.0.1"}
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        lib=luamidi${stdenv.hostPlatform.extensions.sharedLibrary}
++        lib_v=luamidi.${if stdenv.hostPlatform.isDarwin then "0.1.dylib" else "so.0.1"}
++        install -Dm644 $lib_v $out/lib/$lib_v
++        ln -s $out/lib/$lib_v $out/lib/$lib
++        install -Dm644 README.md $out/share/doc/lovemidi/README.md
++
++        runHook postInstall
++      '';
++
++      meta = {
++        description = "Give LÖVE a midi i/o interface; based on luamidi and rtmidi";
++        homepage = "https://github.com/jdeeny/lovemidi";
++        license = lib.licenses.mit; # Declared in README.md.
++        platforms = lib.platforms.unix;
++        inherit (finalAttrs.meta) maintainers;
++      };
++    };
++
++    urls = ./urls.lua;
++
++    updateScript = ./update.sh;
++  };
++
++  meta = {
++    description = "Open-source rhythm game";
++    homepage = "https://rizu.su";
++    downloadPage = "https://rizu.su/download";
++    license = with lib.licenses; [
++      gpl3Only
++      # the repo contains some 3rd party code with different licenses
++      mit
++      free # some 3rd party codes have broken upstream link and missing license files
++    ];
++    maintainers = with lib.maintainers; [ ulysseszhan ];
++    # MinaCalc requires either x86 SSE or AArch64 NEON, and BASS has prebuilt binaries.
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
++    mainProgram = "rizu";
++  };
++})
+diff --git a/pkgs/by-name/ri/rizu/update.sh b/pkgs/by-name/ri/rizu/update.sh
+new file mode 100755
+index 000000000000..3b570b3a2549
+--- /dev/null
++++ b/pkgs/by-name/ri/rizu/update.sh
+@@ -0,0 +1,42 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl unzip jq common-updater-scripts stylua
++
++set -euo pipefail
++
++tmpdir=$(mktemp -d)
++trap 'rm -rf "$tmpdir"' EXIT
++
++curl --fail --location --retry 3 --output "$tmpdir/rizu.zip" https://dl.rizu.su/rizu.zip
++unzip -j "$tmpdir/rizu.zip" "*.love" -d "$tmpdir"
++love_files=("$tmpdir/"*.love)
++if [[ ${#love_files[@]} != 1 || ! -f ${love_files[0]} ]]; then
++  echo "Expected exactly one .love file in the release archive" >&2
++  exit 1
++fi
++unzip "${love_files[0]}" version.lua sphere/persistence/ConfigModel/urls.lua -d "$tmpdir"
++
++rev=$(sed -n 's/.*commit[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$tmpdir/version.lua")
++if [[ ! $rev =~ ^[0-9a-f]{40}$ ]]; then
++  echo "Invalid release commit: $rev" >&2
++  exit 1
++fi
++
++urls_path="$tmpdir/sphere/persistence/ConfigModel/urls.lua"
++stylua --indent-type Spaces --indent-width 2 "$urls_path"
++cp "$urls_path" "$(nix-instantiate --eval --expr 'toString (import ./. { }).rizu.passthru.urls' | tr -d '"')"
++
++old_rev=$(nix-instantiate --eval --expr '(import ./. { }).rizu.src.rev' | tr -d '"')
++if [[ "$rev" == "$old_rev" ]]; then
++  echo "Already up to date: $rev" >&2
++  exit 0
++fi
++
++curl_args=()
++if [[ -n ${GITHUB_TOKEN:-} ]]; then
++  curl_args+=(--header "Authorization: Bearer $GITHUB_TOKEN")
++fi
++raw_date=$(curl --fail --silent --show-error "${curl_args[@]}" "https://api.github.com/repos/semyon422/rizu/commits/$rev" | jq -er '.commit.committer.date')
++version="0-unstable-$(echo "$raw_date" | cut -d'T' -f1)"
++
++echo "$version $rev" >&2
++update-source-version rizu "$version" --rev="$rev"
+diff --git a/pkgs/by-name/ri/rizu/urls.lua b/pkgs/by-name/ri/rizu/urls.lua
+new file mode 100644
+index 000000000000..e71a600f4bee
+--- /dev/null
++++ b/pkgs/by-name/ri/rizu/urls.lua
+@@ -0,0 +1 @@
++return { servers = { { name = "Rizu", url = "wss://rizu.su/ws" } }, update = "https://dl.rizu.su/files.json" }
+diff --git a/pkgs/by-name/ri/rizu/writable-userdata.patch b/pkgs/by-name/ri/rizu/writable-userdata.patch
+new file mode 100644
+index 000000000000..021bf7fe7106
+--- /dev/null
++++ b/pkgs/by-name/ri/rizu/writable-userdata.patch
+@@ -0,0 +1,67 @@
++--- a/conf.lua
+++++ b/conf.lua
++@@ -1,6 +1,6 @@
++ ---@param t {[string]: any|table}
++ function love.conf(t)
++-	t.identity = nil
+++	t.identity = "rizu"
++ 	t.appendidentity = true
++ 	t.console = true
++ 	t.accelerometerjoystick = true
++--- a/main.lua
+++++ b/main.lua
++@@ -96,9 +96,7 @@
++ 
++ love.errorhandler = require("errhand")
++ 
++-love.filesystem.unmountCommonPath("appsavedir")
++-love.filesystem.unmountFullPath(root)
++-assert(love.filesystem.mountFullPath(root, "/", "readwrite", false))
+++-- Keep the source read-only and use the default writable save directory.
++ 
++ require("log_print").install("userdata/log.txt", true)
++ 
++--- a/rizu/api/VideoExport.lua
+++++ b/rizu/api/VideoExport.lua
++@@ -56,7 +56,7 @@
++ function VideoExport:makePath(name, extension)
++ 	love.filesystem.createDirectory(DIRECTORY)
++ 	name = name:gsub('[<>:"/\\|?*%c]', "_")
++-	return ("%s/%s/%s.%s"):format(love.filesystem.getSource(), DIRECTORY, name, extension or "webp")
+++	return ("%s/%s/%s.%s"):format(love.filesystem.getSaveDirectory(), DIRECTORY, name, extension or "webp")
++ end
++ 
++ ---@class rizu.api.VideoExport.Options
++--- a/rizu/app/ScreenshotModel.lua
+++++ b/rizu/app/ScreenshotModel.lua
++@@ -39,7 +39,7 @@
++ ---Opens a saved screenshot in the system viewer.
++ ---@param path string As onSaved sends it.
++ function ScreenshotModel.open(path)
++-	love.system.openURL("file://" .. love.filesystem.getSource() .. "/" .. path)
+++	love.system.openURL("file://" .. love.filesystem.getSaveDirectory() .. "/" .. path)
++ end
++ 
++ ---@param open boolean?
++--- a/rizu/dlc/DlcManager.lua
+++++ b/rizu/dlc/DlcManager.lua
++@@ -31,7 +31,7 @@
++ 	self.tasks = {} ---@type {[string|number]: rizu.dlc.DlcTask}
++ 	self.onTaskUpdated = Observable()
++ 	self.onDlcCompletedSignal = Observable()
++-	self.workingDirectory = love.filesystem.getSource()
+++	self.workingDirectory = love.filesystem.getSaveDirectory()
++ end
++ 
++ function DlcManager:load()
++--- a/rizu/select/services/LocationDirectoryOpener.lua
+++++ b/rizu/select/services/LocationDirectoryOpener.lua
++@@ -12,7 +12,7 @@
++ ---@param getSourceBaseDirectory? fun(): string
++ ---@param openURL? fun(url: string)
++ function LocationDirectoryOpener:new(getSource, getSourceBaseDirectory, openURL)
++-	self.getSource = getSource or love.filesystem.getSource
+++	self.getSource = getSource or love.filesystem.getSaveDirectory
++ 	self.getSourceBaseDirectory = getSourceBaseDirectory or love.filesystem.getSourceBaseDirectory
++ 	self.openURL = openURL or love.system.openURL
++ end
