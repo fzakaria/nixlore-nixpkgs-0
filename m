@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.pkginfo2
-Date: Wed, 18 Mar 2026 15:22:44 +0000
-Message-ID: <500230.closed.1773847364@nixpkgs.nixlore.dev>
-In-Reply-To: <500230@nixpkgs.nixlore.dev>
-References: <500230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghunt: 2.3.3 -> 2.3.4
+Date: Wed, 18 Mar 2026 15:34:01 +0000
+Message-ID: <500533.r3968800723@nixpkgs.nixlore.dev>
+In-Reply-To: <500533@nixpkgs.nixlore.dev>
+References: <500533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500533#pullrequestreview-3968800723
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
