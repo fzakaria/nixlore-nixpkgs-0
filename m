@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stoolap: init at 0.3.7
-Date: Wed, 18 Mar 2026 16:45:58 +0000
-Message-ID: <500725.r3969329213@nixpkgs.nixlore.dev>
-In-Reply-To: <500725@nixpkgs.nixlore.dev>
-References: <500725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: init at 0.20.14
+Date: Wed, 18 Mar 2026 16:47:02 +0000
+Message-ID: <500722.c4084018624@nixpkgs.nixlore.dev>
+In-Reply-To: <500722@nixpkgs.nixlore.dev>
+References: <500722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500725#pullrequestreview-3969329213
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500722#issuecomment-4084018624
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tbh, no idea how to use it, but the prompt opens, so good enough for me. note that i'm not a merger, and you'll need someone else with commit access to merge your PR
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Why are we closing in favor of older version?
