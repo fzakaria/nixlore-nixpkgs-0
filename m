@@ -1,52 +1,33 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "Cassie" <37855219+CodeF53@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add content-visibility: auto
-Date: Wed, 18 Mar 2026 08:21:58 +0000
-Message-ID: <500960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add content-visibility: auto
+Date: Wed, 18 Mar 2026 08:21:59 +0000
+Message-ID: <500960.patch.c90739d2c676@nixpkgs.nixlore.dev>
+In-Reply-To: <500960@nixpkgs.nixlore.dev>
+References: <500960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500960/commits/c90739d2c676aebda0ee810420a7cd32728c8c4b
 X-GitHub-Login: CodeF53
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds `content-visibility: auto` to `.chapter` improving rendering performance by skipping the rendering of off-screen content of the manual.
-
-With this change, Largest Contentful Paint (LCP) takes `0.07s`, versus `0.22s` without\*. While this sounds very small, the change feels significant in Firefox based browsers (which I couldn't get google lighthouse tools working on)
-
-\* - benchmarks ran on Helium Browser Version 0.9.4.1 (Official Build, Chromium 145.0.7632.116)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+adding `content-visibility: auto` to `.chapter` improves rendering
+performance by skipping the rendering of off-screen content of the
+manual.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500960
-base-commit: e6143863b7948c8924142952ea57a10859e6bfc1
+ doc/style.css | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/doc/style.css b/doc/style.css
+index a4bb35d923b4..7549ee2e1145 100644
+--- a/doc/style.css
++++ b/doc/style.css
+@@ -490,3 +490,7 @@ div.appendix .variablelist .term {
+   font-family: Roboto;
+   src: url(Roboto.ttf);
+ }
++
++.chapter {
++  content-visibility: auto;
++}
