@@ -1,19 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "DroidCoil" <DroidCoil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
-Date: Tue, 17 Mar 2026 20:46:02 +0000
-Message-ID: <477049.r3963674270@nixpkgs.nixlore.dev>
-In-Reply-To: <477049@nixpkgs.nixlore.dev>
-References: <477049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Dwarf Fortress Cmake 4 Update
+Date: Wed, 18 Mar 2026 19:39:51 +0000
+Message-ID: <476960.closed.1773862791@nixpkgs.nixlore.dev>
+In-Reply-To: <476960@nixpkgs.nixlore.dev>
+References: <476960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#pullrequestreview-3963674270
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476960
+X-GitHub-Login: DroidCoil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's a great idea to have your firewall defaults depend on the kernel version.
-
-If there's no good reason left to stay with iptables as a default, we should rather change the default unconditionally IMO.
-
-In any case, a release notes entry should be added.
+Closed without merging.
