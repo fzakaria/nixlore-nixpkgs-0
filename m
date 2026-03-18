@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-bamboo: 1.0.9 -> 1.0.10
-Date: Wed, 18 Mar 2026 20:44:53 +0000
-Message-ID: <501008.r3970740102@nixpkgs.nixlore.dev>
-In-Reply-To: <501008@nixpkgs.nixlore.dev>
-References: <501008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-table-extra: 5.1.10 -> 5.1.11
+Date: Wed, 18 Mar 2026 20:45:09 +0000
+Message-ID: <501009.r3970742021@nixpkgs.nixlore.dev>
+In-Reply-To: <501009@nixpkgs.nixlore.dev>
+References: <501009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501008#pullrequestreview-3970740102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501009#pullrequestreview-3970742021
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
