@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gigamonster256" <gigamonster256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyworxcloud: 6.0.5 -> 6.1.0
-Date: Wed, 18 Mar 2026 15:18:12 +0000
-Message-ID: <500943.r3968670579@nixpkgs.nixlore.dev>
-In-Reply-To: <500943@nixpkgs.nixlore.dev>
-References: <500943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh-unwrapped: fix postInstall cleanup
+Date: Wed, 18 Mar 2026 15:18:28 +0000
+Message-ID: <500839.c4083374769@nixpkgs.nixlore.dev>
+In-Reply-To: <500839@nixpkgs.nixlore.dev>
+References: <500839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500943#pullrequestreview-3968670579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500839#issuecomment-4083374769
+X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+the upstream package uses canExecute which appears to be strictly weaker than emulatorAvailable + emulator (which simply becomes `exec` in the case canExecute is true) https://github.com/NixOS/nixpkgs/blob/13993f4b5cc0be94fc5cc495e80f33d0bc9f495c/lib/systems/default.nix#L376-L400
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+it looks like in the 4.2.0 -> 4.3.0 upgrade #494893 mostly copied over the upstream package.nix, but didn't notice the canExecute vs emulatorAvailable difference (originally added in #400493) so they dropped the `emulator` usage
