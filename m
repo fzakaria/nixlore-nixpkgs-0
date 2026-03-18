@@ -1,17 +1,15 @@
-From: "gigamonster256" <gigamonster256@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh-unwrapped: fix postInstall cleanup
-Date: Wed, 18 Mar 2026 15:18:28 +0000
-Message-ID: <500839.c4083374769@nixpkgs.nixlore.dev>
-In-Reply-To: <500839@nixpkgs.nixlore.dev>
-References: <500839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composer-require-checker: 4.21.0 -> 4.22.0
+Date: Wed, 18 Mar 2026 15:19:08 +0000
+Message-ID: <501002.merged.1773847148@nixpkgs.nixlore.dev>
+In-Reply-To: <501002@nixpkgs.nixlore.dev>
+References: <501002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500839#issuecomment-4083374769
-X-GitHub-Login: gigamonster256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the upstream package uses canExecute which appears to be strictly weaker than emulatorAvailable + emulator (which simply becomes `exec` in the case canExecute is true) https://github.com/NixOS/nixpkgs/blob/13993f4b5cc0be94fc5cc495e80f33d0bc9f495c/lib/systems/default.nix#L376-L400
-
-it looks like in the 4.2.0 -> 4.3.0 upgrade #494893 mostly copied over the upstream package.nix, but didn't notice the canExecute vs emulatorAvailable difference (originally added in #400493) so they dropped the `emulator` usage
+Merged into master as 85cc47db2372d0a308939e22a76ae60732c796d6.
