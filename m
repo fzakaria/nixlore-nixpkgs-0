@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pywaze: 1.1.1 -> 1.2.0
-Date: Wed, 18 Mar 2026 16:05:18 +0000
-Message-ID: <500482.r3969034835@nixpkgs.nixlore.dev>
-In-Reply-To: <500482@nixpkgs.nixlore.dev>
-References: <500482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: init at 0.20.11
+Date: Wed, 18 Mar 2026 16:05:40 +0000
+Message-ID: <500403.c4083728161@nixpkgs.nixlore.dev>
+In-Reply-To: <500403@nixpkgs.nixlore.dev>
+References: <500403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500482#pullrequestreview-3969034835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500403#issuecomment-4083728161
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Closing in favor of #498228
