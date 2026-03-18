@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpftrace: 0.24.2 -> 0.25.0
-Date: Wed, 18 Mar 2026 22:23:11 +0000
-Message-ID: <500268.c4085943387@nixpkgs.nixlore.dev>
-In-Reply-To: <500268@nixpkgs.nixlore.dev>
-References: <500268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lixPackageSets.lix_2_94.lix: 2.94.0 -> 2.94.1, lixPackageSets.lix_2_95: init at 2.95.1
+Date: Wed, 18 Mar 2026 22:57:14 +0000
+Message-ID: <500176.c4086109043@nixpkgs.nixlore.dev>
+In-Reply-To: <500176@nixpkgs.nixlore.dev>
+References: <500176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500268#issuecomment-4085943387
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500176#issuecomment-4086109043
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Related:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2867
+- https://github.com/NixOS/nixpkgs/pull/497193 (can drop patch from PR and merge after 2.94.1)
+- https://github.com/NixOS/nixpkgs/pull/499793 (potential conflicts, but none of the releases include the required patch as far as I know)
