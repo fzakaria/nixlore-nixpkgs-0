@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-studio: 3.1.10-unstable-2025-12-12 -> continuous-unstable-2025-12-17
-Date: Sun, 15 Mar 2026 22:14:57 +0000
-Message-ID: <471580.closed.1773612897@nixpkgs.nixlore.dev>
-In-Reply-To: <471580@nixpkgs.nixlore.dev>
-References: <471580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splix: modernize
+Date: Wed, 18 Mar 2026 07:15:12 +0000
+Message-ID: <471596.c4080252872@nixpkgs.nixlore.dev>
+In-Reply-To: <471596@nixpkgs.nixlore.dev>
+References: <471596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471580
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471596#issuecomment-4080252872
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471596`
+Commit: `5f1e7b7f5495b46c6d4905331f7d6ae9970bce54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- splix
