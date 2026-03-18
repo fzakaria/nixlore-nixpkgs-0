@@ -1,33 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] python3Packages.google-cloud-resource-manager: unpin protobuf
-Date: Wed, 18 Mar 2026 01:26:59 +0000
-Message-ID: <500888.patch.6f1aefc163ec@nixpkgs.nixlore.dev>
-In-Reply-To: <500888@nixpkgs.nixlore.dev>
-References: <500888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] actual-server: 26.2.1 -> 26.3.0
+Date: Wed, 18 Mar 2026 01:27:15 +0000
+Message-ID: <500828.r3964524336@nixpkgs.nixlore.dev>
+In-Reply-To: <500828@nixpkgs.nixlore.dev>
+References: <500828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500888/commits/6f1aefc163ec285aa1c8c5d46ae5f5b05c9b2995
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500828#pullrequestreview-3964524336
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-resource-manager/default.nix  | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-index fc77bddb0c02..177ccc5495d4 100644
---- a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-@@ -25,6 +25,10 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "protobuf"
-+  ];
-+
-   dependencies = [
-     google-api-core
-     google-cloud-core
+Reviewed-by: yash-garg <yash-garg@users.noreply.github.com>
