@@ -1,27 +1,17 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-nu: 0.9.0 -> 0.17.2
-Date: Wed, 18 Mar 2026 07:11:38 +0000
-Message-ID: <497904.c4080237551@nixpkgs.nixlore.dev>
-In-Reply-To: <497904@nixpkgs.nixlore.dev>
-References: <497904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kurbopy: 0.11.1 -> 0.13.1
+Date: Wed, 18 Mar 2026 07:23:55 +0000
+Message-ID: <497695.r3965625663@nixpkgs.nixlore.dev>
+In-Reply-To: <497695@nixpkgs.nixlore.dev>
+References: <497695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497904#issuecomment-4080237551
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497695#pullrequestreview-3965625663
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 497904`
-Commit: `14a6311b3eb95757deaaad90464fe1007183f785`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- http-nu
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
