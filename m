@@ -1,15 +1,24 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredwg: 0.13.3 -> 0.13.4
-Date: Wed, 18 Mar 2026 23:16:43 +0000
-Message-ID: <501139.c4086215393@nixpkgs.nixlore.dev>
-In-Reply-To: <501139@nixpkgs.nixlore.dev>
-References: <501139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] curl: 8.18.0 -> 8.19.0
+Date: Wed, 18 Mar 2026 23:17:06 +0000
+Message-ID: <501169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501139#issuecomment-4086215393
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #499006.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501169
+base-commit: 91ac97df0c587537e06385a96e8cdf95d1507f49
