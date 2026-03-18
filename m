@@ -1,17 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.114.0 -> 0.115.0
-Date: Wed, 18 Mar 2026 02:51:22 +0000
-Message-ID: <500551.r3964716689@nixpkgs.nixlore.dev>
-In-Reply-To: <500551@nixpkgs.nixlore.dev>
-References: <500551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.13.2 -> 7.13.4
+Date: Wed, 18 Mar 2026 02:55:49 +0000
+Message-ID: <500166.merged.1773802549@nixpkgs.nixlore.dev>
+In-Reply-To: <500166@nixpkgs.nixlore.dev>
+References: <500166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500551#pullrequestreview-3964716689
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500166
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bryango <bryango@users.noreply.github.com>
+Merged into master as d0951ec3b50df0b80b525798f08740021ee0edc5.
