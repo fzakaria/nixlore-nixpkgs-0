@@ -1,34 +1,27 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc_unpacker: fix build with boost 1.89
-Date: Wed, 18 Mar 2026 07:11:29 +0000
-Message-ID: <500944.patch.be02859e0b42@nixpkgs.nixlore.dev>
-In-Reply-To: <500944@nixpkgs.nixlore.dev>
-References: <500944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot-mcp: init at 0-unstable-2026-01-30
+Date: Wed, 18 Mar 2026 07:11:38 +0000
+Message-ID: <500941.rc2951380281@nixpkgs.nixlore.dev>
+In-Reply-To: <500941.patch.e124f6d65dfe@nixpkgs.nixlore.dev>
+References: <500941@nixpkgs.nixlore.dev> <500941.patch.e124f6d65dfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500944/commits/be02859e0b42114d3708f19cc13ed0b3fe0950a9
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500941#discussion_r2951380281
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arc_unpacker/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/go/godot-mcp/package.nix b/pkgs/by-name/go/godot-mcp/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +  nodePackages,
+> +}:
+> +
+> +buildNpmPackage rec {
+> +  pname = "godot-mcp";
+> +  version = "0-unstable-2026-01-30";
 
-diff --git a/pkgs/by-name/ar/arc_unpacker/package.nix b/pkgs/by-name/ar/arc_unpacker/package.nix
-index 1d75fce17a12..302c9a9fd32f 100644
---- a/pkgs/by-name/ar/arc_unpacker/package.nix
-+++ b/pkgs/by-name/ar/arc_unpacker/package.nix
-@@ -41,6 +41,11 @@ stdenv.mkDerivation {
-     substituteInPlace CMakeLists.txt --replace-fail \
-       'cmake_minimum_required(VERSION 2.8.8)' \
-       'cmake_minimum_required(VERSION 3.10)'
-+
-+    # boost 1.89 no longer provides boost_system as a separate CMake component
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'find_package(Boost COMPONENTS filesystem system REQUIRED)' \
-+      'find_package(Boost COMPONENTS filesystem REQUIRED)'
-   '';
- 
-   nativeBuildInputs = [
+Upstream has not done a release tag. So I'm keeping this 0. (But it should have been "0.1.1" according to the commit itself.) But then, GitHub will fail to consider that a real tag. It's not. So...
