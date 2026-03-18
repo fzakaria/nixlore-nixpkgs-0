@@ -1,84 +1,54 @@
-From: "steelman" <steelman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/xserver: `xserver.nix` doesn't enable any window manager by default
-Date: Wed, 18 Mar 2026 20:00:09 +0000
-Message-ID: <501127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyjwt: 2.11.0 -> 2.12.1
+Date: Wed, 18 Mar 2026 20:00:27 +0000
+Message-ID: <501128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501127
-X-GitHub-Login: steelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501128
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/jpadilla/pyjwt/compare/2.11.0...2.12.1
 
-- Stable (25.11)
+Changelog: https://github.com/jpadilla/pyjwt/blob/2.12.1/CHANGELOG.rst
 
-### Describe the bug
+fixes https://github.com/NixOS/nixpkgs/issues/500142
 
-In a minimal default configuration lightdm does not start X11 session. Apparently no window/desktop manager is enabled along with lightdm in `xserver.nix`. When I set `services.xserver.windowManager.awesome.enable` to `true`, rebuilt the system **and** restarted `display-manager.service`, I was finally able to log into an X11 session.
+Not sure what to do about 25.11 since https://github.com/jpadilla/pyjwt/commit/051ea341b5573fe3edcd53042f347929b92c2b92 doesn't apply cleanly.
 
-### Steps to reproduce
+## Things done
 
-1. Boot the minimal ISO image to install NixOS
-2. run `nixos-generate-config`
-3. uncomment `services.xserver.enable = true;`
-4. run `nixos-install` and reboot
-5. try logging in as a normal user
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Lightdm starts an X11 session with some default window/desktop manager.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-/var/log/lightdm/lightdm.log.old:[+1115.30s] DEBUG: Seat seat0: Failed to find session configuration default
-/var/log/lightdm/lightdm.log.old:[+1115.30s] DEBUG: Seat seat0: Can't find session 'default'
-
-
-lightdm tries to open `/nix/store/i9qxi7827jwbs3793p4i39nrmv44lylb-desktops/share/xsessions/default.desktop` but fails because the directory is empty.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.76, NixOS, 25.11 (Xantusia), 25.11.7702.48652e9d5aea`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/dkhiwsn2mxi293907klnpzdwa6m2xb0i-nixos-25.11.7702.48652e9d5aea/nixos`
-
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/501127
+GitHub: https://github.com/NixOS/nixpkgs/pull/501128
+base-commit: 61babc56729d8029469557bada6e425ff1dde10f
