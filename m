@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: 4.4.12 -> 4.4.17
-Date: Wed, 18 Mar 2026 09:24:27 +0000
-Message-ID: <500373.c4080991795@nixpkgs.nixlore.dev>
-In-Reply-To: <500373@nixpkgs.nixlore.dev>
-References: <500373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfetch: 8.5.1 -> 8.5.4
+Date: Wed, 18 Mar 2026 10:13:58 +0000
+Message-ID: <500279.c4081297232@nixpkgs.nixlore.dev>
+In-Reply-To: <500279@nixpkgs.nixlore.dev>
+References: <500279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500373#issuecomment-4080991795
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500279#issuecomment-4081297232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #500973
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500279`
+Commit: `bfa4863d312d31485e9f286c171c4dc4ea1afe0d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerdfetch
