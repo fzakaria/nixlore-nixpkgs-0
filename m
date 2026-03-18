@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] mfcl2700dnlpr: migrate to by-name
-Date: Wed, 18 Mar 2026 01:21:35 +0000
-Message-ID: <500886.patch.6b593b28e45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] samsung-unified-linux-driver_1_00_37: migrate to by-name
+Date: Wed, 18 Mar 2026 01:21:36 +0000
+Message-ID: <500886.patch.0e8c9f8876f1@nixpkgs.nixlore.dev>
 In-Reply-To: <500886@nixpkgs.nixlore.dev>
 References: <500886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/6b593b28e45c451ddfd23a9861716bb8d0f8e7b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/0e8c9f8876f1ef9def19d4c62b20a86ab8d3765d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,159 +14,250 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Gemini 3.1 Pro
 ---
- pkgs/by-name/mf/mfcl2700dnlpr/package.nix     | 58 ++++++++++++++++
- .../cups/drivers/mfcl2700dnlpr/default.nix    | 66 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 58 insertions(+), 68 deletions(-)
- create mode 100644 pkgs/by-name/mf/mfcl2700dnlpr/package.nix
- delete mode 100644 pkgs/misc/cups/drivers/mfcl2700dnlpr/default.nix
+ .../package.nix                               | 108 ++++++++++++++++++
+ pkgs/misc/cups/drivers/samsung/1.00.37.nix    | 108 ------------------
+ pkgs/top-level/all-packages.nix               |   1 -
+ 3 files changed, 108 insertions(+), 109 deletions(-)
+ create mode 100644 pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
+ delete mode 100644 pkgs/misc/cups/drivers/samsung/1.00.37.nix
 
-diff --git a/pkgs/by-name/mf/mfcl2700dnlpr/package.nix b/pkgs/by-name/mf/mfcl2700dnlpr/package.nix
+diff --git a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
 new file mode 100644
-index 000000000000..a7a3b26000d4
+index 000000000000..09a45716973c
 --- /dev/null
-+++ b/pkgs/by-name/mf/mfcl2700dnlpr/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
+@@ -0,0 +1,108 @@
 +{
 +  lib,
++  stdenv,
 +  fetchurl,
-+  pkgsi686Linux,
++  cups,
++  libusb-compat-0_1,
++  libxml2,
 +}:
 +
-+pkgsi686Linux.stdenv.mkDerivation rec {
-+  pname = "mfcl2700dnlpr";
-+  version = "3.2.0-1";
++let
++
++  arch = if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64" else "i386";
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "samsung-unified-linux-driver";
++  version = "1.00.37";
 +
 +  src = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf102085/${pname}-${version}.i386.deb";
-+    sha256 = "170qdzxlqikzvv2wphvfb37m19mn13az4aj88md87ka3rl5knk4m";
++    sha256 = "0r66l9zp0p1qgakh4j08hynwsr4lsgq5yrpxyr0x4ldvl0z2b1bb";
++    url = "https://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-${finalAttrs.version}.tar.gz";
 +  };
-+
-+  nativeBuildInputs = [
-+    pkgsi686Linux.dpkg
-+    pkgsi686Linux.makeWrapper
-+    pkgsi686Linux.autoPatchelfHook
-+  ];
 +
 +  buildInputs = [
-+    pkgsi686Linux.perl
++    cups
++    libusb-compat-0_1
++    libxml2
 +  ];
 +
-+  dontUnpack = true;
-+
 +  installPhase = ''
-+    dpkg-deb -x $src $out
++    runHook preInstall
 +
-+    dir=$out/opt/brother/Printers/MFCL2700DN
++    mkdir -p $out/bin
++    cp -R ${arch}/{gettext,pstosecps,rastertospl,smfpnetdiscovery,usbresetter} $out/bin
 +
-+    substituteInPlace $dir/lpd/filter_MFCL2700DN \
-+      --replace-fail /usr/bin/perl ${pkgsi686Linux.perl}/bin/perl \
-+      --replace-fail "BR_PRT_PATH =~" "BR_PRT_PATH = \"$dir\"; #" \
-+      --replace-fail "PRINTER =~" "PRINTER = \"MFCL2700DN\"; #"
++    mkdir -p $out/etc/sane.d/dll.d/
++    install -m644 noarch/etc/smfp.conf $out/etc/sane.d
++    echo smfp >> $out/etc/sane.d/dll.d/smfp-scanner.conf
 +
-+    wrapProgram $dir/lpd/filter_MFCL2700DN \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          pkgsi686Linux.coreutils
-+          pkgsi686Linux.ghostscript
-+          pkgsi686Linux.gnugrep
-+          pkgsi686Linux.gnused
-+          pkgsi686Linux.which
-+        ]
-+      }
++    mkdir -p $out/lib
++    install -m755 ${arch}/libscmssc.so* $out/lib
++
++    mkdir -p $out/lib/cups/backend
++    ln -s $out/bin/smfpnetdiscovery $out/lib/cups/backend
++
++    mkdir -p $out/lib/cups/filter
++    ln -s $out/bin/{pstosecps,rastertospl} $out/lib/cups/filter
++    ln -s $ghostscript/bin/gs $out/lib/cups/filter
++
++    mkdir -p $out/lib/sane
++    install -m755 ${arch}/libsane-smfp.so* $out/lib/sane
++    ln -s libsane-smfp.so.1.0.1 $out/lib/sane/libsane-smfp.so.1
++    ln -s libsane-smfp.so.1     $out/lib/sane/libsane-smfp.so
++
++    mkdir -p $out/lib/udev/rules.d
++    (
++      OEM_FILE=noarch/oem.conf
++      INSTALL_LOG_FILE=/dev/null
++      . noarch/scripting_utils
++      . noarch/package_utils
++      . noarch/scanner-script.pkg
++      fill_full_template noarch/etc/smfp.rules.in $out/lib/udev/rules.d/60_smfp_samsung.rules
++      chmod -x $out/lib/udev/rules.d/60_smfp_samsung.rules
++    )
++
++    mkdir -p $out/share
++    cp -R noarch/share/* $out/share
++    gzip -9 $out/share/ppd/*.ppd
++    rm -r $out/share/locale/*/*/install.mo
++
++    mkdir -p $out/share/cups
++    cd $out/share/cups
++    ln -s ../ppd .
++    ln -s ppd model
++
++    runHook postInstall
 +  '';
 +
++  preFixup = ''
++    for bin in "$out/bin/"*; do
++      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$bin"
++      patchelf --set-rpath "$out/lib:${lib.getLib cups}/lib" "$bin"
++    done
++
++    patchelf --set-rpath "$out/lib:${lib.getLib cups}/lib" "$out/lib/libscmssc.so"
++    patchelf --set-rpath "$out/lib:${libxml2.out}/lib:${libusb-compat-0_1.out}/lib" "$out/lib/sane/libsane-smfp.so.1.0.1"
++
++    ln -s ${lib.getLib stdenv.cc.cc}/lib/libstdc++.so.6 $out/lib/
++  '';
++
++  # all binaries are already stripped
++  dontStrip = true;
++
++  # we did this in prefixup already
++  dontPatchELF = true;
++
 +  meta = {
-+    description = "Brother MFC-L2700DN LPR driver";
-+    homepage = "http://www.brother.com/";
++    description = "Unified Linux Driver for Samsung printers and scanners";
++    homepage = "http://www.bchemnet.com/suldr";
++    downloadPage = "http://www.bchemnet.com/suldr/driver/";
 +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.tv ];
-+    platforms = [ "i686-linux" ];
++
++    # Tested on linux-x86_64. Might work on linux-i386.
++    # Probably won't work on anything else.
++    platforms = lib.platforms.linux;
 +  };
-+}
-diff --git a/pkgs/misc/cups/drivers/mfcl2700dnlpr/default.nix b/pkgs/misc/cups/drivers/mfcl2700dnlpr/default.nix
++})
+diff --git a/pkgs/misc/cups/drivers/samsung/1.00.37.nix b/pkgs/misc/cups/drivers/samsung/1.00.37.nix
 deleted file mode 100644
-index 2370ec711f35..000000000000
---- a/pkgs/misc/cups/drivers/mfcl2700dnlpr/default.nix
+index 09a45716973c..000000000000
+--- a/pkgs/misc/cups/drivers/samsung/1.00.37.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
+@@ -1,108 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  coreutils,
--  dpkg,
 -  fetchurl,
--  ghostscript,
--  gnugrep,
--  gnused,
--  makeWrapper,
--  perl,
--  which,
+-  cups,
+-  libusb-compat-0_1,
+-  libxml2,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "mfcl2700dnlpr";
--  version = "3.2.0-1";
+-let
+-
+-  arch = if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64" else "i386";
+-
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "samsung-unified-linux-driver";
+-  version = "1.00.37";
 -
 -  src = fetchurl {
--    url = "https://download.brother.com/welcome/dlf102085/${pname}-${version}.i386.deb";
--    sha256 = "170qdzxlqikzvv2wphvfb37m19mn13az4aj88md87ka3rl5knk4m";
+-    sha256 = "0r66l9zp0p1qgakh4j08hynwsr4lsgq5yrpxyr0x4ldvl0z2b1bb";
+-    url = "https://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-${finalAttrs.version}.tar.gz";
 -  };
 -
--  nativeBuildInputs = [
--    dpkg
--    makeWrapper
+-  buildInputs = [
+-    cups
+-    libusb-compat-0_1
+-    libxml2
 -  ];
 -
--  dontUnpack = true;
--
 -  installPhase = ''
--    dpkg-deb -x $src $out
+-    runHook preInstall
 -
--    dir=$out/opt/brother/Printers/MFCL2700DN
+-    mkdir -p $out/bin
+-    cp -R ${arch}/{gettext,pstosecps,rastertospl,smfpnetdiscovery,usbresetter} $out/bin
 -
--    substituteInPlace $dir/lpd/filter_MFCL2700DN \
--      --replace /usr/bin/perl ${perl}/bin/perl \
--      --replace "BR_PRT_PATH =~" "BR_PRT_PATH = \"$dir\"; #" \
--      --replace "PRINTER =~" "PRINTER = \"MFCL2700DN\"; #"
+-    mkdir -p $out/etc/sane.d/dll.d/
+-    install -m644 noarch/etc/smfp.conf $out/etc/sane.d
+-    echo smfp >> $out/etc/sane.d/dll.d/smfp-scanner.conf
 -
--    wrapProgram $dir/lpd/filter_MFCL2700DN \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          coreutils
--          ghostscript
--          gnugrep
--          gnused
--          which
--        ]
--      }
+-    mkdir -p $out/lib
+-    install -m755 ${arch}/libscmssc.so* $out/lib
 -
--    interpreter=$(cat $NIX_CC/nix-support/dynamic-linker)
--    patchelf --set-interpreter "$interpreter" $dir/inf/braddprinter
--    patchelf --set-interpreter "$interpreter" $dir/lpd/brprintconflsr3
--    patchelf --set-interpreter "$interpreter" $dir/lpd/rawtobr3
+-    mkdir -p $out/lib/cups/backend
+-    ln -s $out/bin/smfpnetdiscovery $out/lib/cups/backend
+-
+-    mkdir -p $out/lib/cups/filter
+-    ln -s $out/bin/{pstosecps,rastertospl} $out/lib/cups/filter
+-    ln -s $ghostscript/bin/gs $out/lib/cups/filter
+-
+-    mkdir -p $out/lib/sane
+-    install -m755 ${arch}/libsane-smfp.so* $out/lib/sane
+-    ln -s libsane-smfp.so.1.0.1 $out/lib/sane/libsane-smfp.so.1
+-    ln -s libsane-smfp.so.1     $out/lib/sane/libsane-smfp.so
+-
+-    mkdir -p $out/lib/udev/rules.d
+-    (
+-      OEM_FILE=noarch/oem.conf
+-      INSTALL_LOG_FILE=/dev/null
+-      . noarch/scripting_utils
+-      . noarch/package_utils
+-      . noarch/scanner-script.pkg
+-      fill_full_template noarch/etc/smfp.rules.in $out/lib/udev/rules.d/60_smfp_samsung.rules
+-      chmod -x $out/lib/udev/rules.d/60_smfp_samsung.rules
+-    )
+-
+-    mkdir -p $out/share
+-    cp -R noarch/share/* $out/share
+-    gzip -9 $out/share/ppd/*.ppd
+-    rm -r $out/share/locale/*/*/install.mo
+-
+-    mkdir -p $out/share/cups
+-    cd $out/share/cups
+-    ln -s ../ppd .
+-    ln -s ppd model
+-
+-    runHook postInstall
 -  '';
 -
+-  preFixup = ''
+-    for bin in "$out/bin/"*; do
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$bin"
+-      patchelf --set-rpath "$out/lib:${lib.getLib cups}/lib" "$bin"
+-    done
+-
+-    patchelf --set-rpath "$out/lib:${lib.getLib cups}/lib" "$out/lib/libscmssc.so"
+-    patchelf --set-rpath "$out/lib:${libxml2.out}/lib:${libusb-compat-0_1.out}/lib" "$out/lib/sane/libsane-smfp.so.1.0.1"
+-
+-    ln -s ${lib.getLib stdenv.cc.cc}/lib/libstdc++.so.6 $out/lib/
+-  '';
+-
+-  # all binaries are already stripped
+-  dontStrip = true;
+-
+-  # we did this in prefixup already
+-  dontPatchELF = true;
+-
 -  meta = {
--    description = "Brother MFC-L2700DN LPR driver";
--    homepage = "http://www.brother.com/";
+-    description = "Unified Linux Driver for Samsung printers and scanners";
+-    homepage = "http://www.bchemnet.com/suldr";
+-    downloadPage = "http://www.bchemnet.com/suldr/driver/";
 -    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 -    license = lib.licenses.unfree;
--    maintainers = [ lib.maintainers.tv ];
--    platforms = [ "i686-linux" ];
+-
+-    # Tested on linux-x86_64. Might work on linux-i386.
+-    # Probably won't work on anything else.
+-    platforms = lib.platforms.linux;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75cd2ac8986b..79d61c2ea958 100644
+index 79d61c2ea958..cf6bcfc48f61 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11377,8 +11377,6 @@ with pkgs;
+@@ -11377,7 +11377,6 @@ with pkgs;
      waylandSupport = true;
    };
  
--  mfcl2700dnlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcl2700dnlpr { };
--
-   samsung-unified-linux-driver_1_00_37 = callPackage ../misc/cups/drivers/samsung/1.00.37.nix { };
+-  samsung-unified-linux-driver_1_00_37 = callPackage ../misc/cups/drivers/samsung/1.00.37.nix { };
    samsung-unified-linux-driver_4_01_17 = callPackage ../misc/cups/drivers/samsung/4.01.17.nix { };
    samsung-unified-linux-driver = res.samsung-unified-linux-driver_4_01_17;
+ 
