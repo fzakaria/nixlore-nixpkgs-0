@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fx: skip flaky test on x86_64-darwin
-Date: Wed, 18 Mar 2026 19:58:50 +0000
-Message-ID: <501126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fx: skip flaky test on x86_64-darwin
+Date: Wed, 18 Mar 2026 19:58:51 +0000
+Message-ID: <501126.patch.ab9e6f4354db@nixpkgs.nixlore.dev>
+In-Reply-To: <501126@nixpkgs.nixlore.dev>
+References: <501126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501126/commits/ab9e6f4354db8c37b0666483bc37eb4e9f27222e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #490613.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 4c2dd4e339f0e7a2daaeb721d438b73e9e26ccc0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501126
-base-commit: 2bcfa9c8a034e85f5cf05194e6bc7205ce333ec8
+ pkgs/by-name/fx/fx/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/fx/fx/package.nix b/pkgs/by-name/fx/fx/package.nix
+index 9639ef699484..d372fe7abb62 100644
+--- a/pkgs/by-name/fx/fx/package.nix
++++ b/pkgs/by-name/fx/fx/package.nix
+@@ -32,6 +32,11 @@ buildGoModule (finalAttrs: {
+       --zsh <($out/bin/fx --comp zsh)
+   '';
+ 
++  checkFlags = lib.optionals (stdenv.hostPlatform.system == "x86_64-darwin") [
++    # flaky only on x86_64 darwin, https://hydra.nixos.org/build/319903711
++    "-skip=^TestSearchCaching"
++  ];
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+     writableTmpDirAsHomeHook
