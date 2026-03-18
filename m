@@ -1,15 +1,24 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 148.0 -> 148.0.1
-Date: Wed, 18 Mar 2026 14:09:51 +0000
-Message-ID: <500721.merged.1773842991@nixpkgs.nixlore.dev>
-In-Reply-To: <500721@nixpkgs.nixlore.dev>
-References: <500721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 148.0 -> 148.0.1
+Date: Wed, 18 Mar 2026 14:10:29 +0000
+Message-ID: <501030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500721
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88f702444439b723286c98365df143af6331e88c.
+Bot-based backport to `release-25.11`, triggered by a label in #500721.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501030
+base-commit: 826430a188181a750ffa5948daff334039c5d741
