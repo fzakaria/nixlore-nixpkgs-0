@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: drop unused variable
-Date: Wed, 11 Mar 2026 22:15:26 +0000
-Message-ID: <475662.merged.1773267326@nixpkgs.nixlore.dev>
-In-Reply-To: <475662@nixpkgs.nixlore.dev>
-References: <475662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
+Date: Wed, 18 Mar 2026 19:59:31 +0000
+Message-ID: <475836.c4085234500@nixpkgs.nixlore.dev>
+In-Reply-To: <475836@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475662
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#issuecomment-4085234500
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4d8f689ee3536d6b9f312dde04774398fb8545.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6572
