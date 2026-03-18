@@ -1,46 +1,98 @@
-From: "kurogeek" <kurogeek@users.noreply.github.com>
+From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-markdownify: init at 0.9.6
-Date: Wed, 18 Mar 2026 13:17:49 +0000
-Message-ID: <501021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-markdownify: init at 0.9.6
+Date: Wed, 18 Mar 2026 13:17:50 +0000
+Message-ID: <501021.patch.5449d87d51cd@nixpkgs.nixlore.dev>
+In-Reply-To: <501021@nixpkgs.nixlore.dev>
+References: <501021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501021/commits/5449d87d51cd0c5bd28871f4793dee1268089e38
 X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: R. Ryantm <ryantm-bot@ryantm.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501021
-base-commit: b963f9244dfb52f5970f08e356bb7a4114dca976
+ .../django-markdownify/default.nix            | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-markdownify/default.nix
+
+diff --git a/pkgs/development/python-modules/django-markdownify/default.nix b/pkgs/development/python-modules/django-markdownify/default.nix
+new file mode 100644
+index 000000000000..9069a0ee39fd
+--- /dev/null
++++ b/pkgs/development/python-modules/django-markdownify/default.nix
+@@ -0,0 +1,58 @@
++{
++  buildPythonPackage,
++  django,
++  fetchFromGitHub,
++  lib,
++  pytest-django,
++  pytestCheckHook,
++  setuptools,
++  markdown,
++  bleach,
++  tinycss2,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "django-markdownify";
++  version = "0.9.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "erwinmatijsen";
++    repo = "django-markdownify";
++    tag = finalAttrs.version;
++    hash = "sha256-L/N0jjxBz7aQletOg+qairgq4utifPz4oqjT9AcljLI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    django
++    markdown
++    bleach
++  ]
++  ++ bleach.optional-dependencies.css;
++
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE=markdownify.checks
++  '';
++
++  nativeCheckInputs = [
++    tinycss2
++    pytest-django
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "markdownify" ];
++
++  disabledTests = [
++    # Test settings didn't setup DjangoTemplates
++    "test_markdownify_nodelist"
++  ];
++
++  meta = {
++    description = "Markdown template filter for Django";
++    homepage = "https://github.com/erwinmatijsen/django-markdownify";
++    changelog = "https://github.com/erwinmatijsen/django-markdownify/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kurogeek ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 01d9a6cbedd2..9e11336dc5e2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4244,6 +4244,8 @@ self: super: with self; {
+ 
+   django-maintenance-mode = callPackage ../development/python-modules/django-maintenance-mode { };
+ 
++  django-markdownify = callPackage ../development/python-modules/django-markdownify { };
++
+   django-markdownx = callPackage ../development/python-modules/django-markdownx { };
+ 
+   django-markup = callPackage ../development/python-modules/django-markup { };
