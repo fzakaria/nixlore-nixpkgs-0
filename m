@@ -1,25 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Wed, 18 Mar 2026 16:22:15 +0000
-Message-ID: <500971.rc2954674060@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.rc2954187675@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.rc2954187675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-error-report-2: init at 0.4.2
+Date: Wed, 18 Mar 2026 16:22:16 +0000
+Message-ID: <500942.rc2954674251@nixpkgs.nixlore.dev>
+In-Reply-To: <500942.rc2954466739@nixpkgs.nixlore.dev>
+References: <500942@nixpkgs.nixlore.dev> <500942.rc2954466739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2954674060
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500942#discussion_r2954674251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/package.nix b/pkgs/by-name/ni/nix-required-mounts/package.nix
-> @@ -44,6 +44,10 @@ python3Packages.buildPythonApplication {
->      python3Packages.setuptools
->    ];
->  
-> +  checkPhase = ''
-> +    python3 test.py
-> +  '';
+> diff --git a/pkgs/development/python-modules/django-error-report-2/default.nix b/pkgs/development/python-modules/django-error-report-2/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  doCheck = false;
 > +
+> +  pythonImportsCheck = [ "error_report" ];
+> +
+> +  meta = {
+> +    description = "Log/View Django server errors";
+> +    homepage = "https://github.com/matmair/django-error-report-2";
+> +    changelog = "https://github.com/matmair/django-error-report-2/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 
-i did what you suggested but don't see the advantage in adding a context manager around all test cases if that is what you mean.
+We could use https://github.com/matmair/django-error-report-2/releases/tag/0.4.2
