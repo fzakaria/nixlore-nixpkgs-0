@@ -1,19 +1,27 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siomon: init at 0.2.2
-Date: Wed, 18 Mar 2026 15:51:37 +0000
-Message-ID: <501034.r3968929560@nixpkgs.nixlore.dev>
-In-Reply-To: <501034@nixpkgs.nixlore.dev>
-References: <501034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-error-report-2: init at 0.4.2
+Date: Wed, 18 Mar 2026 15:52:06 +0000
+Message-ID: <500942.rc2954466739@nixpkgs.nixlore.dev>
+In-Reply-To: <500942.patch.de81f4537e41@nixpkgs.nixlore.dev>
+References: <500942@nixpkgs.nixlore.dev> <500942.patch.de81f4537e41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501034#pullrequestreview-3968929560
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500942#discussion_r2954466739
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/django-error-report-2/default.nix b/pkgs/development/python-modules/django-error-report-2/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "error_report" ];
+> +
+> +  meta = {
+> +    description = "Log/View Django server errors";
+> +    homepage = "https://github.com/matmair/django-error-report-2";
+> +    changelog = "https://github.com/matmair/django-error-report-2/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 
-No further comments, approved!
-
-Reviewed-by: hekazu <hekazu@users.noreply.github.com>
+404
