@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] woomer: unbreak on aarch64-linux
-Date: Wed, 18 Mar 2026 16:21:00 +0000
-Message-ID: <492423.rc2954666092@nixpkgs.nixlore.dev>
-In-Reply-To: <492423.patch.623d2ed3a065@nixpkgs.nixlore.dev>
-References: <492423@nixpkgs.nixlore.dev> <492423.patch.623d2ed3a065@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 17:13:29 +0000
+Message-ID: <492423.rc2955000916@nixpkgs.nixlore.dev>
+In-Reply-To: <492423.rc2954666092@nixpkgs.nixlore.dev>
+References: <492423@nixpkgs.nixlore.dev> <492423.rc2954666092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492423#discussion_r2954666092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492423#discussion_r2955000916
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       },
 > +       "original": {
 
-Please remove the patch for the flake.* files. We do not use them.
+the PR has these flake commits as the first ones, I manually removed them locally and used the `git diff` from that - hope it doesn't break anything git related (builds and works on my machine)
