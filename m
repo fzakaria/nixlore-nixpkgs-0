@@ -1,49 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzip: 1.25 -> 1.26
-Date: Wed, 18 Mar 2026 06:25:15 +0000
-Message-ID: <500937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzip: 1.25 -> 1.26
+Date: Wed, 18 Mar 2026 06:25:16 +0000
+Message-ID: <500937.patch.2a6cd31a1548@nixpkgs.nixlore.dev>
+In-Reply-To: <500937@nixpkgs.nixlore.dev>
+References: <500937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500937/commits/2a6cd31a1548bf1238ab3e8484139f95c654582f
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: ~~https://lists.nongnu.org/archive/html/lzip-bug/2026-03/msg00002.html~~
-https://lists.nongnu.org/archive/html/lzip-bug/2026-03/msg00005.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changes: https://lists.nongnu.org/archive/html/lzip-bug/2026-03/msg00005.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500937
-base-commit: 554d5142b7122ddef927d7377b832236323c08a6
+ pkgs/by-name/lz/lzip/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lz/lzip/package.nix b/pkgs/by-name/lz/lzip/package.nix
+index a35a37e786c3..dcdd2addb2d5 100644
+--- a/pkgs/by-name/lz/lzip/package.nix
++++ b/pkgs/by-name/lz/lzip/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lzip";
+-  version = "1.25";
++  version = "1.26";
+   outputs = [
+     "out"
+     "man"
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://savannah/lzip/lzip-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-CUGKbY+4P1ET9b2FbglwPfXTe64DCMZo0PNG49PwpW8=";
++    hash = "sha256-ZBzzCWFSXL47NAzIg0NsiFTp9QMvRZ9ETeR4K2IeZXI=";
+   };
+ 
+   patches = lib.optionals stdenv.hostPlatform.isMinGW [
