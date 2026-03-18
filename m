@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nerdfetch: 8.5.1 -> 8.5.4
-Date: Wed, 18 Mar 2026 10:13:58 +0000
-Message-ID: <500279.c4081297232@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 10:24:39 +0000
+Message-ID: <500279.r3966671210@nixpkgs.nixlore.dev>
 In-Reply-To: <500279@nixpkgs.nixlore.dev>
 References: <500279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500279#issuecomment-4081297232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500279#pullrequestreview-3966671210
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 500279`
-Commit: `bfa4863d312d31485e9f286c171c4dc4ea1afe0d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nerdfetch
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
