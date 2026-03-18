@@ -1,41 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "james7132" <james7132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.yt-dlp-ejs: 0.7.0 -> 0.8.0
-Date: Wed, 18 Mar 2026 05:32:18 +0000
-Message-ID: <500930.patch.5741e6be746a@nixpkgs.nixlore.dev>
-In-Reply-To: <500930@nixpkgs.nixlore.dev>
-References: <500930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: Add environmentFiles option
+Date: Wed, 18 Mar 2026 05:33:04 +0000
+Message-ID: <500670.c4079864272@nixpkgs.nixlore.dev>
+In-Reply-To: <500670@nixpkgs.nixlore.dev>
+References: <500670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500930/commits/5741e6be746a8a78ba9ac186ff597973ee4f95f0
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500670#issuecomment-4079864272
+X-GitHub-Login: james7132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/ejs/releases/tag/0.8.0
-Diff: https://github.com/yt-dlp/ejs/compare/0.7.0...0.8.0
----
- pkgs/development/python-modules/yt-dlp-ejs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yt-dlp-ejs/default.nix b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-index 3fe00326e1b7..fb9f12c163cd 100644
---- a/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-+++ b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "yt-dlp-ejs";
--  version = "0.7.0";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "ejs";
-     tag = version;
--    hash = "sha256-6S6O2wXfD38iMbtqMB3WA25cJJoWQRZ7gx9cpKQVYpU=";
-+    hash = "sha256-+tOA9sPk0BGJHFQCoAC8y5Bz3UcjgIPDQ8WDPkRlW5k=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Sure, if there's a better way to handle this (i.e. the aforementioned `LoadCredential`), let's go implement that instead, unless there's not a well established common way to handle this. Is there common docs for best practices across NixOS?
