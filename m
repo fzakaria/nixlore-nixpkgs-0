@@ -1,57 +1,40 @@
-From: "mike" <hey@mike.ee>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] appwrite-cli: init at 15.0.0
-Date: Wed, 18 Mar 2026 14:55:46 +0000
-Message-ID: <501038.patch.d96e010bb5e5@nixpkgs.nixlore.dev>
-In-Reply-To: <501038@nixpkgs.nixlore.dev>
-References: <501038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grocy: enforce data directory presence
+Date: Wed, 18 Mar 2026 14:56:54 +0000
+Message-ID: <500821.r3968476024@nixpkgs.nixlore.dev>
+In-Reply-To: <500821@nixpkgs.nixlore.dev>
+References: <500821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501038/commits/d96e010bb5e58906733963a37eece23e5f35dd2c
-X-GitHub-Login: mikeee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500821#pullrequestreview-3968476024
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mike Nguyen <hey@mike.ee>
----
- pkgs/by-name/ap/appwrite-cli/package.nix | 31 ++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/ap/appwrite-cli/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/ap/appwrite-cli/package.nix b/pkgs/by-name/ap/appwrite-cli/package.nix
-new file mode 100644
-index 000000000000..2c87e1b67596
---- /dev/null
-+++ b/pkgs/by-name/ap/appwrite-cli/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "appwrite-cli";
-+  version = "15.0.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "appwrite";
-+    repo = "sdk-for-cli";
-+    tag = finalAttrs.version;
-+    hash = "sha256-fjR6TWKi3lSnZL52tPwrFZ/PYNknQyrfScWsvgAUaas=";
-+  };
-+
-+  npmDepsHash = "sha256-8H0wv6rveRUDIBY6BGc6VuAtEvmjOfX/ODB8P7nozaY=";
-+
-+  meta = {
-+    description = "Official Appwrite CLI";
-+    homepage = "https://appwrite.io";
-+    changelog = "https://github.com/appwrite/sdk-for-cli/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "appwrite";
-+    maintainers = with lib.maintainers; [ mikeee ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Do we need to add this to `phpfpm-grocy.service`?
+
+Otherwise LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500821 --additional-package grocy.tests`
+Commit: `ab992d712942cf54bc12a891c6295307d6be31c3`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- grocy.tests.grocy
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
