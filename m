@@ -1,15 +1,97 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2026.03.09.post3 -> 2026.03.13
-Date: Wed, 18 Mar 2026 11:10:11 +0000
-Message-ID: <500918.merged.1773832211@nixpkgs.nixlore.dev>
-In-Reply-To: <500918@nixpkgs.nixlore.dev>
-References: <500918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Remove use of `texlive.combine` in preparation for deprecation
+Date: Wed, 18 Mar 2026 11:11:19 +0000
+Message-ID: <500729.c4081631449@nixpkgs.nixlore.dev>
+In-Reply-To: <500729@nixpkgs.nixlore.dev>
+References: <500729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500918
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500729#issuecomment-4081631449
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00f230dc004c1d9e96f555b70fb3d200cf920194.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500729`
+Commit: `f03727969214f979c31c7a2b88d075a65e6b6329`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- denemo
+
+  :white_check_mark: 41 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- auto-multiple-choice
+- auto-multiple-choice.man
+- auto-multiple-choice.tex
+- auto-multiple-choice.texdoc
+- clevis
+- clevis.man
+- disorderfs
+- extractpdfmark
+- frescobaldi
+- frescobaldi.dist
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- rep (kakounePlugins.rep)
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-unstable-with-fonts.man
+- lilypond-unstable.man
+- lilypond-with-fonts
+- lilypond-with-fonts.man
+- lilypond.man
+- luksmeta
+- python313Packages.jianpu-ly
+- python313Packages.jianpu-ly.dist
+- python313Packages.pylatex
+- python313Packages.pylatex.dist
+- python313Packages.pytikz-allefeld
+- python313Packages.pytikz-allefeld.dist
+- python314Packages.jianpu-ly
+- python314Packages.jianpu-ly.dist
+- python314Packages.pylatex
+- python314Packages.pylatex.dist
+- python314Packages.pytikz-allefeld
+- python314Packages.pytikz-allefeld.dist
+- solfege
+- tang
+- tang.man
+
+---
+
+Error logs: `x86_64-linux`
+
+denemo
+<pre>  &amp;&amp; rm -f $file &amp;&amp; /nix/store/md592gfars4m9madyrpj9yrq5jhckgjf-gettext-0.26/bin/msgfmt -o $file zh_CN.po
+make[2]: Leaving directory &#x27;/build/denemo-b04ead1/po&#x27;
+Making all in src
+make[2]: Entering directory &#x27;/build/denemo-b04ead1/src&#x27;
+gcc -DHAVE_CONFIG_H -I. -I..    -I../intl -I../include -I../libs/libsffile -I../pixmaps -DPREFIX=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43\&quot; -DBINDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/bin\&quot; -DLOCALEDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/locale\&quot; -DSYSCONFDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/etc/denemo/\&quot; -DPKGDATADIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/denemo/\&quot; -DDATAROOTDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/\&quot; -DPKGNAME=\&quot;denemo\&quot; -DG_LOG_DOMAIN=\&quot;Denemo\&quot; -I../libs/libsmf   -g -O2 -fdiagnostics-color=auto -I/nix/store/005n2akfslwsjgrhw7snps9nfcr1nkdb-libunistring-1.4.1-dev/include -I/nix/store/rsxv8ks6bbjwdl6iy46zfl6x0zj0cxf4-guile-3.0.11-dev/include/guile/3.0 -I/nix/store/ji9921k0g0kr11qy6s61ivcq65ijnig2-boehm-gc-8.2.8-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/1f6917ky6w2gghw63myngxr2zq2zh8rm-libxml2-2.15.1-dev/include/libxml2 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/27l45fx07bp8cf1xxh0fp2v38cxhn4rq-librsvg-2.61.3-dev/include/librsvg-2.0 -I/nix/store/n1dpdbrj2s14l02b822jql8kc238zxh7-fontconfig-2.17.1-dev/include -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -L/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib -lgthread-2.0 -pthread -lglib-2.0 -L/nix/store/9012av7qz3zq4hiscksjylb6f6d4s55z-libsndfile-1.2.2/lib -lsndfile  -I/nix/store/am2n40m9hw7baq0ylzkr0i9k7im70f71-aubio-0.4.9/include -D_WITH_AUBIO_4_ -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/mfmb5szyy6243115yvs60zdqidwrgd3j-gtksourceview-3.24.11-dev/include/gtksourceview-3.0 -pthread -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/vslkhqbm0q0w9fqzapy199pivzg2kvna-evince-48.1-dev/include/evince/3.0 -DUSE_EVINCE -D_HAVE_FLUIDSYNTH_ -I/nix/store/bzqrykvarvv3hfnwzm7zx8jyhda198ll-fluidsynth-2.5.2-dev/include -D_HAVE_RUBBERBAND_ -I/nix/store/bzqrykvarvv3hfnwzm7zx8jyhda198ll-fluidsynth-2.5.2-dev/include -D_HAVE_PORTAUDIO_ -pthread -I/nix/store/p7k69dq3mz9knxsmb2qv9ql3qry1c2bj-portaudio-190700_20210406/include -I/nix/store/93sv3n5pjccr580lrggvy1j37aq77a11-fftw-double-3.3.10-dev/include -D_HAVE_PORTMIDI_ -D_HAVE_X11_ -c -o audio/audiocapture.o audio/audiocapture.c
+gcc -DHAVE_CONFIG_H -I. -I..    -I../intl -I../include -I../libs/libsffile -I../pixmaps -DPREFIX=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43\&quot; -DBINDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/bin\&quot; -DLOCALEDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/locale\&quot; -DSYSCONFDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/etc/denemo/\&quot; -DPKGDATADIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/denemo/\&quot; -DDATAROOTDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/\&quot; -DPKGNAME=\&quot;denemo\&quot; -DG_LOG_DOMAIN=\&quot;Denemo\&quot; -I../libs/libsmf   -g -O2 -fdiagnostics-color=auto -I/nix/store/005n2akfslwsjgrhw7snps9nfcr1nkdb-libunistring-1.4.1-dev/include -I/nix/store/rsxv8ks6bbjwdl6iy46zfl6x0zj0cxf4-guile-3.0.11-dev/include/guile/3.0 -I/nix/store/ji9921k0g0kr11qy6s61ivcq65ijnig2-boehm-gc-8.2.8-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/1f6917ky6w2gghw63myngxr2zq2zh8rm-libxml2-2.15.1-dev/include/libxml2 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/27l45fx07bp8cf1xxh0fp2v38cxhn4rq-librsvg-2.61.3-dev/include/librsvg-2.0 -I/nix/store/n1dpdbrj2s14l02b822jql8kc238zxh7-fontconfig-2.17.1-dev/include -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -L/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib -lgthread-2.0 -pthread -lglib-2.0 -L/nix/store/9012av7qz3zq4hiscksjylb6f6d4s55z-libsndfile-1.2.2/lib -lsndfile  -I/nix/store/am2n40m9hw7baq0ylzkr0i9k7im70f71-aubio-0.4.9/include -D_WITH_AUBIO_4_ -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/mfmb5szyy6243115yvs60zdqidwrgd3j-gtksourceview-3.24.11-dev/include/gtksourceview-3.0 -pthread -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/vslkhqbm0q0w9fqzapy199pivzg2kvna-evince-48.1-dev/include/evince/3.0 -DUSE_EVINCE -D_HAVE_FLUIDSYNTH_ -I/nix/store/bzqrykvarvv3hfnwzm7zx8jyhda198ll-fluidsynth-2.5.2-dev/include -D_HAVE_RUBBERBAND_ -I/nix/store/bzqrykvarvv3hfnwzm7zx8jyhda198ll-fluidsynth-2.5.2-dev/include -D_HAVE_PORTAUDIO_ -pthread -I/nix/store/p7k69dq3mz9knxsmb2qv9ql3qry1c2bj-portaudio-190700_20210406/include -I/nix/store/93sv3n5pjccr580lrggvy1j37aq77a11-fftw-double-3.3.10-dev/include -D_HAVE_PORTMIDI_ -D_HAVE_X11_ -c -o audio/instrumentname.o audio/instrumentname.c
+gcc -DHAVE_CONFIG_H -I. -I..    -I../intl -I../include -I../libs/libsffile -I../pixmaps -DPREFIX=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43\&quot; -DBINDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/bin\&quot; -DLOCALEDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/locale\&quot; -DSYSCONFDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/etc/denemo/\&quot; -DPKGDATADIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/denemo/\&quot; -DDATAROOTDIR=\&quot;/nix/store/x2yiwb1y006wccbdw81bqixvmwgrjiny-denemo-2.6.43/share/\&quot; -DPKGNAME=\&quot;denemo\&quot; -DG_LOG_DOMAIN=\&quot;Denemo\&quot; -I../libs/libsmf   -g -O2 -fdiagnostics-color=auto -I/nix/store/005n2akfslwsjgrhw7snps9nfcr1nkdb-libunistring-1.4.1-dev/include -I/nix/store/rsxv8ks6bbjwdl6iy46zfl6x0zj0cxf4-guile-3.0.11-dev/include/guile/3.0 -I/nix/store/ji9921k0g0kr11qy6s61ivcq65ijnig2-boehm-gc-8.2.8-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/1f6917ky6w2gghw63myngxr2zq2zh8rm-libxml2-2.15.1-dev/include/libxml2 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/27l45fx07bp8cf1xxh0fp2v38cxhn4rq-librsvg-2.61.3-dev/include/librsvg-2.0 -I/nix/store/n1dpdbrj2s14l02b822jql8kc238zxh7-fontconfig-2.17.1-dev/include -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -L/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib -lgthread-2.0 -pthread -lglib-2.0 -L/nix/store/9012av7qz3zq4hiscksjylb6f6d4s55z-libsndfile-1.2.2/lib -lsndfile  -I/nix/store/am2n40m9hw7baq0ylzkr0i9k7im70f71-aubio-0.4.9/include -D_WITH_AUBIO_4_ -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/mfmb5szyy6243115yvs60zdqidwrgd3j-gtksourceview-3.24.11-dev/include/gtksourceview-3.0 -pthread -I/nix/store/j74izjk0yig20z0xg0zp4mc6i43jriid-gtk+3-3.24.51-dev/include/gtk-3.0 -I/nix/store/xs67a36cap3rxv5rjx4vcy3mh7h2r5qm-at-spi2-core-2.58.3-dev/include/atk-1.0 -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include -I/nix/store/jhb15l57qmqxck5ddd1dh2ys729vc8gb-glib-2.86.3-dev/include/glib-2.0 -I/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib/glib-2.0/include -I/nix/store/2pfjag759wflbzpvginva62kkn215c2j-cairo-1.18.4-dev/include/cairo -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include/freetype2 -I/nix/store/374f5mfap8y7i6rzc3qnq249ym1nxfdq-freetype-2.13.3-dev/include -I/nix/store/bfbb982lzrfzbvs5v9jwlnz0rbjvl8i9-gdk-pixbuf-2.44.5-dev/include/gdk-pixbuf-2.0 -I/nix/store/99l5iv6m6qzhq6mgfsn3zl74hil4wady-pango-1.57.0-dev/include/pango-1.0 -I/nix/store/x6y6khsf313j6sa6pjcv9ar0k4rkdph1-harfbuzz-12.3.0-dev/include/harfbuzz -I/nix/store/vslkhqbm0q0w9fqzapy199pivzg2kvna-evince-48.1-dev/include/evince/3.0 -DUSE_EVINCE -D_HAVE_FLUIDSYNTH_ -I/nix/store/bzqrykvarvv3hfnwzm7zx8jyhda198ll-fluidsynth-2.5.2-dev/include -D_HAVE_RUBBERBAND_ -I/nix/store/bzqrykvarvv3hfnwzm7zx8jyhda198ll-fluidsynth-2.5.2-dev/include -D_HAVE_PORTAUDIO_ -pthread -I/nix/store/p7k69dq3mz9knxsmb2qv9ql3qry1c2bj-portaudio-190700_20210406/include -I/nix/store/93sv3n5pjccr580lrggvy1j37aq77a11-fftw-double-3.3.10-dev/include -D_HAVE_PORTMIDI_ -D_HAVE_X11_ -c -o audio/midi.o audio/midi.c
+audio/midi.c: In function &#x27;update_position&#x27;:
+audio/midi.c:83:11: error: too many arguments to function &#x27;queue_redraw_playhead&#x27;; expected 0, have 1
+   83 |           queue_redraw_playhead (event);
+      |           ^~~~~~~~~~~~~~~~~~~~~  ~~~~~
+In file included from audio/midi.c:17:
+./audio/audiointerface.h:274:6: note: declared here
+  274 | void queue_redraw_playhead ();
+      |      ^~~~~~~~~~~~~~~~~~~~~
+make[2]: *** [Makefile:1318: audio/midi.o] Error 1
+make[2]: Leaving directory &#x27;/build/denemo-b04ead1/src&#x27;
+make[1]: *** [Makefile:658: all-recursive] Error 1
+make[1]: Leaving directory &#x27;/build/denemo-b04ead1&#x27;
+make: *** [Makefile:567: all] Error 2</pre>
