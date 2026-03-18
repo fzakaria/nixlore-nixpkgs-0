@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.508 -> 3.2.510
-Date: Wed, 18 Mar 2026 15:32:45 +0000
-Message-ID: <501054.patch.46b613d4a71c@nixpkgs.nixlore.dev>
-In-Reply-To: <501054@nixpkgs.nixlore.dev>
-References: <501054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Wed, 18 Mar 2026 15:33:11 +0000
+Message-ID: <500971.rc2954337722@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.patch.7a9bf2776062@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.patch.7a9bf2776062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501054/commits/46b613d4a71c4417a58b699fb2beb01671ee96da
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2954337722
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/3.2.508...3.2.510
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -100,6 +125,73 @@ def validate_mounts(pattern: Pattern) -> List[Tuple[PathString, PathString, bool
+> [...]
+> +        return inputs
+> +
+> +    sorted_inputs = sorted(inputs)
+> +    pruned = [sorted_inputs[0]]
+> +
+> +    for current in sorted_inputs[1:]:
+> +        last_kept = Path(pruned[-1][0])
+> +        if not Path(current[0]).is_relative_to(last_kept):
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.510
----
- pkgs/by-name/ch/checkov/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index fd4de0829c6d..f00a2482d522 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -35,14 +35,14 @@ let
- in
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "checkov";
--  version = "3.2.508";
-+  version = "3.2.510";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     tag = finalAttrs.version;
--    hash = "sha256-3+0vvdDgrs0eRWiwv8CFl47Bm1W0fTzhJ2unvw2O7Bo=";
-+    hash = "sha256-P64vAxt3+XJ8bUB5/tiO+ABagAQXHf8v4AVnFSNz7gM=";
-   };
- 
-   pythonRelaxDeps = [
+Ah, hm. I first wondered if this is a `groupby`, looking at the signature, but now I see why not
