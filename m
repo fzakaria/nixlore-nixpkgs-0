@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webdump: init at 0.2
-Date: Wed, 18 Mar 2026 19:19:46 +0000
-Message-ID: <501026.rc2955705040@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 19:19:55 +0000
+Message-ID: <501026.rc2955705796@nixpkgs.nixlore.dev>
 In-Reply-To: <501026.patch.3e6f83e9245b@nixpkgs.nixlore.dev>
 References: <501026@nixpkgs.nixlore.dev> <501026.patch.3e6f83e9245b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501026#discussion_r2955705040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501026#discussion_r2955705796
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,5 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/we/webdump/package.nix b/pkgs/by-name/we/webdump/package.nix
 
 ```suggestion
-    url = "git://git.codemadness.org/webdump";
-    tag = finalAttrs.version;
+stdenv.mkDerivation (finalAttrs: {
 ```
