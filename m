@@ -1,26 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghq: 1.8.1 -> 1.9.4
-Date: Wed, 18 Mar 2026 20:33:27 +0000
-Message-ID: <501059.rc2956071354@nixpkgs.nixlore.dev>
-In-Reply-To: <501059.patch.14a7e0199357@nixpkgs.nixlore.dev>
-References: <501059@nixpkgs.nixlore.dev> <501059.patch.14a7e0199357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.18.0 -> 8.18.1
+Date: Wed, 18 Mar 2026 20:33:52 +0000
+Message-ID: <501060.merged.1773866032@nixpkgs.nixlore.dev>
+In-Reply-To: <501060@nixpkgs.nixlore.dev>
+References: <501060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501059#discussion_r2956071354
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghq/package.nix b/pkgs/by-name/gh/ghq/package.nix
-> @@ -7,20 +7,21 @@
->    testers,
->    nix-update-script,
->    ghq,
-> +  go_1_26,
->  }:
->  
-> -buildGoModule (finalAttrs: {
-> +buildGoModule.override { go = go_1_26; } (finalAttrs: {
-
-Use `buildGo126Module`
+Merged into master as 3500019378526b8fbde552b53455566c278a20f6.
