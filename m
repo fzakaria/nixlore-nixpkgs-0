@@ -1,54 +1,49 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "Stefan Zabka" <stefan.zabka@camunda.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pre-commit: fix meta hooks on non-NixOS Nix installs
-Date: Wed, 18 Mar 2026 21:04:40 +0000
-Message-ID: <501148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pre-commit: fix meta hooks on non-NixOS Nix installs
+Date: Wed, 18 Mar 2026 21:04:41 +0000
+Message-ID: <501148.patch.e6ec88af2867@nixpkgs.nixlore.dev>
+In-Reply-To: <501148@nixpkgs.nixlore.dev>
+References: <501148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501148/commits/e6ec88af286768a93c327d345696ac0a9b3af680
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-When running `pre-commit run --all-files` with `repo: meta` hooks
-(`check-hooks-apply`, `check-useless-excludes`) on a non-NixOS Nix install
-(e.g. home-manager), the following error occurs:
-
-```
-/nix/store/.../python3.13: Error while finding module specification for
-'pre_commit.meta_hooks.check_hooks_apply'
-(ModuleNotFoundError: No module named 'pre_commit')
-```
-
-## Root Cause
-
-`_entry()` in `pre_commit/clientlib.py` builds the shell command for meta hooks
-using the bare `sys.executable` path. On Nix, the pre-commit binary is a wrapper
-that injects dependencies via `site.addsitedir()`. Subprocesses spawned directly
-via `sys.executable` bypass these injections, so `import pre_commit` fails.
-
-## Fix
-
-Apply the same fix already used for the `pygrep` language in
-`pygrep-pythonpath.patch`: pass `PYTHONPATH` from `sys.path` to the subprocess.
-
-Because the meta hook entry is a plain string processed via `shlex.split()`, the
-`PYTHONPATH` is prepended using `env PYTHONPATH=...` rather than passed as a
-keyword argument to `xargs`.
-
-## Testing
-
-The patch was verified locally by overriding `pre-commit` via `overrideAttrs` in
-a home-manager config. All nixpkgs tests pass with the patch applied (715 passed,
-1 skipped, 3 xfailed — identical to unpatched).
-
-## Checklist
-
-- [x] Tested the change by building locally and running the test suite
-- [x] Minimal change — mirrors the existing `pygrep-pythonpath.patch` precedent
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501148
-base-commit: c2b0a5fcddd45ee1b0730fb8052e63438547c381
+ .../by-name/pr/pre-commit/meta-hooks-pythonpath.patch | 11 +++++++++++
+ pkgs/by-name/pr/pre-commit/package.nix                |  1 +
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pre-commit/meta-hooks-pythonpath.patch
+
+diff --git a/pkgs/by-name/pr/pre-commit/meta-hooks-pythonpath.patch b/pkgs/by-name/pr/pre-commit/meta-hooks-pythonpath.patch
+new file mode 100644
+index 000000000000..eb051dce025f
+--- /dev/null
++++ b/pkgs/by-name/pr/pre-commit/meta-hooks-pythonpath.patch
+@@ -0,0 +1,11 @@
++diff --git a/pre_commit/clientlib.py b/pre_commit/clientlib.py
++--- a/pre_commit/clientlib.py
+++++ b/pre_commit/clientlib.py
++@@ -349,7 +349,8 @@ def _entry(modname: str) -> str:
++     """the hook `entry` is passed through `shlex.split()` by the command
++     runner, so to prevent issues with spaces and backslashes (on Windows)
++     it must be quoted here.
++     """
++-    return f'{shlex.quote(sys.executable)} -m pre_commit.meta_hooks.{modname}'
+++    pythonpath = ':'.join(sys.path)
+++    return f'env PYTHONPATH={shlex.quote(pythonpath)} {shlex.quote(sys.executable)} -m pre_commit.meta_hooks.{modname}'
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index 1a8436fdf13a..5fe6deb626ba 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -40,6 +40,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ./languages-use-the-hardcoded-path-to-python-binaries.patch
+     ./hook-tmpl.patch
+     ./pygrep-pythonpath.patch
++    ./meta-hooks-pythonpath.patch
+   ];
+ 
+   build-system = with python3Packages; [
