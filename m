@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "d-r-a-b" <d-r-a-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: Use dlopen ELF notes
-Date: Wed, 18 Mar 2026 07:41:45 +0000
-Message-ID: <500935.c4080385567@nixpkgs.nixlore.dev>
-In-Reply-To: <500935@nixpkgs.nixlore.dev>
-References: <500935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimagedenoise: fix cuda.patch not applying cleanly
+Date: Wed, 18 Mar 2026 07:43:48 +0000
+Message-ID: <500948.c4080394213@nixpkgs.nixlore.dev>
+In-Reply-To: <500948@nixpkgs.nixlore.dev>
+References: <500948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500935#issuecomment-4080385567
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500948#issuecomment-4080394213
+X-GitHub-Login: d-r-a-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note, I haven't tested this yet. Hopefully will tomorrow
+Can't figure out how to change the target branch for the PR, so will close this and reopen
