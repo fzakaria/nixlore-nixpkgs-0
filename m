@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma: 1.1.1 -> 1.2.0
-Date: Wed, 18 Mar 2026 14:32:19 +0000
-Message-ID: <501036.patch.37c3a3785723@nixpkgs.nixlore.dev>
-In-Reply-To: <501036@nixpkgs.nixlore.dev>
-References: <501036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: rename jellyseerr to seerr
+Date: Wed, 18 Mar 2026 14:32:45 +0000
+Message-ID: <500782.rc2953864967@nixpkgs.nixlore.dev>
+In-Reply-To: <500782.patch.849bac24f8d1@nixpkgs.nixlore.dev>
+References: <500782@nixpkgs.nixlore.dev> <500782.patch.849bac24f8d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501036/commits/37c3a3785723c24d076e06babe6608dc46d3ff64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#discussion_r2953864967
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysigma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index fb10c30d28db..f76528153620 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysigma";
--  version = "1.1.1";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WAW6TD+cAdtHGxpCHvgaoIAWiKZD7jVztx1vr69lzxI=";
-+    hash = "sha256-QPGpmEWfgea420y8mmUF+CHV3xslr39TvxPxAjhI8d4=";
-   };
- 
-   pythonRelaxDeps = [
+I think this commit should be folded into the rename. IIUC according the the contribution guidelines there should be 3 commits.
+
+1. Add maintainer.
+2. Rename package.
+3. Rename module.
+4. Change to new state path (can be folded into 3 if 3 is a pure rename and preserves the old path).
