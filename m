@@ -1,51 +1,81 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.argos-translate-files: 1.4.1 -> 1.4.4; modernize
-Date: Wed, 18 Mar 2026 17:28:05 +0000
-Message-ID: <501078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.argos-translate-files: modernize
+Date: Wed, 18 Mar 2026 17:28:06 +0000
+Message-ID: <501078.patch.0bafac1fe58c@nixpkgs.nixlore.dev>
+In-Reply-To: <501078@nixpkgs.nixlore.dev>
+References: <501078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501078/commits/0bafac1fe58cc339bae017caabb84bc2fdcfe4ba
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Modernize the package a bit by fetching from GitHub, removing the recursive attribute set, and enabling checks.
-2. Update from 1.4.1 to 1.4.4 while keeping the current argostranslate (upstream) instead of the libretranslate form ([argos-translate-lt](https://github.com/argosopentech/argos-translate/compare/master...LibreTranslate:argos-translate:master)).
-
-Also see https://community.libretranslate.com/t/whats-the-future-of-the-argos-translate-dependency-in-libretranslate/2156
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Fetch from GitHub
+- And avoid recursive attribute sets.
+- Enable checks
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501078
-base-commit: 3cc766b43867775fb797d8e9edb859dcc3a68071
+ .../argos-translate-files/default.nix         | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/argos-translate-files/default.nix b/pkgs/development/python-modules/argos-translate-files/default.nix
+index 1e3b2e7661d7..9776dde15d7b 100644
+--- a/pkgs/development/python-modules/argos-translate-files/default.nix
++++ b/pkgs/development/python-modules/argos-translate-files/default.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  pytestCheckHook,
+   writableTmpDirAsHomeHook,
+   setuptools,
+   lxml,
+@@ -10,14 +11,16 @@
+   translatehtml,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "argos-translate-files";
+   version = "1.4.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-9ufNuExfyW3gr8+pIpp6Ie03e0hE4l3l3kk6EiVH0x8=";
++  src = fetchFromGitHub {
++    owner = "LibreTranslate";
++    repo = "argos-translate-files";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XCrABdyly249dpam0pSwTWHoli/uijoUYKaHQhCqB7Y=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -29,15 +32,14 @@ buildPythonPackage rec {
+     translatehtml
+   ];
+ 
++  doCheck = true;
++
+   nativeCheckInputs = [
++    pytestCheckHook
+     # pythonImportsCheck needs a home dir for argostranslatefiles
+     writableTmpDirAsHomeHook
+   ];
+ 
+-  postPatch = ''
+-    ln -s */requires.txt requirements.txt
+-  '';
+-
+   pythonImportsCheck = [ "argostranslatefiles" ];
+ 
+   meta = {
+@@ -46,4 +48,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ misuzu ];
+   };
+-}
++})
