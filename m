@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 14.5.2 -> 14.6.1
-Date: Tue, 17 Mar 2026 10:33:19 +0000
-Message-ID: <492010.merged.1773743599@nixpkgs.nixlore.dev>
-In-Reply-To: <492010@nixpkgs.nixlore.dev>
-References: <492010@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kde-rounded-corners
+Date: Wed, 18 Mar 2026 07:24:06 +0000
+Message-ID: <491834.c4080290344@nixpkgs.nixlore.dev>
+In-Reply-To: <491834@nixpkgs.nixlore.dev>
+References: <491834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491834#issuecomment-4080290344
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb80a010a66b9299fbdef9a04ce12b3102e9b46.
+I created an issue on the upstream repo, so please hit the thumbs up to increase visibility: https://github.com/matinlotfali/KDE-Rounded-Corners/issues/479
