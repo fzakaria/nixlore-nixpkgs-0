@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] brgenml1lpr: migrate to by-name, use autoPatchelfHook
-Date: Wed, 18 Mar 2026 01:21:38 +0000
-Message-ID: <500886.patch.df71ab8dcef1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] cups-brother-hl1110: migrate to by-name, use autoPatchelfHook
+Date: Wed, 18 Mar 2026 01:21:39 +0000
+Message-ID: <500886.patch.aa822a0b2013@nixpkgs.nixlore.dev>
 In-Reply-To: <500886@nixpkgs.nixlore.dev>
 References: <500886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/df71ab8dcef1eece83c0e2e7cc29e2175a6d8fba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/aa822a0b201365daf846df3256fea4ca82cf8379
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,239 +14,263 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Gemini 3.1 Pro
 ---
- pkgs/by-name/br/brgenml1lpr/package.nix       |  95 +++++++++++++++
- .../misc/cups/drivers/brgenml1lpr/default.nix | 109 ------------------
+ .../cu/cups-brother-hl1110/package.nix        | 111 +++++++++++++++++
+ pkgs/misc/cups/drivers/hl1110/default.nix     | 117 ------------------
  pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 95 insertions(+), 111 deletions(-)
- create mode 100644 pkgs/by-name/br/brgenml1lpr/package.nix
- delete mode 100644 pkgs/misc/cups/drivers/brgenml1lpr/default.nix
+ 3 files changed, 111 insertions(+), 119 deletions(-)
+ create mode 100644 pkgs/by-name/cu/cups-brother-hl1110/package.nix
+ delete mode 100644 pkgs/misc/cups/drivers/hl1110/default.nix
 
-diff --git a/pkgs/by-name/br/brgenml1lpr/package.nix b/pkgs/by-name/br/brgenml1lpr/package.nix
+diff --git a/pkgs/by-name/cu/cups-brother-hl1110/package.nix b/pkgs/by-name/cu/cups-brother-hl1110/package.nix
 new file mode 100644
-index 000000000000..9124591561eb
+index 000000000000..fcdcaa2325ad
 --- /dev/null
-+++ b/pkgs/by-name/br/brgenml1lpr/package.nix
-@@ -0,0 +1,95 @@
++++ b/pkgs/by-name/cu/cups-brother-hl1110/package.nix
+@@ -0,0 +1,111 @@
 +{
 +  lib,
 +  fetchurl,
 +  pkgsi686Linux,
 +}:
 +
-+/*
-+    [Setup instructions](http://support.brother.com/g/s/id/linux/en/instruction_prn1a.html).
-+
-+    URI example
-+     ~  `lpd://BRW0080927AFBCE/binary_p1`
-+
-+    Logging
-+    -------
-+
-+    `/tmp/br_lpdfilter_ml1.log` when `$ENV{LPD_DEBUG} > 0` in `filter_BrGenML1`
-+    which is activated automatically when `DEBUG > 0` in `brother_lpdwrapper_BrGenML1`
-+    from the cups wrapper.
-+
-+    Issues
-+    ------
-+
-+     -  filter_BrGenML1 ln 196 `my $GHOST_SCRIPT=`which gs`;`
-+
-+        `GHOST_SCRIPT` is empty resulting in an empty `/tmp/br_lpdfilter_ml1_gsout.dat` file.
-+        See `/tmp/br_lpdfilter_ml1.log` for the executed command.
-+
-+    Notes
-+    -----
-+
-+     -  The `setupPrintcap` has totally no use in our context.
-+*/
-+
-+pkgsi686Linux.stdenv.mkDerivation rec {
-+  pname = "brgenml1lpr";
-+  version = "3.1.0-1";
-+
-+  src = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf101123/brgenml1lpr-${version}.i386.deb";
-+    sha256 = "0zdvjnrjrz9sba0k525linxp55lr4cyivfhqbkq1c11br2nvy09f";
++let
++  version = "3.0.1-1";
++  cupsdeb = fetchurl {
++    url = "http://download.brother.com/welcome/dlf100421/hl1110cupswrapper-${version}.i386.deb";
++    sha256 = "a87880f4ece764a724411b5b24d15d1b912f6ffc6ecbfd9fac4cd5eda13d2eb7";
 +  };
++  srcdir = "hl1110cupswrapper-GPL_src-${version}";
++  cupssrc = fetchurl {
++    url = "http://download.brother.com/welcome/dlf100422/${srcdir}.tar.gz";
++    sha256 = "be1dce6a4608cb253b0b382db30bf5885da46b010e8eb595b15c435e2487761c";
++  };
++  lprdeb = fetchurl {
++    url = "http://download.brother.com/welcome/dlf100419/hl1110lpr-${version}.i386.deb";
++    sha256 = "5af241782a0d500d7f47e06ea43d61127f4019b5b1c6e68b4c1cb4521a742c22";
++  };
++in
++pkgsi686Linux.stdenv.mkDerivation {
++  pname = "cups-brother-hl1110";
++  inherit version;
 +
-+  unpackPhase = ''
-+    ar x $src
-+    tar xfvz data.tar.gz
-+  '';
++  srcs = [
++    lprdeb
++    cupssrc
++    cupsdeb
++  ];
 +
 +  nativeBuildInputs = [
 +    pkgsi686Linux.makeWrapper
 +    pkgsi686Linux.autoPatchelfHook
++    pkgsi686Linux.dpkg
 +  ];
 +
 +  buildInputs = [
 +    pkgsi686Linux.cups
-+    pkgsi686Linux.perl
-+    pkgsi686Linux.stdenv.cc.libc
 +    pkgsi686Linux.ghostscript
-+    pkgsi686Linux.which
++    pkgsi686Linux.a2ps
 +  ];
 +
-+  dontBuild = true;
++  unpackPhase = ''
++    tar -xvf ${cupssrc}
++  '';
 +
-+  patchPhase = ''
-+    INFDIR=opt/brother/Printers/BrGenML1/inf
-+    LPDDIR=opt/brother/Printers/BrGenML1/lpd
-+
-+    # Setup max debug log by default.
-+    substituteInPlace $LPDDIR/filter_BrGenML1 \
-+      --replace "BR_PRT_PATH =~" "BR_PRT_PATH = \"$out/opt/brother/Printers/BrGenML1\"; #" \
-+      --replace "PRINTER =~" "PRINTER = \"BrGenML1\"; #"
++  buildPhase = ''
++    gcc -Wall ${srcdir}/brcupsconfig/brcupsconfig.c -o brcupsconfig4
 +  '';
 +
 +  installPhase = ''
-+    INFDIR=opt/brother/Printers/BrGenML1/inf
-+    LPDDIR=opt/brother/Printers/BrGenML1/lpd
++    # install lpr
++    dpkg-deb -x ${lprdeb} $out
 +
-+    mkdir -p $out/$INFDIR
-+    cp -rp $INFDIR/* $out/$INFDIR
-+    mkdir -p $out/$LPDDIR
-+    cp -rp $LPDDIR/* $out/$LPDDIR
++    substituteInPlace $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
++    --replace-fail /opt "$out/opt"
 +
-+    wrapProgram $out/$LPDDIR/filter_BrGenML1 \
-+      --prefix PATH ":" "${pkgsi686Linux.ghostscript}/bin" \
-+      --prefix PATH ":" "${pkgsi686Linux.which}/bin"
++    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1110/lpd/psconvert2
++
++    wrapProgram $out/opt/brother/Printers/HL1110/lpd/psconvert2 \
++    --prefix PATH ":" ${
++      lib.makeBinPath [
++        pkgsi686Linux.gnused
++        pkgsi686Linux.coreutils
++        pkgsi686Linux.gawk
++      ]
++    }
++
++    wrapProgram $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          pkgsi686Linux.ghostscript
++          pkgsi686Linux.a2ps
++          pkgsi686Linux.file
++          pkgsi686Linux.gnused
++          pkgsi686Linux.coreutils
++        ]
++      }
++
++    # install cups
++    dpkg-deb -x ${cupsdeb} $out
++
++    substituteInPlace $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 --replace-fail /opt "$out/opt"
++
++    mkdir -p $out/lib/cups/filter
++    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 $out/lib/cups/filter/brother_lpdwrapper_HL1110
++    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother-HL1110-cups-en.ppd $out/lib/cups/filter/brother-HL1110-cups-en.ppd
++    cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
++    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
++
++    wrapProgram $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 \
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          pkgsi686Linux.gnused
++          pkgsi686Linux.coreutils
++          pkgsi686Linux.gawk
++        ]
++      }
 +  '';
 +
 +  meta = {
-+    description = "Brother BrGenML1 LPR driver";
-+    homepage = "http://www.brother.com";
++    homepage = "http://www.brother.com/";
++    description = "Brother HL1110 printer driver";
 +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.unfreeRedistributable;
-+    maintainers = with lib.maintainers; [ jraygauthier ];
++    downloadPage = "http://support.brother.com/g/b/downloadlist.aspx?c=eu_ot&lang=en&prod=hl1110_us_eu_as&os=128#SelectLanguageType-561_0_1";
 +  };
 +}
-diff --git a/pkgs/misc/cups/drivers/brgenml1lpr/default.nix b/pkgs/misc/cups/drivers/brgenml1lpr/default.nix
+diff --git a/pkgs/misc/cups/drivers/hl1110/default.nix b/pkgs/misc/cups/drivers/hl1110/default.nix
 deleted file mode 100644
-index c0dc26a5dfdc..000000000000
---- a/pkgs/misc/cups/drivers/brgenml1lpr/default.nix
+index 9900ad498171..000000000000
+--- a/pkgs/misc/cups/drivers/hl1110/default.nix
 +++ /dev/null
-@@ -1,109 +0,0 @@
+@@ -1,117 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
 -  cups,
--  perl,
--  ghostscript,
--  which,
+-  dpkg,
+-  gnused,
 -  makeWrapper,
+-  ghostscript,
+-  file,
+-  a2ps,
+-  coreutils,
+-  gawk,
 -}:
 -
--/*
--    [Setup instructions](http://support.brother.com/g/s/id/linux/en/instruction_prn1a.html).
--
--    URI example
--     ~  `lpd://BRW0080927AFBCE/binary_p1`
--
--    Logging
--    -------
--
--    `/tmp/br_lpdfilter_ml1.log` when `$ENV{LPD_DEBUG} > 0` in `filter_BrGenML1`
--    which is activated automatically when `DEBUG > 0` in `brother_lpdwrapper_BrGenML1`
--    from the cups wrapper.
--
--    Issues
--    ------
--
--     -  filter_BrGenML1 ln 196 `my $GHOST_SCRIPT=`which gs`;`
--
--        `GHOST_SCRIPT` is empty resulting in an empty `/tmp/br_lpdfilter_ml1_gsout.dat` file.
--        See `/tmp/br_lpdfilter_ml1.log` for the executed command.
--
--    Notes
--    -----
--
--     -  The `setupPrintcap` has totally no use in our context.
--*/
--
 -let
--  myPatchElf = file: ''
--    patchelf --set-interpreter \
--      ${stdenv.cc.libc}/lib/ld-linux${lib.optionalString stdenv.hostPlatform.is64bit "-x86-64"}.so.2 \
--      ${file}
--  '';
--in
--stdenv.mkDerivation rec {
--  pname = "brgenml1lpr";
--  version = "3.1.0-1";
--
--  src = fetchurl {
--    url = "https://download.brother.com/welcome/dlf101123/brgenml1lpr-${version}.i386.deb";
--    sha256 = "0zdvjnrjrz9sba0k525linxp55lr4cyivfhqbkq1c11br2nvy09f";
+-  version = "3.0.1-1";
+-  cupsdeb = fetchurl {
+-    url = "http://download.brother.com/welcome/dlf100421/hl1110cupswrapper-${version}.i386.deb";
+-    sha256 = "a87880f4ece764a724411b5b24d15d1b912f6ffc6ecbfd9fac4cd5eda13d2eb7";
 -  };
+-  srcdir = "hl1110cupswrapper-GPL_src-${version}";
+-  cupssrc = fetchurl {
+-    url = "http://download.brother.com/welcome/dlf100422/${srcdir}.tar.gz";
+-    sha256 = "be1dce6a4608cb253b0b382db30bf5885da46b010e8eb595b15c435e2487761c";
+-  };
+-  lprdeb = fetchurl {
+-    url = "http://download.brother.com/welcome/dlf100419/hl1110lpr-${version}.i386.deb";
+-    sha256 = "5af241782a0d500d7f47e06ea43d61127f4019b5b1c6e68b4c1cb4521a742c22";
+-  };
+-in
+-stdenv.mkDerivation {
+-  pname = "cups-brother-hl1110";
+-  inherit version;
 -
--  unpackPhase = ''
--    ar x $src
--    tar xfvz data.tar.gz
--  '';
--
+-  srcs = [
+-    lprdeb
+-    cupssrc
+-    cupsdeb
+-  ];
 -  nativeBuildInputs = [ makeWrapper ];
 -  buildInputs = [
 -    cups
--    perl
--    stdenv.cc.libc
 -    ghostscript
--    which
+-    dpkg
+-    a2ps
 -  ];
--
--  dontBuild = true;
--
--  patchPhase = ''
--    INFDIR=opt/brother/Printers/BrGenML1/inf
--    LPDDIR=opt/brother/Printers/BrGenML1/lpd
--
--    # Setup max debug log by default.
--    substituteInPlace $LPDDIR/filter_BrGenML1 \
--      --replace "BR_PRT_PATH =~" "BR_PRT_PATH = \"$out/opt/brother/Printers/BrGenML1\"; #" \
--      --replace "PRINTER =~" "PRINTER = \"BrGenML1\"; #"
--
--    ${myPatchElf "$INFDIR/braddprinter"}
--    ${myPatchElf "$LPDDIR/brprintconflsr3"}
--    ${myPatchElf "$LPDDIR/rawtobr3"}
+-  unpackPhase = ''
+-    tar -xvf ${cupssrc}
 -  '';
--
+-  buildPhase = ''
+-    gcc -Wall ${srcdir}/brcupsconfig/brcupsconfig.c -o brcupsconfig4
+-  '';
 -  installPhase = ''
--    INFDIR=opt/brother/Printers/BrGenML1/inf
--    LPDDIR=opt/brother/Printers/BrGenML1/lpd
+-    # install lpr
+-    dpkg-deb -x ${lprdeb} $out
 -
--    mkdir -p $out/$INFDIR
--    cp -rp $INFDIR/* $out/$INFDIR
--    mkdir -p $out/$LPDDIR
--    cp -rp $LPDDIR/* $out/$LPDDIR
+-    substituteInPlace $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
+-    --replace /opt "$out/opt" \
 -
--    wrapProgram $out/$LPDDIR/filter_BrGenML1 \
--      --prefix PATH ":" "${ghostscript}/bin" \
--      --prefix PATH ":" "${which}/bin"
+-    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1110/lpd/psconvert2
+-
+-    patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1110/lpd/brprintconflsr3
+-    patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1110/lpd/rawtobr3
+-    patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1110/inf/braddprinter
+-
+-    wrapProgram $out/opt/brother/Printers/HL1110/lpd/psconvert2 \
+-    --prefix PATH ":" ${
+-      lib.makeBinPath [
+-        gnused
+-        coreutils
+-        gawk
+-      ]
+-    }
+-
+-    wrapProgram $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
+-    --prefix PATH ":" ${
+-      lib.makeBinPath [
+-        ghostscript
+-        a2ps
+-        file
+-        gnused
+-        coreutils
+-      ]
+-    }
+-
+-
+-    dpkg-deb -x ${cupsdeb} $out
+-
+-    substituteInPlace $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 --replace /opt "$out/opt"
+-
+-    mkdir -p $out/lib/cups/filter
+-    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 $out/lib/cups/filter/brother_lpdwrapper_HL1110
+-    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother-HL1110-cups-en.ppd $out/lib/cups/filter/brother-HL1110-cups-en.ppd
+-    cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
+-    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
+-
+-    wrapProgram $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 \
+-    --prefix PATH ":" ${
+-      lib.makeBinPath [
+-        gnused
+-        coreutils
+-        gawk
+-      ]
+-    }
+-
 -  '';
--
--  dontPatchELF = true;
 -
 -  meta = {
--    description = "Brother BrGenML1 LPR driver";
--    homepage = "http://www.brother.com";
+-    homepage = "http://www.brother.com/";
+-    description = "Brother HL1110 printer driver";
 -    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
 -    platforms = lib.platforms.linux;
--    license = lib.licenses.unfreeRedistributable;
--    maintainers = with lib.maintainers; [ jraygauthier ];
+-    downloadPage = "http://support.brother.com/g/b/downloadlist.aspx?c=eu_ot&lang=en&prod=hl1110_us_eu_as&os=128#SelectLanguageType-561_0_1";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 571b4ff06f78..8fffa0500964 100644
+index 8fffa0500964..6d56546c2cc4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11105,8 +11105,6 @@ with pkgs;
+@@ -11113,8 +11113,6 @@ with pkgs;
  
-   ### MISC
+   dcpj785dw-cupswrapper = (callPackage ../misc/cups/drivers/brother/dcpj785dw { }).cupswrapper;
  
--  brgenml1lpr = pkgsi686Linux.callPackage ../misc/cups/drivers/brgenml1lpr { };
+-  cups-brother-hl1110 = pkgsi686Linux.callPackage ../misc/cups/drivers/hl1110 { };
 -
-   foomatic-db-ppds-withNonfreeDb = callPackage ../by-name/fo/foomatic-db-ppds/package.nix {
-     withNonfreeDb = true;
-   };
+   cups-brother-hl1210w = pkgsi686Linux.callPackage ../misc/cups/drivers/hl1210w { };
+ 
+   cups-brother-hl2260d = pkgsi686Linux.callPackage ../misc/cups/drivers/hl2260d { };
