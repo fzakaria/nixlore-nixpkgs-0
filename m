@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-web: 1.3.13 -> 1.3.24
-Date: Wed, 18 Mar 2026 20:33:17 +0000
-Message-ID: <495113.rc2956070478@nixpkgs.nixlore.dev>
-In-Reply-To: <495113.patch.c6aac500b1a3@nixpkgs.nixlore.dev>
-References: <495113@nixpkgs.nixlore.dev> <495113.patch.c6aac500b1a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tdarr: init module
+Date: Wed, 18 Mar 2026 20:49:27 +0000
+Message-ID: <495417.rc2956169507@nixpkgs.nixlore.dev>
+In-Reply-To: <495417.rc2881140793@nixpkgs.nixlore.dev>
+References: <495417@nixpkgs.nixlore.dev> <495417.rc2881140793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495113#discussion_r2956070478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495417#discussion_r2956169507
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -106,12 +106,74 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/services/misc/tdarr/node.nix b/nixos/modules/services/misc/tdarr/node.nix
+> @@ -0,0 +1,237 @@
 > [...]
-> +
-> +    # 2. Set relative file path
-> +    file_path="pkgs/by-name/en/ente-web/package.nix"
-> +
-> +    if [[ ! -f "$file_path" ]]; then
-> +      echo "Could not find package file at $file_path"
-> +      exit 1
-> +    fi
+> +          Type = "simple";
+> +          User = cfg.user;
+> +          Group = cfg.group;
+> +          ExecStartPre = pkgs.writeShellScript "tdarr-node-${nodeId}-pre" ''
+> +            ${pkgs.coreutils}/bin/install -m 644 \
+> +              ${nodeConfigFile} \
+> +              ${toString nodeCfg.dataDir}/configs/Tdarr_Node_Config.json
+> +          '';
 
-```suggestion
-```
+is there a reason why this was marked as resolved, but not addressed?
