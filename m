@@ -1,17 +1,17 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zesarux: unstable-2023-10-31 -> 12.1
-Date: Wed, 18 Mar 2026 10:20:50 +0000
-Message-ID: <488593.r3966649799@nixpkgs.nixlore.dev>
-In-Reply-To: <488593@nixpkgs.nixlore.dev>
-References: <488593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odoo: always include major version in package name
+Date: Wed, 18 Mar 2026 14:39:21 +0000
+Message-ID: <488713.r3968333369@nixpkgs.nixlore.dev>
+In-Reply-To: <488713@nixpkgs.nixlore.dev>
+References: <488713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488593#pullrequestreview-3966649799
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488713#pullrequestreview-3968333369
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
