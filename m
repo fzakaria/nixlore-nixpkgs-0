@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] garnet: 1.1.0 -> 1.1.1
-Date: Wed, 18 Mar 2026 08:02:55 +0000
-Message-ID: <500954.patch.764a6ba8d302@nixpkgs.nixlore.dev>
-In-Reply-To: <500954@nixpkgs.nixlore.dev>
-References: <500954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumeric: fix build for unkown bool error
+Date: Wed, 18 Mar 2026 08:03:36 +0000
+Message-ID: <500614.c4080479088@nixpkgs.nixlore.dev>
+In-Reply-To: <500614@nixpkgs.nixlore.dev>
+References: <500614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500954/commits/764a6ba8d30288a848e87e0b2e822fd624f65f54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500614#issuecomment-4080479088
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/garnet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apparently the build is a bit flaky; on x86_64-linux I once got:
+```
+# [WRAP] Called as /build/source/tools/itstoolwrapper itstool -m ../es/es.mo ..//C/gnumeric.xml
+# [WRAP] Running in /build/source/doc/es
+# [WRAP] Running xmllint --noent -o ../es/../gnumeric-tmp.xml ..//C/gnumeric.xml
+# [WRAP] Running itstool -m ../sv/sv.mo ../sv/../gnumeric-tmp.xml
+Error: Could not parse document:
+ ../de/../gnumeric-tmp.xml:7560:  parser  error :  AttValue: ' expected
+               <imagedata fileref="figures
+                                          ^
+ ../de/../gnumeric-tmp.xml:7560:  parser  error :  attributes construct error
+               <imagedata fileref="figures
+                                          ^
+ ../de/../gnumeric-tmp.xml:7560:  parser  error :  Couldn't find end of Start Tag imagedata line 7560
+               <imagedata fileref="figures
+                                          ^
 
-diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
-index a8c56b9884f3..a3619c62ce4d 100644
---- a/pkgs/by-name/ga/garnet/package.nix
-+++ b/pkgs/by-name/ga/garnet/package.nix
-@@ -8,13 +8,13 @@
- 
- buildDotnetModule rec {
-   pname = "garnet";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "garnet";
-     tag = "v${version}";
--    hash = "sha256-+yYNnB/5Crj6CxUYFtyZBOF2mG1m8ZEJb6LbJSvzk7c=";
-+    hash = "sha256-Ngy49BjWQoMC7hqZFJxzrFIPxjG3eZmjKgUzZ2e2owQ=";
-   };
- 
-   projectFile = "main/GarnetServer/GarnetServer.csproj";
+# [WRAP] Failed, exit 256
+make[2]: *** [Makefile:1416: de/de.stamp] Error 1
+make[2]: *** Waiting for unfinished jobs....
+# [WRAP] Running itstool -m ../es/es.mo ../es/../gnumeric-tmp.xml
+# [WRAP] Running mv gnumeric-tmp.xml gnumeric.xml
+# [WRAP] Running mv gnumeric-tmp.xml gnumeric.xml
+make[2]: Leaving directory '/build/source/doc'
+make[1]: *** [Makefile:667: all-recursive] Error 1
+make[1]: Leaving directory '/build/source'
+make: *** [Makefile:526: all] Error 2
+```
+but that's surely independent of the fix in this PR at least.
