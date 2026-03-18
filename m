@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] lasuite-docs-frontend: 4.4.0 -> 4.8.1
-Date: Wed, 18 Mar 2026 20:33:18 +0000
-Message-ID: <501138.patch.efac0971234a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] lasuite-docs-collaboration-server: 4.4.0 -> 4.8.1
+Date: Wed, 18 Mar 2026 20:33:19 +0000
+Message-ID: <501138.patch.5dddfa41a287@nixpkgs.nixlore.dev>
 In-Reply-To: <501138@nixpkgs.nixlore.dev>
 References: <501138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/efac0971234a5fe62b2e60cfcdb05717b454d1d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/5dddfa41a287f05a0fec2c60949de7132f4656a1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/suitenumerique/docs/blob/v4.8.1/CHANGELOG.md
 ---
- pkgs/by-name/la/lasuite-docs-frontend/package.nix | 8 ++++----
+ .../la/lasuite-docs-collaboration-server/package.nix      | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-index 6d5137df41f0..9047413c1fd3 100644
---- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-@@ -12,20 +12,20 @@
+diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+index eb31bd752453..147c814dab10 100644
+--- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+@@ -13,20 +13,20 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lasuite-docs-frontend";
+   pname = "lasuite-docs-collaboration-server";
 -  version = "4.4.0";
 +  version = "4.8.1";
  
