@@ -1,19 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libusb-package: hardcode library path
-Date: Wed, 18 Mar 2026 15:22:04 +0000
-Message-ID: <500849.r3968705261@nixpkgs.nixlore.dev>
-In-Reply-To: <500849@nixpkgs.nixlore.dev>
-References: <500849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telemt: init at 3.3.15
+Date: Wed, 18 Mar 2026 15:22:06 +0000
+Message-ID: <501040.c4083403989@nixpkgs.nixlore.dev>
+In-Reply-To: <501040@nixpkgs.nixlore.dev>
+References: <501040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500849#pullrequestreview-3968705261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501040#issuecomment-4083403989
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, I think hexa would like us to reduce the patch size but that easily reducing a dep is also a win for me. I think we can keep it. Do we need to target staging due to the rebuilds?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Command: `nixpkgs-review pr 501040`
+Commit: `951d47a5e14a5b0bacab2af34f9b64723aba32af`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telemt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telemt
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- telemt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- telemt
