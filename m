@@ -1,24 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 6.1.1 -> 6.1.2
-Date: Wed, 18 Mar 2026 15:01:40 +0000
-Message-ID: <500738.c4083241947@nixpkgs.nixlore.dev>
-In-Reply-To: <500738@nixpkgs.nixlore.dev>
-References: <500738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Wed, 18 Mar 2026 15:01:54 +0000
+Message-ID: <500971.rc2954082634@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc2953191323@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc2953191323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500738#issuecomment-4083241947
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2954082634
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -51,13 +61,22 @@ class Pattern(TypedDict):
+>  
+>  def symlink_parents(p: Path) -> List[Path]:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-500738-to-release-25.11 origin/release-25.11
-cd .worktree/backport-500738-to-release-25.11
-git switch --create backport-500738-to-release-25.11
-git cherry-pick -x ccd0f1be6edbe616b2d289daa89311b6a5b3989a
-```
+I like `symlink_targets :: Path -> [Path]`
