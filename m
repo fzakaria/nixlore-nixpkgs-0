@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-dbbackup: init at 5.2.0
-Date: Wed, 18 Mar 2026 15:46:11 +0000
-Message-ID: <500634.rc2954427123@nixpkgs.nixlore.dev>
-In-Reply-To: <500634.patch.93f0956ac297@nixpkgs.nixlore.dev>
-References: <500634@nixpkgs.nixlore.dev> <500634.patch.93f0956ac297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.0.4 -> 2.0.5
+Date: Wed, 18 Mar 2026 15:48:36 +0000
+Message-ID: <500565.merged.1773848916@nixpkgs.nixlore.dev>
+In-Reply-To: <500565@nixpkgs.nixlore.dev>
+References: <500565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500634#discussion_r2954427123
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500565
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-dbbackup/default.nix b/pkgs/development/python-modules/django-dbbackup/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    django
-> +    python-gnupg
-> +    pytz
-
-```suggestion
-```
+Merged into master as d3655221194ce94cf98717cbe69ecb0d9d01eb87.
