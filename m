@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpd-rs: skip tests depending on timestamped certs
-Date: Wed, 18 Mar 2026 03:48:26 +0000
-Message-ID: <500583.c4079428348@nixpkgs.nixlore.dev>
-In-Reply-To: <500583@nixpkgs.nixlore.dev>
-References: <500583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ntpd-rs: skip tests depending on timestamped certs
+Date: Wed, 18 Mar 2026 03:50:11 +0000
+Message-ID: <500917.r3964847111@nixpkgs.nixlore.dev>
+In-Reply-To: <500917@nixpkgs.nixlore.dev>
+References: <500917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500583#issuecomment-4079428348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500917#pullrequestreview-3964847111
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #500917
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
