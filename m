@@ -1,52 +1,51 @@
 From: "d-r-a-b" <d-r-a-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openimagedenoise: fix cuda.patch not applying cleanly
-Date: Wed, 18 Mar 2026 07:30:55 +0000
-Message-ID: <500948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openimagedenoise: fix cuda.patch not applying cleanly
+Date: Wed, 18 Mar 2026 07:30:56 +0000
+Message-ID: <500948.patch.5e955fe6f4bf@nixpkgs.nixlore.dev>
+In-Reply-To: <500948@nixpkgs.nixlore.dev>
+References: <500948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500948/commits/5e955fe6f4bfa95d3bbc6715ebdaa638a9fb1cb2
 X-GitHub-Login: d-r-a-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolve #500946
-
-This just updates `cuda.patch` so that it will apply cleanly. It is better line numbers and the context changed slightly by 1 line (`DCUDAToolkit_ROOT...` becomes `DOIDN_ROOT_BINARY_DIR...`, but this is in the patch context, not in the actually applied patch changes).
-
-I don't really know how to do the below "Things done" checklist below, please offer guidance and I will do what I can, although I think this "fix" is pretty trivial.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500948
-base-commit: cda48547b432e8d3b18b4180ba07473762ec8558
+ pkgs/by-name/op/openimagedenoise/cuda.patch | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/op/openimagedenoise/cuda.patch b/pkgs/by-name/op/openimagedenoise/cuda.patch
+index 4bc5172d8830..462fa1d34cfc 100644
+--- a/pkgs/by-name/op/openimagedenoise/cuda.patch
++++ b/pkgs/by-name/op/openimagedenoise/cuda.patch
+@@ -4,18 +4,18 @@ CMAKE_INSTALL_{BIN,LIB}DIR is an absolute path in our build so
+ CMAKE_INSTALL_PREFIX has no effect.
+ 
+ diff --git a/devices/CMakeLists.txt b/devices/CMakeLists.txt
+-index d5111cd..43986ad 100644
++index a0ea112..4d03b4f 100644
+ --- a/devices/CMakeLists.txt
+ +++ b/devices/CMakeLists.txt
+-@@ -53,7 +53,6 @@ if(OIDN_DEVICE_CUDA)
+-       -DCMAKE_CXX_COMPILER:FILEPATH=${_host_compiler}
+-       -DCMAKE_TOOLCHAIN_FILE:FILEPATH=${CMAKE_TOOLCHAIN_FILE}
+-       -DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
+--      -DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_CURRENT_BINARY_DIR}/cuda/preinstall
+-       -DCMAKE_INSTALL_BINDIR:PATH=${CMAKE_INSTALL_BINDIR}
+-       -DCMAKE_INSTALL_LIBDIR:PATH=${CMAKE_INSTALL_LIBDIR}
+-       -DCUDAToolkit_ROOT:PATH=${CUDAToolkit_ROOT}
+-@@ -69,14 +68,6 @@ if(OIDN_DEVICE_CUDA)
++@@ -47,7 +47,6 @@ if(OIDN_DEVICE_CUDA)
++     -DCMAKE_CXX_COMPILER:FILEPATH=${_host_compiler}
++     -DCMAKE_TOOLCHAIN_FILE:FILEPATH=${CMAKE_TOOLCHAIN_FILE}
++     -DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
++-    -DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_CURRENT_BINARY_DIR}/cuda/preinstall
++     -DCMAKE_INSTALL_BINDIR:PATH=${CMAKE_INSTALL_BINDIR}
++     -DCMAKE_INSTALL_LIBDIR:PATH=${CMAKE_INSTALL_LIBDIR}
++     -DOIDN_ROOT_BINARY_DIR:PATH=${OIDN_ROOT_BINARY_DIR}
++@@ -78,14 +77,6 @@ if(OIDN_DEVICE_CUDA)
+      DEPENDS
+        OpenImageDenoise_core
+    )
