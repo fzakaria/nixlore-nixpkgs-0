@@ -1,23 +1,17 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: Remove continuation escape at end of commands
-Date: Wed, 18 Mar 2026 08:03:07 +0000
-Message-ID: <497857.rc2951587775@nixpkgs.nixlore.dev>
-In-Reply-To: <497857.rc2951553562@nixpkgs.nixlore.dev>
-References: <497857@nixpkgs.nixlore.dev> <497857.rc2951553562@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 08:04:52 +0000
+Message-ID: <497857.r3965791026@nixpkgs.nixlore.dev>
+In-Reply-To: <497857@nixpkgs.nixlore.dev>
+References: <497857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497857#discussion_r2951587775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497857#pullrequestreview-3965791026
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
-> @@ -98,8 +98,8 @@ let
->        -toolprefix ${tools}/bin/ \
->        -use-external-Flocq \
->        -use-external-MenhirLib \
-> -      ${target} \
-> -    ''; # don't remove the \ above, the command gets appended in override below
+Approved.
 
-Thanks, looks good then.
+Reviewed-by: imincik <imincik@users.noreply.github.com>
