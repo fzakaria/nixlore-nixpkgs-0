@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-rime: 5.1.12 -> 5.1.13
-Date: Wed, 18 Mar 2026 12:37:14 +0000
-Message-ID: <501005.patch.6e78eaa4abc9@nixpkgs.nixlore.dev>
-In-Reply-To: <501005@nixpkgs.nixlore.dev>
-References: <501005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.traceerite: exclude torch tests
+Date: Wed, 18 Mar 2026 12:37:15 +0000
+Message-ID: <501006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501005/commits/6e78eaa4abc9263e4997ff3e19e64ee2b980f4aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501006
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tracerite is a traceback rendering library that relies on torch for testing its tensor rendering at build time.
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-index 510547079701..3ab643daf337 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-rime";
--  version = "5.1.12";
-+  version = "5.1.13";
- 
-   src = fetchurl {
-     url = "https://download.fcitx-im.org/fcitx5/${pname}/${pname}-${version}.tar.zst";
--    hash = "sha256-A7x7PQiyPAprJRg1tdk1Amq7pAhe8ney2KX9+9F0mK4=";
-+    hash = "sha256-KB4IOLq6mRB1ZnOPg4Avpk6vp29xbLkDGYXvCdtrjA8=";
-   };
- 
-   cmakeFlags = [
+Depending on torch however includes a long and expensive dependency chain that isn't quite worth the hassle.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501006
+base-commit: 6958a34746eedb4817e57418b0dffb85f8b8ca8d
