@@ -1,17 +1,15 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graylog-6.3: init at 6.3.10
-Date: Wed, 18 Mar 2026 21:30:14 +0000
-Message-ID: <499866.r3970969994@nixpkgs.nixlore.dev>
-In-Reply-To: <499866@nixpkgs.nixlore.dev>
-References: <499866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lowdown: 2.0.4 -> 3.0.1
+Date: Wed, 18 Mar 2026 22:24:40 +0000
+Message-ID: <499793.closed.1773872680@nixpkgs.nixlore.dev>
+In-Reply-To: <499793@nixpkgs.nixlore.dev>
+References: <499793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499866#pullrequestreview-3970969994
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499793
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is mostly for 25.11. I tried to maintain compatibility with the previous implementation.
-
-I'd prefer only adding Graylog 6.3 in this PR (which can then be backported) and opening a separate PR to remove EOL Graylog 6.0 and 6.1, which, IMO, should not be backported / removed from stable.
+Closed without merging.
