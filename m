@@ -1,25 +1,32 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graylog: tracking issue
-Date: Wed, 18 Mar 2026 23:26:07 +0000
-Message-ID: <499333.c4086263775@nixpkgs.nixlore.dev>
-In-Reply-To: <499333@nixpkgs.nixlore.dev>
-References: <499333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdesvn: fix minimum cmake version policy
+Date: Wed, 18 Mar 2026 23:40:26 +0000
+Message-ID: <499315.rc2956870151@nixpkgs.nixlore.dev>
+In-Reply-To: <499315.patch.a318b27cd0ac@nixpkgs.nixlore.dev>
+References: <499315@nixpkgs.nixlore.dev> <499315.patch.a318b27cd0ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499333#issuecomment-4086263775
-X-GitHub-Login: robertjakub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499315#discussion_r2956870151
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 25.11: remove 6.0/6.1
+> diff --git a/pkgs/by-name/kd/kdesvn/package.nix b/pkgs/by-name/kd/kdesvn/package.nix
+> @@ -26,6 +26,7 @@ stdenv.mkDerivation {
 > 
-> As mentioned in [#499866](https://github.com/NixOS/nixpkgs/pull/499866), please split adding 6.3 and removing 6.0 and 6.1 into two separate PRs, as we cannot introduce these breaking changes in 25.11.
-> 
+>    cmakeFlags = [
+>      "-DSUBVERSION_INSTALL_PATH=${lib.getDev subversion}"
+> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" # Required as upstream uses cmake_minimum_required < 3.5
+>    ];
 
-agree! I will split the PR's.  but should I make one PR for removing both (6.0/6.1) or separate PR for both version? 
+```suggestion
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "cmake_minimum_required(VERSION 3.1.0)" "cmake_minimum_required(VERSION 3.10)"
+  '';
 
-> > 26.05: should we also keep the 6.3?
-> I vote against it. Let's keep nixpkgs clean
-
-so we need another voice(s) ((-; I kept using the 6.3 until the 7.0.2 (or so). after one or two "fix" releases and testing in lab I moved all my production to 7.0.x.
+  cmakeFlags = [
+    "-DSUBVERSION_INSTALL_PATH=${lib.getDev subversion}"
+  ];
+```
