@@ -1,23 +1,32 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Wed, 18 Mar 2026 15:12:14 +0000
-Message-ID: <500971.rc2954172885@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.rc2953007104@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.rc2953007104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composer-require-checker: 4.21.0 -> 4.22.0
+Date: Wed, 18 Mar 2026 15:12:20 +0000
+Message-ID: <501002.c4083324348@nixpkgs.nixlore.dev>
+In-Reply-To: <501002@nixpkgs.nixlore.dev>
+References: <501002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2954172885
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501002#issuecomment-4083324348
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-> @@ -100,6 +125,73 @@ def validate_mounts(pattern: Pattern) -> List[Tuple[PathString, PathString, bool
->      return roots
->  
->  
-> +def enumerate_patterns(
-> +    allowed_patterns: any, required_features: List[str]
+@patka-123 wants to merge this PR.
 
-`:: AllowedPatterns`, defined (&unused 🤦🏿 ) earlier?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
