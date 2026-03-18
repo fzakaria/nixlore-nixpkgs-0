@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.81.5 -> 0.82.1
-Date: Wed, 18 Mar 2026 02:25:21 +0000
-Message-ID: <500901.patch.1d56742e8864@nixpkgs.nixlore.dev>
-In-Reply-To: <500901@nixpkgs.nixlore.dev>
-References: <500901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.niquests: 3.17.0 -> 3.18.2
+Date: Wed, 18 Mar 2026 02:26:08 +0000
+Message-ID: <500816.c4079202006@nixpkgs.nixlore.dev>
+In-Reply-To: <500816@nixpkgs.nixlore.dev>
+References: <500816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500901/commits/1d56742e88644a139fcbf4d14b209a87495d8621
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500816#issuecomment-4079202006
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/portfolio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
-index 03ae2a00fb21..8d38fdb324b4 100644
---- a/pkgs/by-name/po/portfolio/package.nix
-+++ b/pkgs/by-name/po/portfolio/package.nix
-@@ -35,11 +35,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "PortfolioPerformance";
--  version = "0.81.5";
-+  version = "0.82.1";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-/i0lcF5xDCaZgr/LJriojzQzMLqV1ULT+rBmEXVMsx0=";
-+    hash = "sha256-3uzVNQ4Es08teM45U4QBXLChDaBvcnG9vR4qI22TemU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500816`
+Commit: `0f34e0ad887f72235318e7d0cdd2a1fbaac691d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- calendar-cli
+- calendar-cli.dist
+- errands
+- gtg
+- open-web-calendar
+- open-web-calendar.dist
+- python313Packages.caldav
+- python313Packages.caldav.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python314Packages.caldav
+- python314Packages.caldav.dist
+- python314Packages.niquests
+- python314Packages.niquests.dist
+- tests.home-assistant-component-tests.caldav
