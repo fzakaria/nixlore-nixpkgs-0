@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 2.8.2 -> 2.8.3
-Date: Wed, 18 Mar 2026 11:27:53 +0000
-Message-ID: <500409.c4081729900@nixpkgs.nixlore.dev>
-In-Reply-To: <500409@nixpkgs.nixlore.dev>
-References: <500409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea-mcp-server: 0.8.1 -> 1.0.1
+Date: Wed, 18 Mar 2026 11:39:40 +0000
+Message-ID: <500209.r3967115793@nixpkgs.nixlore.dev>
+In-Reply-To: <500209@nixpkgs.nixlore.dev>
+References: <500209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500409#issuecomment-4081729900
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500209#pullrequestreview-3967115793
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jlesquembre wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jlesquembre is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
