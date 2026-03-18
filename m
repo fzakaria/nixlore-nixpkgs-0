@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {maintainers, mdwatch, nightdiamond-cursors}: update vimlinuz username
-Date: Wed, 18 Mar 2026 20:10:21 +0000
-Message-ID: <499817.merged.1773864621@nixpkgs.nixlore.dev>
-In-Reply-To: <499817@nixpkgs.nixlore.dev>
-References: <499817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graylog-6.3: init at 6.3.10
+Date: Wed, 18 Mar 2026 21:30:14 +0000
+Message-ID: <499866.r3970969994@nixpkgs.nixlore.dev>
+In-Reply-To: <499866@nixpkgs.nixlore.dev>
+References: <499866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499817
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499866#pullrequestreview-3970969994
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8dc0408e857de026ea0b39b5a92b0935baa1429.
+> This is mostly for 25.11. I tried to maintain compatibility with the previous implementation.
+
+I'd prefer only adding Graylog 6.3 in this PR (which can then be backported) and opening a separate PR to remove EOL Graylog 6.0 and 6.1, which, IMO, should not be backported / removed from stable.
