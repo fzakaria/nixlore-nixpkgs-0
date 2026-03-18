@@ -1,38 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-mcbopomofo: 2.9.5 -> 3.0
-Date: Wed, 18 Mar 2026 19:16:30 +0000
-Message-ID: <501110.patch.5a032a2d0837@nixpkgs.nixlore.dev>
-In-Reply-To: <501110@nixpkgs.nixlore.dev>
-References: <501110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subtui: init at 2.12.2
+Date: Wed, 18 Mar 2026 19:18:22 +0000
+Message-ID: <501111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501110/commits/5a032a2d0837b2d613defe8b5d9c7e81549c8403
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501111
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/MattiaPun/SubTUI
 
-diff --git a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
-index cedfc8083a17..1c713b159a6c 100644
---- a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fcitx5-mcbopomofo";
--  version = "2.9.5";
-+  version = "3.0";
- 
-   src = fetchFromGitHub {
-     owner = "openvanilla";
-     repo = "fcitx5-mcbopomofo";
-     rev = finalAttrs.version;
--    hash = "sha256-efpVvWchJywKyGu7I6pNRVKJhIv01iKAXFCJ+7kcMwc=";
-+    hash = "sha256-yeqNiRiV/RXyFAlEfvsTLcw+AD/qZNvPLr34Cvqe360=";
-   };
- 
-   nativeBuildInputs = [
+A lightweight Subsonic TUI music player built in Go with scrobbling support. 
+
+## Things done
+
+I tested basic functionality of playing music on my Navidrome server. Seems fine, but I only have mp3s and flac files, no special formats.
+
+I checked this file for reference: https://github.com/suzana2314/nix-config/blob/cc06e89373aa7114316e366633ffd62c2204a247/pkgs/subtui/default.nix
+
+`nativeInstallCheckInputs` fails because `-v` returns `Version: dev | Commit: none`.
+
+I'm also not sure about the necessity of this step
+
+```nix
+  postFixup = ''
+    wrapProgram $out/bin/SubTUI \
+      --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.mpv ]}
+  '';
+```
+
+because `buildInputs = [ pkgs.mpv ];` works fine and it makes mpv available for `subtui` AFAIK.
+
+`ldflags` come from the SubTUI's flake.nix: https://github.com/MattiaPun/SubTUI/blob/main/flake.nix.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501111
+base-commit: 622ba6ab305aa78b988756b89d7c2e71579f3558
