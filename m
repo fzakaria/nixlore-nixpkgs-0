@@ -1,34 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fakedir: move CFLAGS into env for structuredAttrs
-Date: Wed, 18 Mar 2026 19:48:09 +0000
-Message-ID: <501124.patch.841f8e50cb7e@nixpkgs.nixlore.dev>
-In-Reply-To: <501124@nixpkgs.nixlore.dev>
-References: <501124@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_tilemaker:_3.0.0_=E2=86=92_3.1.0?=
+Date: Wed, 18 Mar 2026 19:48:39 +0000
+Message-ID: <501069.c4085179406@nixpkgs.nixlore.dev>
+In-Reply-To: <501069@nixpkgs.nixlore.dev>
+References: <501069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501124/commits/841f8e50cb7ec4f27c3accb2cb7aadd38d17dc4f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501069#issuecomment-4085179406
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fakedir/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fakedir/package.nix b/pkgs/by-name/fa/fakedir/package.nix
-index 4103cc9c7133..4eb3b675602c 100644
---- a/pkgs/by-name/fa/fakedir/package.nix
-+++ b/pkgs/by-name/fa/fakedir/package.nix
-@@ -16,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-wPseLfbRffX0Pr4TxJh59cmuY1OEfSDTvM2KrORafKs=";
-   };
- 
--  CFLAGS = "-Ofast -DSTRIP_DEBUG";
-+  env.CFLAGS = toString [
-+    "-Ofast"
-+    "-DSTRIP_DEBUG"
-+  ];
- 
-   installPhase = ''
-     install -Dm755 libfakedir.dylib $out/lib/libfakedir.dylib
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501069`
+Commit: [`bee04657e9287af20f3f214a7e7af10167d2e7f9`](https://github.com/NixOS/nixpkgs/commit/bee04657e9287af20f3f214a7e7af10167d2e7f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bee04657e9287af20f3f214a7e7af10167d2e7f9..pull/501069/head))
+Merge: [`0af015f4d03b9e5ce3f1399ff5f5329aef443e04`](https://github.com/NixOS/nixpkgs/commit/0af015f4d03b9e5ce3f1399ff5f5329aef443e04)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/23263525056
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tilemaker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tilemaker
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tilemaker
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tilemaker
