@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] cups-brother-hl1110: migrate to by-name, use autoPatchelfHook
-Date: Wed, 18 Mar 2026 01:21:39 +0000
-Message-ID: <500886.patch.aa822a0b2013@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] cups-brother-hl1210w: migrate to by-name, use autoPatchelfHook
+Date: Wed, 18 Mar 2026 01:21:40 +0000
+Message-ID: <500886.patch.de61c5c27874@nixpkgs.nixlore.dev>
 In-Reply-To: <500886@nixpkgs.nixlore.dev>
 References: <500886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/aa822a0b201365daf846df3256fea4ca82cf8379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886/commits/de61c5c278744e313f90b38ac5d575ddc6eadf43
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Gemini 3.1 Pro
 ---
- .../cu/cups-brother-hl1110/package.nix        | 111 +++++++++++++++++
- pkgs/misc/cups/drivers/hl1110/default.nix     | 117 ------------------
+ .../cu/cups-brother-hl1210w/package.nix       |  98 ++++++++++++++++
+ pkgs/misc/cups/drivers/hl1210w/default.nix    | 106 ------------------
  pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 111 insertions(+), 119 deletions(-)
- create mode 100644 pkgs/by-name/cu/cups-brother-hl1110/package.nix
- delete mode 100644 pkgs/misc/cups/drivers/hl1110/default.nix
+ 3 files changed, 98 insertions(+), 108 deletions(-)
+ create mode 100644 pkgs/by-name/cu/cups-brother-hl1210w/package.nix
+ delete mode 100644 pkgs/misc/cups/drivers/hl1210w/default.nix
 
-diff --git a/pkgs/by-name/cu/cups-brother-hl1110/package.nix b/pkgs/by-name/cu/cups-brother-hl1110/package.nix
+diff --git a/pkgs/by-name/cu/cups-brother-hl1210w/package.nix b/pkgs/by-name/cu/cups-brother-hl1210w/package.nix
 new file mode 100644
-index 000000000000..fcdcaa2325ad
+index 000000000000..b557ce54efad
 --- /dev/null
-+++ b/pkgs/by-name/cu/cups-brother-hl1110/package.nix
-@@ -0,0 +1,111 @@
++++ b/pkgs/by-name/cu/cups-brother-hl1210w/package.nix
+@@ -0,0 +1,98 @@
 +{
 +  lib,
-+  fetchurl,
 +  pkgsi686Linux,
++  fetchurl,
 +}:
 +
 +let
 +  version = "3.0.1-1";
 +  cupsdeb = fetchurl {
-+    url = "http://download.brother.com/welcome/dlf100421/hl1110cupswrapper-${version}.i386.deb";
-+    sha256 = "a87880f4ece764a724411b5b24d15d1b912f6ffc6ecbfd9fac4cd5eda13d2eb7";
-+  };
-+  srcdir = "hl1110cupswrapper-GPL_src-${version}";
-+  cupssrc = fetchurl {
-+    url = "http://download.brother.com/welcome/dlf100422/${srcdir}.tar.gz";
-+    sha256 = "be1dce6a4608cb253b0b382db30bf5885da46b010e8eb595b15c435e2487761c";
++    url = "https://download.brother.com/welcome/dlf101546/hl1210wcupswrapper-${version}.i386.deb";
++    sha256 = "0395mnw6c7qpjgjch9in5q9p2fjdqvz9bwfwp6q1hzhs08ryk7w0";
 +  };
 +  lprdeb = fetchurl {
-+    url = "http://download.brother.com/welcome/dlf100419/hl1110lpr-${version}.i386.deb";
-+    sha256 = "5af241782a0d500d7f47e06ea43d61127f4019b5b1c6e68b4c1cb4521a742c22";
++    url = "https://download.brother.com/welcome/dlf101547/hl1210wlpr-${version}.i386.deb";
++    sha256 = "1sl3g2cd4a2gygryrr27ax3qaa65cbirz3kzskd8afkwqpmjyv7j";
 +  };
 +in
 +pkgsi686Linux.stdenv.mkDerivation {
-+  pname = "cups-brother-hl1110";
++  pname = "cups-brother-hl1210W";
 +  inherit version;
 +
 +  srcs = [
 +    lprdeb
-+    cupssrc
 +    cupsdeb
 +  ];
 +
@@ -71,33 +65,26 @@ index 000000000000..fcdcaa2325ad
 +    pkgsi686Linux.a2ps
 +  ];
 +
-+  unpackPhase = ''
-+    tar -xvf ${cupssrc}
-+  '';
-+
-+  buildPhase = ''
-+    gcc -Wall ${srcdir}/brcupsconfig/brcupsconfig.c -o brcupsconfig4
-+  '';
++  dontUnpack = true;
 +
 +  installPhase = ''
 +    # install lpr
 +    dpkg-deb -x ${lprdeb} $out
 +
-+    substituteInPlace $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
-+    --replace-fail /opt "$out/opt"
++    substituteInPlace $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
++      --replace /opt "$out/opt"
 +
-+    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1110/lpd/psconvert2
++    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1210W/lpd/psconvert2
 +
-+    wrapProgram $out/opt/brother/Printers/HL1110/lpd/psconvert2 \
-+    --prefix PATH ":" ${
-+      lib.makeBinPath [
-+        pkgsi686Linux.gnused
-+        pkgsi686Linux.coreutils
-+        pkgsi686Linux.gawk
-+      ]
-+    }
-+
-+    wrapProgram $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
++    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/psconvert2 \
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          pkgsi686Linux.gnused
++          pkgsi686Linux.coreutils
++          pkgsi686Linux.gawk
++        ]
++      }
++    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
 +      --prefix PATH ":" ${
 +        lib.makeBinPath [
 +          pkgsi686Linux.ghostscript
@@ -111,15 +98,15 @@ index 000000000000..fcdcaa2325ad
 +    # install cups
 +    dpkg-deb -x ${cupsdeb} $out
 +
-+    substituteInPlace $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 --replace-fail /opt "$out/opt"
++    substituteInPlace $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W --replace /opt "$out/opt"
 +
-+    mkdir -p $out/lib/cups/filter
-+    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 $out/lib/cups/filter/brother_lpdwrapper_HL1110
-+    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother-HL1110-cups-en.ppd $out/lib/cups/filter/brother-HL1110-cups-en.ppd
-+    cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
-+    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
++    mkdir -p $out/lib/cups/filter $out/share/cups/model
++    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W $out/lib/cups/filter/brother_lpdwrapper_HL1210W
++    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother-HL1210W-cups-en.ppd $out/share/cups/model/
++    # cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
++    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
 +
-+    wrapProgram $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 \
++    wrapProgram $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W \
 +      --prefix PATH ":" ${
 +        lib.makeBinPath [
 +          pkgsi686Linux.gnused
@@ -131,22 +118,23 @@ index 000000000000..fcdcaa2325ad
 +
 +  meta = {
 +    homepage = "http://www.brother.com/";
-+    description = "Brother HL1110 printer driver";
++    description = "Brother HL1210W printer driver";
 +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +    license = lib.licenses.unfree;
 +    platforms = lib.platforms.linux;
-+    downloadPage = "http://support.brother.com/g/b/downloadlist.aspx?c=eu_ot&lang=en&prod=hl1110_us_eu_as&os=128#SelectLanguageType-561_0_1";
++    downloadPage = "https://support.brother.com/g/b/downloadlist.aspx?c=nz&lang=en&prod=hl1210w_eu_as&os=128";
 +  };
 +}
-diff --git a/pkgs/misc/cups/drivers/hl1110/default.nix b/pkgs/misc/cups/drivers/hl1110/default.nix
+diff --git a/pkgs/misc/cups/drivers/hl1210w/default.nix b/pkgs/misc/cups/drivers/hl1210w/default.nix
 deleted file mode 100644
-index 9900ad498171..000000000000
---- a/pkgs/misc/cups/drivers/hl1110/default.nix
+index 9dbe1ffe56a7..000000000000
+--- a/pkgs/misc/cups/drivers/hl1210w/default.nix
 +++ /dev/null
-@@ -1,117 +0,0 @@
+@@ -1,106 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  pkgsi686Linux,
 -  fetchurl,
 -  cups,
 -  dpkg,
@@ -162,26 +150,20 @@ index 9900ad498171..000000000000
 -let
 -  version = "3.0.1-1";
 -  cupsdeb = fetchurl {
--    url = "http://download.brother.com/welcome/dlf100421/hl1110cupswrapper-${version}.i386.deb";
--    sha256 = "a87880f4ece764a724411b5b24d15d1b912f6ffc6ecbfd9fac4cd5eda13d2eb7";
--  };
--  srcdir = "hl1110cupswrapper-GPL_src-${version}";
--  cupssrc = fetchurl {
--    url = "http://download.brother.com/welcome/dlf100422/${srcdir}.tar.gz";
--    sha256 = "be1dce6a4608cb253b0b382db30bf5885da46b010e8eb595b15c435e2487761c";
+-    url = "https://download.brother.com/welcome/dlf101546/hl1210wcupswrapper-${version}.i386.deb";
+-    sha256 = "0395mnw6c7qpjgjch9in5q9p2fjdqvz9bwfwp6q1hzhs08ryk7w0";
 -  };
 -  lprdeb = fetchurl {
--    url = "http://download.brother.com/welcome/dlf100419/hl1110lpr-${version}.i386.deb";
--    sha256 = "5af241782a0d500d7f47e06ea43d61127f4019b5b1c6e68b4c1cb4521a742c22";
+-    url = "https://download.brother.com/welcome/dlf101547/hl1210wlpr-${version}.i386.deb";
+-    sha256 = "1sl3g2cd4a2gygryrr27ax3qaa65cbirz3kzskd8afkwqpmjyv7j";
 -  };
 -in
 -stdenv.mkDerivation {
--  pname = "cups-brother-hl1110";
+-  pname = "cups-brother-hl1210W";
 -  inherit version;
 -
 -  srcs = [
 -    lprdeb
--    cupssrc
 -    cupsdeb
 -  ];
 -  nativeBuildInputs = [ makeWrapper ];
@@ -191,86 +173,80 @@ index 9900ad498171..000000000000
 -    dpkg
 -    a2ps
 -  ];
--  unpackPhase = ''
--    tar -xvf ${cupssrc}
--  '';
--  buildPhase = ''
--    gcc -Wall ${srcdir}/brcupsconfig/brcupsconfig.c -o brcupsconfig4
--  '';
+-  dontUnpack = true;
+-
 -  installPhase = ''
 -    # install lpr
 -    dpkg-deb -x ${lprdeb} $out
 -
--    substituteInPlace $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
--    --replace /opt "$out/opt" \
+-    substituteInPlace $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
+-      --replace /opt "$out/opt"
 -
--    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1110/lpd/psconvert2
+-    sed -i '/GHOST_SCRIPT=/c\GHOST_SCRIPT=gs' $out/opt/brother/Printers/HL1210W/lpd/psconvert2
 -
--    patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1110/lpd/brprintconflsr3
--    patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1110/lpd/rawtobr3
--    patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1110/inf/braddprinter
+-    patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1210W/lpd/brprintconflsr3
+-    patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1210W/lpd/rawtobr3
+-    patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $out/opt/brother/Printers/HL1210W/inf/braddprinter
 -
--    wrapProgram $out/opt/brother/Printers/HL1110/lpd/psconvert2 \
--    --prefix PATH ":" ${
--      lib.makeBinPath [
--        gnused
--        coreutils
--        gawk
--      ]
--    }
+-    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/psconvert2 \
+-      --prefix PATH ":" ${
+-        lib.makeBinPath [
+-          gnused
+-          coreutils
+-          gawk
+-        ]
+-      }
+-    wrapProgram $out/opt/brother/Printers/HL1210W/lpd/filter_HL1210W \
+-      --prefix PATH ":" ${
+-        lib.makeBinPath [
+-          ghostscript
+-          a2ps
+-          file
+-          gnused
+-          coreutils
+-        ]
+-      }
 -
--    wrapProgram $out/opt/brother/Printers/HL1110/lpd/filter_HL1110 \
--    --prefix PATH ":" ${
--      lib.makeBinPath [
--        ghostscript
--        a2ps
--        file
--        gnused
--        coreutils
--      ]
--    }
--
--
+-    # install cups
 -    dpkg-deb -x ${cupsdeb} $out
 -
--    substituteInPlace $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 --replace /opt "$out/opt"
+-    substituteInPlace $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W --replace /opt "$out/opt"
 -
--    mkdir -p $out/lib/cups/filter
--    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 $out/lib/cups/filter/brother_lpdwrapper_HL1110
--    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brother-HL1110-cups-en.ppd $out/lib/cups/filter/brother-HL1110-cups-en.ppd
--    cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
--    ln -s $out/opt/brother/Printers/HL1110/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
+-    mkdir -p $out/lib/cups/filter $out/share/cups/model
+-    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W $out/lib/cups/filter/brother_lpdwrapper_HL1210W
+-    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brother-HL1210W-cups-en.ppd $out/share/cups/model/
+-    # cp brcupsconfig4 $out/opt/brother/Printers/HL1110/cupswrapper/
+-    ln -s $out/opt/brother/Printers/HL1210W/cupswrapper/brcupsconfig4 $out/lib/cups/filter/brcupsconfig4
 -
--    wrapProgram $out/opt/brother/Printers/HL1110/cupswrapper/brother_lpdwrapper_HL1110 \
--    --prefix PATH ":" ${
--      lib.makeBinPath [
--        gnused
--        coreutils
--        gawk
--      ]
--    }
--
+-    wrapProgram $out/opt/brother/Printers/HL1210W/cupswrapper/brother_lpdwrapper_HL1210W \
+-      --prefix PATH ":" ${
+-        lib.makeBinPath [
+-          gnused
+-          coreutils
+-          gawk
+-        ]
+-      }
 -  '';
 -
 -  meta = {
 -    homepage = "http://www.brother.com/";
--    description = "Brother HL1110 printer driver";
+-    description = "Brother HL1210W printer driver";
 -    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 -    license = lib.licenses.unfree;
 -    platforms = lib.platforms.linux;
--    downloadPage = "http://support.brother.com/g/b/downloadlist.aspx?c=eu_ot&lang=en&prod=hl1110_us_eu_as&os=128#SelectLanguageType-561_0_1";
+-    downloadPage = "https://support.brother.com/g/b/downloadlist.aspx?c=nz&lang=en&prod=hl1210w_eu_as&os=128";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fffa0500964..6d56546c2cc4 100644
+index 6d56546c2cc4..68364b6063f9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -11113,8 +11113,6 @@ with pkgs;
  
    dcpj785dw-cupswrapper = (callPackage ../misc/cups/drivers/brother/dcpj785dw { }).cupswrapper;
  
--  cups-brother-hl1110 = pkgsi686Linux.callPackage ../misc/cups/drivers/hl1110 { };
+-  cups-brother-hl1210w = pkgsi686Linux.callPackage ../misc/cups/drivers/hl1210w { };
 -
-   cups-brother-hl1210w = pkgsi686Linux.callPackage ../misc/cups/drivers/hl1210w { };
- 
    cups-brother-hl2260d = pkgsi686Linux.callPackage ../misc/cups/drivers/hl2260d { };
+ 
+   cups-brother-hl3140cw = pkgsi686Linux.callPackage ../misc/cups/drivers/hl3140cw { };
