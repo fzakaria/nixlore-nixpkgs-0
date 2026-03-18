@@ -1,17 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-pagerduty: init at 1.8.0
-Date: Wed, 18 Mar 2026 13:33:58 +0000
-Message-ID: <499662.c4082608444@nixpkgs.nixlore.dev>
-In-Reply-To: <499662@nixpkgs.nixlore.dev>
-References: <499662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.5.6 -> 1.6.2
+Date: Wed, 18 Mar 2026 13:34:07 +0000
+Message-ID: <500016.merged.1773840847@nixpkgs.nixlore.dev>
+In-Reply-To: <500016@nixpkgs.nixlore.dev>
+References: <500016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499662#issuecomment-4082608444
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500016
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you use the [PR template](https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md) for your first PR message ?
-It makes it easier for reviewers to review and committers to commit
-Aside of that, LGTM
+Merged into master as 3008af42c91485b6ff732f874766533a7ed53c93.
