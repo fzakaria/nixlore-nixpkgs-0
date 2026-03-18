@@ -1,28 +1,50 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pihole-ftl: fix setup script to add allow and block lists
-Date: Wed, 18 Mar 2026 22:16:31 +0000
-Message-ID: <501100.c4085910303@nixpkgs.nixlore.dev>
-In-Reply-To: <501100@nixpkgs.nixlore.dev>
-References: <501100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] globulation2: fix build with boost 1.89
+Date: Wed, 18 Mar 2026 22:18:03 +0000
+Message-ID: <501161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501100#issuecomment-4085910303
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501161
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I also went down that route to try to get a test for this but ran into the network sandbox issue. My thought was then to try to package the macvendor database with pihole-ftl because it seems that it only gets updated with releases of pihole-ftl, and allow for a package override to specify another url. I got that working, but then realized that `pihole -g` also downloads lists and pihole suggests that is done weekly, so it didn't seem like something that made sense to package. I'm down to talk through solutions with you because you probably know more than me about how you want pihole to operate, but I assumed it may be something that isn't worth testing. I haven't seen a lot of mocked servers that enable testing like this in nixos tests.
+Updated to use the latest debian patches, which removed the faulty boost_system linkage for boost 1.89+.
 
--------- Original Message --------
-On Wednesday, 03/18/26 at 15:03 Avery Vigolo ***@***.***> wrote:
+Ref #485826
 
-> averyvigolo left a comment [(NixOS/nixpkgs#501100)](https://github.com/NixOS/nixpkgs/pull/501100#issuecomment-4085561166)
->
-> I thought I'd written a test for the list adding functionality, but unfortunately it sits uncommitted in my local repository. I think because I haven't yet figured out how to make it work in the network sandbox.
->
-> Thanks for picking this up, I'll review the upgrades, but I can't get them merged myself.
->
-> —
-> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/pull/501100#issuecomment-4085561166), or [unsubscribe](https://github.com/notifications/unsubscribe-auth/AAFORMZCH6L2JYIKBMF67HL4RMFJDAVCNFSM6AAAAACWW5PTN6VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHM2DAOBVGU3DCMJWGY).
-> You are receiving this because you authored the thread.Message ID: ***@***.***>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501161
+base-commit: e23fc8baed2557531354f724f0db4d775b056c49
