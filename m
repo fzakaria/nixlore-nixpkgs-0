@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-chewing: 5.1.10 -> 5.1.11
-Date: Wed, 18 Mar 2026 13:19:46 +0000
-Message-ID: <501012.c4082520262@nixpkgs.nixlore.dev>
-In-Reply-To: <501012@nixpkgs.nixlore.dev>
-References: <501012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-scheduler-hook: 0.6.1 -> 0.7.2, add updateScript
+Date: Wed, 18 Mar 2026 13:20:17 +0000
+Message-ID: <501018.rc2953398744@nixpkgs.nixlore.dev>
+In-Reply-To: <501018.patch.21518b84270d@nixpkgs.nixlore.dev>
+References: <501018@nixpkgs.nixlore.dev> <501018.patch.21518b84270d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501012#issuecomment-4082520262
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501018#discussion_r2953398744
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xrelkd wants to merge this PR.
+> diff --git a/pkgs/by-name/ni/nix-scheduler-hook/package.nix b/pkgs/by-name/ni/nix-scheduler-hook/package.nix
+> @@ -73,6 +76,16 @@ stdenv.mkDerivation rec {
+>      mv subprojects/restclient-cpp/librestclient_cpp.so!(*p) $out/lib
+>    '';
+>  
+> +  passthru = {
+> +    updateScript = writeScript "update-nix-scheduler-hook" ''
+> +      #!${runtimeShell}
+> +      set -eu -o pipefail
+> +      latest_version=$(curl -s https://api.github.com/repos/lisanna-dettwyler/nix-scheduler-hook/tags | jq --raw-output '.[0].name' | sed -e 's/^v//')
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+I'm currently doing pre-releases (major version 0), so I need to query the tags instead of the latest release. Tags queried through this mechanism seem to be in order of creation rather than alphabetical.
