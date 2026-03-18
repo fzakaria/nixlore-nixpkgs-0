@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] penelope: 0.18.0 -> 0.19.1
-Date: Wed, 18 Mar 2026 10:24:10 +0000
-Message-ID: <500977.r3966668267@nixpkgs.nixlore.dev>
-In-Reply-To: <500977@nixpkgs.nixlore.dev>
-References: <500977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyweatherflowudp: 1.5.1 -> 1.5.2
+Date: Wed, 18 Mar 2026 10:27:59 +0000
+Message-ID: <500931.merged.1773829679@nixpkgs.nixlore.dev>
+In-Reply-To: <500931@nixpkgs.nixlore.dev>
+References: <500931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500977#pullrequestreview-3966668267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500931
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as ab17a240479882b6ea1469759d597c6188c36d29.
