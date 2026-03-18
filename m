@@ -1,15 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syspower: 0-unstable-2024-12-10 -> 0-unstable-2025-12-31
-Date: Wed, 18 Mar 2026 22:12:03 +0000
-Message-ID: <491456.merged.1773871923@nixpkgs.nixlore.dev>
-In-Reply-To: <491456@nixpkgs.nixlore.dev>
-References: <491456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable{,-unwrapped}: init at 0.1.19
+Date: Wed, 18 Mar 2026 22:44:06 +0000
+Message-ID: <491173.rc2956633533@nixpkgs.nixlore.dev>
+In-Reply-To: <491173.rc2956441587@nixpkgs.nixlore.dev>
+References: <491173@nixpkgs.nixlore.dev> <491173.rc2956441587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491456
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491173#discussion_r2956633533
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e23fc8baed2557531354f724f0db4d775b056c49.
+> diff --git a/pkgs/by-name/pv/pvz-portable/package.nix b/pkgs/by-name/pv/pvz-portable/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +        [[ -f "$curSrc" ]] && 7z x "$curSrc" -osource -ba -bd
+> +      }
+> +    '';
+> +
+> +    installPhase = ''
+> +      runHook preInstall
+> +
+> +      dir="$(find -type f -name main.pak -printf %h -execdir test -d properties \; | head -n 1)"
+
+No. It depends on how `gameAssets` is made.
