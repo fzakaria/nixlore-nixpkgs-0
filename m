@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] triton-llvm: build with BUILD_SHARED_LIBS to reduce output size
-Date: Wed, 18 Mar 2026 20:51:40 +0000
-Message-ID: <500596.c4085504512@nixpkgs.nixlore.dev>
-In-Reply-To: <500596@nixpkgs.nixlore.dev>
-References: <500596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prose: 0.5.0 -> 0.6.2
+Date: Wed, 18 Mar 2026 20:53:11 +0000
+Message-ID: <501047.merged.1773867191@nixpkgs.nixlore.dev>
+In-Reply-To: <501047@nixpkgs.nixlore.dev>
+References: <501047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500596#issuecomment-4085504512
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501047
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `python3Packages.keras` (tests segfault).
-Can you have a quick look into it @LunNova please?
+Merged into master as b683d381b8c722fa41bb47196521047717ff70a8.
