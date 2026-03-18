@@ -1,29 +1,29 @@
 From: "David Wolff" <nixpkgs@dav.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.django-decorator-include: init at 3.5
-Date: Wed, 18 Mar 2026 15:08:33 +0000
-Message-ID: <501051.patch.517f5423acf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.django-select2: init at 8.6.1
+Date: Wed, 18 Mar 2026 15:08:34 +0000
+Message-ID: <501051.patch.4721e7ea1b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <501051@nixpkgs.nixlore.dev>
 References: <501051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501051/commits/517f5423acf12088aebc29c490979a78670f31ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501051/commits/4721e7ea1b5fbbf3023e69023320442d08786fba
 X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-decorator-include/default.nix      | 45 +++++++++++++++++++
+ .../python-modules/django-select2/default.nix | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-decorator-include/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-select2/default.nix
 
-diff --git a/pkgs/development/python-modules/django-decorator-include/default.nix b/pkgs/development/python-modules/django-decorator-include/default.nix
+diff --git a/pkgs/development/python-modules/django-select2/default.nix b/pkgs/development/python-modules/django-select2/default.nix
 new file mode 100644
-index 000000000000..3679e8062cba
+index 000000000000..0bbb19a28e31
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-decorator-include/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/django-select2/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,17 +31,21 @@ index 000000000000..3679e8062cba
 +  flit-scm,
 +  django,
 +  django-appconf,
++  pytestCheckHook,
++  pytest-cov-stub,
++  pytest-django,
++  selenium,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "django-decorator-include";
-+  version = "3.5";
++  pname = "django-select2";
++  version = "8.6.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "twidi";
-+    repo = "django-decorator-include";
++    owner = "codingjoe";
++    repo = "django-select2";
 +    tag = finalAttrs.version;
-+    hash = "sha256-6YaDDCM2nrOuiMwvR2pQopOejlU2S4Qq8ct7yPP159E=";
++    hash = "sha256-7TzYcUTsZsXqvYeywwFUBmc/So3/rBVfS6QLRwxK938=";
 +  };
 +
 +  build-system = [ flit-scm ];
@@ -51,34 +55,44 @@ index 000000000000..3679e8062cba
 +    django-appconf
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    ./runtests.sh
-+    runHook postCheck
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++    pytest-django
++    selenium
++  ];
++
++  preInstallCheck = ''
++    export PYTHONPATH=$PWD:$PYTHONPATH
++    export DJANGO_SETTINGS_MODULE=tests.testapp.settings
 +  '';
 +
 +  pythonImportsCheck = [
-+    "decorator_include"
++    "django_select2"
++    "django_select2.conf"
++    "django_select2.forms"
++    "django_select2.views"
++    "django_select2.urls"
 +  ];
 +
 +  meta = {
-+    description = "Include Django URL patterns with decorators";
-+    homepage = "https://github.com/twidi/django-decorator-include";
-+    changelog = "https://github.com/twidi/django-decorator-include/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-+    license = lib.licenses.bsd2;
++    description = "Custom autocomplete fields for Django";
++    homepage = "https://github.com/codingjoe/django-select2";
++    changelog = "https://github.com/codingjoe/django-select2/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dav-wolff ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c0fa85bee09..c82aac46d804 100644
+index c82aac46d804..40948e4a0b46 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4703,6 +4703,8 @@ self: super: with self; {
+@@ -4933,6 +4933,8 @@ self: super: with self; {
  
-   django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };
+   django-sekizai = callPackage ../development/python-modules/django-sekizai { };
  
-+  django-decorator-include = callPackage ../development/python-modules/django-decorator-include { };
++  django-select2 = callPackage ../development/python-modules/django-select2 { };
 +
-   django-dynamic-preferences =
-     callPackage ../development/python-modules/django-dynamic-preferences
-       { };
+   django-sesame = callPackage ../development/python-modules/django-sesame { };
+ 
+   django-shortuuidfield = callPackage ../development/python-modules/django-shortuuidfield { };
