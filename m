@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.2.0106 -> 9.2.0140
-Date: Wed, 18 Mar 2026 01:03:38 +0000
-Message-ID: <499465.merged.1773795818@nixpkgs.nixlore.dev>
-In-Reply-To: <499465@nixpkgs.nixlore.dev>
-References: <499465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woxi: init at 0.1.0
+Date: Wed, 18 Mar 2026 01:11:40 +0000
+Message-ID: <499452.closed.1773796300@nixpkgs.nixlore.dev>
+In-Reply-To: <499452@nixpkgs.nixlore.dev>
+References: <499452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499465
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499452
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aca92ce371753e905f3b17995a9ba1252ef08c16.
+Closed without merging.
