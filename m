@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 13.0.0 -> 13.1.1
-Date: Wed, 18 Mar 2026 18:58:46 +0000
-Message-ID: <501101.patch.8bf85ab73b92@nixpkgs.nixlore.dev>
-In-Reply-To: <501101@nixpkgs.nixlore.dev>
-References: <501101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove eigengrau
+Date: Wed, 18 Mar 2026 18:59:08 +0000
+Message-ID: <501102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501101/commits/8bf85ab73b922c2b8a31c0705b1503bd96a48006
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501102
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Reasons
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index dc0ec7e52827..da4ace22b774 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cnspec";
--  version = "13.0.0";
-+  version = "13.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qA48TBt1S4M6xyvfBELxbJd0R7PwY34naZctb4XRnwo=";
-+    hash = "sha256-579zSogioTKdsqOwTptJUqN1IEWnPzEmWrSjllqIYOY=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-CwR0/L+ptBKjBLLZ7I96+jxJyCAgM7V0etXz+H0vlhI=";
-+  vendorHash = "sha256-ZPJGtI5HTetjSDfkXmF2elyXPO7AmQn1zmXzEjNIIXc=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+- Last commented in [August 2023](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Aeigengrau)
+- Hasn't created any PRs / Issues since [November 2024](https://github.com/NixOS/nixpkgs/issues?q=author%3Aeigengrau)
+- About 49 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3Aeigengrau%20-commenter%3Aeigengrau%20-author%3Aeigengrau%20-reviewed-by%3Aeigengrau) PRs / Issues
+
+See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
+
+## Packages 
+
+Those packages only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] ballerina
+- [ ] rabtap
+- [ ] x-create-mouse-void
+- [ ] python3Packages.pyisbn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501102
+base-commit: e91b3f8cf6806d24af3328228a5a13d81585f582
