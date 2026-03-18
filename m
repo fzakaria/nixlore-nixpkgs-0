@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.13.2 -> 7.13.4
-Date: Wed, 18 Mar 2026 02:45:07 +0000
-Message-ID: <500166.c4079253230@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 02:51:01 +0000
+Message-ID: <500166.c4079269621@nixpkgs.nixlore.dev>
 In-Reply-To: <500166@nixpkgs.nixlore.dev>
 References: <500166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500166#issuecomment-4079253230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500166#issuecomment-4079269621
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,20 +22,16 @@ Commit: `2ca03850f50c2eabfdddb4d0a4ed7415a7878400`
 ---
 ### `x86_64-linux`
 
-  :x: 10 packages failed to build:
+  :x: 6 packages failed to build:
 
 - python313Packages.pymanopt
 - python313Packages.pymanopt.dist
-- python313Packages.syne-tune
-- python313Packages.syne-tune.dist
-- python314Packages.trie
-- python314Packages.trie.dist
 - snowflake-cli
 - snowflake-cli.dist
 - unblob
 - unblob.dist
 
-  :white_check_mark: 299 packages built:
+  :white_check_mark: 303 packages built:
 
 - asn1editor
 - asn1editor.dist
@@ -190,6 +186,8 @@ Commit: `2ca03850f50c2eabfdddb4d0a4ed7415a7878400`
 - python313Packages.sphinx-markdown-builder.dist
 - python313Packages.sunpy
 - python313Packages.sunpy.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
 - python313Packages.trie
@@ -321,6 +319,8 @@ Commit: `2ca03850f50c2eabfdddb4d0a4ed7415a7878400`
 - python314Packages.sphinx-markdown-builder.dist
 - python314Packages.sunpy
 - python314Packages.sunpy.dist
+- python314Packages.trie
+- python314Packages.trie.dist
 - python314Packages.txtai
 - python314Packages.txtai.dist
 - python314Packages.ziafont
@@ -361,51 +361,7 @@ FAILED tests/test_examples.py::TestExamples::test_check_hessian[numpy] - ValueEr
 FAILED tests/test_examples.py::TestExamples::test_check_hessian[pytorch] - ValueError: setting an array element with a sequence.
 FAILED tests/test_examples.py::TestExamples::test_check_hessian[tensorflow] - ValueError: setting an array element with a sequence.
 FAILED tests/test_examples.py::TestExamples::test_check_retraction[numpy] - ValueError: setting an array element with a sequence.
-================== 11 failed, 453 passed, 1 warning in 53.12s ==================</pre>
-
-python313Packages.syne-tune
-<pre>
-tst/experiments/test_plotting.py:40: Failed
-=============================== warnings summary ===============================
-../../nix/store/w0cknazrnn0mx23r7b87sgcfi85yrjx1-python3.13-torch-2.10.0/lib/python3.13/site-packages/torch/jit/_script.py:1480
-../../nix/store/w0cknazrnn0mx23r7b87sgcfi85yrjx1-python3.13-torch-2.10.0/lib/python3.13/site-packages/torch/jit/_script.py:1480
-  /nix/store/w0cknazrnn0mx23r7b87sgcfi85yrjx1-python3.13-torch-2.10.0/lib/python3.13/site-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
-    warnings.warn(
-
-tst/blackbox_repository/test_surrogate.py::test_different_surrogates[surrogate0]
-  /nix/store/s18xdz4q705fms2d32zrswv2y5g73dwb-python3.13-scikit-learn-1.8.0/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:1775: DataConversionWarning: A column-vector y was passed when a 1d array was expected. Please change the shape of y to (n_samples, ), for example using ravel().
-    y = column_or_1d(y, warn=True)
-
-tst/blackbox_repository/test_surrogate.py::test_different_surrogates[surrogate0]
-  /nix/store/s18xdz4q705fms2d32zrswv2y5g73dwb-python3.13-scikit-learn-1.8.0/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn&#x27;t converged yet.
-    warnings.warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tst/experiments/test_plotting.py::test_filter_final_row_per_trial - Failed: Timeout (&gt;1.0s) from pytest-timeout.
-===== 1 failed, 143 passed, 33 skipped, 4 deselected, 4 warnings in 48.91s =====</pre>
-
-python314Packages.trie
-<pre>    |   File &quot;/nix/store/cqv70bz6cblapvjhmjydyf7i5iasqsdl-python3.14-hypothesis-6.150.2/lib/python3.14/site-packages/hypothesis/core.py&quot;, line 1041, in test
-    |     raise DeadlineExceeded(
-    |         datetime.timedelta(seconds=runtime), self.settings.deadline
-    |     )
-    | hypothesis.errors.DeadlineExceeded: Test took 1320.94ms, which exceeds the deadline of 1000.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
-    +------------------------------------
-============================= slowest 10 durations =============================
-19.93s call     tests/core/test_hexary_trie_walk.py::test_trie_walk_root_change_with_cached_traverse_from[False]
-18.34s call     tests/core/test_hexary_trie_walk.py::test_trie_walk_root_change_with_cached_traverse_from[True]
-16.35s call     tests/core/test_hexary_trie.py::test_squash_changes_does_not_prune_on_missing_trie_node
-13.13s call     tests/core/test_hexary_trie_walk.py::test_trie_walk_root_change_with_traverse
-12.41s call     tests/core/test_hexary_trie_walk.py::test_trie_walk_backfilling
-6.74s call     tests/core/test_bin_trie.py::test_bin_trie_different_order_insert
-5.51s call     tests/core/test_hexary_trie_walk.py::test_trie_walk_backfilling_with_traverse_from
-4.62s call     tests/core/test_fog.py::test_trie_fog_serialize
-4.01s call     tests/core/test_hexary_trie.py::test_hexary_trie_squash_all_changes
-2.41s call     tests/core/test_smt.py::test_simple_kv
-=========================== short test summary info ============================
-FAILED tests/core/test_bin_trie.py::test_bin_trie_different_order_insert - DeadlineExceeded(&#x27;Test took 1320.94ms, which exceeds the deadline of 1000.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.&#x27;) [single exception in FlakyFailure]
-============= 1 failed, 212 passed, 4 skipped in 65.52s (0:01:05) ==============</pre>
+================== 11 failed, 453 passed, 1 warning in 49.82s ==================</pre>
 
 unblob
 <pre>Running phase: installCheckPhase
