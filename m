@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] routersploit, python3Packages.threat9-test-bed: fixes
-Date: Wed, 18 Mar 2026 16:27:42 +0000
-Message-ID: <499454.rc2954708845@nixpkgs.nixlore.dev>
-In-Reply-To: <499454.patch.2fd4cdc16c1c@nixpkgs.nixlore.dev>
-References: <499454@nixpkgs.nixlore.dev> <499454.patch.2fd4cdc16c1c@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 16:31:47 +0000
+Message-ID: <499454.rc2954734276@nixpkgs.nixlore.dev>
+In-Reply-To: <499454.rc2954708845@nixpkgs.nixlore.dev>
+References: <499454@nixpkgs.nixlore.dev> <499454.rc2954708845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#discussion_r2954708845
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#discussion_r2954734276
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++            self.loop = asyncio.new_event_loop()
 > ++            asyncio.set_event_loop(self.loop)
 
-I think the new syntax exists in python 3.13 and 3.14, so we can use it all the time.
+I'm not sure what you mean. `asyncio.get_running_loop()` used to create a new loo if none existed, but that was deprecated on 3.10 and dropped in 3.14, hence the patch.
