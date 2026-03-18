@@ -1,32 +1,27 @@
-From: "n" <54501296+2hexed@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sunshine: Add udev rule for uinput device
-Date: Wed, 18 Mar 2026 13:42:15 +0000
-Message-ID: <501024.patch.768941d659c4@nixpkgs.nixlore.dev>
-In-Reply-To: <501024@nixpkgs.nixlore.dev>
-References: <501024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Wed, 18 Mar 2026 13:43:05 +0000
+Message-ID: <500971.rc2953540502@nixpkgs.nixlore.dev>
+In-Reply-To: <500971@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501024/commits/768941d659c429c70463b8bbb5a1a9915ac2f21b
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2953540502
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/sunshine.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py
+> @@ -51,13 +61,22 @@ class Pattern(TypedDict):
+> [...]
+>              p = parent
+> +        else:
+> +            # we need to resolve paths before concatenation because of things like
+> +            # $ ls -l /sys/dev/char/226:128/subsystem
+> +            # ... /sys/dev/char/226:128/subsystem
+> +            # -> ../../../../../../class/drm
+> +            # Path(normpath(...)) to normalize `foo/../bar` to `bar`
+> +            p = Path(os.path.normpath(p.parent.resolve() / parent))
 
-diff --git a/nixos/modules/services/networking/sunshine.nix b/nixos/modules/services/networking/sunshine.nix
-index 61c6bdf387b7..5e8f60a74572 100644
---- a/nixos/modules/services/networking/sunshine.nix
-+++ b/nixos/modules/services/networking/sunshine.nix
-@@ -150,6 +150,9 @@ in
-     boot.kernelModules = [ "uinput" ];
- 
-     services.udev.packages = [ cfg.package ];
-+    services.udev.extraRules = ''
-+      KERNEL=="uinput", GROUP="input", MODE="0660"
-+    '';
- 
-     services.avahi = {
-       enable = mkDefault true;
+Reflecting whether `p.parent.resolve()` might lead to missing paths the way `p.resolve()` does. Maybe not because we directly mount `p`?
