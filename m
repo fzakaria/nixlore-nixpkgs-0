@@ -1,28 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.8.4 -> 2.9.0
-Date: Wed, 18 Mar 2026 15:07:26 +0000
-Message-ID: <491477.c4083286195@nixpkgs.nixlore.dev>
-In-Reply-To: <491477@nixpkgs.nixlore.dev>
-References: <491477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-mcp: init at 3.0.0-beta.10
+Date: Wed, 18 Mar 2026 15:08:58 +0000
+Message-ID: <491453.rc2954140742@nixpkgs.nixlore.dev>
+In-Reply-To: <491453.patch.83419e790f38@nixpkgs.nixlore.dev>
+References: <491453@nixpkgs.nixlore.dev> <491453.patch.83419e790f38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491477#issuecomment-4083286195
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491453#discussion_r2954140742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/az/azure-mcp/package.nix b/pkgs/by-name/az/azure-mcp/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +    };
+> +    aarch64-darwin = {
+> +      url = "https://github.com/microsoft/mcp/releases/download/Azure.Mcp.Server-${version}/Azure.Mcp.Server-osx-arm64.zip";
+> +      hash = "sha256-gEpIxioXcx4AXSuinWFM1D5BkVGOzIoGC/1plNyBFgU=";
+> +    };
+> +  };
+> +  src = fetchzip {
+> +    inherit (srcs.${stdenv.hostPlatform.system}) url hash;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491477`
-Commit: `1954c5e568e4a47f5848fef72aa13cbfc1b1c264`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- netdata
-- netdataCloud
+We must do an or throw "unsupported system" here as otherwise we fail with an syntax error on other platforms.
