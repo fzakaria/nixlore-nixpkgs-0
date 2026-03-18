@@ -1,155 +1,236 @@
 From: "David Wolff" <nixpkgs@dav.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] yamtrack: init at 0.26.3
-Date: Wed, 18 Mar 2026 15:08:35 +0000
-Message-ID: <501051.patch.74b68d4ab2bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/yamtrack: init module
+Date: Wed, 18 Mar 2026 15:08:36 +0000
+Message-ID: <501051.patch.f59dea8718b1@nixpkgs.nixlore.dev>
 In-Reply-To: <501051@nixpkgs.nixlore.dev>
 References: <501051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501051/commits/74b68d4ab2bb010fe3e040f907999af564946dde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501051/commits/f59dea8718b125776329a362631c9297958b8555
 X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yamtrack/package.nix | 130 +++++++++++++++++++++++++++
- 1 file changed, 130 insertions(+)
- create mode 100644 pkgs/by-name/ya/yamtrack/package.nix
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/web-apps/yamtrack.nix  | 184 ++++++++++++++++++
+ 3 files changed, 187 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/yamtrack.nix
 
-diff --git a/pkgs/by-name/ya/yamtrack/package.nix b/pkgs/by-name/ya/yamtrack/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 93116a7f4c20..ef97d9cb498e 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -69,6 +69,8 @@
+   firewall, is available through
+   [services.portmaster](#opt-services.portmaster.enable).
+ 
++- [Yamtrack](https://github.com/FuzzyGrim/Yamtrack), a self hosted media tracker for movies, tv shows, anime, manga, video games, books, comics, and board games. Available as [services.yamtrack](#opt-services.yamtrack.enable).
++
+ - [tlsrouter](https://github.com/inetaf/tcpproxy), a TLS proxy that routes
+   connections to backends based on the TLS SNI (Server Name Indication) of the
+   TLS handshake, is available through
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7256df13dcbf..30b015f4c490 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1905,6 +1905,7 @@
+   ./services/web-apps/windmill.nix
+   ./services/web-apps/wordpress.nix
+   ./services/web-apps/writefreely.nix
++  ./services/web-apps/yamtrack.nix
+   ./services/web-apps/yopass.nix
+   ./services/web-apps/your_spotify.nix
+   ./services/web-apps/youtrack.nix
+diff --git a/nixos/modules/services/web-apps/yamtrack.nix b/nixos/modules/services/web-apps/yamtrack.nix
 new file mode 100644
-index 000000000000..335bc886966f
+index 000000000000..c5eb5fee42e6
 --- /dev/null
-+++ b/pkgs/by-name/ya/yamtrack/package.nix
-@@ -0,0 +1,130 @@
++++ b/nixos/modules/services/web-apps/yamtrack.nix
+@@ -0,0 +1,184 @@
 +{
++  config,
 +  lib,
-+  stdenvNoCC,
-+  python3,
-+  fetchFromGitHub,
-+  makeWrapper,
++  pkgs,
++  ...
 +}:
 +let
-+  python = python3.withPackages (
-+    ps:
-+    with ps;
-+    [
-+      # https://github.com/FuzzyGrim/Yamtrack/blob/v0.26.1/pyproject.toml
-+      aiohttp
-+      apprise
-+      beautifulsoup4
-+      celery
-+      croniter
-+      defusedxml
-+      django
-+      django-allauth
-+      django-celery-beat
-+      django-celery-results
-+      django-debug-toolbar
-+      django-health-check
-+      django-model-utils
-+      django-redis
-+      django-select2
-+      django-simple-history
-+      django-widget-tweaks
-+      gunicorn
-+      icalendar
-+      pillow
-+      psycopg
-+      python-decouple
-+      redis
-+      requests
-+      requests-ratelimiter
-+      unidecode
-+    ]
-+    ++ django-allauth.optional-dependencies.socialaccount
-+    ++ django-health-check.optional-dependencies.celery
-+    ++ django-health-check.optional-dependencies.redis
-+    ++ psycopg.optional-dependencies.c
-+    ++ psycopg.optional-dependencies.pool
-+    ++ redis.optional-dependencies.hiredis
-+  );
++  cfg = config.services.yamtrack;
++
++  inherit (lib) mkOption types mkIf;
 +in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "yamtrack";
-+  version = "0.26.3";
-+  src = fetchFromGitHub {
-+    owner = "FuzzyGrim";
-+    repo = "Yamtrack";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-laDjja0JOWByZCl6/oRonmSLK3i56gjsrKleQA5b9ec=";
++{
++  options.services.yamtrack = {
++    enable = lib.mkEnableOption "Yamtrack";
++    package = lib.mkPackageOption pkgs "yamtrack" { };
++
++    virtualHost = mkOption {
++      type = types.nullOr types.str;
++      description = ''
++        The nginx virtualHost to configure for Yamtrack.
++        For more control set additional options in i.e. `services.nginx.virtualHosts.yamtrack`.
++        By default this is accessible as yamtrack.localhost.
++      '';
++      default = "yamtrack";
++    };
++
++    environment = mkOption {
++      type = types.submodule {
++        freeformType = types.attrsOf types.str;
++      };
++      description = ''
++        Environment variables passed to Yamtrack.
++        See the [documentation](https://github.com/FuzzyGrim/Yamtrack/wiki/Environment-Variables)
++        for available options.
++      '';
++      default = { };
++      example = {
++        REGISTRATION = "False";
++        ADMIN_ENABLED = "True";
++      };
++    };
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      description = ''
++        File containing environment variables passed to Yamtrack.
++        See the [documentation](https://github.com/FuzzyGrim/Yamtrack/wiki/Environment-Variables)
++        for available options.
++      '';
++      example = "/run/secrets/yamtrack.env";
++      default = null;
++    };
++    port = mkOption {
++      type = types.port;
++      description = "The port the Yamtrack backend runs behind.";
++      default = 8001;
++    };
++    user = mkOption {
++      type = types.str;
++      description = "The user Yamtrack is run as.";
++      default = "yamtrack";
++    };
++    group = mkOption {
++      type = types.str;
++      description = "The group Yamtrack is run as.";
++      default = "yamtrack";
++    };
 +  };
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  config = mkIf cfg.enable {
++    services.yamtrack.environment = {
++      DB_FILE = lib.mkDefault "/var/lib/yamtrack/db.sqlite3";
++      PORT = toString cfg.port;
++      REDIS_URL = "unix://${config.services.redis.servers.yamtrack.unixSocket}";
++      CELERY_REDIS_URL = "redis+socket://${config.services.redis.servers.yamtrack.unixSocket}";
++    };
 +
-+  nativeBuildInputs = [
-+    python
-+    makeWrapper
-+  ];
-+  buildInputs = [ python ];
++    services.redis.servers.yamtrack = {
++      enable = true;
++    };
 +
-+  postPatch = ''
-+    # Yamtrack assumes the database file location (if sqlite is used) is relative to the application.
-+    # Since this is located in the read-only nix store, allow setting it via an environment variable.
-+    substituteInPlace src/config/settings.py \
-+      --replace-fail 'BASE_DIR / "db" / "db.sqlite3"' 'config("DB_FILE")'
-+    # Yamtrack doesn't allow configuring the port, which is fine in a docker container but problematic outside.
-+    substituteInPlace src/config/gunicorn.py \
-+      --replace-fail 'bind = "localhost:8001"' $'import decouple\nbind = "localhost:" + decouple.config("PORT", default="8001")'
-+  '';
++    users = {
++      users = mkIf (cfg.user == "yamtrack") {
++        yamtrack = {
++          group = cfg.group;
++          isSystemUser = true;
++        };
++      };
++      groups = mkIf (cfg.group == "yamtrack") {
++        yamtrack = {
++          members = [ cfg.user ];
++        };
++      };
++    };
 +
-+  buildPhase = ''
-+    runHook preBuild
++    services.nginx = mkIf (cfg.virtualHost != null) {
++      enable = true;
++      # https://github.com/FuzzyGrim/Yamtrack/blob/v0.26.3/nginx.conf
++      virtualHosts.${cfg.virtualHost} = {
++        serverName = lib.mkIf (cfg.virtualHost == "yamtrack") (lib.mkDefault "yamtrack.localhost");
++        extraConfig = ''
++          more_set_headers
++              'X-Frame-Options: "SAMEORIGIN" always'
++              'X-Content-Type-Options: "nosniff" always'
++              'Referrer-Policy: "no-referrer-when-downgrade" always';
++        '';
 +
-+    cd src
-+    DB_FILE="" python manage.py collectstatic --noinput
++        locations = {
++          "/" = {
++            proxyPass = "http://127.0.0.1:${toString cfg.port}";
++            recommendedProxySettings = true;
++          };
++          "/static/" = {
++            alias = "${cfg.package.staticFiles}/";
++            extraConfig = ''
++              expires 30d;
++              more_set_headers 'Cache-Control: "public"';
++            '';
++          };
++        };
++      };
++    };
 +
-+    runHook postBuild
-+  '';
++    systemd.targets.yamtrack = {
++      description = "all Yamtrack services";
++      wantedBy = [ "multi-user.target" ];
++    };
 +
-+  installPhase =
-+    let
-+      makeWrapper = name: executable: args: ''
-+        makeWrapper ${executable} $out/bin/${name} \
-+          --chdir $out/lib/yamtrack \
-+          --set-default VERSION "v${finalAttrs.version} (nixpkgs)" \
-+          --add-flags "${args}"
-+      '';
-+    in
-+    ''
-+      runHook preInstall
++    systemd.services =
++      let
++        commonConfig = {
++          EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
++          StateDirectory = "yamtrack";
++          StateDirectoryMode = "0700";
++          User = cfg.user;
++          Group = cfg.group;
++          SupplementaryGroups = config.services.redis.servers.yamtrack.group;
++        };
++        serviceDependencies = {
++          requires = [ "yamtrack-migrate.service" ];
++          wantedBy = [ "yamtrack.target" ];
++          partOf = [ "yamtrack.target" ];
++          after = [
++            "network.target"
++            "yamtrack-migrate.service"
++          ];
++        };
++      in
++      {
++        yamtrack-migrate = {
++          environment = cfg.environment;
++          serviceConfig = commonConfig // {
++            Type = "oneshot";
++            ExecStart = lib.getExe' cfg.package "yamtrack-migrate";
++          };
++        };
 +
-+      mkdir -p $out/lib
-+      cp -r . $out/lib/yamtrack
++        yamtrack-main = serviceDependencies // {
++          description = "Yamtrack";
++          environment = cfg.environment;
++          serviceConfig = commonConfig // {
++            ExecStart = lib.getExe' cfg.package "yamtrack";
++          };
++        };
 +
-+      mkdir -p $out/bin
-+      ln -s $out/lib/yamtrack/manage.py $out/bin/yamtrack-manage
++        yamtrack-celery = serviceDependencies // {
++          environment = cfg.environment;
++          serviceConfig = commonConfig // {
++            ExecStart = lib.getExe' cfg.package "yamtrack-celery";
++          };
++        };
 +
-+      ${makeWrapper "yamtrack-migrate" python.interpreter "manage.py migrate --noinput"}
-+      ${makeWrapper "yamtrack" (lib.getExe' python "gunicorn")
-+        "--config python:config.gunicorn config.wsgi:application"
-+      }
-+      ${makeWrapper "yamtrack-celery" (lib.getExe' python "celery")
-+        "--app config worker --without-mingle --without-gossip"
-+      }
-+      ${makeWrapper "yamtrack-celery-beat" (lib.getExe' python "celery") "--app config beat"}
-+
-+      runHook postInstall
-+    '';
-+
-+  passthru = {
-+    inherit python;
-+    staticFiles = "${finalAttrs.finalPackage}/lib/yamtrack/staticfiles";
++        yamtrack-celery-beat = serviceDependencies // {
++          environment = cfg.environment;
++          serviceConfig = commonConfig // {
++            ExecStart = lib.getExe' cfg.package "yamtrack-celery-beat";
++          };
++        };
++      };
 +  };
 +
 +  meta = {
-+    description = "Self hosted media tracker";
-+    mainProgram = "yamtrack";
-+    homepage = "https://github.com/FuzzyGrim/Yamtrack";
-+    changelog = "https://github.com/FuzzyGrim/Yamtrack/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [ agpl3Only ];
 +    maintainers = with lib.maintainers; [ dav-wolff ];
 +  };
-+})
++}
