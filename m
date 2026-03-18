@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2026-03-09 -> 0-unstable-2026-03-17
-Date: Wed, 18 Mar 2026 20:12:43 +0000
-Message-ID: <500910.r3970546920@nixpkgs.nixlore.dev>
-In-Reply-To: <500910@nixpkgs.nixlore.dev>
-References: <500910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libusb-package: hardcode library path
+Date: Wed, 18 Mar 2026 20:13:05 +0000
+Message-ID: <500849.merged.1773864785@nixpkgs.nixlore.dev>
+In-Reply-To: <500849@nixpkgs.nixlore.dev>
+References: <500849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500910#pullrequestreview-3970546920
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500849
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3e22409b2ae8c58b6da8ad53f4d97800c9a3e646.
