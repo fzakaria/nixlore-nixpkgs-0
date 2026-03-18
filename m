@@ -1,28 +1,23 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "nicdumz" <nicdumz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Wed, 18 Mar 2026 12:01:39 +0000
-Message-ID: <500971.c4081980217@nixpkgs.nixlore.dev>
-In-Reply-To: <500971@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: rename jellyseerr to seerr
+Date: Wed, 18 Mar 2026 12:02:08 +0000
+Message-ID: <500782.rc2952958409@nixpkgs.nixlore.dev>
+In-Reply-To: <500782.rc2950240857@nixpkgs.nixlore.dev>
+References: <500782@nixpkgs.nixlore.dev> <500782.rc2950240857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#issuecomment-4081980217
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#discussion_r2952958409
+X-GitHub-Login: nicdumz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/seerr.nix b/nixos/modules/services/misc/seerr.nix
+> @@ -44,7 +52,7 @@ in
+>        };
+>        serviceConfig = {
+>          Type = "exec";
+> -        StateDirectory = "jellyseerr";
+> +        StateDirectory = if useNewConfigLocation then "seerr" else "jellyseerr";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 500971`
-Commit: `67747fd2b7659d6fe4dcd7dde694c53b392518a1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-required-mounts
-- nix-required-mounts.dist
+I've changed the PR to now use `/var/lib/${infix}/config` for config and `/var/lib/${infix}` for state: this ensures the config path is a subdir of state.
