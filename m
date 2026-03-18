@@ -1,15 +1,23 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/hydra_eval_check: drop
-Date: Wed, 18 Mar 2026 19:24:36 +0000
-Message-ID: <492104.merged.1773861876@nixpkgs.nixlore.dev>
-In-Reply-To: <492104@nixpkgs.nixlore.dev>
-References: <492104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github: drop `x86_64-darwin`
+Date: Wed, 18 Mar 2026 19:26:49 +0000
+Message-ID: <492160.rc2955739160@nixpkgs.nixlore.dev>
+In-Reply-To: <492160@nixpkgs.nixlore.dev>
+References: <492160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492104
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492160#discussion_r2955739160
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3850dfa9038d1af89acfd5b68cc011b6ceb9dd99.
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -29,7 +29,7 @@ jobs:
+>          with:
+>            persist-credentials: false
+>            sparse-checkout: |
+> -            ci/supportedSystems.json
+> +            ci/github-script/supportedSystems.js
+
+A lot of this is already merged. Do you mind rebasing so we can see a clean diff?
