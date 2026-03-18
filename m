@@ -1,15 +1,33 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8.1-unstable-2026-03-09 -> 1.8.1-unstable-2026-03-12
-Date: Wed, 18 Mar 2026 08:57:18 +0000
-Message-ID: <500922.c4080820940@nixpkgs.nixlore.dev>
-In-Reply-To: <500922@nixpkgs.nixlore.dev>
-References: <500922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.51.1 -> 1.57.2
+Date: Wed, 18 Mar 2026 08:58:02 +0000
+Message-ID: <500959.c4080824718@nixpkgs.nixlore.dev>
+In-Reply-To: <500959@nixpkgs.nixlore.dev>
+References: <500959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500922#issuecomment-4080820940
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500959#issuecomment-4080824718
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@kaynetik wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: kaynetik is a maintainer of all touched packages.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - natsukium
+
+:x: Pull Request could not be merged (#305350)
