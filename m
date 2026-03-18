@@ -1,28 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "aiwao" <aiwao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakedir: move CFLAGS into env for structuredAttrs
-Date: Wed, 18 Mar 2026 23:54:13 +0000
-Message-ID: <501124.rc2956919063@nixpkgs.nixlore.dev>
-In-Reply-To: <501124.rc2956903942@nixpkgs.nixlore.dev>
-References: <501124@nixpkgs.nixlore.dev> <501124.rc2956903942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghq: 1.8.1 -> 1.9.4
+Date: Wed, 18 Mar 2026 23:55:46 +0000
+Message-ID: <501059.rc2956923802@nixpkgs.nixlore.dev>
+In-Reply-To: <501059.rc2956071354@nixpkgs.nixlore.dev>
+References: <501059@nixpkgs.nixlore.dev> <501059.rc2956071354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501124#discussion_r2956919063
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501059#discussion_r2956923802
+X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fakedir/package.nix b/pkgs/by-name/fa/fakedir/package.nix
-> @@ -16,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-wPseLfbRffX0Pr4TxJh59cmuY1OEfSDTvM2KrORafKs=";
->    };
+> diff --git a/pkgs/by-name/gh/ghq/package.nix b/pkgs/by-name/gh/ghq/package.nix
+> @@ -7,20 +7,21 @@
+>    testers,
+>    nix-update-script,
+>    ghq,
+> +  go_1_26,
+>  }:
 >  
-> -  CFLAGS = "-Ofast -DSTRIP_DEBUG";
-> +  env.CFLAGS = toString [
-> +    "-Ofast"
-> +    "-DSTRIP_DEBUG"
-> +  ];
+> -buildGoModule (finalAttrs: {
+> +buildGoModule.override { go = go_1_26; } (finalAttrs: {
 
-This would not work, because it triggers the following check:
-
-> *error: The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `CFLAGS` attribute is of type list.*
+Thanks for the review.
+https://github.com/NixOS/nixpkgs/pull/501059/changes/14a7e01993572a8f741d80353bd3678635972958
