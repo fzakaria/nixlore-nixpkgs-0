@@ -1,15 +1,17 @@
-From: "DroidCoil" <DroidCoil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Dwarf Fortress Cmake 4 Update
-Date: Wed, 18 Mar 2026 19:39:51 +0000
-Message-ID: <476960.closed.1773862791@nixpkgs.nixlore.dev>
-In-Reply-To: <476960@nixpkgs.nixlore.dev>
-References: <476960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
+Date: Wed, 18 Mar 2026 20:54:03 +0000
+Message-ID: <477049.r3970811751@nixpkgs.nixlore.dev>
+In-Reply-To: <477049@nixpkgs.nixlore.dev>
+References: <477049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476960
-X-GitHub-Login: DroidCoil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#pullrequestreview-3970811751
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
