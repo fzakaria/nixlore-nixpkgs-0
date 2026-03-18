@@ -1,63 +1,50 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.devpi-server: 6.19.1 -> 6.19.2
-Date: Wed, 18 Mar 2026 08:18:13 +0000
-Message-ID: <500882.c4080571088@nixpkgs.nixlore.dev>
-In-Reply-To: <500882@nixpkgs.nixlore.dev>
-References: <500882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotenvx: 1.51.1 -> 1.57.2
+Date: Wed, 18 Mar 2026 08:20:55 +0000
+Message-ID: <500959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500882#issuecomment-4080571088
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500959
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me this doesn't build on 8587acb79f65f58ab01202c863914d7d03c9bace
-```shell
-$ nix-build .  -A python3Packages.devpi-server.passthru.tests.version
+<s>The upstream `package-lock.json` in every recent dotenvx release has `minipass-fetch@3.0.5` declaring `encoding@^0.1.13` as an `optionalDependencies` entry - but the encoding package was never actually resolved and added to the lock file's packages section. Newer npm (v10+) enforces strict lockfile consistency in `npm ci` and rejects this with `EUSAGE: Missing: encoding@ from lock file`. This happens before any installation even begins, so flags like `--legacy-peer-deps` or `--omit=optional` don't help.
 
-========= 1127 passed, 1 deselected, 26 warnings in 258.67s (0:04:18) ==========
-Finished executing pytestCheckPhase
-pytestCheckPhase completed in 4 minutes 22 seconds
-Running phase: pytestcachePhase
-Running phase: pytestRemoveBytecodePhase
-building '/nix/store/5n6ciyq6cfxc594lrimlc92i32ngq3aw-python3.13-devpi-server-6.19.2-test-version.drv'...
-devpi-server --version returned a non-zero exit code.
-Traceback (most recent call last):
-  File "{{storeDir}}/bin/.devpi-server-wrapped", line 6, in <module>
-    from devpi_server.main import main
-  File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/main.py", line 10, in <module>
-    from .config import MyArgumentParser
-  File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/config.py", line 3, in <module>
-    from . import fileutil
-  File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/fileutil.py", line 3, in <module>
-    from . import filestore
-  File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/filestore.py", line 15, in <module>
-    from devpi_common.metadata import splitbasename
-  File "{{storeDir}}/lib/python3.13/site-packages/devpi_common/metadata.py", line 6, in <module>
-    from packaging_legacy.version import parse as parse_version
-ModuleNotFoundError: No module named 'packaging_legacy'
-error: Cannot build '/nix/store/5n6ciyq6cfxc594lrimlc92i32ngq3aw-python3.13-devpi-server-6.19.2-test-version.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/drhjj0bf3y11gsjifxp6rl70adl10rh4-python3.13-devpi-server-6.19.2-test-version
-       Last 15 log lines:
-       > devpi-server --version returned a non-zero exit code.
-       > Traceback (most recent call last):
-       >   File "{{storeDir}}/bin/.devpi-server-wrapped", line 6, in <module>
-       >     from devpi_server.main import main
-       >   File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/main.py", line 10, in <module>
-       >     from .config import MyArgumentParser
-       >   File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/config.py", line 3, in <module>
-       >     from . import fileutil
-       >   File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/fileutil.py", line 3, in <module>
-       >     from . import filestore
-       >   File "{{storeDir}}/lib/python3.13/site-packages/devpi_server/filestore.py", line 15, in <module>
-       >     from devpi_common.metadata import splitbasename
-       >   File "{{storeDir}}/lib/python3.13/site-packages/devpi_common/metadata.py", line 6, in <module>
-       >     from packaging_legacy.version import parse as parse_version
-       > ModuleNotFoundError: No module named 'packaging_legacy'
-       For full logs, run:
-         nix log /nix/store/5n6ciyq6cfxc594lrimlc92i32ngq3aw-python3.13-devpi-server-6.19.2-test-version.drv
-```
-I have to look into it further, when I have more time.
+The fix pattern (used by several packages I observed, like jsonld-cli, hyperbeam, intelephense): ship a vendored/patched package-lock.json alongside package.nix and substitute it via postPatch.</s>
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/500959
+base-commit: ede6a815c29e35c1e9638ed68f6e3c034af5b629
