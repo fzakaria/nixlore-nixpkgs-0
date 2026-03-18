@@ -1,65 +1,57 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openimagedenoise: fix cuda cmake patch
-Date: Wed, 18 Mar 2026 19:31:53 +0000
-Message-ID: <501114.patch.31c1182bfd8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openimagedenoise: minor cleanup
+Date: Wed, 18 Mar 2026 19:31:54 +0000
+Message-ID: <501114.patch.72addac9ce0f@nixpkgs.nixlore.dev>
 In-Reply-To: <501114@nixpkgs.nixlore.dev>
 References: <501114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501114/commits/31c1182bfd8d716abf2d50627dc615aae5f5ece6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501114/commits/72addac9ce0f676120e790e7cc822b59ff817dcf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openimagedenoise/cuda.patch | 32 +++++++++++----------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ pkgs/by-name/op/openimagedenoise/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/op/openimagedenoise/cuda.patch b/pkgs/by-name/op/openimagedenoise/cuda.patch
-index 4bc5172d8830..d1b59d9f186b 100644
---- a/pkgs/by-name/op/openimagedenoise/cuda.patch
-+++ b/pkgs/by-name/op/openimagedenoise/cuda.patch
-@@ -1,21 +1,16 @@
--Remove upstream workarounds for CMake "limitations" that do not appear to exist
--in nixpkgs build environment, but rather break the build, presumably because
--CMAKE_INSTALL_{BIN,LIB}DIR is an absolute path in our build so
--CMAKE_INSTALL_PREFIX has no effect.
--
- diff --git a/devices/CMakeLists.txt b/devices/CMakeLists.txt
--index d5111cd..43986ad 100644
-+index a0ea112..4d03b4f 100644
- --- a/devices/CMakeLists.txt
- +++ b/devices/CMakeLists.txt
--@@ -53,7 +53,6 @@ if(OIDN_DEVICE_CUDA)
--       -DCMAKE_CXX_COMPILER:FILEPATH=${_host_compiler}
--       -DCMAKE_TOOLCHAIN_FILE:FILEPATH=${CMAKE_TOOLCHAIN_FILE}
--       -DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
---      -DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_CURRENT_BINARY_DIR}/cuda/preinstall
--       -DCMAKE_INSTALL_BINDIR:PATH=${CMAKE_INSTALL_BINDIR}
--       -DCMAKE_INSTALL_LIBDIR:PATH=${CMAKE_INSTALL_LIBDIR}
--       -DCUDAToolkit_ROOT:PATH=${CUDAToolkit_ROOT}
--@@ -69,14 +68,6 @@ if(OIDN_DEVICE_CUDA)
-+@@ -47,7 +47,6 @@ if(OIDN_DEVICE_CUDA)
-+     -DCMAKE_CXX_COMPILER:FILEPATH=${_host_compiler}
-+     -DCMAKE_TOOLCHAIN_FILE:FILEPATH=${CMAKE_TOOLCHAIN_FILE}
-+     -DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
-+-    -DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_CURRENT_BINARY_DIR}/cuda/preinstall
-+     -DCMAKE_INSTALL_BINDIR:PATH=${CMAKE_INSTALL_BINDIR}
-+     -DCMAKE_INSTALL_LIBDIR:PATH=${CMAKE_INSTALL_LIBDIR}
-+     -DOIDN_ROOT_BINARY_DIR:PATH=${OIDN_ROOT_BINARY_DIR}
-+@@ -78,14 +77,6 @@ if(OIDN_DEVICE_CUDA)
-      DEPENDS
-        OpenImageDenoise_core
-    )
-@@ -30,3 +25,10 @@ index d5111cd..43986ad 100644
-  endif()
-  
-  if(OIDN_DEVICE_HIP)
-+@@ -186,4 +177,4 @@ endif()
-+ 
-+ if(OIDN_DEVICE_METAL)
-+   add_subdirectory(metal)
-+-endif()
-+\ No newline at end of file
-++endif()
+diff --git a/pkgs/by-name/op/openimagedenoise/package.nix b/pkgs/by-name/op/openimagedenoise/package.nix
+index 2982de88dea1..1a94fc54f52b 100644
+--- a/pkgs/by-name/op/openimagedenoise/package.nix
++++ b/pkgs/by-name/op/openimagedenoise/package.nix
+@@ -19,10 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
+   # The release tarballs include pretrained weights, which would otherwise need to be fetched with git-lfs
+   src = fetchzip {
+     url = "https://github.com/RenderKit/oidn/releases/download/v${finalAttrs.version}/oidn-${finalAttrs.version}.src.tar.gz";
+-    sha256 = "sha256-SM0Bn4qgeqRJAXr2MMjNjfWJVTcciERZxMHiyx4Z1hA=";
++    hash = "sha256-SM0Bn4qgeqRJAXr2MMjNjfWJVTcciERZxMHiyx4Z1hA=";
+   };
+ 
+-  patches = lib.optional cudaSupport ./cuda.patch;
++  strictDeps = true;
++
++  patches = lib.optionals cudaSupport [
++    ./cuda.patch
++  ];
+ 
+   postPatch = ''
+     # fix build failure with GCC14
+@@ -35,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+     ispc
+   ]
+-  ++ lib.optional cudaSupport cudaPackages.cuda_nvcc
++  ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcodebuild ];
+ 
+   buildInputs = [
+@@ -49,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "OIDN_DEVICE_CUDA" cudaSupport)
+-    (lib.cmakeFeature "TBB_INCLUDE_DIR" "${onetbb.dev}/include")
++    (lib.cmakeFeature "TBB_INCLUDE_DIR" "${lib.getDev onetbb}/include")
+     (lib.cmakeFeature "TBB_ROOT" "${onetbb}")
+   ];
+ 
