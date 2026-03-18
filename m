@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kallevmercury" <kallevmercury@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.25.0 -> 0.25.2
-Date: Wed, 18 Mar 2026 12:27:10 +0000
-Message-ID: <500989.merged.1773836830@nixpkgs.nixlore.dev>
-In-Reply-To: <500989@nixpkgs.nixlore.dev>
-References: <500989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] betterleaks: init at 1.1.1
+Date: Wed, 18 Mar 2026 12:27:27 +0000
+Message-ID: <500863.c4082150691@nixpkgs.nixlore.dev>
+In-Reply-To: <500863@nixpkgs.nixlore.dev>
+References: <500863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500989
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500863#issuecomment-4082150691
+X-GitHub-Login: kallevmercury
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c98c3d5cee1daec9085690ea99aacbf41228e37.
+Closing in favor of: https://github.com/NixOS/nixpkgs/pull/500481
