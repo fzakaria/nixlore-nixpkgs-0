@@ -1,48 +1,36 @@
-From: "mikeee" <mikeee@users.noreply.github.com>
+From: "Mike Nguyen" <hey@mike.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] appwrite-cli: init at 15.0.0
-Date: Wed, 18 Mar 2026 14:55:44 +0000
-Message-ID: <501038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mikeee
+Date: Wed, 18 Mar 2026 14:55:45 +0000
+Message-ID: <501038.patch.5e8a0b882611@nixpkgs.nixlore.dev>
+In-Reply-To: <501038@nixpkgs.nixlore.dev>
+References: <501038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501038/commits/5e8a0b8826115846d59b0b0bc02f2257ad766595
 X-GitHub-Login: mikeee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the appwrite-cli
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Mike Nguyen <hey@mike.ee>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501038
-base-commit: 1cd96e79de936d5b5d54c529d267138be1db9390
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index efa1c334af24..db97ac18e7ef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17598,6 +17598,12 @@
+     githubId = 14096356;
+     name = "Michael McLeod";
+   };
++  mikeee = {
++    email = "hey@mike.ee";
++    github = "mikeee";
++    githubId = 19765254;
++    name = "Mike";
++  };
+   mikefaille = {
+     email = "michael@faille.io";
+     github = "mikefaille";
