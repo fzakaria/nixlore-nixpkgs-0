@@ -1,15 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet10: not possible to run dotnet9 projects (can't find net core app 9)
-Date: Wed, 18 Mar 2026 12:02:27 +0000
-Message-ID: <464575.c4081985991@nixpkgs.nixlore.dev>
-In-Reply-To: <464575@nixpkgs.nixlore.dev>
-References: <464575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stayrtr: 0.6.2 -> 0.6.3
+Date: Wed, 18 Mar 2026 13:08:51 +0000
+Message-ID: <465023.c4082426225@nixpkgs.nixlore.dev>
+In-Reply-To: <465023@nixpkgs.nixlore.dev>
+References: <465023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464575#issuecomment-4081985991
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465023#issuecomment-4082426225
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Alxandr . Would you mind providing more context as to how/where to integrate the snippet ?
+AFAICT, @r-ryantm will not open a new PR to update to 0.6.4 if this one is open. As this one can't really be fixed, I think it has to be closed in favor of a new PR being opened?
