@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.xiaomi_miot: 1.1.3 -> 1.1.4
-Date: Wed, 18 Mar 2026 14:05:37 +0000
-Message-ID: <501029.patch.04bbde7b7c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <501029@nixpkgs.nixlore.dev>
-References: <501029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubstaff: fix missing desktop icon
+Date: Wed, 18 Mar 2026 14:05:40 +0000
+Message-ID: <500836.rc2953688294@nixpkgs.nixlore.dev>
+In-Reply-To: <500836.patch.59b42c632c8a@nixpkgs.nixlore.dev>
+References: <500836@nixpkgs.nixlore.dev> <500836.patch.59b42c632c8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501029/commits/04bbde7b7c0bc385067006bab544973f60561c13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500836#discussion_r2953688294
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/hu/hubstaff/package.nix b/pkgs/by-name/hu/hubstaff/package.nix
+> @@ -119,6 +119,12 @@ stdenv.mkDerivation {
+>  
+>      # Why is this needed? SEGV otherwise.
+>      ln -s $opt/data/resources $opt/x86_64/resources
+> +
+> +    # Link icons to the standard directory
+> +    mkdir -p $out/share/icons
+> +    ln -s $opt/data/resources/hicolor $out/share/icons/hicolor
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-index f8ec64e6d80c..c6bbf74c41cf 100644
---- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "al-one";
-   domain = "xiaomi_miot";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "al-one";
-     repo = "hass-xiaomi-miot";
-     rev = "v${version}";
--    hash = "sha256-Gx2omTbI1Kwgg3kaPum0iSNw/TDYh3fI0GMGFrOzrTg=";
-+    hash = "sha256-t1kOPiZR0CxOsp2V4cJNi+aiDdr7VhqhX8jOAiKTemk=";
-   };
- 
-   dependencies = [
+I would suggest you to link the icon file, because it's not very obvious how the paths should be merged as it's a symlink.
