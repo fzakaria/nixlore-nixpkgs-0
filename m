@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-rime: 5.1.12 -> 5.1.13
-Date: Wed, 18 Mar 2026 20:44:23 +0000
-Message-ID: <501005.r3970735898@nixpkgs.nixlore.dev>
-In-Reply-To: <501005@nixpkgs.nixlore.dev>
-References: <501005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-bamboo: 1.0.9 -> 1.0.10
+Date: Wed, 18 Mar 2026 20:44:53 +0000
+Message-ID: <501008.r3970740102@nixpkgs.nixlore.dev>
+In-Reply-To: <501008@nixpkgs.nixlore.dev>
+References: <501008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501005#pullrequestreview-3970735898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501008#pullrequestreview-3970740102
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
