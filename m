@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suricata: 8.0.7 -> 8.0.8
-Date: Wed, 18 Mar 2026 01:31:37 +0000
-Message-ID: <500891.patch.b19c95386c83@nixpkgs.nixlore.dev>
-In-Reply-To: <500891@nixpkgs.nixlore.dev>
-References: <500891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] actual-server: 26.2.1 -> 26.3.0
+Date: Wed, 18 Mar 2026 01:32:34 +0000
+Message-ID: <500828.c4079044625@nixpkgs.nixlore.dev>
+In-Reply-To: <500828@nixpkgs.nixlore.dev>
+References: <500828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500891/commits/b19c95386c8329c81292df8bfc3e2d74119e677d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500828#issuecomment-4079044625
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/suricata/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@yash-garg wants to merge this PR.
 
-diff --git a/pkgs/by-name/su/suricata/package.nix b/pkgs/by-name/su/suricata/package.nix
-index 25e577f0f4d9..8d70261b356a 100644
---- a/pkgs/by-name/su/suricata/package.nix
-+++ b/pkgs/by-name/su/suricata/package.nix
-@@ -38,11 +38,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "suricata";
--  version = "8.0.7";
-+  version = "8.0.8";
- 
-   src = fetchurl {
-     url = "https://www.openinfosecfoundation.org/download/suricata-${finalAttrs.version}.tar.gz";
--    hash = "sha256-qdRqnI9A6B+KbfPswsWpqOjamFh2KZEI2S2lR8ATuow=";
-+    hash = "sha256-u1a7rrTagbTJDmEUj5O3ieqSRBIgc4i8nLoKesaiSo8=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.is64bit [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yash-garg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yash-garg is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
