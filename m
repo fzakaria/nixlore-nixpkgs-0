@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johnhamelink" <johnhamelink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bundlewrap: 5.0.2 -> 5.0.3
-Date: Wed, 18 Mar 2026 12:51:58 +0000
-Message-ID: <501013.patch.708810c6b5db@nixpkgs.nixlore.dev>
-In-Reply-To: <501013@nixpkgs.nixlore.dev>
-References: <501013@nixpkgs.nixlore.dev>
+Subject: Re: Keycloak: kc.sh export fails with a stacktrace
+Date: Wed, 18 Mar 2026 12:52:21 +0000
+Message-ID: <500927.c4082287046@nixpkgs.nixlore.dev>
+In-Reply-To: <500927@nixpkgs.nixlore.dev>
+References: <500927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501013/commits/708810c6b5dbd8cf1df0235624bca2407122fb14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500927#issuecomment-4082287046
+X-GitHub-Login: johnhamelink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bundlewrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@azban Hi there, I just double checked and yes, Keycloak is up.
 
-diff --git a/pkgs/development/python-modules/bundlewrap/default.nix b/pkgs/development/python-modules/bundlewrap/default.nix
-index 3efefe5656e4..25e44e8c4a22 100644
---- a/pkgs/development/python-modules/bundlewrap/default.nix
-+++ b/pkgs/development/python-modules/bundlewrap/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bundlewrap";
--  version = "5.0.2";
-+  version = "5.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bundlewrap";
-     repo = "bundlewrap";
-     tag = finalAttrs.version;
--    hash = "sha256-kU76WvT4VE/78HTMjByoDHgkrg/5MlS5vnc6z6lAANw=";
-+    hash = "sha256-gncxzeAlfob0dXZ1iqMwqG5h+OyGxvPhrS0MZ+x0mbo=";
-   };
- 
-   build-system = [ setuptools ];
+When I first run the command, I see the following text:
+
+```
+Changest detected in configuration. Updating the server image.
+WARNING: Usage of the default value for the db option in the production profile is deprecated. Please explicitly set the db instead.
+Updating the configuration and installing your custom providers, if any. Please wait.
+```
+
+Does that perhaps insinuate that kc.sh is using a default configuration instead of the one used by the systemd unit?
