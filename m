@@ -1,33 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.mesonbuild.mesonbuild: 1.28.1 -> 1.28.2
-Date: Wed, 18 Mar 2026 20:44:45 +0000
-Message-ID: <501141.patch.02043cfa0278@nixpkgs.nixlore.dev>
-In-Reply-To: <501141@nixpkgs.nixlore.dev>
-References: <501141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-fonts: 0-unstable-2024-06-21 -> 0-unstable-2026-03-13
+Date: Wed, 18 Mar 2026 20:44:57 +0000
+Message-ID: <501123.c4085467112@nixpkgs.nixlore.dev>
+In-Reply-To: <501123@nixpkgs.nixlore.dev>
+References: <501123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501141/commits/02043cfa0278abaa758fa58151411f82f67883f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501123#issuecomment-4085467112
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5109e3c4a995..0406c5a6853e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3008,8 +3008,8 @@ let
-         mktplcRef = {
-           publisher = "mesonbuild";
-           name = "mesonbuild";
--          version = "1.28.1";
--          hash = "sha256-Cu2sBg8wTjGLOMF4bCOG8noXZXZB2j5wSXZS2VxxNoA=";
-+          version = "1.28.2";
-+          hash = "sha256-Wb3cfATe8pc+LftmKyFj3q6kmdTHUMtoIHlChKKeEoU=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/mesonbuild.mesonbuild/changelog";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501123`
+Commit: [`3ed45698e56d858ed38ccb4c3ac56f1f08bda914`](https://github.com/NixOS/nixpkgs/commit/3ed45698e56d858ed38ccb4c3ac56f1f08bda914) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ed45698e56d858ed38ccb4c3ac56f1f08bda914..pull/501123/head))
+Merge: [`4c826f730ef5646d7ccd5afcfa947c42755abdee`](https://github.com/NixOS/nixpkgs/commit/4c826f730ef5646d7ccd5afcfa947c42755abdee)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23263897615
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- linkwarden
+- ricty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ricty
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ricty
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ricty
