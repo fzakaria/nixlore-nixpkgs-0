@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ppf-datamatrix: init at 0.2
-Date: Wed, 18 Mar 2026 15:53:35 +0000
-Message-ID: <500933.rc2954476428@nixpkgs.nixlore.dev>
-In-Reply-To: <500933.patch.e3dd0d17eaa4@nixpkgs.nixlore.dev>
-References: <500933@nixpkgs.nixlore.dev> <500933.patch.e3dd0d17eaa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 14.0.4 -> 14.1.0
+Date: Wed, 18 Mar 2026 15:54:25 +0000
+Message-ID: <500827.merged.1773849265@nixpkgs.nixlore.dev>
+In-Reply-To: <500827@nixpkgs.nixlore.dev>
+References: <500827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500933#discussion_r2954476428
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ppf-datamatrix/default.nix b/pkgs/development/python-modules/ppf-datamatrix/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  meta = {
-> +    description = "Pure-python package to generate data matrix codes";
-> +    homepage = "https://github.com/adrianschlatter/ppf.datamatrix";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ kurogeek ];
-> +    changelog = "https://github.com/adrianschlatter/ppf.datamatrix/blob/v${finalAttrs.version}/CHANGELOG.md";
-
-404
+Merged into master as 6f5594ca3758d578fa1b89c38b44f89a01c8a065.
