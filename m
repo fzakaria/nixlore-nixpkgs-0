@@ -1,29 +1,29 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.griffelib: init at 2.0.0
-Date: Wed, 18 Mar 2026 20:33:14 +0000
-Message-ID: <501138.patch.4d86e3321e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.pydantic-graph: init at 1.70.0
+Date: Wed, 18 Mar 2026 20:33:15 +0000
+Message-ID: <501138.patch.935f6b4e926c@nixpkgs.nixlore.dev>
 In-Reply-To: <501138@nixpkgs.nixlore.dev>
 References: <501138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/4d86e3321e64c94c557408bf54c5bb2cda6de6b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501138/commits/935f6b4e926c430f9f2e9b7be4edc5b523b018d9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/griffelib/default.nix      | 53 +++++++++++++++++++
+ .../python-modules/pydantic-graph/default.nix | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/griffelib/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydantic-graph/default.nix
 
-diff --git a/pkgs/development/python-modules/griffelib/default.nix b/pkgs/development/python-modules/griffelib/default.nix
+diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
 new file mode 100644
-index 000000000000..5e01d59bc861
+index 000000000000..5e169ea7ad97
 --- /dev/null
-+++ b/pkgs/development/python-modules/griffelib/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/pydantic-graph/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,62 +31,64 @@ index 000000000000..5e01d59bc861
 +
 +  # build-system
 +  hatchling,
-+  pdm-backend,
 +  uv-dynamic-versioning,
 +
-+  # optional-dependencies
-+  pip,
-+  platformdirs,
-+  wheel,
++  # dependencies
++  httpx,
++  logfire-api,
++  pydantic,
++  typing-inspection,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "griffelib";
-+  version = "2.0.0";
++  pname = "pydantic-graph";
++  version = "1.70.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mkdocstrings";
-+    repo = "griffe";
-+    tag = finalAttrs.version;
-+    hash = "sha256-SiUkgkaHtq2aWraL5BJvItOExTGUQ+e6pQVXEwTM0mk=";
++    owner = "pydantic";
++    repo = "pydantic-ai";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eG+v5/v8PxGjTVdUcrwhWfIWHFXwNOLMFHsNK9zH7Wo=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/packages/griffelib";
++  sourceRoot = "${finalAttrs.src.name}/pydantic_graph";
 +
 +  build-system = [
 +    hatchling
-+    pdm-backend
 +    uv-dynamic-versioning
 +  ];
 +
-+  optional-dependencies.pypi = [
-+    pip
-+    platformdirs
-+    wheel
++  dependencies = [
++    httpx
++    logfire-api
++    pydantic
++    typing-inspection
 +  ];
 +
 +  pythonImportsCheck = [
-+    "griffe"
++    "pydantic_graph"
 +  ];
 +
++  doCheck = false; # no tests
++
 +  meta = {
-+    description = "Signatures for entire Python programs. Extract the structure, the frame, the skeleton of your project, to generate API documentation or find breaking changes in your API";
-+    homepage = "https://github.com/mkdocstrings/griffe";
-+    license = lib.licenses.isc;
++    description = "GenAI Agent Framework, the Pydantic way";
++    homepage = "https://github.com/pydantic/pydantic-ai";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ hexa ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 50226bd2c521..532813458f9d 100644
+index 532813458f9d..04c4ad4095b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6708,6 +6708,8 @@ self: super: with self; {
+@@ -13503,6 +13503,8 @@ self: super: with self; {
  
-   griffe = callPackage ../development/python-modules/griffe { };
+   pydantic-extra-types = callPackage ../development/python-modules/pydantic-extra-types { };
  
-+  griffelib = callPackage ../development/python-modules/griffelib { };
++  pydantic-graph = callPackage ../development/python-modules/pydantic-graph { };
 +
-   grip = callPackage ../development/python-modules/grip { };
+   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
  
-   groestlcoin-hash = callPackage ../development/python-modules/groestlcoin-hash { };
+   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
