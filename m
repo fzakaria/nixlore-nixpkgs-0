@@ -1,15 +1,23 @@
-From: "james7132" <james7132@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: Add environmentFiles option
-Date: Wed, 18 Mar 2026 00:40:34 +0000
-Message-ID: <500670.c4078889614@nixpkgs.nixlore.dev>
-In-Reply-To: <500670@nixpkgs.nixlore.dev>
-References: <500670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: rename jellyseerr to seerr
+Date: Wed, 18 Mar 2026 00:40:45 +0000
+Message-ID: <500782.rc2950240857@nixpkgs.nixlore.dev>
+In-Reply-To: <500782.patch.9554143746e6@nixpkgs.nixlore.dev>
+References: <500782@nixpkgs.nixlore.dev> <500782.patch.9554143746e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500670#issuecomment-4078889614
-X-GitHub-Login: james7132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#discussion_r2950240857
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can do! Though adding something similar seems still reasonable to me, it's an officially supported mode of configuration for Grafana, this still simplifies tbe end user configuration, other services support this option well (i.e. the Servarr services), and it would be documented/readily accessible to new users.
+> diff --git a/nixos/modules/services/misc/seerr.nix b/nixos/modules/services/misc/seerr.nix
+> @@ -44,7 +52,7 @@ in
+>        };
+>        serviceConfig = {
+>          Type = "exec";
+> -        StateDirectory = "jellyseerr";
+> +        StateDirectory = if useNewConfigLocation then "seerr" else "jellyseerr";
+
+This is a bit odd. If the user manually updates `configDir` it won't be set. But maybe that is ok? It is the user's responsibility if they adjust `configDir`? But there will be no way to avoid the empty directory from being created. Maybe this slug should be the main option and `configDir` is computed based on this value?
