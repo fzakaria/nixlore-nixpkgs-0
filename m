@@ -1,50 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pkginfo2: disable failing test
-Date: Wed, 18 Mar 2026 10:35:26 +0000
-Message-ID: <500871.c4081420277@nixpkgs.nixlore.dev>
-In-Reply-To: <500871@nixpkgs.nixlore.dev>
-References: <500871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.32.5 -> 2.34.2
+Date: Wed, 18 Mar 2026 10:35:45 +0000
+Message-ID: <500657.merged.1773830145@nixpkgs.nixlore.dev>
+In-Reply-To: <500657@nixpkgs.nixlore.dev>
+References: <500657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500871#issuecomment-4081420277
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500657
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 500871`
-Commit: `f50d6f7acde977d0a9fe7776842d30492c5a4009`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- python313Packages.dparse2
-- python313Packages.dparse2.dist
-- python313Packages.extractcode
-- python313Packages.extractcode.dist
-- python313Packages.packvers
-- python313Packages.packvers.dist
-- python313Packages.pkginfo2
-- python313Packages.pkginfo2.dist
-- python313Packages.scancode-toolkit
-- python313Packages.scancode-toolkit.dist
-- python313Packages.typecode
-- python313Packages.typecode.dist
-- python314Packages.dparse2
-- python314Packages.dparse2.dist
-- python314Packages.extractcode
-- python314Packages.extractcode.dist
-- python314Packages.packvers
-- python314Packages.packvers.dist
-- python314Packages.pkginfo2
-- python314Packages.pkginfo2.dist
-- python314Packages.scancode-toolkit
-- python314Packages.scancode-toolkit.dist
-- python314Packages.typecode
-- python314Packages.typecode.dist
+Merged into master as a7cd9e01a21e0c03c8a30a99b7069c506e3855f6.
