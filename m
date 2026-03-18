@@ -1,72 +1,28 @@
-From: "Tanel Dettenborn" <tanel.dettenborn@tii.ae>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/sd-image: add preBuildCommands option
-Date: Wed, 18 Mar 2026 22:13:14 +0000
-Message-ID: <501160.patch.6fec0974dcc3@nixpkgs.nixlore.dev>
-In-Reply-To: <501160@nixpkgs.nixlore.dev>
-References: <501160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pihole-ftl: fix setup script to add allow and block lists
+Date: Wed, 18 Mar 2026 22:16:31 +0000
+Message-ID: <501100.c4085910303@nixpkgs.nixlore.dev>
+In-Reply-To: <501100@nixpkgs.nixlore.dev>
+References: <501100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501160/commits/6fec0974dcc3a6a839e6eff42853611a7d70f3d9
-X-GitHub-Login: TanelDettenborn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501100#issuecomment-4085910303
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow running shell commands after the root filesystem image has been
-prepared but before the final SD image is assembled. This is useful for
-adjusting the rootfs, such as resizing it to a fixed size or injecting
-additional files, without having to override the entire build
-derivation.
+Yep, I also went down that route to try to get a test for this but ran into the network sandbox issue. My thought was then to try to package the macvendor database with pihole-ftl because it seems that it only gets updated with releases of pihole-ftl, and allow for a package override to specify another url. I got that working, but then realized that `pihole -g` also downloads lists and pihole suggests that is done weekly, so it didn't seem like something that made sense to package. I'm down to talk through solutions with you because you probably know more than me about how you want pihole to operate, but I assumed it may be something that isn't worth testing. I haven't seen a lot of mocked servers that enable testing like this in nixos tests.
 
-Signed-off-by: Tanel Dettenborn <tanel.dettenborn@tii.ae>
----
- nixos/modules/installer/sd-card/sd-image.nix | 29 ++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+-------- Original Message --------
+On Wednesday, 03/18/26 at 15:03 Avery Vigolo ***@***.***> wrote:
 
-diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-index 223961228ba5..237a96f4e3c6 100644
---- a/nixos/modules/installer/sd-card/sd-image.nix
-+++ b/nixos/modules/installer/sd-card/sd-image.nix
-@@ -179,6 +179,33 @@ in
-       '';
-     };
- 
-+    preBuildCommands = mkOption {
-+      type = types.lines;
-+      example = literalExpression ''
-+        '''
-+          if [ ! -w "$root_fs" ]; then
-+            cp --no-preserve=mode "$root_fs" ./root-fs.img
-+            root_fs=./root-fs.img
-+          fi
-+          resize2fs $root_fs 15G
-+        '''
-+      '';
-+      default = "";
-+      description = ''
-+        Shell commands to run after the root filesystem image has been
-+        prepared, but before the final SD image is assembled.
-+
-+        The path to the root filesystem image is available in the
-+        {var}`root_fs` shell variable. This hook can be used to modify
-+        the rootfs, for example to resize it or inject additional files.
-+
-+        Note that when {option}`sdImage.compressImage` is disabled,
-+        {var}`root_fs` points to a read-only store path. To modify it,
-+        first copy it to a writable location and update {var}`root_fs`
-+        to point to the copy.
-+      '';
-+    };
-+
-     postBuildCommands = mkOption {
-       type = types.lines;
-       example = literalExpression "'' dd if=\${pkgs.myBootLoader}/SPL of=$img bs=1024 seek=1 conv=notrunc ''";
-@@ -289,6 +316,8 @@ in
-             zstd -d --no-progress "${config.sdImage.rootFilesystemImage}" -o $root_fs
-           ''}
- 
-+          ${config.sdImage.preBuildCommands}
-+
-           # Gap in front of the first partition, in MiB
-           gap=${toString config.sdImage.firmwarePartitionOffset}
- 
+> averyvigolo left a comment [(NixOS/nixpkgs#501100)](https://github.com/NixOS/nixpkgs/pull/501100#issuecomment-4085561166)
+>
+> I thought I'd written a test for the list adding functionality, but unfortunately it sits uncommitted in my local repository. I think because I haven't yet figured out how to make it work in the network sandbox.
+>
+> Thanks for picking this up, I'll review the upgrades, but I can't get them merged myself.
+>
+> —
+> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/pull/501100#issuecomment-4085561166), or [unsubscribe](https://github.com/notifications/unsubscribe-auth/AAFORMZCH6L2JYIKBMF67HL4RMFJDAVCNFSM6AAAAACWW5PTN6VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHM2DAOBVGU3DCMJWGY).
+> You are receiving this because you authored the thread.Message ID: ***@***.***>
