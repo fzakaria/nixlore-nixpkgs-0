@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsgain: 3.6 -> 3.7
-Date: Wed, 18 Mar 2026 20:29:34 +0000
-Message-ID: <500805.merged.1773865774@nixpkgs.nixlore.dev>
-In-Reply-To: <500805@nixpkgs.nixlore.dev>
-References: <500805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.106 -> 0.0.107
+Date: Wed, 18 Mar 2026 20:30:24 +0000
+Message-ID: <501052.r3970637369@nixpkgs.nixlore.dev>
+In-Reply-To: <501052@nixpkgs.nixlore.dev>
+References: <501052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501052#pullrequestreview-3970637369
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e8e328f487a047b9ace1043db7b240a4c09c863.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
