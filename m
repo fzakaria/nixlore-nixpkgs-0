@@ -1,19 +1,19 @@
-From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.23.14 -> 0.23.15
-Date: Wed, 18 Mar 2026 15:10:29 +0000
-Message-ID: <500929.r3968594888@nixpkgs.nixlore.dev>
-In-Reply-To: <500929@nixpkgs.nixlore.dev>
-References: <500929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bc-detect-secrets: 1.5.45 -> 1.5.47
+Date: Wed, 18 Mar 2026 15:10:48 +0000
+Message-ID: <500968.r3968598298@nixpkgs.nixlore.dev>
+In-Reply-To: <500968@nixpkgs.nixlore.dev>
+References: <500968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500929#pullrequestreview-3968594888
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500968#pullrequestreview-3968598298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Change looks good to me.
 
-Reviewed-by: N4CH723HR3R <N4CH723HR3R@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
