@@ -1,35 +1,54 @@
-From: "Defelo" <mail@defelo.de>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] radicle-node-unstable: 1.7.0-rc.1 -> 1.7.0
-Date: Wed, 18 Mar 2026 18:59:17 +0000
-Message-ID: <501103.patch.3be175daff86@nixpkgs.nixlore.dev>
-In-Reply-To: <501103@nixpkgs.nixlore.dev>
-References: <501103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devpi-server: 6.19.1 -> 6.19.2
+Date: Wed, 18 Mar 2026 18:59:47 +0000
+Message-ID: <501104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501103/commits/3be175daff86f66c6017dad211799409aa4acfb5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501104
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df2250551424792df52c57d628469bbee593f81b)
----
- pkgs/by-name/ra/radicle-node/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+see  http://doc.devpi.net/
 
-diff --git a/pkgs/by-name/ra/radicle-node/unstable.nix b/pkgs/by-name/ra/radicle-node/unstable.nix
-index 2f2fd8f30a34..d0727de810e4 100644
---- a/pkgs/by-name/ra/radicle-node/unstable.nix
-+++ b/pkgs/by-name/ra/radicle-node/unstable.nix
-@@ -1,8 +1,8 @@
- { radicle-node }:
- 
- radicle-node.override {
--  version = "1.7.0-rc.1";
--  srcHash = "sha256-eq7rUzTbmPb0pRfcFnWP4vrbCTbXW9N4BleDCMUnLH8=";
--  cargoHash = "sha256-OkgWdu+7FY1tq0bjMbhjqjlJT9ZUgR8i12LhqyFJi+A=";
-+  version = "1.7.0";
-+  srcHash = "sha256-8/+ximoCPfNQJ/1APb0d5Z8kfWTI3SoN0RX9qrLP52o=";
-+  cargoHash = "sha256-xo8bH7f5MrUzoLat67rxiWMA24AnCngUkWWt402XAMQ=";
-   updateScript = ./update-unstable.sh;
- }
+changelog: https://github.com/devpi/devpi/blob/server-6.19.2/server/CHANGELOG
+
+Note: packaging-legacy needed as runtime dependency for package introspection
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+cc: @makefu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501104
+base-commit: 4429d46444ab87829099380f06fd6d08abb7caca
