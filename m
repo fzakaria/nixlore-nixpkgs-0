@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.4.2 -> 1.4.3
-Date: Wed, 18 Mar 2026 09:35:42 +0000
-Message-ID: <500976.patch.903d6ce87b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <500976@nixpkgs.nixlore.dev>
-References: <500976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adafruit-io: 2.8.2 -> 3.0.0
+Date: Wed, 18 Mar 2026 09:36:18 +0000
+Message-ID: <500792.c4081078982@nixpkgs.nixlore.dev>
+In-Reply-To: <500792@nixpkgs.nixlore.dev>
+References: <500792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500976/commits/903d6ce87b5f2ab56fcbb03ec3f12b3b2dd299d3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500792#issuecomment-4081078982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5392a4c81fb560ee8d61a662c9319ece44a6817)
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index ef0a1703b83d..5dec1403baec 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tzxuofwhYq6iRZ+f+T9KkXCV9gIplYc1LdB85D75hBA=";
-+    hash = "sha256-5iNxNuLtIZDz8lS1J8qjBousGy/2ZR1/KI/xeFuQfSU=";
-   };
- 
--  cargoHash = "sha256-W4/ppT37h+Ho7oVKA/2KhCjQeZX0NiIqdopQmBWf/Xc=";
-+  cargoHash = "sha256-MIclhi34hXqhpSnyqxS496Fd8Xv/gFJJS3/4EObVYHs=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500792`
+Commit: `0944c6cb06d924de00be699ed79619c20ae335ca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.adafruit-io
+- python313Packages.adafruit-io.dist
+- python314Packages.adafruit-io
+- python314Packages.adafruit-io.dist
