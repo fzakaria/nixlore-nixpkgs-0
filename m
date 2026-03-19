@@ -1,25 +1,19 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel-agent: add dataDir option
-Date: Thu, 19 Mar 2026 13:19:27 +0000
-Message-ID: <500866.rc2960004164@nixpkgs.nixlore.dev>
-In-Reply-To: <500866.rc2959471983@nixpkgs.nixlore.dev>
-References: <500866@nixpkgs.nixlore.dev> <500866.rc2959471983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grocy: enforce data directory presence
+Date: Thu, 19 Mar 2026 13:33:10 +0000
+Message-ID: <500821.c4090169090@nixpkgs.nixlore.dev>
+In-Reply-To: <500821@nixpkgs.nixlore.dev>
+References: <500821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500866#discussion_r2960004164
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500821#issuecomment-4090169090
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-> @@ -126,7 +131,7 @@ in
->  
->        environment = lib.mapAttrs (
->          _: value: if lib.isBool value then (lib.boolToString value) else value
-> -      ) cfg.environment;
-> +      ) (cfg.environment // { DATA_DIR = cfg.dataDir; });
+> I have the impression that it's not needed because phpfpm-grocy.service always runs after systemd.services.grocy-setup, so the systemd mounts should be present already. Does this also match your understanding?
 
-If the user defines both `dataDir` and `environment.DATA_DIR` you would have duplicate keys in the attrset. I have had some problems in the past in such cases, so I am a bit (over)cautious probably.
+@nicdumz I also had that impression, and after reading the man page again I think I agree. We can always revisit this in the future if we find it to not be the case.
 
-`recursiveUpdate` solved such problems so thats why I recommended it here. But if you are really sure it will work without it, then you can ignore the proposed change.
+Thanks for you contribution!
