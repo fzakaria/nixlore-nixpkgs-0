@@ -1,32 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdesvn: fix minimum cmake version policy
-Date: Wed, 18 Mar 2026 23:40:26 +0000
-Message-ID: <499315.rc2956870151@nixpkgs.nixlore.dev>
-In-Reply-To: <499315.patch.a318b27cd0ac@nixpkgs.nixlore.dev>
-References: <499315@nixpkgs.nixlore.dev> <499315.patch.a318b27cd0ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] routersploit, python3Packages.threat9-test-bed: fixes
+Date: Thu, 19 Mar 2026 00:21:11 +0000
+Message-ID: <499454.c4086552220@nixpkgs.nixlore.dev>
+In-Reply-To: <499454@nixpkgs.nixlore.dev>
+References: <499454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499315#discussion_r2956870151
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#issuecomment-4086552220
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kd/kdesvn/package.nix b/pkgs/by-name/kd/kdesvn/package.nix
-> @@ -26,6 +26,7 @@ stdenv.mkDerivation {
-> 
->    cmakeFlags = [
->      "-DSUBVERSION_INSTALL_PATH=${lib.getDev subversion}"
-> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" # Required as upstream uses cmake_minimum_required < 3.5
->    ];
-
-```suggestion
-  postPatch = ''
-    substituteInPlace CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 3.1.0)" "cmake_minimum_required(VERSION 3.10)"
-  '';
-
-  cmakeFlags = [
-    "-DSUBVERSION_INSTALL_PATH=${lib.getDev subversion}"
-  ];
-```
+Forgot about the port conflicts when two versions are building simultaneously. Fixed.
