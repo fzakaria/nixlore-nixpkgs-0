@@ -1,19 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
-Date: Thu, 19 Mar 2026 01:32:36 +0000
-Message-ID: <500511.r3972028965@nixpkgs.nixlore.dev>
-In-Reply-To: <500511@nixpkgs.nixlore.dev>
-References: <500511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmalloc: init at 0.7.4
+Date: Thu, 19 Mar 2026 02:21:09 +0000
+Message-ID: <500360.c4087141757@nixpkgs.nixlore.dev>
+In-Reply-To: <500360@nixpkgs.nixlore.dev>
+References: <500360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511#pullrequestreview-3972028965
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500360#issuecomment-4087141757
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you for the fixes to `autoPatchcilHook`!
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+OK, the maintainer information is set now.
