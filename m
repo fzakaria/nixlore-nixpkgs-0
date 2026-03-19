@@ -1,51 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] linuxPackages.xpadneo: 0.9.8 -> 0.10.0
-Date: Thu, 19 Mar 2026 19:38:42 +0000
-Message-ID: <501400.patch.f704ec835eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nixosTests.lomiri-clock-app: Fix OCR further
+Date: Thu, 19 Mar 2026 19:38:43 +0000
+Message-ID: <501400.patch.16ffd4ed5183@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/f704ec835eae9023496b1a05e312e2c34221d96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/16ffd4ed5183bc28a7562a065fd5fff54f095af9
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/atar-axis/xpadneo/releases/tag/v0.10
+Localised strings still struggle to be found consistently. Issue seems to be that the app has a somewhat small
+horizontal max size, leaving more than half of the screen at the same colour as the app's text. Set IceWM's
+background colour to #FFFFFF to fix that discrepancy in background colours.
 ---
- pkgs/os-specific/linux/xpadneo/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/tests/lomiri-clock-app.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
-index 37e2709776d8..62bf02ca80f8 100644
---- a/pkgs/os-specific/linux/xpadneo/default.nix
-+++ b/pkgs/os-specific/linux/xpadneo/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/nixos/tests/lomiri-clock-app.nix b/nixos/tests/lomiri-clock-app.nix
+index 6b607cfff5f2..07e8db615ebd 100644
+--- a/nixos/tests/lomiri-clock-app.nix
++++ b/nixos/tests/lomiri-clock-app.nix
+@@ -18,6 +18,12 @@
+         variables = {
+           UITK_ICON_THEME = "suru";
+         };
++
++        # App has a somewhat small horizontal max size and a white background, while we configure IceWM to have a black background.
++        # Makes OCR less reliable, often completely fails to find the localised text. Force background to be white instead.
++        etc."icewm/prefoverride".text = ''
++          DesktopBackgroundColor=#FFFFFF
++        '';
+       };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xpadneo";
--  version = "0.9.8";
-+  version = "0.10";
- 
-   src = fetchFromGitHub {
-     owner = "atar-axis";
-     repo = "xpadneo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C4hBVr/8KM3uw5RF9PyN2uQvsWnb1thXDF5VMVD2SCQ=";
-+    hash = "sha256-jIY7NzjVZMlJ+2EY4hrka1MBUalQiNWzQgW2aiNi7WU=";
-   };
- 
-   setSourceRoot = ''
-@@ -46,7 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Advanced Linux driver for Xbox One wireless controllers";
-     homepage = "https://atar-axis.github.io/xpadneo";
-     changelog = "https://github.com/atar-axis/xpadneo/releases/tag/${finalAttrs.src.tag}";
--    license = lib.licenses.gpl3Only;
-+    license = with lib.licenses; [
-+      gpl2Only
-+      gpl3Plus
-+    ];
-     maintainers = with lib.maintainers; [ kira-bruneau ];
-     platforms = lib.platforms.linux;
-   };
+       i18n.supportedLocales = [ "all" ];
