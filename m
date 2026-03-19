@@ -1,15 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages.{md5,utf8,lsqlite3}: init
-Date: Thu, 19 Mar 2026 23:54:21 +0000
-Message-ID: <501450.merged.1773964461@nixpkgs.nixlore.dev>
-In-Reply-To: <501450@nixpkgs.nixlore.dev>
-References: <501450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luaPackages.{bcrypt,enet,etlua,luacov-reporter-lcov,nginx-lua-prometheus}: init
+Date: Thu, 19 Mar 2026 23:55:21 +0000
+Message-ID: <501454.rc2963341262@nixpkgs.nixlore.dev>
+In-Reply-To: <501454.patch.9ca3b88770f8@nixpkgs.nixlore.dev>
+References: <501454@nixpkgs.nixlore.dev> <501454.patch.9ca3b88770f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501454#discussion_r2963341262
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a1af2e1fe531887a88c814da59dc66bed103d0.
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -675,6 +675,39 @@ final: prev: {
+> [...]
+> +        tag = "v1.3.0";
+> +        hash = "sha256-CVCNeivP6tefUMseoZjiO5wMYBEPNWMy2+0KnmEIuT0=";
+> +      };
+> +
+> +      disabled = luaOlder "5.1";
+> +
+> +      meta = {
+> +        homepage = "https://github.com/leafo/etlua";
+
+the repo contains one test file. Can you try to run the test ? there are some examples of bustedCheckPhase in overrides.nix. You might need to update LUA_PATH before starting the test, check examples.
