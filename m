@@ -1,15 +1,15 @@
-From: "Shiphan" <Shiphan@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-mcbopomofo: 2.9.5 -> 3.0
-Date: Thu, 19 Mar 2026 05:52:09 +0000
-Message-ID: <501110.c4087990076@nixpkgs.nixlore.dev>
-In-Reply-To: <501110@nixpkgs.nixlore.dev>
-References: <501110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_libre: remove cruft
+Date: Thu, 19 Mar 2026 06:04:45 +0000
+Message-ID: <501189.merged.1773900285@nixpkgs.nixlore.dev>
+In-Reply-To: <501189@nixpkgs.nixlore.dev>
+References: <501189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501110#issuecomment-4087990076
-X-GitHub-Login: Shiphan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501189
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9f3d2c4af2fe4eea4f9fa6c9fedf6deb84a0aef4.
