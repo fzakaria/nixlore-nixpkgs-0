@@ -1,41 +1,31 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-graphics-compiler: 2.28.4 -> 2.30.1
-Date: Thu, 19 Mar 2026 01:29:57 +0000
-Message-ID: <501152.c4086898124@nixpkgs.nixlore.dev>
-In-Reply-To: <501152@nixpkgs.nixlore.dev>
-References: <501152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.30 -> 7.0.31
+Date: Thu, 19 Mar 2026 01:32:21 +0000
+Message-ID: <501191.c4086907761@nixpkgs.nixlore.dev>
+In-Reply-To: <501191@nixpkgs.nixlore.dev>
+References: <501191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501152#issuecomment-4086898124
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501191#issuecomment-4086907761
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 501152`
-Commit: [`248add1e761238e34e8700f4f08a0f994d9a24a1`](https://github.com/NixOS/nixpkgs/commit/248add1e761238e34e8700f4f08a0f994d9a24a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/248add1e761238e34e8700f4f08a0f994d9a24a1..pull/501152/head))
-Merge: [`ce1e728e3e4b03db745d3de98d51b18c91cfde6b`](https://github.com/NixOS/nixpkgs/commit/ce1e728e3e4b03db745d3de98d51b18c91cfde6b)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/23269832135
+Command: `nixpkgs-review pr 501191 --additional-package nixosTests.mongodb`
+Commit: `18207653c6263f9b376ce3a71c3428e558539d95`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 test built:
 
-- intel-compute-runtime
-- intel-compute-runtime-legacy1
-- intel-compute-runtime-legacy1.drivers
-- intel-compute-runtime.drivers
-- intel-graphics-compiler
-
----
-### `aarch64-linux`
+- nixosTests.mongodb
 
   :white_check_mark: 1 package built:
 
-- intel-graphics-compiler
+- mongodb (mongodb-7_0)
