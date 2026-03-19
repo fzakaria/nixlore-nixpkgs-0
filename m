@@ -1,116 +1,101 @@
 From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/82] nixos/test-driver: provide all machines from read-only allMachines option
-Date: Thu, 19 Mar 2026 06:10:24 +0000
-Message-ID: <501226.patch.0d1a3536000b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/82] nixos/test-driver: remove superfluous machine methods
+Date: Thu, 19 Mar 2026 06:10:25 +0000
+Message-ID: <501226.patch.884c63fca993@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/0d1a3536000b845bf407910083286720fb310fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/884c63fca9936fe06d00237bfeb7616f868c6d86
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/testing/driver.nix  | 10 +---------
- nixos/lib/testing/network.nix | 19 +++++--------------
- nixos/lib/testing/nodes.nix   | 19 +++++++++++++++++++
- 3 files changed, 25 insertions(+), 23 deletions(-)
+ .../src/test_driver/machine/__init__.py       | 65 +++++++++----------
+ 1 file changed, 31 insertions(+), 34 deletions(-)
 
-diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-index 8a3f40e7c44a..864fc9058a95 100644
---- a/nixos/lib/testing/driver.nix
-+++ b/nixos/lib/testing/driver.nix
-@@ -38,19 +38,11 @@ let
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index e78d9af4567a..9a80e2b88c6a 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -551,40 +551,6 @@ class BaseMachine(ABC):
+         """
+         return self.systemctl(f"stop {jobname}", user)
  
-   vmMachineNames = map (c: c.system.name) (lib.attrValues config.nodes);
-   containerMachineNames = map (c: c.system.name) (lib.attrValues config.containers);
--  allMachineNames =
--    let
--      overlappingNames = lib.intersectLists vmMachineNames containerMachineNames;
--    in
--    assert (
--      lib.asserts.assertMsg (overlappingNames == [ ])
--        "Names of QEMU VM nodes and systemd-nspawn containers must not overlap. Overlapping names: ${toString overlappingNames}"
--    );
--    vmMachineNames ++ containerMachineNames;
- 
-   theOnlyMachine =
-     let
-       exactlyOneMachine = lib.length (lib.attrValues config.nodes) == 1;
-+      allMachineNames = map (c: c.system.name) (lib.attrValues config.allMachines);
-     in
-     lib.optional (exactlyOneMachine && !lib.elem "machine" allMachineNames) "machine";
- 
-diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-index 99edf16676ae..ff3c57412546 100644
---- a/nixos/lib/testing/network.nix
-+++ b/nixos/lib/testing/network.nix
-@@ -1,6 +1,4 @@
--{
--  containers,
--  nodes,
-+testModuleArgs@{
-   lib,
-   ...
- }:
-@@ -24,16 +22,9 @@ let
-     zipLists
-     ;
- 
--  nodesAndContainers =
--    let
--      nodeNames = lib.attrNames nodes;
--      containerNames = lib.attrNames containers;
--      conflictingNames = lib.intersectLists nodeNames containerNames;
--      message = "`nodes` and `containers` must have unique names. Conflicting names: ${lib.concatStringsSep " " conflictingNames}";
--    in
--    lib.throwIfNot (builtins.length conflictingNames == 0) message (nodes // containers);
+-    def wait_for_job(self, jobname: str) -> None:
+-        self.wait_for_unit(jobname)
 -
--  nodeNumbers = listToAttrs (zipListsWith nameValuePair (attrNames nodesAndContainers) (range 1 254));
-+  nodeNumbers = listToAttrs (
-+    zipListsWith nameValuePair (attrNames testModuleArgs.config.allMachines) (range 1 254)
-+  );
+-    def get_tty_text(self, tty: str) -> str:
+-        """
+-        Get the output printed to a given TTY.
+-        """
+-        status, output = self.execute(
+-            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
+-        )
+-        return output
+-
+-    def wait_until_tty_matches(self, tty: str, regexp: str, timeout: int = 900) -> None:
+-        """Wait until the visible output on the chosen TTY matches regular
+-        expression. Throws an exception on timeout.
+-        """
+-        matcher = re.compile(regexp)
+-
+-        def tty_matches(last_try: bool) -> bool:
+-            text = self.get_tty_text(tty)
+-            if last_try:
+-                self.log(
+-                    f"Last chance to match /{regexp}/ on TTY{tty}, "
+-                    f"which currently contains: {text}"
+-                )
+-            return len(matcher.findall(text)) > 0
+-
+-        with self.nested(f"waiting for {regexp} to appear on tty {tty}"):
+-            retry(tty_matches, timeout)
+-
+-    def dump_tty_contents(self, tty: str) -> None:
+-        """Debugging: Dump the contents of the TTY<n>"""
+-        self.execute(f"fold -w 80 /dev/vcs{tty} | systemd-cat")
+-
+     def execute(
+         self,
+         command: str,
+@@ -804,6 +770,37 @@ class QemuMachine(BaseMachine):
+                 break
+         return "".join(output_buffer)
  
-   networkModule =
-     { config, ... }:
-@@ -93,7 +84,7 @@ let
-           + optionalString (
-             config.networking.primaryIPv6Address != ""
-           ) "${config.networking.primaryIPv6Address} ${hostnames}"
--        ) nodesAndContainers;
-+        ) testModuleArgs.config.allMachines;
-       };
- 
-     in
-diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index b2ee6420d186..ceec0b8fab7f 100644
---- a/nixos/lib/testing/nodes.nix
-+++ b/nixos/lib/testing/nodes.nix
-@@ -176,6 +176,25 @@ in
-       '';
-     };
- 
-+    allMachines = mkOption {
-+      readOnly = true;
-+      internal = true;
-+      description = ''
-+        Basically a merge of [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
++    def get_tty_text(self, tty: str) -> str:
++        """
++        Get the output printed to a given TTY.
++        """
++        status, output = self.execute(
++            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
++        )
++        return output
 +
-+        This ensures that there are no name collisions between nodes and containers.
-+      '';
-+      default =
-+        let
-+          overlappingNames = lib.intersectLists (lib.attrNames config.nodes) (
-+            lib.attrNames config.containers
-+          );
-+        in
-+        lib.throwIfNot (overlappingNames == [ ])
-+          "The following names are used in both `nodes` and `containers`: ${lib.concatStringsSep ", " overlappingNames}"
-+          (config.nodes // config.containers);
-+    };
++    def wait_until_tty_matches(self, tty: str, regexp: str, timeout: int = 900) -> None:
++        """Wait until the visible output on the chosen TTY matches regular
++        expression. Throws an exception on timeout.
++        """
++        matcher = re.compile(regexp)
 +
-     defaults = mkOption {
-       description = ''
-         NixOS configuration that is applied to all [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
++        def tty_matches(last_try: bool) -> bool:
++            text = self.get_tty_text(tty)
++            if last_try:
++                self.log(
++                    f"Last chance to match /{regexp}/ on TTY{tty}, "
++                    f"which currently contains: {text}"
++                )
++            return len(matcher.findall(text)) > 0
++
++        with self.nested(f"waiting for {regexp} to appear on tty {tty}"):
++            retry(tty_matches, timeout)
++
++    def dump_tty_contents(self, tty: str) -> None:
++        """Debugging: Dump the contents of the TTY<n>"""
++        self.execute(f"fold -w 80 /dev/vcs{tty} | systemd-cat")
++
+     def _execute(
+         self,
+         command: str,
