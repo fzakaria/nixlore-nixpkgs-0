@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/calibre-server: libraries path can't contain space.
-Date: Wed, 18 Mar 2026 23:51:57 +0000
-Message-ID: <493041.closed.1773877917@nixpkgs.nixlore.dev>
-In-Reply-To: <493041@nixpkgs.nixlore.dev>
-References: <493041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dethrace: 0.9.0 -> 0.10.1
+Date: Thu, 19 Mar 2026 01:07:08 +0000
+Message-ID: <492903.r3971921310@nixpkgs.nixlore.dev>
+In-Reply-To: <492903@nixpkgs.nixlore.dev>
+References: <492903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492903#pullrequestreview-3971921310
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>
