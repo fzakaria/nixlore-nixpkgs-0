@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flix: 0.69.1 -> 0.73.0
-Date: Thu, 19 Mar 2026 11:03:14 +0000
-Message-ID: <501283.patch.2668e5156991@nixpkgs.nixlore.dev>
-In-Reply-To: <501283@nixpkgs.nixlore.dev>
-References: <501283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.24.0 -> 1.24.7
+Date: Thu, 19 Mar 2026 11:04:53 +0000
+Message-ID: <501271.c4089354296@nixpkgs.nixlore.dev>
+In-Reply-To: <501271@nixpkgs.nixlore.dev>
+References: <501271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501283/commits/2668e51569910b4bdb50d908e59ee2092af91cdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501271#issuecomment-4089354296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@chewblacka wants to merge this PR.
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index 8947f5a0a755..e39c7a25ffb1 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.69.1";
-+  version = "0.73.0";
- 
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-UgYMaZ/v99dmfSUekU2xSOoJecrmvUoVfO5eYm9prZw=";
-+    sha256 = "sha256-X2kiXS4qXAKau1qJswbJfi/gsty49RMW355+yYaBGUM=";
-   };
- 
-   dontUnpack = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chewblacka is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
