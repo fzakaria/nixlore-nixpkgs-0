@@ -1,36 +1,38 @@
-From: "Defelo" <mail@defelo.de>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] radicle-node-unstable: 1.7.0 -> 1.7.1
-Date: Thu, 19 Mar 2026 22:48:49 +0000
-Message-ID: <501449.patch.8c05a19470c9@nixpkgs.nixlore.dev>
-In-Reply-To: <501449@nixpkgs.nixlore.dev>
-References: <501449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.6.0 -> 2.6.1
+Date: Thu, 19 Mar 2026 22:48:57 +0000
+Message-ID: <501410.r3978423664@nixpkgs.nixlore.dev>
+In-Reply-To: <501410@nixpkgs.nixlore.dev>
+References: <501410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501449/commits/8c05a19470c9d418fe51d7631b52e0cb3a62fd5e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501410#pullrequestreview-3978423664
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
-(cherry picked from commit c479a005127f16c3f08e4529721dea80c0400c77)
----
- pkgs/by-name/ra/radicle-node/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/radicle-node/unstable.nix b/pkgs/by-name/ra/radicle-node/unstable.nix
-index d0727de810e4..f078ed0aafe5 100644
---- a/pkgs/by-name/ra/radicle-node/unstable.nix
-+++ b/pkgs/by-name/ra/radicle-node/unstable.nix
-@@ -1,8 +1,8 @@
- { radicle-node }:
- 
- radicle-node.override {
--  version = "1.7.0";
--  srcHash = "sha256-8/+ximoCPfNQJ/1APb0d5Z8kfWTI3SoN0RX9qrLP52o=";
--  cargoHash = "sha256-xo8bH7f5MrUzoLat67rxiWMA24AnCngUkWWt402XAMQ=";
-+  version = "1.7.1";
-+  srcHash = "sha256-MPanUDVKol7mWVJDrGoGUkKqmcje+MsiK0WfqXQ27iI=";
-+  cargoHash = "sha256-Lru4ps9FYi03NVtRLtwZX9jhozAvBDsJ72ihdIpQcQ8=";
-   updateScript = ./update-unstable.sh;
- }
+Will add backport label after #501388 is merged, otherwise we get conflicts
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501410 --additional-package immich.tests`
+Commit: `911f80ca59d2ccdcf95a5f12f1cb7e7206c40430`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
