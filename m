@@ -1,85 +1,93 @@
-From: "Luca Ruperto" <lukelr2000@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] onedriver: 0.14.1 -> 0.15.0
-Date: Thu, 19 Mar 2026 19:15:16 +0000
-Message-ID: <501394.patch.3bd05fb10c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <501394@nixpkgs.nixlore.dev>
-References: <501394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piday25: 0-unstable-2026-03-18 -> 0-unstable-2026-03-19
+Date: Thu, 19 Mar 2026 19:18:16 +0000
+Message-ID: <501391.c4092713489@nixpkgs.nixlore.dev>
+In-Reply-To: <501391@nixpkgs.nixlore.dev>
+References: <501391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501394/commits/3bd05fb10c2b5a1e613b353121476b478a7c4183
-X-GitHub-Login: lnk3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501391#issuecomment-4092713489
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jstaf/onedriver/releases/tag/v0.15.0
+## `nixpkgs-review` result
 
-Automatic update failed because onedriver.desktop file was removed
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501391`
+Commit: [`2a9e33253028f9233b407bdfd34e2cc8c51788d6`](https://github.com/NixOS/nixpkgs/commit/2a9e33253028f9233b407bdfd34e2cc8c51788d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a9e33253028f9233b407bdfd34e2cc8c51788d6..pull/501391/head))
+Merge: [`c254d605c43353084f58e3bc1e04969f6010d7c0`](https://github.com/NixOS/nixpkgs/commit/c254d605c43353084f58e3bc1e04969f6010d7c0)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/23312352864
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-501391-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qil9szcw73w47vs5hrxb3dwn43qqkjkf-piday25-0-unstable-2026-03-19
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-501391-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qwnvbh8mamb2smrfwacrbs6zjpgw2piv-piday25-0-unstable-2026-03-19
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-501391-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/h581s0lm7acaqn0ivv43zq07y8v5c6jg-piday25-0-unstable-2026-03-19
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-501391-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/14q0cxkmizrbl1xxdlc79kwvh5jp3b0z-piday25-0-unstable-2026-03-19
+```
 ---
- pkgs/by-name/on/onedriver/package.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/on/onedriver/package.nix b/pkgs/by-name/on/onedriver/package.nix
-index 62c55a1740b8..c288a3fa3667 100644
---- a/pkgs/by-name/on/onedriver/package.nix
-+++ b/pkgs/by-name/on/onedriver/package.nix
-@@ -13,18 +13,18 @@
- }:
- let
-   pname = "onedriver";
--  version = "0.14.1";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "jstaf";
-     repo = "onedriver";
-     rev = "v${version}";
--    hash = "sha256-mA5otgqXQAw2UYUOJaC1zyJuzEu2OS/pxmjJnWsVdxs=";
-+    hash = "sha256-DCxF52CtA9KAP+yz5Rgzc/nUAXtZwfYAVU7oHREJlRY=";
-   };
- in
- buildGoModule {
-   inherit pname version src;
--  vendorHash = "sha256-OOiiKtKb+BiFkoSBUQQfqm4dMfDW3Is+30Kwcdg8LNA=";
-+  vendorHash = "sha256-Ifcmf9AtZnrjgTPQnof/ap0TY19zHVftm5N4JgvbAgs=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -51,19 +51,19 @@ buildGoModule {
-     install -Dm644 ./pkg/resources/onedriver.png $out/share/icons/onedriver/onedriver.png
-     install -Dm644 ./pkg/resources/onedriver-128.png $out/share/icons/onedriver/onedriver-128.png
- 
--    install -Dm644 ./pkg/resources/onedriver.desktop $out/share/applications/onedriver.desktop
-+    install -Dm644 ./pkg/resources/onedriver-launcher.desktop $out/share/applications/onedriver-launcher.desktop
-     install -Dm644 ./pkg/resources/onedriver@.service $out/lib/systemd/user/onedriver@.service
- 
-     mkdir -p $out/share/man/man1
-     installManPage ./pkg/resources/onedriver.1
- 
--    substituteInPlace $out/share/applications/onedriver.desktop \
--      --replace "/usr/bin/onedriver-launcher" "$out/bin/onedriver-launcher" \
--      --replace "/usr/share/icons" "$out/share/icons"
-+    substituteInPlace $out/share/applications/onedriver-launcher.desktop \
-+      --replace-fail "/usr/bin/onedriver-launcher" "$out/bin/onedriver-launcher" \
-+      --replace-fail "/usr/share/icons" "$out/share/icons"
- 
-     substituteInPlace $out/lib/systemd/user/onedriver@.service \
--      --replace "/usr/bin/onedriver" "$out/bin/onedriver" \
--      --replace "/usr/bin/fusermount" "${wrapperDir}/fusermount"
-+      --replace-fail "/usr/bin/onedriver" "$out/bin/onedriver" \
-+      --replace-fail "/usr/bin/fusermount" "${wrapperDir}/fusermount"
-   '';
- 
-   meta = {
-@@ -76,7 +76,10 @@ buildGoModule {
-     '';
-     inherit (src.meta) homepage;
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.massimogengarelli ];
-+    maintainers = [
-+      lib.maintainers.massimogengarelli
-+      lib.maintainers.lnk3
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
+  :white_check_mark: 1 package built:
+
+- piday25
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- piday25
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- piday25
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- piday25
