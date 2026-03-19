@@ -1,48 +1,31 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] varnish60: 6.0.16 -> 6.0.17, varnish77: mark as vulnerable to VSV00018
-Date: Thu, 19 Mar 2026 16:24:13 +0000
-Message-ID: <501351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] varnish: migrate src to new url
+Date: Thu, 19 Mar 2026 16:24:14 +0000
+Message-ID: <501351.patch.56e140efc5a7@nixpkgs.nixlore.dev>
+In-Reply-To: <501351@nixpkgs.nixlore.dev>
+References: <501351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501351/commits/56e140efc5a7fe4529b5010e529a3ee0bd7db912
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll add varnish8 and vinyl-cache_9 in a follow-up PR ~start of next week. I'm sorry, I don't have time before.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501351
-base-commit: d20f37c9526e1daf69fc3d2697230988d29d7242
+ pkgs/servers/varnish/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index d50f07e7001f..01a4ea97276e 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -31,7 +31,7 @@ let
+       inherit version;
+ 
+       src = fetchurl {
+-        url = "https://varnish-cache.org/_downloads/${pname}-${version}.tgz";
++        url = "https://vinyl-cache.org/_downloads/${pname}-${version}.tgz";
+         inherit hash;
+       };
+ 
