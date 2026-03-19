@@ -1,66 +1,116 @@
 From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/82] nixos/test-driver: use systemd container interface for SSH backdoor
-Date: Thu, 19 Mar 2026 06:10:23 +0000
-Message-ID: <501226.patch.8e0487c5a389@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/82] nixos/test-driver: provide all machines from read-only allMachines option
+Date: Thu, 19 Mar 2026 06:10:24 +0000
+Message-ID: <501226.patch.0d1a3536000b@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/8e0487c5a389a30916b777c013ca5a3df07d49d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/0d1a3536000b845bf407910083286720fb310fec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/test_driver/machine/__init__.py        | 18 ++++--------------
- nixos/lib/testing/run.nix                      |  1 +
- 2 files changed, 5 insertions(+), 14 deletions(-)
+ nixos/lib/testing/driver.nix  | 10 +---------
+ nixos/lib/testing/network.nix | 19 +++++--------------
+ nixos/lib/testing/nodes.nix   | 19 +++++++++++++++++++
+ 3 files changed, 25 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 3fe18676dabf..e78d9af4567a 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -1,6 +1,5 @@
- import base64
- import io
--import json
- import os
- import platform
- import queue
-@@ -1422,19 +1421,10 @@ class NspawnMachine(BaseMachine):
-         self.pid = None
+diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+index 8a3f40e7c44a..864fc9058a95 100644
+--- a/nixos/lib/testing/driver.nix
++++ b/nixos/lib/testing/driver.nix
+@@ -38,19 +38,11 @@ let
  
-     def ssh_backdoor_command(self, index: int) -> str:
--        # get IP from `ip addr` inside the container:
--        ip_status, ip_output = self._execute("ip -j addr show")
--        assert ip_status == 0, "Failed to get IP addresses from container"
--        ip_output_data = json.loads(ip_output)
--        ip_addresses = [
--            addr_info.get("local")
--            for iface in ip_output_data
--            if iface.get("ifname") != "lo"
--            for addr_info in iface.get("addr_info", [])
--            if addr_info.get("family") == "inet"
--        ]
+   vmMachineNames = map (c: c.system.name) (lib.attrValues config.nodes);
+   containerMachineNames = map (c: c.system.name) (lib.attrValues config.containers);
+-  allMachineNames =
+-    let
+-      overlappingNames = lib.intersectLists vmMachineNames containerMachineNames;
+-    in
+-    assert (
+-      lib.asserts.assertMsg (overlappingNames == [ ])
+-        "Names of QEMU VM nodes and systemd-nspawn containers must not overlap. Overlapping names: ${toString overlappingNames}"
+-    );
+-    vmMachineNames ++ containerMachineNames;
+ 
+   theOnlyMachine =
+     let
+       exactlyOneMachine = lib.length (lib.attrValues config.nodes) == 1;
++      allMachineNames = map (c: c.system.name) (lib.attrValues config.allMachines);
+     in
+     lib.optional (exactlyOneMachine && !lib.elem "machine" allMachineNames) "machine";
+ 
+diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+index 99edf16676ae..ff3c57412546 100644
+--- a/nixos/lib/testing/network.nix
++++ b/nixos/lib/testing/network.nix
+@@ -1,6 +1,4 @@
+-{
+-  containers,
+-  nodes,
++testModuleArgs@{
+   lib,
+   ...
+ }:
+@@ -24,16 +22,9 @@ let
+     zipLists
+     ;
+ 
+-  nodesAndContainers =
+-    let
+-      nodeNames = lib.attrNames nodes;
+-      containerNames = lib.attrNames containers;
+-      conflictingNames = lib.intersectLists nodeNames containerNames;
+-      message = "`nodes` and `containers` must have unique names. Conflicting names: ${lib.concatStringsSep " " conflictingNames}";
+-    in
+-    lib.throwIfNot (builtins.length conflictingNames == 0) message (nodes // containers);
 -
--        return "\n".join(f"ssh -o User=root {addr}" for addr in ip_addresses)
-+        # documented in systemd-ssh-generator(8) and https://systemd.io/CONTAINER_INTERFACE/
-+        socket_path = f"/run/systemd/nspawn/unix-export/{self.name}/ssh"
-+        proxy_cmd = f"socat - UNIX-CLIENT:{socket_path}"
-+        return f'ssh -o User=root -o ProxyCommand="{proxy_cmd}" bash'
+-  nodeNumbers = listToAttrs (zipListsWith nameValuePair (attrNames nodesAndContainers) (range 1 254));
++  nodeNumbers = listToAttrs (
++    zipListsWith nameValuePair (attrNames testModuleArgs.config.allMachines) (range 1 254)
++  );
  
-     def release(self) -> None:
-         if self.pid is None:
-diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-index 0eefb1b0e38d..646832f71e62 100644
---- a/nixos/lib/testing/run.nix
-+++ b/nixos/lib/testing/run.nix
-@@ -105,6 +105,7 @@ in
-         nativeBuildInputs = lib.optionals config.enableDebugHook [
-           hostPkgs.openssh
-           hostPkgs.inetutils
-+          hostPkgs.socat # to allow SSH backdoor connections for systemd-nspawn containers
-         ];
+   networkModule =
+     { config, ... }:
+@@ -93,7 +84,7 @@ let
+           + optionalString (
+             config.networking.primaryIPv6Address != ""
+           ) "${config.networking.primaryIPv6Address} ${hostnames}"
+-        ) nodesAndContainers;
++        ) testModuleArgs.config.allMachines;
+       };
  
-         buildCommand = ''
+     in
+diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+index b2ee6420d186..ceec0b8fab7f 100644
+--- a/nixos/lib/testing/nodes.nix
++++ b/nixos/lib/testing/nodes.nix
+@@ -176,6 +176,25 @@ in
+       '';
+     };
+ 
++    allMachines = mkOption {
++      readOnly = true;
++      internal = true;
++      description = ''
++        Basically a merge of [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
++
++        This ensures that there are no name collisions between nodes and containers.
++      '';
++      default =
++        let
++          overlappingNames = lib.intersectLists (lib.attrNames config.nodes) (
++            lib.attrNames config.containers
++          );
++        in
++        lib.throwIfNot (overlappingNames == [ ])
++          "The following names are used in both `nodes` and `containers`: ${lib.concatStringsSep ", " overlappingNames}"
++          (config.nodes // config.containers);
++    };
++
+     defaults = mkOption {
+       description = ''
+         NixOS configuration that is applied to all [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
