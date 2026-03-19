@@ -1,50 +1,38 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_papers:_49.4_=E2=86=92_50.0?=
-Date: Thu, 19 Mar 2026 11:27:02 +0000
-Message-ID: <501286.patch.de1297e25656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_showtime:_49.1_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 11:27:03 +0000
+Message-ID: <501286.patch.40f13f19b815@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/de1297e256562e2711ea395d364ad9a4ed13f08c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/40f13f19b8150cdeb066450893e7041cdaaec7bb
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/papers/-/compare/49.4...50.0
+https://gitlab.gnome.org/GNOME/showtime/-/compare/49.1...50.0
 ---
- pkgs/by-name/pa/papers/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sh/showtime/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
-index 008a1dee3343..c1a16e039543 100644
---- a/pkgs/by-name/pa/papers/package.nix
-+++ b/pkgs/by-name/pa/papers/package.nix
-@@ -41,7 +41,7 @@
+diff --git a/pkgs/by-name/sh/showtime/package.nix b/pkgs/by-name/sh/showtime/package.nix
+index 280b2e58a8cc..d44b9a041d0a 100644
+--- a/pkgs/by-name/sh/showtime/package.nix
++++ b/pkgs/by-name/sh/showtime/package.nix
+@@ -19,12 +19,12 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "papers";
--  version = "49.4";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "showtime";
+-  version = "49.1";
 +  version = "50.0";
- 
-   outputs = [
-     "out"
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pyproject = false;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/papers/${lib.versions.major finalAttrs.version}/papers-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XjBTXnNCHc0xQkCrsg4leToFOlzWWG6tCMNQx7jm+HE=";
-+    hash = "sha256-MBsg60a8ZNbKcuo3F10o2orqT4YT5HG5TDGF5cTRvAU=";
+     url = "mirror://gnome/sources/showtime/${lib.versions.major finalAttrs.version}/showtime-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-iu+7DiAJx6HNRKuAGwbKN19+loPwKaBS64b7Qzp4U5M=";
++    hash = "sha256-Q5nJ+n9h5ZhCQuJ5rNFRm+7CRrmKZ21EpLKrlOnuywE=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pname
-       version
-       ;
--    hash = "sha256-aOVPknBqBV7AWO9LxvWRjiL2H2UQHAcpGpKY5YeoQrc=";
-+    hash = "sha256-6Fd6V0Ksl8jqoM1znyYI0Mve2QQU+JBf3yn2C2Bcda8=";
-   };
- 
-   nativeBuildInputs = [
+   strictDeps = true;
