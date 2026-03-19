@@ -1,48 +1,56 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rgx: init at 0.7.0
-Date: Thu, 19 Mar 2026 14:50:39 +0000
-Message-ID: <501326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rgx: init at 0.7.0
+Date: Thu, 19 Mar 2026 14:50:40 +0000
+Message-ID: <501326.patch.944b56a0a4ee@nixpkgs.nixlore.dev>
+In-Reply-To: <501326@nixpkgs.nixlore.dev>
+References: <501326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501326/commits/944b56a0a4eea57f2571e9df057f66d40ca8b576
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds [rgx](https://github.com/brevity1swos/rgx), a regex terminal tester.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501326
-base-commit: fd14d481050901d32fb3d3ef5dcb1f410ecf4310
+ pkgs/by-name/rg/rgx/package.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/rg/rgx/package.nix
+
+diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
+new file mode 100644
+index 000000000000..dd5d3e4ca122
+--- /dev/null
++++ b/pkgs/by-name/rg/rgx/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rgx";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "brevity1swos";
++    repo = "rgx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Yb0ZjITRTmYZYW4OAYlxtuZRmW4yeOMNEqnexLa6TXo=";
++  };
++
++  cargoHash = "sha256-i1+ZRUFw+EXbs7MRhoFvgz622eH05XZvEiyjYMY9RYM=";
++
++  meta = {
++    homepage = "https://github.com/brevity1swos/rgx";
++    description = "Terminal regex tester with real-time matching and multi-engine support";
++    changelog = "https://github.com/brevity1swos/rgx/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      asl20 # or
++      mit
++    ];
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    mainProgram = "rgx";
++  };
++})
