@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.92.3 -> 1.93.0
-Date: Thu, 19 Mar 2026 08:36:52 +0000
-Message-ID: <501258.patch.d012ae11d038@nixpkgs.nixlore.dev>
-In-Reply-To: <501258@nixpkgs.nixlore.dev>
-References: <501258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.6.0 -> 1.6.1
+Date: Thu, 19 Mar 2026 08:38:54 +0000
+Message-ID: <501234.c4088617651@nixpkgs.nixlore.dev>
+In-Reply-To: <501234@nixpkgs.nixlore.dev>
+References: <501234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501258/commits/d012ae11d038de9334af7a5108d25d0fd2725285
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501234#issuecomment-4088617651
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tb/tbls/package.nix b/pkgs/by-name/tb/tbls/package.nix
-index 4d405112e548..e300759ca0f8 100644
---- a/pkgs/by-name/tb/tbls/package.nix
-+++ b/pkgs/by-name/tb/tbls/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tbls";
--  version = "1.92.3";
-+  version = "1.93.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/1yulnT+HDZGO8S8xk59sKXxoFaw5Hoa1XXAwp5z7eM=";
-+    hash = "sha256-o/dBVUgNR8NSOo6bt9Z8yBG7S8oxNBMmQ1pRdEeKefI=";
-   };
- 
--  vendorHash = "sha256-DnXftqcjk2fKWytmqdg9eWjsofaOTsHOpxTeIbXqMlw=";
-+  vendorHash = "sha256-hR1YDdhF/YBaJdKioFLqQH7lqkEOPPwdPD6/GLl8hKc=";
- 
-   excludedPackages = [ "scripts/jsonschema" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501234`
+Commit: `7cfdf9c58c7f7e7f575fbe09bf04ca6b164763dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-tube
