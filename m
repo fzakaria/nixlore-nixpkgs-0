@@ -1,20 +1,15 @@
-From: "aaronsox" <aaronsox@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xai-sdk: init at 1.11.0
-Date: Thu, 19 Mar 2026 17:06:54 +0000
-Message-ID: <489510.c4091775443@nixpkgs.nixlore.dev>
-In-Reply-To: <489510@nixpkgs.nixlore.dev>
-References: <489510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusrpc: Enable `checkPhase`
+Date: Thu, 19 Mar 2026 17:48:41 +0000
+Message-ID: <489085.merged.1773942521@nixpkgs.nixlore.dev>
+In-Reply-To: <489085@nixpkgs.nixlore.dev>
+References: <489085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#issuecomment-4091775443
-X-GitHub-Login: aaronsox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489085
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 1.10.0 (current latest as of March 2026).  
-`nix-build -A python3Packages.xai-sdk` succeeds and all 531 upstream tests pass.  
-Commit message updated and kept the exact two-commit structure requested.
-
-@erooke (already approved the structure) — ready for review whenever convenient.  
-@natsukium would you mind a quick look? Thanks!
+Merged into master as 655f749d1ac33f7d992899c0ff519440be35ff8b.
