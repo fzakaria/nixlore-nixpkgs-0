@@ -1,19 +1,27 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: 2.16.0 -> 2.17.0
-Date: Thu, 19 Mar 2026 12:17:20 +0000
-Message-ID: <501278.r3974704838@nixpkgs.nixlore.dev>
-In-Reply-To: <501278@nixpkgs.nixlore.dev>
-References: <501278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: fix type hints in extract-docstrings
+Date: Thu, 19 Mar 2026 12:17:39 +0000
+Message-ID: <501294.r3974706748@nixpkgs.nixlore.dev>
+In-Reply-To: <501294@nixpkgs.nixlore.dev>
+References: <501294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501278#pullrequestreview-3974704838
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501294#pullrequestreview-3974706748
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Pull request overview
 
-LGTM
+Updates the NixOS test-driver docstring extraction helper to use modern Python type-hint syntax, aligning it with the project’s existing Python (3.10+) typing style and resolving type-hint inconsistencies.
 
-Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
+**Changes:**
+- Remove the unused `typing.List` import.
+- Replace `List[...]` annotations with built-in generics `list[...]` in function signatures.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+
+You can also share your feedback on Copilot code review. [Take the survey](https://www.surveymonkey.com/r/XP6L3XJ).
