@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.11.14 -> 0.12.1
-Date: Thu, 19 Mar 2026 17:42:19 +0000
-Message-ID: <501373.patch.4ff1dc8f82e6@nixpkgs.nixlore.dev>
-In-Reply-To: <501373@nixpkgs.nixlore.dev>
-References: <501373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.15.1 -> 1.15.2
+Date: Thu, 19 Mar 2026 17:44:03 +0000
+Message-ID: <501358.r3976855175@nixpkgs.nixlore.dev>
+In-Reply-To: <501358@nixpkgs.nixlore.dev>
+References: <501358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501373/commits/4ff1dc8f82e62a21a937cad66c182dc2f883ca0f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501358#pullrequestreview-3976855175
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 580b8bd697dd8801fcb1546f0d467b489950afe6)
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index c007dcd0e4d7..93f45585bb82 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS/JSON) wrapper plugin";
--  hash = "sha256-oVhS76n0SVoSrheKv3ynpKKS7s4Zj1s2ER3FaG8r4WM=";
-+  hash = "sha256-EZg0l50VGrEDGKEMX64d7EzvdO3+tQfCtTIJp8JUYX4=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -17,6 +17,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.11.14.wasm";
--  version = "0.11.14";
-+  url = "https://plugins.dprint.dev/biome-0.12.1.wasm";
-+  version = "0.12.1";
- }
+Reviewed-by: llakala <llakala@users.noreply.github.com>
