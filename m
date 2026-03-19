@@ -1,27 +1,17 @@
-From: "DogeTheBeast" <DogeTheBeast@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Autoswitch virtualenv init
-Date: Thu, 19 Mar 2026 17:26:47 +0000
-Message-ID: <501136.rc2961584101@nixpkgs.nixlore.dev>
-In-Reply-To: <501136.rc2959649050@nixpkgs.nixlore.dev>
-References: <501136@nixpkgs.nixlore.dev> <501136.rc2959649050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libretranslate: 1.9.0 -> 1.9.5; modernize
+Date: Thu, 19 Mar 2026 17:32:37 +0000
+Message-ID: <501086.r3976783039@nixpkgs.nixlore.dev>
+In-Reply-To: <501086@nixpkgs.nixlore.dev>
+References: <501086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501136#discussion_r2961584101
-X-GitHub-Login: DogeTheBeast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501086#pullrequestreview-3976783039
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autoswitch-virtualenv/package.nix b/pkgs/by-name/au/autoswitch-virtualenv/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  installPhase = ''
-> +    install -Dm755 autoswitch_virtualenv.plugin.zsh $out/autoswitch-virtualenv.plugin.zsh
-> +  '';
-> +
-> +  postPatch = ''
-> +    substituteInPlace ./autoswitch_virtualenv.plugin.zsh \
-> +      --replace "virtualenv" "${pkgs.virtualenv}/bin/virtualenv" \
-> +      --replace "/usr/bin/stat" "${pkgs.coreutils}/bin/stat" \
+Approved.
 
-Should this be done for all --replace instances ? I saw this #356002 and my understanding is that all of them should be --replace-fail.
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
