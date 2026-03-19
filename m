@@ -1,54 +1,257 @@
-From: "taylorhoward92" <taylorhoward92@users.noreply.github.com>
+From: "Taylor Howard" <taylor.howard@absiko.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ogre-next-2: init at 2.3.3
-Date: Thu, 19 Mar 2026 11:28:19 +0000
-Message-ID: <501287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ogre-next-2: init at 2.3.3
+Date: Thu, 19 Mar 2026 11:28:20 +0000
+Message-ID: <501287.patch.a84e20293ac9@nixpkgs.nixlore.dev>
+In-Reply-To: <501287@nixpkgs.nixlore.dev>
+References: <501287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501287/commits/a84e20293ac9b50b6cd1c192872e33d2fecbc0eb
 X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the previous major version of [ogrecave/ogre-next](https://github.com/OGRECave/ogre-next) (version 2.3.3) as a new package ogre-next-2.
-
-This version of ogre-next is needed by [gazebosim/gz-rendering](https://github.com/gazebosim/gz-rendering) and the [Gazebo ecosystem](https://gazebosim.org/home) which I am adding in #505237 as it does not support ogre-next v3.
-
-ogre-next v2 and v3 are API-incompatible, ogre-next tracks v3 and upstream gz-rendering pins v2, so both versions need to coexist in nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-*No x86_64-darwin hardware available.*
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501287
-base-commit: e87f2714ac889e984d4fa12c4bc0e852e2621c10
+ maintainers/maintainer-list.nix         |   5 +
+ pkgs/by-name/og/ogre-next-2/package.nix | 214 ++++++++++++++++++++++++
+ 2 files changed, 219 insertions(+)
+ create mode 100644 pkgs/by-name/og/ogre-next-2/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 115c78f08cf3..63ac5fda556c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26621,6 +26621,11 @@
+     githubId = 555003;
+     name = "Taylor Everding";
+   };
++  taylorhoward92 = {
++    github = "taylorhoward92";
++    githubId = 23712266;
++    name = "Taylor Howard";
++  };
+   tazjin = {
+     email = "mail@tazj.in";
+     github = "tazjin";
+diff --git a/pkgs/by-name/og/ogre-next-2/package.nix b/pkgs/by-name/og/ogre-next-2/package.nix
+new file mode 100644
+index 000000000000..3dc745cade70
+--- /dev/null
++++ b/pkgs/by-name/og/ogre-next-2/package.nix
+@@ -0,0 +1,214 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch2,
++  testers,
++
++  addDriverRunpath,
++  autoAddDriverRunpath,
++  apple-sdk_15,
++  cmake,
++  freetype,
++  libGL,
++  libx11,
++  libxaw,
++  libxcb,
++  libxrandr,
++  libxt,
++  ninja,
++  openvr,
++  pkg-config,
++  rapidjson,
++  SDL2,
++  tinyxml,
++  shaderc,
++  vulkan-headers,
++  vulkan-loader,
++  zlib,
++  zziplib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ogre-next";
++  version = "2.3.3";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "OGRECave";
++    repo = "ogre-next";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-elSj35LwsLzj1ssDPsk9NW/KSXfiOGYmw9hQSAWdpFM=";
++  };
++
++  patches = [
++    # Backport from v2-3 branch: implement STBIImageCodec::magicNumberToFileExt()
++    # so Image2::load() can identify PNG/JPEG files by magic bytes.
++    # Without this, TextureGpuManager texture loading crashes.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/65e6a9bad2a2e8e8839a0b62b8a54d64e368a492.patch?full_index=1";
++      hash = "sha256-Zw6pFjHbDezbO79SLD/yo9tblgph1PKH58PV7r1dcZM=";
++    })
++
++    # Backport from v2-3 branch: fix infinite-loop typo (x << width → x < width)
++    # and wrong source stride in RGB→RGBA conversion in STBICodec::decode().
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/5d2767e201f36e85ce8fb641449b87262e9674df.patch?full_index=1";
++      hash = "sha256-MgqoU9cw0vJcgI7hLuqlVRFdmOTwmQ93FBTgzDl69hg=";
++    })
++
++    # Fix RGB channel swap in STBICodec RGB→RGBA conversion: stb returns
++    # RGB but the code wrote r,g,b (actually B,G,R) into PFG_RGBA8_UNORM.
++    # master (v3-0) already has the correct write order; this backports it.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/e0126edeb3bc442741a8735c7221ae92024a5c14.patch?full_index=1";
++      hash = "sha256-WU/91+H7z8bUzFc0XH2zGc3Yv7Th0beVxdRFy9JWpDo=";
++    })
++
++    # Skip NSWindow creation for hidden (offscreen) Metal windows.
++    # NSWindow must be created on the main thread on macOS; skipping it
++    # makes hidden windows safe to create from any thread, analogous to
++    # VulkanWindowNull in the Vulkan backend.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/pull/566.patch";
++      hash = "sha256-VG3qyVC8QZUe3AmzmIAIsb5Y0rUEqNWRMu5kt30Xllc=";
++    })
++
++    # GCC 15 enforces CWG DR 1518: explicit default constructors cannot be
++    # used in copy-list-initialization. Make STLAllocator's constructors
++    # constexpr (and non-explicit) so STL containers can value-initialize
++    # their allocator.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/8ec6166ea3a6453950edfba8a32d0e3fa5099833.patch?full_index=1";
++      hash = "sha256-Hs+seuQrQZY9G6H4NqV4QVevtDyBzd+qMyvxIK+buBI=";
++    })
++
++    # Guard macOS framework post-build commands (ditto, mkdir) behind
++    # OGRE_BUILD_LIBS_AS_FRAMEWORKS so they are skipped when disabled.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/06c53d072271276e07aef2233114a2dc5fa18ae2.patch?full_index=1";
++      hash = "sha256-tU8V/E2yWVkk7jp29t9oFeNH+sZwMjEdKONdGDcjjP4=";
++    })
++
++    # Respect externally-set CMAKE_OSX_SYSROOT on macOS instead of
++    # unconditionally overriding it via xcodebuild.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/0630ccd923160c4c489d1b8eefe7e39a89807a30.patch?full_index=1";
++      hash = "sha256-pXlBWtsxkFAk/ffRJHv0lZwLYLHOJ5219cnfKJP/+Xk=";
++    })
++
++    # Fix pkgconfig plugindir on macOS: plugins install to lib/ directly,
++    # not lib/OGRE/.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/f6b76053837674d879ab1eafca23cab1c1cf10f2.patch?full_index=1";
++      hash = "sha256-lkSLBYg3i144Nj7tcFTXs5wF63LodSy1wEpe/cHRjsk=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    autoAddDriverRunpath
++  ];
++
++  buildInputs = [
++    SDL2
++    freetype
++    rapidjson
++    tinyxml
++    zlib
++    zziplib
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libGL
++    libx11
++    libxaw
++    libxcb
++    libxrandr
++    libxt
++    openvr
++    shaderc.dev
++    shaderc.static
++    vulkan-headers
++    vulkan-loader
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    apple-sdk_15
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "OGRE_BUILD_COMPONENT_PLANAR_REFLECTIONS" true)
++    # Use STB instead of FreeImage (marked insecure in nixpkgs)
++    (lib.cmakeBool "OGRE_CONFIG_ENABLE_FREEIMAGE" false)
++    (lib.cmakeBool "OGRE_CONFIG_ENABLE_STBI" true)
++    # Framework bundles are incompatible with the Nix store
++    (lib.cmakeBool "OGRE_BUILD_LIBS_AS_FRAMEWORKS" false)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    # OGRE-Next is a fork of OGRE; use the "OgreNext" library prefix
++    # (e.g. OgreNextMain, OgreNextHlmsPbs) to avoid conflicts with OGRE 1.x.
++    # macOS retains the "OGRE" name by convention (matching Homebrew builds).
++    (lib.cmakeBool "OGRE_USE_NEW_PROJECT_NAME" true)
++    # Render systems: GL3Plus and Vulkan are Linux-only; the GL3Plus window
++    # subsystem is not ported to the 2.x series on macOS, and Vulkan uses
++    # XCB windowing which is Linux-only.
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_GL3PLUS" true)
++    (lib.cmakeBool "OGRE_GLSUPPORT_USE_EGL_HEADLESS" true)
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_VULKAN" true)
++    # Headless Vulkan rendering (no display server required)
++    (lib.cmakeBool "OGRE_VULKAN_WINDOW_NULL" true)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # GL3Plus and Vulkan are not available on macOS; Metal is the
++    # primary render system (built automatically when on Darwin).
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_GL3PLUS" false)
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_VULKAN" false)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++    # NEON and SSE2 SIMD paths cause build failures on aarch64
++    (lib.cmakeBool "OGRE_SIMD_NEON" false)
++    (lib.cmakeBool "OGRE_SIMD_SSE2" false)
++  ];
++
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++    # On Linux OGRE_USE_NEW_PROJECT_NAME renames modules to OGRE-Next-*;
++    # on macOS they retain the OGRE-* prefix.
++    moduleNames =
++      if stdenv.hostPlatform.isLinux then
++        [
++          "OGRE-Next"
++          "OGRE-Next-Hlms"
++          "OGRE-Next-MeshLodGenerator"
++          "OGRE-Next-Overlay"
++        ]
++      else
++        [
++          "OGRE"
++          "OGRE-Hlms"
++          "OGRE-MeshLodGenerator"
++          "OGRE-Overlay"
++        ];
++    versionCheck = true;
++  };
++
++  meta = {
++    description = "3D Object-Oriented Graphics Rendering Engine (2.x series)";
++    homepage = "https://www.ogre3d.org/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ taylorhoward92 ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
