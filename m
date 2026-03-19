@@ -1,21 +1,30 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic: use -static-pie rather than -static
-Date: Thu, 19 Mar 2026 08:24:38 +0000
-Message-ID: <500172.c4088558111@nixpkgs.nixlore.dev>
-In-Reply-To: <500172@nixpkgs.nixlore.dev>
-References: <500172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
+Date: Thu, 19 Mar 2026 08:45:05 +0000
+Message-ID: <500511.rc2958615334@nixpkgs.nixlore.dev>
+In-Reply-To: <500511.rc2942931715@nixpkgs.nixlore.dev>
+References: <500511@nixpkgs.nixlore.dev> <500511.rc2942931715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500172#issuecomment-4088558111
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511#discussion_r2958615334
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I played around a bit more. The `libev` issue can be fixed with patching the startfile selection to prefer -static-pie over -static. Imho that just makes more sense, aligns GCC with clang and should be submitted upstream.
+> diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+> @@ -54,12 +61,25 @@
+> [...]
+> +          gtk3
+> +          libGL
+> +          vulkan-loader
+> +        ];
+> +
+> +        autoPatchcilRuntimeId = dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system;
+> +        autoPatchcilIgnoreMissingDeps = [
+> +          "libc"
 
-After fixing that locally I ran into
-```
-x86_64-unknown-linux-musl-ld: -r and -pie may not be used together
-```
-in busybox and the granular nix modules. This is actually quite difficult to fix. The only options I can see at the moment are patching the source again to prefer `-r` over `-static-pie` or handle it in ld-wrapper.
+> Is it special cased or is it because it's in the needed libraries of the .NET host though?
+
+Kinda both: https://github.com/dotnet/runtime/blob/12cdada8d6a5d342c3d0647b3c2f5b1d36c08821/src/coreclr/pal/src/loader/module.cpp#L488
+It rewrites "libc" name into a platform specific name, but still relies on the host having it.
