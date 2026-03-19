@@ -1,36 +1,35 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 10.1.2 -> 10.1.5
-Date: Thu, 19 Mar 2026 16:53:58 +0000
-Message-ID: <501360.patch.19b8777e2353@nixpkgs.nixlore.dev>
-In-Reply-To: <501360@nixpkgs.nixlore.dev>
-References: <501360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter-grammars.tree-sitter-just: update upstream; 2025-01-05 -> 2026-03-15
+Date: Thu, 19 Mar 2026 16:54:07 +0000
+Message-ID: <501353.c4091648991@nixpkgs.nixlore.dev>
+In-Reply-To: <501353@nixpkgs.nixlore.dev>
+References: <501353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501360/commits/19b8777e2353fd4b620fdd85565dc168b84912bb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501353#issuecomment-4091648991
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index c62b5cc27db1..3a50f6771344 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -136,11 +136,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils"
-     + lib.optionalString userOnly "-user";
--  version = "10.1.2";
-+  version = "10.1.5";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-nXXzMcGly5tuuP2fZPVj7C6rNGyCLLl/izXNgtPxFHk=";
-+    hash = "sha256-HxIJtNuC5sRBfq9ufgsHNWNXKgQtn7dJKwhLplqcBpM=";
-   };
- 
-   depsBuildBuild = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501353`
+Commit: `4ffeda83c9bfb8cfca3bf33e0c23dfb0ca3f4249`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- diffsitter
+- evil-helix
+- helix
+- python313Packages.tree-sitter-grammars.tree-sitter-just
+- python313Packages.tree-sitter-grammars.tree-sitter-just.dist
+- python314Packages.tree-sitter-grammars.tree-sitter-just
+- python314Packages.tree-sitter-grammars.tree-sitter-just.dist
+- steelix
+- tree-sitter-grammars.tree-sitter-just
