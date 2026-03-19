@@ -1,17 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linuxPackages.openafs: Patch for Linux kernel 6.19
-Date: Thu, 19 Mar 2026 16:20:35 +0000
-Message-ID: <492343.c4091414649@nixpkgs.nixlore.dev>
-In-Reply-To: <492343@nixpkgs.nixlore.dev>
-References: <492343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unifont: 16.0.03 -> 17.0.03, add update script
+Date: Thu, 19 Mar 2026 20:17:08 +0000
+Message-ID: <492352.merged.1773951428@nixpkgs.nixlore.dev>
+In-Reply-To: <492352@nixpkgs.nixlore.dev>
+References: <492352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492343#issuecomment-4091414649
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492352
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we forgot to backport #464759.
-
-Done in #501350.
+Merged into staging-nixos as e853bc457198c11351d5d4df4c3770327730a4aa.
