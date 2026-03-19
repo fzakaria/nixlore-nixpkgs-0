@@ -1,70 +1,65 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] agent-browser: init at 0.23.3
-Date: Thu, 19 Mar 2026 19:39:29 +0000
-Message-ID: <501400.patch.7e5373f9a7e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.pycrashreport: 1.2.8 -> 2.0.0
+Date: Thu, 19 Mar 2026 19:39:30 +0000
+Message-ID: <501400.patch.c31d183b72e4@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/7e5373f9a7e0eeefb3586525855bc8b86ad82dcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/c31d183b72e473493c36c1ef297ff5495e345095
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/agent-browser/package.nix | 45 +++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/ag/agent-browser/package.nix
+Diff: https://github.com/doronz88/pycrashreport/compare/v1.2.8...v2.0.0
 
-diff --git a/pkgs/by-name/ag/agent-browser/package.nix b/pkgs/by-name/ag/agent-browser/package.nix
-new file mode 100644
-index 000000000000..ca85222631a4
---- /dev/null
-+++ b/pkgs/by-name/ag/agent-browser/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "agent-browser";
-+  version = "0.23.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "vercel-labs";
-+    repo = "agent-browser";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Q02sJr14zRrVrRJ0M30AD0EG7DGkYtafCH6/kI15/xk=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/cli";
-+
-+  cargoHash = "sha256-smJ+ODr88moz+16G9fXSz/NNiGngWeoTuQtBn21qu1s=";
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  # skills/ contains SKILL.md for tools like Claude Code
-+  postInstall = ''
-+    mkdir -p $out/share/agent-browser
-+    cp -r ../skills $out/share/agent-browser/
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Headless browser automation CLI for AI agents";
-+    homepage = "https://github.com/vercel-labs/agent-browser";
-+    license = lib.licenses.asl20;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ codgician ];
-+    mainProgram = "agent-browser";
-+  };
-+})
+Changelog: https://github.com/doronz88/pycrashreport/releases/tag/v2.0.0
+---
+ .../python-modules/pycrashreport/default.nix         | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycrashreport/default.nix b/pkgs/development/python-modules/pycrashreport/default.nix
+index 79153ee52b87..e7401a47f6eb 100644
+--- a/pkgs/development/python-modules/pycrashreport/default.nix
++++ b/pkgs/development/python-modules/pycrashreport/default.nix
+@@ -1,25 +1,23 @@
+ {
+   buildPythonPackage,
+-  cached-property,
+-  click,
+   fetchFromGitHub,
+-  la-panic,
+   lib,
+   pytestCheckHook,
+   setuptools,
+   setuptools-scm,
++  typer,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pycrashreport";
+-  version = "1.2.8";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "doronz88";
+     repo = "pycrashreport";
+     tag = "v${version}";
+-    hash = "sha256-CjFMixbnRlCT2tnBgpYjnOXg+SJgUtzsVNazPtNyfYQ=";
++    hash = "sha256-huiPTpcNwRY8IMHe4y4H/OBCdlDWhBiU9u1xTvLSDQk=";
+   };
+ 
+   build-system = [
+@@ -28,9 +26,7 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    cached-property
+-    click
+-    la-panic
++    typer
+   ];
+ 
+   pythonImportsCheck = [ "pycrashreport" ];
