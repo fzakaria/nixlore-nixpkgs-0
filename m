@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.opentelekomcloud_opentelekomcloud: 1.36.60 -> 1.36.61
-Date: Thu, 19 Mar 2026 14:01:27 +0000
-Message-ID: <501315.patch.37b03b750904@nixpkgs.nixlore.dev>
-In-Reply-To: <501315@nixpkgs.nixlore.dev>
-References: <501315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd-homed: fix firstboot prompt flow
+Date: Thu, 19 Mar 2026 14:02:57 +0000
+Message-ID: <501288.rc2960285860@nixpkgs.nixlore.dev>
+In-Reply-To: <501288.rc2960131383@nixpkgs.nixlore.dev>
+References: <501288@nixpkgs.nixlore.dev> <501288.rc2960131383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501315/commits/37b03b750904828f13dc43f964340ecd10a5f70e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501288#discussion_r2960285860
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/systemd-homed.nix b/nixos/tests/systemd-homed.nix
+> @@ -22,6 +22,15 @@ in
+> [...]
+> +        # Disable the ANSI "chrome" (clears screen, sets scroll region) so
+> +        # prompts land predictably in /dev/vcs1 for wait_until_tty_matches.
+> +        # Upstream already passes --mute-console=yes which silences kernel
+> +        # printk while the wizard runs, so LUKS/BTRFS spam stays off tty1.
+> +        systemd.services.systemd-homed-firstboot.serviceConfig.ExecStart = [
+> +          ""
+> +          "homectl firstboot --prompt-new-user --prompt-shell=no --prompt-groups=no --mute-console=yes --chrome=no"
+> +        ];
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 969eaa262056..1cd341652846 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1031,13 +1031,13 @@
-     "vendorHash": "sha256-ofzbDmivXgH1i1Gjhpyp0bk3FDs5SnxwoRuNAWyMqyI="
-   },
-   "opentelekomcloud_opentelekomcloud": {
--    "hash": "sha256-EVHAWkNScPJCwHvmW1Lt/9qVwYjxDxtTTa3SC1dLSXw=",
-+    "hash": "sha256-+kEqzgcEHlGq85U55AzJBHSIHif6ClVk7Y159YfbqpQ=",
-     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
-     "owner": "opentelekomcloud",
-     "repo": "terraform-provider-opentelekomcloud",
--    "rev": "v1.36.60",
-+    "rev": "v1.36.61",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-WPVk+wlAK6O2xXjyXekYu9svpEg0AFz9EnDGGTS9I3c="
-+    "vendorHash": "sha256-mZT6DdYvsQiowLZf1U4xW2FNTzYPvxjcIZ6ZWuTUZMs="
-   },
-   "opsgenie_opsgenie": {
-     "hash": "sha256-Y67kcg/ovvZc22l1CBz0Mqu7DAIit5F0jQNfQrl2EGI=",
+Right, removed again.
