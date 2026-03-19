@@ -1,48 +1,34 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc: Fix libffi error in cross-compiler build
-Date: Thu, 19 Mar 2026 21:53:07 +0000
-Message-ID: <501439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc: Fix libffi error in cross-compiler build
+Date: Thu, 19 Mar 2026 21:53:08 +0000
+Message-ID: <501439.patch.b8fe20ab32a7@nixpkgs.nixlore.dev>
+In-Reply-To: <501439@nixpkgs.nixlore.dev>
+References: <501439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501439/commits/b8fe20ab32a7ebb37862b5713a2015deefecfee7
 X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC's build system appears to try to use the system libffi while targeting the build platform, resulting in failure. We get around this by instead using GHC's bundled libffi.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+GHC's build system appears to try to use the system libffi while
+targeting the build platform, resulting in failure.
+We get around this by instead using GHC's bundled libffi.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501439
-base-commit: 92a967bb668938b279c5bfaa73b111c0e9e2f7e8
+ pkgs/development/compilers/ghc/common-hadrian.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 33f95c9c37eb..d3407548518f 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -675,7 +675,7 @@ stdenv.mkDerivation (
+       "--with-curses-includes=${lib.getDev targetLibs.ncurses}/include"
+       "--with-curses-libraries=${lib.getLib targetLibs.ncurses}/lib"
+     ]
+-    ++ lib.optionals (libffi != null && !targetPlatform.isGhcjs) [
++    ++ lib.optionals (libffi != null && !targetPlatform.isGhcjs && hostPlatform == targetPlatform) [
+       "--with-system-libffi"
+       "--with-ffi-includes=${targetLibs.libffi.dev}/include"
+       "--with-ffi-libraries=${targetLibs.libffi.out}/lib"
