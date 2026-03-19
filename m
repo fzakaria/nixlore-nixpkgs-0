@@ -1,17 +1,27 @@
-From: "steelman" <steelman@users.noreply.github.com>
+From: "DogeTheBeast" <DogeTheBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/xserver: `xserver.nix` doesn't enable any window manager by default
-Date: Thu, 19 Mar 2026 16:22:30 +0000
-Message-ID: <501127.c4091427314@nixpkgs.nixlore.dev>
-In-Reply-To: <501127@nixpkgs.nixlore.dev>
-References: <501127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Autoswitch virtualenv init
+Date: Thu, 19 Mar 2026 17:26:47 +0000
+Message-ID: <501136.rc2961584101@nixpkgs.nixlore.dev>
+In-Reply-To: <501136.rc2959649050@nixpkgs.nixlore.dev>
+References: <501136@nixpkgs.nixlore.dev> <501136.rc2959649050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501127#issuecomment-4091427314
-X-GitHub-Login: steelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501136#discussion_r2961584101
+X-GitHub-Login: DogeTheBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lightdm did its best, but there was no default session (`default.desktop` see above) for it to start. The `/nix/store/*-desktops/share/xsessions/` directory was completely empty.
+> diff --git a/pkgs/by-name/au/autoswitch-virtualenv/package.nix b/pkgs/by-name/au/autoswitch-virtualenv/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  installPhase = ''
+> +    install -Dm755 autoswitch_virtualenv.plugin.zsh $out/autoswitch-virtualenv.plugin.zsh
+> +  '';
+> +
+> +  postPatch = ''
+> +    substituteInPlace ./autoswitch_virtualenv.plugin.zsh \
+> +      --replace "virtualenv" "${pkgs.virtualenv}/bin/virtualenv" \
+> +      --replace "/usr/bin/stat" "${pkgs.coreutils}/bin/stat" \
 
-EDIT: in fact there was something off, as after every failed log in attempt lightdm spawned an additional child process, but of course it was more or less an effect of the problem not its cause.
+Should this be done for all --replace instances ? I saw this #356002 and my understanding is that all of them should be --replace-fail.
