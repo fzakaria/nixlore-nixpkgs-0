@@ -1,17 +1,17 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dovecot: add missing dependency libxcrypt
-Date: Thu, 19 Mar 2026 21:26:54 +0000
-Message-ID: <499731.r3978077649@nixpkgs.nixlore.dev>
-In-Reply-To: <499731@nixpkgs.nixlore.dev>
-References: <499731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda: 0.H -> 0.H-2025-07-10-0402
+Date: Thu, 19 Mar 2026 21:47:47 +0000
+Message-ID: <499867.c4093504875@nixpkgs.nixlore.dev>
+In-Reply-To: <499867@nixpkgs.nixlore.dev>
+References: <499867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499731#pullrequestreview-3978077649
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499867#issuecomment-4093504875
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Okay, since both stable and git seem to be failing on Nixpkgs master, I disabled the warning on both. Upstream [has a fix](https://github.com/CleverRaven/Cataclysm-DDA/pull/83499) for this, but it's not in their backport branch, and our `cataclysm-dda-git` is also behind it.
 
-Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
+I don't really want to bump our `-git` in this PR, since #461699 already does that, too.
