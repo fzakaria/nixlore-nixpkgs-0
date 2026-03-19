@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsv: init at 0.1.15
-Date: Thu, 19 Mar 2026 17:48:20 +0000
-Message-ID: <498803.c4092104356@nixpkgs.nixlore.dev>
-In-Reply-To: <498803@nixpkgs.nixlore.dev>
-References: <498803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: 0.1.122 -> 0.1.124
+Date: Thu, 19 Mar 2026 18:43:40 +0000
+Message-ID: <498711.merged.1773945820@nixpkgs.nixlore.dev>
+In-Reply-To: <498711@nixpkgs.nixlore.dev>
+References: <498711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498803#issuecomment-4092104356
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498711
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/endless-passthru-tests-on-aarch64-darwin-and-x86-64-darwin/76378/1
+Merged into master as dadf0ec5a2e8594dac4cad32839a6a24c33ef994.
