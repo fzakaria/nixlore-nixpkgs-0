@@ -2,27 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpich: add dev and bin outputs
 Date: Thu, 19 Mar 2026 16:18:04 +0000
-Message-ID: <501334.r3976331998@nixpkgs.nixlore.dev>
-In-Reply-To: <501334@nixpkgs.nixlore.dev>
-References: <501334@nixpkgs.nixlore.dev>
+Message-ID: <501334.rc2961188948@nixpkgs.nixlore.dev>
+In-Reply-To: <501334.patch.fb9c32fb967f@nixpkgs.nixlore.dev>
+References: <501334@nixpkgs.nixlore.dev> <501334.patch.fb9c32fb967f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#pullrequestreview-3976331998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#discussion_r2961188948
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+> @@ -84,11 +105,48 @@ stdenv.mkDerivation rec {
+> [...]
+> +  #         echo "$i in $j: --------------------------------"
+> +  #         grep -r "''${!i}" "''${!j}" || true
+> +  #       fi
+> +  #     done
+> +  #   done
+> +  postFixup = ''
+> +    remove-references-to -t "$bin" -t "$dev" -t "$doc" -t "$man" $(find "$out"/lib -type f -name 'libmpi.so*')
+> +    remove-references-to -t "$dev" -t "$doc" -t "$man" $(find "$bin"/bin -type f)
 
-This PR restructures the `mpich` derivation to better split build-time vs runtime artifacts into separate outputs, aiming to reduce downstream closure sizes and remove an obsolete Fortran workaround.
-
-**Changes:**
-- Add `bin` and `dev` outputs and move MPI compiler wrapper binaries into `dev`.
-- Configure `sysconfdir` to land in `dev` and improve output splitting for docs/man.
-- Remove the legacy Fortran >= 10 `-fallow-argument-mismatch` workaround and add `remove-references-to` cleanup to avoid output reference cycles.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
-
-You can also share your feedback on Copilot code review. [Take the survey](https://www.surveymonkey.com/r/XP6L3XJ).
+Both `remove-references-to ... $(find ...)` invocations will error out if the `find` expands to no files (command substitution becomes empty), and the first `find` is Linux-specific (`libmpi.so*`). This is likely to break Darwin builds (MPICH uses `.dylib` naming) and any build variant where the expected files aren’t present. Collect matches into an array and only call `remove-references-to` when non-empty, and broaden the pattern to cover the platform’s shared library naming (e.g., `libmpi*${stdenv.hostPlatform.extensions.sharedLibrary}*` or separate `.so`/`.dylib` patterns).
