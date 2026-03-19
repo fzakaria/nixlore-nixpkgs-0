@@ -1,31 +1,33 @@
 From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/82] s3backer: fix build on Darwin
-Date: Thu, 19 Mar 2026 06:10:48 +0000
-Message-ID: <501226.patch.2ee2bc3f3e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/82] python3Packages.pyfuse3: limit platforms to Linux
+Date: Thu, 19 Mar 2026 06:10:49 +0000
+Message-ID: <501226.patch.e422aa3ab42c@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/2ee2bc3f3e0721a54c85c2da53213b33fdb04836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/e422aa3ab42c0b73718bda6bc7186e7d174bce98
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s3/s3backer/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+pyfuse3 currently depends on some Linux-only headers [1] and does not
+build on Darwin. Update meta.platforms to reflect this.
 
-diff --git a/pkgs/by-name/s3/s3backer/package.nix b/pkgs/by-name/s3/s3backer/package.nix
-index 1fdae1bdc7f4..f34bcb9c9f43 100644
---- a/pkgs/by-name/s3/s3backer/package.nix
-+++ b/pkgs/by-name/s3/s3backer/package.nix
-@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
-       'AC_CHECK_DECLS(fdatasync)' ""
-   '';
- 
-+  env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DFUSE_DARWIN_ENABLE_EXTENSIONS=0";
-+
-   meta = {
-     homepage = "https://github.com/archiecobbs/s3backer";
-     description = "FUSE-based single file backing store via Amazon S3";
+[1]: https://github.com/libfuse/pyfuse3/issues/121
+---
+ pkgs/development/python-modules/pyfuse3/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
+index c7b2a766feea..96af3308d5b0 100644
+--- a/pkgs/development/python-modules/pyfuse3/default.nix
++++ b/pkgs/development/python-modules/pyfuse3/default.nix
+@@ -62,5 +62,6 @@ buildPythonPackage rec {
+       dotlambda
+     ];
+     changelog = "https://github.com/libfuse/pyfuse3/blob/${src.tag}/Changes.rst";
++    platforms = lib.platforms.linux;
+   };
+ }
