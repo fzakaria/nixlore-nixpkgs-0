@@ -1,27 +1,27 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpi-server: 6.19.1 -> 6.19.2
-Date: Thu, 19 Mar 2026 21:04:08 +0000
-Message-ID: <501104.rc2962696568@nixpkgs.nixlore.dev>
-In-Reply-To: <501104.rc2962347943@nixpkgs.nixlore.dev>
-References: <501104@nixpkgs.nixlore.dev> <501104.rc2962347943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.nix-required-mounts.presets.zluda.enable: init
+Date: Thu, 19 Mar 2026 21:04:57 +0000
+Message-ID: <501095.rc2962700591@nixpkgs.nixlore.dev>
+In-Reply-To: <501095.patch.a8a1365dd293@nixpkgs.nixlore.dev>
+References: <501095@nixpkgs.nixlore.dev> <501095.patch.a8a1365dd293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501104#discussion_r2962696568
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501095#discussion_r2962700591
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-> @@ -120,6 +120,13 @@ buildPythonPackage (finalAttrs: {
+> diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
+> @@ -62,21 +62,46 @@ let
 > [...]
->    ];
->  
-> +  # smoke test
-> +  # e.g. caught missing runtime dependency being in checkInputs
-> +  postCheck = ''
-> +    $out/bin/devpi-server --version
-> +    $out/bin/devpi-init --help &>/dev/null
-> +  '';
+> +      onFeatures = [
+> +        "cuda"
+> +      ];
+> +      paths = [
+> +        "/run/opengl-driver"
+> +        "/dev/dri"
+> +        "/dev/kfd"
+> +        "/sys/dev/char/226:*"
 
-Done in [076e9ba](https://github.com/NixOS/nixpkgs/commit/076e9ba8baad2c9a544d376309e933dbe8152405). @NickCao
+The 226 perhaps could use a comment? Is it specific to your machine?
