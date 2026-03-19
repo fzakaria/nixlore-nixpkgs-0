@@ -1,31 +1,59 @@
 From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixtamal: split into two outputs (bin/lib)
-Date: Thu, 19 Mar 2026 10:21:35 +0000
-Message-ID: <500843.c4089118394@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 10:22:09 +0000
+Message-ID: <500843.c4089120950@nixpkgs.nixlore.dev>
 In-Reply-To: <500843@nixpkgs.nixlore.dev>
 References: <500843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500843#issuecomment-4089118394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500843#issuecomment-4089120950
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ du -sh /nix/store/fr440vraq5v5wjpnb0psbljsp3vpqix7-ocaml5.4.0-nixtamal-1.1.4-bin
-16M     /nix/store/fr440vraq5v5wjpnb0psbljsp3vpqix7-ocaml5.4.0-nixtamal-1.1.4-bin
-$ du -sh /nix/store/hj5ig8ik55hqdbzcqkpps73i5yvrkgsf-ocaml5.4.0-nixtamal-1.1.4-lib
-13M     /nix/store/hj5ig8ik55hqdbzcqkpps73i5yvrkgsf-ocaml5.4.0-nixtamal-1.1.4-lib
+## `nixpkgs-review` result
 
-cd $(mktemp -d)
-$ /nix/store/fr440vraq5v5wjpnb0psbljsp3vpqix7-ocaml5.4.0-nixtamal-1.1.4-bin/bin/nixtamal set-up
-┏┓╻+╻ ╱┏┳┓┏┓┏┳┓┏┓╻
-┃┃┃┃┗━┓╹┃╹┣┫┃┃┃┣┫┃
-╹┗┛╹╱ ╹ ╹ ╹╹╹ ╹╹╹┗┛
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Fetching fresh value for 「nixpkgs」 …
-Prefetching input 「nixpkgs」 … (this may take a while)
-Prefetched 「nixpkgs」.
-Making manifest file @ version:1.0.0
-```
+Command: `nixpkgs-review pr 500843`
+Commit: [`65f28b2cbf2d9ab8130bc4dc8de11a58353f039c`](https://github.com/NixOS/nixpkgs/commit/65f28b2cbf2d9ab8130bc4dc8de11a58353f039c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65f28b2cbf2d9ab8130bc4dc8de11a58353f039c..pull/500843/head))
+Merge: [`b42a2952a82fd52f7df3db9626e6cee9d71193de`](https://github.com/NixOS/nixpkgs/commit/b42a2952a82fd52f7df3db9626e6cee9d71193de)
+
+Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/23289403954
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixtamal
+- nixtamal.bin
+- nixtamal.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixtamal
+- nixtamal.bin
+- nixtamal.lib
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- nixtamal
+- nixtamal.bin
+- nixtamal.lib
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- nixtamal
+- nixtamal.bin
+- nixtamal.lib
