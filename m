@@ -1,29 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add rust-based minecraft proxies
-Date: Thu, 19 Mar 2026 07:35:50 +0000
-Message-ID: <501025.rc2958338998@nixpkgs.nixlore.dev>
-In-Reply-To: <501025.patch.16804ddb58ef@nixpkgs.nixlore.dev>
-References: <501025@nixpkgs.nixlore.dev> <501025.patch.16804ddb58ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-recurrence: init at 1.14
+Date: Thu, 19 Mar 2026 07:37:57 +0000
+Message-ID: <500987.rc2958346244@nixpkgs.nixlore.dev>
+In-Reply-To: <500987.rc2954537262@nixpkgs.nixlore.dev>
+References: <500987@nixpkgs.nixlore.dev> <500987.rc2954537262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501025#discussion_r2958338998
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500987#discussion_r2958346244
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/infrarust/package.nix b/pkgs/by-name/in/infrarust/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/python-modules/django-recurrence/default.nix b/pkgs/development/python-modules/django-recurrence/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "infrarust";
-> +  version = "1.6.3";
+> +    python-dateutil
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Shadowner";
-> +    repo = "Infrarust";
-> +    rev = "v${finalAttrs.version}";
+> +  pythonImportsCheck = [ "recurrence" ];
+> +
+> +  nativeCheckInputs = [
+> +    pytest-django
+> +    pytest-cov
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+`pytest-cov` is needed for testing on upstream
