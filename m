@@ -1,35 +1,45 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wandb: relax protobuf dependency
-Date: Thu, 19 Mar 2026 17:58:28 +0000
-Message-ID: <501376.patch.c92d95758615@nixpkgs.nixlore.dev>
-In-Reply-To: <501376@nixpkgs.nixlore.dev>
-References: <501376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.11.14 -> 0.12.1
+Date: Thu, 19 Mar 2026 18:03:44 +0000
+Message-ID: <501373.r3976972062@nixpkgs.nixlore.dev>
+In-Reply-To: <501373@nixpkgs.nixlore.dev>
+References: <501373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501376/commits/c92d957586154561dd591bcb9fc42160fa099584
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501373#pullrequestreview-3976972062
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supports protobuf 7.
----
- pkgs/development/python-modules/wandb/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index efce4dd939c3..df12a0c3af7f 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -191,6 +191,11 @@ buildPythonPackage (finalAttrs: {
-     hatchling
-   ];
- 
-+  # Protobuf 7 is not compatible with the current version of wandb
-+  pythonRelaxDeps = [
-+    "protobuf"
-+  ];
-+
-   dependencies = [
-     click
-     gitpython
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501373`
+Commit: `4ff1dc8f82e62a21a937cad66c182dc2f883ca0f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
