@@ -1,10 +1,12 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongodb-7_0: 7.0.30 -> 7.0.31
-Date: Thu, 19 Mar 2026 01:12:33 +0000
-Message-ID: <501191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongodb-7_0: 7.0.30 -> 7.0.31
+Date: Thu, 19 Mar 2026 01:12:34 +0000
+Message-ID: <501191.patch.18207653c626@nixpkgs.nixlore.dev>
+In-Reply-To: <501191@nixpkgs.nixlore.dev>
+References: <501191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501191/commits/18207653c6263f9b376ce3a71c3428e558539d95
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +16,22 @@ https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/
 
 Fixes: CVE-2026-4147
 Fixes: CVE-2026-4148
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501191
-base-commit: 527fa56fec4667ab9c254e48c2a9c6b432f9a7bf
+ pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
+index ade835d7c432..169b829cc7b8 100644
+--- a/pkgs/servers/nosql/mongodb/7.0.nix
++++ b/pkgs/servers/nosql/mongodb/7.0.nix
+@@ -21,8 +21,8 @@ let
+ in
+ buildMongoDB {
+   inherit avxSupport;
+-  version = "7.0.30";
+-  hash = "sha256-z0stPphy9EliDkanlDCHJ+ck3p1gUTMQ83uOW7kvlmI=";
++  version = "7.0.31";
++  hash = "sha256-Vk/XsnYut0Hfad/X6LZw6gJX1NHc4/6XT8y1KehpLMk=";
+   patches = [
+     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
+     # NameError: name 'SConsToolingMetrics' is not defined:
