@@ -1,44 +1,47 @@
-From: =?utf-8?q?Nelson_Estev=C3=A3o?= <nelsonmestevao@proton.me>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 4.2.630 -> 4.2.653
-Date: Thu, 19 Mar 2026 12:36:37 +0000
-Message-ID: <501296.patch.387d254f7735@nixpkgs.nixlore.dev>
-In-Reply-To: <501296@nixpkgs.nixlore.dev>
-References: <501296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secretspec: enable optional providers by default
+Date: Thu, 19 Mar 2026 12:41:17 +0000
+Message-ID: <501297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501296/commits/387d254f7735132d942e5b9dc02c105b6525152b
-X-GitHub-Login: nelsonmestevao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501297
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beeper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
+Enabled optional providers for secretspec
 
-diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-index caad08731d46..1fa9d17a8e8b 100644
---- a/pkgs/by-name/be/beeper/package.nix
-+++ b/pkgs/by-name/be/beeper/package.nix
-@@ -9,10 +9,10 @@
- }:
- let
-   pname = "beeper";
--  version = "4.2.630";
-+  version = "4.2.653";
-   src = fetchurl {
-     url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-x86_64.AppImage";
--    hash = "sha256-1oaJoQ9Ws9Bc+CQFojYCJc5ChgkHUVOKtWrT3ehGMNU=";
-+    hash = "sha256-+CNPeLE+FeMVWKbTwU4mrRwwWZhNm5sHsaRBAG1wuEs=";
-   };
-   appimageContents = appimageTools.extract {
-     inherit pname version src;
-@@ -29,7 +29,7 @@ let
-       sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $out/resources/app/build/main/main-entry-*.mjs
- 
-       # hide version status element on about page otherwise a error message is shown
--      sed -i '$ a\.subview-prefs-about > div:nth-child(2) {display: none;}' $out/resources/app/build/renderer/PrefsPanes-*.css
-+      sed -i '$ a\.subview-prefs-about > div:nth-child(2) {display: none;}' $out/resources/app/build/renderer/*.css
-     '';
-   };
- in
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501297
+base-commit: 043ef193d454ace941817e2f0283ad74a0a7fce1
