@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghq: 1.8.1 -> 1.9.4
-Date: Thu, 19 Mar 2026 20:06:54 +0000
-Message-ID: <501059.merged.1773950814@nixpkgs.nixlore.dev>
-In-Reply-To: <501059@nixpkgs.nixlore.dev>
-References: <501059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.54.5 -> 0.54.9
+Date: Thu, 19 Mar 2026 20:08:31 +0000
+Message-ID: <501098.r3977693795@nixpkgs.nixlore.dev>
+In-Reply-To: <501098@nixpkgs.nixlore.dev>
+References: <501098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501059
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501098#pullrequestreview-3977693795
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c59a99a4e56de1fec7e5eaabd18b9e33260b7a2c.
+Approved.
+
+The rapid release of multiple bug fix releases seems to have stopped. All looks well. Runs OK.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
