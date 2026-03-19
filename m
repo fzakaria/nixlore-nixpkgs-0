@@ -1,42 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.fing-agent-api: 1.0.3 -> 1.1.0
-Date: Thu, 19 Mar 2026 19:40:01 +0000
-Message-ID: <501400.patch.911218a83d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] lichess-bot: 2026.3.18.1 -> 2026.3.29.1
+Date: Thu, 19 Mar 2026 19:40:02 +0000
+Message-ID: <501400.patch.c7d7fbb8e99c@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/911218a83d9c0252958ff7aef2ff27656815b974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/c7d7fbb8e99c21492819f1bcd4460a09c80530eb
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fingltd/fing-agent-pyapi/compare/1.0.3...1.1.0
-
-Changelog: https://github.com/fingltd/fing-agent-pyapi/releases/tag/1.1.0
 ---
- pkgs/development/python-modules/fing-agent-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/lichess-bot/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fing-agent-api/default.nix b/pkgs/development/python-modules/fing-agent-api/default.nix
-index 87f76998a570..6d9bb00e5f89 100644
---- a/pkgs/development/python-modules/fing-agent-api/default.nix
-+++ b/pkgs/development/python-modules/fing-agent-api/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/li/lichess-bot/package.nix b/pkgs/by-name/li/lichess-bot/package.nix
+index 493797660769..953c6a2ebd08 100644
+--- a/pkgs/by-name/li/lichess-bot/package.nix
++++ b/pkgs/by-name/li/lichess-bot/package.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "fing-agent-api";
--  version = "1.0.3";
-+  version = "1.1.0";
-   pyproject = true;
+ python3Packages.buildPythonApplication {
+   pname = "lichess-bot";
+-  version = "2026.3.18.1";
++  version = "2026.3.29.1";
+   pyproject = false;
  
    src = fetchFromGitHub {
-     owner = "fingltd";
-     repo = "fing-agent-pyapi";
-     tag = finalAttrs.version;
--    hash = "sha256-tkFTkWYvWw/x2k+jT6lu/Takacm6aDX4hn8thnGZf5g=";
-+    hash = "sha256-RUV6/iSA82/aQoWfsp/3iPnqwJ4xjMbO/NR/ut4qORU=";
+     owner = "lichess-bot-devs";
+     repo = "lichess-bot";
+-    rev = "a36742d99d27a6e942ded48d58716623d3ae71f5";
+-    hash = "sha256-FtmBzfpMOUPioGXe0JqzpJi2/hL/EAI2tNU6X3xGSvk=";
++    rev = "bfd5e5e1005be7c5c4a7c880b6981c7e265fc066";
++    hash = "sha256-ZsrepZLbIJEqbxyads+nFeO+FPFQ7H56wE6eaT79Fys=";
    };
  
-   build-system = [ setuptools ];
+   propagatedBuildInputs = with python3Packages; [
