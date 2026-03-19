@@ -1,47 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] euphonica: 0.99.1-beta -> 0.99.2-beta
-Date: Thu, 19 Mar 2026 19:39:13 +0000
-Message-ID: <501400.patch.93564f18f843@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] luarocks-packages.csv: fix unsupported comment
+Date: Thu, 19 Mar 2026 19:39:14 +0000
+Message-ID: <501400.patch.31cbe253e9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/93564f18f8439a0fa230725863323bb17a6c6214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/31cbe253e9aac37db23808132114b625908b2db0
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+it was confusing the lua updater
 ---
- pkgs/by-name/eu/euphonica/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/scripts/luarocks-packages.csv | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
-index 8a94d84040b9..d784e0bc5c3a 100644
---- a/pkgs/by-name/eu/euphonica/package.nix
-+++ b/pkgs/by-name/eu/euphonica/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "euphonica";
--  version = "0.99.1-beta";
-+  version = "0.99.2-beta";
- 
-   src = fetchFromGitHub {
-     owner = "htkhiem";
-     repo = "euphonica";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7CD7OqQ5/znVSEXVibjoNfi6bTwoUdbsLHlKCAB284Y=";
-+    hash = "sha256-AlS3bxoF64AsYwFkMSFR5/LXjTMXww+DNmx9KXJr3FE=";
-     fetchSubmodules = true;
-   };
- 
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-PaeVFxFzb0qyqMPw2KwhyT2rpJhdotC2ptd5oDNb6xk=";
-+    hash = "sha256-f/9C0RDrRLI0E/1ffajT9YxAyh0ZMCqjWni1cQFNxBc=";
-   };
- 
-   mesonBuildType = "release";
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 7478ab45b9df..76a7469e3ee9 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -65,7 +65,6 @@ lua-resty-jwt,,,,,,
+ lua-resty-openidc,,,,,,
+ lua-resty-openssl,,,,,,
+ lua-resty-session,,,,,,
+-# we have to set url because luarocks.org lua-rtoml is squatted by another package
+ lua-rtoml,https://raw.githubusercontent.com/lblasc/lua-rtoml/eb89439070c72ccf05efb8576abae7643abab354/lua-rtoml-0.3-0.rockspec,,,,,lblasc
+ lua-subprocess,https://raw.githubusercontent.com/0x0ade/lua-subprocess/master/subprocess-scm-1.rockspec,,,,5.1,scoder12
+ lua-term,,,,,,
