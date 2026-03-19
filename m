@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/websurfx: init module
-Date: Wed, 18 Mar 2026 23:50:59 +0000
-Message-ID: <471684.merged.1773877859@nixpkgs.nixlore.dev>
-In-Reply-To: <471684@nixpkgs.nixlore.dev>
-References: <471684@nixpkgs.nixlore.dev>
+Subject: Re: xorg.xorgserver: need to keep 21.1.18 due to upstream regression
+Date: Thu, 19 Mar 2026 05:22:01 +0000
+Message-ID: <471620.closed.1773897721@nixpkgs.nixlore.dev>
+In-Reply-To: <471620@nixpkgs.nixlore.dev>
+References: <471620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471620
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ea892dbfaad67f92e9d9b05c1ee23e992ced0d.
+Closed.
