@@ -1,42 +1,70 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.param: 2.3.1 -> 2.3.2
-Date: Thu, 19 Mar 2026 19:39:28 +0000
-Message-ID: <501400.patch.64d8b3d67ead@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] agent-browser: init at 0.23.3
+Date: Thu, 19 Mar 2026 19:39:29 +0000
+Message-ID: <501400.patch.7e5373f9a7e0@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/64d8b3d67ead1f8fc8a8b35fb99dc486ed30c2ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/7e5373f9a7e0eeefb3586525855bc8b86ad82dcb
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/holoviz/param/compare/v2.3.1...v2.3.2
-
-Changelog: https://github.com/holoviz/param/releases/tag/v2.3.2
 ---
- pkgs/development/python-modules/param/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ag/agent-browser/package.nix | 45 +++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ag/agent-browser/package.nix
 
-diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
-index 7850cc3c04a4..6dc055369465 100644
---- a/pkgs/development/python-modules/param/default.nix
-+++ b/pkgs/development/python-modules/param/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "param";
--  version = "2.3.1";
-+  version = "2.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "holoviz";
-     repo = "param";
-     tag = "v${version}";
--    hash = "sha256-lC3XIaL1WQJoNaiiXeMvZ2JNMgHF+mAwLpnMu0sa9wY=";
-+    hash = "sha256-BqZ4HbYVdmgyOacwzmSia7GinMqz3k6pLyElbST3NTY=";
-   };
- 
-   build-system = [
+diff --git a/pkgs/by-name/ag/agent-browser/package.nix b/pkgs/by-name/ag/agent-browser/package.nix
+new file mode 100644
+index 000000000000..ca85222631a4
+--- /dev/null
++++ b/pkgs/by-name/ag/agent-browser/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
++  writableTmpDirAsHomeHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "agent-browser";
++  version = "0.23.3";
++
++  src = fetchFromGitHub {
++    owner = "vercel-labs";
++    repo = "agent-browser";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Q02sJr14zRrVrRJ0M30AD0EG7DGkYtafCH6/kI15/xk=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/cli";
++
++  cargoHash = "sha256-smJ+ODr88moz+16G9fXSz/NNiGngWeoTuQtBn21qu1s=";
++
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
++  __darwinAllowLocalNetworking = true;
++
++  # skills/ contains SKILL.md for tools like Claude Code
++  postInstall = ''
++    mkdir -p $out/share/agent-browser
++    cp -r ../skills $out/share/agent-browser/
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Headless browser automation CLI for AI agents";
++    homepage = "https://github.com/vercel-labs/agent-browser";
++    license = lib.licenses.asl20;
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = with lib.maintainers; [ codgician ];
++    mainProgram = "agent-browser";
++  };
++})
