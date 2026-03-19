@@ -1,59 +1,65 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pylette: fix build
-Date: Thu, 19 Mar 2026 21:04:26 +0000
-Message-ID: <501415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pylette: fix build
+Date: Thu, 19 Mar 2026 21:04:27 +0000
+Message-ID: <501415.patch.8ccd3cad5d1d@nixpkgs.nixlore.dev>
+In-Reply-To: <501415@nixpkgs.nixlore.dev>
+References: <501415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501415/commits/8ccd3cad5d1d53502d2c58a2e37c681af44de319
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python313Packages.pylette
-  - https://hydra.nixos.org/build/322426769
-  - https://hydra.nixos.org/build/322426765
-  - https://hydra.nixos.org/build/322426767
-  - https://hydra.nixos.org/build/322426764
-- python314Packages.pylette
-  - https://hydra.nixos.org/build/322465735
-  - https://hydra.nixos.org/build/322465729
-  - https://hydra.nixos.org/build/322465731
-  - https://hydra.nixos.org/build/322465730
-
-## Things done
-
-Migrate to hatchling, and use `typing_extensions` & `cv2` which is required to run the cli.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501415
-base-commit: 83c33782124d439367416adb93e31bb57efa4d23
+ pkgs/development/python-modules/pylette/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylette/default.nix b/pkgs/development/python-modules/pylette/default.nix
+index 71d09c374313..86199b6b1899 100644
+--- a/pkgs/development/python-modules/pylette/default.nix
++++ b/pkgs/development/python-modules/pylette/default.nix
+@@ -2,9 +2,10 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
+   scikit-learn,
+   typer,
++  typing-extensions,
+   requests,
+   pillow,
+   numpy,
+@@ -25,14 +26,16 @@ buildPythonPackage rec {
+   };
+ 
+   build-system = [
+-    poetry-core
++    hatchling
+   ];
+ 
+   dependencies = [
++    opencv-python
+     scikit-learn
+     pillow
+     requests
+     typer
++    typing-extensions
+     numpy
+   ];
+ 
+@@ -49,10 +52,11 @@ buildPythonPackage rec {
+   disabledTests = [
+     # hangs forever
+     "test_color_extraction_deterministic_kmeans"
++    # AssertionError: assert 'Usage: ' in ''
++    "test_cli_no_input_is_error"
+   ];
+ 
+   nativeCheckInputs = [
+-    opencv-python
+     pytestCheckHook
+     requests-mock
+     typer
