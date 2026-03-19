@@ -1,29 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-error-report-2: init at 0.4.2
-Date: Thu, 19 Mar 2026 14:33:33 +0000
-Message-ID: <500942.rc2960492104@nixpkgs.nixlore.dev>
-In-Reply-To: <500942.patch.de81f4537e41@nixpkgs.nixlore.dev>
-References: <500942@nixpkgs.nixlore.dev> <500942.patch.de81f4537e41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ppf-datamatrix: init at 0.2
+Date: Thu, 19 Mar 2026 14:35:14 +0000
+Message-ID: <500933.c4090586986@nixpkgs.nixlore.dev>
+In-Reply-To: <500933@nixpkgs.nixlore.dev>
+References: <500933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500942#discussion_r2960492104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500933#issuecomment-4090586986
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-error-report-2/default.nix b/pkgs/development/python-modules/django-error-report-2/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "error_report" ];
-> +
-> +  meta = {
-> +    description = "Log/View Django server errors";
-> +    homepage = "https://github.com/matmair/django-error-report-2";
-> +    changelog = "https://github.com/matmair/django-error-report-2/releases/tag//${finalAttrs.src.tag}";
+## `nixpkgs-review` result
 
-```suggestion
-    changelog = "https://github.com/matmair/django-error-report-2/releases/tag/${finalAttrs.src.tag}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500933`
+Commit: `0178f02b40bed1f902a8f09511392defe77ac601`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.ppf-datamatrix
+- python313Packages.ppf-datamatrix.dist
+- python314Packages.ppf-datamatrix
+- python314Packages.ppf-datamatrix.dist
