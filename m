@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-sdk: 0.3.11 -> 0.3.12
-Date: Thu, 19 Mar 2026 18:27:40 +0000
-Message-ID: <501381.patch.e5c1a88dcac5@nixpkgs.nixlore.dev>
-In-Reply-To: <501381@nixpkgs.nixlore.dev>
-References: <501381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.5.6 -> 2.6.0
+Date: Thu, 19 Mar 2026 18:29:15 +0000
+Message-ID: <501367.c4092384184@nixpkgs.nixlore.dev>
+In-Reply-To: <501367@nixpkgs.nixlore.dev>
+References: <501367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501381/commits/e5c1a88dcac52518648c64eece66ce48f9f913e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501367#issuecomment-4092384184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Titaniumtown wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
-index 670a697a01ae..f762f62a7a7a 100644
---- a/pkgs/development/python-modules/langgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-sdk";
--  version = "0.3.11";
-+  version = "0.3.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "sdk==${finalAttrs.version}";
--    hash = "sha256-GFnOqCa1yr4HEz+C//j91dU66iUyst3FMelEqmw4lwg=";
-+    hash = "sha256-J8QqbzJe5tW11Nuio2uFAJk2EZIL1LNGIbJn7TZvlaA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/sdk-py";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Titaniumtown is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Titaniumtown is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
