@@ -1,73 +1,31 @@
 From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/82] btfs: fix build on Darwin
-Date: Thu, 19 Mar 2026 06:10:46 +0000
-Message-ID: <501226.patch.d9c55812dd8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/82] dislocker: fix build on Darwin
+Date: Thu, 19 Mar 2026 06:10:47 +0000
+Message-ID: <501226.patch.24944d5eded2@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/d9c55812dd8c572b84392bb09a7268173833ed9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/24944d5eded27603d829c9872dafd23927f7663d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bt/btfs/disable-macfuse-extensions.patch  | 31 +++++++++++++++++++
- pkgs/by-name/bt/btfs/package.nix              |  5 +++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch
+ pkgs/by-name/di/dislocker/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch b/pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch
-new file mode 100644
-index 000000000000..624fd3eb9191
---- /dev/null
-+++ b/pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch
-@@ -0,0 +1,31 @@
-+diff --git a/src/btfs.cc b/src/btfs.cc
-+index eaac245..6bae7c0 100644
-+--- a/src/btfs.cc
-++++ b/src/btfs.cc
-+@@ -19,6 +19,10 @@ along with BTFS.  If not, see <http://www.gnu.org/licenses/>.
-+ 
-+ #define FUSE_USE_VERSION 31
-+ 
-++#ifdef __APPLE__
-++#define FUSE_DARWIN_ENABLE_EXTENSIONS 0
-++#endif
-++
-+ #include <cstdlib>
-+ #include <iostream>
-+ #include <fstream>
-+@@ -733,15 +737,9 @@ btfs_listxattr(const char *path, char *data, size_t len) {
-+ 	return xattrslen;
-+ }
-+ 
-+-#ifdef __APPLE__
-+-static int
-+-btfs_getxattr(const char *path, const char *key, char *value, size_t len,
-+-		uint32_t position) {
-+-#else
-+ static int
-+ btfs_getxattr(const char *path, const char *key, char *value, size_t len) {
-+ 	uint32_t position = 0;
-+-#endif
-+ 	char xattr[16];
-+ 	int xattrlen = 0;
-+ 
-diff --git a/pkgs/by-name/bt/btfs/package.nix b/pkgs/by-name/bt/btfs/package.nix
-index 5f8f48d6aa2c..4a3652a7b999 100644
---- a/pkgs/by-name/bt/btfs/package.nix
-+++ b/pkgs/by-name/bt/btfs/package.nix
-@@ -22,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-JuofC4TpbZ56qiUrHeoK607YHVbwqwLGMIdUpsTm9Ic=";
-   };
+diff --git a/pkgs/by-name/di/dislocker/package.nix b/pkgs/by-name/di/dislocker/package.nix
+index 5b69c53d45ae..cb6450ee6a2d 100644
+--- a/pkgs/by-name/di/dislocker/package.nix
++++ b/pkgs/by-name/di/dislocker/package.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mbedtls
+   ];
  
-+  patches = [
-+    # https://github.com/johang/btfs/pull/103
-+    ./disable-macfuse-extensions.patch
-+  ];
++  env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DFUSE_DARWIN_ENABLE_EXTENSIONS=0";
 +
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+   meta = {
+     description = "Read BitLocker encrypted partitions in Linux";
+     homepage = "https://github.com/Aorimn/dislocker";
