@@ -1,70 +1,96 @@
-From: "Vitor Pavan" <vipavani@hotmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_064/100]_libglycin:_2.0.8_=E2=86=92_2.1.1?=
-Date: Thu, 19 Mar 2026 11:26:48 +0000
-Message-ID: <501286.patch.9bbdb1f790b2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_065/100]_libgweather:_4.4.4_=E2=86=92_4.6.0?=
+Date: Thu, 19 Mar 2026 11:26:49 +0000
+Message-ID: <501286.patch.de4e752da162@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/9bbdb1f790b27f20e8967ffdd7b0368b802267da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/de4e752da1628eedfb8e2da92806c4318e9db1d7
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/2.0.8...2.1.1
+https://gitlab.gnome.org/GNOME/libgweather/-/compare/4.4.4...4.6.0
 ---
- pkgs/by-name/li/libglycin-gtk4/package.nix | 2 +-
- pkgs/by-name/li/libglycin/package.nix      | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/libgweather/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/li/libglycin-gtk4/package.nix b/pkgs/by-name/li/libglycin-gtk4/package.nix
-index bc1b85315bd2..a7c2b7901ec1 100644
---- a/pkgs/by-name/li/libglycin-gtk4/package.nix
-+++ b/pkgs/by-name/li/libglycin-gtk4/package.nix
-@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.linux;
-     pkgConfigModules = [
--      "glycin-gtk4-1"
-+      "glycin-gtk4-2"
-     ];
-   };
- })
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index 1e95b6ef3ade..b2eeab914a7f 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -31,7 +31,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libglycin";
--  version = "2.0.8";
-+  version = "2.1.1";
+diff --git a/pkgs/by-name/li/libgweather/package.nix b/pkgs/by-name/li/libgweather/package.nix
+index aba8c805fbe7..09b1c6a92035 100644
+--- a/pkgs/by-name/li/libgweather/package.nix
++++ b/pkgs/by-name/li/libgweather/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPackages,
+   fetchurl,
+-  makeWrapper,
+   meson,
+   ninja,
+   pkg-config,
+@@ -11,10 +10,10 @@
+   json-glib,
+   glib,
+   gettext,
++  gweather-locations,
+   libsoup_3,
+   gi-docgen,
+   gobject-introspection,
+-  python3,
+   tzdata,
+   geocode-glib_2,
+   vala,
+@@ -26,7 +25,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgweather";
+-  version = "4.4.4";
++  version = "4.6.0";
  
    outputs = [
      "out"
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -36,7 +35,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-a5rvT2Jr+Wnf0EtWO4PVIScaMMPW32pqhGP9VUkIkd8=";
-+    hash = "sha256-jo6S4xKxTSxfOgR73FMFrcuZMe8BUM90v1JqN0Hm+zI=";
+     url = "mirror://gnome/sources/libgweather/${lib.versions.majorMinor version}/libgweather-${version}.tar.xz";
+-    hash = "sha256-cBdnd1PN99H9w1Xkv82x66g2l5Oo3yTSQUJ6k5y/QoM=";
++    hash = "sha256-f10OjJaF7y/0bC86V8rkjXvzVAstg5IfiJ7yjmqHZ4g=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-k3eHWdEUPjKuWqNaEAYjAQKvYFgCnZ+5laYujqgGrpQ=";
-+    hash = "sha256-BaIQs2be/W/dQFbO9KthJUWVE2vCT6H594geYJqzIzc=";
-   };
+   patches = [
+@@ -47,7 +46,6 @@ stdenv.mkDerivation rec {
+   ];
  
-   nativeBuildInputs = [
-@@ -163,7 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.linux;
-     pkgConfigModules = [
--      "glycin-1"
-+      "glycin-2"
-     ];
-   };
- })
+   depsBuildBuild = [
+-    makeWrapper
+     pkg-config
+   ];
+ 
+@@ -57,7 +55,6 @@ stdenv.mkDerivation rec {
+     pkg-config
+     gettext
+     glib
+-    (python3.pythonOnBuildForHost.withPackages (ps: [ ps.pygobject3 ]))
+   ]
+   ++ lib.optionals withIntrospection [
+     gi-docgen
+@@ -67,6 +64,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glib
++    gweather-locations
+     libsoup_3
+     libxml2
+     json-glib
+@@ -82,10 +80,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    patchShebangs --build build-aux/meson/gen_locations_variant.py
+-    wrapProgram $PWD/build-aux/meson/gen_locations_variant.py \
+-      --prefix GI_TYPELIB_PATH : ${lib.getLib buildPackages.glib}/lib/girepository-1.0 \
+-
+     # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
+     # it should be a build-time dep for build
+     # TODO: send upstream
