@@ -1,47 +1,63 @@
 From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/82] nixos/test-driver: disable DHCP in nspawn containers
-Date: Thu, 19 Mar 2026 06:10:39 +0000
-Message-ID: <501226.patch.e4df4c2b1dc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/82] nixos/test-driver: exponential backoff and logging for nspawn startup
+Date: Thu, 19 Mar 2026 06:10:40 +0000
+Message-ID: <501226.patch.3dc77ba2b11f@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/e4df4c2b1dc2fcc631247f94b59ae9964fa4b9b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/3dc77ba2b11f30c3d32ced5f7266c08f838b3652
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously, the driver used a constant 50ms sleep while polling the
+nspawn socket. This replaces it with:
+1. An exponential backoff (10ms to 500ms) to reduce CPU churn while
+   remaining responsive.
+2. Periodic logging (every 10s) to provide visibility during slow
+   container startups.
 ---
- nixos/lib/testing/nodes.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ .../src/test_driver/machine/__init__.py          | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index ceec0b8fab7f..d1f61b17394c 100644
---- a/nixos/lib/testing/nodes.nix
-+++ b/nixos/lib/testing/nodes.nix
-@@ -87,6 +87,24 @@ let
-           # https://github.com/NixOS/nix/blob/959c244a1265f4048390f3ad21679219d7b27a99/src/libstore/unix/build/linux-derivation-builder.cc#L63
-           services.openssh.settings.UsePAM = false;
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 09729f58dba1..bd020818c529 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1468,11 +1468,24 @@ class NspawnMachine(BaseMachine):
+         container_pid: int | None = None
+         is_ready = False
  
-+          # Networking for tests is statically configured by default.
-+          # dhcpcd times out after blocking for a long time, which slows down tests.
-+          # See https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2867570799
-+          networking.useDHCP = lib.mkDefault false;
++        start_time = time.monotonic()
++        last_warning = start_time
++        delay = 0.01
++        max_delay = 0.5
 +
-+          # Disable Info manual directory generation to prevent build failures.
-+          #
-+          # Context: 'install-info' (from texinfo) is triggered during system-path
-+          # generation to index manuals, but it requires 'gzip' in the $PATH to
-+          # decompress them.
-+          # When 'networking.useDHCP' is set to false, transitive dependencies
-+          # (like dhcpcd or other network tools) that normally pull 'gzip' into
-+          # the system environment are removed. This leaves 'install-info'
-+          # stranded without 'gzip', causing the 'system-path' derivation to fail.
-+          # Since nspawn containers are typically minimal, disabling 'info'
-+          # is a cleaner fix than explicitly adding 'gzip' to systemPackages.
-+          documentation.info.enable = lib.mkDefault false;
+         while not is_ready or container_pid is None:
+             # Poll the socket until we have the container leader PID
+             if self.process.poll() is not None:
+                 raise MachineError("systemd-nspawn process exited unexpectedly")
+ 
++            # Print periodic warnings every 10s so the user knows we aren't deadlocked
++            now = time.monotonic()
++            if now - last_warning > 10.0:
++                self.log(
++                    f"still waiting for container '{self.name}' to reach ready state..."
++                )
++                last_warning = now
 +
-           # Gross, insecure hack to make login work. See above.
-           security.pam.services.login = {
-             text = ''
+             # Poll and update our local tracking variables
+             ready_now, pid_now = self._poll_socket()
+             if ready_now:
+@@ -1481,7 +1494,8 @@ class NspawnMachine(BaseMachine):
+                 container_pid = pid_now
+ 
+             if not (is_ready and container_pid):
+-                time.sleep(0.05)
++                time.sleep(delay)
++                delay = min(delay * 2, max_delay)
+ 
+         return container_pid
+ 
