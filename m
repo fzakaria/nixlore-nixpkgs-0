@@ -1,33 +1,52 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "7591yj" <7591yj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckdb: 1.4.4 -> 1.5.0
-Date: Thu, 19 Mar 2026 09:11:30 +0000
-Message-ID: <501266.patch.84bc6a948f81@nixpkgs.nixlore.dev>
-In-Reply-To: <501266@nixpkgs.nixlore.dev>
-References: <501266@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nautilus:_49.4_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 09:12:35 +0000
+Message-ID: <501267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501266/commits/84bc6a948f811a38a10f28c29ad6ba12b0f79691
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501267
+X-GitHub-Login: 7591yj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duckdb/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Upstream release: https://gitlab.gnome.org/GNOME/nautilus/-/blob/main/NEWS
 
-diff --git a/pkgs/by-name/du/duckdb/versions.json b/pkgs/by-name/du/duckdb/versions.json
-index c570a27d61ca..7eba751dbcf1 100644
---- a/pkgs/by-name/du/duckdb/versions.json
-+++ b/pkgs/by-name/du/duckdb/versions.json
-@@ -1,6 +1,6 @@
- {
--  "version": "1.4.4",
--  "rev": "6ddac802ffa9bcfbcc3f5f0d71de5dff9b0bc250",
--  "hash": "sha256-h9Mldv29u47DnFOCN28HBHWz8daFGE/Nj1JcnNhhQ5Q=",
--  "python_hash": "sha256-860KbaM7Ojp4Qwm5x5WPQg176XKOYayk8pLVaUAuC4M="
-+  "version": "1.5.0",
-+  "rev": "3a3967aa8190d0a2d1931d4ca4f5d920760030b4",
-+  "hash": "sha256-nTtLs3we5LVV1yBRWqJJDCBVxA+TPKwW+t/5oONUSS4=",
-+  "python_hash": "sha256-zQM5I61GBzEM3Hm0J/ZFxE9jzLq78poTf3kcSS0MaFw="
- }
+Depends on:
+- #501263
+- #496793
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501267
+base-commit: 3355fe4b07b42e3a3bb41832376ab98460d3a4d9
