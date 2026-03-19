@@ -1,47 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nazar Vinnichuk" <nazar@vinnich.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] usql: 0.21.1 -> 0.21.4
-Date: Thu, 19 Mar 2026 19:40:15 +0000
-Message-ID: <501400.patch.f6324438e10c@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.synchronicity: init at 0.11.1
+Date: Thu, 19 Mar 2026 19:40:16 +0000
+Message-ID: <501400.patch.146fb01d7d77@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/f6324438e10c8258d4540e5f910dce38c6ea7940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/146fb01d7d7791f9448f8375f8941da715a1ebd6
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/us/usql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/synchronicity/default.nix  | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/synchronicity/default.nix
 
-diff --git a/pkgs/by-name/us/usql/package.nix b/pkgs/by-name/us/usql/package.nix
-index 1edab1462858..417565ebb3e2 100644
---- a/pkgs/by-name/us/usql/package.nix
-+++ b/pkgs/by-name/us/usql/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/synchronicity/default.nix b/pkgs/development/python-modules/synchronicity/default.nix
+new file mode 100644
+index 000000000000..1509b56d96db
+--- /dev/null
++++ b/pkgs/development/python-modules/synchronicity/default.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  gevent,
++  hatchling,
++  mypy,
++  pytest-asyncio,
++  pytest-markdown-docs,
++  pytestCheckHook,
++  pythonOlder,
++  sigtools,
++  typing-extensions,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "synchronicity";
++  version = "0.11.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "modal-labs";
++    repo = "synchronicity";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Uyn4apHILBwjHoMkr52IkcFlaX7jx3WzuzZfvdxcDFo=";
++  };
++
++  build-system = [ hatchling ];
++  dependencies = [ typing-extensions ];
++  optional-dependencies.compile = [ sigtools ];
++
++  nativeCheckInputs = [
++    mypy
++    pytestCheckHook
++    pytest-asyncio
++    pytest-markdown-docs
++    sigtools
++  ]
++  ++ lib.optionals (pythonOlder "3.13") [
++    gevent
++  ];
++
++  disabledTests = [
++    # Assert execution time, non-deterministic
++    "test_blocking"
++    "test_multithreaded"
++    "test_nowrap"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Assertion error
++    "test_async"
++  ];
++
++  pythonImportsCheck = [ "synchronicity" ];
++
++  meta = {
++    description = "Export blocking and async library versions from a single async implementation";
++    homepage = "https://github.com/modal-labs/synchronicity";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ Kharacternyk ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c100206eae07..ed9eb35aa310 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18825,6 +18825,8 @@ self: super: with self; {
  
- buildGo126Module (finalAttrs: {
-   pname = "usql";
--  version = "0.21.1";
-+  version = "0.21.4";
+   syncer = callPackage ../development/python-modules/syncer { };
  
-   src = fetchFromGitHub {
-     owner = "xo";
-     repo = "usql";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WaIHm7ozH/R8ByWNTtk8tbv5qOxPB4huexew9VRcLEc=";
-+    hash = "sha256-8T3/IuTf7ui/yj9yy/HIOD5/8IQx1Zoodd7nmmGhla8=";
-   };
- 
-   buildInputs = [
-@@ -25,7 +25,7 @@ buildGo126Module (finalAttrs: {
-     icu
-   ];
- 
--  vendorHash = "sha256-JhVqXBC9eRfe5fehw+9zhj93wxCelCTbbsH4/hOPhgw=";
-+  vendorHash = "sha256-GxU3NLLUJgMTrdtnlyDGivKdf8xjRekpz5gHm7CrWqY=";
-   proxyVendor = true;
- 
-   # Exclude drivers from the bad group
++  synchronicity = callPackage ../development/python-modules/synchronicity { };
++
+   syndication-domination = toPythonModule (
+     pkgs.syndication-domination.override {
+       enablePython = true;
