@@ -1,30 +1,27 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] davmail: Add shymega to maintainers
-Date: Thu, 19 Mar 2026 16:14:03 +0000
-Message-ID: <501349.patch.61dd16da9af2@nixpkgs.nixlore.dev>
-In-Reply-To: <501349@nixpkgs.nixlore.dev>
-References: <501349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpich: add dev and bin outputs
+Date: Thu, 19 Mar 2026 16:18:03 +0000
+Message-ID: <501334.rc2961188881@nixpkgs.nixlore.dev>
+In-Reply-To: <501334.patch.fb9c32fb967f@nixpkgs.nixlore.dev>
+References: <501334@nixpkgs.nixlore.dev> <501334.patch.fb9c32fb967f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501349/commits/61dd16da9af2d0ac5700176a712d3682c48d13c7
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#discussion_r2961188881
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/davmail/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+> @@ -84,11 +105,48 @@ stdenv.mkDerivation rec {
+> [...]
+> +      while read -rd "" file; do
+> +        target_lib=$(readlink -f "$out/lib/$file")
+> +        if [[ "$target_lib" == "$out/lib/"* ]]; then
+> +          ln -sf "$out/lib/$(basename "$target_lib")" "$dev/lib/$file"
+> +          unversioned_libs+=("$out/lib/$file")
+> +        fi
+> +      done < <(find "$out"/lib -maxdepth 1 -type l -name '*.so' -printf '%P\0')
+> +      rm "''${unversioned_libs[@]}"
 
-diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
-index 71fe04d38e0f..e80be26e650e 100644
---- a/pkgs/by-name/da/davmail/package.nix
-+++ b/pkgs/by-name/da/davmail/package.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       peterhoeg
-       doronbehar
-+      shymega
-     ];
-     platforms = lib.platforms.all;
-     mainProgram = "davmail";
+`rm "${unversioned_libs[@]}"` will fail when `unversioned_libs` is empty (e.g., on Darwin where the `find ... -name '*.so'` loop finds nothing, or if the package doesn’t produce any unversioned `.so` symlinks). Guard the removal (only run `rm` when the array has entries) and consider matching the platform’s shared-library extension (e.g., `.dylib`) so the loop actually populates on non-Linux platforms.
