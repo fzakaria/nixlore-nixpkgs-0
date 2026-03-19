@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ocamlPackages.landmarks-ppx: unbreak
-Date: Thu, 19 Mar 2026 13:32:01 +0000
-Message-ID: <501305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.landmarks-ppx: unbreak
+Date: Thu, 19 Mar 2026 13:32:02 +0000
+Message-ID: <501305.patch.48e64ce40912@nixpkgs.nixlore.dev>
+In-Reply-To: <501305@nixpkgs.nixlore.dev>
+References: <501305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501305/commits/48e64ce4091241fcebd7cae87abd86256e78060a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #500312.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2991fa182df8cf95f03a7265e6e086aa385152bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501305
-base-commit: cd91f8d09fffcb671e0e33db931b6982893a78a5
+ pkgs/development/ocaml-modules/landmarks-ppx/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
+index 724d8c10c73e..92026164dae8 100644
+--- a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
++++ b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildDunePackage,
++  fetchpatch,
+   ocaml,
+   landmarks,
+   ppxlib,
+@@ -12,6 +13,11 @@ buildDunePackage {
+ 
+   inherit (landmarks) src version;
+ 
++  patches = lib.optional (lib.versionAtLeast ppxlib.version "0.36") (fetchpatch {
++    url = "https://github.com/LexiFi/landmarks/commit/367c229e3275a83f81343ba116374bb68abc9d83.patch";
++    hash = "sha256-Qxue+++sNV6EHJGX1mbIeY2E2D5NuFpmIIBkTyvGvo8=";
++  });
++
+   buildInputs = [ ppxlib ];
+   propagatedBuildInputs = [ landmarks ];
+ 
+@@ -23,6 +29,5 @@ buildDunePackage {
+       Automatically or semi-automatically instrument your code using
+       landmarks library.
+     '';
+-    broken = lib.versionAtLeast ppxlib.version "0.36";
+   };
+ }
