@@ -1,45 +1,24 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zrythm: upgrade to KDE6 Package set, hardcode pname
-Date: Thu, 19 Mar 2026 15:26:39 +0000
-Message-ID: <501333.c4090950123@nixpkgs.nixlore.dev>
-In-Reply-To: <501333@nixpkgs.nixlore.dev>
-References: <501333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.14.0 -> 1.14.1
+Date: Thu, 19 Mar 2026 15:27:22 +0000
+Message-ID: <501335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501333#issuecomment-4090950123
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501335
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #461989.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 501333`
-Commit: [`9884f1e93fffbe583b877522ae4ebc894e217234`](https://github.com/NixOS/nixpkgs/commit/9884f1e93fffbe583b877522ae4ebc894e217234) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9884f1e93fffbe583b877522ae4ebc894e217234..pull/501333/head))
-Merge: [`015c62342b6c9db6b0d74c4b832c8abfd26e33f1`](https://github.com/NixOS/nixpkgs/commit/015c62342b6c9db6b0d74c4b832c8abfd26e33f1)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23302117690
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zrythm
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zrythm
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/501335
+base-commit: 35791f025459aa624b8d1a1eebaba4ee18f330cb
