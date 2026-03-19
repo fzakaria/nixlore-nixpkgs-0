@@ -1,17 +1,31 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages.{sass,browserify}: drop
-Date: Thu, 19 Mar 2026 15:36:42 +0000
-Message-ID: <495571.c4091047834@nixpkgs.nixlore.dev>
-In-Reply-To: <495571@nixpkgs.nixlore.dev>
-References: <495571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix cygwin build
+Date: Thu, 19 Mar 2026 15:43:57 +0000
+Message-ID: <495836.rc2960940042@nixpkgs.nixlore.dev>
+In-Reply-To: <495836.patch.61934ea6abaa@nixpkgs.nixlore.dev>
+References: <495836@nixpkgs.nixlore.dev> <495836.patch.61934ea6abaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495571#issuecomment-4091047834
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495836#discussion_r2960940042
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey I was using that :) - but I agree it probably doesn't really make sense to have it in nixpkgs.
+> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+> @@ -37,15 +42,22 @@ let
+> [...]
+> +      ) deterministic-host-uname
+> +      ++ lib.optional stdenv.hostPlatform.isCygwin autoreconfHook;
+>  
+>      buildInputs = lib.optionals (lib.versionAtLeast version "9.0") [
+>        zlib
+>      ];
+>  
+> +    autoreconfFlags = if stdenv.hostPlatform.isCygwin then "unix" else null;
 
-Does something like https://codeberg.org/raboof/browserify/ make sense or is there a better way?
+Shouldn't this be a list?
+
+```suggestion
+    autoreconfFlags = lib.optional stdenv.hostPlatform.isCygwin "unix";
+```
