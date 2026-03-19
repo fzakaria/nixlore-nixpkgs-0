@@ -1,17 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.yesoreyeram-infinity-datasource: 3.7.3 -> 3.7.4
-Date: Thu, 19 Mar 2026 22:37:49 +0000
-Message-ID: <501420.r3978374760@nixpkgs.nixlore.dev>
-In-Reply-To: <501420@nixpkgs.nixlore.dev>
-References: <501420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/82] staging-nixos -> staging-next
+Date: Thu, 19 Mar 2026 22:38:27 +0000
+Message-ID: <501226.c4093750450@nixpkgs.nixlore.dev>
+In-Reply-To: <501226@nixpkgs.nixlore.dev>
+References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501420#pullrequestreview-3978374760
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226#issuecomment-4093750450
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagisa <nagisa@users.noreply.github.com>
+As this has been merged to staging-next but staging-next hasn't been merged to master yet, where should today's kernel updates go? master or staging-next? https://github.com/NixOS/nixpkgs/pull/501448
