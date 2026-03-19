@@ -1,39 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.eth-utils: 5.3.1 -> 6.0.0
-Date: Thu, 19 Mar 2026 19:39:12 +0000
-Message-ID: <501400.patch.dabae94bd3f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] euphonica: 0.99.1-beta -> 0.99.2-beta
+Date: Thu, 19 Mar 2026 19:39:13 +0000
+Message-ID: <501400.patch.93564f18f843@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/dabae94bd3f900f9e582dd56e631e96dab989280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/93564f18f8439a0fa230725863323bb17a6c6214
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eth-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/eu/euphonica/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
-index 1b3815a5d9f1..de900bd0fe23 100644
---- a/pkgs/development/python-modules/eth-utils/default.nix
-+++ b/pkgs/development/python-modules/eth-utils/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
+index 8a94d84040b9..d784e0bc5c3a 100644
+--- a/pkgs/by-name/eu/euphonica/package.nix
++++ b/pkgs/by-name/eu/euphonica/package.nix
+@@ -27,13 +27,13 @@
  
- buildPythonPackage rec {
-   pname = "eth-utils";
--  version = "5.3.1";
-+  version = "6.0.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "euphonica";
+-  version = "0.99.1-beta";
++  version = "0.99.2-beta";
  
    src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "eth-utils";
-     tag = "v${version}";
--    hash = "sha256-uyUsX9jX2KumrERrIc6nXloH0G+rQeKzFMwex+Mh3eM=";
-+    hash = "sha256-U1RSKaLw/gDg4lMjkTwR/Wfb5wqQctML9CDZBILMBys=";
+     owner = "htkhiem";
+     repo = "euphonica";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7CD7OqQ5/znVSEXVibjoNfi6bTwoUdbsLHlKCAB284Y=";
++    hash = "sha256-AlS3bxoF64AsYwFkMSFR5/LXjTMXww+DNmx9KXJr3FE=";
+     fetchSubmodules = true;
    };
  
-   build-system = [ setuptools ];
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-PaeVFxFzb0qyqMPw2KwhyT2rpJhdotC2ptd5oDNb6xk=";
++    hash = "sha256-f/9C0RDrRLI0E/1ffajT9YxAyh0ZMCqjWni1cQFNxBc=";
+   };
+ 
+   mesonBuildType = "release";
