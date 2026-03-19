@@ -1,27 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvz-portable{,-unwrapped}: init at 0.1.19
-Date: Thu, 19 Mar 2026 00:23:51 +0000
-Message-ID: <491173.rc2957006748@nixpkgs.nixlore.dev>
-In-Reply-To: <491173.rc2956496308@nixpkgs.nixlore.dev>
-References: <491173@nixpkgs.nixlore.dev> <491173.rc2956496308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zcash: migrate to by-name, modernize derivation
+Date: Thu, 19 Mar 2026 02:19:38 +0000
+Message-ID: <491082.merged.1773886778@nixpkgs.nixlore.dev>
+In-Reply-To: <491082@nixpkgs.nixlore.dev>
+References: <491082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491173#discussion_r2957006748
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491082
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    install -Dm644 $src/LICENSE $out/share/licenses/pvz-portable/LICENSE
-> +    install -Dm644 $src/COPYING $out/share/licenses/pvz-portable/COPYING
-> +
-> +    install -Dm664 $src/archlinux/io.github.wszqkzqk.pvz-portable.desktop $out/share/applications/io.github.wszqkzqk.pvz-portable.desktop
-> +    install -Dm644 $src/icon.png $out/share/icons/hicolor/512x512/apps/io.github.wszqkzqk.pvz-portable.png
-> +    for size in 16 32 48 64 128 256; do
-> +      mkdir -p $out/share/icons/hicolor/''${size}x$size/apps
-> +      magick $src/icon.png -resize ''${size}x$size $out/share/icons/hicolor/''${size}x$size/apps/io.github.wszqkzqk.pvz-portable.png
-
-It seems that cmake changes the working directory in the build phase. I think using absolute paths is more resilient in this case.
+Merged into master as 8cddae7d7a887ca61c0d1f8130189af01ec6da1b.
