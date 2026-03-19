@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: re-introduce `nodejs.src`
-Date: Thu, 19 Mar 2026 20:20:03 +0000
-Message-ID: <501357.closed.1773951603@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 20:20:04 +0000
+Message-ID: <501357.reopened.1773951604@nixpkgs.nixlore.dev>
 In-Reply-To: <501357@nixpkgs.nixlore.dev>
 References: <501357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
