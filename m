@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mujoco: add missing libGL to propagatedBuildInputs
-Date: Thu, 19 Mar 2026 17:54:06 +0000
-Message-ID: <500777.r3976915278@nixpkgs.nixlore.dev>
-In-Reply-To: <500777@nixpkgs.nixlore.dev>
-References: <500777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixtamal: split into two outputs (bin/lib)
+Date: Thu, 19 Mar 2026 17:55:53 +0000
+Message-ID: <500843.rc2961749235@nixpkgs.nixlore.dev>
+In-Reply-To: <500843.rc2961565314@nixpkgs.nixlore.dev>
+References: <500843@nixpkgs.nixlore.dev> <500843.rc2961565314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500777#pullrequestreview-3976915278
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500843#discussion_r2961749235
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+> @@ -72,8 +78,20 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+> [...]
+> +    "bin"
+> +    "lib"
+> +    "out"
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    dune install --prefix=$bin --libdir=$lib/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib nixtamal
 
-Thanks a lot!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+It’s a bit safer so that spaces don’t accidentally end up in the path name.
