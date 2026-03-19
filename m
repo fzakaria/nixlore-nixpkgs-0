@@ -1,34 +1,44 @@
-From: "Nathan Gill" <nathan.j.gill@outlook.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] littlegptracker: update source hash
-Date: Thu, 19 Mar 2026 15:57:49 +0000
-Message-ID: <501346.patch.e42c7652a1ab@nixpkgs.nixlore.dev>
-In-Reply-To: <501346@nixpkgs.nixlore.dev>
-References: <501346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.2.1 -> 8.3.0
+Date: Thu, 19 Mar 2026 15:58:32 +0000
+Message-ID: <501332.c4091239643@nixpkgs.nixlore.dev>
+In-Reply-To: <501332@nixpkgs.nixlore.dev>
+References: <501332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501346/commits/e42c7652a1ab86965474300b4784611c24ad794e
-X-GitHub-Login: OldUser101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501332#issuecomment-4091239643
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update source hash for `littlegptracker`, upstream `1.5.0` tag was moved
+## `nixpkgs-review` result
 
-Resolves #497220
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501332`
+Commit: [`d90b7023615262d3f365a3e676af07175cbb1a78`](https://github.com/NixOS/nixpkgs/commit/d90b7023615262d3f365a3e676af07175cbb1a78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d90b7023615262d3f365a3e676af07175cbb1a78..pull/501332/head))
+Merge: [`baee1339ae0645160194f03ffce734634febe1e4`](https://github.com/NixOS/nixpkgs/commit/baee1339ae0645160194f03ffce734634febe1e4)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23301858054
+
 ---
- pkgs/by-name/li/littlegptracker/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/littlegptracker/package.nix b/pkgs/by-name/li/littlegptracker/package.nix
-index 885772e4d402..a021d05fa800 100644
---- a/pkgs/by-name/li/littlegptracker/package.nix
-+++ b/pkgs/by-name/li/littlegptracker/package.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "djdiskmachine";
-     repo = "littlegptracker";
-     tag = finalAttrs.version;
--    hash = "sha256-SidrFsqAn0JQqthEoYA9H0RdF6jeCeP2Pe+UpAbbL48=";
-+    hash = "sha256-j6r2iFJ3YJ3XOHwn/ENQmpZyIdMAdrWXd+EO3EWIBCw=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
