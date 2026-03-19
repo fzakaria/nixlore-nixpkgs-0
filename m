@@ -1,47 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] honeycomb-refinery: 3.1.1 -> 3.1.2
-Date: Thu, 19 Mar 2026 19:39:18 +0000
-Message-ID: <501400.patch.099641782a90@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] chatterino2: 2.5.4 -> 2.5.5
+Date: Thu, 19 Mar 2026 19:39:19 +0000
+Message-ID: <501400.patch.05ecbaa5d0c8@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/099641782a909f6462d842ae0a89b5945d363eee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/05ecbaa5d0c8e34a3b6b5dc94fab951cec7363d8
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/honeycomb-refinery/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ch/chatterino2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ho/honeycomb-refinery/package.nix b/pkgs/by-name/ho/honeycomb-refinery/package.nix
-index d07b359aa467..b64764432353 100644
---- a/pkgs/by-name/ho/honeycomb-refinery/package.nix
-+++ b/pkgs/by-name/ho/honeycomb-refinery/package.nix
+diff --git a/pkgs/by-name/ch/chatterino2/package.nix b/pkgs/by-name/ch/chatterino2/package.nix
+index bd4e9cfc18a1..eba997a88934 100644
+--- a/pkgs/by-name/ch/chatterino2/package.nix
++++ b/pkgs/by-name/ch/chatterino2/package.nix
 @@ -8,13 +8,13 @@
+ (callPackage ./common.nix { }).overrideAttrs (
+   finalAttrs: _: {
+     pname = "chatterino2";
+-    version = "2.5.4";
++    version = "2.5.5";
  
- buildGoModule (finalAttrs: {
-   pname = "honeycomb-refinery";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "honeycombio";
-     repo = "refinery";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xO+8eiIoFw9CMjtjs9jjfQ8ENrhHVlkv3VVd/kXBwFs=";
-+    hash = "sha256-6MrV/MOsMH1PHQkuQg4OgRqhG23xN+If172wUDu1Fek=";
-   };
- 
-   env.NO_REDIS_TEST = true;
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-     "-X main.BuildID=${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-eyq4pDZKE6Wmkuo/2PtiQJoYumbLelvcL4Dyb18OnaY=";
-+  vendorHash = "sha256-oA9upZD0F7J2AYylohsixy9Wdof2ww2RPDoq3f+HTmc=";
- 
-   doCheck = true;
- 
+     src = fetchFromGitHub {
+       owner = "Chatterino";
+       repo = "chatterino2";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-eozT3Lfra4i+q3pCxH0Z1v/3Y/FB5yJc/88tA90hTzI=";
++      hash = "sha256-bTf3UECylAdb0l0+tItbhmiyNDSkxY8hgNPJHuOmwtE=";
+       fetchSubmodules = true;
+       leaveDotGit = true;
+       postFetch = ''
