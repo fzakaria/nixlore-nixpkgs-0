@@ -1,37 +1,67 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] immich: 2.5.6 -> 2.6.0
-Date: Thu, 19 Mar 2026 19:25:36 +0000
-Message-ID: <501388.r3977463233@nixpkgs.nixlore.dev>
-In-Reply-To: <501388@nixpkgs.nixlore.dev>
-References: <501388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.23 -> 0.0.24
+Date: Thu, 19 Mar 2026 19:25:52 +0000
+Message-ID: <501372.c4092753719@nixpkgs.nixlore.dev>
+In-Reply-To: <501372@nixpkgs.nixlore.dev>
+References: <501372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501388#pullrequestreview-3977463233
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501372#issuecomment-4092753719
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 501388 --additional-package immich.tests`
-Commit: `08a40b6db72fea1abcaf357980ff32f40cbb0cec`
+Command: `nixpkgs-review pr 501372`
+Commit: [`a6cb56f0cd643f6558f0a6b0fd394241d040381d`](https://github.com/NixOS/nixpkgs/commit/a6cb56f0cd643f6558f0a6b0fd394241d040381d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6cb56f0cd643f6558f0a6b0fd394241d040381d..pull/501372/head))
+Merge: [`3d51259d9d02dc0c2382138c4c248a22e80d236c`](https://github.com/NixOS/nixpkgs/commit/3d51259d9d02dc0c2382138c4c248a22e80d236c)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23311019032
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 5 packages built:
 
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- immich.tests.immich
-- immich.tests.immich-vectorchord-migration
-- immich.tests.immich-vectorchord-reindex
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- ty
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- ty
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- ty
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- ty
