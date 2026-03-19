@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] love: fix on darwin
-Date: Thu, 19 Mar 2026 09:15:48 +0000
-Message-ID: <501223.merged.1773911748@nixpkgs.nixlore.dev>
-In-Reply-To: <501223@nixpkgs.nixlore.dev>
-References: <501223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: 3.21.1 -> 3.22.1
+Date: Thu, 19 Mar 2026 09:16:28 +0000
+Message-ID: <501225.c4088792370@nixpkgs.nixlore.dev>
+In-Reply-To: <501225@nixpkgs.nixlore.dev>
+References: <501225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501223
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501225#issuecomment-4088792370
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc5c0d2fd75212693c73c5e2d2463e9ddc4a60d0.
+Related: https://github.com/ocaml/ocaml-lsp/pull/1594
