@@ -1,27 +1,29 @@
-From: "axunes" <axunes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quake-shareware: init at 1.06
-Date: Thu, 19 Mar 2026 12:40:50 +0000
-Message-ID: <501176.rc2959783382@nixpkgs.nixlore.dev>
-In-Reply-To: <501176.rc2959289153@nixpkgs.nixlore.dev>
-References: <501176@nixpkgs.nixlore.dev> <501176.rc2959289153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 8.5.1 -> 8.5.2
+Date: Thu, 19 Mar 2026 12:58:34 +0000
+Message-ID: <501066.c4089954634@nixpkgs.nixlore.dev>
+In-Reply-To: <501066@nixpkgs.nixlore.dev>
+References: <501066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501176#discussion_r2959783382
-X-GitHub-Login: axunes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501066#issuecomment-4089954634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quake-shareware/package.nix b/pkgs/by-name/qu/quake-shareware/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +        free = false;
-> +        redistributable = true;
-> +      };
-> +    };
-> +
-> +    nativeBuildInputs = [ libarchive ];
-> +
-> +    outputHash = "sha256-NanFXl5aKEoVmtKmLg6N7yPYKVYf4vVOtALbwKmpRq8=";
+@hesiod wants to merge this PR.
 
-the rationale is that it's a file that hasn't changed in 30 years so it should never need to be rebuilt, and so if somehow the output were to change, we would know
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: hesiod is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hesiod is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
