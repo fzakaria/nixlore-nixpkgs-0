@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.google-cloud-texttospeech: 2.34.0 -> 2.35.0
-Date: Thu, 19 Mar 2026 19:39:59 +0000
-Message-ID: <501400.patch.be5d62b45781@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.aiontfy: 0.8.3 -> 0.8.4
+Date: Thu, 19 Mar 2026 19:40:00 +0000
+Message-ID: <501400.patch.988dc3e32423@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/be5d62b45781858769037ac4647ac17ce3214d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/988dc3e32423222c7327c81b32a02ed55f99038b
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/tr4nt0r/aiontfy/compare/v0.8.3...v0.8.4
+
+Changelog: https://github.com/tr4nt0r/aiontfy/releases/tag/v0.8.4
 ---
- .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
+ pkgs/development/python-modules/aiontfy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-index bc3c93f61df6..af0a3d19880f 100644
---- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/aiontfy/default.nix b/pkgs/development/python-modules/aiontfy/default.nix
+index 2cf64b7a64a6..1de685beed70 100644
+--- a/pkgs/development/python-modules/aiontfy/default.nix
++++ b/pkgs/development/python-modules/aiontfy/default.nix
+@@ -14,14 +14,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-texttospeech";
--  version = "2.34.0";
-+  version = "2.35.0";
+ buildPythonPackage rec {
+   pname = "aiontfy";
+-  version = "0.8.3";
++  version = "0.8.4";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "google_cloud_texttospeech";
-     inherit (finalAttrs) version;
--    hash = "sha256-ZYN8O8co83KQAJ2++JLfh+rkWtgJBVWQltEQeCIHT2I=";
-+    hash = "sha256-tipe7KQQvKqwNlMorvuLoSBuQnYK5AjAQgobfa7ttbo=";
+   src = fetchFromGitHub {
+     owner = "tr4nt0r";
+     repo = "aiontfy";
+     tag = "v${version}";
+-    hash = "sha256-whofQUPT4UcOOBxvdMz3mMzMR/svVaLQrC6c7EfzwZY=";
++    hash = "sha256-mj2wYsmA+CI0y4WykP7CLPUFfSCISCdinajkIHDdAZs=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
