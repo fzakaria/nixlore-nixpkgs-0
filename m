@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/facter: better defaults for Intel graphics
-Date: Thu, 19 Mar 2026 11:01:29 +0000
-Message-ID: <498208.rc2959286213@nixpkgs.nixlore.dev>
-In-Reply-To: <498208.patch.3fa3df38d353@nixpkgs.nixlore.dev>
-References: <498208@nixpkgs.nixlore.dev> <498208.patch.3fa3df38d353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole: 6.1.4 -> 6.4
+Date: Thu, 19 Mar 2026 12:15:44 +0000
+Message-ID: <498231.rc2959656295@nixpkgs.nixlore.dev>
+In-Reply-To: <498231.patch.76a8a4c9e3d7@nixpkgs.nixlore.dev>
+References: <498231@nixpkgs.nixlore.dev> <498231.patch.76a8a4c9e3d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498208#discussion_r2959286213
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498231#discussion_r2959656295
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/graphics/intel.nix b/nixos/modules/hardware/facter/graphics/intel.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/by-name/pi/pihole/0001-Remove-sudo.patch b/pkgs/by-name/pi/pihole/0001-Remove-sudo.patch
+> @@ -1,32 +1,20 @@
 > [...]
-> +      with pkgs;
-> +      if isBroadwellOrNewer then
-> +        [ intel-media-driver ]
-> +        ++ lib.optionals isXeGraphics [
-> +          # QSV/VPL runtime for Tiger Lake+
-> +          vpl-gpu-rt
-> +          # OpenCL (NEO) for Xe GPUs
-> +          intel-compute-runtime
+> -Date: Sat, 6 Sep 2025 17:51:48 +0100
+> -Subject: [PATCH 1/2] Remove sudo
+> -
+> -Rely on polkit and sensible permissions
+> ----
+> - pihole | 8 --------
+> - 1 file changed, 8 deletions(-)
+> -
 
-the xe condition for intel-compute-runtime is wrong. It works for all and dependent on the gen we need this or the legacy package https://github.com/NixOS/nixpkgs/blob/a2eb67c49b531523f5a32f922f8f943e2df950ea/nixos/doc/manual/configuration/gpu-accel.chapter.md#intel-sec-gpu-accel-opencl-intel
+Usually we would preserve this kind of attribution. You can apply the patch to the pi-hole tree and then use `git format-patch` to export it again as a patch with full commit info.
