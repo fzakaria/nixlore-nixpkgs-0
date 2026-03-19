@@ -1,51 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [Backport release-25.11] jackett: 0.22.2390 -> 0.24.1066
-Date: Thu, 19 Mar 2026 08:13:23 +0000
-Message-ID: <478956.c4088504044@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 16:04:24 +0000
+Message-ID: <478956.c4091285612@nixpkgs.nixlore.dev>
 In-Reply-To: <478956@nixpkgs.nixlore.dev>
 References: <478956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478956#issuecomment-4088504044
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478956#issuecomment-4091285612
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @sarahec Do you think it is OK to backport this ?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+1. It's not a critical security fix
+2. It's a major version change
+3. It's unknowable whether this causes backwards-incompatible changes due to its continuous release strategy.
+4. The blast radius is fairly large as you'll need to backport the updated .net as well.
 
-Command: `nixpkgs-review pr 478956`
-Commit: [`16c85311cc6c1474e99bce70a40e5372a26e6a44`](https://github.com/NixOS/nixpkgs/commit/16c85311cc6c1474e99bce70a40e5372a26e6a44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16c85311cc6c1474e99bce70a40e5372a26e6a44..pull/478956/head))
-Merge: [`389820805b11227e8b31bf07b9a02810c7a19d24`](https://github.com/NixOS/nixpkgs/commit/389820805b11227e8b31bf07b9a02810c7a19d24)
+It's a small change that could cause a large number of packages to break (potentially) and/or rebuild. 
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23285434716
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jackett
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jackett
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jackett
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jackett
+People who use -stable do so because they need their system to remain consistent and/or need to vet the software before it's put in use. Anybody using this likely lives on -unstable.
