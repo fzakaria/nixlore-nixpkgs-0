@@ -1,55 +1,48 @@
-From: "crertel" <chris@kedagital.com>
+From: "Benzenec6h6" <Benzenec6h6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.4.6.1 -> 0.4.7.4
-Date: Thu, 19 Mar 2026 01:33:14 +0000
-Message-ID: <501195.patch.f7193d738d58@nixpkgs.nixlore.dev>
-In-Reply-To: <501195@nixpkgs.nixlore.dev>
-References: <501195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Benzene to maintainer list
+Date: Thu, 19 Mar 2026 01:40:59 +0000
+Message-ID: <501196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501195/commits/f7193d738d585d9c9e0877f2709a98769ca8251b
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501196
+X-GitHub-Login: Benzenec6h6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 12 ++++++------
- pkgs/by-name/lm/lmstudio/update.sh   |  2 +-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Add myself as a maintainer in preparation for submitting the moomoo desktop package.  
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index f60b84bb508d..af12ffd6a653 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,12 +7,12 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-linux = "0.4.5-2";
--  hash_aarch64-linux = "sha256-BeF9FNMde9RW2icdq07zkWQafge7ViWKvR+xupRIdjE=";
--  version_aarch64-darwin = "0.4.6-1";
--  hash_aarch64-darwin = "sha256-CpeBUXpBAOJPEZAb3neY5pWRSGNcy4Usgsm6qyI5PVA=";
--  version_x86_64-linux = "0.4.6-1";
--  hash_x86_64-linux = "sha256-FHZ64zmnqHrQyX4ift/lVUzW+HiCVkXpWVa4hkssX/k=";
-+  version_aarch64-linux = "0.4.7-4";
-+  hash_aarch64-linux = "sha256-4gGg8CULPhAw1ZytaHmJNBqNyVVNO2LV+tm3AUi2sJo=";
-+  version_aarch64-darwin = "0.4.7-4";
-+  hash_aarch64-darwin = "sha256-V0m5oK+HCBaZPr6tAJVa98jb3IEPWs6ccAa/1GXsgy8=";
-+  version_x86_64-linux = "0.4.7-4";
-+  hash_x86_64-linux = "sha256-2dSgBr2B+PIUi/YCBmXDWXQWEEId6Qymh1JQuAPG/xU=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
-diff --git a/pkgs/by-name/lm/lmstudio/update.sh b/pkgs/by-name/lm/lmstudio/update.sh
-index c884550ecae0..6f49146c4acf 100755
---- a/pkgs/by-name/lm/lmstudio/update.sh
-+++ b/pkgs/by-name/lm/lmstudio/update.sh
-@@ -3,7 +3,7 @@
- 
- set -euo pipefail
- 
--for system in "aarch64-darwin darwin/arm64" "x86_64-linux linux/x64"; do
-+for system in "aarch64-darwin darwin/arm64" "x86_64-linux linux/x64" "aarch64-linux linux/arm64"; do
-   # shellcheck disable=SC2086
-   set -- ${system} # split string into variables $1 and $2
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501196
+base-commit: 79240a28a89217aa52b0baa6fe605b88d72cdde1
