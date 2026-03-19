@@ -1,55 +1,43 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dask-gateway: fix build
-Date: Thu, 19 Mar 2026 21:35:42 +0000
-Message-ID: <501429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dask-gateway: fix build
+Date: Thu, 19 Mar 2026 21:35:43 +0000
+Message-ID: <501429.patch.9e8d8485af99@nixpkgs.nixlore.dev>
+In-Reply-To: <501429@nixpkgs.nixlore.dev>
+References: <501429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501429/commits/9e8d8485af99545530a47a9204f1f008b9c41472
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python313Packages.dask-gateway
-  - https://hydra.nixos.org/build/322407981
-  - https://hydra.nixos.org/build/322407985
-  - https://hydra.nixos.org/build/322407977
-- python314Packages.dask-gateway
-  - https://hydra.nixos.org/build/322447607
-  - https://hydra.nixos.org/build/322447606
-  - https://hydra.nixos.org/build/322447610
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501429
-base-commit: 609808cb49c288b0006dbefa69f788f09284799b
+ pkgs/development/python-modules/dask-gateway/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask-gateway/default.nix b/pkgs/development/python-modules/dask-gateway/default.nix
+index 58b6125df811..10f31affc2c4 100644
+--- a/pkgs/development/python-modules/dask-gateway/default.nix
++++ b/pkgs/development/python-modules/dask-gateway/default.nix
+@@ -5,7 +5,7 @@
+   aiohttp,
+   dask,
+   distributed,
+-  setuptools,
++  hatchling,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,9 +23,9 @@ buildPythonPackage rec {
+ 
+   sourceRoot = "${src.name}/dask-gateway";
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     dask
+     distributed
