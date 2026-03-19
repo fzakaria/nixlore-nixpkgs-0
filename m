@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.42.1 -> 1.42.2
-Date: Thu, 19 Mar 2026 20:46:40 +0000
-Message-ID: <501398.merged.1773953200@nixpkgs.nixlore.dev>
-In-Reply-To: <501398@nixpkgs.nixlore.dev>
-References: <501398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.23 -> 0.0.24
+Date: Thu, 19 Mar 2026 20:46:59 +0000
+Message-ID: <501372.r3977888035@nixpkgs.nixlore.dev>
+In-Reply-To: <501372@nixpkgs.nixlore.dev>
+References: <501372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501398
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501372#pullrequestreview-3977888035
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 195fb9709ef1ca93755b51753062078e20903290.
+Approved.
+
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
