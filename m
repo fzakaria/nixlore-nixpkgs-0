@@ -1,15 +1,19 @@
-From: "insipx" <insipx@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] napi-rs-cli_3: init at 3.7.4
-Date: Tue, 17 Mar 2026 18:30:41 +0000
-Message-ID: <484061.c4077115878@nixpkgs.nixlore.dev>
-In-Reply-To: <484061@nixpkgs.nixlore.dev>
-References: <484061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prefetch-npm-deps: support file: scheme for dependencies
+Date: Thu, 19 Mar 2026 14:08:02 +0000
+Message-ID: <484423.r3975416961@nixpkgs.nixlore.dev>
+In-Reply-To: <484423@nixpkgs.nixlore.dev>
+References: <484423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484061#issuecomment-4077115878
-X-GitHub-Login: insipx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484423#pullrequestreview-3975416961
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any chance we can get this merged soon/what's holding it up?
+Approved.
+
+Awesome, thank you!
+
+Reviewed-by: charludo <charludo@users.noreply.github.com>
