@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.1.78 -> 2.1.79
-Date: Thu, 19 Mar 2026 06:50:41 +0000
-Message-ID: <501170.closed.1773903041@nixpkgs.nixlore.dev>
-In-Reply-To: <501170@nixpkgs.nixlore.dev>
-References: <501170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.CertiRocq: init at 0.9.1
+Date: Thu, 19 Mar 2026 06:59:34 +0000
+Message-ID: <501154.c4088218947@nixpkgs.nixlore.dev>
+In-Reply-To: <501154@nixpkgs.nixlore.dev>
+References: <501154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501170
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501154#issuecomment-4088218947
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/442
