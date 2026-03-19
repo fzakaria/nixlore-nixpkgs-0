@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] terraform-providers.f5networks_bigip: 1.25.1 -> 1.26.0
-Date: Thu, 19 Mar 2026 19:40:07 +0000
-Message-ID: <501400.patch.23fcdca31f03@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.mitogen: 0.3.44 -> 0.3.45
+Date: Thu, 19 Mar 2026 19:40:08 +0000
+Message-ID: <501400.patch.a00ea92e340b@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/23fcdca31f03a2527a0bb40e84f7109c2f4e41fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/a00ea92e340bf07d12b7771b51e65dea2e0d415a
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/mitogen-hq/mitogen/compare/v0.3.44...v0.3.45
+
+Changelog: https://github.com/mitogen-hq/mitogen/blob/v0.3.45/docs/changelog.rst
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ pkgs/development/python-modules/mitogen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 44916dd4f2fe..564111f1a847 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -391,11 +391,11 @@
-     "vendorHash": null
-   },
-   "f5networks_bigip": {
--    "hash": "sha256-L/qV8Ff5UhRs6r+jadBUkofLcxggBq96gCpkk0Tv3k8=",
-+    "hash": "sha256-+/YCeCJKeETCewktWc749/GILooNsxyGz3bXOeIDga8=",
-     "homepage": "https://registry.terraform.io/providers/F5Networks/bigip",
-     "owner": "F5Networks",
-     "repo": "terraform-provider-bigip",
--    "rev": "v1.25.1",
-+    "rev": "v1.26.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
+index 72fd40098dac..f4cbda227303 100644
+--- a/pkgs/development/python-modules/mitogen/default.nix
++++ b/pkgs/development/python-modules/mitogen/default.nix
+@@ -7,14 +7,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mitogen";
+-  version = "0.3.44";
++  version = "0.3.45";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mitogen-hq";
+     repo = "mitogen";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tOyOKBRnYgl2CIND7Mp6QNu+RkUIK84FJu9a/plUgOk=";
++    hash = "sha256-PwvtniLqy8gSHqN0NxMQqh9Jf8zj7PaVTFot61w4LPM=";
+   };
+ 
+   build-system = [ setuptools ];
