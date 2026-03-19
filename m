@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mvnd: 1.0.3 -> 1.0.5
-Date: Thu, 19 Mar 2026 10:44:04 +0000
-Message-ID: <501282.patch.a83055e3442e@nixpkgs.nixlore.dev>
-In-Reply-To: <501282@nixpkgs.nixlore.dev>
-References: <501282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytsub: init at 0.9.0
+Date: Thu, 19 Mar 2026 10:55:49 +0000
+Message-ID: <501188.rc2959254508@nixpkgs.nixlore.dev>
+In-Reply-To: <501188.patch.6c3a60c1da57@nixpkgs.nixlore.dev>
+References: <501188@nixpkgs.nixlore.dev> <501188.patch.6c3a60c1da57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501282/commits/a83055e3442e925f6f71f0455fb14ff563496a64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501188#discussion_r2959254508
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mv/mvnd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/yt/ytsub/package.nix b/pkgs/by-name/yt/ytsub/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-IIp3r5WUTf6neQYoFZFiMo/b5Z8gNg3DeR5uGEo/3mc=";
+> +
+> +  buildInputs = [ sqlite ];
+> +
+> +  meta = {
+> +    description = "A subscriptions only TUI Youtube client";
 
-diff --git a/pkgs/by-name/mv/mvnd/package.nix b/pkgs/by-name/mv/mvnd/package.nix
-index b95960a857f5..1a2e901ea6e2 100644
---- a/pkgs/by-name/mv/mvnd/package.nix
-+++ b/pkgs/by-name/mv/mvnd/package.nix
-@@ -24,17 +24,17 @@ in
- 
- maven.buildMavenPackage rec {
-   pname = "mvnd";
--  version = "1.0.3";
-+  version = "1.0.5";
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "maven-mvnd";
-     rev = version;
--    sha256 = "sha256-vlJG2uDY93iri1X7SYPRufAIN4fhAjCd8gCeCdz/QDE=";
-+    sha256 = "sha256-/ODRS6xaxkn7okUh8phN1GUNG7tDAKjmAIQn8NrC+ag=";
-   };
- 
-   # need graalvm at build-time for the `native-image` tool
-   mvnJdk = graalvmPackages.graalvm-ce;
--  mvnHash = "sha256-n6ZKEXDzyzMfUZt3WHkwCDB68gm30UGrFecffFy7ytA=";
-+  mvnHash = "sha256-flA72bE6on3KolJ/tQT1ad92GQnybyykPbWG4Yn88rU=";
- 
-   nativeBuildInputs = [
-     graalvmPackages.graalvm-ce
+```suggestion
+    description = "Subscriptions only TUI Youtube client";
+```
