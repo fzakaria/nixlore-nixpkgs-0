@@ -1,15 +1,21 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 146.0.7680.80 -> 146.0.7680.153
-Date: Thu, 19 Mar 2026 14:46:48 +0000
-Message-ID: <501174.merged.1773931608@nixpkgs.nixlore.dev>
-In-Reply-To: <501174@nixpkgs.nixlore.dev>
-References: <501174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quake-shareware: init at 1.06
+Date: Thu, 19 Mar 2026 15:11:33 +0000
+Message-ID: <501176.c4090830133@nixpkgs.nixlore.dev>
+In-Reply-To: <501176@nixpkgs.nixlore.dev>
+References: <501176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501174
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501176#issuecomment-4090830133
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 70b7a186a8dcc0e7f0364db48a7389e742017aca.
+Welcome to nixpkgs. Thanks for the contribution!
+
+> I was under the impression that quake106.zip would be cached by Hydra but now I'm not so sure.
+
+Hydra won't cache any package with the 'unfree' license. [Wiki entry](https://wiki.nixos.org/wiki/Unfree_software)
+
+The code looks good to me, but I haven't tested yet with the various source ports in nixpkgs. Do you plan on introducing this as an input in `ironwail`, `quakespasm`, etc.? Glancing at the code it shouldn't be too cumbersome to include. Maybe with a `withShareware ? true` boolean.
