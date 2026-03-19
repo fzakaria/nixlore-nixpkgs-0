@@ -1,15 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: fix linux-sandbox
-Date: Tue, 17 Mar 2026 20:29:31 +0000
-Message-ID: <461754.merged.1773779371@nixpkgs.nixlore.dev>
-In-Reply-To: <461754@nixpkgs.nixlore.dev>
-References: <461754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hath-rust: 1.14.0 -> 1.14.1
+Date: Thu, 19 Mar 2026 15:27:24 +0000
+Message-ID: <461989.c4090957291@nixpkgs.nixlore.dev>
+In-Reply-To: <461989@nixpkgs.nixlore.dev>
+References: <461989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461989#issuecomment-4090957291
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f91cc57a09558e80d5774d1a9e9700193dfc96.
+Successfully created backport PR for `release-25.11`:
+- #501335
