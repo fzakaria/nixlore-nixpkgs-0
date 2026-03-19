@@ -1,46 +1,84 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "Justin Bassett" <jbassett@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/82] ruff: 0.15.5 -> 0.15.6
-Date: Thu, 19 Mar 2026 06:10:50 +0000
-Message-ID: <501226.patch.a2f32ae25cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/82] nixos-rebuild-ng: fix list-generations -p <profile>
+Date: Thu, 19 Mar 2026 06:10:51 +0000
+Message-ID: <501226.patch.367f906eefda@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/a2f32ae25cee6d62bbd794c4cb44db3067605339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/367f906eefda7f236180f7c6455a4493551be559
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.6
-Diff: https://github.com/astral-sh/ruff/compare/0.15.5...0.15.6
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+"system" is only correct for the system profile.
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 0ff8cbb186a7..72235a369e99 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,18 +16,18 @@
+`glob` doesn't have an injection risk, so we can include the profile
+name directly.
+
+Fixes #499476
+---
+ .../nixos-rebuild-ng/src/nixos_rebuild/nix.py |  5 +++-
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 25 +++++++++++++++++++
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index aa97b952519a..946a965c01c8 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -437,7 +437,10 @@ def get_generations(profile: Profile) -> list[Generation]:
+         )
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.15.5";
-+  version = "0.15.6";
+     return sorted(
+-        [parse_path(p, profile) for p in profile.path.parent.glob("system-*-link")],
++        [
++            parse_path(p, profile)
++            for p in profile.path.parent.glob(f"{profile.name}-*-link")
++        ],
+         key=lambda d: d.id,
+     )
  
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-bemgVXV/Bkp0aXmWX+R6Aas2/naOx0XEGp0ofh+vyyM=";
-+    hash = "sha256-a8A9FdfrGCyg6TdunsZcXqAzeXb9pCWO/02f9Nl5juU=";
-   };
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 4978be181ee0..2aa7e4f0651b 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -458,6 +458,10 @@ def test_get_generations(tmp_path: Path) -> None:
+     (tmp_path / "system-3-link").symlink_to(nixos_path)
+     (tmp_path / "system-2-link").symlink_to(nixos_path)
  
-   cargoBuildFlags = [ "--package=ruff" ];
++    # An alternate profile; this shouldn't appear.
++    (tmp_path / "custom").symlink_to(tmp_path / "custom-1-link")
++    (tmp_path / "custom-1-link").symlink_to(nixos_path)
++
+     assert n.get_generations(m.Profile("system", tmp_path / "system")) == [
+         m.Generation(id=1, current=False, timestamp=ANY),
+         m.Generation(id=2, current=True, timestamp=ANY),
+@@ -465,6 +469,27 @@ def test_get_generations(tmp_path: Path) -> None:
+     ]
  
--  cargoHash = "sha256-NaWWX6EAVkEg/KQ+Up0t2fh/24fnTo6i5dDZoOWErjg=";
-+  cargoHash = "sha256-TD5FLdi4YJwDzJpCctNKYxUNj/VgMnB/OBp3exk3cZw=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
++def test_get_generations_with_profile(tmp_path: Path) -> None:
++    nixos_path = tmp_path / "nixos-system"
++    nixos_path.mkdir()
++
++    (tmp_path / "custom").symlink_to(tmp_path / "custom-2-link")
++    # In the "wrong" order on purpose to make sure we are sorting the results
++    (tmp_path / "custom-1-link").symlink_to(nixos_path)
++    (tmp_path / "custom-3-link").symlink_to(nixos_path)
++    (tmp_path / "custom-2-link").symlink_to(nixos_path)
++
++    # An alternate profile; none of these should appear.
++    (tmp_path / "system").symlink_to(tmp_path / "system-1-link")
++    (tmp_path / "system-1-link").symlink_to(nixos_path)
++
++    assert n.get_generations(m.Profile("custom", tmp_path / "custom")) == [
++        m.Generation(id=1, current=False, timestamp=ANY),
++        m.Generation(id=2, current=True, timestamp=ANY),
++        m.Generation(id=3, current=False, timestamp=ANY),
++    ]
++
++
+ def test_get_generations_from_nix_env(tmp_path: Path) -> None:
+     path = tmp_path / "test"
+     path.touch()
