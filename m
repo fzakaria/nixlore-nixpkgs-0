@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] capnproto: 1.2.0 -> 1.4.0
-Date: Tue, 17 Mar 2026 04:06:25 +0000
-Message-ID: <485054.c4072194791@nixpkgs.nixlore.dev>
-In-Reply-To: <485054@nixpkgs.nixlore.dev>
-References: <485054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_gimp:_3.0.6_=E2=86=92_3.0.8?=
+Date: Thu, 19 Mar 2026 21:13:46 +0000
+Message-ID: <484971.merged.1773954826@nixpkgs.nixlore.dev>
+In-Reply-To: <484971@nixpkgs.nixlore.dev>
+References: <484971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485054#issuecomment-4072194791
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484971
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thats totally fine! Thanks for your time.
+Merged into master as 3a813e37cc79a85eace0be43a9928b88b40b3383.
