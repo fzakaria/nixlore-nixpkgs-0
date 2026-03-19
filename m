@@ -1,27 +1,17 @@
-From: "kjubybot" <kjubybot@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole: 6.1.4 -> 6.4
-Date: Thu, 19 Mar 2026 22:25:20 +0000
-Message-ID: <498231.rc2963027788@nixpkgs.nixlore.dev>
-In-Reply-To: <498231.rc2959656295@nixpkgs.nixlore.dev>
-References: <498231@nixpkgs.nixlore.dev> <498231.rc2959656295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.20.2-Beta -> 0.20.3-Beta
+Date: Thu, 19 Mar 2026 22:51:41 +0000
+Message-ID: <498161.r3978435060@nixpkgs.nixlore.dev>
+In-Reply-To: <498161@nixpkgs.nixlore.dev>
+References: <498161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498231#discussion_r2963027788
-X-GitHub-Login: kjubybot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498161#pullrequestreview-3978435060
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pihole/0001-Remove-sudo.patch b/pkgs/by-name/pi/pihole/0001-Remove-sudo.patch
-> @@ -1,32 +1,20 @@
-> [...]
-> -Date: Sat, 6 Sep 2025 17:51:48 +0100
-> -Subject: [PATCH 1/2] Remove sudo
-> -
-> -Rely on polkit and sensible permissions
-> ----
-> - pihole | 8 --------
-> - 1 file changed, 8 deletions(-)
-> -
+Approved.
 
-Looks better now?
+Reviewed-by: omares <omares@users.noreply.github.com>
