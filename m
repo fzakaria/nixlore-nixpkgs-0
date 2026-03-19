@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-server: fix service argument escaping
-Date: Wed, 18 Mar 2026 23:51:55 +0000
-Message-ID: <498278.merged.1773877915@nixpkgs.nixlore.dev>
-In-Reply-To: <498278@nixpkgs.nixlore.dev>
-References: <498278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.9.7 -> 5.10
+Date: Thu, 19 Mar 2026 11:18:24 +0000
+Message-ID: <498507.c4089424745@nixpkgs.nixlore.dev>
+In-Reply-To: <498507@nixpkgs.nixlore.dev>
+References: <498507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498507#issuecomment-4089424745
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc1f279c5cab3cd6edadc91dba6ae8254aea5b34.
+> Is Darwin holding back the update?
+
+Darwin was the 1st target I actually tested it on ;)
