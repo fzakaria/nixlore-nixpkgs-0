@@ -1,51 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "OldUser101" <OldUser101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.11.14 -> 0.12.1
-Date: Thu, 19 Mar 2026 18:07:16 +0000
-Message-ID: <501373.c4092224431@nixpkgs.nixlore.dev>
-In-Reply-To: <501373@nixpkgs.nixlore.dev>
-References: <501373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noctalia-shell: 4.6.7 -> 4.7.1
+Date: Thu, 19 Mar 2026 18:11:05 +0000
+Message-ID: <501377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501373#issuecomment-4092224431
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501377
+X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- bump `noctalia-shell` from 4.6.7 to 4.7.1
+- remove runtime dependency on `cava`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+resolves #501303
 
-Command: `nixpkgs-review pr 501373`
-Commit: [`4ff1dc8f82e62a21a937cad66c182dc2f883ca0f`](https://github.com/NixOS/nixpkgs/commit/4ff1dc8f82e62a21a937cad66c182dc2f883ca0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ff1dc8f82e62a21a937cad66c182dc2f883ca0f..pull/501373/head))
-Merge: [`b682c4a8293753341a8459624e2f712cd97ae1c1`](https://github.com/NixOS/nixpkgs/commit/b682c4a8293753341a8459624e2f712cd97ae1c1)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23308654292
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
+GitHub: https://github.com/NixOS/nixpkgs/pull/501377
+base-commit: 6c2abbfbcf0d120f4c0a7eaeb5afe5886d1176d2
