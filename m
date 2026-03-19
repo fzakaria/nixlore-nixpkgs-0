@@ -1,15 +1,15 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "fernvenue" <fernvenue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jellyseerr: rename jellyseerr to seerr
-Date: Wed, 18 Mar 2026 09:37:52 +0000
-Message-ID: <450093.closed.1773826672@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 05:06:15 +0000
+Message-ID: <450093.c4087838072@nixpkgs.nixlore.dev>
 In-Reply-To: <450093@nixpkgs.nixlore.dev>
 References: <450093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093#issuecomment-4087838072
+X-GitHub-Login: fernvenue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For people who from https://docs.seerr.dev/getting-started/third-parties/nixpkg, you should go https://github.com/NixOS/nixpkgs/pull/500782.
