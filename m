@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages.{md5,utf8,lsqlite3}: init
-Date: Thu, 19 Mar 2026 23:51:08 +0000
-Message-ID: <501450.rc2963330322@nixpkgs.nixlore.dev>
-In-Reply-To: <501450.patch.436c49734705@nixpkgs.nixlore.dev>
-References: <501450@nixpkgs.nixlore.dev> <501450.patch.436c49734705@nixpkgs.nixlore.dev>
+Subject: Re: nixos/snipe-it: Permission denied: '/run/keys/snipe-it/appkey' when setting up snipe-it
+Date: Thu, 19 Mar 2026 23:51:20 +0000
+Message-ID: <501276.c4094387002@nixpkgs.nixlore.dev>
+In-Reply-To: <501276@nixpkgs.nixlore.dev>
+References: <501276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501450#discussion_r2963330322
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501276#issuecomment-4094387002
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/olympus-unwrapped/package.nix b/pkgs/by-name/ol/olympus-unwrapped/package.nix
-> @@ -15,16 +15,7 @@ let
-> [...]
-> -        src = fetchzip {
-> -          url = "http://lua.sqlite.org/home/zip/lsqlite3_v096.zip";
-> -          hash = "sha256-Mq409A3X9/OS7IPI/KlULR6ZihqnYKk/mS/W/2yrGBg=";
-> -        };
-> -        buildInputs = [ sqlite.dev ];
-> -      })
-> -
-> +      lsqlite3
+What are you permissions for `/run/keys/` and `/run/keys/snipe-it/`? I think the intention behind having a `/run/keys/snipe-it/` is so that you can have 0755 (readable by everyone) on `/run/keys/` and 0700 (rw for owner) on `/run/keys/snipe-it/` that is owned by `snipeit`.
 
-should be a separate commit really
+A working example would be great for cases like this. I think the wiki is open for everyone to add something when you get a working example, and is generally where examples like this end up going.
