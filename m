@@ -1,101 +1,85 @@
 From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/82] nixos/test-driver: remove superfluous machine methods
-Date: Thu, 19 Mar 2026 06:10:25 +0000
-Message-ID: <501226.patch.884c63fca993@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/82] nixos/test-driver: stream nspawn container journal
+Date: Thu, 19 Mar 2026 06:10:26 +0000
+Message-ID: <501226.patch.a4fa7a935f32@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/884c63fca9936fe06d00237bfeb7616f868c6d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/a4fa7a935f321696274c5a0df4a1c76138acf6fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/test_driver/machine/__init__.py       | 65 +++++++++----------
- 1 file changed, 31 insertions(+), 34 deletions(-)
+ .../src/test_driver/machine/__init__.py       | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
 diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index e78d9af4567a..9a80e2b88c6a 100644
+index 9a80e2b88c6a..a78ebb721986 100644
 --- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
 +++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -551,40 +551,6 @@ class BaseMachine(ABC):
-         """
-         return self.systemctl(f"stop {jobname}", user)
+@@ -1510,6 +1510,52 @@ class NspawnMachine(BaseMachine):
+         )
+         return (cp.returncode, cp.stdout)
  
--    def wait_for_job(self, jobname: str) -> None:
--        self.wait_for_unit(jobname)
--
--    def get_tty_text(self, tty: str) -> str:
--        """
--        Get the output printed to a given TTY.
--        """
--        status, output = self.execute(
--            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
--        )
--        return output
--
--    def wait_until_tty_matches(self, tty: str, regexp: str, timeout: int = 900) -> None:
--        """Wait until the visible output on the chosen TTY matches regular
--        expression. Throws an exception on timeout.
--        """
--        matcher = re.compile(regexp)
--
--        def tty_matches(last_try: bool) -> bool:
--            text = self.get_tty_text(tty)
--            if last_try:
--                self.log(
--                    f"Last chance to match /{regexp}/ on TTY{tty}, "
--                    f"which currently contains: {text}"
--                )
--            return len(matcher.findall(text)) > 0
--
--        with self.nested(f"waiting for {regexp} to appear on tty {tty}"):
--            retry(tty_matches, timeout)
--
--    def dump_tty_contents(self, tty: str) -> None:
--        """Debugging: Dump the contents of the TTY<n>"""
--        self.execute(f"fold -w 80 /dev/vcs{tty} | systemd-cat")
--
-     def execute(
-         self,
-         command: str,
-@@ -804,6 +770,37 @@ class QemuMachine(BaseMachine):
-                 break
-         return "".join(output_buffer)
- 
-+    def get_tty_text(self, tty: str) -> str:
-+        """
-+        Get the output printed to a given TTY.
-+        """
-+        status, output = self.execute(
-+            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
-+        )
-+        return output
++    def _stream_journal(self) -> None:
++        assert self.process is not None, "Container not started"
++        journal_path = self.state_dir / "var/log/journal"
 +
-+    def wait_until_tty_matches(self, tty: str, regexp: str, timeout: int = 900) -> None:
-+        """Wait until the visible output on the chosen TTY matches regular
-+        expression. Throws an exception on timeout.
-+        """
-+        matcher = re.compile(regexp)
++        # 1. Wait for the directory to actually be created by the container
++        self.log(f"Waiting for journal at {journal_path}...")
++        max_attempts = 10
++        attempts = 0
++        while not journal_path.exists() and attempts < max_attempts:
++            time.sleep(1)
++            attempts += 1
 +
-+        def tty_matches(last_try: bool) -> bool:
-+            text = self.get_tty_text(tty)
-+            if last_try:
-+                self.log(
-+                    f"Last chance to match /{regexp}/ on TTY{tty}, "
-+                    f"which currently contains: {text}"
++        if not journal_path.exists():
++            self.log(f"Error: Journal directory {journal_path} never appeared.")
++            return
++
++        # 2. Start the journalctl process
++        # Using a loop here handles cases where journalctl might exit unexpectedly
++        while self.process.poll() is None:  # While the container is still running
++            with subprocess.Popen(
++                ["journalctl", "-f", "-D", journal_path, "-o", "short-monotonic"],
++                stdout=subprocess.PIPE,
++                stderr=subprocess.STDOUT,
++                text=True,
++                bufsize=1,  # Line buffered.
++            ) as log_proc:
++                assert log_proc.stdout is not None, (
++                    "Failed to capture journalctl output"
 +                )
-+            return len(matcher.findall(text)) > 0
++                try:
++                    for line in iter(log_proc.stdout.readline, ""):
++                        if line:
++                            self.log_serial(line.rstrip())
++                        if self.process.poll() is not None:
++                            break
++                except Exception as e:
++                    self.log(f"Error while reading journalctl output: {e}")
++                finally:
++                    log_proc.terminate()
++                    log_proc.wait()
 +
-+        with self.nested(f"waiting for {regexp} to appear on tty {tty}"):
-+            retry(tty_matches, timeout)
++            # If we reach here, journalctl stopped while the container is still running.
++            # Wait a moment before retrying to avoid CPU pegging if something is wrong.
++            if self.process.poll() is None:
++                time.sleep(1)
 +
-+    def dump_tty_contents(self, tty: str) -> None:
-+        """Debugging: Dump the contents of the TTY<n>"""
-+        self.execute(f"fold -w 80 /dev/vcs{tty} | systemd-cat")
+     def start(self) -> None:
+         if self.process is not None:
+             return
+@@ -1528,6 +1574,9 @@ class NspawnMachine(BaseMachine):
+ 
+         self.log(f"systemd-nspawn running (pid {self.pid})")
+ 
++        journal_thread = threading.Thread(target=self._stream_journal, daemon=True)
++        journal_thread.start()
 +
-     def _execute(
-         self,
-         command: str,
+     def wait_for_shutdown(self) -> None:
+         if self.process is None:
+             return
