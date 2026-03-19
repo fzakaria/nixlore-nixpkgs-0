@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 2.0.3 -> 2.0.5
-Date: Thu, 19 Mar 2026 14:11:49 +0000
-Message-ID: <501081.c4090433763@nixpkgs.nixlore.dev>
-In-Reply-To: <501081@nixpkgs.nixlore.dev>
-References: <501081@nixpkgs.nixlore.dev>
+Subject: Re: nixos/xserver: `xserver.nix` doesn't enable any window manager by default
+Date: Thu, 19 Mar 2026 14:13:31 +0000
+Message-ID: <501127.c4090445712@nixpkgs.nixlore.dev>
+In-Reply-To: <501127@nixpkgs.nixlore.dev>
+References: <501127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501081#issuecomment-4090433763
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501127#issuecomment-4090445712
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akotro wants to merge this PR.
+There's never been a default desktop environment or window manager. This is intentional:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: akotro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: akotro is a maintainer of all touched packages.
+> You also need to enable at least one desktop or window manager.
+> Otherwise, you can only log into a plain undecorated xterm window.
+> Thus you should pick one or more of the following lines:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+From https://nixos.org/manual/nixos/stable/#sec-x11
+
+If there were, every user that doesn't want to use that, would be forced to manually disable the default desktop environment, window manager and enable what they want instead. So, this will probably make a lot of people angry.
+
+nixos-generate-config should include some example, though. I think it used to have a `kde4.enable = true` example, but that got probably lost somewhere during the wayland migration.
