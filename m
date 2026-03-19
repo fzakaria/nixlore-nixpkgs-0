@@ -1,27 +1,30 @@
-From: "gregorburger" <gregorburger@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libwebp: fix mingw build
-Date: Thu, 19 Mar 2026 09:52:10 +0000
-Message-ID: <500981.rc2958939320@nixpkgs.nixlore.dev>
-In-Reply-To: <500981.rc2954746550@nixpkgs.nixlore.dev>
-References: <500981@nixpkgs.nixlore.dev> <500981.rc2954746550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Thu, 19 Mar 2026 09:54:22 +0000
+Message-ID: <500971.rc2958950190@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc2956736913@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc2956736913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500981#discussion_r2958939320
-X-GitHub-Login: gregorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2958950190
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libwebp/package.nix b/pkgs/by-name/li/libwebp/package.nix
-> @@ -65,6 +65,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      (lib.cmakeBool "WEBP_BUILD_LIBWEBPMUX" libwebpmuxSupport)
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isMinGW [
-> +    (lib.cmakeBool "WEBP_BUILD_CWEBP" false)
-> +    (lib.cmakeBool "WEBP_BUILD_DWEBP" false)
-> +    (lib.cmakeBool "WEBP_BUILD_GIF2WEBP" false)
-> +    (lib.cmakeBool "WEBP_BUILD_IMG2WEBP" false)
-> +    (lib.cmakeBool "WEBP_BUILD_VWEBP" false)
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py
+> @@ -49,15 +59,28 @@ class Pattern(TypedDict):
+>  parser.add_argument("-v", "--verbose", action="count", default=0)
+>  
+>  
+> -def symlink_parents(p: Path) -> List[Path]:
+> +def symlink_paths_closure(p: Path) -> List[Path]:
+> +    """Traverses a chain of symlinks to collect every intermediate path up to the final destination."""
 
-@SuperSandro2000 I tried to integrate it into the above the conditionals, they are quite long now. I could redefine `stdenv.hostPlatform.isMinGW` to have a shorter name if you like?
+That is a very good additional test case that unearths something that we don't handle at all right now.
+
+currently we would simply return `["/baz"]`.
+
+I do realize that we should return `["/foo", "/bar", "/baz"]`.
+
+As this PR fixes a lot of problems that are different to this one, i suggest building that as a followup. What do you think?
