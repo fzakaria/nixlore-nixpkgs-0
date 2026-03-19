@@ -1,24 +1,28 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: dashboard integration tests
-Date: Thu, 19 Mar 2026 16:03:14 +0000
-Message-ID: <500909.rc2961083986@nixpkgs.nixlore.dev>
-In-Reply-To: <500909.rc2956695912@nixpkgs.nixlore.dev>
-References: <500909@nixpkgs.nixlore.dev> <500909.rc2956695912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.541.2 -> 2.541.3
+Date: Thu, 19 Mar 2026 16:04:30 +0000
+Message-ID: <501042.c4091286617@nixpkgs.nixlore.dev>
+In-Reply-To: <501042@nixpkgs.nixlore.dev>
+References: <501042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500909#discussion_r2961083986
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501042#issuecomment-4091286617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-> @@ -61,6 +61,7 @@ let
->            5;
->        startLimitIntervalSec = 60 * 30; # 30 mins
->  
-> +      path = [ ceph.out ];
+@felixsinger wants to merge this PR.
 
-> I was hoping these might be resolved in #494583 and only the test changes from this PR would be needed.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Yeah, that makes sense! I'll try to look into the wrappers today to see what's needed.
+:x: Pull Request could not be merged (#305350)
