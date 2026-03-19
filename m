@@ -1,74 +1,40 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_blueprint-compiler:_0.18.0_=E2=86=92_0.20.4?=
-Date: Thu, 19 Mar 2026 11:27:20 +0000
-Message-ID: <501286.patch.ea52a47b3071@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_gnome-session-ctl:_49.0_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 11:27:21 +0000
+Message-ID: <501286.patch.38fc976564b3@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/ea52a47b30712bab5df5b7de40ae577723197174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/38fc976564b35b127702132d2b8c2bcd0d3c32c5
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/blueprint-compiler/-/compare/v0.18.0...v0.20.4
-
-Also add update script.
+https://github.com/nix-community/gnome-session-ctl/compare/49.0...50.0
 ---
- .../by-name/bl/blueprint-compiler/package.nix | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ pkgs/by-name/gn/gnome-session/ctl.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blueprint-compiler/package.nix b/pkgs/by-name/bl/blueprint-compiler/package.nix
-index efb9de334831..8482a5a965f4 100644
---- a/pkgs/by-name/bl/blueprint-compiler/package.nix
-+++ b/pkgs/by-name/bl/blueprint-compiler/package.nix
-@@ -12,6 +12,7 @@
-   testers,
-   wrapGAppsNoGuiHook,
-   xvfb-run,
-+  gnome,
- }:
+diff --git a/pkgs/by-name/gn/gnome-session/ctl.nix b/pkgs/by-name/gn/gnome-session/ctl.nix
+index 4a8c6410c0bb..35f35b3e72d3 100644
+--- a/pkgs/by-name/gn/gnome-session/ctl.nix
++++ b/pkgs/by-name/gn/gnome-session/ctl.nix
+@@ -12,13 +12,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "blueprint-compiler";
-@@ -67,17 +68,22 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postCheck
-   '';
+   pname = "gnome-session-ctl";
+-  version = "49.0";
++  version = "50.0";
  
--  passthru.tests = {
--    version = testers.testVersion {
--      package = finalAttrs.finalPackage;
-+  passthru = {
-+    tests = {
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+      };
-+      # regression test that `blueprint-compiler` can be used in a standalone
-+      # context outside of nix builds, and doesn't rely on the setup hooks of
-+      # its propagated inputs for basic functionality.
-+      # see https://github.com/NixOS/nixpkgs/pull/400415
-+      standalone = runCommand "blueprint-compiler-test-standalone" { } ''
-+        ${lib.getExe finalAttrs.finalPackage} --help && touch $out
-+      '';
-+    };
-+    updateScript = gnome.updateScript {
-+      packageName = "blueprint-compiler";
-     };
--    # regression test that `blueprint-compiler` can be used in a standalone
--    # context outside of nix builds, and doesn't rely on the setup hooks of
--    # its propagated inputs for basic functionality.
--    # see https://github.com/NixOS/nixpkgs/pull/400415
--    standalone = runCommand "blueprint-compiler-test-standalone" { } ''
--      ${lib.getExe finalAttrs.finalPackage} --help && touch $out
--    '';
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "gnome-session-ctl";
+-    rev = finalAttrs.version;
+-    hash = "sha256-rudb7ioTE5iaou0tzU5i2gWFW06NyWF5W5tjx2b5/0Y=";
++    tag = finalAttrs.version;
++    hash = "sha256-XKOWn6Yuyf5QXuvDfFEWL/ElfcL0s9mHsyuBwdIenLM=";
    };
  
-   meta = {
-@@ -89,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-       benediktbroich
-       ranfdev
-     ];
-+    teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.unix;
-   };
- })
+   nativeBuildInputs = [
