@@ -1,97 +1,51 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nixos/tests/audit-testsuite: init
-Date: Thu, 19 Mar 2026 19:38:41 +0000
-Message-ID: <501400.patch.bb62fa7c8857@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] linuxPackages.xpadneo: 0.9.8 -> 0.10.0
+Date: Thu, 19 Mar 2026 19:38:42 +0000
+Message-ID: <501400.patch.f704ec835eae@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/bb62fa7c88576cf3407820b4841db874a815907d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/f704ec835eae9023496b1a05e312e2c34221d96e
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/atar-axis/xpadneo/releases/tag/v0.10
 ---
- nixos/tests/all-tests.nix         |  1 +
- nixos/tests/audit-testsuite.nix   | 45 +++++++++++++++++++++++++++++++
- pkgs/by-name/au/audit/package.nix |  2 +-
- 3 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/audit-testsuite.nix
+ pkgs/os-specific/linux/xpadneo/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7892274095aa..5aabe8634c1c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -253,6 +253,7 @@ in
-   atuin = runTest ./atuin.nix;
-   audiobookshelf = runTest ./audiobookshelf.nix;
-   audit = runTest ./audit.nix;
-+  audit-testsuite = runTest ./audit-testsuite.nix;
-   auth-mysql = runTest ./auth-mysql.nix;
-   authelia = runTest ./authelia.nix;
-   auto-cpufreq = runTest ./auto-cpufreq.nix;
-diff --git a/nixos/tests/audit-testsuite.nix b/nixos/tests/audit-testsuite.nix
-new file mode 100644
-index 000000000000..7c45de00544f
---- /dev/null
-+++ b/nixos/tests/audit-testsuite.nix
-@@ -0,0 +1,45 @@
-+{ lib, ... }:
-+{
-+  # https://github.com/linux-audit/audit-testsuite
-+  # This test is meant to *only* run the audit regression testsuite.
-+  # The test mutates the audit rules on the system it runs on, and can not run in the nix build sandbox.
-+  # Thus a dedicated VM test makes sense.
-+
-+  name = "audit-testsuite";
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ grimmauld ];
-+  };
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      # https://github.com/linux-audit/audit-testsuite/blob/5a10451642ac1ba2fa4b31c06a21cf9aa2d38b66/tests/amcast_joinpart/test#L86
-+      # tests use LC_TIME=en_DK.utf8 to force ISO 8601 date format
-+      i18n.extraLocales = [ "en_DK.UTF-8/UTF-8" ];
-+
-+      security.polkit.enable = true; # needed for run0
-+
-+      security.audit.backlogLimit = 8192;
-+
-+      security.auditd = {
-+        enable = true;
-+        plugins.af_unix.active = true;
-+        settings = {
-+          num_logs = 4;
-+          disk_full_action = "rotate";
-+        };
-+      };
-+
-+      environment.systemPackages = [ pkgs.audit.testsuite.runner ];
-+    };
-+
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("auditd.service")
-+    machine.wait_for_unit("network.target") # netfilter test requires network to be up
-+
-+    # we need a valid session to which we can send commands, so we use run0
-+    machine.succeed("run0 --pty audit-testsuite-runner")
-+  '';
-+}
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index e9109b4bf04a..49e6849c2a2d 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -157,7 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
-       musl = pkgsMusl.audit or null;
-       static = pkgsStatic.audit or null;
-       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--      audit = nixosTests.audit;
-+      inherit (nixosTests) audit audit-testsuite;
-       # Broken on a hardened kernel
-       package = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
-         pname = previousAttrs.pname + "-test";
+diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
+index 37e2709776d8..62bf02ca80f8 100644
+--- a/pkgs/os-specific/linux/xpadneo/default.nix
++++ b/pkgs/os-specific/linux/xpadneo/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xpadneo";
+-  version = "0.9.8";
++  version = "0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "atar-axis";
+     repo = "xpadneo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-C4hBVr/8KM3uw5RF9PyN2uQvsWnb1thXDF5VMVD2SCQ=";
++    hash = "sha256-jIY7NzjVZMlJ+2EY4hrka1MBUalQiNWzQgW2aiNi7WU=";
+   };
+ 
+   setSourceRoot = ''
+@@ -46,7 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Advanced Linux driver for Xbox One wireless controllers";
+     homepage = "https://atar-axis.github.io/xpadneo";
+     changelog = "https://github.com/atar-axis/xpadneo/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.gpl3Only;
++    license = with lib.licenses; [
++      gpl2Only
++      gpl3Plus
++    ];
+     maintainers = with lib.maintainers; [ kira-bruneau ];
+     platforms = lib.platforms.linux;
+   };
