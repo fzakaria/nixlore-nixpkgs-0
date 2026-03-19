@@ -1,16 +1,37 @@
-From: "Kropatz" <Kropatz@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/libvirtd: Dependency failure for libvirt legacy monolithic daemon.
+Subject: [PATCH 1/1] roundcube: 1.6.13 -> 1.6.14
 Date: Thu, 19 Mar 2026 19:00:16 +0000
-Message-ID: <501336.c4092595336@nixpkgs.nixlore.dev>
-In-Reply-To: <501336@nixpkgs.nixlore.dev>
-References: <501336@nixpkgs.nixlore.dev>
+Message-ID: <501387.patch.b1906896391e@nixpkgs.nixlore.dev>
+In-Reply-To: <501387@nixpkgs.nixlore.dev>
+References: <501387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501336#issuecomment-4092595336
-X-GitHub-Login: Kropatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501387/commits/b1906896391edc99074e7ac0ced3a203cb11bbee
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah i think it might be an issue when upgrading from a previous libvirt version. I tested enabling virt-manager/libvirtd on a pc with latest unstable which didn't have it enabled at any previous point and it worked there without issues. 
-But on my main pc and server, which already had virt-manager/libvirtd, it didn't work after updating.
+(cherry picked from commit b55e463a599f77d3a3309727b6e4914e274a70a4)
+---
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index e724088ce1e4..2db0d9ca6b64 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.13";
++  version = "1.6.14";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-vdG6/nkUmmtj9pn6lOdiYYnsYOLDeVTefoTuaF279bs=";
++    sha256 = "sha256-TGdRBynBC9ML0GTofrrz+aLSYjCASGJDBYAmC4agFgk=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
