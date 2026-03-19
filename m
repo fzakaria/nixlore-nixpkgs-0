@@ -1,25 +1,19 @@
-From: "claraphyll" <claraphyll@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] age-plugin-fido2prf: init at 0.3.0
-Date: Thu, 19 Mar 2026 13:46:04 +0000
-Message-ID: <499912.rc2960163866@nixpkgs.nixlore.dev>
-In-Reply-To: <499912.rc2950407084@nixpkgs.nixlore.dev>
-References: <499912@nixpkgs.nixlore.dev> <499912.rc2950407084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graylog-6.3: init at 6.3.10
+Date: Thu, 19 Mar 2026 15:57:38 +0000
+Message-ID: <499866.c4091232993@nixpkgs.nixlore.dev>
+In-Reply-To: <499866@nixpkgs.nixlore.dev>
+References: <499866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499912#discussion_r2960163866
-X-GitHub-Login: claraphyll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499866#issuecomment-4091232993
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/age-plugin-fido2prf/package.nix b/pkgs/by-name/ag/age-plugin-fido2prf/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  libfido2,
-> +}:
-> +buildGoModule (finalAttrs: rec {
+> > This is mostly for 25.11. I tried to maintain compatibility with the previous implementation.
+> 
+> I'd prefer only adding Graylog 6.3 in this PR (which can then be backported) and opening a separate PR to remove EOL Graylog 6.0 and 6.1, which, IMO, should not be backported / removed from stable.
 
-i've rewritten it to consistently use finalattrs now
+I agree with this, best to mark it vulnerable.
