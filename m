@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibtool: init at 1.1.3
-Date: Thu, 19 Mar 2026 14:15:53 +0000
-Message-ID: <500597.c4090461655@nixpkgs.nixlore.dev>
-In-Reply-To: <500597@nixpkgs.nixlore.dev>
-References: <500597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-recurrence: init at 1.14
+Date: Thu, 19 Mar 2026 14:30:30 +0000
+Message-ID: <500987.rc2960472799@nixpkgs.nixlore.dev>
+In-Reply-To: <500987.rc2954537262@nixpkgs.nixlore.dev>
+References: <500987@nixpkgs.nixlore.dev> <500987.rc2954537262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500597#issuecomment-4090461655
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500987#discussion_r2960472799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/django-recurrence/default.nix b/pkgs/development/python-modules/django-recurrence/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    python-dateutil
+> +  ];
+> +
+> +  pythonImportsCheck = [ "recurrence" ];
+> +
+> +  nativeCheckInputs = [
+> +    pytest-django
+> +    pytest-cov
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6579
+Use `pytest-cov-stub`
