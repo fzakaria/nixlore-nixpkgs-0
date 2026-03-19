@@ -1,67 +1,37 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_016/100]_gvfs:_1.58.4_=E2=86=92_1.60.0?=
-Date: Thu, 19 Mar 2026 11:26:00 +0000
-Message-ID: <501286.patch.3333271cf4d5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_017/100]_gnome-backgrounds:_49.0_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 11:26:01 +0000
+Message-ID: <501286.patch.42b9b6b36922@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/3333271cf4d597cf953b47c6c5958f44e457214a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/42b9b6b3692256380fb374669133786743bee922
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.58.4...1.60.0
+https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/compare/49.0...50.0
 ---
- pkgs/by-name/gv/gvfs/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/by-name/gn/gnome-backgrounds/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gv/gvfs/package.nix b/pkgs/by-name/gv/gvfs/package.nix
-index 071c97ad080e..cc87126e8e35 100644
---- a/pkgs/by-name/gv/gvfs/package.nix
-+++ b/pkgs/by-name/gv/gvfs/package.nix
-@@ -39,21 +39,18 @@
-   libnfs,
-   openssh,
-   libsecret,
--  libgdata,
-   libmsgraph,
-   python3,
-   gsettings-desktop-schemas,
--  googleSupport ? false, # dependency on vulnerable libsoup versions
- }:
+diff --git a/pkgs/by-name/gn/gnome-backgrounds/package.nix b/pkgs/by-name/gn/gnome-backgrounds/package.nix
+index da9072f1b8b7..d8154407e6d9 100644
+--- a/pkgs/by-name/gn/gnome-backgrounds/package.nix
++++ b/pkgs/by-name/gn/gnome-backgrounds/package.nix
+@@ -9,11 +9,11 @@
  
--assert googleSupport -> gnomeSupport;
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gvfs";
--  version = "1.58.4";
-+  version = "1.60.0";
+   pname = "gnome-backgrounds";
+-  version = "49.0";
++  version = "50.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-5xJL7HJOJlrQ7gC6on2NUVzx3dzxAmOL5nueJZybBA0=";
-+    hash = "sha256-ZIJz8GnpLH48ATuSFI6CyQHwgETis7FMbPvVImn2tkY=";
+     url = "mirror://gnome/sources/gnome-backgrounds/${lib.versions.major finalAttrs.version}/gnome-backgrounds-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Af4mDeWLoA5Eq6WJqZjjPovHrsxwHfC+5kz0z7pE9LU=";
++    hash = "sha256-Gs26estPNMcyH+vGJzRENE/VX9WTYR1EbecIYBg7Urg=";
    };
  
    patches = [
-@@ -109,9 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
-     gnome-online-accounts
-     libsecret
-     libmsgraph
--  ]
--  ++ lib.optionals googleSupport [
--    libgdata
-   ];
- 
-   mesonFlags = [
-@@ -136,9 +130,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dkeyring=false"
-     "-Donedrive=false"
-   ]
--  ++ lib.optionals (!googleSupport) [
--    "-Dgoogle=false"
--  ]
-   ++ lib.optionals (avahi == null) [
-     "-Ddnssd=false"
-   ]
