@@ -1,42 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pscale: 0.276.0 -> 0.277.0
-Date: Thu, 19 Mar 2026 19:39:17 +0000
-Message-ID: <501400.patch.9dbf4aa82b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] honeycomb-refinery: 3.1.1 -> 3.1.2
+Date: Thu, 19 Mar 2026 19:39:18 +0000
+Message-ID: <501400.patch.099641782a90@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/9dbf4aa82b1c15b2f172f9148ac38ccf5ac4fba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/099641782a909f6462d842ae0a89b5945d363eee
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/pscale/package.nix | 6 +++---
+ pkgs/by-name/ho/honeycomb-refinery/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index bbd399180cec..d7521ac54ff6 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/by-name/ho/honeycomb-refinery/package.nix b/pkgs/by-name/ho/honeycomb-refinery/package.nix
+index d07b359aa467..b64764432353 100644
+--- a/pkgs/by-name/ho/honeycomb-refinery/package.nix
++++ b/pkgs/by-name/ho/honeycomb-refinery/package.nix
+@@ -8,13 +8,13 @@
  
  buildGoModule (finalAttrs: {
-   pname = "pscale";
--  version = "0.276.0";
-+  version = "0.277.0";
+   pname = "honeycomb-refinery";
+-  version = "3.1.1";
++  version = "3.1.2";
  
    src = fetchFromGitHub {
-     owner = "planetscale";
-     repo = "cli";
+     owner = "honeycombio";
+     repo = "refinery";
      rev = "v${finalAttrs.version}";
--    sha256 = "sha256-J7v281WpKD4WQahfgLtGjKCg1l44scobPnPXpC5SpOs=";
-+    sha256 = "sha256-4mNhlwxk7+vliAao/KA6UBosFKkOg6p91EYC+iDfDkY=";
+-    hash = "sha256-xO+8eiIoFw9CMjtjs9jjfQ8ENrhHVlkv3VVd/kXBwFs=";
++    hash = "sha256-6MrV/MOsMH1PHQkuQg4OgRqhG23xN+If172wUDu1Fek=";
    };
  
--  vendorHash = "sha256-eQtafI1LHm8kRVFHJhjihdy2/KHKGAsyOwzsIzWVspc=";
-+  vendorHash = "sha256-vjW8wJoJBtFcKo5TpFRHKwBDh+5Z60EM+3KqyYbcwAc=";
+   env.NO_REDIS_TEST = true;
+@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
+     "-X main.BuildID=${finalAttrs.version}"
+   ];
  
-   ldflags = [
-     "-s"
+-  vendorHash = "sha256-eyq4pDZKE6Wmkuo/2PtiQJoYumbLelvcL4Dyb18OnaY=";
++  vendorHash = "sha256-oA9upZD0F7J2AYylohsixy9Wdof2ww2RPDoq3f+HTmc=";
+ 
+   doCheck = true;
+ 
