@@ -1,41 +1,57 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libipt: modernize
-Date: Thu, 19 Mar 2026 21:13:54 +0000
-Message-ID: <501418.patch.f93f7755a04c@nixpkgs.nixlore.dev>
-In-Reply-To: <501418@nixpkgs.nixlore.dev>
-References: <501418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.celery-types: fix build
+Date: Thu, 19 Mar 2026 21:15:11 +0000
+Message-ID: <501419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501418/commits/f93f7755a04c890d9058d7b8d998ac513fd13899
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501419
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libipt/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+- python314Packages.celery-types
+  - https://hydra.nixos.org/build/322445894
+  - https://hydra.nixos.org/build/322445893
+  - https://hydra.nixos.org/build/322445892
+  - https://hydra.nixos.org/build/322445891
+- python313Packages.celery-types
+  - https://hydra.nixos.org/build/322406216
+  - https://hydra.nixos.org/build/322406217
+  - https://hydra.nixos.org/build/322406215
+  - https://hydra.nixos.org/build/322406213
 
-diff --git a/pkgs/by-name/li/libipt/package.nix b/pkgs/by-name/li/libipt/package.nix
-index 5b96b41ff1c1..aa7b8266e89a 100644
---- a/pkgs/by-name/li/libipt/package.nix
-+++ b/pkgs/by-name/li/libipt/package.nix
-@@ -13,8 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "libipt";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-hSC00GbVllJStgt9iA9WT54U8NQRtgJHuyZyb5ougc8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hSC00GbVllJStgt9iA9WT54U8NQRtgJHuyZyb5ougc8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/intel/libipt/releases/tag/v${finalAttrs.version}";
-     description = "Intel Processor Trace decoder library";
-     homepage = "https://github.com/intel/libipt";
-     license = lib.licenses.bsd3;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501419
+base-commit: 609808cb49c288b0006dbefa69f788f09284799b
