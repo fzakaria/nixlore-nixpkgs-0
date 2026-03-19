@@ -1,124 +1,24 @@
-From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] context7-mcp: init at 2.1.4
-Date: Thu, 19 Mar 2026 13:29:44 +0000
-Message-ID: <501304.patch.43bb7d583961@nixpkgs.nixlore.dev>
-In-Reply-To: <501304@nixpkgs.nixlore.dev>
-References: <501304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ocamlPackages.landmarks-ppx: unbreak
+Date: Thu, 19 Mar 2026 13:32:01 +0000
+Message-ID: <501305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501304/commits/43bb7d583961ec8cb2fdc349848add8d8ec0f617
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501305
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MCP Server for up-to-date code documentation for LLMs and AI code
-editors.
----
- pkgs/by-name/co/context7-mcp/package.nix | 97 ++++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
- create mode 100644 pkgs/by-name/co/context7-mcp/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #500312.
 
-diff --git a/pkgs/by-name/co/context7-mcp/package.nix b/pkgs/by-name/co/context7-mcp/package.nix
-new file mode 100644
-index 000000000000..8c3dabd9feaf
---- /dev/null
-+++ b/pkgs/by-name/co/context7-mcp/package.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  nix-update-script,
-+
-+  nodejs,
-+  pnpm,
-+  pnpmConfigHook,
-+  fetchPnpmDeps,
-+}:
-+let
-+  tag-prefix = "@upstash/context7-mcp";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "context7-mcp";
-+  version = "2.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "upstash";
-+    repo = "context7";
-+    tag = "${tag-prefix}@${finalAttrs.version}";
-+    hash = "sha256-bQXmKY4I5k5uaQ2FVEOPkym5X3mR87nALf3+jqJjJjE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm
-+    pnpmConfigHook
-+    makeWrapper
-+  ];
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    fetcherVersion = 3;
-+    hash = "sha256-EjEdbPKXJbxaDBuAg/j+BSjI/W3HdsqbtDky0TPUB88=";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm --filter ${tag-prefix} build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    pnpm --filter ${tag-prefix} \
-+         --offline \
-+         --config.inject-workspace-packages=true \
-+         deploy $out/lib/context7
-+
-+    mkdir -p $out/bin
-+    makeWrapper ${nodejs}/bin/node $out/bin/context7-mcp \
-+      --add-flags "$out/lib/context7/dist/index.js"
-+
-+    cp -r $src/skills $out
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    echo "Executing custom version check for MCP stdio server..."
-+
-+    output=$(< /dev/null $out/bin/context7-mcp 2>&1 || true)
-+
-+    if echo "$output" | grep -Fq "v${finalAttrs.version}"; then
-+      echo "versionCheckPhase: found version v${finalAttrs.version}"
-+    else
-+      echo "versionCheckPhase: failed to find version v${finalAttrs.version}"
-+      echo "Output was:"
-+      echo "$output"
-+      exit 1
-+    fi
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex '${tag-prefix}@(.*)'" ];
-+  };
-+
-+  meta = {
-+    description = "MCP Server for up-to-date code documentation for LLMs and AI code editors";
-+    homepage = "https://context7.com/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ arunoruto ];
-+    mainProgram = "context7-mcp";
-+    platforms = with lib.platforms; linux ++ darwin;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501305
+base-commit: cd91f8d09fffcb671e0e33db931b6982893a78a5
