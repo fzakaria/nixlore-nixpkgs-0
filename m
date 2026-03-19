@@ -1,48 +1,63 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dn42-registry-wizard: init at 0.4.17
-Date: Thu, 19 Mar 2026 14:36:15 +0000
-Message-ID: <501323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dn42-registry-wizard: init at 0.4.17
+Date: Thu, 19 Mar 2026 14:36:16 +0000
+Message-ID: <501323.patch.3c4b71ea84d3@nixpkgs.nixlore.dev>
+In-Reply-To: <501323@nixpkgs.nixlore.dev>
+References: <501323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501323/commits/3c4b71ea84d39d8dfb5b6f8dce1ad334d71a179e
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kioubit/dn42_registry_wizard
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501323
-base-commit: e5c3375810ecaedcc88e26e5fbfd9ce192b2e60b
+ .../dn/dn42-registry-wizard/package.nix       | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/dn/dn42-registry-wizard/package.nix
+
+diff --git a/pkgs/by-name/dn/dn42-registry-wizard/package.nix b/pkgs/by-name/dn/dn42-registry-wizard/package.nix
+new file mode 100644
+index 000000000000..df27414acf54
+--- /dev/null
++++ b/pkgs/by-name/dn/dn42-registry-wizard/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "dn42-registry-wizard";
++  version = "0.4.17";
++
++  src = fetchFromGitHub {
++    owner = "Kioubit";
++    repo = "dn42_registry_wizard";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wczsDKHcf/izEhJp9THL9yoEfZHTZ0FoVU4CTxmNuAY=";
++  };
++
++  cargoHash = "sha256-Op0xjblw3fB1boRaYoVH9O+c2Zodi/TtJ6sQSiz/rLo=";
++
++  postInstall = ''
++    mv $out/bin/{registry_wizard,dn42-registry-wizard}
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Collection of tools to interact with DN42 registry data";
++    homepage = "https://github.com/Kioubit/dn42_registry_wizard";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ defelo ];
++    mainProgram = "dn42-registry-wizard";
++  };
++})
