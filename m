@@ -1,42 +1,76 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 1.15.1 -> 1.15.2
-Date: Thu, 19 Mar 2026 16:51:51 +0000
-Message-ID: <501358.patch.fbf4684c412f@nixpkgs.nixlore.dev>
-In-Reply-To: <501358@nixpkgs.nixlore.dev>
-References: <501358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backport: nixVersions.nix_2_31: 2.31.2 -> 2.31.3
+Date: Thu, 19 Mar 2026 16:53:56 +0000
+Message-ID: <501359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501358/commits/fbf4684c412f158ac030a67e29a8a6a0ebb1194a
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501359
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/gleam/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog of fixes:
 
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index 171b2546e670..061d2abf4b8b 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gleam";
--  version = "1.15.1";
-+  version = "1.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = "gleam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5wnHS9366qqfmJyatmElIwzCVazdNf3xH8Ydh2cPX2E=";
-+    hash = "sha256-A5rss4+hTLiE0mylzTT1sw18MmDdYBIyu6xLTvMJ1YY=";
-   };
- 
--  cargoHash = "sha256-Z8fEhj0b6K3KHmmC1CPaMXBdMn9fHu2Jc9ukDGFtSb4=";
-+  cargoHash = "sha256-VyVcBAqwrgwiyUXkKPbfP4qTKtFOMCUD0Tho79xJxC8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Fix segfaults from `toView()` when compiled with newer nixpkgs (NixOS/nix#14154)
+- Fix use-after-move in `DerivationGoal::repairClosure` and `SampleStack` (NixOS/nix#14086)
+- Fix assertion failure on partially valid derivation outputs (NixOS/nix#14137)
+- Fix `RestrictedStore::addDependency` recursion causing crashes (NixOS/nix#14729)
+- Fix crash on flakerefs containing newlines (NixOS/nix#14450)
+
+- Fix fakeSSH check breaking SSH copies with `user@host` format (NixOS/nix#14150)
+- Fix `builtins.dirOf` regression from Nix 2.23 (NixOS/nix#14515)
+- Restore missing `isAllowed` check in `ChrootLinuxDerivationBuilder` (NixOS/nix#14531)
+- Fix curl with c-ares failing to resolve DNS in sandbox on macOS (NixOS/nix#14792)
+- Fix tarball percent decoding for `file://` URIs (NixOS/nix#14729)
+- `exportReferencesGraph`: Handle heterogeneous arrays (NixOS/nix#13861)
+- Fix filesystem ops in store optimization (NixOS/nix#14676)
+
+- Fix double-quoting of paths in logs (NixOS/nix#14210)
+- Include path in world-writable error messages (NixOS/nix#14785)
+
+- Better git refnames validation (NixOS/nix#14253)
+- Use pure/restricted eval for help pages (NixOS/nix#14156)
+- Improve store-reference compatibility with IPv6 ZoneId literals (NixOS/nix#14134)
+- Correct `build-dir` error in manual (NixOS/nix#14745)
+
+- Add mdbook 0.5 support (NixOS/nix#14690)
+- Drop legacy Apple SDK pattern (NixOS/nix#13976)
+
+https://github.com/NixOS/nix/releases/tag/2.31.3
+(cherry picked from commit a4ef4c189ca6a336cb3e7b7c0e6cc551a6d764c9)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501359
+base-commit: e3f308aa0e427d4fb261a82cb720322a5523db4d
