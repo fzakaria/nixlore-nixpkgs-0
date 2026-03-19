@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.serialx: 0.8.0 -> 1.0.0
-Date: Thu, 19 Mar 2026 07:23:33 +0000
-Message-ID: <501108.r3973295117@nixpkgs.nixlore.dev>
-In-Reply-To: <501108@nixpkgs.nixlore.dev>
-References: <501108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove eigengrau
+Date: Thu, 19 Mar 2026 07:24:14 +0000
+Message-ID: <501102.r3973297369@nixpkgs.nixlore.dev>
+In-Reply-To: <501102@nixpkgs.nixlore.dev>
+References: <501102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501108#pullrequestreview-3973295117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501102#pullrequestreview-3973297369
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
