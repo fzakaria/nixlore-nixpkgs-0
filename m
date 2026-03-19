@@ -1,19 +1,26 @@
-From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix tray icon context menu of Qt 5 apps on KDE
-Date: Thu, 19 Mar 2026 12:22:56 +0000
-Message-ID: <501275.c4089762936@nixpkgs.nixlore.dev>
-In-Reply-To: <501275@nixpkgs.nixlore.dev>
-References: <501275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autobrr: fix incorrect arguments passed to dasel
+Date: Thu, 19 Mar 2026 12:25:40 +0000
+Message-ID: <501292.rc2959706217@nixpkgs.nixlore.dev>
+In-Reply-To: <501292.patch.68b3baf8427d@nixpkgs.nixlore.dev>
+References: <501292@nixpkgs.nixlore.dev> <501292.patch.68b3baf8427d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501275#issuecomment-4089762936
-X-GitHub-Login: DDoSolitary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501292#discussion_r2959706217
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at the list of affected packages, can we maybe just switch to Qt6 versions of those and drop more KF5 instead? Which of those packages are causing issues for you?
+> diff --git a/nixos/modules/services/misc/autobrr.nix b/nixos/modules/services/misc/autobrr.nix
+> @@ -8,8 +8,10 @@
+>  let
+>    cfg = config.services.autobrr;
+>    configFormat = pkgs.formats.toml { };
+> -  configTemplate = configFormat.generate "autobrr.toml" cfg.settings;
+> -  templaterCmd = ''${lib.getExe pkgs.dasel} put -f '${configTemplate}' -v "$(${config.systemd.package}/bin/systemd-creds cat sessionSecret)" -o %S/autobrr/config.toml "sessionSecret"'';
+> +  configTemplate = configFormat.generate "autobrr.toml" (cfg.settings // { sessionSecret = ""; });
 
-The dependency chain is: Any Qt 5 apps running on KDE => kdePackages.plasma-integration.qt5 (which provides a platform theme plugin for Qt 5 apps) => libsForQt5.knotifications (for the KStatusNotifierItem interface)
+We are not overwriting an existing sessionSecret because of the assertion here
 
-For me the main user of Qt 5 is KeePassXC, which has not migrated to Qt 6 yet. https://github.com/keepassxreboot/keepassxc/issues/7774
+https://github.com/NixOS/nixpkgs/blob/a5d350986b6c01f12caac2ba7abe8c8977721567/nixos/modules/services/misc/autobrr.nix#L53-L62
