@@ -1,17 +1,27 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_9: init at 9.0.1
-Date: Mon, 16 Mar 2026 15:46:19 +0000
-Message-ID: <476183.r3954824348@nixpkgs.nixlore.dev>
-In-Reply-To: <476183@nixpkgs.nixlore.dev>
-References: <476183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7: init at 2.0.2
+Date: Thu, 19 Mar 2026 07:17:06 +0000
+Message-ID: <476304.rc2958274332@nixpkgs.nixlore.dev>
+In-Reply-To: <476304.r3973274697@nixpkgs.nixlore.dev>
+References: <476304@nixpkgs.nixlore.dev> <476304.r3973274697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476183#pullrequestreview-3954824348
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476304#discussion_r2958274332
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/context7/package.nix b/pkgs/by-name/co/context7/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  pnpmConfigHook,
+> +  fetchPnpmDeps,
+> +}:
+> +let
+> +  tag-prefix = "@upstash/context7-mcp@";
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "context7";
 
-Reviewed-by: hzeller <hzeller@users.noreply.github.com>
+context7-mcp might be a better name since it aligns with the upstream naming
