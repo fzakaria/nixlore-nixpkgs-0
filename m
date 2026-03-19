@@ -1,52 +1,33 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <camerone@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpich: add dev and bin outputs
-Date: Thu, 19 Mar 2026 15:19:50 +0000
-Message-ID: <501334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpich: drop now-fixed fortran workaround
+Date: Thu, 19 Mar 2026 15:19:51 +0000
+Message-ID: <501334.patch.8c344522c290@nixpkgs.nixlore.dev>
+In-Reply-To: <501334@nixpkgs.nixlore.dev>
+References: <501334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334/commits/8c344522c290e09b4c9e7e7e456920e05f5a3501
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduce downstream closure sizes by splitting MPICH into its build-time and run-time components.
-
-This also removes a legacy workaround for `fortran` >= 10 that has since been fixed.
-
-While this package had `man` and `doc` outputs, `out` referred to both of them so the closure size was not practically reduced. This fixes that as well.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501334
-base-commit: 63b83bbb0bfe95c9b238b588ed0ce3fff5ef4ac8
+ pkgs/development/libraries/mpich/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+index f9d236b6a568..14354ced05c3 100644
+--- a/pkgs/development/libraries/mpich/default.nix
++++ b/pkgs/development/libraries/mpich/default.nix
+@@ -57,10 +57,6 @@ stdenv.mkDerivation rec {
+     "--enable-shared"
+     "--with-pm=${withPmStr}"
+   ]
+-  ++ lib.optionals (lib.versionAtLeast gfortran.version "10") [
+-    "FFLAGS=-fallow-argument-mismatch" # https://github.com/pmodels/mpich/issues/4300
+-    "FCFLAGS=-fallow-argument-mismatch"
+-  ]
+   ++ lib.optionals pmixSupport [
+     "--with-pmix"
+   ];
