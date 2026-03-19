@@ -1,30 +1,27 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-slack: 25.11 -> 26.03
-Date: Wed, 18 Mar 2026 23:02:47 +0000
-Message-ID: <491153.r3971376450@nixpkgs.nixlore.dev>
-In-Reply-To: <491153@nixpkgs.nixlore.dev>
-References: <491153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable{,-unwrapped}: init at 0.1.19
+Date: Thu, 19 Mar 2026 00:23:51 +0000
+Message-ID: <491173.rc2957006748@nixpkgs.nixlore.dev>
+In-Reply-To: <491173.rc2956496308@nixpkgs.nixlore.dev>
+References: <491173@nixpkgs.nixlore.dev> <491173.rc2956496308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491153#pullrequestreview-3971376450
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491173#discussion_r2957006748
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    install -Dm644 $src/LICENSE $out/share/licenses/pvz-portable/LICENSE
+> +    install -Dm644 $src/COPYING $out/share/licenses/pvz-portable/COPYING
+> +
+> +    install -Dm664 $src/archlinux/io.github.wszqkzqk.pvz-portable.desktop $out/share/applications/io.github.wszqkzqk.pvz-portable.desktop
+> +    install -Dm644 $src/icon.png $out/share/icons/hicolor/512x512/apps/io.github.wszqkzqk.pvz-portable.png
+> +    for size in 16 32 48 64 128 256; do
+> +      mkdir -p $out/share/icons/hicolor/''${size}x$size/apps
+> +      magick $src/icon.png -resize ''${size}x$size $out/share/icons/hicolor/''${size}x$size/apps/io.github.wszqkzqk.pvz-portable.png
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491153 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mautrix-slack
-
-Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
+It seems that cmake changes the working directory in the build phase. I think using absolute paths is more resilient in this case.
