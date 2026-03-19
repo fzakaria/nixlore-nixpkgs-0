@@ -1,15 +1,17 @@
-From: "Kladki" <Kladki@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: distrobox: version mismatch in sub-commands
-Date: Thu, 19 Mar 2026 14:14:47 +0000
-Message-ID: <500701.c4090453822@nixpkgs.nixlore.dev>
-In-Reply-To: <500701@nixpkgs.nixlore.dev>
-References: <500701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actool: init at 1.3.0
+Date: Thu, 19 Mar 2026 14:15:25 +0000
+Message-ID: <500966.c4090458378@nixpkgs.nixlore.dev>
+In-Reply-To: <500966@nixpkgs.nixlore.dev>
+References: <500966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500701#issuecomment-4090453822
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500966#issuecomment-4090458378
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be somewhat similar to #478154, which was apparently fixed with #489819, but I still have this issue today.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6578
