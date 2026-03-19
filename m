@@ -1,27 +1,55 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpich: add dev and bin outputs
-Date: Thu, 19 Mar 2026 16:18:04 +0000
-Message-ID: <501334.rc2961188948@nixpkgs.nixlore.dev>
-In-Reply-To: <501334.patch.fb9c32fb967f@nixpkgs.nixlore.dev>
-References: <501334@nixpkgs.nixlore.dev> <501334.patch.fb9c32fb967f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.33.0 -> 0.34.0
+Date: Thu, 19 Mar 2026 16:19:14 +0000
+Message-ID: <501322.c4091405464@nixpkgs.nixlore.dev>
+In-Reply-To: <501322@nixpkgs.nixlore.dev>
+References: <501322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#discussion_r2961188948
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501322#issuecomment-4091405464
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-> @@ -84,11 +105,48 @@ stdenv.mkDerivation rec {
-> [...]
-> +  #         echo "$i in $j: --------------------------------"
-> +  #         grep -r "''${!i}" "''${!j}" || true
-> +  #       fi
-> +  #     done
-> +  #   done
-> +  postFixup = ''
-> +    remove-references-to -t "$bin" -t "$dev" -t "$doc" -t "$man" $(find "$out"/lib -type f -name 'libmpi.so*')
-> +    remove-references-to -t "$dev" -t "$doc" -t "$man" $(find "$bin"/bin -type f)
+## `nixpkgs-review` result
 
-Both `remove-references-to ... $(find ...)` invocations will error out if the `find` expands to no files (command substitution becomes empty), and the first `find` is Linux-specific (`libmpi.so*`). This is likely to break Darwin builds (MPICH uses `.dylib` naming) and any build variant where the expected files aren’t present. Collect matches into an array and only call `remove-references-to` when non-empty, and broaden the pattern to cover the platform’s shared library naming (e.g., `libmpi*${stdenv.hostPlatform.extensions.sharedLibrary}*` or separate `.so`/`.dylib` patterns).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501322`
+Commit: [`6b18a432220b78cd4050fca08036c711f9d9310e`](https://github.com/NixOS/nixpkgs/commit/6b18a432220b78cd4050fca08036c711f9d9310e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b18a432220b78cd4050fca08036c711f9d9310e..pull/501322/head))
+Merge: [`7690f89e6859175ccab449d1f21316ef26d9db51`](https://github.com/NixOS/nixpkgs/commit/7690f89e6859175ccab449d1f21316ef26d9db51)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/23304503758
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
