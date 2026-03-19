@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] cargo-insta: 1.47.1 -> 1.47.2
-Date: Thu, 19 Mar 2026 19:39:27 +0000
-Message-ID: <501400.patch.f445e16b8018@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.param: 2.3.1 -> 2.3.2
+Date: Thu, 19 Mar 2026 19:39:28 +0000
+Message-ID: <501400.patch.64d8b3d67ead@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/f445e16b80184648504c86bb109683d42143426b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/64d8b3d67ead1f8fc8a8b35fb99dc486ed30c2ce
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitsuhiko/insta/compare/1.47.1...1.47.2
+Diff: https://github.com/holoviz/param/compare/v2.3.1...v2.3.2
 
-Changelog: https://github.com/mitsuhiko/insta/blob/1.47.2/CHANGELOG.md
+Changelog: https://github.com/holoviz/param/releases/tag/v2.3.2
 ---
- pkgs/by-name/ca/cargo-insta/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/param/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-insta/package.nix b/pkgs/by-name/ca/cargo-insta/package.nix
-index e9c53ffbe6c6..9d89226df0ae 100644
---- a/pkgs/by-name/ca/cargo-insta/package.nix
-+++ b/pkgs/by-name/ca/cargo-insta/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
+index 7850cc3c04a4..6dc055369465 100644
+--- a/pkgs/development/python-modules/param/default.nix
++++ b/pkgs/development/python-modules/param/default.nix
+@@ -16,14 +16,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-insta";
--  version = "1.47.1";
-+  version = "1.47.2";
+ buildPythonPackage rec {
+   pname = "param";
+-  version = "2.3.1";
++  version = "2.3.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "insta";
-     tag = finalAttrs.version;
--    hash = "sha256-h13EY3wqx+UgD5HGh2exR7xaQPK7rDanvMklgic4Kco=";
-+    hash = "sha256-BQuc/YCUM61Lq0hPF4foETUCC/oTSVwTY4RK+WuRnac=";
+     owner = "holoviz";
+     repo = "param";
+     tag = "v${version}";
+-    hash = "sha256-lC3XIaL1WQJoNaiiXeMvZ2JNMgHF+mAwLpnMu0sa9wY=";
++    hash = "sha256-BqZ4HbYVdmgyOacwzmSia7GinMqz3k6pLyElbST3NTY=";
    };
  
--  cargoHash = "sha256-6VVcpuTENE+YFn5MoRePseAfWSOKmdiMtanB1h2Swjw=";
-+  cargoHash = "sha256-5YnsLfCM64gPlQu9qr7daCdFSZA80PpQVfYE9h237h4=";
- 
-   postPatch = ''
-     substituteInPlace cargo-insta/tests/functional/test_runner_fallback.rs \
+   build-system = [
