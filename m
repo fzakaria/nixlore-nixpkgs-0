@@ -1,38 +1,74 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_079/100]_showtime:_49.1_=E2=86=92_50.0?=
-Date: Thu, 19 Mar 2026 11:27:03 +0000
-Message-ID: <501286.patch.40f13f19b815@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_080/100]_snapshot:_49.1_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 11:27:04 +0000
+Message-ID: <501286.patch.2112bc6c06b5@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/40f13f19b8150cdeb066450893e7041cdaaec7bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/2112bc6c06b5863d163d735b9ce178efa831f006
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/showtime/-/compare/49.1...50.0
+https://gitlab.gnome.org/GNOME/snapshot/-/compare/49.1...50.0
 ---
- pkgs/by-name/sh/showtime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sn/snapshot/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sh/showtime/package.nix b/pkgs/by-name/sh/showtime/package.nix
-index 280b2e58a8cc..d44b9a041d0a 100644
---- a/pkgs/by-name/sh/showtime/package.nix
-+++ b/pkgs/by-name/sh/showtime/package.nix
-@@ -19,12 +19,12 @@
+diff --git a/pkgs/by-name/sn/snapshot/package.nix b/pkgs/by-name/sn/snapshot/package.nix
+index 449fe3e4e350..3453c0fca4eb 100644
+--- a/pkgs/by-name/sn/snapshot/package.nix
++++ b/pkgs/by-name/sn/snapshot/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fetchurl,
+   libglycin,
++  libglycin-gtk4,
+   glycin-loaders,
+   cargo,
+   desktop-file-utils,
+@@ -25,11 +26,11 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "showtime";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "snapshot";
 -  version = "49.1";
 +  version = "50.0";
-   pyproject = false;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/showtime/${lib.versions.major finalAttrs.version}/showtime-${finalAttrs.version}.tar.xz";
--    hash = "sha256-iu+7DiAJx6HNRKuAGwbKN19+loPwKaBS64b7Qzp4U5M=";
-+    hash = "sha256-Q5nJ+n9h5ZhCQuJ5rNFRm+7CRrmKZ21EpLKrlOnuywE=";
+     url = "mirror://gnome/sources/snapshot/${lib.versions.major finalAttrs.version}/snapshot-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-NVj2+ODTiylQtrrZue7COCSb7f7c5w+1iijK1pRebOk=";
++    hash = "sha256-7J2vmIPrkDMJEbtR5rae7YydvdVDjoZK3JDuVaX+nu0=";
    };
  
-   strictDeps = true;
+   cargoVendorDir = "vendor";
+@@ -37,7 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cargo
+     desktop-file-utils
+-    libglycin.patchVendorHook
+     meson
+     ninja
+     pkg-config
+@@ -48,7 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     glib
++    libglycin
+     libglycin.setupHook
++    libglycin-gtk4
+     glycin-loaders
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-base
+@@ -65,8 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace src/meson.build --replace-fail \
+-      "'src' / rust_target / meson.project_name()" \
+-      "'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name()"
++      "'cp', cargo_target / rust_target / meson.project_name()" \
++      "'cp', cargo_target / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name()"
+   '';
+ 
+   preFixup = ''
