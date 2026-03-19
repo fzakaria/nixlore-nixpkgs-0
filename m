@@ -1,19 +1,23 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update LightGBM links
-Date: Thu, 19 Mar 2026 04:45:23 +0000
-Message-ID: <499973.r3972813999@nixpkgs.nixlore.dev>
-In-Reply-To: <499973@nixpkgs.nixlore.dev>
-References: <499973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zeroclaw: add nixos module
+Date: Thu, 19 Mar 2026 07:49:42 +0000
+Message-ID: <500045.rc2958387790@nixpkgs.nixlore.dev>
+In-Reply-To: <500045.rc2936671171@nixpkgs.nixlore.dev>
+References: <500045@nixpkgs.nixlore.dev> <500045.rc2936671171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499973#pullrequestreview-3972813999
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2958387790
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
+> @@ -23,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-6EVUk+wp3Rjhk/q2htXq41TMD+rGFO0nJbVWNbLWj5U=";
+>    };
+>  
+> +  patches = [ ./serde-default-autonomyconfig.patch ];
+> +
 
-Alright! LGTM, thanks for your contribution to nixpkgs :)
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+This is now entirely gone
