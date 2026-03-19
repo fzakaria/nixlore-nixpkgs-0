@@ -1,253 +1,115 @@
 From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/82] nixos/tests: add nspawn container bittorrent integration test
-Date: Thu, 19 Mar 2026 06:10:14 +0000
-Message-ID: <501226.patch.1bbcf46376e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/82] nixos/tests: add nspawn container integration test
+Date: Thu, 19 Mar 2026 06:10:15 +0000
+Message-ID: <501226.patch.930f45eb5a22@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/1bbcf46376e44727de14d235136db84fe9e8967f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/930f45eb5a22ddfdf0566a05e53a40f532572326
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Jeremy Fleischman <jeremyfleischman@gmail.com>
 ---
- nixos/tests/all-tests.nix                  |   1 +
- nixos/tests/test-containers-bittorrent.nix | 215 +++++++++++++++++++++
- 2 files changed, 216 insertions(+)
- create mode 100644 nixos/tests/test-containers-bittorrent.nix
+ nixos/tests/all-tests.nix       |  1 +
+ nixos/tests/test-containers.nix | 76 +++++++++++++++++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 nixos/tests/test-containers.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 39542f1e683a..99ddaeea55d0 100644
+index 99ddaeea55d0..15bb03eaf6b5 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
 @@ -1592,6 +1592,7 @@ in
    teleports = runTest ./teleports.nix;
    temporal = runTest ./temporal.nix;
    terminal-emulators = handleTest ./terminal-emulators.nix { };
-+  test-containers-bittorrent = runTest ./test-containers-bittorrent.nix;
++  test-containers = runTest ./test-containers.nix;
+   test-containers-bittorrent = runTest ./test-containers-bittorrent.nix;
    thanos = runTest ./thanos.nix;
    thelounge = handleTest ./thelounge.nix { };
-   tiddlywiki = runTest ./tiddlywiki.nix;
-diff --git a/nixos/tests/test-containers-bittorrent.nix b/nixos/tests/test-containers-bittorrent.nix
+diff --git a/nixos/tests/test-containers.nix b/nixos/tests/test-containers.nix
 new file mode 100644
-index 000000000000..aeac191cdc2e
+index 000000000000..b5db58658891
 --- /dev/null
-+++ b/nixos/tests/test-containers-bittorrent.nix
-@@ -0,0 +1,215 @@
-+# This test runs a Bittorrent tracker on one machine, and verifies
-+# that two client machines can download the torrent using
-+# `aria2c'.  The first client (behind a NAT router) downloads
-+# from the initial seeder running on the tracker.  Then we kill the
-+# initial seeder.  The second client downloads from the first client,
-+# which only works if the first client successfully uses the UPnP-IGD
-+# protocol to poke a hole in the NAT.
++++ b/nixos/tests/test-containers.nix
+@@ -0,0 +1,76 @@
++{ pkgs, ... }:
++{
++  name = "test-containers";
++  meta.maintainers = with pkgs.lib.maintainers; [ jfly ];
 +
-+# We use aria2 as the initial seeder because transmission
-+# fails in the sandbox because of systemd hardening settings,
-+# namely MountAPIVFS=yes, so we get the following error:
-+
-+# $ journalctl --unit transmission.service
-+# (n-daemon)[417]: transmission.service: Failed to create destination mount point node '/run/transmission/run/host/.os-release-stage/', ignoring: Read-only file system
-+# (n-daemon)[417]: transmission.service: Failed to mount /run/systemd/propagate/.os-release-stage to /run/transmission/run/host/.os-release-stage/: No such file or directory
-+# (n-daemon)[417]: transmission.service: Failed to set up mount namespacing: /run/host/.os-release-stage/: No such file or directory
-+# (n-daemon)[417]: transmission.service: Failed at step NAMESPACE spawning /nix/store/zfksw9bllp95pl45d1nxmpd2lks42bkj-transmission-4.0.6/bin/transmission-daemon: No such file or directory
-+# systemd[1]: transmission.service: Main process exited, code=exited, status=226/NAMESPACE
-+
-+{ lib, hostPkgs, ... }:
-+
-+let
-+
-+  # Some random file to serve.
-+  file = hostPkgs.hello.src;
-+
-+  internalRouterAddress = "192.168.3.1";
-+  internalClient1Address = "192.168.3.2";
-+
-+  # cannot use documentation networks (198.51.100.0/24 or 192.0.2.0/24) here
-+  # because miniupnpd recognizes them as such and refuses to work with them
-+  # https://github.com/miniupnp/miniupnp/blob/2a74cb2f27cacf06d2b50c187e8f90aa1f5c2528/miniupnpd/miniupnpd.c#L998
-+  externalRouterAddress = "80.100.100.1";
-+  externalClient2Address = "80.100.100.2";
-+  externalTrackerAddress = "80.100.100.3";
-+
-+  download-dir = "/tmp/aria2-downloads";
-+  peerConfig =
-+    { pkgs, ... }:
-+    {
-+      environment.systemPackages = [
-+        pkgs.aria2
-+        pkgs.transmission_4 # only needed for transmission-create
++  nodes = {
++    n1 = {
++      networking.firewall.enable = false;
++      virtualisation.vlans = [ 1 ];
++    };
++    n2 = {
++      networking.firewall.enable = false;
++      virtualisation.vlans = [
++        2
 +      ];
 +    };
-+in
-+
-+{
-+  name = "bittorrent";
-+  meta = {
-+    maintainers = [
-+      lib.maintainers.kmein
-+    ];
 +  };
 +
 +  containers = {
-+    tracker =
-+      { pkgs, ... }:
-+      {
-+        imports = [ peerConfig ];
-+
-+        virtualisation.vlans = [ 1 ];
-+        networking.firewall.enable = false;
-+        networking.interfaces.eth1.ipv4.addresses = [
-+          {
-+            address = externalTrackerAddress;
-+            prefixLength = 24;
-+          }
-+        ];
-+
-+        # We need Apache on the tracker to serve the torrents.
-+        services.httpd = {
-+          enable = true;
-+          virtualHosts = {
-+            "torrentserver.org" = {
-+              adminAddr = "foo@example.org";
-+              documentRoot = "/tmp";
-+            };
-+          };
-+        };
-+        services.opentracker.enable = true;
-+      };
-+
-+    router =
-+      { pkgs, containers, ... }:
-+      {
-+        virtualisation.vlans = [
-+          1
-+          2
-+        ];
-+        networking.nat.enable = true;
-+        networking.nat.internalInterfaces = [ "eth2" ];
-+        networking.nat.externalInterface = "eth1";
-+        networking.firewall.enable = true;
-+        networking.firewall.trustedInterfaces = [ "eth2" ];
-+        networking.interfaces.eth0.ipv4.addresses = [ ];
-+        networking.interfaces.eth1.ipv4.addresses = [
-+          {
-+            address = externalRouterAddress;
-+            prefixLength = 24;
-+          }
-+        ];
-+        networking.interfaces.eth2.ipv4.addresses = [
-+          {
-+            address = internalRouterAddress;
-+            prefixLength = 24;
-+          }
-+        ];
-+        networking.nftables.enable = true;
-+        services.miniupnpd = {
-+          enable = true;
-+          externalInterface = "eth1";
-+          internalIPs = [ "eth2" ];
-+          appendConfig = ''
-+            ext_ip=${externalRouterAddress}
-+          '';
-+        };
-+      };
-+
-+    client1 =
-+      { pkgs, containers, ... }:
-+      {
-+        imports = [ peerConfig ];
-+        environment.systemPackages = [ pkgs.miniupnpc ];
-+
-+        virtualisation.vlans = [ 2 ];
-+        networking.interfaces.eth0.ipv4.addresses = [ ];
-+        networking.interfaces.eth1.ipv4.addresses = [
-+          {
-+            address = internalClient1Address;
-+            prefixLength = 24;
-+          }
-+        ];
-+        networking.defaultGateway = internalRouterAddress;
-+        networking.firewall.enable = false;
-+      };
-+
-+    client2 =
-+      { pkgs, ... }:
-+      {
-+        imports = [ peerConfig ];
-+
-+        virtualisation.vlans = [ 1 ];
-+        networking.interfaces.eth0.ipv4.addresses = [ ];
-+        networking.interfaces.eth1.ipv4.addresses = [
-+          {
-+            address = externalClient2Address;
-+            prefixLength = 24;
-+          }
-+        ];
-+        networking.firewall.enable = false;
-+      };
++    c1 = {
++      networking.firewall.enable = false;
++      virtualisation.vlans = [ 1 ];
++    };
++    c2 = {
++      networking.firewall.enable = false;
++      virtualisation.vlans = [ 2 ];
++    };
++    c12 = {
++      networking.firewall.enable = false;
++      virtualisation.vlans = [
++        1
++        2
++      ];
++    };
 +  };
 +
-+  testScript =
-+    { containers, ... }:
-+    ''
-+      start_all()
++  testScript = /* python */ ''
++    c1.start()
++    c2.start()
++    c12.start()
 +
-+      # Wait for network and miniupnpd.
-+      router.systemctl("start network-online.target")
-+      router.wait_for_unit("network-online.target")
-+      router.wait_for_unit("miniupnpd")
++    c1.succeed("echo hello > /hello.txt")
++    c1.copy_from_vm("/hello.txt")
 +
-+      # Create the torrent.
-+      tracker.succeed("mkdir -p ${download-dir}")
-+      tracker.succeed(
-+          "cp ${file} ${download-dir}/test.tar.bz2"
-+      )
-+      tracker.succeed(
-+          "transmission-create ${download-dir}/test.tar.bz2 --private --tracker http://${externalTrackerAddress}:6969/announce --outfile /tmp/test.torrent"
-+      )
-+      tracker.succeed("chmod 644 /tmp/test.torrent")
++    c1.systemctl("start network-online.target")
++    c2.systemctl("start network-online.target")
++    c12.systemctl("start network-online.target")
++    c1.wait_for_unit("network-online.target")
++    c2.wait_for_unit("network-online.target")
++    c12.wait_for_unit("network-online.target")
 +
-+      # Start the tracker
-+      tracker.systemctl("start network-online.target")
-+      tracker.wait_for_unit("network-online.target")
-+      tracker.wait_for_unit("opentracker.service")
-+      tracker.wait_for_open_port(6969)
++    # Confirm containers in vlan 1 can talk to each other.
++    c1.succeed("ping -c 1 c12")
++    c12.succeed("ping -c 1 c1")
 +
-+      # --- Start the initial seeder using aria2 ---
-+      # https://stackoverflow.com/a/44528978
-+      tracker.execute(
-+          "aria2c --enable-dht=false --seed-time=999 --dir=${download-dir} "
-+          "-V --seed-ratio=0.0 "
-+          "/tmp/test.torrent >/dev/null &"
-+      )
++    # Confirm containers in vlan 2 can talk to each other.
++    # <<< c2.succeed("ping -c 1 c12")  # <<< TODO: this doesn't work because c12's "primary ip" is for vlan 1
++    c12.succeed("ping -c 1 c2")
 +
-+      # --- Wait until the tracker shows we are seeding ---
-+      tracker.wait_until_succeeds("curl -s http://localhost:6969/stats | grep -q 'serving 1 torrents'")
++    # Confirm containers in separate vlans cannot talk to each other.
++    c1.fail("ping -c 1 -W 1 c2")
 +
-+      # Now we should be able to download from the client behind the NAT.
-+      tracker.wait_for_unit("httpd")
++    n1.start()
++    n2.start()
++    n1.systemctl("start network-online.target")
++    n2.systemctl("start network-online.target")
++    n1.wait_for_unit("network-online.target")
++    n2.wait_for_unit("network-online.target")
 +
-+      def connect_from(machine):
-+          machine.systemctl("start network-online.target")
-+          machine.wait_for_unit("network-online.target")
-+          machine.execute(
-+              "aria2c --enable-dht=false --seed-time=999 --dir=${download-dir} "
-+              "http://${externalTrackerAddress}/test.torrent >/dev/null &"
-+          )
-+          machine.wait_until_succeeds(
-+              "cmp ${download-dir}/test.tar.bz2 ${file}"
-+          ) # Wait for download to finish and verify
-+
-+      connect_from(client1)
-+
-+      # --- Bring down the initial seeder ---
-+      tracker.succeed("pkill aria2c")
-+
-+      # Now download from the second client.  This can only succeed if
-+      # the first client created a NAT hole in the router.
-+      connect_from(client2)
-+    '';
++    # <<< # Confirm containers and nodes in the same vlan can talk to each other.
++    # <<< c1.succeed("ping -c 1 n1")
++    # <<< n1.succeed("ping -c 1 c1")
++    # <<< c2.succeed("ping -c 1 n2")
++    # <<< n2.succeed("ping -c 1 c2")
++  '';
 +}
