@@ -1,16 +1,29 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi: 10.1.85 -> 10.1.89
-Date: Thu, 19 Mar 2026 07:29:54 +0000
-Message-ID: <501181.c4088337683@nixpkgs.nixlore.dev>
-In-Reply-To: <501181@nixpkgs.nixlore.dev>
-References: <501181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volanta: 1.15.3 -> 1.16.3
+Date: Thu, 19 Mar 2026 07:36:09 +0000
+Message-ID: <501134.c4088362576@nixpkgs.nixlore.dev>
+In-Reply-To: <501134@nixpkgs.nixlore.dev>
+References: <501134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501181#issuecomment-4088337683
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501134#issuecomment-4088362576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A security advisory with a 10.0 CVSS was published for the old release (10.1.85 and earlier), so 10.1.89 should find its way as fast as possible into nixpkgs.
-https://community.ui.com/releases/Security-Advisory-Bulletin-062-062/c29719c0-405e-4d4a-8f26-e343e99f931b
+@SirBerg wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: SirBerg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SirBerg is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
