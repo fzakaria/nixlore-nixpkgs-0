@@ -1,27 +1,19 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: fix type hints in extract-docstrings
-Date: Thu, 19 Mar 2026 12:17:39 +0000
-Message-ID: <501294.r3974706748@nixpkgs.nixlore.dev>
-In-Reply-To: <501294@nixpkgs.nixlore.dev>
-References: <501294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix tray icon context menu of Qt 5 apps on KDE
+Date: Thu, 19 Mar 2026 12:22:56 +0000
+Message-ID: <501275.c4089762936@nixpkgs.nixlore.dev>
+In-Reply-To: <501275@nixpkgs.nixlore.dev>
+References: <501275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501294#pullrequestreview-3974706748
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501275#issuecomment-4089762936
+X-GitHub-Login: DDoSolitary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> Looking at the list of affected packages, can we maybe just switch to Qt6 versions of those and drop more KF5 instead? Which of those packages are causing issues for you?
 
-Updates the NixOS test-driver docstring extraction helper to use modern Python type-hint syntax, aligning it with the project’s existing Python (3.10+) typing style and resolving type-hint inconsistencies.
+The dependency chain is: Any Qt 5 apps running on KDE => kdePackages.plasma-integration.qt5 (which provides a platform theme plugin for Qt 5 apps) => libsForQt5.knotifications (for the KStatusNotifierItem interface)
 
-**Changes:**
-- Remove the unused `typing.List` import.
-- Replace `List[...]` annotations with built-in generics `list[...]` in function signatures.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
-
-You can also share your feedback on Copilot code review. [Take the survey](https://www.surveymonkey.com/r/XP6L3XJ).
+For me the main user of Qt 5 is KeePassXC, which has not migrated to Qt 6 yet. https://github.com/keepassxreboot/keepassxc/issues/7774
