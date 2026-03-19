@@ -1,47 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] wayshot: 1.4.5 -> 1.4.6
-Date: Thu, 19 Mar 2026 19:39:11 +0000
-Message-ID: <501400.patch.ed99d76eadbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.eth-utils: 5.3.1 -> 6.0.0
+Date: Thu, 19 Mar 2026 19:39:12 +0000
+Message-ID: <501400.patch.dabae94bd3f9@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/ed99d76eadbcc6f7bf1f51e2458c25777179adb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/dabae94bd3f900f9e582dd56e631e96dab989280
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wayshot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/eth-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wayshot/package.nix b/pkgs/by-name/wa/wayshot/package.nix
-index 861453201317..bdb701fd0a9c 100644
---- a/pkgs/by-name/wa/wayshot/package.nix
-+++ b/pkgs/by-name/wa/wayshot/package.nix
-@@ -12,13 +12,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wayshot";
--  version = "1.4.5";
-+  version = "1.4.6";
+diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
+index 1b3815a5d9f1..de900bd0fe23 100644
+--- a/pkgs/development/python-modules/eth-utils/default.nix
++++ b/pkgs/development/python-modules/eth-utils/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "eth-utils";
+-  version = "5.3.1";
++  version = "6.0.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "waycrate";
-     repo = "wayshot";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Xw3UN0linKp0jcAYYE0eX7x/bQ97gIQPDCIY9tlEhN4=";
-+    hash = "sha256-RaOe00+Dy+zgdEkfF5hJrJ/lSA2vrsZWVoDsTc3uwpw=";
+     owner = "ethereum";
+     repo = "eth-utils";
+     tag = "v${version}";
+-    hash = "sha256-uyUsX9jX2KumrERrIc6nXloH0G+rQeKzFMwex+Mh3eM=";
++    hash = "sha256-U1RSKaLw/gDg4lMjkTwR/Wfb5wqQctML9CDZBILMBys=";
    };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libGL
-     wayland
-   ];
--  cargoHash = "sha256-z5cqpC+Yt0PsEj9iab+7buO+OudbtzNYJulEUE10eZY=";
-+  cargoHash = "sha256-zuRl0WxS9MyyRsCpbFlVKN+5FasIbfkXutaM3Gmic04=";
  
-   passthru.updateScript = nix-update-script { };
- 
+   build-system = [ setuptools ];
