@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DogeTheBeast" <DogeTheBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: set strict error handling in installer script
-Date: Thu, 19 Mar 2026 17:55:14 +0000
-Message-ID: <501155.c4092148429@nixpkgs.nixlore.dev>
-In-Reply-To: <501155@nixpkgs.nixlore.dev>
-References: <501155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Autoswitch virtualenv init
+Date: Thu, 19 Mar 2026 18:15:22 +0000
+Message-ID: <501136.rc2961854337@nixpkgs.nixlore.dev>
+In-Reply-To: <501136.rc2959652038@nixpkgs.nixlore.dev>
+References: <501136@nixpkgs.nixlore.dev> <501136.rc2959652038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501155#issuecomment-4092148429
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501136#discussion_r2961854337
+X-GitHub-Login: DogeTheBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/au/autoswitch-virtualenv/package.nix b/pkgs/by-name/au/autoswitch-virtualenv/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      --replace "/bin/ls" "${pkgs.coreutils}/bin/ls" \
+> +      --replace "/bin/mkdir" "${pkgs.coreutils}/bin/mkdir"
+> +  '';
+> +
+> +  meta = {
+> +    description = "A simple and quick ZSH plugin that switches python virtualenvs automatically as you move between directories.";
+> +    homepage = "https://github.com/MichaelAquilina/zsh-autoswitch-virtualenv";
+> +    license = lib.licenses.gpl3;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2871
+Plus
