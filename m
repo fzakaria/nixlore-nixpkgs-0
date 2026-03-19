@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tencentcloud-sdk-python: 3.1.57 -> 3.1.59
-Date: Thu, 19 Mar 2026 03:37:39 +0000
-Message-ID: <501210.patch.81008d355fa5@nixpkgs.nixlore.dev>
-In-Reply-To: <501210@nixpkgs.nixlore.dev>
-References: <501210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.6.19 -> 2.6.20
+Date: Thu, 19 Mar 2026 03:38:08 +0000
+Message-ID: <501208.c4087556347@nixpkgs.nixlore.dev>
+In-Reply-To: <501208@nixpkgs.nixlore.dev>
+References: <501208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501210/commits/81008d355fa58f61de3a18374a239af2e4bdeed9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501208#issuecomment-4087556347
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 80524bc7a637..865a00511b5c 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.57";
-+  version = "3.1.59";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-NGzeYKGBA3+UoBX0vK31ApCgmjS9NnBiL44Ona42SfM=";
-+    hash = "sha256-nsXskyXHRzxr6ZIve11xfBLTjdmUu9WVRIG0qoIi0xE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501208`
+Commit: [`15f0c9232483a06184ebc3fd09861537d1c2d964`](https://github.com/NixOS/nixpkgs/commit/15f0c9232483a06184ebc3fd09861537d1c2d964) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15f0c9232483a06184ebc3fd09861537d1c2d964..pull/501208/head))
+Merge: [`ba4e6c067e3b2465f60ab00b01b52cf8e4cee49d`](https://github.com/NixOS/nixpkgs/commit/ba4e6c067e3b2465f60ab00b01b52cf8e4cee49d)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23278523156
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
