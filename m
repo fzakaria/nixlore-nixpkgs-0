@@ -1,51 +1,37 @@
-From: "winston" <hey@winston.sh>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_034/100]_gnome-maps:_49.4_=E2=86=92_50.0?=
-Date: Thu, 19 Mar 2026 11:26:18 +0000
-Message-ID: <501286.patch.43d90d098bc4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_035/100]_gnome-mines:_49.0.1_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 11:26:19 +0000
+Message-ID: <501286.patch.53ef1e4f8457@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/43d90d098bc4cfed114be3733c21f348dc64c0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/53ef1e4f8457e77e3bc9d3cf529257e8a200daee
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/49.4...50.0
+https://gitlab.gnome.org/GNOME/gnome-mines/-/compare/49.0.1...50.0
 ---
- pkgs/by-name/gn/gnome-maps/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-mines/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
-index 2dec463685f3..9e3456043be0 100644
---- a/pkgs/by-name/gn/gnome-maps/package.nix
-+++ b/pkgs/by-name/gn/gnome-maps/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  blueprint-compiler,
-   meson,
-   ninja,
-   gettext,
-@@ -30,16 +31,17 @@
+diff --git a/pkgs/by-name/gn/gnome-mines/package.nix b/pkgs/by-name/gn/gnome-mines/package.nix
+index 09a1a6925067..12117b860d92 100644
+--- a/pkgs/by-name/gn/gnome-mines/package.nix
++++ b/pkgs/by-name/gn/gnome-mines/package.nix
+@@ -20,11 +20,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-maps";
--  version = "49.4";
+   pname = "gnome-mines";
+-  version = "49.0.1";
 +  version = "50.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
--    hash = "sha256-hvqvWNQNauDy9fN8nA3TEsPuKqTlElsfSjHv5Kn4BLA=";
-+    hash = "sha256-CmbgGr0s8Eink7D4OrKkFWAGB18n4bKJb9gohpTRNm4=";
+     url = "mirror://gnome/sources/gnome-mines/${lib.versions.major finalAttrs.version}/gnome-mines-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-iwygXAM7PCWZyZL4jr2UyysMjjiOoMAq5x2yb0P1bIQ=";
++    hash = "sha256-nTpEEi0Er3h8ZKhp75DdVOp1AOW0i+RXxtZNmydz+58=";
    };
  
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
    nativeBuildInputs = [
-+    blueprint-compiler
-     gettext
-     meson
-     ninja
