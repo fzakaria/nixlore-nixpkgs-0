@@ -1,54 +1,73 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "Jake Leahy" <jake@leahy.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nim_lk: apply patch to fix nil in 2.2.8
-Date: Thu, 19 Mar 2026 09:45:27 +0000
-Message-ID: <501273.patch.54dea25e3587@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] nim-unwrapped-2_2: Remove the undeclared identifier
+Date: Thu, 19 Mar 2026 09:45:28 +0000
+Message-ID: <501273.patch.a1d90b15a3e4@nixpkgs.nixlore.dev>
 In-Reply-To: <501273@nixpkgs.nixlore.dev>
 References: <501273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501273/commits/54dea25e3587cd1546d419b88d5c9dc7683e0f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501273/commits/a1d90b15a3e48417f1d505aabdff18d712ba54e8
 X-GitHub-Login: ire4ever1190
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nim_lk/nil.patch   | 13 +++++++++++++
- pkgs/by-name/ni/nim_lk/package.nix |  4 ++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/by-name/ni/nim_lk/nil.patch
+ pkgs/by-name/ni/nim-unwrapped/openssl.patch | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nim_lk/nil.patch b/pkgs/by-name/ni/nim_lk/nil.patch
-new file mode 100644
-index 000000000000..3f50a480c44b
---- /dev/null
-+++ b/pkgs/by-name/ni/nim_lk/nil.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/nim_lk.nim b/src/nim_lk.nim
-+index 09ced9d..45c5ddc 100644
-+--- a/src/nim_lk.nim
-++++ b/src/nim_lk.nim
-+@@ -573,7 +573,7 @@ proc update(bom: JsonNode; bomRef: string; byName: bool): bool =
-+   let comp = bom.getComponent(bomRef, byName)
-+   assert not comp.isNil
-+   var bomRef = comp{"bom-ref"}.getStr
-+-  assert not bomRef.isNil
-++  assert bomRef != ""
-+   var suitableRefFound = false
-+   let extRefs = comp{"externalReferences"}
-+   for extRef in extRefs.elems:
-diff --git a/pkgs/by-name/ni/nim_lk/package.nix b/pkgs/by-name/ni/nim_lk/package.nix
-index 99e921819f17..e08ad1d06ad9 100644
---- a/pkgs/by-name/ni/nim_lk/package.nix
-+++ b/pkgs/by-name/ni/nim_lk/package.nix
-@@ -23,6 +23,10 @@ buildNimSbom (finalAttrs: {
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  patches = [
-+    ./nil.patch
-+  ];
-+
-   postFixup = ''
-     wrapProgram $out/bin/nim_lk \
-       --suffix PATH : ${
+diff --git a/pkgs/by-name/ni/nim-unwrapped/openssl.patch b/pkgs/by-name/ni/nim-unwrapped/openssl.patch
+index 8cbc2a4cf26e..95dbcab1c52b 100644
+--- a/pkgs/by-name/ni/nim-unwrapped/openssl.patch
++++ b/pkgs/by-name/ni/nim-unwrapped/openssl.patch
+@@ -48,21 +48,21 @@ index e659746ee..dfb2d3cf2 100644
+        SSLeay()
+  
+ -    proc ERR_load_BIO_strings*() {.cdecl, dynlib: DLLUtilName, importc.}
+-+    proc ERR_load_BIO_strings*() {.cdecl, gimportc.}
+++    proc ERR_load_BIO_strings*() {.cdecl, importc.}
+    else:
+ -    proc OPENSSL_init_ssl*(opts: uint64, settings: uint8): cint {.cdecl, dynlib: DLLSSLName, importc, discardable.}
+-+    proc OPENSSL_init_ssl*(opts: uint64, settings: uint8): cint {.cdecl, gimportc, discardable.}
+++    proc OPENSSL_init_ssl*(opts: uint64, settings: uint8): cint {.cdecl, importc, discardable.}
+      proc SSL_library_init*(): cint {.discardable.} =
+        ## Initialize SSL using OPENSSL_init_ssl for OpenSSL >= 1.1.0
+        return OPENSSL_init_ssl(0.uint64, 0.uint8)
+  
+ -    proc TLS_method*(): PSSL_METHOD {.cdecl, dynlib: DLLSSLName, importc.}
+-+    proc TLS_method*(): PSSL_METHOD {.cdecl, gimportc.}
+++    proc TLS_method*(): PSSL_METHOD {.cdecl, importc.}
+      proc SSLv23_method*(): PSSL_METHOD =
+        TLS_method()
+  
+ -    proc OpenSSL_version_num(): culong {.cdecl, dynlib: DLLUtilName, importc.}
+-+    proc OpenSSL_version_num(): culong {.cdecl, gimportc.}
+++    proc OpenSSL_version_num(): culong {.cdecl, importc.}
+  
+      proc getOpenSSLVersion*(): culong =
+        ## Return OpenSSL version as unsigned long
+@@ -71,13 +71,13 @@ index e659746ee..dfb2d3cf2 100644
+  
+    when defined(libressl) or defined(openssl10):
+ -    proc SSL_state(ssl: SslPtr): cint {.cdecl, dynlib: DLLSSLName, importc.}
+-+    proc SSL_state(ssl: SslPtr): cint {.cdecl, gimportc.}
+++    proc SSL_state(ssl: SslPtr): cint {.cdecl, importc.}
+      proc SSL_in_init*(ssl: SslPtr): cint {.inline.} =
+        SSL_state(ssl) and SSL_ST_INIT
+    else:
+ -    proc SSL_in_init*(ssl: SslPtr): cint {.cdecl, dynlib: DLLSSLName, importc.}
+ -    proc SSL_CTX_set_ciphersuites*(ctx: SslCtx, str: cstring): cint {.cdecl, dynlib: DLLSSLName, importc.}
+-+    proc SSL_in_init*(ssl: SslPtr): cint {.cdecl, gimportc.}
+++    proc SSL_in_init*(ssl: SslPtr): cint {.cdecl, importc.}
+ +    proc SSL_CTX_set_ciphersuites*(ctx: SslCtx, str: cstring): cint {.cdecl, importc.}
+  
+    template OpenSSL_add_all_algorithms*() = discard
+@@ -89,7 +89,7 @@ index e659746ee..dfb2d3cf2 100644
+ +  proc SSLv23_client_method*(): PSSL_METHOD {.cdecl, importc.}
+ +  proc SSLv2_method*(): PSSL_METHOD {.cdecl, importc.}
+ +  proc SSLv3_method*(): PSSL_METHOD {.cdecl, importc.}
+-+  proc CRYPTO_set_mem_functions(a,b,c: pointer){.cdecl, gimportc.}
+++  proc CRYPTO_set_mem_functions(a,b,c: pointer){.cdecl, importc.}
+  
+  else:
+    # Here we're trying to stay compatible between openssl versions. Some
