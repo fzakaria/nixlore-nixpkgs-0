@@ -1,48 +1,32 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "Simon Gardling" <titaniumtown@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uppaal: fix blank window on Wayland
-Date: Thu, 19 Mar 2026 17:23:18 +0000
-Message-ID: <501370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uppaal: fix blank window on Wayland
+Date: Thu, 19 Mar 2026 17:23:19 +0000
+Message-ID: <501370.patch.37245a63b555@nixpkgs.nixlore.dev>
+In-Reply-To: <501370@nixpkgs.nixlore.dev>
+References: <501370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501370/commits/37245a63b555a01579d0555710f4694886f0ca12
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `_JAVA_AWT_WM_NONREPARENTING=1` to the wrapper to make the display not white on Wayland. Before this it was completely blank and I was very confused!
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501370
-base-commit: a6857e68f1f9427f098d2844c5e6817be1cfcf1f
+ pkgs/by-name/up/uppaal/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/up/uppaal/package.nix b/pkgs/by-name/up/uppaal/package.nix
+index a2ef8f764987..ad8f57da5c36 100644
+--- a/pkgs/by-name/up/uppaal/package.nix
++++ b/pkgs/by-name/up/uppaal/package.nix
+@@ -64,7 +64,8 @@ stdenvNoCC.mkDerivation rec {
+     makeWrapper $out/lib/uppaal/uppaal $out/bin/uppaal \
+       --set JAVA_HOME ${jdk17} \
+       --set PATH $out/lib/uppaal:$PATH \
+-      --prefix _JAVA_OPTIONS " " "-Dawt.useSystemAAFontSettings=gasp"
++      --prefix _JAVA_OPTIONS " " "-Dawt.useSystemAAFontSettings=gasp" \
++      --set _JAVA_AWT_WM_NONREPARENTING 1 # Java Swing renders a blank window on Wayland without this
+ 
+     runHook postInstall
+   '';
