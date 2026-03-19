@@ -1,33 +1,37 @@
-From: "nitinbhat972" <nitinbhat972@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] cwal: add nitinbhat972 as maintainer
-Date: Thu, 19 Mar 2026 19:38:48 +0000
-Message-ID: <501400.patch.8ec9d015d5fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] peergos: 1.21.0 -> 1.22.0
+Date: Thu, 19 Mar 2026 19:38:49 +0000
+Message-ID: <501400.patch.9a082436fa80@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/8ec9d015d5fc0b66bcabfb3cf001b1f24d23157f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/9a082436fa80095fc52ce42f4d02c016bd491f28
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cw/cwal/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/pe/peergos/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cw/cwal/package.nix b/pkgs/by-name/cw/cwal/package.nix
-index b535acffaa57..87e6ebfd2b89 100644
---- a/pkgs/by-name/cw/cwal/package.nix
-+++ b/pkgs/by-name/cw/cwal/package.nix
-@@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Only;
-     mainProgram = "cwal";
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ gustlik501 ];
-+    maintainers = with lib.maintainers; [
-+      gustlik501
-+      nitinbhat972
-+    ];
+diff --git a/pkgs/by-name/pe/peergos/package.nix b/pkgs/by-name/pe/peergos/package.nix
+index 040abc8ce358..850192c2131b 100644
+--- a/pkgs/by-name/pe/peergos/package.nix
++++ b/pkgs/by-name/pe/peergos/package.nix
+@@ -41,12 +41,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "peergos";
+-  version = "1.21.0";
++  version = "1.22.0";
+   src = fetchFromGitHub {
+     owner = "Peergos";
+     repo = "web-ui";
+     rev = "v${version}";
+-    hash = "sha256-8wklL5qVqpMeDN72oJ7hRm8d9qP63zM64VJJmyCWPJQ=";
++    hash = "sha256-0/kLWX3IbVH5FnffIER/VK2PJpJXOyBECc1upvEcWHI=";
+     fetchSubmodules = true;
    };
- })
+ 
