@@ -1,27 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "sm-idk" <sm-idk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.amd-aiter: init at 0.1.11-post1
-Date: Thu, 19 Mar 2026 19:22:13 +0000
-Message-ID: <499014.rc2962220355@nixpkgs.nixlore.dev>
-In-Reply-To: <499014.rc2960714621@nixpkgs.nixlore.dev>
-References: <499014@nixpkgs.nixlore.dev> <499014.rc2960714621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: 1.105.4 -> 1.110
+Date: Thu, 19 Mar 2026 20:37:06 +0000
+Message-ID: <498881.c4093147336@nixpkgs.nixlore.dev>
+In-Reply-To: <498881@nixpkgs.nixlore.dev>
+References: <498881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499014#discussion_r2962220355
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498881#issuecomment-4093147336
+X-GitHub-Login: sm-idk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/amd-aiter/default.nix b/pkgs/development/python-modules/amd-aiter/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    hash = "sha256-9CCSmEw0kIoxERhtkKhBkaAGx42kCssH7IPjTgbg9LA=";
-> +  };
-> +
-> +  postPatch = ''
-> +    rmdir 3rdparty/composable_kernel
-> +    ln -sf ${rocmPackages.composable_kernel.src} 3rdparty/composable_kernel
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail '"flydsl==0.0.1.dev95158637"' ""
+## `nixpkgs-review` result
 
-fine to patch it out like this if `pythonRelaxDeps = [ "flydsl"]` isn't working.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498881`
+Commit: `25fc92caa41403b1ea5386d681999c6380e807ee`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
