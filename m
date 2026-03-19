@@ -1,33 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BronzeDeer" <BronzeDeer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.yesoreyeram-infinity-datasource: 3.7.3 -> 3.7.4
-Date: Thu, 19 Mar 2026 21:18:36 +0000
-Message-ID: <501420.patch.713890740f28@nixpkgs.nixlore.dev>
-In-Reply-To: <501420@nixpkgs.nixlore.dev>
-References: <501420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] delve: add shell completion files
+Date: Thu, 19 Mar 2026 21:19:19 +0000
+Message-ID: <501421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501420/commits/713890740f283647702cebdc9edf5e20255c520b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501421
+X-GitHub-Login: BronzeDeer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/yesoreyeram-infinity-datasource/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding shellCompletionFiles in the same manner as any other go cli based on cobra.
+Compare [kubectl](https://github.com/NixOS/nixpkgs/blob/b40629efe5d6ec48dd1efba650c797ddbd39ace0/pkgs/by-name/ku/kubectl/package.nix#L26)
+Things done
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
-index 59c204316e5f..dcf2f6ddd3de 100644
---- a/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "yesoreyeram-infinity-datasource";
--  version = "3.7.3";
--  zipHash = "sha256-fsBbEbb8Uys/w/vnMN15WDpYbw4heztH5G30ol2uD0g=";
-+  version = "3.7.4";
-+  zipHash = "sha256-XRMbMRzTYGnoIN6rXefhiigZ6FX6MkF2yjlwB3bMqDQ=";
-   meta = {
-     description = "Visualize data from JSON, CSV, XML, GraphQL and HTML endpoints in Grafana";
-     license = lib.licenses.asl20;
+added shellCompletionFiles call to installPhase
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501421
+base-commit: 3a813e37cc79a85eace0be43a9928b88b40b3383
