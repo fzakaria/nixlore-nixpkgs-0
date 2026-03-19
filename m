@@ -1,15 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "mootfrost" <mootfrost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grocy: enforce data directory presence
-Date: Thu, 19 Mar 2026 13:34:53 +0000
-Message-ID: <500821.c4090179434@nixpkgs.nixlore.dev>
-In-Reply-To: <500821@nixpkgs.nixlore.dev>
-References: <500821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ramus: init at 2.0.2
+Date: Thu, 19 Mar 2026 13:52:54 +0000
+Message-ID: <500972.rc2960208065@nixpkgs.nixlore.dev>
+In-Reply-To: <500972.rc2959714902@nixpkgs.nixlore.dev>
+References: <500972@nixpkgs.nixlore.dev> <500972.rc2959714902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500821#issuecomment-4090179434
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500972#discussion_r2960208065
+X-GitHub-Login: mootfrost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this is a nitpick, but could you change your commit and PR title to `nixos/grocy: enforce data directory presence` since this is related to the module and not the package?
+> diff --git a/pkgs/by-name/ra/ramus/package.nix b/pkgs/by-name/ra/ramus/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  self = stdenv.mkDerivation (finalAttrs: {
+> +    pname = "ramus";
+> +    version = "2.0.2";
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "Vitaliy-Yakovchuk";
+> +      repo = "ramus";
+> +      rev = "v${finalAttrs.version}";
+
+changed rev to tag
