@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] cockpit: 357 -> 359
-Date: Thu, 19 Mar 2026 19:39:53 +0000
-Message-ID: <501400.patch.db05e94d2d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] luaPackages: add .editorconfig for generated-packages.nix
+Date: Thu, 19 Mar 2026 19:39:54 +0000
+Message-ID: <501400.patch.db28443b8822@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/db05e94d2d9f7d4ee055314f343a93c0dedd4b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/db28443b882233e0fa261f06259daa36196171fd
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+generated-packages.nix now contains longDescription generated from the
+lua rockspecs. We have little control over the description written by
+authors, so they contain tabs and trailing spaces that trigger
+editorconfig errors.
+Ignore them.
 
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 3972a43790b3..e962b1da1466 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -53,13 +53,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit";
--  version = "357";
-+  version = "359";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit";
-     tag = finalAttrs.version;
--    hash = "sha256-4KckFQmFin0dkq9ouHRXSrkmlmsTRtAcW8Ln/Vjhylc=";
-+    hash = "sha256-iYPBGd2G+IH0z8zNoUh4Aw7uMqKOTWa+ozl/SEtsZUY=";
-     fetchSubmodules = true;
-   };
- 
+bump
+---
+ pkgs/development/lua-modules/.editorconfig | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 pkgs/development/lua-modules/.editorconfig
+
+diff --git a/pkgs/development/lua-modules/.editorconfig b/pkgs/development/lua-modules/.editorconfig
+new file mode 100644
+index 000000000000..7a4cbee6f316
+--- /dev/null
++++ b/pkgs/development/lua-modules/.editorconfig
+@@ -0,0 +1,4 @@
++[generated-packages.nix]
++charset = unset
++indent_style = unset
++trim_trailing_whitespace = unset
