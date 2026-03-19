@@ -1,17 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid using `default.target` in typical system-level systemd unit
-Date: Thu, 19 Mar 2026 14:11:08 +0000
-Message-ID: <495691.c4090429284@nixpkgs.nixlore.dev>
-In-Reply-To: <495691@nixpkgs.nixlore.dev>
-References: <495691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix cygwin build
+Date: Thu, 19 Mar 2026 14:28:12 +0000
+Message-ID: <495836.rc2960458546@nixpkgs.nixlore.dev>
+In-Reply-To: <495836.patch.61934ea6abaa@nixpkgs.nixlore.dev>
+References: <495836@nixpkgs.nixlore.dev> <495836.patch.61934ea6abaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495691#issuecomment-4090429284
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495836#discussion_r2960458546
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1 PR for each module change. Use git to find people worked on that module and ping them for review.
+> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+> @@ -37,15 +42,22 @@ let
+> [...]
+> +    nativeBuildInputs =
+> +      lib.optionals (lib.versionAtLeast version "9.0") [
+> +        # Only used to detect the presence of zlib. Could be replaced with a stub.
+> +        zip
+> +      ]
+> +      ++ lib.optional (
+> +        !lib.systems.equals stdenv.hostPlatform stdenv.buildPlatform
+> +      ) deterministic-host-uname
 
-Why not just various treewide pr's to staging (if being 500 or more rebuilds) or master?
+this is a general cross-build fix
