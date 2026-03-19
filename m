@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nixos-generate-config: reorder LUKS and LVM
-Date: Thu, 19 Mar 2026 18:39:28 +0000
-Message-ID: <501317.closed.1773945568@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 18:39:29 +0000
+Message-ID: <501317.reopened.1773945569@nixpkgs.nixlore.dev>
 In-Reply-To: <501317@nixpkgs.nixlore.dev>
 References: <501317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
