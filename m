@@ -1,51 +1,75 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coconut: add missing dependency
-Date: Thu, 19 Mar 2026 01:27:44 +0000
-Message-ID: <501193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tstr: init at 0.4.0.post1
+Date: Thu, 19 Mar 2026 01:27:45 +0000
+Message-ID: <501193.patch.68c96a05a4d0@nixpkgs.nixlore.dev>
+In-Reply-To: <501193@nixpkgs.nixlore.dev>
+References: <501193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501193/commits/68c96a05a4d0f553d3f2c704800738f6ee0dfaf5
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://hydra.nixos.org/build/323311831
-- https://hydra.nixos.org/build/323311833
-- https://hydra.nixos.org/build/323311834
-- https://hydra.nixos.org/build/323311835
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501193
-base-commit: 79240a28a89217aa52b0baa6fe605b88d72cdde1
+ .../python-modules/tstr/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tstr/default.nix
+
+diff --git a/pkgs/development/python-modules/tstr/default.nix b/pkgs/development/python-modules/tstr/default.nix
+new file mode 100644
+index 000000000000..f68eb29a87af
+--- /dev/null
++++ b/pkgs/development/python-modules/tstr/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pytestCheckHook,
++  pytest-cov-stub,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "tstr";
++  version = "0.4.0.post1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ilotoki0804";
++    repo = "tstr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0IWisLpgJETGCBk1cqOnmlf1yvpNUajEiY+Qn2gxH0w=";
++  };
++
++  build-system = [ hatchling ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
++
++  pythonImportsCheck = [ "tstr" ];
++
++  meta = {
++    description = "Backports of various template string utilities";
++    license = [ lib.licenses.asl20 ];
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c13dc795c296..49b96b21c7c2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19691,6 +19691,8 @@ self: super: with self; {
+ 
+   tsplib95 = callPackage ../development/python-modules/tsplib95 { };
+ 
++  tstr = callPackage ../development/python-modules/tstr { };
++
+   tt-flash = callPackage ../development/python-modules/tt-flash { };
+ 
+   tt-tools-common = callPackage ../development/python-modules/tt-tools-common { };
