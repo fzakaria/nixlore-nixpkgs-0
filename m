@@ -1,41 +1,54 @@
-From: "winston" <hey@winston.sh>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_tinysparql:_3.10.1_=E2=86=92_3.11.0?=
-Date: Thu, 19 Mar 2026 11:27:09 +0000
-Message-ID: <501286.patch.3f2855367f6d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_vte:_0.82.3_=E2=86=92_0.84.0?=
+Date: Thu, 19 Mar 2026 11:27:10 +0000
+Message-ID: <501286.patch.ed6935e0403b@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/3f2855367f6d66d6d8e649591763cd73a30eff90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/ed6935e0403b84615ed09c716de218882aa93e8d
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tinysparql/-/compare/3.10.1...3.11.0
+https://gitlab.gnome.org/GNOME/vte/-/compare/0.82.3...0.84.0
 ---
- pkgs/by-name/ti/tinysparql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vt/vte/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
-index 88d9f88f13f3..ef5ebcaae69e 100644
---- a/pkgs/by-name/ti/tinysparql/package.nix
-+++ b/pkgs/by-name/ti/tinysparql/package.nix
-@@ -34,7 +34,7 @@
+diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
+index 710b78aaa85c..21e5d6e42162 100644
+--- a/pkgs/by-name/vt/vte/package.nix
++++ b/pkgs/by-name/vt/vte/package.nix
+@@ -39,7 +39,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "tinysparql";
--  version = "3.10.1";
-+  version = "3.11.0";
+   pname = "vte";
+-  version = "0.82.3";
++  version = "0.84.0";
  
    outputs = [
      "out"
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "mirror://gnome/sources/tinysparql/${lib.versions.majorMinor version}/tinysparql-${version}.tar.xz";
--    hash = "sha256-Wn8+eJ22ZxpVDtYoDtT2CmC+p3No2pK+aNx9jX4jAmU=";
-+    hash = "sha256-AR51ilPzERKoxFcA/WA5rlVhfw2scBGdnt2vwDz2j+U=";
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-bcYnj2/uMNB9GgPiujM1sepOjSlWzrWdhhlDEV2TCoU=";
++    hash = "sha256-BBTjFYODaut4eNol9nxRX36IeZF+zDfJLia4Po2Pw+M=";
    };
  
-   strictDeps = true;
+   patches = [
+@@ -61,12 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://git.alpinelinux.org/aports/plain/community/vte3/fix-W_EXITCODE.patch?id=4d35c076ce77bfac7655f60c4c3e4c86933ab7dd";
+       hash = "sha256-FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
+     })
+-
+-    # https://gitlab.gnome.org/GNOME/vte/-/merge_requests/11
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/vte/-/commit/f672ed15a88dd3e25c33aa0a5ef6f6d291a6d5c7.patch";
+-      hash = "sha256-JdLDild5j7marvR5n2heW9YD00+bwzJIoxDlzO5r/6w=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
