@@ -1,27 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.11] homebox: 0.21.0 -> 0.24.0
-Date: Thu, 19 Mar 2026 03:30:25 +0000
-Message-ID: <501209.c4087515029@nixpkgs.nixlore.dev>
-In-Reply-To: <501209@nixpkgs.nixlore.dev>
-References: <501209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.6.19 -> 2.6.20
+Date: Thu, 19 Mar 2026 03:31:53 +0000
+Message-ID: <501208.r3972604611@nixpkgs.nixlore.dev>
+In-Reply-To: <501208@nixpkgs.nixlore.dev>
+References: <501208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501209#issuecomment-4087515029
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501208#pullrequestreview-3972604611
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 501209`
-Commit: `5a430860329e6ffa5bd1f6784a401a9ceb5a8cdb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- homebox
+Reviewed-by: qweered <qweered@users.noreply.github.com>
