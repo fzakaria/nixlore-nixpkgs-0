@@ -1,15 +1,15 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Thu, 19 Mar 2026 09:55:15 +0000
-Message-ID: <478109.c4088993413@nixpkgs.nixlore.dev>
-In-Reply-To: <478109@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: 2.31.2 -> 2.31.3
+Date: Thu, 19 Mar 2026 10:33:05 +0000
+Message-ID: <478158.c4089176726@nixpkgs.nixlore.dev>
+In-Reply-To: <478158@nixpkgs.nixlore.dev>
+References: <478158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#issuecomment-4088993413
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478158#issuecomment-4089176726
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Terribly sorry for that! Neither me nor the CI caught it. Didn't build the manuals because my commits didn't touch the manuals. There is a corresponding docs PR in the works at #479968 which should fix the failures. I'll rebase it ASAP.
+@philiptaron @Ericson2314 the backport to 25.11 failed. However, this contains an important bug fix for users of nix on darwin. Is there a way this could be backported?
