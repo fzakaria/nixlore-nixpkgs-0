@@ -1,47 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] xremap: 0.14.18 -> 0.14.19
-Date: Thu, 19 Mar 2026 19:39:57 +0000
-Message-ID: <501400.patch.1ad4b6bfc436@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] oniux: 0.9.0 -> 0.10.0
+Date: Thu, 19 Mar 2026 19:39:58 +0000
+Message-ID: <501400.patch.ce16811f2687@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/1ad4b6bfc436063a842fdabe6cc3370ebc43f7cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/ce16811f2687655ade4bee7d374f3a7323295696
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xr/xremap/package.nix | 6 +++---
+ pkgs/by-name/on/oniux/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-index 470012be3e07..0df804557fb3 100644
---- a/pkgs/by-name/xr/xremap/package.nix
-+++ b/pkgs/by-name/xr/xremap/package.nix
-@@ -58,13 +58,13 @@ assert (
- );
+diff --git a/pkgs/by-name/on/oniux/package.nix b/pkgs/by-name/on/oniux/package.nix
+index d84e74976219..7b024b54b4ea 100644
+--- a/pkgs/by-name/on/oniux/package.nix
++++ b/pkgs/by-name/on/oniux/package.nix
+@@ -7,17 +7,17 @@
+ }:
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xremap${variant.suffix or ""}";
--  version = "0.14.18";
-+  version = "0.14.19";
+   pname = "oniux";
+-  version = "0.9.0";
++  version = "0.10.0";
  
-   src = fetchFromGitHub {
-     owner = "xremap";
-     repo = "xremap";
+   src = fetchFromGitLab {
+     domain = "gitlab.torproject.org";
+     owner = "tpo/core";
+     repo = "oniux";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-bn5Qq3pcrxTKUBfMkoK1xtLl4c4tHafe74REMQS+cz8=";
-+    hash = "sha256-t/eSUFYTZ41uJJLjmMOWiV9ffYJjDVw+fy0P3XnvJ40=";
+-    hash = "sha256-IfCUq2TnG6y5zC2qT4wU5Pq9PLuPsi4Qd8ts4uib4f0=";
++    hash = "sha256-ys6RjLyfhoAIiIlf8pv971txPubobY627jhk84HZhsw=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildNoDefaultFeatures = true;
-   buildFeatures = variant.features;
+-  cargoHash = "sha256-bSBl+IBuBfqU6QowikS7Gan2k3o1OqK7shGB4gCvPRw=";
++  cargoHash = "sha256-4sXCZ2P4HFsW3g/CSIB2gwBMSddNXzdIav1tSWWOO9A=";
  
--  cargoHash = "sha256-MJ41A8hUurevmy9MX1qB32T8J4KaZO/gDA96CmTuIBU=";
-+  cargoHash = "sha256-Ypujuqz8TNLNfNB1NizjZoOK2VL+a4MY7c/aGIcCjns=";
- 
-   passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
- 
+   nativeBuildInputs = [
+     perl
