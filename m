@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shira: 1.7.1-unstable-2025-08-31 -> 1.8.2
-Date: Wed, 18 Mar 2026 23:25:44 +0000
-Message-ID: <497114.merged.1773876344@nixpkgs.nixlore.dev>
-In-Reply-To: <497114@nixpkgs.nixlore.dev>
-References: <497114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtPaint: 3.50.12 -> 3.50.14
+Date: Thu, 19 Mar 2026 00:10:30 +0000
+Message-ID: <497084.r3971701793@nixpkgs.nixlore.dev>
+In-Reply-To: <497084@nixpkgs.nixlore.dev>
+References: <497084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497114
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497084#pullrequestreview-3971701793
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42066e337ed293bc5cd9574023401ea8c57bf3f8.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
