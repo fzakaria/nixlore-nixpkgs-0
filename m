@@ -1,54 +1,37 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_086/100]_vte:_0.82.3_=E2=86=92_0.84.0?=
-Date: Thu, 19 Mar 2026 11:27:10 +0000
-Message-ID: <501286.patch.ed6935e0403b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_087/100]_xdg-desktop-portal-gnome:_49.0_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 11:27:11 +0000
+Message-ID: <501286.patch.6ccecd0fbd53@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/ed6935e0403b84615ed09c716de218882aa93e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/6ccecd0fbd533e006cacd662154f297d828ef88b
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.82.3...0.84.0
+https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/compare/49.0...50.0
 ---
- pkgs/by-name/vt/vte/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index 710b78aaa85c..21e5d6e42162 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -39,7 +39,7 @@
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
+index e7ecf7ff7168..95c538036275 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
+@@ -23,11 +23,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.82.3";
-+  version = "0.84.0";
- 
-   outputs = [
-     "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "xdg-desktop-portal-gnome";
+-  version = "49.0";
++  version = "50.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    hash = "sha256-bcYnj2/uMNB9GgPiujM1sepOjSlWzrWdhhlDEV2TCoU=";
-+    hash = "sha256-BBTjFYODaut4eNol9nxRX36IeZF+zDfJLia4Po2Pw+M=";
+     url = "mirror://gnome/sources/xdg-desktop-portal-gnome/${lib.versions.major finalAttrs.version}/xdg-desktop-portal-gnome-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-QB2vzfjLkR8JwI0oE/d03YZBJ6v8qT/0yvH8TJtexNI=";
++    hash = "sha256-zu7y+2izSz9mo97wozKiKnCvJyZB+2xQBlt6L949V1k=";
    };
- 
-   patches = [
-@@ -61,12 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://git.alpinelinux.org/aports/plain/community/vte3/fix-W_EXITCODE.patch?id=4d35c076ce77bfac7655f60c4c3e4c86933ab7dd";
-       hash = "sha256-FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
-     })
--
--    # https://gitlab.gnome.org/GNOME/vte/-/merge_requests/11
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/vte/-/commit/f672ed15a88dd3e25c33aa0a5ef6f6d291a6d5c7.patch";
--      hash = "sha256-JdLDild5j7marvR5n2heW9YD00+bwzJIoxDlzO5r/6w=";
--    })
-   ];
  
    nativeBuildInputs = [
