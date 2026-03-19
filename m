@@ -1,52 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windsurf: 1.9577.24 -> 1.9577.42
-Date: Thu, 19 Mar 2026 16:57:07 +0000
-Message-ID: <501361.patch.e73482af9d64@nixpkgs.nixlore.dev>
-In-Reply-To: <501361@nixpkgs.nixlore.dev>
-References: <501361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_openafs:_1.8.13.2_?= =?utf-8?q?=E2=86=92_1.8.14?=
+Date: Thu, 19 Mar 2026 16:58:10 +0000
+Message-ID: <501350.c4091689196@nixpkgs.nixlore.dev>
+In-Reply-To: <501350@nixpkgs.nixlore.dev>
+References: <501350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501361/commits/e73482af9d64268b0cfd88c0e2ac4f9ce3552642
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501350#issuecomment-4091689196
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+@andersk wants to merge this PR.
 
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index 425d6ad797f1..1e521801cb47 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "1.9577.24",
-+    "version": "1.9577.42",
-     "vscodeVersion": "1.108.2",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/73ca2d6aa880de1bc504ad960c1ab79c9248d476/Windsurf-darwin-arm64-1.9577.24.zip",
--    "sha256": "327d6edcf1d91eb83c41117cce786daaa1562d4eb4181cc398ed200d3e3a941e"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/7e8af359f28ba41297041a60f16d418da912df8c/Windsurf-darwin-arm64-1.9577.42.zip",
-+    "sha256": "4e85c090a36997925eb534e76bfe48e5b8bbfa5f38a86a735c156ff1c8c64afc"
-   },
-   "x86_64-darwin": {
--    "version": "1.9577.24",
-+    "version": "1.9577.42",
-     "vscodeVersion": "1.108.2",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/73ca2d6aa880de1bc504ad960c1ab79c9248d476/Windsurf-darwin-x64-1.9577.24.zip",
--    "sha256": "bdb95617ca4934b964926d73ed7e27d41a521c7127ff720c2b9bb8d250baf96b"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/7e8af359f28ba41297041a60f16d418da912df8c/Windsurf-darwin-x64-1.9577.42.zip",
-+    "sha256": "71b0db5bfd87ac21400a848fcb776c0d89775958049a6f4b1dadf5fe73d7792d"
-   },
-   "x86_64-linux": {
--    "version": "1.9577.24",
-+    "version": "1.9577.42",
-     "vscodeVersion": "1.108.2",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/73ca2d6aa880de1bc504ad960c1ab79c9248d476/Windsurf-linux-x64-1.9577.24.tar.gz",
--    "sha256": "e577e52ab428a4dfdd3ce6e130aa7e42c74bf9a7c7e14743a8e1a94f31e552cf"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/7e8af359f28ba41297041a60f16d418da912df8c/Windsurf-linux-x64-1.9577.42.tar.gz",
-+    "sha256": "371a4e33673ad407c726fb61101a93b66b7e308bbc2f7a8e858cf6d395e00630"
-   }
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
