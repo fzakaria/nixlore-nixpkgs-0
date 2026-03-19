@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.CakeMLExtraction: init at 0.1.0
-Date: Thu, 19 Mar 2026 07:01:05 +0000
-Message-ID: <501175.c4088224816@nixpkgs.nixlore.dev>
-In-Reply-To: <501175@nixpkgs.nixlore.dev>
-References: <501175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mixing-station: init at 2.8.0
+Date: Thu, 19 Mar 2026 07:04:22 +0000
+Message-ID: <501143.r3973223960@nixpkgs.nixlore.dev>
+In-Reply-To: <501143@nixpkgs.nixlore.dev>
+References: <501143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501175#issuecomment-4088224816
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501143#pullrequestreview-3973223960
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/443
+Approved.
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
