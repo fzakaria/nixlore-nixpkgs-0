@@ -1,27 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Thu, 19 Mar 2026 18:59:03 +0000
-Message-ID: <500971.rc2962106711@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.r3977319570@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.r3977319570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel-agent: add dataDir option
+Date: Thu, 19 Mar 2026 19:16:50 +0000
+Message-ID: <500866.r3977421660@nixpkgs.nixlore.dev>
+In-Reply-To: <500866@nixpkgs.nixlore.dev>
+References: <500866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2962106711
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500866#pullrequestreview-3977421660
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py
-> @@ -49,15 +59,28 @@ class Pattern(TypedDict):
-> [...]
-> -def symlink_parents(p: Path) -> List[Path]:
-> +def symlink_paths_closure(p: Path) -> List[Path]:
-> +    """Traverses a chain of symlinks to collect every intermediate path up to the final destination."""
-> +
->      out = []
-> -    while p.is_symlink() and p not in out:
-> +    while p.is_symlink():
->          parent = p.readlink()
+Approved.
 
-I find the word "parent" confusing here. Wouldn't a better word be "target"?
+Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
