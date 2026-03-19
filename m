@@ -1,33 +1,46 @@
-From: "Alex James" <git@alextjam.es>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/82] python3Packages.pyfuse3: limit platforms to Linux
-Date: Thu, 19 Mar 2026 06:10:49 +0000
-Message-ID: <501226.patch.e422aa3ab42c@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/82] ruff: 0.15.5 -> 0.15.6
+Date: Thu, 19 Mar 2026 06:10:50 +0000
+Message-ID: <501226.patch.a2f32ae25cee@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/e422aa3ab42c0b73718bda6bc7186e7d174bce98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/a2f32ae25cee6d62bbd794c4cb44db3067605339
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyfuse3 currently depends on some Linux-only headers [1] and does not
-build on Darwin. Update meta.platforms to reflect this.
-
-[1]: https://github.com/libfuse/pyfuse3/issues/121
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.6
+Diff: https://github.com/astral-sh/ruff/compare/0.15.5...0.15.6
 ---
- pkgs/development/python-modules/pyfuse3/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
-index c7b2a766feea..96af3308d5b0 100644
---- a/pkgs/development/python-modules/pyfuse3/default.nix
-+++ b/pkgs/development/python-modules/pyfuse3/default.nix
-@@ -62,5 +62,6 @@ buildPythonPackage rec {
-       dotlambda
-     ];
-     changelog = "https://github.com/libfuse/pyfuse3/blob/${src.tag}/Changes.rst";
-+    platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 0ff8cbb186a7..72235a369e99 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,18 +16,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.15.5";
++  version = "0.15.6";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-bemgVXV/Bkp0aXmWX+R6Aas2/naOx0XEGp0ofh+vyyM=";
++    hash = "sha256-a8A9FdfrGCyg6TdunsZcXqAzeXb9pCWO/02f9Nl5juU=";
    };
- }
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-NaWWX6EAVkEg/KQ+Up0t2fh/24fnTo6i5dDZoOWErjg=";
++  cargoHash = "sha256-TD5FLdi4YJwDzJpCctNKYxUNj/VgMnB/OBp3exk3cZw=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
