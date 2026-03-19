@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.31 -> 0.5.0, add update script
-Date: Thu, 19 Mar 2026 13:05:04 +0000
-Message-ID: <495854.reopened.1773925504@nixpkgs.nixlore.dev>
-In-Reply-To: <495854@nixpkgs.nixlore.dev>
-References: <495854@nixpkgs.nixlore.dev>
+Subject: Re: Avoid using `default.target` in typical system-level systemd unit
+Date: Thu, 19 Mar 2026 14:11:08 +0000
+Message-ID: <495691.c4090429284@nixpkgs.nixlore.dev>
+In-Reply-To: <495691@nixpkgs.nixlore.dev>
+References: <495691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495854
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495691#issuecomment-4090429284
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> 1 PR for each module change. Use git to find people worked on that module and ping them for review.
+
+Why not just various treewide pr's to staging (if being 500 or more rebuilds) or master?
