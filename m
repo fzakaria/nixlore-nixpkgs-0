@@ -1,51 +1,57 @@
-From: "Joel Pepper" <pepper@bronze-deer.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delve: add shell completion files
-Date: Thu, 19 Mar 2026 21:19:20 +0000
-Message-ID: <501421.patch.6b4efecad47d@nixpkgs.nixlore.dev>
-In-Reply-To: <501421@nixpkgs.nixlore.dev>
-References: <501421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rubymarshal: fix build
+Date: Thu, 19 Mar 2026 21:20:58 +0000
+Message-ID: <501422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501421/commits/6b4efecad47dbe18ce564481a575dd78c4689f1c
-X-GitHub-Login: BronzeDeer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501422
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/delve/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+- python313Packages.rubymarshal
+  - https://hydra.nixos.org/build/322432026
+  - https://hydra.nixos.org/build/322432025
+  - https://hydra.nixos.org/build/322432027
+  - https://hydra.nixos.org/build/322432024
+- python314Packages.rubymarshal
+  - https://hydra.nixos.org/build/322470921
+  - https://hydra.nixos.org/build/322470919
+  - https://hydra.nixos.org/build/322470920
+  - https://hydra.nixos.org/build/322470918
 
-diff --git a/pkgs/by-name/de/delve/package.nix b/pkgs/by-name/de/delve/package.nix
-index 5d81b4d509a6..b7f00122b70a 100644
---- a/pkgs/by-name/de/delve/package.nix
-+++ b/pkgs/by-name/de/delve/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   stdenv,
-   nix-update-script,
-+  installShellFiles,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -23,6 +24,8 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = null;
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   subPackages = [ "cmd/dlv" ];
- 
-   ldflags = [
-@@ -48,6 +51,11 @@ buildGoModule (finalAttrs: {
-     # add symlink for vscode golang extension
-     # https://github.com/golang/vscode-go/blob/master/docs/debugging.md#manually-installing-dlv-dap
-     ln $out/bin/dlv $out/bin/dlv-dap
-+
-+    installShellCompletion --cmd dlv \
-+      --bash <($out/bin/dlv completion bash) \
-+      --fish <($out/bin/dlv completion fish) \
-+      --zsh <($out/bin/dlv completion zsh)
-   '';
- 
-   # delve doesn't support --version
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501422
+base-commit: 3a813e37cc79a85eace0be43a9928b88b40b3383
