@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OldUser101" <OldUser101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 2.249.0 -> 2.250.0
-Date: Thu, 19 Mar 2026 20:58:40 +0000
-Message-ID: <501412.patch.71337c8ffcff@nixpkgs.nixlore.dev>
-In-Reply-To: <501412@nixpkgs.nixlore.dev>
-References: <501412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-shell: 4.6.7 -> 4.7.1
+Date: Thu, 19 Mar 2026 20:59:11 +0000
+Message-ID: <501377.c4093255821@nixpkgs.nixlore.dev>
+In-Reply-To: <501377@nixpkgs.nixlore.dev>
+References: <501377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501412/commits/71337c8ffcff9d6e74d4cfdc2b1fd87c3b28276b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501377#issuecomment-4093255821
+X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Audio: Native Pipewire spectrum (no external Cava needed)
+> 
+> Are we depending on cava anywhere and if so can we drop it?
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 16d16b6def89..ee5f2467fd8f 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.249.0";
-+  version = "2.250.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-UciTe0IibBLlYzAKfBp8WPVMSF6lgutWkvmZAjRyuBQ=";
-+    hash = "sha256-7urvJb2X18XM+ZbdHKuda82IU/ZYBpRAxJhHAAdw3oc=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-pGpA/C9tO2NQQcBxKDllLehcp6bMN5K/CBXktRUGP3g=";
-+  npmDepsHash = "sha256-ALmyzbWogE+6Yma6Ul9ATuF7QaG1NwZoVCh5pH01vns=";
- 
-   nativeBuildInputs = [
-     prisma_6
+It's still referenced in some source files upstream, though it seems to work fine without it. I'll leave the option present, but disabled by default.
