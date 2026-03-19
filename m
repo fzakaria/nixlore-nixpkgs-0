@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: dry-activate no longer outputs service changes
-Date: Thu, 19 Mar 2026 20:50:58 +0000
-Message-ID: <501386.c4093216575@nixpkgs.nixlore.dev>
-In-Reply-To: <501386@nixpkgs.nixlore.dev>
-References: <501386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vex-tui: 2.0.1 -> 2.0.2
+Date: Thu, 19 Mar 2026 20:52:38 +0000
+Message-ID: <501355.merged.1773953558@nixpkgs.nixlore.dev>
+In-Reply-To: <501355@nixpkgs.nixlore.dev>
+References: <501355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501386#issuecomment-4093216575
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501355
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also get the messed-up-newlines output with other subcommands, but it’s inconsistent.
+Merged into master as 43b3eaaa86c0cf095cadd6de9cd74fa05ad5553f.
