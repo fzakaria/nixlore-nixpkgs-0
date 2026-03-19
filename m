@@ -1,156 +1,62 @@
-From: "example" <test@example.org>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] river-classic: 0.3.14 -> 0.3.15
-Date: Thu, 19 Mar 2026 19:40:12 +0000
-Message-ID: <501400.patch.c85df05b2245@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] jetbrains.datagrip: 2025.3.5 -> 2026.1
+Date: Thu, 19 Mar 2026 19:40:13 +0000
+Message-ID: <501400.patch.dc90fde27be5@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/c85df05b2245458bd91548c376e5e3b3019d95ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/dc90fde27be5b07facff492bc2c7dd9d31f9c744
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/river/river-classic/releases/tag/v0.3.15
-Diff: https://codeberg.org/river/river-classic/compare/v0.3.14...v0.3.15
 ---
- .../ri/river-classic/build.zig.zon.nix        |  6 +--
- pkgs/by-name/ri/river-classic/package.nix     | 43 +++++++++++--------
- 2 files changed, 27 insertions(+), 22 deletions(-)
+ .../editors/jetbrains/ides/datagrip.nix       | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ri/river-classic/build.zig.zon.nix b/pkgs/by-name/ri/river-classic/build.zig.zon.nix
-index f4a5ffb891f9..ea192810be72 100644
---- a/pkgs/by-name/ri/river-classic/build.zig.zon.nix
-+++ b/pkgs/by-name/ri/river-classic/build.zig.zon.nix
-@@ -22,10 +22,10 @@ linkFarm "zig-packages" [
+diff --git a/pkgs/applications/editors/jetbrains/ides/datagrip.nix b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
+index f250a2214cb6..bcb7c530099f 100644
+--- a/pkgs/applications/editors/jetbrains/ides/datagrip.nix
++++ b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
+@@ -12,20 +12,20 @@ let
+   # update-script-start: urls
+   urls = {
+     x86_64-linux = {
+-      url = "https://download.jetbrains.com/datagrip/datagrip-2025.3.5.tar.gz";
+-      hash = "sha256-s9Zw7SUhmAzjhTf52nEerXNaP0l7kO/6J35xFtKf6TQ=";
++      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.tar.gz";
++      hash = "sha256-iO08H4cMYVKx2p1iJsKqooC5YNGIjTbdqwnM98JC2W8=";
      };
-   }
-   {
--    name = "wlroots-0.19.3-jmOlcuL_AwBHhLCwpFsXbTizE3q9BugFmGX-XIxqcPMc";
-+    name = "wlroots-0.20.0-jmOlcmtCBADS6eoJ6mkeiSNZkibrhD-c5Qwn-LiM86r1";
-     path = fetchzip {
--      url = "https://codeberg.org/ifreund/zig-wlroots/archive/v0.19.3.tar.gz";
--      hash = "sha256-rw2bafYcXTxMUtWF9ae++h0RjSfuvpCnIHGLrbLfQTQ=";
-+      url = "https://codeberg.org/ifreund/zig-wlroots/archive/v0.20.0.tar.gz";
-+      hash = "sha256-QblQBVsDV2kSj31jqmVVi4hQUXuv8bsRgRMaCqlNxNM=";
+     aarch64-linux = {
+-      url = "https://download.jetbrains.com/datagrip/datagrip-2025.3.5-aarch64.tar.gz";
+-      hash = "sha256-75OME+CICrLNkUT0tFqzUe/qAGtCGNKC6kAGeTuSK6w=";
++      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1-aarch64.tar.gz";
++      hash = "sha256-8omllZC5WbYOsXsZ6JTVaDNh/QIyUVgmw3zBwY2nfkY=";
      };
-   }
-   {
-diff --git a/pkgs/by-name/ri/river-classic/package.nix b/pkgs/by-name/ri/river-classic/package.nix
-index 802fa35f1da5..c6fd94300ef4 100644
---- a/pkgs/by-name/ri/river-classic/package.nix
-+++ b/pkgs/by-name/ri/river-classic/package.nix
-@@ -1,38 +1,42 @@
- {
--  lib,
--  stdenv,
-   callPackage,
-   fetchFromCodeberg,
-+  lib,
-   libGL,
--  libx11,
-   libevdev,
-   libinput,
-+  libx11,
-   libxkbcommon,
-   pixman,
-   pkg-config,
-   scdoc,
-+  stdenv,
-   udev,
-   versionCheckHook,
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
--  wlroots_0_19,
--  xwayland,
--  zig_0_15,
-   withManpages ? true,
-+  wlroots_0_20,
-+  xwayland,
-   xwaylandSupport ? true,
-+  zig_0_15,
- }:
- 
-+let
-+  wlroots = wlroots_0_20;
-+  zig = zig_0_15;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "river-classic";
--  version = "0.3.14";
-+  version = "0.3.15";
- 
-   outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
- 
-   src = fetchFromCodeberg {
-     owner = "river";
-     repo = "river-classic";
--    hash = "sha256-UhWA7jmBDhktHqHds06C0GY+xzlQZZezYopsLmIAGgI=";
-+    hash = "sha256-zVUbLojSyCOOz3+DR9J9nQpNNuboG5/moCGjQx2ZI8w=";
-     tag = "v${finalAttrs.version}";
+     x86_64-darwin = {
+-      url = "https://download.jetbrains.com/datagrip/datagrip-2025.3.5.dmg";
+-      hash = "sha256-FkTK5hu3GloxzzlAuXJUI3G5w84YvzIYtfa0h6hDZ5w=";
++      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.dmg";
++      hash = "sha256-UBKNSUVhzJ932Ja7rrugKzqlzxiE5Ynv91yDT6onCNM=";
+     };
+     aarch64-darwin = {
+-      url = "https://download.jetbrains.com/datagrip/datagrip-2025.3.5-aarch64.dmg";
+-      hash = "sha256-lE0b8s37mBHJ7e0iHfKSW/9vpE95d/+wpjIgkcGDcr8=";
++      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1-aarch64.dmg";
++      hash = "sha256-V7ip2Er8bQL0feLvovF/rpJpCTYM/MhEywNax91F8Gk=";
+     };
    };
+   # update-script-end: urls
+@@ -39,8 +39,8 @@ mkJetBrainsProduct {
+   product = "DataGrip";
  
-@@ -42,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     wayland-scanner
-     xwayland
--    zig_0_15
-+    zig
-   ]
-   ++ lib.optional withManpages scdoc;
+   # update-script-start: version
+-  version = "2025.3.5";
+-  buildNumber = "253.31033.21";
++  version = "2026.1";
++  buildNumber = "261.22158.299";
+   # update-script-end: version
  
-@@ -55,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     udev
-     wayland
-     wayland-protocols
--    wlroots_0_19
-+    wlroots
-   ]
-   ++ lib.optional xwaylandSupport libx11;
- 
-@@ -67,8 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional xwaylandSupport "-Dxwayland";
- 
-   postInstall = ''
--    install contrib/river.desktop -Dt $out/share/wayland-sessions
--    install -Dm755 example/init -t $out/example/
-+    install -Dm644 contrib/river.desktop --target-directory=$out/share/wayland-sessions
-+    install -Dm755 example/init --target-directory=$out/example
-   '';
- 
-   doInstallCheck = true;
-@@ -81,24 +85,25 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    homepage = "https://codeberg.org/river/river-classic";
-     description = "Dynamic tiling wayland compositor";
-     longDescription = ''
--      river-classic is a dynamic tiling Wayland compositor with flexible runtime
--      configuration.
-+      river-classic is a dynamic tiling Wayland compositor with
-+      flexible runtime configuration.
- 
--      It is a fork of river 0.3 intended for users that are happy with how river 0.3
--      works and do not wish to deal with the majorly breaking changes planned for
--      the river 0.4.0 release.
-+      It is a fork of [river](https://codeberg.org/river/river) 0.3
-+      intended for users that are happy with how river 0.3 works and
-+      do not wish to deal with the majorly breaking changes from the
-+      river 0.4.0 release.
-     '';
-     changelog = "https://codeberg.org/river/river-classic/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://codeberg.org/river/river-classic";
-     license = lib.licenses.gpl3Only;
-+    mainProgram = "river";
-     maintainers = with lib.maintainers; [
-       adamcstephens
-       moni
-       rodrgz
-     ];
--    mainProgram = "river";
-     platforms = lib.platforms.linux;
-   };
- })
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
