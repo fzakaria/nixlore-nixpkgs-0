@@ -1,46 +1,59 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.gtk3: fix build add missing dependencies
-Date: Thu, 19 Mar 2026 08:01:27 +0000
-Message-ID: <501253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.gtk3: fix build add missing dependencies
+Date: Thu, 19 Mar 2026 08:01:28 +0000
+Message-ID: <501253.patch.ab63eaf5d166@nixpkgs.nixlore.dev>
+In-Reply-To: <501253@nixpkgs.nixlore.dev>
+References: <501253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501253/commits/ab63eaf5d166e7e5e0c1793c19fb9241477e9172
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501253
-base-commit: 87349adfc9863980917843b11c2b1c061bf2d27c
+ .../development/ruby-modules/gem-config/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index b95cca64c699..e4e5d20c3e42 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -125,6 +125,7 @@
+   libsysprof-capture,
+   imlib2,
+   autoSignDarwinBinariesHook,
++  systemd,
+ }@args:
+ 
+ let
+@@ -483,6 +484,11 @@ in
+       glib
+       libsysprof-capture
+       pcre2
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      util-linux
++      libselinux
++      libsepol
+     ];
+   };
+ 
+@@ -491,12 +497,13 @@ in
+       binutils
+       pkg-config
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ DarwinTools ];
++    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+       util-linux
+       libselinux
+       libsepol
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ DarwinTools ];
++      systemd
++    ];
+     propagatedBuildInputs = [
+       atk
+       gdk-pixbuf
