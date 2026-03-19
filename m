@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 1.6.0 -> 1.6.1
-Date: Thu, 19 Mar 2026 06:41:49 +0000
-Message-ID: <501234.patch.7cfdf9c58c7f@nixpkgs.nixlore.dev>
-In-Reply-To: <501234@nixpkgs.nixlore.dev>
-References: <501234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monkeys-audio: add an updater script, drop `-std=` override
+Date: Thu, 19 Mar 2026 06:42:32 +0000
+Message-ID: <501232.c4088151004@nixpkgs.nixlore.dev>
+In-Reply-To: <501232@nixpkgs.nixlore.dev>
+References: <501232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501234/commits/7cfdf9c58c7f7e7f575fbe09bf04ca6b164763dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501232#issuecomment-4088151004
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index cb078263c739..8e996458adf5 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-BnFI517pXKsHQ8AJMRzAlXBTLMLhjyEasIhZdSHtyC0=";
-+    hash = "sha256-DbcJJ9FL9LPCQrg6lGa5N9KC8stXLdaMI+2hKAiZFxQ=";
-   };
- 
--  npmDepsHash = "sha256-R7DISsTJv/DDi8uJTWF+6/P8K86BguxtZNsaL2qCxhY=";
-+  npmDepsHash = "sha256-/TAGGiNuT7YC29U9n6M+zD51kecbAPXzzEJU5ey1hXs=";
-   makeCacheWritable = true;
- 
-   env = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501232`
+Commit: `a48a10979086734880120de637fb4065a6e69211`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- flacon
+- monkeys-audio
+- nixpkgs-manual
+- slimserver
