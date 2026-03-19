@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.114.0 -> 0.115.0
-Date: Thu, 19 Mar 2026 22:44:51 +0000
-Message-ID: <500551.merged.1773960291@nixpkgs.nixlore.dev>
-In-Reply-To: <500551@nixpkgs.nixlore.dev>
-References: <500551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
+Date: Thu, 19 Mar 2026 22:54:33 +0000
+Message-ID: <500271.c4093872966@nixpkgs.nixlore.dev>
+In-Reply-To: <500271@nixpkgs.nixlore.dev>
+References: <500271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4093872966
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a0d4968a22ff617038afef0689c06ba2604de37.
+This came from `enableImap` defaulting to true and was why I got annoyed about the `enableProtocol` toggles and proposed yanking them.
+
+Note that you can also use `doveconf` to normalize the old and new configuration, which makes it easier to compare them.
