@@ -1,12 +1,12 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Thu, 19 Mar 2026 18:57:59 +0000
-Message-ID: <500971.rc2962101219@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 18:59:03 +0000
+Message-ID: <500971.rc2962106711@nixpkgs.nixlore.dev>
 In-Reply-To: <500971.r3977319570@nixpkgs.nixlore.dev>
 References: <500971@nixpkgs.nixlore.dev> <500971.r3977319570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2962101219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2962106711
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py
 > @@ -49,15 +59,28 @@ class Pattern(TypedDict):
 > [...]
-> +        if parent.is_absolute():
->              p = parent
-> +        else:
-> +            # we need to resolve paths before concatenation because of things like
-> +            # $ ls -l /sys/dev/char/226:128/subsystem
-> +            # ... /sys/dev/char/226:128/subsystem
-> +            # -> ../../../../../../class/drm
-> +            # see also test_path_dsicovery_resolve_rel_links
+> -def symlink_parents(p: Path) -> List[Path]:
+> +def symlink_paths_closure(p: Path) -> List[Path]:
+> +    """Traverses a chain of symlinks to collect every intermediate path up to the final destination."""
+> +
+>      out = []
+> -    while p.is_symlink() and p not in out:
+> +    while p.is_symlink():
+>          parent = p.readlink()
 
-nit:
-
-
-```suggestion
-            # see also test_path_discovery_resolve_rel_links
-```
+I find the word "parent" confusing here. Wouldn't a better word be "target"?
