@@ -1,8 +1,8 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.14.1 -> 1.14.2
-Date: Thu, 19 Mar 2026 15:57:02 +0000
-Message-ID: <501340.closed.1773935822@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 15:57:06 +0000
+Message-ID: <501340.reopened.1773935826@nixpkgs.nixlore.dev>
 In-Reply-To: <501340@nixpkgs.nixlore.dev>
 References: <501340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
