@@ -1,50 +1,37 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayneko: fix build with GCC 14
-Date: Thu, 19 Mar 2026 06:20:06 +0000
-Message-ID: <501230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayneko: fix build with GCC 14
+Date: Thu, 19 Mar 2026 06:20:07 +0000
+Message-ID: <501230.patch.0fe717eb342b@nixpkgs.nixlore.dev>
+In-Reply-To: <501230@nixpkgs.nixlore.dev>
+References: <501230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501230/commits/0fe717eb342bc7dc3070b58bfc0253ae84c1cb9b
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 14 defaults `-Wincompatible-pointer-types` to an error. The upstream code defines `static void noop() {}` with an unspecified parameter list and passes it as various Wayland listener callbacks that expect specific signatures. The repo hasn't had a commit since March 2024, so there's no upstream fix to pull in.
+GCC 14 treats -Wincompatible-pointer-types as an error.
+The upstream noop() stub has an unspecified parameter list,
+which mismatches the Wayland listener callback signatures.
+Upstream is inactive, so suppress the error for now.
 
-Added `-Wno-error=incompatible-pointer-types` via `env.NIX_CFLAGS_COMPILE`, same pattern used by other packages.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Resolves #501211
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501230
-base-commit: 87d29062c68a585059dd84628c027e943c10a284
+ pkgs/by-name/wa/wayneko/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/wa/wayneko/package.nix b/pkgs/by-name/wa/wayneko/package.nix
+index 07adf3e83a58..733438d2a442 100644
+--- a/pkgs/by-name/wa/wayneko/package.nix
++++ b/pkgs/by-name/wa/wayneko/package.nix
+@@ -19,6 +19,8 @@ stdenv.mkDerivation {
+     hash = "sha256-2cbEcDK6WZPe4HvY1pxmZVyDAj617VP1l0Gn7uSlNaE=";
+   };
+ 
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace-fail -Werror ""
