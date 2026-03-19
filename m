@@ -1,42 +1,38 @@
-From: "Lena Pastwa" <lena@lnps.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] tlrc: 1.12.0 -> 1.13.0
-Date: Thu, 19 Mar 2026 19:39:24 +0000
-Message-ID: <501400.patch.978efcfca4c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] mieru: 3.29.0 -> 3.30.0
+Date: Thu, 19 Mar 2026 19:39:25 +0000
+Message-ID: <501400.patch.9c6f1cd4c056@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/978efcfca4c56f80cf9ad71ec157394a482fa1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/9c6f1cd4c056e2e4071e5c408d059e590f2e351b
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tl/tlrc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/mieru/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tl/tlrc/package.nix b/pkgs/by-name/tl/tlrc/package.nix
-index 47306e571d39..6553232a5d2e 100644
---- a/pkgs/by-name/tl/tlrc/package.nix
-+++ b/pkgs/by-name/tl/tlrc/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/mi/mieru/package.nix b/pkgs/by-name/mi/mieru/package.nix
+index 3025e4c41136..7e8fec507489 100644
+--- a/pkgs/by-name/mi/mieru/package.nix
++++ b/pkgs/by-name/mi/mieru/package.nix
+@@ -6,13 +6,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tlrc";
--  version = "1.12.0";
-+  version = "1.13.0";
+ buildGoModule (finalAttrs: {
+   pname = "mieru";
+-  version = "3.29.0";
++  version = "3.30.0";
  
    src = fetchFromGitHub {
-     owner = "tldr-pages";
-     repo = "tlrc";
+     owner = "enfein";
+     repo = "mieru";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-Q0vRrCNpbG6LihCi9+uI25PnpFuPfoY2MZmyB/IN/SQ=";
-+    hash = "sha256-wYoxawZ9kfmWt02ONiN8Evq0TqI1XGDnY7vhQixySHo=";
+-    hash = "sha256-v08yA01I4W3SVkkRmm38nwTYzfTcESXgW98TrbaeaHA=";
++    hash = "sha256-frSW7qLKhRTJLE2rAaZekoaJUmQWqVECQhCSCsmub/U=";
    };
  
--  cargoHash = "sha256-IrRhj3Tv8rLTJki+Wd4Xfmf74OnYInUytMnYuvre7mw=";
-+  cargoHash = "sha256-vrbNSow+DFOfJW1P/SSRm7V7Btzml7amWJ08JUXOZfg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   vendorHash = "sha256-pKcdvP38fZ2KFYNDx6I4TfmnnvWKzFDvz80xMkUojqM=";
