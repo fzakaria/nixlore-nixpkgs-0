@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Autoswitch virtualenv init
-Date: Thu, 19 Mar 2026 12:14:11 +0000
-Message-ID: <501136.rc2959649050@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2026 12:14:30 +0000
+Message-ID: <501136.rc2959650534@nixpkgs.nixlore.dev>
 In-Reply-To: <501136.patch.801d8d645b95@nixpkgs.nixlore.dev>
 References: <501136@nixpkgs.nixlore.dev> <501136.patch.801d8d645b95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501136#discussion_r2959649050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501136#discussion_r2959650534
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/au/autoswitch-virtualenv/package.nix b/pkgs/by-name/au/autoswitch-virtualenv/package.nix
 > @@ -0,0 +1,41 @@
 > [...]
-> +  installPhase = ''
-> +    install -Dm755 autoswitch_virtualenv.plugin.zsh $out/autoswitch-virtualenv.plugin.zsh
+> +      --replace "/usr/bin/stat" "${pkgs.coreutils}/bin/stat" \
+> +      --replace "/bin/rm" "${pkgs.coreutils}/bin/rm" \
+> +      --replace "/bin/ls" "${pkgs.coreutils}/bin/ls" \
+> +      --replace "/bin/mkdir" "${pkgs.coreutils}/bin/mkdir"
 > +  '';
 > +
-> +  postPatch = ''
-> +    substituteInPlace ./autoswitch_virtualenv.plugin.zsh \
-> +      --replace "virtualenv" "${pkgs.virtualenv}/bin/virtualenv" \
-> +      --replace "/usr/bin/stat" "${pkgs.coreutils}/bin/stat" \
+> +  meta = {
+> +    description = "A simple and quick ZSH plugin that switches python virtualenvs automatically as you move between directories.";
 
 ```suggestion
-      --replace-fail "/usr/bin/stat" "${lib.getExe' coreutils "stat"}" \
+    description = "ZSH plugin that switches python virtualenvs automatically as you move between directories";
 ```
