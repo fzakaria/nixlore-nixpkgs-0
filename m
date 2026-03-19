@@ -1,48 +1,94 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] love: fix on darwin
-Date: Thu, 19 Mar 2026 05:23:22 +0000
-Message-ID: <501223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] love: fix on darwin
+Date: Thu, 19 Mar 2026 05:23:23 +0000
+Message-ID: <501223.patch.b1b5c88cd839@nixpkgs.nixlore.dev>
+In-Reply-To: <501223@nixpkgs.nixlore.dev>
+References: <501223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501223/commits/b1b5c88cd83945b80d54fc8ba4e6245d8f192ecb
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #445083.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501223
-base-commit: f95721a78e51eb60abe71a72440d363f53296be6
+ pkgs/development/interpreters/love/11.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
+index 15ef843872fc..c94536743167 100644
+--- a/pkgs/development/interpreters/love/11.nix
++++ b/pkgs/development/interpreters/love/11.nix
+@@ -8,7 +8,6 @@
+   libGL,
+   openal,
+   luajit,
+-  lua5_1,
+   freetype,
+   physfs,
+   libmodplug,
+@@ -22,14 +21,14 @@
+   cmake,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "love";
+   version = "11.5";
+ 
+   src = fetchFromGitHub {
+     owner = "love2d";
+     repo = "love";
+-    rev = version;
++    tag = finalAttrs.version;
+     sha256 = "sha256-wZktNh4UB3QH2wAIIlnYUlNoXbjEDwUmPnT4vesZNm0=";
+   };
+ 
+@@ -40,7 +39,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     SDL2
+     openal
+-    (if stdenv.isDarwin then lua5_1 else luajit)
++    luajit
+     freetype
+     physfs
+     libmodplug
+@@ -51,7 +50,7 @@ stdenv.mkDerivation rec {
+     which
+     libtool
+   ]
+-  ++ lib.optionals stdenv.isLinux [
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     libx11 # SDL2 optional depend, for SDL_syswm.h
+     libGLU
+     libGL
+@@ -61,9 +60,10 @@ stdenv.mkDerivation rec {
+   # On Darwin, autotools doesn't compile macOS-specific module (src/common/macosx.mm),
+   # leading to stubbed functions and segfaults
+   cmakeFlags = [
+-    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" # Required by LÖVE's CMakeLists.txt
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON" # Don't include build directory in RPATH
+-    "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" # Use install RPATH even during build
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5") # Required by LÖVE's CMakeLists.txt
++    (lib.cmakeBool "CMAKE_SKIP_BUILD_RPATH" true) # Don't include build directory in RPATH
++    (lib.cmakeBool "CMAKE_BUILD_WITH_INSTALL_RPATH" true) # Use install RPATH even during build
++    (lib.cmakeBool "LOVE_JIT" true) # Enable LuaJIT support even though it is warned about for Apple
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-DluaL_reg=luaL_Reg"; # needed since luajit-2.1.0-beta3
+@@ -81,7 +81,7 @@ stdenv.mkDerivation rec {
+     cp $src/platform/unix/love.6 $out/share/man/man1/love.1
+     gzip -9n $out/share/man/man1/love.1
+   ''
+-  + lib.optionalString stdenv.isLinux ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
+     # Install Linux-specific files (desktop, mime, icons)
+     mkdir -p $out/share/applications
+     mkdir -p $out/share/mime/packages
+@@ -112,4 +112,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     maintainers = [ lib.maintainers.raskin ];
+   };
+-}
++})
