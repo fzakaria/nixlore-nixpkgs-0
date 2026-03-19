@@ -1,78 +1,73 @@
 From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/82] afflib: build with fuse3 on Darwin
-Date: Thu, 19 Mar 2026 06:10:45 +0000
-Message-ID: <501226.patch.8ce4ed399479@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/82] btfs: fix build on Darwin
+Date: Thu, 19 Mar 2026 06:10:46 +0000
+Message-ID: <501226.patch.d9c55812dd8c@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/8ce4ed399479c50a003bb5136dc960b109771d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/d9c55812dd8c572b84392bb09a7268173833ed9a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use a common version of FUSE now that macfuse-stubs supports fuse3 (and
-the alias is defined for Darwin).
 ---
- pkgs/by-name/af/afflib/package.nix    | 8 ++++----
- pkgs/by-name/ss/sshfs-fuse/common.nix | 1 +
- pkgs/top-level/all-packages.nix       | 7 ++++++-
- 3 files changed, 11 insertions(+), 5 deletions(-)
+ .../bt/btfs/disable-macfuse-extensions.patch  | 31 +++++++++++++++++++
+ pkgs/by-name/bt/btfs/package.nix              |  5 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch
 
-diff --git a/pkgs/by-name/af/afflib/package.nix b/pkgs/by-name/af/afflib/package.nix
-index b8076df609dd..58944ead3050 100644
---- a/pkgs/by-name/af/afflib/package.nix
-+++ b/pkgs/by-name/af/afflib/package.nix
-@@ -5,7 +5,6 @@
-   zlib,
-   curl,
-   expat,
--  fuse,
-   fuse3,
-   openssl,
-   autoreconfHook,
-@@ -30,9 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
-     expat
-     openssl
-     python3
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ fuse3 ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ fuse ];
-+    fuse3
+diff --git a/pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch b/pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch
+new file mode 100644
+index 000000000000..624fd3eb9191
+--- /dev/null
++++ b/pkgs/by-name/bt/btfs/disable-macfuse-extensions.patch
+@@ -0,0 +1,31 @@
++diff --git a/src/btfs.cc b/src/btfs.cc
++index eaac245..6bae7c0 100644
++--- a/src/btfs.cc
+++++ b/src/btfs.cc
++@@ -19,6 +19,10 @@ along with BTFS.  If not, see <http://www.gnu.org/licenses/>.
++ 
++ #define FUSE_USE_VERSION 31
++ 
+++#ifdef __APPLE__
+++#define FUSE_DARWIN_ENABLE_EXTENSIONS 0
+++#endif
+++
++ #include <cstdlib>
++ #include <iostream>
++ #include <fstream>
++@@ -733,15 +737,9 @@ btfs_listxattr(const char *path, char *data, size_t len) {
++ 	return xattrslen;
++ }
++ 
++-#ifdef __APPLE__
++-static int
++-btfs_getxattr(const char *path, const char *key, char *value, size_t len,
++-		uint32_t position) {
++-#else
++ static int
++ btfs_getxattr(const char *path, const char *key, char *value, size_t len) {
++ 	uint32_t position = 0;
++-#endif
++ 	char xattr[16];
++ 	int xattrlen = 0;
++ 
+diff --git a/pkgs/by-name/bt/btfs/package.nix b/pkgs/by-name/bt/btfs/package.nix
+index 5f8f48d6aa2c..4a3652a7b999 100644
+--- a/pkgs/by-name/bt/btfs/package.nix
++++ b/pkgs/by-name/bt/btfs/package.nix
+@@ -22,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-JuofC4TpbZ56qiUrHeoK607YHVbwqwLGMIdUpsTm9Ic=";
+   };
+ 
++  patches = [
++    # https://github.com/johang/btfs/pull/103
++    ./disable-macfuse-extensions.patch
 +  ];
 +
-+  env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DFUSE_DARWIN_ENABLE_EXTENSIONS=0";
- 
-   meta = {
-     homepage = "http://afflib.sourceforge.net/";
-diff --git a/pkgs/by-name/ss/sshfs-fuse/common.nix b/pkgs/by-name/ss/sshfs-fuse/common.nix
-index b5b1e5028de3..ca4b1b111897 100644
---- a/pkgs/by-name/ss/sshfs-fuse/common.nix
-+++ b/pkgs/by-name/ss/sshfs-fuse/common.nix
-@@ -15,6 +15,7 @@
-   docutils,
-   makeWrapper,
-   fuse3,
-+  macfuse-stubs,
-   glib,
-   which,
-   python3Packages,
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6e71b9b9d0c..b0fd3fe3bb4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8616,7 +8616,12 @@ with pkgs;
-   );
-   fuse = fuse2;
-   fuse2 = lowPrio (if stdenv.hostPlatform.isDarwin then macfuse-stubs else fusePackages.fuse_2);
--  fuse3 = lowPrio (if stdenv.hostPlatform.isDarwin then macfuse-stubs.override { isFuse3 = true; } else fusePackages.fuse_3);
-+  fuse3 = lowPrio (
-+    if stdenv.hostPlatform.isDarwin then
-+      macfuse-stubs.override { isFuse3 = true; }
-+    else
-+      fusePackages.fuse_3
-+  );
- 
-   gpm-ncurses = gpm.override { withNcurses = true; };
- 
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
