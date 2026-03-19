@@ -1,42 +1,39 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] sing-box: 1.13.4 -> 1.13.5
-Date: Thu, 19 Mar 2026 19:39:20 +0000
-Message-ID: <501400.patch.056c9a0bc44f@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.hyponcloud: 0.9.0 -> 0.9.1
+Date: Thu, 19 Mar 2026 19:39:21 +0000
+Message-ID: <501400.patch.cb09dde2439d@nixpkgs.nixlore.dev>
 In-Reply-To: <501400@nixpkgs.nixlore.dev>
 References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/056c9a0bc44f7544cf8a6c603f3eefe23079c3dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400/commits/cb09dde2439d3a85cd600268ad3c7c9b89629825
 X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/hyponcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 90d7ceb8ccb6..3c8132773e1b 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/hyponcloud/default.nix b/pkgs/development/python-modules/hyponcloud/default.nix
+index 312a7b3508e5..63c64e1713b0 100644
+--- a/pkgs/development/python-modules/hyponcloud/default.nix
++++ b/pkgs/development/python-modules/hyponcloud/default.nix
+@@ -12,14 +12,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.13.4";
-+  version = "1.13.5";
+ buildPythonPackage (finalAttrs: {
+   pname = "hyponcloud";
+-  version = "0.9.0";
++  version = "0.9.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
+     owner = "jcisio";
+     repo = "hyponcloud";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4u1GgIBXkFrorcZ9Z+83peaIlZHmUp6zmsZWC4k9GkY=";
-+    hash = "sha256-vHc3j96e5KGGMcTJFaUKSC4dQWlNThRZKirZ/waIYUM=";
+-    hash = "sha256-ZFolkhyXauUS+6rbCjSp+5Oxfp3Y7oh8fjXHwDi+zKA=";
++    hash = "sha256-EfAML6n/dhvpRVjghJUoAV3deP4YcMFon01UCwhT7Oc=";
    };
  
--  vendorHash = "sha256-mfgCwTXwd6T1mzmHR3tTF4aKtfn4ehztVyeXrtEKDsk=";
-+  vendorHash = "sha256-LgwU4l4JvgLcdj8FBazzaJcKIa3X/Poe1+GjE+GTrHw=";
- 
-   tags = [
-     "with_gvisor"
+   build-system = [
