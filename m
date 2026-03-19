@@ -1,15 +1,19 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snmalloc: init at 0.7.4
-Date: Thu, 19 Mar 2026 02:21:09 +0000
-Message-ID: <500360.c4087141757@nixpkgs.nixlore.dev>
-In-Reply-To: <500360@nixpkgs.nixlore.dev>
-References: <500360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim dont wrap lua path
+Date: Thu, 19 Mar 2026 04:28:57 +0000
+Message-ID: <500416.r3972781551@nixpkgs.nixlore.dev>
+In-Reply-To: <500416@nixpkgs.nixlore.dev>
+References: <500416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500360#issuecomment-4087141757
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500416#pullrequestreview-3972781551
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, the maintainer information is set now.
+Approved.
+
+Seems to work fine and cleans up the wrapper a good amount. Should probably rebase to get rid of the already merged commit
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
