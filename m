@@ -1,31 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgtcalc: 0-unstable-2025-10-11 -> 0.1.0
-Date: Thu, 19 Mar 2026 13:54:38 +0000
-Message-ID: <501312.patch.a58fbfbb0797@nixpkgs.nixlore.dev>
-In-Reply-To: <501312@nixpkgs.nixlore.dev>
-References: <501312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] appendOverlays: preserve splicing on empty overlay list
+Date: Thu, 19 Mar 2026 13:56:56 +0000
+Message-ID: <501313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501312/commits/a58fbfbb0797e708c091cc248c233dc73d92e760
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501313
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cg/cgtcalc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Summary
 
-diff --git a/pkgs/by-name/cg/cgtcalc/package.nix b/pkgs/by-name/cg/cgtcalc/package.nix
-index eae6cbd7e32e..4ccf6d607a83 100644
---- a/pkgs/by-name/cg/cgtcalc/package.nix
-+++ b/pkgs/by-name/cg/cgtcalc/package.nix
-@@ -13,7 +13,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cgtcalc";
--  version = "0-unstable-2025-10-11";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattjgalloway";
+- `appendOverlays []` returned `self` (the unspliced inner fixpoint), while `import nixpkgs {}` returns `pkgs.__splicedPackages` (the spliced version via `booter.nix`). This caused packages to lose their `__spliced` attribute after passing through `appendOverlays`, breaking cross-compilation in NixOS modules.
+- The NixOS `nixpkgs.nix` module calls `cfg.pkgs.appendOverlays cfg.overlays`, and when no overlays are defined, the empty-list short-circuit returned unspliced packages. This meant `nativeBuildInputs = [ pkgs.makeWrapper ]` in NixOS modules would evaluate the host-platform `makeWrapper` (which throws in cross context) instead of being spliced to `buildPackages.makeWrapper`.
+- Fix: return `self.__splicedPackages` instead of `self` for the empty-list case.
+- Add a test in `tests.top-level` that asserts `appendOverlays []` preserves `__spliced` on cross packages.
+
+## Context
+
+When evaluating NixOS modules with cross-compiled nixpkgs (e.g., `nixpkgs.pkgs = import nixpkgs { system = "x86_64-linux"; crossSystem = "aarch64-linux"; }`), any module using `pkgs.makeWrapper` (or similar spliced packages) in `nativeBuildInputs` would fail with:
+
+```
+error: makeWrapper/makeShellWrapper must be in nativeBuildInputs
+```
+
+This affected at least `borgbackup`, `mopidy`, `osquery`, `ldap`, `xl2tpd`, `apcupsd`, `knot`, `dgraph`, and many more NixOS modules.
+
+## Test plan
+
+- [x] `tests.top-level.appendOverlaysPreservesSplicing` passes with fix, fails without
+- [x] borgbackup NixOS module evaluates with cross nixpkgs
+- [x] mopidy NixOS module evaluates with cross nixpkgs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501313
+base-commit: 89c80a93e0efc143e217bece7ba557bb20c7bc81
