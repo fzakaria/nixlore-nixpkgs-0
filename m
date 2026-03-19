@@ -1,50 +1,54 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: don't fall through to unix for failed systemd_home auth
-Date: Thu, 19 Mar 2026 23:43:36 +0000
-Message-ID: <501459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: don't fall through to unix for failed systemd_home auth
+Date: Thu, 19 Mar 2026 23:43:37 +0000
+Message-ID: <501459.patch.00842b42cec5@nixpkgs.nixlore.dev>
+In-Reply-To: <501459@nixpkgs.nixlore.dev>
+References: <501459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501459/commits/00842b42cec5676753cfe973d102a071119dfbbf
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following the [upstream example config][1], prevents fatal homed errors (e.g. wrong password for a homed user) from falling through to pam_unix, and also makes sure if homed succeeds, it skips pam_unix.
+Following the [upstream example config][1], prevents fatal homed errors
+(e.g. wrong password for a homed user) from falling through to pam_unix,
+and also makes sure if homed succeeds, it skips pam_unix.
 
 [1]: https://github.com/systemd/systemd/commit/9a4f9e84c4ba79f39c7f5ab4b4d1a099a7496d52
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501459
-base-commit: 92a1af2e1fe531887a88c814da59dc66bed103d0
+ nixos/modules/security/pam.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 9f5ad83e0746..6b764b2fb30c 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -807,7 +807,7 @@ let
+               {
+                 name = "systemd_home";
+                 enable = config.services.homed.enable;
+-                control = "sufficient";
++                control = "[success=done authtok_expired=bad new_authtok_reqd=bad maxtries=bad acct_expired=bad default=ignore]";
+                 modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
+               }
+               # The required pam_unix.so module has to come after all the sufficient modules
+@@ -1009,7 +1009,7 @@ let
+                     {
+                       name = "systemd_home-early";
+                       enable = config.services.homed.enable;
+-                      control = "optional";
++                      control = "[success=1 authtok_err=bad perm_denied=bad maxtries=bad default=ignore]";
+                       modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
+                     }
+                     {
+@@ -1107,7 +1107,7 @@ let
+                 {
+                   name = "systemd_home";
+                   enable = config.services.homed.enable;
+-                  control = "sufficient";
++                  control = "[success=done authtok_err=bad perm_denied=bad maxtries=bad default=ignore]";
+                   modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
+                 }
+                 {
