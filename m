@@ -1,15 +1,15 @@
-From: "OldUser101" <OldUser101@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qutip: 5.2.2 -> 5.2.3
-Date: Thu, 19 Mar 2026 10:06:15 +0000
-Message-ID: <495590.c4089045109@nixpkgs.nixlore.dev>
-In-Reply-To: <495590@nixpkgs.nixlore.dev>
-References: <495590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.4.31 -> 0.5.0, add update script
+Date: Thu, 19 Mar 2026 13:04:56 +0000
+Message-ID: <495854.closed.1773925496@nixpkgs.nixlore.dev>
+In-Reply-To: <495854@nixpkgs.nixlore.dev>
+References: <495854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495590#issuecomment-4089045109
-X-GitHub-Login: OldUser101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495854
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this might be resolved in Qutip 5.2.3 due to issues with SciPy 1.17, I'm testing this now.
+Closed without merging.
