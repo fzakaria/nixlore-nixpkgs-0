@@ -1,45 +1,24 @@
-From: "Andy Doyle" <me@andydoyle.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update Raycast to 1.104.10
-Date: Thu, 19 Mar 2026 18:49:58 +0000
-Message-ID: <501384.patch.444d66e58275@nixpkgs.nixlore.dev>
-In-Reply-To: <501384@nixpkgs.nixlore.dev>
-References: <501384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.12.1 -> 0.12.2
+Date: Thu, 19 Mar 2026 18:50:05 +0000
+Message-ID: <501385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501384/commits/444d66e58275fa44df9f3c20c32bfd1d69140853
-X-GitHub-Login: AndyMDoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raycast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #498957.
 
-diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-index 514c2b8f2156..f94bc174fbaa 100644
---- a/pkgs/by-name/ra/raycast/package.nix
-+++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -12,19 +12,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.104.6";
-+  version = "1.104.10";
- 
-   src =
-     {
-       aarch64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
--        hash = "sha256-edtUZhgMpxUNPjMCxhVo1sDCrfpXi8bPjvRMblsI/KA=";
-+        hash = "sha256-YXEynLEEZChlbk+y3yfO0qYHY95eC00kWf9tzmQk5Ho=";
-       };
-       x86_64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
--        hash = "sha256-1Mc8zqOLaP5kq2yPkEP4mE4X58OIRrrw13KtIclxVoM=";
-+        hash = "sha256-xr2//lFv67QlL1At2OEjAvZMnYbhbGjFTFUN6un3zY4=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501385
+base-commit: ee8ad28a48309c42cd812b3394f99649f6a3ce52
