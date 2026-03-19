@@ -1,29 +1,37 @@
-From: "steelman" <steelman@users.noreply.github.com>
+From: "axunes" <axunes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/xserver: `xserver.nix` doesn't enable any window manager by default
-Date: Thu, 19 Mar 2026 15:54:26 +0000
-Message-ID: <501127.c4091208776@nixpkgs.nixlore.dev>
-In-Reply-To: <501127@nixpkgs.nixlore.dev>
-References: <501127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quake-shareware: init at 1.06
+Date: Thu, 19 Mar 2026 15:57:40 +0000
+Message-ID: <501176.c4091233277@nixpkgs.nixlore.dev>
+In-Reply-To: <501176@nixpkgs.nixlore.dev>
+References: <501176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501127#issuecomment-4091208776
-X-GitHub-Login: steelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501176#issuecomment-4091233277
+X-GitHub-Login: axunes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You also need to enable at least one desktop or window manager. Otherwise, you can only log into a plain undecorated xterm window. 
+> Welcome to nixpkgs. Thanks for the contribution!
+> 
+> > I was under the impression that quake106.zip would be cached by Hydra but now I'm not so sure.
+> 
+> Hydra won't cache any package with the 'unfree' license. [Wiki entry](https://wiki.nixos.org/wiki/Unfree_software)
+> 
+> The code looks good to me, but I haven't tested yet with the various source ports in nixpkgs. Do you plan on introducing this as an input in `ironwail`, `quakespasm`, etc.? Glancing at the code it shouldn't be too cumbersome to include. Maybe with a `withShareware ? true` boolean.
 
-The problem is, I couldn't log in at all. Not even into an undecorated xterm which would:
+I've tried with quakespasm, vkquake, and fteqw. Out of those, only fteqw automatically finds the id1 direcory in share/games/quake. It would be neat to have the source ports bring in pak0.pak by default because if my understanding is correct pak0.pak is the same in both the shareware and registered versions of 1.06, so to play the other episodes the user only needs to provide pak1.pak which is pretty cool. Maybe we could have it be an optional requireFile? I haven't looked at what's going on in the source port packages, and I also don't know that much about quake modding so I can't say if excluding the id1 folder is ever mandatory for a mod and if ports take care of that or if we would need to account for that.
+```
+[axunes@midnight:~]$ nix eval --raw nixpkgs#b43Firmware_6_30_163_46.src/nix/store/pngz4vhqy1nnkzk2vnpyxf09bchv4z36-broadcom-wl-6.30.163.46.tar.bz2
+[axunes@midnight:~]$ nix path-info --store https://cache.nixos.org /nix/store/pngz4vhqy1nnkzk2vnpyxf09bchv4z36-broadcom-wl-6.30.163.46.tar.bz2
+/nix/store/pngz4vhqy1nnkzk2vnpyxf09bchv4z36-broadcom-wl-6.30.163.46.tar.bz2
 
-a) be functionally equivalent to a text console I had to use,
-b) clearly indicate I had to do something more,
-c) but without a blatant denial of service.
+[axunes@midnight:~]$ NIXPKGS_ALLOW_UNFREE=1 nix eval --raw nixpkgs#b43Firmware_6_30_163_46 --impure/nix/store/cp9fcjz0alm39rvsp2534bs8w0d36g1g-b43-firmware-6.30.163.46
+[axunes@midnight:~]$ nix path-info --store https://cache.nixos.org /nix/store/cp9fcjz0alm39rvsp2534bs8w0d36g1g-b43-firmware-6.30.163.46
+don't know how to build these paths:
+  /nix/store/cp9fcjz0alm39rvsp2534bs8w0d36g1g-b43-firmware-6.30.163.46
+error: path '/nix/store/cp9fcjz0alm39rvsp2534bs8w0d36g1g-b43-firmware-6.30.163.46' is not valid
+```
+this is what I didn't understand about the unfree stuff, why does the src get cached? This is desirable for this package but seeing as I don't know why the caching happens I guess we'll just have to wait and see if it happens for this package too.
 
-> If there were, every user that doesn't want to use that, would be forced to manually disable the default desktop environment, window manager and enable what they want instead. So, this will probably make a lot of people angry.
-
-Do you think users aren't going to get angry when the can't log in at all? For as long as I can remember distros have managed to provide sane defaults and no one has ever been angry that they had to do something if they didn't like twm.
-
-> nixos-generate-config should include some example, though
-
-Yes, or even a few of them. Or maybe `nixos-install` should report an error if `services.xserver.enable` is set but no window manager is selected. I don't know. But the current state kind of sucks. And if I weren't sick and had time to fool around I would be “angry”.
+Also forgot to mention that the games directory doesn't get linked to /run/current-system/sw/share/ if something like your desktop environment doesn't already link all of /share (I experienced this on Sway).
