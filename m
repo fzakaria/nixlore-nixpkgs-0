@@ -1,48 +1,44 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport 25.11] teams-for-linux: 2.7.7 -> 2.7.12
-Date: Thu, 19 Mar 2026 04:45:34 +0000
-Message-ID: <501220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] teams-for-linux: 2.7.7 -> 2.7.9
+Date: Thu, 19 Mar 2026 04:45:35 +0000
+Message-ID: <501220.patch.0c9c9ffb34e1@nixpkgs.nixlore.dev>
+In-Reply-To: <501220@nixpkgs.nixlore.dev>
+References: <501220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501220/commits/0c9c9ffb34e1cd3fcbda7ab5c2f366a3b5937a29
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-(cherry picked from commit 3771fe1)
+(cherry picked from commit 3771fe1fdf8ab6db2294e64de0e9291bf9d67254)
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501220
-base-commit: 211ad4f4b67662a3bcfaf66dabf7fe690eed5cfb
+ pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
+index 54e0a9eb257b..78f256aca8b3 100644
+--- a/pkgs/by-name/te/teams-for-linux/package.nix
++++ b/pkgs/by-name/te/teams-for-linux/package.nix
+@@ -16,16 +16,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "teams-for-linux";
+-  version = "2.7.7";
++  version = "2.7.9";
+ 
+   src = fetchFromGitHub {
+     owner = "IsmaelMartinez";
+     repo = "teams-for-linux";
+     tag = "v${version}";
+-    hash = "sha256-ID5TQ0eHfsfS2Zma++HtKe2BitxCW4bB69UMJVTbc2c=";
++    hash = "sha256-4RHmalNBwRskChwooJ7anD9X49443WNW46QGHkzAEFQ=";
+   };
+ 
+-  npmDepsHash = "sha256-3oJVRbdQpOWv3LHcUY8gaXl4g13NTkcOfTg/MrEeHqQ=";
++  npmDepsHash = "sha256-zE57TD25sV5EGwYLBBuJe6z4VpVQEAEZ4G0C88nF8yI=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
