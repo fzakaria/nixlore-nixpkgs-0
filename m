@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.6.13 -> 1.6.14
-Date: Thu, 19 Mar 2026 19:00:16 +0000
-Message-ID: <501387.patch.b1906896391e@nixpkgs.nixlore.dev>
-In-Reply-To: <501387@nixpkgs.nixlore.dev>
-References: <501387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bodyclose: fix build
+Date: Thu, 19 Mar 2026 19:02:39 +0000
+Message-ID: <501192.c4092608468@nixpkgs.nixlore.dev>
+In-Reply-To: <501192@nixpkgs.nixlore.dev>
+References: <501192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501387/commits/b1906896391edc99074e7ac0ced3a203cb11bbee
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501192#issuecomment-4092608468
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b55e463a599f77d3a3309727b6e4914e274a70a4)
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index e724088ce1e4..2db0d9ca6b64 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.6.13";
-+  version = "1.6.14";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-vdG6/nkUmmtj9pn6lOdiYYnsYOLDeVTefoTuaF279bs=";
-+    sha256 = "sha256-TGdRBynBC9ML0GTofrrz+aLSYjCASGJDBYAmC4agFgk=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501192`
+Commit: [`5b1d1979d3913e2e7d67f83e10dcbb737099f52e`](https://github.com/NixOS/nixpkgs/commit/5b1d1979d3913e2e7d67f83e10dcbb737099f52e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b1d1979d3913e2e7d67f83e10dcbb737099f52e..pull/501192/head))
+Merge: [`e77b9c2b6cea4848a7c2bdbd53ce56beb7b8250d`](https://github.com/NixOS/nixpkgs/commit/e77b9c2b6cea4848a7c2bdbd53ce56beb7b8250d)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23311622462
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bodyclose
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bodyclose
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bodyclose
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bodyclose
