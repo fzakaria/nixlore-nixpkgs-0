@@ -1,53 +1,64 @@
-From: "Vitor Pavan" <vipavani@hotmail.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_028/100]_gnome-control-center:_49.5_=E2=86=92_50.0?=
-Date: Thu, 19 Mar 2026 11:26:12 +0000
-Message-ID: <501286.patch.67ef3f19dbb0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_029/100]_gnome-font-viewer:_49.0_=E2=86=92_50.0?=
+Date: Thu, 19 Mar 2026 11:26:13 +0000
+Message-ID: <501286.patch.d55f8494b7d1@nixpkgs.nixlore.dev>
 In-Reply-To: <501286@nixpkgs.nixlore.dev>
 References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/67ef3f19dbb0e9c0b51d98e9118503f4b0c5b6a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286/commits/d55f8494b7d16738199e64acfc0f3ab3e7186a0c
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/49.5...50.0
+https://gitlab.gnome.org/GNOME/gnome-font-viewer/-/compare/49.0...50.0
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-font-viewer/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 95ba382789e3..777f14d95198 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -68,6 +68,7 @@
-   upower,
-   wayland-scanner,
-   libepoxy,
-+  gmobile,
-   gnome-user-share,
-   gnome-remote-desktop,
+diff --git a/pkgs/by-name/gn/gnome-font-viewer/package.nix b/pkgs/by-name/gn/gnome-font-viewer/package.nix
+index 33429df08969..979cee9c9aee 100644
+--- a/pkgs/by-name/gn/gnome-font-viewer/package.nix
++++ b/pkgs/by-name/gn/gnome-font-viewer/package.nix
+@@ -14,15 +14,16 @@
    wrapGAppsHook4,
-@@ -76,11 +77,11 @@
+   gnome,
+   harfbuzz,
++  desktop-file-utils,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "49.5";
+   pname = "gnome-font-viewer";
+-  version = "49.0";
 +  version = "50.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-wlPcn2awFets6E+PFXWkZ97tCs2fV1AecFIMpJSqxDA=";
-+    hash = "sha256-IOjVsTufOQWBAEyrNLdDcsD/Shb5wRv/2T2DhvvN7rM=";
+     url = "mirror://gnome/sources/gnome-font-viewer/${lib.versions.major finalAttrs.version}/gnome-font-viewer-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-fAGJJcKFdxtV19Gm8VcRwMGT10UO2YceINRPJUhWJAQ=";
++    hash = "sha256-lWSwiMWxUMVOKjp7xwFN7sbuVRJh6YSI+JGx8bjca4A=";
    };
  
-   patches = [
-@@ -116,6 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGAppsHook4
+     libxml2
      glib
-     glib-networking
-     gcr_4
-+    gmobile
-     gnome-bluetooth
-     gnome-desktop
-     gnome-online-accounts
++    desktop-file-utils
+   ];
+ 
+   buildInputs = [
+@@ -45,13 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+     fribidi
+   ];
+ 
+-  # Do not run meson-postinstall.sh
+-  preConfigure = "sed -i '2,$ d'  meson-postinstall.sh";
+-
+-  env = lib.optionalAttrs stdenv.cc.isGNU {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+-  };
+-
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "gnome-font-viewer";
