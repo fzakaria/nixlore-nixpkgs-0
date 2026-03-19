@@ -1,31 +1,31 @@
 From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/82] dislocker: fix build on Darwin
-Date: Thu, 19 Mar 2026 06:10:47 +0000
-Message-ID: <501226.patch.24944d5eded2@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/82] s3backer: fix build on Darwin
+Date: Thu, 19 Mar 2026 06:10:48 +0000
+Message-ID: <501226.patch.2ee2bc3f3e07@nixpkgs.nixlore.dev>
 In-Reply-To: <501226@nixpkgs.nixlore.dev>
 References: <501226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/24944d5eded27603d829c9872dafd23927f7663d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501226/commits/2ee2bc3f3e0721a54c85c2da53213b33fdb04836
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/dislocker/package.nix | 2 ++
+ pkgs/by-name/s3/s3backer/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/di/dislocker/package.nix b/pkgs/by-name/di/dislocker/package.nix
-index 5b69c53d45ae..cb6450ee6a2d 100644
---- a/pkgs/by-name/di/dislocker/package.nix
-+++ b/pkgs/by-name/di/dislocker/package.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mbedtls
-   ];
+diff --git a/pkgs/by-name/s3/s3backer/package.nix b/pkgs/by-name/s3/s3backer/package.nix
+index 1fdae1bdc7f4..f34bcb9c9f43 100644
+--- a/pkgs/by-name/s3/s3backer/package.nix
++++ b/pkgs/by-name/s3/s3backer/package.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+       'AC_CHECK_DECLS(fdatasync)' ""
+   '';
  
 +  env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DFUSE_DARWIN_ENABLE_EXTENSIONS=0";
 +
    meta = {
-     description = "Read BitLocker encrypted partitions in Linux";
-     homepage = "https://github.com/Aorimn/dislocker";
+     homepage = "https://github.com/archiecobbs/s3backer";
+     description = "FUSE-based single file backing store via Amazon S3";
