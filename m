@@ -1,38 +1,48 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frigate: Remove BASE_PATH from webmanifest
-Date: Thu, 19 Mar 2026 01:32:33 +0000
-Message-ID: <501194.patch.2e8e4faafdaa@nixpkgs.nixlore.dev>
-In-Reply-To: <501194@nixpkgs.nixlore.dev>
-References: <501194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmstudio: 0.4.6.1 -> 0.4.7.4
+Date: Thu, 19 Mar 2026 01:33:13 +0000
+Message-ID: <501195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501194/commits/2e8e4faafdaa580d1924e598e300e90cc020aea2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501195
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just as we do elsewhere, needs to be removed from here to work correctly
-with the Frigate NixOS module.
+[Changelog.](https://lmstudio.ai/changelog/lmstudio-v0.4.7)
 
-Without this, the webmanifest (at least on iOS Safari) is mostly ignored
-and does not get standalone UI etc.
+## Things done
 
-(cherry picked from commit b376ab61faa0d26e9ff4ffc7f98bb22db0d3cb4e)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fr/frigate/web.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/fr/frigate/web.nix b/pkgs/by-name/fr/frigate/web.nix
-index 4d355f864cb5..b6f6e48b4260 100644
---- a/pkgs/by-name/fr/frigate/web.nix
-+++ b/pkgs/by-name/fr/frigate/web.nix
-@@ -14,6 +14,8 @@ buildNpmPackage {
-   postPatch = ''
-     substituteInPlace package.json \
-       --replace-fail "--base=/BASE_PATH/" ""
-+    substituteInPlace site.webmanifest \
-+      --replace-fail '/BASE_PATH/' '/'
- 
-     substituteInPlace \
-       src/pages/Exports.tsx \
+GitHub: https://github.com/NixOS/nixpkgs/pull/501195
+base-commit: f3a6464f85aae40cb408c3f05df36a6f8fe46652
