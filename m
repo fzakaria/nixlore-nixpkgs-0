@@ -1,47 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-03-19
-Date: Fri, 20 Mar 2026 15:15:12 +0000
-Message-ID: <501626.c4098895752@nixpkgs.nixlore.dev>
-In-Reply-To: <501626@nixpkgs.nixlore.dev>
-References: <501626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: package frontend
+Date: Fri, 20 Mar 2026 15:21:51 +0000
+Message-ID: <501641.c4098982934@nixpkgs.nixlore.dev>
+In-Reply-To: <501641@nixpkgs.nixlore.dev>
+References: <501641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501626#issuecomment-4098895752
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501641#issuecomment-4098982934
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+>     * since this adds a node/yarn build step, is this fully reproducible via the provided yarnOfflineCache and missingHashes? (just confirming since JS builds are quite sensitive)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I ran `nix-build -A python3Packages.mlflow.frontend --check` just now and it succeeded. I think that means it's fully reproducible?
 
-Command: `nixpkgs-review pr 501626`
-Commit: `264be90e32b6c46e00ae8e90468bf5921681c24b`
+>     * also, I noticed that mlflow server currently can't find uvicorn outside the nix repl environment, is that something we should be concerned about for users after this change, or is it considered separate from this PR?
 
----
-### `x86_64-linux`
+It's been an issue for a long time, it's separate from this PR.
 
-  :white_check_mark: 3 packages built:
+>     * since the frontend is included via a symlink into `mlflow/server/js/build`, is this the expected runtime location for mlflow to detect and serve?
 
-- yaziPlugins.compress
-- yaziPlugins.lazygit
-- yaziPlugins.mediainfo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- yaziPlugins.compress
-- yaziPlugins.lazygit
-- yaziPlugins.mediainfo
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- yaziPlugins.compress
-- yaziPlugins.lazygit
-- yaziPlugins.mediainfo
+Yes, this is where I found it when I installed mlflow using pip. I also verified that it serves the frontend.
