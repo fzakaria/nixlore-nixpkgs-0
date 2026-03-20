@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimax-coding-plan-mcp: init at 0-unstable-2026-02-10
-Date: Fri, 20 Mar 2026 07:11:51 +0000
-Message-ID: <501452.merged.1773990711@nixpkgs.nixlore.dev>
-In-Reply-To: <501452@nixpkgs.nixlore.dev>
-References: <501452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.78 -> 2.1.79
+Date: Fri, 20 Mar 2026 07:12:12 +0000
+Message-ID: <501235.c4096168419@nixpkgs.nixlore.dev>
+In-Reply-To: <501235@nixpkgs.nixlore.dev>
+References: <501235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501452
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501235#issuecomment-4096168419
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc151a35fef5e59649179e280fd7f5e9a8600ce1.
+Superseded by #501544
