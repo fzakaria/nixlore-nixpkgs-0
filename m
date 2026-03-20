@@ -1,15 +1,21 @@
 From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] livekit-libwebrtc: 125-unstable-2025-07-25 -> 137-unstable-2026-03-12, enable x11 and pipewire, zed-editor: 0.226.5 -> 0.228.0
-Date: Fri, 20 Mar 2026 16:49:19 +0000
-Message-ID: <478907.c4099538227@nixpkgs.nixlore.dev>
-In-Reply-To: <478907@nixpkgs.nixlore.dev>
-References: <478907@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 17:18:32 +0000
+Message-ID: <478907.rc2966995762@nixpkgs.nixlore.dev>
+In-Reply-To: <478907.rc2966251221@nixpkgs.nixlore.dev>
+References: <478907@nixpkgs.nixlore.dev> <478907.rc2966251221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478907#issuecomment-4099538227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478907#discussion_r2966995762
 X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/desktop-app/tg_owt/issues/167 Seems to be the same issue. Trying a build with the linked patch now.
+> diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
+> @@ -29,6 +28,18 @@
+>    libxslt,
+>    minizip,
+>    ffmpeg_6,
+
+Looks good to me :+1:
