@@ -1,39 +1,40 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] asahi-fwextract: 0.7.9 -> 0.8.0
-Date: Fri, 20 Mar 2026 06:36:12 +0000
-Message-ID: <501539.patch.ef733f4115fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] asahi-wifisync: 0.2.0 -> 0.2.3
+Date: Fri, 20 Mar 2026 06:36:13 +0000
+Message-ID: <501539.patch.679be9d36b14@nixpkgs.nixlore.dev>
 In-Reply-To: <501539@nixpkgs.nixlore.dev>
 References: <501539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501539/commits/ef733f4115fa602b6a9bcc27fe2424da7a45b3f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501539/commits/679be9d36b143f25b9ea5897983a3ee089ccba78
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asahi-fwextract/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/as/asahi-wifisync/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/as/asahi-fwextract/package.nix b/pkgs/by-name/as/asahi-fwextract/package.nix
-index 9276c5e12684..f16b809eaf63 100644
---- a/pkgs/by-name/as/asahi-fwextract/package.nix
-+++ b/pkgs/by-name/as/asahi-fwextract/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/as/asahi-wifisync/package.nix b/pkgs/by-name/as/asahi-wifisync/package.nix
+index 7033cfb6ab4b..23304483d168 100644
+--- a/pkgs/by-name/as/asahi-wifisync/package.nix
++++ b/pkgs/by-name/as/asahi-wifisync/package.nix
+@@ -7,14 +7,14 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "asahi-fwextract";
--  version = "0.7.9";
-+  version = "0.8.0";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "asahi-wifisync";
+-  version = "0.2.0";
++  version = "0.2.3";
  
-   src = fetchFromGitHub {
-     owner = "AsahiLinux";
-     repo = "asahi-installer";
-     tag = "v${version}";
--    hash = "sha256-vbhepoZ52k5tW2Gd7tfQTZ5CLqzhV7dUcVh6+AYwECk=";
-+    hash = "sha256-UMzmQ3buXousCR8t0eSf6m+OTvqp3mEQ73aZ9UznuOI=";
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-wKd6rUUnegvl6cHODVQlllaOXuAGlmwx9gr73I/2l/c=";
++    hash = "sha256-YO7Yq3S7F7WuW79MR1wrViw3tTBZi8XIsXrd4f0xCzs=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-ZxgRxQyDID3mBpr8dhHScctk14Pm9V51Gn24d24JyVk=";
++  cargoHash = "sha256-cfgsY34wFeBTy0CYwVRZN22Ndifn6ZPs2t6f8DS3S2k=";
+   cargoDepsName = finalAttrs.pname;
+ 
+   passthru = {
