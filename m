@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-gadget: 0.49.1 -> 0.50.1
-Date: Fri, 20 Mar 2026 03:15:44 +0000
-Message-ID: <495842.merged.1773976544@nixpkgs.nixlore.dev>
-In-Reply-To: <495842@nixpkgs.nixlore.dev>
-References: <495842@nixpkgs.nixlore.dev>
+Subject: Re: Avoid using `default.target` in typical system-level systemd unit
+Date: Fri, 20 Mar 2026 09:26:32 +0000
+Message-ID: <495691.c4096808103@nixpkgs.nixlore.dev>
+In-Reply-To: <495691@nixpkgs.nixlore.dev>
+References: <495691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495842
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495691#issuecomment-4096808103
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dc052fbd9a3f19c063026f07cb7398c1507e280.
+> > > 1 PR for each module change. Use git to find people worked on that module and ping them for review.
+> > 
+> > 
+> > Why not just various treewide pr's to staging (if being 500 or more rebuilds) or master?
+> 
+> To make the reviews easier.
+
+But I think creating 30 pr's for 30 module changes, just doing various changes to modules, just seem too spammy for GitHub, do you agree?
