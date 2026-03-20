@@ -1,51 +1,29 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.124.0 -> 7.0.51
-Date: Fri, 20 Mar 2026 02:03:03 +0000
-Message-ID: <501472.c4094880149@nixpkgs.nixlore.dev>
-In-Reply-To: <501472@nixpkgs.nixlore.dev>
-References: <501472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-pipewire-idle-inhibit: 0.7.0 -> 0.7.1
+Date: Fri, 20 Mar 2026 02:04:30 +0000
+Message-ID: <501299.c4094885991@nixpkgs.nixlore.dev>
+In-Reply-To: <501299@nixpkgs.nixlore.dev>
+References: <501299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501472#issuecomment-4094880149
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501299#issuecomment-4094885991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@rafameou wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rafameou is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rafameou is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 501472`
-Commit: [`966e2f9a676a6d319bc022d70adbfd78e85e4986`](https://github.com/NixOS/nixpkgs/commit/966e2f9a676a6d319bc022d70adbfd78e85e4986) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/966e2f9a676a6d319bc022d70adbfd78e85e4986..pull/501472/head))
-Merge: [`13f1299fbef80593435199c8ae9e08bf9c5d7cee`](https://github.com/NixOS/nixpkgs/commit/13f1299fbef80593435199c8ae9e08bf9c5d7cee)
-
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23323385074
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.kilocode.kilo-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.kilocode.kilo-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.kilocode.kilo-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.kilocode.kilo-code
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
