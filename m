@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cyvest: 5.3.0 -> 5.3.3
-Date: Fri, 20 Mar 2026 20:24:55 +0000
-Message-ID: <501746.patch.eb3add165380@nixpkgs.nixlore.dev>
-In-Reply-To: <501746@nixpkgs.nixlore.dev>
-References: <501746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pince: 0.4.5 -> 0.5
+Date: Fri, 20 Mar 2026 20:27:03 +0000
+Message-ID: <501635.c4100787934@nixpkgs.nixlore.dev>
+In-Reply-To: <501635@nixpkgs.nixlore.dev>
+References: <501635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501746/commits/eb3add165380589ccc6ff21a7ff5c2094923d71e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501635#issuecomment-4100787934
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/PakitoSec/cyvest/releases/tag/v5.3.3
----
- pkgs/development/python-modules/cyvest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cyvest/default.nix b/pkgs/development/python-modules/cyvest/default.nix
-index fc1f7866ba60..16dec35d6a08 100644
---- a/pkgs/development/python-modules/cyvest/default.nix
-+++ b/pkgs/development/python-modules/cyvest/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyvest";
--  version = "5.3.0";
-+  version = "5.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PakitoSec";
-     repo = "cyvest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FoQxhQHV1VuLfCsi3eRtxhFhuiHOtRDQc8+bhln+MOQ=";
-+    hash = "sha256-4vNfv5dIoeRhnTXNFgqvtxBaCONceXnJhF9RsLD1CIA=";
-   };
- 
-   postPatch = ''
+It currently runs with sudo, I'll see if I've got some time tomorrow to get it work with pkexec and maybe even set it up to work with that by default. Having to put sudo each time is a bother.
