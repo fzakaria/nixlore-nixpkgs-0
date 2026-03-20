@@ -1,64 +1,24 @@
-From: "Steffen Vogel" <post@steffenvogel.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-gateway-mesh: init at 4.1.3
-Date: Fri, 20 Mar 2026 10:49:34 +0000
-Message-ID: <501582.patch.0a8686a247b3@nixpkgs.nixlore.dev>
-In-Reply-To: <501582@nixpkgs.nixlore.dev>
-References: <501582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] ente-desktop: 1.7.15 -> 1.7.21, use electron 41
+Date: Fri, 20 Mar 2026 10:51:10 +0000
+Message-ID: <501583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501582/commits/0a8686a247b33a3492690f3b54990f350e10aaab
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ch/chirpstack-gateway-mesh/package.nix    | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #499911.
 
-diff --git a/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix b/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
-new file mode 100644
-index 000000000000..9b1b19441c1d
---- /dev/null
-+++ b/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+  protobuf,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "chirpstack-gateway-mesh";
-+  version = "4.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "chirpstack";
-+    repo = "chirpstack-gateway-mesh";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-t4W2G8NzVvcGp6nmCn4Wt9OUR9c7yceKdhDFb/RAk20=";
-+  };
-+
-+  cargoHash = "sha256-3292/Q9OCoxkIOgOwAle37Ltozt1CDGGeXw6lqT91kU=";
-+
-+  nativeBuildInputs = [ protobuf ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Turn LoRa gateways into relays for extending the range of LoRa networks";
-+    homepage = "https://www.chirpstack.io";
-+    changelog = "https://github.com/chirpstack/chirpstack-gateway-mesh/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.stv0g ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "chirpstack-gateway-mesh";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501583
+base-commit: 04c412cbb2d7729f958be27ba86298bf9e9da9d6
