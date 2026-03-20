@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oras: 1.3.0 -> 1.3.3
-Date: Fri, 20 Mar 2026 10:57:51 +0000
-Message-ID: <501585.patch.d9e87c972f15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oras: fix tests on darwin
+Date: Fri, 20 Mar 2026 10:57:52 +0000
+Message-ID: <501585.patch.caa8e339dfb6@nixpkgs.nixlore.dev>
 In-Reply-To: <501585@nixpkgs.nixlore.dev>
 References: <501585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501585/commits/d9e87c972f159bf2975ca91da7dc177edb10c054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501585/commits/caa8e339dfb673930633f6a09cd5c0ee6089a447
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/oras/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/or/oras/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/or/oras/package.nix b/pkgs/by-name/or/oras/package.nix
-index 24fd4f11554b..92bdce4c59ab 100644
+index 92bdce4c59ab..df6c933ad94a 100644
 --- a/pkgs/by-name/or/oras/package.nix
 +++ b/pkgs/by-name/or/oras/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
+@@ -11,6 +11,9 @@ buildGoModule (finalAttrs: {
    pname = "oras";
--  version = "1.3.0";
-+  version = "1.3.3";
+   version = "1.3.3";
  
++  # required for tests
++  __darwinAllowLocalNetworking = true;
++
    src = fetchFromGitHub {
      owner = "oras-project";
      repo = "oras";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kGPHW+SSmCJhvhGxpzKFlc80sjYqeCEmwr/f0ltILE4=";
-+    hash = "sha256-jA9x6Y/+3PZNKbHZbOOg9EJ+APz3jAI6RgHmAa/ykQ4=";
-   };
- 
--  vendorHash = "sha256-TDYvYmzAgkL+ZrYKt9HTW7NQAGxd/cYu7e7MRYbW8ho=";
-+  vendorHash = "sha256-U+CJPrj404oI51mBTMJqjZEFq265of0K55WRzMhMyOQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
