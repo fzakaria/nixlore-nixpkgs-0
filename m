@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.1.4_=E2=86=92_1.1.5;_multi-output_d?= =?utf-8?q?erivation?=
-Date: Fri, 20 Mar 2026 16:35:17 +0000
-Message-ID: <501660.c4099445377@nixpkgs.nixlore.dev>
-In-Reply-To: <501660@nixpkgs.nixlore.dev>
-References: <501660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron{,-bin,-chromedriver}: 38 -> 41
+Date: Fri, 20 Mar 2026 16:44:54 +0000
+Message-ID: <501642.c4099509507@nixpkgs.nixlore.dev>
+In-Reply-To: <501642@nixpkgs.nixlore.dev>
+References: <501642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501660#issuecomment-4099445377
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501642#issuecomment-4099509507
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I am dumb & shouldn’t use `nixtamal.bin`… just `nixtamal`.
+For now I pinned them to the latest electron version that they build with, no new build failures.
