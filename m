@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mitogen: 0.3.43 -> 0.3.44
-Date: Fri, 20 Mar 2026 11:26:43 +0000
-Message-ID: <501593.r3980957387@nixpkgs.nixlore.dev>
-In-Reply-To: <501593@nixpkgs.nixlore.dev>
-References: <501593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: fix testScript eval for functions without elipsis
+Date: Fri, 20 Mar 2026 11:27:04 +0000
+Message-ID: <501599.c4097371839@nixpkgs.nixlore.dev>
+In-Reply-To: <501599@nixpkgs.nixlore.dev>
+References: <501599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501593#pullrequestreview-3980957387
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501599#issuecomment-4097371839
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@kmein @jfly fyi
