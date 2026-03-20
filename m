@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.*: Fix missing rust makefile
-Date: Fri, 20 Mar 2026 12:55:14 +0000
-Message-ID: <501611.c4097806731@nixpkgs.nixlore.dev>
-In-Reply-To: <501611@nixpkgs.nixlore.dev>
-References: <501611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 6.3.4 -> 6.3.5
+Date: Fri, 20 Mar 2026 12:59:08 +0000
+Message-ID: <501623.merged.1774011548@nixpkgs.nixlore.dev>
+In-Reply-To: <501623@nixpkgs.nixlore.dev>
+References: <501623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501611#issuecomment-4097806731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501623
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall fine with the change, but needs to target staging-nixos.
+Merged into master as a6297d4482d74929efb1d591caa0ae6e6c57900e.
