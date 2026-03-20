@@ -1,42 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: 2.7.4 -> 2.7.5
-Date: Fri, 20 Mar 2026 17:41:14 +0000
-Message-ID: <501685.patch.bae4040734f4@nixpkgs.nixlore.dev>
-In-Reply-To: <501685@nixpkgs.nixlore.dev>
-References: <501685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdalMinimal: 3.12.2 -> 3.12.3
+Date: Fri, 20 Mar 2026 17:41:29 +0000
+Message-ID: <501679.c4099858343@nixpkgs.nixlore.dev>
+In-Reply-To: <501679@nixpkgs.nixlore.dev>
+References: <501679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501685/commits/bae4040734f48b1059b22b36487cd82b2e5bf08f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501679#issuecomment-4099858343
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libexpat/libexpat/blob/R_2_7_5/expat/Changes
-Fixes CVE-2026-32776 CVE-2026-32777 CVE-2026-32778
----
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index 80f5f017a36a..a8c982f87805 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
- 
- let
--  version = "2.7.4";
-+  version = "2.7.5";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-npyrtFfB4J3pHbJwbYNlZFeSY46zvh+U27IUkwEIasA=";
-+    hash = "sha256-EDLf70/xf3BGSCfaooNpsg9lhNEIvDbxerFnbh7dL5E=";
-   };
- 
-   strictDeps = true;
+Duplicate https://github.com/NixOS/nixpkgs/pull/501680
