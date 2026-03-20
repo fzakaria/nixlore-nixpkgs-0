@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.reditorsupport.r: 2.8.6 -> 2.8.7
-Date: Fri, 20 Mar 2026 07:48:00 +0000
-Message-ID: <501550.patch.3e97e4168e1e@nixpkgs.nixlore.dev>
-In-Reply-To: <501550@nixpkgs.nixlore.dev>
-References: <501550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix tray icon context menu of Qt 5 apps on KDE
+Date: Fri, 20 Mar 2026 07:51:24 +0000
+Message-ID: <501275.c4096350667@nixpkgs.nixlore.dev>
+In-Reply-To: <501275@nixpkgs.nixlore.dev>
+References: <501275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501550/commits/3e97e4168e1e1dae8ba5f42c2570b89427b9e521
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501275#issuecomment-4096350667
+X-GitHub-Login: DDoSolitary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/reditorsupport.r/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Well this sucks, but I guess we have to. Can you put the package expression in by-name (and probably rename to libdbusmenu-qt5?), and probably explicitly flag as deprecated?
 
-diff --git a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
-index 2bbfb02881a6..a4505dec3350 100644
---- a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
-@@ -14,8 +14,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "r";
-     publisher = "reditorsupport";
--    version = "2.8.6";
--    hash = "sha256-T/Qh0WfTfXMzPonbg9NMII5qFptfNoApFFiZCT5rR3Y=";
-+    version = "2.8.7";
-+    hash = "sha256-pA3/81UYrieDfGYn1fVI6KY9B7A5KAhGIzftZtzXQVc=";
-   };
-   nativeBuildInputs = [
-     jq
+Package moved to by-name. However, I'm unsure about the deprecation part, because plasma-integration.qt5 is installed by default with NixOS's plasma6 module. The default configuration resulting in warnings might be confusing to users.
