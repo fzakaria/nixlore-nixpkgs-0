@@ -1,17 +1,18 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/snipe-it: Permission denied: '/run/keys/snipe-it/appkey' when setting up snipe-it
-Date: Fri, 20 Mar 2026 23:29:25 +0000
-Message-ID: <501276.c4101442928@nixpkgs.nixlore.dev>
-In-Reply-To: <501276@nixpkgs.nixlore.dev>
-References: <501276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.124.0 -> 7.0.51
+Date: Fri, 20 Mar 2026 23:35:08 +0000
+Message-ID: <501472.c4101456903@nixpkgs.nixlore.dev>
+In-Reply-To: <501472@nixpkgs.nixlore.dev>
+References: <501472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501276#issuecomment-4101442928
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501472#issuecomment-4101456903
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, didn't realize `/run/keys/` was already setup. Did you add `snipeit` to the `keys` group?
-
-I imagine the command you are talking about does the same thing that you are doing manually, and it doesn't look like it gets run automatically by the nixos service.
+```
+$ file bin/kilo
+bin/kilo: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-aarch64.so.1, BuildID[sha1]=eb5976b9579b432629262d41eb2dd8a9efabccf3, not stripped
+```
