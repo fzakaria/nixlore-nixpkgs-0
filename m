@@ -1,15 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydal: 20260216.1 -> 20260313.1
-Date: Fri, 20 Mar 2026 14:27:53 +0000
-Message-ID: <501382.merged.1774016873@nixpkgs.nixlore.dev>
-In-Reply-To: <501382@nixpkgs.nixlore.dev>
-References: <501382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wttrbar: 0.14.0 -> 0.14.3
+Date: Fri, 20 Mar 2026 14:53:07 +0000
+Message-ID: <501462.c4098637270@nixpkgs.nixlore.dev>
+In-Reply-To: <501462@nixpkgs.nixlore.dev>
+References: <501462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501382
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501462#issuecomment-4098637270
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a66178e59e7403c0899988f5788188b20a83892f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501462`
+Commit: `f361ec3ac80a0a3b86a7cc2352eac7219e3e2e09`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
