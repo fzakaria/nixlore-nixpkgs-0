@@ -1,46 +1,31 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nix-prefetch-darcs: print status to stderr
-Date: Fri, 20 Mar 2026 12:01:02 +0000
-Message-ID: <501607.patch.be1c8f9551b1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_fetchdarcs:_don=E2=80=99t_use_the_inaccessible_cach?= =?utf-8?q?e_in_the_sandox?=
+Date: Fri, 20 Mar 2026 12:01:03 +0000
+Message-ID: <501607.patch.6e6702e2af02@nixpkgs.nixlore.dev>
 In-Reply-To: <501607@nixpkgs.nixlore.dev>
 References: <501607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501607/commits/be1c8f9551b125bcdf2b82102d4d53121189dd80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501607/commits/6e6702e2af02e5c150845ae61db7cc56aa0eb862
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-• /dev/tty can’t be redirected
-• also fix up 1 mismatching indentation
 ---
- pkgs/build-support/fetchdarcs/nix-prefetch-darcs | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/build-support/fetchdarcs/builder.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchdarcs/nix-prefetch-darcs b/pkgs/build-support/fetchdarcs/nix-prefetch-darcs
-index 5277dc367ca3..b379aa2b23c3 100755
---- a/pkgs/build-support/fetchdarcs/nix-prefetch-darcs
-+++ b/pkgs/build-support/fetchdarcs/nix-prefetch-darcs
-@@ -27,7 +27,7 @@ usage() {
- while [ $# -gt 0 ]; do
- 	case "$1" in
- 		--quiet)
--		  quiet=1; shift 1 ;;
-+			quiet=1; shift 1 ;;
- 		--name)
- 			name="$2"; shift 2 ;;
- 		--repo)
-@@ -127,11 +127,7 @@ if [ -z "$final_path" ]; then
- 
- 	cd "$tmp_clone"
- 	# Do not print Darcs progress to stdout (else stdout isn’t parsable JSON)
--	if [ -t 1 ]; then
--		darcs clone $clone_args "$repository" "$name" >/dev/tty
--	else
--		darcs clone $clone_args "$repository" "$name" >/dev/null
--	fi
-+	darcs clone "$clone_args" "$repository" "$name" 1>&2
- 	# Will put the current Darcs context into the store.
- 	new_context="$tmp_clone/${name}-context.txt"
- 	darcs log --repodir="$tmp_clone/$name" --context > "$new_context"
+diff --git a/pkgs/build-support/fetchdarcs/builder.sh b/pkgs/build-support/fetchdarcs/builder.sh
+index 85ac1eca108a..4fc993be54ff 100644
+--- a/pkgs/build-support/fetchdarcs/builder.sh
++++ b/pkgs/build-support/fetchdarcs/builder.sh
+@@ -20,7 +20,7 @@ set -o noglob
+ success=
+ for repository in $repositories; do
+     echo "Trying to clone $repository $tagtext into $out …"
+-    if darcs clone --lazy $tagflags "$repository" "$out"; then
++    if darcs clone --lazy --no-cache $tagflags "$repository" "$out"; then
+         # remove metadata, because it can change
+         rm -rf "$out/_darcs"
+         success=1
