@@ -1,47 +1,42 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotenberg: 8.27.0 -> 8.28.0; Description Update
-Date: Fri, 20 Mar 2026 17:35:40 +0000
-Message-ID: <501683.c4099813809@nixpkgs.nixlore.dev>
-In-Reply-To: <501683@nixpkgs.nixlore.dev>
-References: <501683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.etelemetry: fix build
+Date: Fri, 20 Mar 2026 17:38:09 +0000
+Message-ID: <501673.c4099831566@nixpkgs.nixlore.dev>
+In-Reply-To: <501673@nixpkgs.nixlore.dev>
+References: <501673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501683#issuecomment-4099813809
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501673#issuecomment-4099831566
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 501683`
-Commit: [`43dbccf5abb2443cefa75c5cd54296fe53a2abcb`](https://github.com/NixOS/nixpkgs/commit/43dbccf5abb2443cefa75c5cd54296fe53a2abcb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43dbccf5abb2443cefa75c5cd54296fe53a2abcb..pull/501683/head))
-Merge: [`30ae09e367f6f345090f3a41b06abf33bc3f51a8`](https://github.com/NixOS/nixpkgs/commit/30ae09e367f6f345090f3a41b06abf33bc3f51a8)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23354743494
+Command: `nixpkgs-review pr 501673`
+Commit: `3b498c4ae12b3dc2501c25028f79823f33efea98`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 16 packages built:
 
-- gotenberg
-- gotenberg.hyphen
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gotenberg
-- gotenberg.hyphen
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- python313Packages.etelemetry
+- python313Packages.etelemetry.dist
+- python313Packages.heudiconv
+- python313Packages.heudiconv.dist
+- python313Packages.nipype
+- python313Packages.nipype.dist
+- python313Packages.niworkflows
+- python313Packages.niworkflows.dist
+- python314Packages.etelemetry
+- python314Packages.etelemetry.dist
+- python314Packages.heudiconv
+- python314Packages.heudiconv.dist
+- python314Packages.nipype
+- python314Packages.nipype.dist
+- python314Packages.niworkflows
+- python314Packages.niworkflows.dist
