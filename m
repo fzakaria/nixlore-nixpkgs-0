@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.archinfo: 9.2.154 -> 10.0.4
-Date: Thu, 12 Mar 2026 04:58:33 +0000
-Message-ID: <435784.c4043984921@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 04:03:07 +0000
+Message-ID: <435784.c4095330342@nixpkgs.nixlore.dev>
 In-Reply-To: <435784@nixpkgs.nixlore.dev>
 References: <435784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435784#issuecomment-4043984921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435784#issuecomment-4095330342
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for python3Packages.archinfo is: https://github.com/angr/archinfo
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 9.2.205 with grep in /nix/store/413yp5qwams2qj12a2ph8zll0nksjm3i-python3.13-archinfo-9.2.205
-- found 9.2.205 in filename of file in /nix/store/413yp5qwams2qj12a2ph8zll0nksjm3i-python3.13-archinfo-9.2.205
+- found 9.2.206 with grep in /nix/store/p4b1jhp4xgibsr5f3vahdib6v2r32rwk-python3.13-archinfo-9.2.206
+- found 9.2.206 in filename of file in /nix/store/p4b1jhp4xgibsr5f3vahdib6v2r32rwk-python3.13-archinfo-9.2.206
 
 ---
 
@@ -61,7 +61,7 @@ python314Packages.cle
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/413yp5qwams2qj12a2ph8zll0nksjm3i-python3.13-archinfo-9.2.205 \
+nix-store -r /nix/store/p4b1jhp4xgibsr5f3vahdib6v2r32rwk-python3.13-archinfo-9.2.206 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -73,16 +73,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.archinfo https://github.com/r-ryantm/nixpkgs/archive/c96d60c32d996900864107dbdab2835918d84737.tar.gz
+nix-build -A python3Packages.archinfo https://github.com/r-ryantm/nixpkgs/archive/474255bb7e6392454cd5391512b7b0dddaa7b793.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/c96d60c32d996900864107dbdab2835918d84737#python3Packages.archinfo
+nix build github:r-ryantm/nixpkgs/474255bb7e6392454cd5391512b7b0dddaa7b793#python3Packages.archinfo
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/413yp5qwams2qj12a2ph8zll0nksjm3i-python3.13-archinfo-9.2.205
-ls -la /nix/store/413yp5qwams2qj12a2ph8zll0nksjm3i-python3.13-archinfo-9.2.205/bin
+ls -la /nix/store/p4b1jhp4xgibsr5f3vahdib6v2r32rwk-python3.13-archinfo-9.2.206
+ls -la /nix/store/p4b1jhp4xgibsr5f3vahdib6v2r32rwk-python3.13-archinfo-9.2.206/bin
 ```
 ---
 
@@ -100,7 +100,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `c96d60c32d996900864107dbdab2835918d84737`
+Commit: `474255bb7e6392454cd5391512b7b0dddaa7b793`
 
 ---
 ### `x86_64-linux`
