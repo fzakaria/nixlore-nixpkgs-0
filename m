@@ -1,27 +1,24 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openstack-rs: 0.13.3 -> 0.13.5
-Date: Fri, 20 Mar 2026 22:59:42 +0000
-Message-ID: <501776.c4101364826@nixpkgs.nixlore.dev>
-In-Reply-To: <501776@nixpkgs.nixlore.dev>
-References: <501776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] dawarich: 1.3.1 -> 1.3.4
+Date: Fri, 20 Mar 2026 23:08:22 +0000
+Message-ID: <501785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501776#issuecomment-4101364826
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501785
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #498668.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 501776`
-Commit: `677f76f509bea8685f16736a6d10a61207055f6d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openstack-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/501785
+base-commit: 91bce479234a2ab61c90710489d27fa3805d739a
