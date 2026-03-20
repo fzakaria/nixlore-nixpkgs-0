@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bump linux kernels
-Date: Fri, 20 Mar 2026 06:57:58 +0000
-Message-ID: <499615.c4096075943@nixpkgs.nixlore.dev>
-In-Reply-To: <499615@nixpkgs.nixlore.dev>
-References: <499615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cvc5:_1.3.2_=E2=86=92_1.3.3;_libpoly:_0.2.0_?= =?utf-8?q?=E2=86=92_0.2.1?=
+Date: Fri, 20 Mar 2026 08:32:37 +0000
+Message-ID: <499776.c4096572332@nixpkgs.nixlore.dev>
+In-Reply-To: <499776@nixpkgs.nixlore.dev>
+References: <499776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499615#issuecomment-4096075943
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499776#issuecomment-4096572332
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #501542
+You’re welcome.
