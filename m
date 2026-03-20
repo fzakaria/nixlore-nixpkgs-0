@@ -1,38 +1,51 @@
-From: "sophronesis" <oleksandr.buzynnyi@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aimp: fix treefmt formatting
-Date: Fri, 20 Mar 2026 23:27:08 +0000
-Message-ID: <501789.patch.2df50d00bdd9@nixpkgs.nixlore.dev>
-In-Reply-To: <501789@nixpkgs.nixlore.dev>
-References: <501789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] djgpp_{i586,i686}: migrate to by-name, migrate lowPrio override to by-name, use finalAttrs
+Date: Fri, 20 Mar 2026 23:32:48 +0000
+Message-ID: <501790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501789/commits/2df50d00bdd99cf8456852aa046f706555b3401a
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501790
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
----
- pkgs/by-name/ai/aimp/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+migrate `djgpp_i586` package definition to by-name and `djgpp_i686` wrapper to by-name and use finalAttrs.
 
-diff --git a/pkgs/by-name/ai/aimp/package.nix b/pkgs/by-name/ai/aimp/package.nix
-index 76e9b35f3809..1755aa0e7d93 100644
---- a/pkgs/by-name/ai/aimp/package.nix
-+++ b/pkgs/by-name/ai/aimp/package.nix
-@@ -114,9 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
-       makeWrapper $out/opt/aimp/$bin $out/bin/$lower \
-         "''${gappsWrapperArgs[@]}" \
-         --prefix LD_LIBRARY_PATH : "$out/opt/aimp" \
--        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
--          libpulseaudio
--        ]}"
-+        --prefix LD_LIBRARY_PATH : "${
-+          lib.makeLibraryPath [
-+            libpulseaudio
-+          ]
-+        }"
-     done
- 
-     runHook postInstall
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501790
+base-commit: 5abc912e8dc31a4d6d34eba5b3f5e52857bb33df
