@@ -1,61 +1,48 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: allow direct -package-db of haskell derivations
-Date: Fri, 20 Mar 2026 21:45:00 +0000
-Message-ID: <501773.patch.784e4a178cd1@nixpkgs.nixlore.dev>
-In-Reply-To: <501773@nixpkgs.nixlore.dev>
-References: <501773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonar: init at 0.2.9
+Date: Fri, 20 Mar 2026 21:46:45 +0000
+Message-ID: <501774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501773/commits/784e4a178cd165677337bbdf9259efc0ebc0770b
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501774
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We generate $out/lib/ghc9.10.3/package.conf.d/package.cache.
+Add package for [sonar](https://github.com/raskrebs/sonar), a CLI tool for inspecting and managing services listening on localhost ports.
 
-The purpose of this is to allow non-Nix build systems (buck2, e.g.) to
-consume Haskell derivations from nixpkgs without having to create a new
-package db for each combination of packages to be used; instead they can
-pass `-package-db` once for each desired package to compiler invocations.
+## Things done
 
-Note: I do wonder if this is a mildly silly design on the part of the
-buck2-haskell rules given there's surely a reason these caches exist in
-the first place i.e. to avoid having to touch a whole bunch of
-directories merely to know about packages, and read a single file
-instead? Though if this were revised to use anonymous targets for the
-package caches, those targets will likely experience very limited
-sharing (and the reason they're *not* copying nixpkgs' ghc-with-packages
-idea is because it would create false sharing of *all* nix-provided
-libs).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-The nix equivalent of the thing being avoided is the `ghc-with-packages`
-derivations.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Testing plan:
-- Built a bad version of this with an overlay, validated that the
-  closure size was not appreciably different for hs-opentelemetry-api
-  (has lots of dependencies).
-- Built up to hscolour on aarch64-darwin, including bootstrapping GHC.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 955c0a438184..0da56002cc29 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -905,6 +905,13 @@ lib.fix (
- 
-               # delete confdir if there are no libraries
-               find $packageConfDir -maxdepth 0 -empty -delete;
-+
-+              # if there *is* anything in there, generate a package cache,
-+              # allowing directly using packages with ghc -package-db without
-+              # needing to create a ghc-with-packages derivation
-+              if [[ -d "$packageConfDir" ]]; then
-+                ${ghcCommand}-pkg recache --package-db=$packageConfDir
-+              fi
-             ''
-         }
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/501774
+base-commit: 65e88f755b03ceb84bc880589720ca283429ca74
