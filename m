@@ -1,51 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pylance: 3.0.0 -> 3.0.1
-Date: Fri, 20 Mar 2026 23:51:28 +0000
-Message-ID: <501794.patch.d65628d32eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.lance-namespace-urllib3-client: 0.5.2 -> 0.6.1
+Date: Fri, 20 Mar 2026 23:51:29 +0000
+Message-ID: <501794.patch.4c267c9cc9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <501794@nixpkgs.nixlore.dev>
 References: <501794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501794/commits/d65628d32eee295e77dfc0147141b49a53a87525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501794/commits/4c267c9cc9b856630221397c3895299e109ca7af
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance/compare/v3.0.0...v3.0.1
-
-Changelog: https://github.com/lancedb/lance/releases/tag/v3.0.1
+Diff: https://github.com/lancedb/lance-namespace/compare/v0.5.2...v0.6.1
 ---
- pkgs/development/python-modules/pylance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/lance-namespace-urllib3-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index d324aa4582a4..70be656ae915 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix b/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
+index 2e9915152c4c..2f71cd77326c 100644
+--- a/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
++++ b/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pylance";
--  version = "3.0.0";
-+  version = "3.0.1";
+   pname = "lance-namespace-urllib3-client";
+-  version = "0.5.2";
++  version = "0.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "lancedb";
-     repo = "lance";
+     repo = "lance-namespace";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-71PogI877/dLwwlvMBraaC0vQWKtAHI/bmGEIBZVui4=";
-+    hash = "sha256-zlD6jHMpgk4gvMjBizZP2VV0zM6iKaatIq6PbBKWaJ8=";
+-    hash = "sha256-6Vfy/A9ZrvHM4M/3ZCmq+xv/WxSh9eRaTlbk+ejvSUY=";
++    hash = "sha256-eN50KkYOOs209oB5O7AOMXuYpOjXWU6mccRGPgM/4DQ=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python";
-@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-scQDRyX3hweYZep+LVAsiVqOvDTEw/ss0/4M3R4ewDU=";
-+    hash = "sha256-+4UVY4JjQsVT+S5+j9PEXoFuiZhrrelSEfY8EvXp/Sk=";
-   };
- 
-   nativeBuildInputs = [
+   sourceRoot = "${finalAttrs.src.name}/python/lance_namespace_urllib3_client";
