@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wttrbar: 0.14.0 -> 0.14.3
-Date: Fri, 20 Mar 2026 14:53:07 +0000
-Message-ID: <501462.c4098637270@nixpkgs.nixlore.dev>
-In-Reply-To: <501462@nixpkgs.nixlore.dev>
-References: <501462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stayrtr: 0.6.2 -> 0.6.4
+Date: Fri, 20 Mar 2026 14:55:27 +0000
+Message-ID: <501309.c4098666684@nixpkgs.nixlore.dev>
+In-Reply-To: <501309@nixpkgs.nixlore.dev>
+References: <501309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501462#issuecomment-4098637270
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501309#issuecomment-4098666684
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 501462`
-Commit: `f361ec3ac80a0a3b86a7cc2352eac7219e3e2e09`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wttrbar
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wttrbar
+Command: `nixpkgs-review pr 501309`
+Commit: `17022b416e1f86fb933db65f82e2e8f1a9a60a05`
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- wttrbar
+- stayrtr
