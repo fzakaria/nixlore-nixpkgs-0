@@ -1,22 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [Backport release-25.11] jackett: 0.22.2390 -> 0.24.1066
-Date: Fri, 20 Mar 2026 16:17:31 +0000
-Message-ID: <478956.c4099348123@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 16:22:26 +0000
+Message-ID: <478956.c4099374230@nixpkgs.nixlore.dev>
 In-Reply-To: <478956@nixpkgs.nixlore.dev>
 References: <478956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478956#issuecomment-4099348123
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478956#issuecomment-4099374230
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij I may have been hasty in closing this. It was a judgement call.
+I don't think we can safely say that this doesn't break some one's specific torrent tracker integration with some app setup but
 
-For discussion's sake, is this still true that:
-> they use jackett via pkgsUnstable not live on nixos unstable fully. (speaking from [this](https://github.com/search?q=language%3ANix+jackett+-is%3Afork&type=code))
+https://github.com/Jackett/Jackett?tab=readme-ov-file#supported-systems
 
-And yes, we backport services and service clients "such as `spotify`, `steam`, and `discord`" when the service API changes. Those are big, widely used clients with substantial QA.
-
-My big concern is how can we tell that this change is backwards compatible, is well-tested, tracks an API change of the torrent service, etc.? With no changelog or release notes, and only nightly builds to go by, how can we assure these things?
+This and the daily releases clearly indicate the version we have on stable is not meant to be run by anyone as of today.
