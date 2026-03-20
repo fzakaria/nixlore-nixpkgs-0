@@ -1,34 +1,60 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "jezcope" <jezcope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.iserv-proxy: remove workaround
-Date: Fri, 20 Mar 2026 20:48:46 +0000
-Message-ID: <501759.patch.d3f19734d946@nixpkgs.nixlore.dev>
-In-Reply-To: <501759@nixpkgs.nixlore.dev>
-References: <501759@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_less_691_=E2=86=92_692?=
+Date: Fri, 20 Mar 2026 20:50:26 +0000
+Message-ID: <501760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501759/commits/d3f19734d946fc629071ac48897cf4cba3920a8f
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501760
+X-GitHub-Login: jezcope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-windows.nix | 7 -------
- 1 file changed, 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-index 735a55ca4068..08e385c6b991 100644
---- a/pkgs/development/haskell-modules/configuration-windows.nix
-+++ b/pkgs/development/haskell-modules/configuration-windows.nix
-@@ -30,11 +30,4 @@ with haskellLib;
-       sha256 = "sha256-8LtAkBmgMMMIW6gPYDVuwYck/4fcOf08Hp2zLmsRW2w=";
-     }))
-   ];
--
--  # Workaround for
--  #   Mingw-w64 runtime failure:
--  #   32 bit pseudo relocation at 00000001400EB99E out of range, targeting 00006FFFFFEB8170, yielding the value 00006FFEBFDCC7CE.
--  # Root cause seems to be undefined references to libffi as shown by linking errors if we instead use "-Wl,--disable-auto-import"
--  # See https://github.com/rust-lang/rust/issues/132226#issuecomment-2445100058
--  iserv-proxy = appendConfigureFlag "--ghc-option=-optl=-Wl,--disable-runtime-pseudo-reloc" super.iserv-proxy;
- })
+- Unstable (26.05)
+
+### Package name
+
+less
+
+### Upstream version
+
+692
+
+### Nixpkgs version
+
+691
+
+### Changelog
+
+https://greenwoodsoftware.com/less/news.692.html
+
+### Additional context
+
+Fixes a recent bug that makes negative values for the `-z` option an error instead of the documented behaviour.
+
+### Notify maintainers
+
+@mdaniels5757 @yzhou216
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/501760
