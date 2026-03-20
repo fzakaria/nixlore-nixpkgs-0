@@ -1,17 +1,17 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beads: 0.42.0 -> 1.0.0
-Date: Fri, 20 Mar 2026 08:11:11 +0000
-Message-ID: <498876.c4096451885@nixpkgs.nixlore.dev>
-In-Reply-To: <498876@nixpkgs.nixlore.dev>
-References: <498876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafanaPlugins.grafana-clickhouse-datasource: 4.8.2 -> 4.14.0
+Date: Fri, 20 Mar 2026 08:17:48 +0000
+Message-ID: <498795.c4096495005@nixpkgs.nixlore.dev>
+In-Reply-To: <498795@nixpkgs.nixlore.dev>
+References: <498795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498876#issuecomment-4096451885
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498795#issuecomment-4096495005
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SkohTV 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thank you for the suggestion! I have fixed it!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6583
