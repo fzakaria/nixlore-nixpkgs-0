@@ -1,15 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole: 6.1.4 -> 6.4
-Date: Fri, 20 Mar 2026 15:54:04 +0000
-Message-ID: <498231.merged.1774022044@nixpkgs.nixlore.dev>
-In-Reply-To: <498231@nixpkgs.nixlore.dev>
-References: <498231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.20.2-Beta -> 0.20.3-Beta
+Date: Fri, 20 Mar 2026 17:51:51 +0000
+Message-ID: <498161.r3983130805@nixpkgs.nixlore.dev>
+In-Reply-To: <498161@nixpkgs.nixlore.dev>
+References: <498161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498231
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498161#pullrequestreview-3983130805
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd3cc5425e060da0049d6d7d4ffd4bc874ab6e2c.
+Approved.
+
+lgtm
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
