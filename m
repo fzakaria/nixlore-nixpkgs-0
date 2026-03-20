@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/regreet: fix extraCss store paths written as literal text
-Date: Thu, 19 Mar 2026 17:36:21 +0000
-Message-ID: <487771.c4092020827@nixpkgs.nixlore.dev>
-In-Reply-To: <487771@nixpkgs.nixlore.dev>
-References: <487771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vesktop: specify electron version
+Date: Fri, 20 Mar 2026 10:55:13 +0000
+Message-ID: <487902.merged.1774004113@nixpkgs.nixlore.dev>
+In-Reply-To: <487902@nixpkgs.nixlore.dev>
+References: <487902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487771#issuecomment-4092020827
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487902
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did you get rid of the commit message body? That was nice :'(
+Merged into release-25.11 as 2942a336c309306499415c6108e5ad83ffa16cc4.
