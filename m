@@ -1,62 +1,42 @@
-From: "MatthewRBruce" <MatthewRBruce@users.noreply.github.com>
+From: "TymanWasTaken" <TymanWasTaken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tarantool: `TARANTOOL_VERSION` string cannot be parsed by Tarantool's `tt` cli version_tools
-Date: Fri, 20 Mar 2026 21:06:10 +0000
-Message-ID: <501765@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tshock_6.0.0-pre1_=E2=86=92_6.1.0?=
+Date: Fri, 20 Mar 2026 21:08:24 +0000
+Message-ID: <501766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501765
-X-GitHub-Login: MatthewRBruce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501766
+X-GitHub-Login: TymanWasTaken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Stable (25.11)
+- Unstable (26.05)
 
-### Describe the bug
+### Package name
 
-The version string set here: https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/ta/tarantool/package.nix#L67 is not compliant with the Regex that the `tt` cli uses to parse the tarantool version: https://github.com/tarantool/tt/blob/master/cli/version/version_tools.go#L76-L92
+tshock
 
-Could we drop the `.builtByNix` suffix off the version?
+### Upstream version
 
-### Steps to reproduce
+6.1.0
 
-attempt to use `tt rocks list` against the nix installed version of tarantool.
+### Nixpkgs version
 
-### Expected behaviour
+6.0.0-pre1
 
-`tt rocks list` should not error on the version string.
+### Changelog
 
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-$ tt rocks list
-   ⨯ failed to get tarantool version: failed to parse version "3.5.0.builtByNix": format is not valid
-```
+https://github.com/Pryaxis/TShock/releases/tag/v6.1.0
 
 ### Additional context
 
 _No response_
 
-### System metadata
-
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.3.0, macOS 26.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Tecnix 646253058, based on Determinate Nix 3.15.0) 3.15.0pre`
- - nixpkgs: `/nix/store/k8p0bj6s5j60i40crrg6nax8lgf76kl6-source`
-```
-
 ### Notify maintainers
 
-@dit7ya 
+@ProggerX 
 
 ---
 
@@ -65,8 +45,8 @@ _No response_
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -77,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/501765
+GitHub: https://github.com/NixOS/nixpkgs/issues/501766
