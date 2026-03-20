@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.mypy-boto3-polly: 1.42.66 -> 1.42.72
-Date: Fri, 20 Mar 2026 18:46:42 +0000
-Message-ID: <501705.patch.df079cb2749e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python314Packages.boto3-stubs: 1.42.71 -> 1.42.72
+Date: Fri, 20 Mar 2026 18:46:43 +0000
+Message-ID: <501705.patch.0b7dfdaa6e64@nixpkgs.nixlore.dev>
 In-Reply-To: <501705@nixpkgs.nixlore.dev>
 References: <501705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501705/commits/df079cb2749e498f937d171395eb9694aa135416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501705/commits/0b7dfdaa6e645d38e34e6716c52136689d541a40
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index bb3a03214cd7..55379c368b19 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1046,8 +1046,8 @@ in
-       "sha256-315QgDF/CNolDYIYUcEGqdc5rQotI1uw0q8aQN9sW08=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index afba1ffac752..f2d4ad7a5a54 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
-   mypy-boto3-polly =
--    buildMypyBoto3Package "polly" "1.42.66"
--      "sha256-uAOOFj4S9ip3VVjuS6bceXpUpVhOXHBklkfPbOT7Hzg=";
-+    buildMypyBoto3Package "polly" "1.42.72"
-+      "sha256-0/LaF7Oqt3d7fPNc9TWSXqB3JS43PodvmscfauqAU1U=";
+ buildPythonPackage (finalAttrs: {
+   pname = "boto3-stubs";
+-  version = "1.42.71";
++  version = "1.42.72";
+   pyproject = true;
  
-   mypy-boto3-pricing =
-     buildMypyBoto3Package "pricing" "1.42.3"
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-fs4w2/5xlVboTYiHKDPTTi6oHo+l379YHm7sgPv0AOM=";
++    hash = "sha256-QfxAte69QqzESXZJMarmy9RUPv04F7G0+mC0H1RJ1LY=";
+   };
+ 
+   build-system = [ setuptools ];
