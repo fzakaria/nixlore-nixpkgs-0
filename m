@@ -1,46 +1,36 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pgsanity: modernize
-Date: Fri, 20 Mar 2026 12:45:27 +0000
-Message-ID: <501622.patch.93a74af3d4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <501622@nixpkgs.nixlore.dev>
-References: <501622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: fix testScript eval for functions without elipsis
+Date: Fri, 20 Mar 2026 12:45:45 +0000
+Message-ID: <501599.rc2965580928@nixpkgs.nixlore.dev>
+In-Reply-To: <501599.patch.00f5ae0602cb@nixpkgs.nixlore.dev>
+References: <501599@nixpkgs.nixlore.dev> <501599.patch.00f5ae0602cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501622/commits/93a74af3d4ab8b0f3fc7a907cbb8ad26783a0c5c
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501599#discussion_r2965580928
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pgsanity/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/lib/testing/testScript.nix b/nixos/lib/testing/testScript.nix
+> @@ -14,6 +14,13 @@ in
+>    options = {
+>      testScript = mkOption {
+>        type = either str (functionTo str);
+> +      apply =
+> +        v:
+> +        if lib.isFunction v then
+> +          # Only pass args the testScript function expects.
+> +          args: v (builtins.intersectAttrs (lib.functionArgs v) args)
 
-diff --git a/pkgs/development/python-modules/pgsanity/default.nix b/pkgs/development/python-modules/pgsanity/default.nix
-index 8def8bcf4592..ec7a8ff8957b 100644
---- a/pkgs/development/python-modules/pgsanity/default.nix
-+++ b/pkgs/development/python-modules/pgsanity/default.nix
-@@ -7,14 +7,14 @@
-   uv-build,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pgsanity";
-   version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-Po/DPQpk54w1gWOL9aArN6I8dmMb7uRYxuRMI6MIDKU=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-Po/DPQpk54w1gWOL9aArN6I8dmMb7uRYxuRMI6MIDKU=";
-   };
- 
-   postPatch = ''
-@@ -51,4 +51,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ nalbyuites ];
-   };
--}
-+})
+Non blocking: This wouldn't work for functions that only take a positional parameter:
+
+```
+nix-repl> lib.functionArgs (args: 42)
+{ }
+
+nix-repl> lib.functionArgs ({}: 42)
+{ }
+```
+
+Does nix provide some mechanism to detect such a difference?
