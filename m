@@ -1,48 +1,40 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: 4.0.7 -> 4.0.8
-Date: Fri, 20 Mar 2026 18:02:18 +0000
-Message-ID: <501692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 4.0.7 -> 4.0.8
+Date: Fri, 20 Mar 2026 18:02:19 +0000
+Message-ID: <501692.patch.9d52966842c5@nixpkgs.nixlore.dev>
+In-Reply-To: <501692@nixpkgs.nixlore.dev>
+References: <501692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501692/commits/9d52966842c5fc20c76bd53f4530d4a0d251d053
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nextcloud/desktop/releases/tag/v4.0.8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501692
-base-commit: 1343204ea1bbb60fd93442d77d0798b02f3b9c7a
+ pkgs/by-name/ne/nextcloud-client/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nextcloud-client/package.nix b/pkgs/by-name/ne/nextcloud-client/package.nix
+index 439941237a0d..20f9e121a909 100644
+--- a/pkgs/by-name/ne/nextcloud-client/package.nix
++++ b/pkgs/by-name/ne/nextcloud-client/package.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nextcloud-client";
+-  version = "4.0.7";
++  version = "4.0.8";
+ 
+   outputs = [
+     "out"
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "nextcloud-releases";
+     repo = "desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cur50O//LSZwXvbE7qeaNa0BgpdR25NIpCUF5NDDObY=";
++    hash = "sha256-EKJj2z3CkWrNL2idBHu5jHuPXQXKwjEjUAgo6OOY/08=";
+   };
+ 
+   patches = [
