@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] radicle-node{,-unstable}: 1.7.0 -> 1.7.1
-Date: Fri, 20 Mar 2026 00:07:33 +0000
-Message-ID: <501449.merged.1773965253@nixpkgs.nixlore.dev>
-In-Reply-To: <501449@nixpkgs.nixlore.dev>
-References: <501449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ddhx: init at 0.9.1
+Date: Fri, 20 Mar 2026 00:08:36 +0000
+Message-ID: <501467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501449
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501467
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 812b3986fd1568f7a858f97fcf425ad996ba7d25.
+Bot-based backport to `release-25.11`, triggered by a label in #451641.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501467
+base-commit: 812b3986fd1568f7a858f97fcf425ad996ba7d25
