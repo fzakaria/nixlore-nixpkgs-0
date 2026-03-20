@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.git.lix: 2.95.0-pre-20260103 -> 2.96.0-pre-20260317
-Date: Fri, 20 Mar 2026 10:59:22 +0000
-Message-ID: <498762.c4097246852@nixpkgs.nixlore.dev>
-In-Reply-To: <498762@nixpkgs.nixlore.dev>
-References: <498762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: move to by-name/
+Date: Fri, 20 Mar 2026 11:31:38 +0000
+Message-ID: <499013.r3980979731@nixpkgs.nixlore.dev>
+In-Reply-To: <499013@nixpkgs.nixlore.dev>
+References: <499013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498762#issuecomment-4097246852
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499013#pullrequestreview-3980979731
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #501586
+Approved.
+
+Reviewed-by: mrtnvgr <mrtnvgr@users.noreply.github.com>
