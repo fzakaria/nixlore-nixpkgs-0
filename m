@@ -1,15 +1,27 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ddgs: 9.10.0 -> 9.11.4; primp: re-init at 1.1.3
-Date: Fri, 20 Mar 2026 00:30:20 +0000
-Message-ID: <496738.c4094593401@nixpkgs.nixlore.dev>
-In-Reply-To: <496738@nixpkgs.nixlore.dev>
-References: <496738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/syncthing: fix ignorePatterns error
+Date: Fri, 20 Mar 2026 09:53:00 +0000
+Message-ID: <496885.rc2964864464@nixpkgs.nixlore.dev>
+In-Reply-To: <496885.patch.62e64cd2b669@nixpkgs.nixlore.dev>
+References: <496885@nixpkgs.nixlore.dev> <496885.patch.62e64cd2b669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496738#issuecomment-4094593401
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496885#discussion_r2964864464
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, the build is succeeding for `ddgs` & `primp` on all the platforms, and all the package that depends on those are building for `x86-64_linux`. Although, `smolagents` is failing on macos. I'll investigate why, but as I don't own a macos machine I am not sure what to do.
+> diff --git a/nixos/tests/syncthing/many-devices.nix b/nixos/tests/syncthing/many-devices.nix
+> @@ -124,6 +124,15 @@ let
+> [...]
+> +    {
+> +      t,
+> +      payload,
+> +    }:
+> +    ''
+> +      curl -d ${lib.escapeShellArg (builtins.toJSON payload)} \
+> +          -X POST 127.0.0.1:8384/rest/config/${t}
+> +    '';
+
+Nice refactoring! TBH in my previous review I didn't notice that the `payload` is different for a folder v.s a device. I still think though that we should generalize this further and avoid using manual `builtins.elemAt`.
