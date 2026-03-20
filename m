@@ -1,48 +1,38 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffoscope: 314 -> 315
-Date: Fri, 20 Mar 2026 20:08:50 +0000
-Message-ID: <501741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: 314 -> 315
+Date: Fri, 20 Mar 2026 20:08:51 +0000
+Message-ID: <501741.patch.467f16bf4da5@nixpkgs.nixlore.dev>
+In-Reply-To: <501741@nixpkgs.nixlore.dev>
+References: <501741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501741/commits/467f16bf4da5ac7e0bfa19b4ec4befd80578e19e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://diffoscope.org/news/diffoscope-315-released/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501741
-base-commit: 96025f4b25be7003e4b87d28cea51880da2f7ec7
+ pkgs/by-name/di/diffoscope/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+index c2ef6bdd1402..6a402051f161 100644
+--- a/pkgs/by-name/di/diffoscope/package.nix
++++ b/pkgs/by-name/di/diffoscope/package.nix
+@@ -108,12 +108,12 @@ in
+ # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
+ python.pkgs.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "314";
++  version = "315";
+   pyproject = true;
+ 
+   src = fetchurl {
+     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    hash = "sha256-zMxmqXyiLMK17I4uv+OYonNhcyWElNYlCFIpkrfWLNs=";
++    hash = "sha256-Zw2goFgD47vZ/AQ1TEXqdlWxkY9p6digduAp78EHtnc=";
+   };
+ 
+   outputs = [
