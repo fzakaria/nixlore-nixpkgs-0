@@ -1,52 +1,41 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] poco: 1.14.2 -> 1.15.1, adopt
-Date: Fri, 20 Mar 2026 16:28:41 +0000
-Message-ID: <501671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] poco: add passthru.updateScript
+Date: Fri, 20 Mar 2026 16:28:42 +0000
+Message-ID: <501671.patch.eb37af69ab43@nixpkgs.nixlore.dev>
+In-Reply-To: <501671@nixpkgs.nixlore.dev>
+References: <501671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501671/commits/eb37af69ab439eb3e27ad2638198c51897c9757b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/pocoproject/poco/releases/tag/poco-1.15.0-release
-- https://github.com/pocoproject/poco/releases/tag/poco-1.15.1-release
-
-Diff: https://github.com/pocoproject/poco/compare/poco-1.14.2-release...poco-1.15.1-release
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501671
-base-commit: f06be1587055edc072a0efe6ecf59cd2ae1f1c1d
+ pkgs/by-name/po/poco/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
+index 9475a681a1d0..9183abea2921 100644
+--- a/pkgs/by-name/po/poco/package.nix
++++ b/pkgs/by-name/po/poco/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   fetchpatch,
+   cmake,
++  nix-update-script,
+   pkg-config,
+   zlib,
+   pcre2,
+@@ -109,6 +110,10 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=poco-(.*)-release" ];
++  };
++
+   meta = {
+     homepage = "https://pocoproject.org/";
+     description = "Cross-platform C++ libraries with a network/internet focus";
