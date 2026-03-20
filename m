@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faust2jackrust: 2.83.1 -> 2.85.5
+Subject: [PATCH 1/1] faust2lv2: 2.83.1 -> 2.85.5
 Date: Fri, 20 Mar 2026 20:38:38 +0000
-Message-ID: <501754.patch.8a935cd930ba@nixpkgs.nixlore.dev>
-In-Reply-To: <501754@nixpkgs.nixlore.dev>
-References: <501754@nixpkgs.nixlore.dev>
+Message-ID: <501756.patch.cf947f28f79b@nixpkgs.nixlore.dev>
+In-Reply-To: <501756@nixpkgs.nixlore.dev>
+References: <501756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501754/commits/8a935cd930ba435ce56fd7b9664ba5f95c157eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501756/commits/cf947f28f79bf962809491122c14e37161661acd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
