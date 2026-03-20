@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delta: 0.18.2 -> 0.19.0
-Date: Fri, 20 Mar 2026 02:21:49 +0000
-Message-ID: <501502.merged.1773973309@nixpkgs.nixlore.dev>
-In-Reply-To: <501502@nixpkgs.nixlore.dev>
-References: <501502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luaPackages.{bcrypt,enet,etlua,luacov-reporter-lcov,nginx-lua-prometheus}: init
+Date: Fri, 20 Mar 2026 02:31:30 +0000
+Message-ID: <501454.rc2963663298@nixpkgs.nixlore.dev>
+In-Reply-To: <501454.rc2963341262@nixpkgs.nixlore.dev>
+References: <501454@nixpkgs.nixlore.dev> <501454.rc2963341262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501502
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501454#discussion_r2963663298
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 764c04f35b6d73a4b0c6cee6b11b07c92dd84b91.
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -675,6 +675,39 @@ final: prev: {
+> [...]
+> +        tag = "v1.3.0";
+> +        hash = "sha256-CVCNeivP6tefUMseoZjiO5wMYBEPNWMy2+0KnmEIuT0=";
+> +      };
+> +
+> +      disabled = luaOlder "5.1";
+> +
+> +      meta = {
+> +        homepage = "https://github.com/leafo/etlua";
+
+It seems that the check needs a bit of hack. Could you review it?
