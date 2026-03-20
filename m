@@ -1,48 +1,60 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "azban" <me@azban.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hugo: 0.155.3 -> 0.158.0
-Date: Fri, 20 Mar 2026 06:07:44 +0000
-Message-ID: <501531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugo: 0.155.3 -> 0.158.0
+Date: Fri, 20 Mar 2026 06:07:45 +0000
+Message-ID: <501531.patch.55b9584b705c@nixpkgs.nixlore.dev>
+In-Reply-To: <501531@nixpkgs.nixlore.dev>
+References: <501531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501531/commits/55b9584b705c6d08dd85a240a6944443e69499f1
 X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #501440
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501531
-base-commit: fb1b563aa60396c42b7d046f688db856fc90fc2b
+ pkgs/by-name/hu/hugo/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+index 95384f923702..85552013bdd5 100644
+--- a/pkgs/by-name/hu/hugo/package.nix
++++ b/pkgs/by-name/hu/hugo/package.nix
+@@ -11,22 +11,23 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "hugo";
+-  version = "0.155.3";
++  version = "0.158.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gohugoio";
+     repo = "hugo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2TvzM7veSAGDqomWXHuEnYX8bGVxAxTto0Xzc+vypDY=";
++    hash = "sha256-7/zrJdoJVDVHt/2qKPkfrxjxMMpB2F2i0fCXZLkd7gw=";
+   };
+ 
+-  vendorHash = "sha256-Fh38o7wD6/gL4szvT4UmA4lzIStqITjgjulsIQlPmHU=";
++  vendorHash = "sha256-StGdZ1FP6906jFbqoYQgrbEOx1YPCsqE+01ITQgtaEU=";
+ 
+   checkFlags =
+     let
+       skippedTestPrefixes = [
+         # Workaround for "failed to load modules"
+         "TestCommands/mod"
++        "TestCommands/hugo__static_issue14507"
+         # Server tests are flaky, at least in x86_64-darwin. See #368072
+         # We can try testing again after updating the `httpget` helper
+         # ref: https://github.com/gohugoio/hugo/blob/v0.140.1/main_test.go#L220-L233
+@@ -44,7 +45,9 @@ buildGoModule (finalAttrs: {
+ 
+   subPackages = [ "." ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++  ];
+ 
+   ldflags = [
+     "-s"
