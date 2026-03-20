@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdalMinimal: 3.12.2 -> 3.12.3
-Date: Fri, 20 Mar 2026 17:19:55 +0000
-Message-ID: <501679.patch.050e82edc4fe@nixpkgs.nixlore.dev>
-In-Reply-To: <501679@nixpkgs.nixlore.dev>
-References: <501679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 2.0.5 -> 2.0.6
+Date: Fri, 20 Mar 2026 17:20:24 +0000
+Message-ID: <501675.c4099715770@nixpkgs.nixlore.dev>
+In-Reply-To: <501675@nixpkgs.nixlore.dev>
+References: <501675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501679/commits/050e82edc4fe782a718eb32071a4cb07ccaf1869
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501675#issuecomment-4099715770
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index bab449bfdfd5..9d0c5f6f103b 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -83,13 +83,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
--  version = "3.12.2";
-+  version = "3.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-W9MSZP+qmG7r2SzjOXbeYebY5vx8z8cpySv/sGyj42Y=";
-+    hash = "sha256-tGyZB0e2DNyi3OpiOb1Mk8R8SdQRwhxCy8fOQrauVso=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501675`
+Commit: [`97c94811dbc7675ed84e8db6769e71ebe3d30209`](https://github.com/NixOS/nixpkgs/commit/97c94811dbc7675ed84e8db6769e71ebe3d30209) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97c94811dbc7675ed84e8db6769e71ebe3d30209..pull/501675/head))
+Merge: [`599e4130b4f92e21ee0d802ada81cf33018d3e2f`](https://github.com/NixOS/nixpkgs/commit/599e4130b4f92e21ee0d802ada81cf33018d3e2f)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/23353900141
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nezha
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nezha
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nezha
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nezha
