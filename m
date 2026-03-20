@@ -1,63 +1,50 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.podcats: fix build failure; adopt
-Date: Fri, 20 Mar 2026 18:22:54 +0000
-Message-ID: <501694.c4100132547@nixpkgs.nixlore.dev>
-In-Reply-To: <501694@nixpkgs.nixlore.dev>
-References: <501694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {mumble, murmur}: fix build with Protobuf 34
+Date: Fri, 20 Mar 2026 18:24:28 +0000
+Message-ID: <501698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501694#issuecomment-4100132547
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501698
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Protobuf 34 has a breaking change: https://github.com/protocolbuffers/protobuf/commit/10af44bb0b8e2428b072c06ca0cee7ff0b38c624
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Already tracked but not fixed upstream as https://github.com/mumble-voip/mumble/issues/7102
 
-Command: `nixpkgs-review pr 501694`
-Commit: [`5943047a24c1b0e072776ff22ee1f2b6d0120060`](https://github.com/NixOS/nixpkgs/commit/5943047a24c1b0e072776ff22ee1f2b6d0120060) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5943047a24c1b0e072776ff22ee1f2b6d0120060..pull/501694/head))
-Merge: [`0f320987cf1a5d33e084d83973dcada283abb8c5`](https://github.com/NixOS/nixpkgs/commit/0f320987cf1a5d33e084d83973dcada283abb8c5)
+## Things done
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23356629965
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 4 packages built:
-
-- python313Packages.podcats
-- python313Packages.podcats.dist
-- python314Packages.podcats
-- python314Packages.podcats.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.podcats
-- python313Packages.podcats.dist
-- python314Packages.podcats
-- python314Packages.podcats.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.podcats
-- python313Packages.podcats.dist
-- python314Packages.podcats
-- python314Packages.podcats.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.podcats
-- python313Packages.podcats.dist
-- python314Packages.podcats
-- python314Packages.podcats.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/501698
+base-commit: 28afc93f3c091ae6cacfba64d8a486fab9c9af07
