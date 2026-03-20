@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 145.0.3800.97 -> 146.0.3856.62
-Date: Fri, 20 Mar 2026 15:40:05 +0000
-Message-ID: <501659.patch.e662efa40c39@nixpkgs.nixlore.dev>
-In-Reply-To: <501659@nixpkgs.nixlore.dev>
-References: <501659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja, vikunja-destop: 2.1.0 -> 2.2.0
+Date: Fri, 20 Mar 2026 15:40:32 +0000
+Message-ID: <501656.c4099132669@nixpkgs.nixlore.dev>
+In-Reply-To: <501656@nixpkgs.nixlore.dev>
+References: <501656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501659/commits/e662efa40c390ca35c86ae7a89cdfd319b2998b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501656#issuecomment-4099132669
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 4bfb445cdfca..679cd6436615 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -170,11 +170,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "145.0.3800.97";
-+  version = "146.0.3856.62";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-Zih/MOiE1AptZBOtR5V7IRd50JVokzzXQb1V6pUK0VI=";
-+    hash = "sha256-ana/Vyt3pRyxhNBdduRLRt/wbcdn6622UPEJolCc3Pc=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501656 --additional-package vikunja.tests`
+Commit: `d4c5abafeb874bba68a87f948ec6ea8329f01557`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vikunja-desktop
+
+  :white_check_mark: 2 packages built:
+
+- vikunja
+- vikunja.tests.vikunja
