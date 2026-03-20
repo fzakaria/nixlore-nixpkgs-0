@@ -1,15 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] otterwiki: init at 2.20.6, add module and test
-Date: Fri, 13 Mar 2026 13:42:33 +0000
-Message-ID: <440513.c4055150190@nixpkgs.nixlore.dev>
-In-Reply-To: <440513@nixpkgs.nixlore.dev>
-References: <440513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-qtun-plugin: init at 0.3.0
+Date: Fri, 20 Mar 2026 09:10:22 +0000
+Message-ID: <440323.c4096734254@nixpkgs.nixlore.dev>
+In-Reply-To: <440323@nixpkgs.nixlore.dev>
+References: <440323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440513#issuecomment-4055150190
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440323#issuecomment-4096734254
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and updated otterwiki to 2.17.3.
+@ofborg build shadowsocks-qtun-plugin
