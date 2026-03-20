@@ -1,17 +1,41 @@
-From: "Dichgrem" <Dichgrem@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cool-retro-term: 1.2.0 -> 2.0.0-beta1
-Date: Fri, 20 Mar 2026 13:08:26 +0000
-Message-ID: <501506.c4097871535@nixpkgs.nixlore.dev>
-In-Reply-To: <501506@nixpkgs.nixlore.dev>
-References: <501506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport 25.11] teams-for-linux: 2.7.7 -> 2.7.12
+Date: Fri, 20 Mar 2026 13:08:28 +0000
+Message-ID: <501220.c4097871672@nixpkgs.nixlore.dev>
+In-Reply-To: <501220@nixpkgs.nixlore.dev>
+References: <501220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501506#issuecomment-4097871535
-X-GitHub-Login: Dichgrem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501220#issuecomment-4097871672
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have no stake in this package and a huge backlog that I can barely handle, so I have to decline.
+## `nixpkgs-review` result
 
-No worries, thanks for letting me know! I'll wait for another maintainer to review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501220`
+Commit: `75224c5032a76db90455d7232115caeae3a79034`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
