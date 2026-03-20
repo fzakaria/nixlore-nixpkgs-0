@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxKernel.kernels.*: Fix missing rust makefile
-Date: Fri, 20 Mar 2026 13:00:30 +0000
-Message-ID: <501611.closed.1774011630@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 13:00:31 +0000
+Message-ID: <501611.reopened.1774011631@nixpkgs.nixlore.dev>
 In-Reply-To: <501611@nixpkgs.nixlore.dev>
 References: <501611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
