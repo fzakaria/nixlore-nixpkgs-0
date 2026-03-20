@@ -1,18 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim dont wrap lua path
-Date: Fri, 20 Mar 2026 16:03:52 +0000
-Message-ID: <500416.c4099270439@nixpkgs.nixlore.dev>
-In-Reply-To: <500416@nixpkgs.nixlore.dev>
-References: <500416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: init at 0.4.1
+Date: Fri, 20 Mar 2026 18:43:14 +0000
+Message-ID: <500184.c4100273056@nixpkgs.nixlore.dev>
+In-Reply-To: <500184@nixpkgs.nixlore.dev>
+References: <500184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500416#issuecomment-4099270439
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500184#issuecomment-4100273056
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I am a bit annoyed to lose that though I dont think it's much of an issue in the context of nixpkgs, as transitive lua deps concern a few plugins and probably not many users run nvim --cmd.
+@idlip https://code.tvl.fyi/tree/third_party/river
 
-I think it's okay.
-People who use a non-nix plugin manager would only have dependencies available after `init.lua`, too.
+Note that the libxkbcommon bump hit `master` today finally.
