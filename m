@@ -1,35 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heptabase: 1.85.1 -> 1.87.2
-Date: Fri, 20 Mar 2026 00:27:54 +0000
-Message-ID: <501476.patch.4653086ff638@nixpkgs.nixlore.dev>
-In-Reply-To: <501476@nixpkgs.nixlore.dev>
-References: <501476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.124.0 -> 7.0.51
+Date: Fri, 20 Mar 2026 00:28:00 +0000
+Message-ID: <501472.c4094586639@nixpkgs.nixlore.dev>
+In-Reply-To: <501472@nixpkgs.nixlore.dev>
+References: <501472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501476/commits/4653086ff638f8053e35108f4ab9af6e4ce75761
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501472#issuecomment-4094586639
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heptabase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/heptabase/package.nix b/pkgs/by-name/he/heptabase/package.nix
-index 7724a3e3e863..62519c6e81ca 100644
---- a/pkgs/by-name/he/heptabase/package.nix
-+++ b/pkgs/by-name/he/heptabase/package.nix
-@@ -5,10 +5,10 @@
- }:
- let
-   pname = "heptabase";
--  version = "1.85.1";
-+  version = "1.87.2";
-   src = fetchurl {
-     url = "https://github.com/heptameta/project-meta/releases/download/v${version}/Heptabase-${version}.AppImage";
--    hash = "sha256-GdX38JTFn3p2rqDygulYut2mCYZY41xm0q2n2/EIiOw=";
-+    hash = "sha256-6O6ksa0mCUoAfXW8jzh1n7zAfLZTA45va9o6J2ghKgU=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501472`
+Commit: [`966e2f9a676a6d319bc022d70adbfd78e85e4986`](https://github.com/NixOS/nixpkgs/commit/966e2f9a676a6d319bc022d70adbfd78e85e4986) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/966e2f9a676a6d319bc022d70adbfd78e85e4986..pull/501472/head))
+Merge: [`13f1299fbef80593435199c8ae9e08bf9c5d7cee`](https://github.com/NixOS/nixpkgs/commit/13f1299fbef80593435199c8ae9e08bf9c5d7cee)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23323385074
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
