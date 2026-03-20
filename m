@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gnome: 49.4 -> 50.0
-Date: Fri, 20 Mar 2026 18:09:52 +0000
-Message-ID: <501286.r3983243655@nixpkgs.nixlore.dev>
-In-Reply-To: <501286@nixpkgs.nixlore.dev>
-References: <501286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hevel: init at 0-unstable-2026-05-07, neuswc: init at 0-unstable-2026-10-02, neuwld: init at 0-unstable-2026-08-13, nixos/hevel: init
+Date: Fri, 20 Mar 2026 18:11:46 +0000
+Message-ID: <501543.c4100066425@nixpkgs.nixlore.dev>
+In-Reply-To: <501543@nixpkgs.nixlore.dev>
+References: <501543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286#pullrequestreview-3983243655
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501543#issuecomment-4100066425
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 11015 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Does `neuswc` require `libinput`?  It seems to build without it.
