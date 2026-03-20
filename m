@@ -1,17 +1,17 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "AndrielFR" <AndrielFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: remove qmake workaround since #493988 has landed on master
-Date: Fri, 20 Mar 2026 20:22:49 +0000
-Message-ID: <501603.r3983893315@nixpkgs.nixlore.dev>
-In-Reply-To: <501603@nixpkgs.nixlore.dev>
-References: <501603@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: heroic
+Date: Fri, 20 Mar 2026 20:23:38 +0000
+Message-ID: <501725.c4100773113@nixpkgs.nixlore.dev>
+In-Reply-To: <501725@nixpkgs.nixlore.dev>
+References: <501725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501603#pullrequestreview-3983893315
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501725#issuecomment-4100773113
+X-GitHub-Login: AndrielFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Have you confirmed this is an issue on the latest master? This is very similar to an issue that was fixed a few days ago. [#500399](https://github.com/NixOS/nixpkgs/issues/500399)
 
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+i just updated my nixpkgs and the build failed, but i'll try the quoted fix.
