@@ -1,27 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deprecate neovimUtils.makeNeovimConfig
-Date: Fri, 20 Mar 2026 00:19:27 +0000
-Message-ID: <499573.rc2963397515@nixpkgs.nixlore.dev>
-In-Reply-To: <499573.rc2948564980@nixpkgs.nixlore.dev>
-References: <499573@nixpkgs.nixlore.dev> <499573.rc2948564980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.18.0 -> 7.20.0
+Date: Fri, 20 Mar 2026 02:15:28 +0000
+Message-ID: <499949.c4094933729@nixpkgs.nixlore.dev>
+In-Reply-To: <499949@nixpkgs.nixlore.dev>
+References: <499949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499573#discussion_r2963397515
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499949#issuecomment-4094933729
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -145,45 +144,36 @@ let
-> [...]
-> +          "LUA_PATH"
-> +          ";"
-> +          (neovim-unwrapped.lua.pkgs.luaLib.genLuaPathAbsStr luaEnv)
-> +          "--prefix"
-> +          "LUA_CPATH"
-> +          ";"
-> +          (neovim-unwrapped.lua.pkgs.luaLib.genLuaCPathAbsStr luaEnv)
-> +        ];
+There's a bug in this package (or maven integration) that results in hashes not being stable. For example, when I try to build it today, I get this mismatch:
 
-wrapperArgs were set by `makeNeovimConfig` based on `extraLuaPackages` . In a previous PR, I've added `extraLuaPackages` directly to `wrapNeovimUnstable` so it should be backwards compatible, ie. we now forward the argument instead of converting it into wrapperArgs. My doubt is that it used to be a wrapping argument while now it appears in the generated config. I need to revisit to make sure it doesn't break this. Low prio so not sure when I'll do it.
+```
+error: build of '/nix/store/gvnfbn2ajy3jbp25chsh8ls1j91b4dxi-maven-deps-openapi-generator-cli-7.20.0.drv' on 'ssh://frame' failed: hash mismatch in fixed-output derivation '/nix/store/gvnfbn2ajy3jbp25chsh8ls1j91b4dxi-maven-deps-openapi-generator-cli-7.20.0.drv':
+         specified: sha256-EXSqSBjBEQTerrSuFDdMOVZDAIWXRNZhtUMiI7pWUKQ=
+            got:    sha256-Yr0C1vmIhbAA/wVEZKFwpRrKz1Ax7m/acIGwO/U/184=
+error: Cannot build '/nix/store/gvnfbn2ajy3jbp25chsh8ls1j91b4dxi-maven-deps-openapi-generator-cli-7.20.0.drv'.
+```
+
+@B4dM4n did a nice job digging into why this happens [here](https://github.com/NixOS/nixpkgs/pull/483728#issuecomment-3932572541) but so far, to my knowledge, no one attempted to fix it once and for all. I was planning to continue where this comment left for a while but life happened.
+
+All in all, I think we'll have to fix this hash problem before we are able to bump the version for the package.
