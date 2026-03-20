@@ -1,84 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] awscli: cleanup
-Date: Fri, 20 Mar 2026 21:16:24 +0000
-Message-ID: <501769.patch.49fb31ed799a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] awswebcli: cleanup
+Date: Fri, 20 Mar 2026 21:16:25 +0000
+Message-ID: <501769.patch.d51f5d641cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <501769@nixpkgs.nixlore.dev>
 References: <501769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501769/commits/49fb31ed799a568fd49b415390c6049d046c9436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501769/commits/d51f5d641cd3bfb67bb142479fec9baa91021042
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awscli/package.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/by-name/aw/awsebcli/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
-index 3e18a1e9b065..7eb4ed29690a 100644
---- a/pkgs/by-name/aw/awscli/package.nix
-+++ b/pkgs/by-name/aw/awscli/package.nix
-@@ -7,10 +7,11 @@
-   nix-update-script,
-   testers,
-   awscli,
-+  versionCheckHook,
- }:
- 
- let
--  self = python3Packages.buildPythonApplication rec {
-+  self = python3Packages.buildPythonApplication (finalAttrs: {
-     pname = "awscli";
-     # N.B: if you change this, change botocore and boto3 to a matching version too
-     # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
-@@ -20,7 +21,7 @@ let
-     src = fetchFromGitHub {
-       owner = "aws";
-       repo = "aws-cli";
--      tag = version;
-+      tag = finalAttrs.version;
-       hash = "sha256-yQFK1YjehmACZGMXfMQLc5OiiIGDO08OtwFSpaRyi58=";
-     };
- 
-@@ -62,32 +63,31 @@ let
-       runHook preInstallCheck
- 
-       $out/bin/aws --version | grep "${python3Packages.botocore.version}"
--      $out/bin/aws --version | grep "${version}"
-+      $out/bin/aws --version | grep "${finalAttrs.version}"
- 
-       runHook postInstallCheck
-     '';
- 
-+    nativeInstallCheckInputs = [
-+      versionCheckHook
-+    ];
-+
-     passthru = {
-       python = python3Packages.python; # for aws_shell
-       updateScript = nix-update-script {
-         extraArgs = [ "--version=skip" ];
-       };
--      tests.version = testers.testVersion {
--        package = awscli;
--        command = "aws --version";
--        inherit version;
--      };
-     };
- 
-     meta = {
-       homepage = "https://aws.amazon.com/cli/";
--      changelog = "https://github.com/aws/aws-cli/blob/${version}/CHANGELOG.rst";
-+      changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-       description = "Unified tool to manage your AWS services";
-       license = lib.licenses.asl20;
-       mainProgram = "aws";
-       maintainers = with lib.maintainers; [ anthonyroussel ];
-     };
--  };
-+  });
+diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
+index 0ba14c745934..c1a5589f4571 100644
+--- a/pkgs/by-name/aw/awsebcli/package.nix
++++ b/pkgs/by-name/aw/awsebcli/package.nix
+@@ -24,7 +24,7 @@ let
+   };
  in
- assert self ? pythonRelaxDeps -> !(lib.elem "botocore" self.pythonRelaxDeps);
- self
+ 
+-python.pkgs.buildPythonApplication rec {
++python.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "awsebcli";
+   version = "3.27";
+   pyproject = true;
+@@ -33,7 +33,7 @@ python.pkgs.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-elastic-beanstalk-cli";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-bqGed3LCOAG5+bSwdaenxM3HtNXI6iRq191XS5Aau8c=";
+   };
+ 
+@@ -107,9 +107,9 @@ python.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "Command line interface for Elastic Beanstalk";
+     homepage = "https://aws.amazon.com/elasticbeanstalk/";
+-    changelog = "https://github.com/aws/aws-elastic-beanstalk-cli/blob/${version}/CHANGES.rst";
++    changelog = "https://github.com/aws/aws-elastic-beanstalk-cli/blob/${finalAttrs.src.tag}/CHANGES.rst";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ kirillrdy ];
+     mainProgram = "eb";
+   };
+-}
++})
