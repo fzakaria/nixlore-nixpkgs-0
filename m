@@ -1,88 +1,29 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxytunnel: init at 1.12.3
-Date: Fri, 20 Mar 2026 09:37:58 +0000
-Message-ID: <501526.c4096858551@nixpkgs.nixlore.dev>
-In-Reply-To: <501526@nixpkgs.nixlore.dev>
-References: <501526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] davmail: Revert "fix: temp zulu davmail"
+Date: Fri, 20 Mar 2026 09:39:05 +0000
+Message-ID: <501349.rc2964808510@nixpkgs.nixlore.dev>
+In-Reply-To: <501349.rc2962924857@nixpkgs.nixlore.dev>
+References: <501349@nixpkgs.nixlore.dev> <501349.rc2962924857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501526#issuecomment-4096858551
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501349#discussion_r2964808510
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i would do it like this (also it builds fine on darwin):
+> diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
+> @@ -12,11 +12,13 @@
+> [...]
+> +  zulu,
+>    preferGtk3 ? true,
+> +  preferZulu ? false,
+>  }:
+>  
+>  let
+> -  jre' = jdk.override { enableJavaFX = true; };
+> +  jre' = (if preferZulu then zulu else jdk).override { enableJavaFX = true; };
 
-```diff
-diff --git i/pkgs/by-name/pr/proxytunnel/package.nix w/pkgs/by-name/pr/proxytunnel/package.nix
-index 5eef7d6d320b..7f1af08492f5 100644
---- i/pkgs/by-name/pr/proxytunnel/package.nix
-+++ w/pkgs/by-name/pr/proxytunnel/package.nix
-@@ -1,15 +1,19 @@
- {
--  config,
-   lib,
-   stdenv,
--  openssl,
-   fetchFromGitHub,
-+  openssl,
-+  asciidoc,
-+  xmlto,
-+  docbook-xsl-nons,
-+  docbook_xml_dtd_45,
-   versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proxytunnel";
-   version = "1.12.3";
-+
-   src = fetchFromGitHub {
-     owner = "proxytunnel";
-     repo = finalAttrs.pname;
-@@ -17,29 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-+IRbL3VcnW+uYLIkwvaFJ8zBYbQAkqmzVluDsCrdURk=";
-   };
- 
-+  makeFlags = [ "prefix=${placeholder "out"}" ];
-+
-   buildInputs = [ openssl ];
- 
--  # `makeFlags` doesn't like the space inside `optflags` and cannot be used here.
--  buildPhase =
--    let
--      optflags = "-DUSE_SSL -DHAVE_GETOPT_LONG -DSETPROCTITLE -DSPT_TYPE=2";
--    in
--    ''
--      make OPTFLAGS="${optflags}"
--    '';
-+  nativeBuildInputs = [
-+    asciidoc
-+    xmlto
-+    docbook-xsl-nons
-+    docbook_xml_dtd_45
-+  ];
-+
-+  doInstallCheck = true;
- 
--  installPhase = ''
--    mkdir -p $out/bin
--    mv ./proxytunnel $out/bin
--  '';
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   meta = {
-+    mainProgram = "proxytunnel";
-     homepage = "http://proxytunnel.sf.net/";
-     description = "Stealth tunneling through HTTP(S) proxies";
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-     license = lib.licenses.gpl2Only;
--    changelog = "https://github.com/proxytunnel/${finalAttrs.pname}/blob/v${finalAttrs.version}/CHANGES";
-+    changelog = "https://github.com/proxytunnel/proxytunnel/raw/v${finalAttrs.version}/CHANGES";
-     maintainers = with lib.maintainers; [
-       lenianiva
-     ];
+> Have you tested to see if using Zulu JDK makes any difference to the running on the package? I noted no differences in my testing locally, so I'm not this change is necessary.
 
-```
+Some people prefer to keep a single jdk implementation on their system, and might prefer zulu instead. I think this is legitimate and I personally have used this option for a while with this package. Also, you said yourself you didn't intend that commit to slip in.
