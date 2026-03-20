@@ -1,16 +1,17 @@
-From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gridix: init at 3.0.0
-Date: Fri, 20 Mar 2026 07:57:56 +0000
-Message-ID: <472483.r3980044657@nixpkgs.nixlore.dev>
-In-Reply-To: <472483@nixpkgs.nixlore.dev>
-References: <472483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thumper: init at 0.2.1
+Date: Fri, 20 Mar 2026 08:56:50 +0000
+Message-ID: <472319.c4096678053@nixpkgs.nixlore.dev>
+In-Reply-To: <472319@nixpkgs.nixlore.dev>
+References: <472319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472483#pullrequestreview-3980044657
-X-GitHub-Login: MCB-SMART-BOY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472319#issuecomment-4096678053
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to say,
-I had been a long time to knew the workflow.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6584
