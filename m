@@ -1,15 +1,15 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: fix build by preserving original filename
-Date: Fri, 20 Mar 2026 07:58:37 +0000
-Message-ID: <501183.c4096387574@nixpkgs.nixlore.dev>
-In-Reply-To: <501183@nixpkgs.nixlore.dev>
-References: <501183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.labltk: add version 8.06.16 for OCaml 5.4
+Date: Fri, 20 Mar 2026 08:33:16 +0000
+Message-ID: <501113.c4096575771@nixpkgs.nixlore.dev>
+In-Reply-To: <501113@nixpkgs.nixlore.dev>
+References: <501113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501183#issuecomment-4096387574
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501113#issuecomment-4096575771
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this fixes the problem when I run copilot from my terminal (kitty) or via tmux, I still get the very same error when I run copilot within the neovim terminal. Strange.
+Backport to release-25.11: #501554.
