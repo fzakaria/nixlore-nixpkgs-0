@@ -1,50 +1,46 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.plasma-vault: don't hardcode fusermount path
-Date: Fri, 20 Mar 2026 07:17:12 +0000
-Message-ID: <501546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.plasma-vault: don't hardcode fusermount path
+Date: Fri, 20 Mar 2026 07:17:13 +0000
+Message-ID: <501546.patch.c99f9196b268@nixpkgs.nixlore.dev>
+In-Reply-To: <501546@nixpkgs.nixlore.dev>
+References: <501546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501546/commits/c99f9196b2680c294f4fef7eac002353f79a0d9b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're not in a privileged context here, so we need to rely on fusermount's suid-ness to actually do the unmount.
+We're not in a privileged context here, so we need to rely on
+fusermount's suid-ness to actually do the unmount.
 
 Fixes #501493.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501546
-base-commit: c9d122b1a6807b99b9607263604a30c73ee064ae
+ pkgs/kde/plasma/plasma-vault/hardcode-paths.patch | 13 -------------
+ 1 file changed, 13 deletions(-)
+
+diff --git a/pkgs/kde/plasma/plasma-vault/hardcode-paths.patch b/pkgs/kde/plasma/plasma-vault/hardcode-paths.patch
+index d8a5f4a025de..10382774eb87 100644
+--- a/pkgs/kde/plasma/plasma-vault/hardcode-paths.patch
++++ b/pkgs/kde/plasma/plasma-vault/hardcode-paths.patch
+@@ -43,19 +43,6 @@ index b992f6f..eb828dd 100644
+  }
+  
+  QString GocryptfsBackend::getConfigFilePath(const Device &device) const
+-diff --git a/kded/engine/fusebackend_p.cpp b/kded/engine/fusebackend_p.cpp
+-index 8763304..e6860d2 100644
+---- a/kded/engine/fusebackend_p.cpp
+-+++ b/kded/engine/fusebackend_p.cpp
+-@@ -90,7 +90,7 @@ QProcess *FuseBackend::process(const QString &executable, const QStringList &arg
+- 
+- QProcess *FuseBackend::fusermount(const QStringList &arguments) const
+- {
+--    return process(fusermountExecutable, arguments, {});
+-+    return process("@fusermount@", arguments, {});
+- }
+- 
+- FutureResult<> FuseBackend::initialize(const QString &name, const Device &device, const MountPoint &mountPoint, const Vault::Payload &payload)
+ diff --git a/kded/engine/vault.cpp b/kded/engine/vault.cpp
+ index c101079..67c8a83 100644
+ --- a/kded/engine/vault.cpp
