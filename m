@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dracula-theme: 4.0.0-unstable-2026-03-01 -> 4.0.0-unstable-2026-05-21
-Date: Fri, 20 Mar 2026 18:26:47 +0000
-Message-ID: <501699.patch.3a89380af0b0@nixpkgs.nixlore.dev>
-In-Reply-To: <501699@nixpkgs.nixlore.dev>
-References: <501699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 2.7.0 -> 2.8.2
+Date: Fri, 20 Mar 2026 18:28:41 +0000
+Message-ID: <501688.c4100162464@nixpkgs.nixlore.dev>
+In-Reply-To: <501688@nixpkgs.nixlore.dev>
+References: <501688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501699/commits/3a89380af0b09de22bfcf1d0fca9cdae50aa3323
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501688#issuecomment-4100162464
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/dracula-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/dracula-theme/package.nix b/pkgs/by-name/dr/dracula-theme/package.nix
-index 44c708d3252a..702734a60894 100644
---- a/pkgs/by-name/dr/dracula-theme/package.nix
-+++ b/pkgs/by-name/dr/dracula-theme/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   themeName = "Dracula";
--  version = "4.0.0-unstable-2026-03-01";
-+  version = "4.0.0-unstable-2026-05-21";
- in
- stdenvNoCC.mkDerivation {
-   pname = "dracula-theme";
-@@ -17,8 +17,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "dracula";
-     repo = "gtk";
--    rev = "1188c8eabdfc33c42738862b91caf7fab884c767";
--    hash = "sha256-Z3dMgkk5SvpCWjxdm8hd5FBeEvq0uCJuj3zC5boQEdk=";
-+    rev = "81d0287950e8093dd8f8c753347763bce8588465";
-+    hash = "sha256-gbotOIGG55oqQZZNDkc9s5fPXvJQr+YHqxt5ZWS5bF8=";
-   };
- 
-   propagatedUserEnvPkgs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501688`
+Commit: [`833863d25361f0b25005ac06b36c0d508c0c5c39`](https://github.com/NixOS/nixpkgs/commit/833863d25361f0b25005ac06b36c0d508c0c5c39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/833863d25361f0b25005ac06b36c0d508c0c5c39..pull/501688/head))
+Merge: [`8f4456031b52210eca7ff75b9c8abb0a89795ed7`](https://github.com/NixOS/nixpkgs/commit/8f4456031b52210eca7ff75b9c8abb0a89795ed7)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23355796257
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mongosh
+- open5gs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mongosh
+- open5gs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mongosh
+- open5gs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mongosh
+- open5gs
