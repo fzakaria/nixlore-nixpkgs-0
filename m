@@ -1,59 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aiovlc: migrate to finalAttrs
-Date: Fri, 20 Mar 2026 20:03:49 +0000
-Message-ID: <501738.patch.33a08a42fa98@nixpkgs.nixlore.dev>
-In-Reply-To: <501738@nixpkgs.nixlore.dev>
-References: <501738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins-slave: Pin Java version to 25
+Date: Fri, 20 Mar 2026 20:04:38 +0000
+Message-ID: <501724.c4100691407@nixpkgs.nixlore.dev>
+In-Reply-To: <501724@nixpkgs.nixlore.dev>
+References: <501724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501738/commits/33a08a42fa9841bc612f8465534d301ea9b488b3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501724#issuecomment-4100691407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiovlc/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/aiovlc/default.nix b/pkgs/development/python-modules/aiovlc/default.nix
-index 48eb3ddb87b3..0996fc96e86e 100644
---- a/pkgs/development/python-modules/aiovlc/default.nix
-+++ b/pkgs/development/python-modules/aiovlc/default.nix
-@@ -10,7 +10,7 @@
-   typer,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aiovlc";
-   version = "0.7.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "MartinHjelmare";
-     repo = "aiovlc";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-PA8meWB0LOZX503+GVep03GiUh65MsLI+C6Fe9Iz6nc=";
-   };
- 
-@@ -34,15 +34,15 @@ buildPythonPackage rec {
-     pytest-timeout
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   pythonImportsCheck = [ "aiovlc" ];
- 
-   meta = {
-     description = "Python module to control VLC";
-     homepage = "https://github.com/MartinHjelmare/aiovlc";
--    changelog = "https://github.com/MartinHjelmare/aiovlc/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/MartinHjelmare/aiovlc/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
