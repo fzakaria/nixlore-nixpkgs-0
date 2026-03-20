@@ -1,87 +1,65 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskell: Split GHC and Haskell libs into separate outputs
-Date: Fri, 20 Mar 2026 16:19:33 +0000
-Message-ID: <501668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskell: Introduce `dev` output for libraries
+Date: Fri, 20 Mar 2026 16:19:34 +0000
+Message-ID: <501668.patch.0b92c5c46a3f@nixpkgs.nixlore.dev>
+In-Reply-To: <501668@nixpkgs.nixlore.dev>
+References: <501668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501668/commits/0b92c5c46a3f13b0e8382310690407ba4d8b19c9
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We (https://github.com/MercuryTechnologies/) are using nixpkgs in a very large (~16k modules) Haskell code base. Currently we are migrating from Cabal to a scalable build system (buck2) which supports remote execution.
+Installing the package db into the default output has a few downsides.
 
-As you might imagine this poses a few challenges, for example we need to make all required nix dependencies available on the remote executor.
+Since it  references every other build output, such as the shared and
+static library dirs, the haddock docs and the data files, all of this is
+also part of the runtime dependency closure.
 
-One possible way of doing that is to use a Docker image which is used by the remote system in order to run actions remotely.
+Building a dynamically linked Haskell program that depends on some
+Haskell libraries, pulls in all of their outputs which will be installed
+on the system.
 
-We are looking into different alternative solutions as well, but in general we need to reduce the size of the runtime closure in order to reduce the overhead of downloading / handling gigabtyes of data.
-
-For instance, one use case for remote execution is running tests. The tests are not build statically, but require dynamic Haskell libraries to run.
-
-Including the required libraries in the Docker image using the dockerTools currently ways in at around 15 GiB.
-
-Looking into the things included in the image, I noticed that haddock html files are part of it. The static archives are part of the image as well.
-
-The reason the docs are included is that these are referenced from the package db file. So, as a first step I moved that out into the `dev` output. This reduces the size of the resulting Docker image to just under 10 GiB.
-
-Eventually, I really would like to separate runtime and development dependencies for Haskell packages. I see that almost all Haskell binary is built statically, which is probably only done because using dynamic Haskell libraries would result in a huge runtime closure for those packages.
-
-I'd like to propose to split Haskell packages (probably not just the libraries) into runtime dependencies and development dependencies for this reason.
-
-This PR changes this for libraries:
-
-`out` -- only contains the `.so`
-`dev` -- contains `.hi`, `.hie`, `.a` and package config / db
-
-GHC itself has been split up into these outputs:
-
-`out` -- contains the GHC compiler, static libraries, .hi files and the package DB
-`lib` -- contains only the shared libraries (minus debug, see below)
-`debug` -- contains the debug versions of the RTS shared library
-
-(I know, this is not very consistent, and I tried to use a `dev` output for GHC too but ran into issues due to some automatic configure flags being applied and things moving around)
-
-I have build hlint with enableSharedExecutables and the closure size went down from 4.28 GiB to 3.08 GiB. This is still very large since it depends on the compiler package which ways in at around 2.94 GiB (including ghc-doc). I would like to split this package as well.
-
-I also build amazonka-core which is a large Haskell library and has many dependencies, just to see that it works.
-
-Splitting up those packages would have the benefit for us that we could track these in our buck2 build in a much more fine-grained manner.
-
-Maybe this has been attempted before? I couldn't find anything related...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When building a Docker image using the dockerTools, you easily end up
+with layers comprising 10 GiB and more.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501668
-base-commit: fd9ed228ccbd593bc729dc355513318b17f79a1a
+ pkgs/development/haskell-modules/generic-builder.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 955c0a438184..298bdc371ce9 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -637,6 +637,7 @@ lib.fix (
+       outputs = [
+         "out"
+       ]
++      ++ (optional isLibrary "dev")
+       ++ (optional enableSeparateDataOutput "data")
+       ++ (optional enableSeparateDocOutput "doc")
+       ++ (optional enableSeparateBinOutput "bin")
+@@ -888,8 +889,9 @@ lib.fix (
+           # just the target specified; "install" will error here, since not all targets have been built.
+           else
+             ''
++              mkdir -p $out
+               ${setupCommand} copy ${buildTarget}
+-              local packageConfDir="$out/${ghcLibdir}/package.conf.d"
++              local packageConfDir="$dev/${ghcLibdir}/package.conf.d"
+               local packageConfFile="$packageConfDir/${pname}-${version}.conf"
+               mkdir -p "$packageConfDir"
+               ${setupCommand} register --gen-pkg-config=$packageConfFile
+@@ -918,10 +920,9 @@ lib.fix (
+             cp -r dist/build/$exe/$exe.jsexe ${binDir}
+           done
+         ''}
+-
+         ${optionalString enableSeparateDocOutput ''
+           for x in ${docdir "$doc"}"/html/src/"*.html; do
+-            remove-references-to -t $out $x
++            remove-references-to -t $out ${optionalString isLibrary "-t $dev"} $x
+           done
+           mkdir -p $doc
+         ''}
