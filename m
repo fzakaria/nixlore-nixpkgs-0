@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MrScottyTay" <MrScottyTay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.14.0 -> 1.14.1
-Date: Thu, 19 Mar 2026 15:27:24 +0000
-Message-ID: <461989.c4090957291@nixpkgs.nixlore.dev>
-In-Reply-To: <461989@nixpkgs.nixlore.dev>
-References: <461989@nixpkgs.nixlore.dev>
+Subject: Re: dotnet: net10 SDK's `dotnet` raises "NETSDK1226: Prune Package data not found" build failure
+Date: Fri, 20 Mar 2026 20:31:49 +0000
+Message-ID: <462010.c4100806820@nixpkgs.nixlore.dev>
+In-Reply-To: <462010@nixpkgs.nixlore.dev>
+References: <462010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461989#issuecomment-4090957291
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462010#issuecomment-4100806820
+X-GitHub-Login: MrScottyTay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #501335
+any way to get this to work without allowing missing prune package data?
