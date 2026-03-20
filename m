@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-statici18n: 2.6.0 -> 2.7.1
-Date: Fri, 20 Mar 2026 13:03:39 +0000
-Message-ID: <501630.patch.d5e369ac619e@nixpkgs.nixlore.dev>
-In-Reply-To: <501630@nixpkgs.nixlore.dev>
-References: <501630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ffmpeg_8: 8.0.1 -> 8.1
+Date: Fri, 20 Mar 2026 13:04:37 +0000
+Message-ID: <501631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501630/commits/d5e369ac619e1b6c3a34579e587be6b55b721c2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501631
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-statici18n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+FFmpeg 8.1 "Hoare" [release notes](https://www.ffmpeg.org/index.html#news)
 
-diff --git a/pkgs/development/python-modules/django-statici18n/default.nix b/pkgs/development/python-modules/django-statici18n/default.nix
-index 8a08d2e2f544..d94b1d1c4cab 100644
---- a/pkgs/development/python-modules/django-statici18n/default.nix
-+++ b/pkgs/development/python-modules/django-statici18n/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-statici18n";
--  version = "2.6.0";
-+  version = "2.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zyegfryed";
-     repo = "django-statici18n";
-     tag = "v${version}";
--    hash = "sha256-G1JF/AQEDgvDamvjCYiQM7b6HfbdMBhfEUvT3yL1io0=";
-+    hash = "sha256-e6sCH/9h+Ki96hfG4ftuLo34HfZbwImThi9YxmZOmRc=";
-   };
- 
-   build-system = [ setuptools ];
+https://git.ffmpeg.org/gitweb/ffmpeg.git/shortlog/n8.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501631
+base-commit: 29d1182ba8eeca36a854d6aa735fc822859dfdcf
