@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-cli: 1.0.4 -> 1.0.9
-Date: Fri, 20 Mar 2026 08:10:32 +0000
-Message-ID: <501551.patch.53d17b27be40@nixpkgs.nixlore.dev>
-In-Reply-To: <501551@nixpkgs.nixlore.dev>
-References: <501551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litmusctl: 1.23.0 -> 1.24.0
+Date: Fri, 20 Mar 2026 08:14:36 +0000
+Message-ID: <501482.merged.1773994476@nixpkgs.nixlore.dev>
+In-Reply-To: <501482@nixpkgs.nixlore.dev>
+References: <501482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501551/commits/53d17b27be40754b9539e560a3f927ed13f5a5a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501482
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-copilot-cli/sources.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/gi/github-copilot-cli/sources.json b/pkgs/by-name/gi/github-copilot-cli/sources.json
-index b9d904295900..6107f20f7847 100644
---- a/pkgs/by-name/gi/github-copilot-cli/sources.json
-+++ b/pkgs/by-name/gi/github-copilot-cli/sources.json
-@@ -1,19 +1,19 @@
- {
--  "version": "1.0.4",
-+  "version": "1.0.9",
-   "x86_64-linux": {
-     "name": "copilot-linux-x64",
--    "hash": "sha256-xZkPmwKuakDB887hcCdBZF3uwQIhrl9ao4E6EOg4JnA="
-+    "hash": "sha256-FwRLHgibSeqOuq142SRIuPbIw8YVHgSgmwuH41kvWD0="
-   },
-   "aarch64-linux": {
-     "name": "copilot-linux-arm64",
--    "hash": "sha256-ssw8hqcPWkNsHTrYgkGZrE8ft5NU6rukOEidY60FOfk="
-+    "hash": "sha256-YFaVWsztnMBG3xo4DSAPzlEAMTPLRCYUt34G8M7/yls="
-   },
-   "x86_64-darwin": {
-     "name": "copilot-darwin-x64",
--    "hash": "sha256-Ea4+5mb3D+uOMed2kitUg6NVrKgL8kRQAcA4cdY80ME="
-+    "hash": "sha256-YdraXVwpfVMPVnzuDCHTdKmuHlgjlAPzwagzDKW5RsE="
-   },
-   "aarch64-darwin": {
-     "name": "copilot-darwin-arm64",
--    "hash": "sha256-TYhpNTp14OiQoa6Ep8wpNsMBYUeQN0TWZPkXcZBjWo8="
-+    "hash": "sha256-pzXgRrr9dryBVaM2taf1JSidG2zgDa9Sx66Mew4zQZU="
-   }
- }
+Merged into master as 3eb7e396757feed6e32575ae2771d58525d9cf4d.
