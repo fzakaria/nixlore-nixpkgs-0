@@ -1,51 +1,51 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sirial: init at 1.1.1
-Date: Fri, 20 Mar 2026 18:56:45 +0000
-Message-ID: <501682.c4100350572@nixpkgs.nixlore.dev>
-In-Reply-To: <501682@nixpkgs.nixlore.dev>
-References: <501682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cachix: 1.10.1 -> 1.11.0
+Date: Fri, 20 Mar 2026 18:59:03 +0000
+Message-ID: <501710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501682#issuecomment-4100350572
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501710
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Bump cachix to 1.11.0.
+Changelog: https://github.com/cachix/cachix/blob/v1.11.0/cachix/CHANGELOG.md#1110---2026-03-20
 
-Command: `nixpkgs-review pr 501682`
-Commit: [`14cf1edd5b1840ac283fdef36f1b615ca259365c`](https://github.com/NixOS/nixpkgs/commit/14cf1edd5b1840ac283fdef36f1b615ca259365c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14cf1edd5b1840ac283fdef36f1b615ca259365c..pull/501682/head))
-Merge: [`32d3019e1f2505145ae82b84e4dbbe0616a7cc83`](https://github.com/NixOS/nixpkgs/commit/32d3019e1f2505145ae82b84e4dbbe0616a7cc83)
+cc @domenkozar
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/23357594249
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sirial
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sirial
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sirial
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sirial
+GitHub: https://github.com/NixOS/nixpkgs/pull/501710
+base-commit: 1343204ea1bbb60fd93442d77d0798b02f3b9c7a
