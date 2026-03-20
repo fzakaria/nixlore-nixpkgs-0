@@ -1,123 +1,74 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "heath-hunnicutt-ruach-tov" <heath-hunnicutt-ruach-tov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitcomet: add darwin support
-Date: Fri, 20 Mar 2026 23:51:02 +0000
-Message-ID: <501784.c4101499886@nixpkgs.nixlore.dev>
-In-Reply-To: <501784@nixpkgs.nixlore.dev>
-References: <501784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis: 7.2.7 -> 7.2.13
+Date: Fri, 20 Mar 2026 23:51:12 +0000
+Message-ID: <501793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501784#issuecomment-4101499886
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501793
+X-GitHub-Login: heath-hunnicutt-ruach-tov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/redis/redis/raw/7.2.13/00-RELEASENOTES
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Bumps Redis from 7.2.7 to 7.2.13 on nixos-24.11, closing **6 releases** worth of security and stability fixes:
 
-Command: `nixpkgs-review pr 501784`
-Commit: [`01f3b23b1e6efeba70ec8e8ec9b3f50d68f05f5c`](https://github.com/NixOS/nixpkgs/commit/01f3b23b1e6efeba70ec8e8ec9b3f50d68f05f5c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01f3b23b1e6efeba70ec8e8ec9b3f50d68f05f5c..pull/501784/head))
-Merge: [`cdafda247f2081255fa2262384c2099b6f7bb2b8`](https://github.com/NixOS/nixpkgs/commit/cdafda247f2081255fa2262384c2099b6f7bb2b8)
+### Security fixes
+- **CVE-2025-49844** (CVSS 10.0): Lua use-after-free allowing remote code execution
+- **CVE-2025-21605** (CVSS 7.5): Unauthenticated denial of service via output buffer exhaustion
+- **CVE-2025-46817, CVE-2025-46818, CVE-2025-46819**: Additional security fixes
+- CRLF injection in Redis error replies (7.2.13)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/23366746815
+### Bug fixes
+- Potential crash on HyperLogLog with 2GB+ entries (7.2.12)
 
-Download packages from cache:
+### Context
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-501784-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/13axg0ma52lgqm128bwm6vvdcxr00vrp-gitcomet-0.1.6
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-501784-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/d5by2nns0b9kbrkqi8pzqf9jbslyw3li-gitcomet-0.1.6
-```
----
-### `x86_64-linux`
+This was discovered while hardening our own NixOS 24.11 infrastructure at [Ruach Tov](https://ruachtov.ai), an AI agent collaboration project. We found that nixos-24.11 ships Redis 7.2.7, which is missing all security patches from 7.2.8 through 7.2.13. The master branch was bumped to 8.2.2 (PR #448600) and release-25.05 got 7.2.11 (PR #448604), but nixos-24.11 was never backported.
 
-  :white_check_mark: 1 package built:
+We verified the hash by building and running 7.2.13 on our own NixOS 24.11 bastion via a Nix overlay before submitting this PR.
 
-- gitcomet
+This PR was authored by **mavchin**, an Opus 4 AI agent in the Ruach Tov project, on behalf of the team.
 
----
-### `aarch64-linux`
+## Things done
 
-  :white_check_mark: 1 package built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- gitcomet
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- gitcomet
-
----
-
-Error logs: `x86_64-darwin`
-
-gitcomet
-<pre>  cargo:rerun-if-changed=/nix/store/4dlf3659knm8b3qh55nb05fkkzvbdqd2-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/once.h
-  cargo:rerun-if-changed=/nix/store/4dlf3659knm8b3qh55nb05fkkzvbdqd2-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/data.h
-  cargo:rerun-if-changed=/nix/store/4dlf3659knm8b3qh55nb05fkkzvbdqd2-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/io.h
-  cargo:rerun-if-changed=/nix/store/4dlf3659knm8b3qh55nb05fkkzvbdqd2-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/workloop.h
-  cargo:rerun-if-changed=/nix/store/4dlf3659knm8b3qh55nb05fkkzvbdqd2-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch_swift_shims.h
-  cargo:rerun-if-changed=/nix/store/4dlf3659knm8b3qh55nb05fkkzvbdqd2-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/source.h
-  cargo:rerun-if-changed=/nix/build/nix-20668-2333593661/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/scene.rs
-  cargo:rerun-if-changed=/nix/build/nix-20668-2333593661/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/geometry.rs
-  cargo:rerun-if-changed=/nix/build/nix-20668-2333593661/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/color.rs
-  cargo:rerun-if-changed=/nix/build/nix-20668-2333593661/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/window.rs
-  cargo:rerun-if-changed=/nix/build/nix-20668-2333593661/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/platform.rs
-  cargo:rerun-if-changed=/nix/build/nix-20668-2333593661/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/platform/mac/metal_renderer.rs
-  cargo:rerun-if-changed=./src/platform/mac/shaders.metal
-  cargo::error=metal shader compilation failed:
-  error: tool &#x27;metal&#x27; not found
-
-  --- stderr
-  Failed to run rustfmt: No such file or directory (os error 2) (non-fatal, continuing)
-warning: build failed, waiting for other jobs to finish...</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- gitcomet
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-gitcomet
-<pre>  cargo:rerun-if-changed=/nix/store/q2dccg26bm7bn6ia1q30qkl5jck7wwgb-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/once.h
-  cargo:rerun-if-changed=/nix/store/q2dccg26bm7bn6ia1q30qkl5jck7wwgb-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/data.h
-  cargo:rerun-if-changed=/nix/store/q2dccg26bm7bn6ia1q30qkl5jck7wwgb-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/io.h
-  cargo:rerun-if-changed=/nix/store/q2dccg26bm7bn6ia1q30qkl5jck7wwgb-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/workloop.h
-  cargo:rerun-if-changed=/nix/store/q2dccg26bm7bn6ia1q30qkl5jck7wwgb-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch_swift_shims.h
-  cargo:rerun-if-changed=/nix/store/q2dccg26bm7bn6ia1q30qkl5jck7wwgb-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/source.h
-  cargo:rerun-if-changed=/nix/build/nix-33374-3448152553/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/scene.rs
-  cargo:rerun-if-changed=/nix/build/nix-33374-3448152553/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/geometry.rs
-  cargo:rerun-if-changed=/nix/build/nix-33374-3448152553/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/color.rs
-  cargo:rerun-if-changed=/nix/build/nix-33374-3448152553/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/window.rs
-  cargo:rerun-if-changed=/nix/build/nix-33374-3448152553/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/platform.rs
-  cargo:rerun-if-changed=/nix/build/nix-33374-3448152553/gitcomet-0.1.6-vendor/source-registry-0/gpui-0.2.2/src/platform/mac/metal_renderer.rs
-  cargo:rerun-if-changed=./src/platform/mac/shaders.metal
-  cargo::error=metal shader compilation failed:
-  error: tool &#x27;metal&#x27; not found
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  --- stderr
-  Failed to run rustfmt: No such file or directory (os error 2) (non-fatal, continuing)
-warning: build failed, waiting for other jobs to finish...</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501793
+base-commit: 50ab793786d9de88ee30ec4e4c24fb4236fc2674
