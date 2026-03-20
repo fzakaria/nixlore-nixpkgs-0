@@ -1,48 +1,69 @@
-From: "Arcohol" <Arcohol@users.noreply.github.com>
+From: "Tiantian Li" <i@arcohol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] identity: 25.03 -> 25.10.1
-Date: Fri, 20 Mar 2026 22:05:26 +0000
-Message-ID: <501779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] identity: 25.03 -> 25.10.1
+Date: Fri, 20 Mar 2026 22:05:27 +0000
+Message-ID: <501779.patch.3c34633a1fc9@nixpkgs.nixlore.dev>
+In-Reply-To: <501779@nixpkgs.nixlore.dev>
+References: <501779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501779/commits/3c34633a1fc9cf63062feec31b574729c3b90b5f
 X-GitHub-Login: Arcohol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/YaLTeR/identity/-/compare/v25.03...v25.10.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501779
-base-commit: 5ba249aa104c36c3542e3017d85cf55196732b7b
+ pkgs/by-name/id/identity/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
+index 543c906f90ec..10c267b311ed 100644
+--- a/pkgs/by-name/id/identity/package.nix
++++ b/pkgs/by-name/id/identity/package.nix
+@@ -10,9 +10,9 @@
+   glib,
+   gst_all_1,
+   gtk4,
+-  lcms,
+   libadwaita,
+-  libseccomp,
++  libglycin,
++  libglycin-gtk4,
+   libwebp,
+   meson,
+   ninja,
+@@ -26,19 +26,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "identity";
+-  version = "25.03";
++  version = "25.10.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "YaLTeR";
+     repo = "identity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JZyhT220ARZ2rX0CZYeFkHx8i9ops7TcfGje0NKebnU=";
++    hash = "sha256-ThccOze4BkqAprk1Yt+Ughts0DFbBwLDYd4iE8ZMwxo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-RCSTxtHXkLsH8smGp2XzQeV9SSpLx5llrFg3cgIsWKY=";
++    hash = "sha256-Do+20wh9F8xE+fA9Sg+8uyRojOF7Ih4taL/pZszU6xc=";
+   };
+ 
+   strictDeps = true;
+@@ -67,9 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
+     gst_all_1.gst-plugins-good
+     gst_all_1.gstreamer
+     gtk4
+-    lcms
+     libadwaita
+-    libseccomp
++    libglycin
++    libglycin-gtk4
+     libwebp
+   ];
+ 
