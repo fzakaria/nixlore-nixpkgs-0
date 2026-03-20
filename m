@@ -1,51 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongosh: 2.7.0 -> 2.8.2
-Date: Fri, 20 Mar 2026 17:55:09 +0000
-Message-ID: <501688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongosh: 2.7.0 -> 2.8.2
+Date: Fri, 20 Mar 2026 17:55:10 +0000
+Message-ID: <501688.patch.45c575fd2bbf@nixpkgs.nixlore.dev>
+In-Reply-To: <501688@nixpkgs.nixlore.dev>
+References: <501688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501688/commits/45c575fd2bbfba0381a91a11f4711a46e6bf7bbc
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/mongodb-js/mongosh/releases/tag/v2.8.2
-Diff: https://github.com/mongodb-js/mongosh/compare/v2.7.0...v2.8.2
-
-Additionally, ~~update description to match upstream~~, add meta.changelog.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501688
-base-commit: 7885d3ca14d0ff7c2e1fa7375675d51b2c10b8c6
+ pkgs/by-name/mo/mongosh/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mongosh/package.nix b/pkgs/by-name/mo/mongosh/package.nix
+index d6f72cf91306..03223a13b03b 100644
+--- a/pkgs/by-name/mo/mongosh/package.nix
++++ b/pkgs/by-name/mo/mongosh/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildNpmPackage.override { nodejs = nodejs_22; } (finalAttrs: {
+   pname = "mongosh";
+-  version = "2.7.0";
++  version = "2.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb-js";
+     repo = "mongosh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-M0GHLO+KZFGn0bGYpPMfMnM1tDBFGsAnTyFUH/CjAyw=";
++    hash = "sha256-GgXFbT0cgoo3wSe5jyE4sU977q4/xTOiEYILN0Kyl+4=";
+   };
+ 
+-  npmDepsHash = "sha256-FP5Pzyu/ZEarUvcAEb5JuLugmnYdegsH2nL3p0RRTfE=";
++  npmDepsHash = "sha256-7o9UGK06wLAWDad6Xqq8o9cvJFSIkI2j8uHQxt77r9c=";
+ 
+   patches = [
+     ./disable-telemetry.patch
+@@ -44,6 +44,7 @@ buildNpmPackage.override { nodejs = nodejs_22; } (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.mongodb.com/try/download/shell";
++    changelog = "https://github.com/mongodb-js/mongosh/releases/tag/v${finalAttrs.version}";
+     description = "MongoDB Shell";
+     maintainers = with lib.maintainers; [ aaronjheng ];
+     license = lib.licenses.asl20;
