@@ -1,23 +1,34 @@
-From: "JakeHPark" <JakeHPark@users.noreply.github.com>
+From: "JakeHPark" <me@jakepark.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] moz-idb-edit: init at unstable-2025-10-13
-Date: Fri, 20 Mar 2026 20:56:55 +0000
-Message-ID: <501762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jakehpark
+Date: Fri, 20 Mar 2026 20:56:56 +0000
+Message-ID: <501762.patch.d46504f349b3@nixpkgs.nixlore.dev>
+In-Reply-To: <501762@nixpkgs.nixlore.dev>
+References: <501762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501762/commits/d46504f349b39233049f807fceb8d18c67f0f096
 X-GitHub-Login: JakeHPark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-moz-idb-edit is an IndexedDB reader for Firefox and other MozTK applications. For instance, it allows reading Firefox extension settings in `~/.config/mozilla/firefox/<profile>/storage/default/<extension>/idb/<db>.sqlite`. This is particularly useful for figuring out extension settings for Home Manager's Firefox module, so I figured this might be useful for others as well, but if it's too niche, feel free to ignore this.
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501762
-base-commit: 91ceb77b9e7818ef31a82d5234f666f299a26aba
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4b13f7911470..bbcee5ab193a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11857,6 +11857,11 @@
+     githubId = 7005773;
+     keys = [ { fingerprint = "B982 0250 1720 D540 6A18  2DA8 188E 4945 E85B 2D21"; } ];
+   };
++  jakehpark = {
++    name = "Jake Park";
++    github = "JakeHPark";
++    githubId = 268660459;
++  };
+   jakeisnt = {
+     name = "Jacob Chvatal";
+     email = "jake@isnt.online";
