@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.gtk3: fix build add missing dependencies
-Date: Fri, 20 Mar 2026 23:43:45 +0000
-Message-ID: <501253.rc2968412328@nixpkgs.nixlore.dev>
-In-Reply-To: <501253.rc2968377381@nixpkgs.nixlore.dev>
-References: <501253@nixpkgs.nixlore.dev> <501253.rc2968377381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_34: 2.34.1 -> 2.34.2
+Date: Fri, 20 Mar 2026 23:48:04 +0000
+Message-ID: <501486.merged.1774050484@nixpkgs.nixlore.dev>
+In-Reply-To: <501486@nixpkgs.nixlore.dev>
+References: <501486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501253#discussion_r2968412328
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501486
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -495,6 +501,7 @@ in
->        util-linux
->        libselinux
->        libsepol
-> +      systemd
-
-moved  to buildInputs, pkg-config was looking for `libsystemd.pc`
+Merged into master as af5dce09434bd112a8a655c72ceaa80a62ab1cad.
