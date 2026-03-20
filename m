@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faust2ladspa: 2.83.1 -> 2.85.5
+Subject: [PATCH 1/1] faust2csound: 2.83.1 -> 2.85.5
 Date: Fri, 20 Mar 2026 20:38:34 +0000
-Message-ID: <501751.patch.9919a8b3f356@nixpkgs.nixlore.dev>
-In-Reply-To: <501751@nixpkgs.nixlore.dev>
-References: <501751@nixpkgs.nixlore.dev>
+Message-ID: <501752.patch.33c316636649@nixpkgs.nixlore.dev>
+In-Reply-To: <501752@nixpkgs.nixlore.dev>
+References: <501752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501751/commits/9919a8b3f356be9c4c65c9ddeebd98ea2f0aac7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501752/commits/33c3166366495bf9a9df7872f29ddbfed1d48d39
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
