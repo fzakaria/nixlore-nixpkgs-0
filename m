@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github: Bump cachix/cachix-action from 16 to 17
-Date: Fri, 20 Mar 2026 20:51:15 +0000
-Message-ID: <501598.merged.1774039875@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 20:51:59 +0000
+Message-ID: <501598.c4100888863@nixpkgs.nixlore.dev>
 In-Reply-To: <501598@nixpkgs.nixlore.dev>
 References: <501598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501598
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501598#issuecomment-4100888863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ee7c8ee9ae5782e82332a353c206130de708632.
+Successfully created backport PR for `release-25.11`:
+- #501761
