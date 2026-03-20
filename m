@@ -1,42 +1,17 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unifi: 10.1.85 -> 10.1.89
-Date: Fri, 20 Mar 2026 23:52:17 +0000
-Message-ID: <501181.c4101503135@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 23:52:33 +0000
+Message-ID: <501181.r3984628756@nixpkgs.nixlore.dev>
 In-Reply-To: <501181@nixpkgs.nixlore.dev>
 References: <501181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501181#issuecomment-4101503135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501181#pullrequestreview-3984628756
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 501181 --additional-package nixosTests.unifi`
-Commit: `79fb107dab996fba43eb9734851aa6a33f413bc5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.unifi
-
-  :white_check_mark: 1 package built:
-
-- unifi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.unifi
-
-  :white_check_mark: 1 package built:
-
-- unifi
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
