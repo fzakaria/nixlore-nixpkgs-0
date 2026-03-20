@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-codspeed: 4.4.0 -> 4.4.1
-Date: Fri, 20 Mar 2026 13:28:27 +0000
-Message-ID: <501638.patch.4481eeae3b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <501638@nixpkgs.nixlore.dev>
-References: <501638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] or-tools, pybind11-protobuf: fix build with protobuf 34
+Date: Fri, 20 Mar 2026 13:35:46 +0000
+Message-ID: <501639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501638/commits/4481eeae3b1d31f6a5739e74d81fb221f2438c2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501639
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Patch pybind11-protobuf to use absl::string_view in proto_cast_util.cc, matching the updated Protobuf/DescriptorDatabase API.
+- Disable failing python_math_opt tests in or-tools caused by strict protobuf type-checking in the Python layer.
 
-diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
-index 47807d9e4735..f9f1997de085 100644
---- a/pkgs/by-name/ca/cargo-codspeed/package.nix
-+++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-codspeed";
--  version = "4.4.0";
-+  version = "4.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "CodSpeedHQ";
-     repo = "codspeed-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hvGpJXkdvVgN1I0xYomdlu0V0zjYK+qZB/FZ6FLbq1s=";
-+    hash = "sha256-1cokeZux7US+MUY1w1Z/tFC7gVcgKCZPZnkZeKLIPLo=";
-   };
- 
--  cargoHash = "sha256-oT10BxbLyHUBz9DHDyBNuqWNYK9zHUo8nlH+cr+LaR0=";
-+  cargoHash = "sha256-iAIYMFE81VX6WhDoWzmPt3s+hWCl37isP+tP7LlOMsg=";
- 
-   nativeBuildInputs = [
-     curl
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (tested binary was librelane)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501639
+base-commit: 88033da5165994faa842dc331e57d5d03876baa3
