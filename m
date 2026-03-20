@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-25.11] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
-Date: Fri, 20 Mar 2026 10:45:13 +0000
-Message-ID: <501580.closed.1774003513@nixpkgs.nixlore.dev>
-In-Reply-To: <501580@nixpkgs.nixlore.dev>
-References: <501580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: remove myself from maintainers
+Date: Fri, 20 Mar 2026 10:45:48 +0000
+Message-ID: <501564.r3980772427@nixpkgs.nixlore.dev>
+In-Reply-To: <501564@nixpkgs.nixlore.dev>
+References: <501564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501580
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501564#pullrequestreview-3980772427
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: johanot <johanot@users.noreply.github.com>
