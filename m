@@ -1,48 +1,34 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.iserv-proxy: remove workaround
-Date: Fri, 20 Mar 2026 20:48:45 +0000
-Message-ID: <501759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.iserv-proxy: remove workaround
+Date: Fri, 20 Mar 2026 20:48:46 +0000
+Message-ID: <501759.patch.d3f19734d946@nixpkgs.nixlore.dev>
+In-Reply-To: <501759@nixpkgs.nixlore.dev>
+References: <501759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501759/commits/d3f19734d946fc629071ac48897cf4cba3920a8f
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for #479902 and one of #501439 or #501983.
-
-Tested with `nix-build -A pkgsCross.ucrt64.haskell.packages.ghc912.th-orphans`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501759
-base-commit: eb982734d44799966067d97a7e05b425156d53df
+ pkgs/development/haskell-modules/configuration-windows.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
+index 735a55ca4068..08e385c6b991 100644
+--- a/pkgs/development/haskell-modules/configuration-windows.nix
++++ b/pkgs/development/haskell-modules/configuration-windows.nix
+@@ -30,11 +30,4 @@ with haskellLib;
+       sha256 = "sha256-8LtAkBmgMMMIW6gPYDVuwYck/4fcOf08Hp2zLmsRW2w=";
+     }))
+   ];
+-
+-  # Workaround for
+-  #   Mingw-w64 runtime failure:
+-  #   32 bit pseudo relocation at 00000001400EB99E out of range, targeting 00006FFFFFEB8170, yielding the value 00006FFEBFDCC7CE.
+-  # Root cause seems to be undefined references to libffi as shown by linking errors if we instead use "-Wl,--disable-auto-import"
+-  # See https://github.com/rust-lang/rust/issues/132226#issuecomment-2445100058
+-  iserv-proxy = appendConfigureFlag "--ghc-option=-optl=-Wl,--disable-runtime-pseudo-reloc" super.iserv-proxy;
+ })
