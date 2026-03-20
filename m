@@ -1,74 +1,79 @@
 From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sudoku-engine: init at 2.0.0
-Date: Fri, 20 Mar 2026 12:05:47 +0000
-Message-ID: <501608.patch.56fcff367d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sudoku: init at 1.6.1
+Date: Fri, 20 Mar 2026 12:05:48 +0000
+Message-ID: <501608.patch.a3b4f9087f02@nixpkgs.nixlore.dev>
 In-Reply-To: <501608@nixpkgs.nixlore.dev>
 References: <501608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501608/commits/56fcff367d95d89f8e96be9b0b7e5bbc9a14790a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501608/commits/a3b4f9087f02f08a362a40df7102910f3d6c2940
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sudoku-engine/default.nix  | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/sudoku-engine/default.nix
+ pkgs/by-name/su/sudoku/package.nix | 54 ++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/su/sudoku/package.nix
 
-diff --git a/pkgs/development/python-modules/sudoku-engine/default.nix b/pkgs/development/python-modules/sudoku-engine/default.nix
+diff --git a/pkgs/by-name/su/sudoku/package.nix b/pkgs/by-name/su/sudoku/package.nix
 new file mode 100644
-index 000000000000..e8a4696ed079
+index 000000000000..7895288abf58
 --- /dev/null
-+++ b/pkgs/development/python-modules/sudoku-engine/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/su/sudoku/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  wheel,
++  blueprint-compiler,
++  desktop-file-utils,
++  fetchFromGitHub,
++  gtk4,
++  libadwaita,
++  meson,
++  ninja,
++  python3,
++  stdenv,
++  wrapGAppsHook4,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "sudoku-engine";
-+  version = "2.0.0";
-+  pyproject = true;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sudoku";
++  version = "1.6.1";
 +
-+  src = fetchPypi {
-+    pname = "sudoku_engine";
-+    inherit version;
-+    hash = "sha256-5SjxeztClL/jL3bhCG1LoXyv0Op2DuA22qDKzX2Xa0M=";
++  src = fetchFromGitHub {
++    owner = "sepehr-rs";
++    repo = "Sudoku";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xO/UlRGkfFwU8IGA5e5/wRHbWgMqXW/IDHL4GzwFDjk=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    wheel
++  nativeBuildInputs = [
++    blueprint-compiler
++    desktop-file-utils
++    meson
++    ninja
++    wrapGAppsHook4
 +  ];
 +
-+  pythonImportsCheck = [
-+    "sudoku"
++  buildInputs = [
++    gtk4
++    libadwaita
++    (python3.withPackages (
++      ps: with ps; [
++        pygobject3
++        sudoku-engine
++      ]
++    ))
 +  ];
 +
 +  meta = {
-+    description = "A simple Python package that generates and solves m x n Sudoku puzzles";
-+    homepage = "https://pypi.org/project/sudoku-engine/";
++    description = "A modern Sudoku app built with Python, GTK4 and libadwaita";
++    changelog = "https://github.com/sepehr-rs/Sudoku/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/sepehr-rs/Sudoku";
++    license = lib.licenses.gpl3Plus;
 +    teams = [ lib.teams.gnome-circle ];
-+    license = lib.licenses.mit;
++    mainProgram = "sudokugame";
++    platforms = lib.platforms.all;
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f614f764f23..e75aef083155 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18691,6 +18691,8 @@ self: super: with self; {
- 
-   sudachipy = callPackage ../development/python-modules/sudachipy { };
- 
-+  sudoku-engine = callPackage ../development/python-modules/sudoku-engine { };
-+
-   suds = callPackage ../development/python-modules/suds { };
- 
-   suds-community = callPackage ../development/python-modules/suds-community { };
++})
