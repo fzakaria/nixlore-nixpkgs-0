@@ -1,33 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmctl: 10.11.12 -> 10.11.13
-Date: Fri, 20 Mar 2026 17:42:41 +0000
-Message-ID: <501686.patch.b732d0c89eff@nixpkgs.nixlore.dev>
-In-Reply-To: <501686@nixpkgs.nixlore.dev>
-References: <501686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.etelemetry: fix build
+Date: Fri, 20 Mar 2026 17:44:00 +0000
+Message-ID: <501673.c4099873940@nixpkgs.nixlore.dev>
+In-Reply-To: <501673@nixpkgs.nixlore.dev>
+References: <501673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501686/commits/b732d0c89eff7c77d6e0201bd4168e29d3af0bab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501673#issuecomment-4099873940
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 89b3b6cabb16..e836dfdfdedd 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -20,8 +20,8 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(10\\.11\\.[0-9]+)$";
--    version = "10.11.12";
--    srcHash = "sha256-bQSjn3Q3R4eHcmbrQ6obz1eGp7XuIdeSAhzl3UVHpB8=";
-+    version = "10.11.13";
-+    srcHash = "sha256-jh1Ez+5pJiB9eBbOkVMVWryok0NsHrg0p/1d2723fwU=";
-     vendorHash = "sha256-hKAKM2qFn5Zvr/Sc33XmFl7l59agMaEvlvVD5aOyaxI=";
-     npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
-     lockfileOverlay = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501673`
+Commit: `3b498c4ae12b3dc2501c25028f79823f33efea98`
+
+---
+### `aarch64-darwin`
+
+  :x: 12 packages failed to build:
+
+- python313Packages.heudiconv
+- python313Packages.heudiconv.dist
+- python313Packages.nipype
+- python313Packages.nipype.dist
+- python313Packages.niworkflows
+- python313Packages.niworkflows.dist
+- python314Packages.heudiconv
+- python314Packages.heudiconv.dist
+- python314Packages.nipype
+- python314Packages.nipype.dist
+- python314Packages.niworkflows
+- python314Packages.niworkflows.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.etelemetry
+- python313Packages.etelemetry.dist
+- python314Packages.etelemetry
+- python314Packages.etelemetry.dist
+
+---
+
+*Note* build failures are due to unrelated `xvfb` build error.
