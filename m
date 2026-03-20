@@ -1,37 +1,48 @@
-From: "n" <54501296+2hexed@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xdg: Add xdg-utils to portal package list
-Date: Fri, 20 Mar 2026 17:59:40 +0000
-Message-ID: <501691.patch.0ec49e12d8de@nixpkgs.nixlore.dev>
-In-Reply-To: <501691@nixpkgs.nixlore.dev>
-References: <501691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 4.0.7 -> 4.0.8
+Date: Fri, 20 Mar 2026 18:02:18 +0000
+Message-ID: <501692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501691/commits/0ec49e12d8de900ef345470d294aef8cb514da4e
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501692
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/xdg: fmt
-nixos/xdg: Add xdg-utils to portal package list
----
- nixos/modules/config/xdg/portal.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+https://github.com/nextcloud/desktop/releases/tag/v4.0.8
 
-diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
-index 6bc6ce5e33e7..92e84fa9b2dd 100644
---- a/nixos/modules/config/xdg/portal.nix
-+++ b/nixos/modules/config/xdg/portal.nix
-@@ -113,7 +113,11 @@ in
-   config =
-     let
-       cfg = config.xdg.portal;
--      packages = [ pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
-+      packages = [
-+        pkgs.xdg-desktop-portal
-+        pkgs.xdg-utils
-+      ]
-+      ++ cfg.extraPortals;
-     in
-     mkIf cfg.enable {
-       warnings = lib.optional (cfg.configPackages == [ ] && cfg.config == { }) ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501692
+base-commit: 1343204ea1bbb60fd93442d77d0798b02f3b9c7a
