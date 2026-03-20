@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-cli: 0.13.24 -> 0.14.1
-Date: Fri, 20 Mar 2026 15:45:26 +0000
-Message-ID: <501468.r3982395636@nixpkgs.nixlore.dev>
-In-Reply-To: <501468@nixpkgs.nixlore.dev>
-References: <501468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/profiles: remove hardened
+Date: Fri, 20 Mar 2026 15:47:54 +0000
+Message-ID: <501199.c4099178567@nixpkgs.nixlore.dev>
+In-Reply-To: <501199@nixpkgs.nixlore.dev>
+References: <501199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501468#pullrequestreview-3982395636
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501199#issuecomment-4099178567
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+The justification in the release notes the commit adds is even better (because visible to users), right?
