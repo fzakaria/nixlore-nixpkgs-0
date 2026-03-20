@@ -1,15 +1,17 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 2.18.2 -> 3.0.0
-Date: Fri, 20 Mar 2026 07:06:02 +0000
-Message-ID: <501417.c4096127529@nixpkgs.nixlore.dev>
-In-Reply-To: <501417@nixpkgs.nixlore.dev>
-References: <501417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimax-coding-plan-mcp: init at 0-unstable-2026-02-10
+Date: Fri, 20 Mar 2026 07:06:32 +0000
+Message-ID: <501452.r3979856708@nixpkgs.nixlore.dev>
+In-Reply-To: <501452@nixpkgs.nixlore.dev>
+References: <501452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501417#issuecomment-4096127529
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501452#pullrequestreview-3979856708
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
