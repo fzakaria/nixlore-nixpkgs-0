@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.labltk: add version 8.06.16 for OCaml 5.4
-Date: Fri, 20 Mar 2026 08:33:16 +0000
-Message-ID: <501113.c4096575771@nixpkgs.nixlore.dev>
-In-Reply-To: <501113@nixpkgs.nixlore.dev>
-References: <501113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-utc: drop
+Date: Fri, 20 Mar 2026 08:38:42 +0000
+Message-ID: <501171.r3980223124@nixpkgs.nixlore.dev>
+In-Reply-To: <501171@nixpkgs.nixlore.dev>
+References: <501171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501113#issuecomment-4096575771
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501171#pullrequestreview-3980223124
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to release-25.11: #501554.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
