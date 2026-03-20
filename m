@@ -1,34 +1,22 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Arun0A" <Arun0A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] goocanvas_3: avoid using finalAttrs.pname
-Date: Fri, 20 Mar 2026 14:14:01 +0000
-Message-ID: <501648.patch.6d44d10912a1@nixpkgs.nixlore.dev>
-In-Reply-To: <501648@nixpkgs.nixlore.dev>
-References: <501648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: package frontend
+Date: Fri, 20 Mar 2026 14:16:47 +0000
+Message-ID: <501641.c4098276521@nixpkgs.nixlore.dev>
+In-Reply-To: <501641@nixpkgs.nixlore.dev>
+References: <501641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501648/commits/6d44d10912a1dfb3b9b6597bb4d0c0ad2bd9d106
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501641#issuecomment-4098276521
+X-GitHub-Login: Arun0A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a cosmetic change.
----
- pkgs/by-name/go/goocanvas_3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+from what I understand, this PR introduces a separate frontend build using yarn which is symlinked into the python package so that mlflow server can serve the ui.
 
-diff --git a/pkgs/by-name/go/goocanvas_3/package.nix b/pkgs/by-name/go/goocanvas_3/package.nix
-index 25b6797c137d..1f0b244f2bab 100644
---- a/pkgs/by-name/go/goocanvas_3/package.nix
-+++ b/pkgs/by-name/go/goocanvas_3/package.nix
-@@ -61,8 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      attrPath = "${finalAttrs.pname}_${lib.versions.major finalAttrs.version}";
--      packageName = finalAttrs.pname;
-+      attrPath = "goocanvas_${lib.versions.major finalAttrs.version}";
-+      packageName = "goocanvas";
-       versionPolicy = "odd-unstable";
-     };
-   };
+a few questions I had while reviewing,
+- since this adds a node/yarn build step, is this fully reproducible via the provided yarnOfflineCache and missingHashes? (just confirming since JS builds are quite sensitive)
+- also, I noticed that mlflow server currently can't find uvicorn outside the nix repl environment, is that something we should be concerned about for users after this change, or is it considered separate from this PR?
+- since the frontend is included via a symlink into `mlflow/server/js/build`, is this the expected runtime location for mlflow to detect and serve?
+
+overall the approach seems to make sense to enable the frontend, just wanted to clarify these points.
