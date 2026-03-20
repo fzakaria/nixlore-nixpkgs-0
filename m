@@ -1,35 +1,42 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_4_0: 4.0.1 -> 4.0.2
-Date: Fri, 20 Mar 2026 23:34:23 +0000
-Message-ID: <501791.patch.1777560a6775@nixpkgs.nixlore.dev>
-In-Reply-To: <501791@nixpkgs.nixlore.dev>
-References: <501791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.14.5 -> 1.14.6
+Date: Fri, 20 Mar 2026 23:34:51 +0000
+Message-ID: <501781.r3984573665@nixpkgs.nixlore.dev>
+In-Reply-To: <501781@nixpkgs.nixlore.dev>
+References: <501781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501791/commits/1777560a6775c91e3bf2b35fe5769b6df61c9237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501781#pullrequestreview-3984573665
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.ruby-lang.org/en/news/2026/03/16/ruby-4-0-2-released/
-(cherry picked from commit 5c48050a6efa3b0dd7d79bc56ecb9f17b04e7342)
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index f5baa1ed62ef..d539a987b264 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -413,8 +413,8 @@ in
-   };
- 
-   ruby_4_0 = generic {
--    version = rubyVersion "4" "0" "1" "";
--    hash = "sha256-OSS+LQXbMPTjX4Wb8Ci+hfS33QFxQUL9gj5K9d4vr50=";
-+    version = rubyVersion "4" "0" "2" "";
-+    hash = "sha256-UVArJrULaN9JYzNspB42jN6SySj6+RZU3kxMF5H4Kqw=";
-     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
-   };
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501781`
+Commit: `21bdfc6f95ce9bc2f6428d27ab7b2316540f91f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vencord
+- vencord-web-extension
+- webcord-vencord
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vencord
+- vencord-web-extension
+- webcord-vencord
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
