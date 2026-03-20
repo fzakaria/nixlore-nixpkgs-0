@@ -1,15 +1,22 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgx: init at 0.7.0
-Date: Fri, 20 Mar 2026 23:01:37 +0000
-Message-ID: <501326.c4101371152@nixpkgs.nixlore.dev>
-In-Reply-To: <501326@nixpkgs.nixlore.dev>
-References: <501326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.gtk3: fix build add missing dependencies
+Date: Fri, 20 Mar 2026 23:28:30 +0000
+Message-ID: <501253.rc2968377381@nixpkgs.nixlore.dev>
+In-Reply-To: <501253.patch.ab63eaf5d166@nixpkgs.nixlore.dev>
+References: <501253@nixpkgs.nixlore.dev> <501253.patch.ab63eaf5d166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501326#issuecomment-4101371152
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501253#discussion_r2968377381
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Thank you!
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -495,6 +501,7 @@ in
+>        util-linux
+>        libselinux
+>        libsepol
+> +      systemd
+
+Why are these libraries in nativeBuildInputs?
