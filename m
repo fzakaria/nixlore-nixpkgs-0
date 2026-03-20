@@ -1,84 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-rq: 3.2.2 -> 4.0.1
-Date: Fri, 20 Mar 2026 09:57:40 +0000
-Message-ID: <501568.patch.25c4e304fb0d@nixpkgs.nixlore.dev>
-In-Reply-To: <501568@nixpkgs.nixlore.dev>
-References: <501568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whois: make it read /etc/whois.conf
+Date: Fri, 20 Mar 2026 10:00:20 +0000
+Message-ID: <501565.c4096955043@nixpkgs.nixlore.dev>
+In-Reply-To: <501565@nixpkgs.nixlore.dev>
+References: <501565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501568/commits/25c4e304fb0df5b44f9606b11680b4f48a7ef22d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501565#issuecomment-4096955043
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rq/django-rq/releases/tag/v4
-https://github.com/rq/django-rq/releases/tag/v4.0.1
----
- .../python-modules/django-rq/default.nix       | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+> From what I understand, this change makes `whois` read `/etc/whois.conf` by passing CONFIG_FILE at build time.
+> 
+> While this matches behavior in other distributions, I was wondering if this introduces a dependency on a mutable system path outside the Nix store.
+> 
+> Is this considered acceptable for this package, or should configuration ideally be handled differently in Nixpkgs?
 
-diff --git a/pkgs/development/python-modules/django-rq/default.nix b/pkgs/development/python-modules/django-rq/default.nix
-index c78668faa22a..d68308d3fc3e 100644
---- a/pkgs/development/python-modules/django-rq/default.nix
-+++ b/pkgs/development/python-modules/django-rq/default.nix
-@@ -8,23 +8,22 @@
-   redis,
-   rq,
-   prometheus-client,
--  sentry-sdk,
-   pytest-django,
-   pytestCheckHook,
-   pyyaml,
-   redisTestHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "django-rq";
--  version = "3.2.2";
-+  version = "4.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rq";
-     repo = "django-rq";
--    tag = "v${version}";
--    hash = "sha256-vKvEFySTgIWqe6RYnl3POtjCEbCJZsRKL2KcRs9bv30=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7V3kZVK9YsJDYrME4LHc1+U2lk1qBJU8Vza7o3JzuU0=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -37,11 +36,8 @@ buildPythonPackage rec {
- 
-   optional-dependencies = {
-     prometheus = [ prometheus-client ];
--    sentry = [ sentry-sdk ];
-   };
- 
--  pythonImportsCheck = [ "django_rq" ];
--
-   # redis hook does not support darwin
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-@@ -51,7 +47,7 @@ buildPythonPackage rec {
-     pyyaml
-     redisTestHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.finalPackage.optional-dependencies;
- 
-   preCheck = ''
-     export DJANGO_SETTINGS_MODULE=tests.settings
-@@ -60,8 +56,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Simple app that provides django integration for RQ (Redis Queue)";
-     homepage = "https://github.com/rq/django-rq";
--    changelog = "https://github.com/rq/django-rq/releases/tag/${src.tag}";
-+    changelog = "https://github.com/rq/django-rq/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+I will introduce a NixOS module(maybe also a darwin one) for `whois`, once this PR is merged, so that we can make `/etc/whois.conf` a static link to nix store, or users can just edit it as a standard file. That's the way how we treat them files under `/etc`.
