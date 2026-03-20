@@ -1,49 +1,29 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype: 0.6.3 -> 0.6.5
-Date: Fri, 20 Mar 2026 05:13:38 +0000
-Message-ID: <501513.c4095618349@nixpkgs.nixlore.dev>
-In-Reply-To: <501513@nixpkgs.nixlore.dev>
-References: <501513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: 0.29.0 -> 0.30.0
+Date: Fri, 20 Mar 2026 05:16:32 +0000
+Message-ID: <501466.c4095633118@nixpkgs.nixlore.dev>
+In-Reply-To: <501466@nixpkgs.nixlore.dev>
+References: <501466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501513#issuecomment-4095618349
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501466#issuecomment-4095633118
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@siriobalmelli wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: siriobalmelli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: siriobalmelli is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 501513`
-Commit: [`0b98466416f62fbee844f6e5c9d980ce0729ede9`](https://github.com/NixOS/nixpkgs/commit/0b98466416f62fbee844f6e5c9d980ce0729ede9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b98466416f62fbee844f6e5c9d980ce0729ede9..pull/501513/head))
-Merge: [`9b22486fe5f4a53190e0edfd54e182cf29529fe4`](https://github.com/NixOS/nixpkgs/commit/9b22486fe5f4a53190e0edfd54e182cf29529fe4)
-
-Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/23329582724
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- voxtype
-- voxtype-onnx
-- voxtype-vulkan
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- voxtype
-- voxtype-onnx
-- voxtype-vulkan
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
