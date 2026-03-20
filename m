@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-ai-generativelanguage: cleanup, fix
-Date: Fri, 20 Mar 2026 20:56:20 +0000
-Message-ID: <501731.c4100909255@nixpkgs.nixlore.dev>
-In-Reply-To: <501731@nixpkgs.nixlore.dev>
-References: <501731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-claude-auth: init at 0.5.5
+Date: Fri, 20 Mar 2026 20:59:37 +0000
+Message-ID: <501625.c4100924462@nixpkgs.nixlore.dev>
+In-Reply-To: <501625@nixpkgs.nixlore.dev>
+References: <501625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501731#issuecomment-4100909255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501625#issuecomment-4100924462
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,45 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 501731 --package python313Packages.google-ai-generativelanguage --package python314Packages.google-ai-generativelanguage`
-Commit: `e5dea31c8bd8e581d36ddf442bbb52023c67bbef`
+Command: `nixpkgs-review pr 501625`
+Commit: `134297ae30c7c833af66ebe1d5c1a8f9fbb8283f`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.google-ai-generativelanguage
-- python313Packages.google-ai-generativelanguage.dist (python313Packages.google-ai-generativelanguage.dist.dist)
-- python314Packages.google-ai-generativelanguage
-- python314Packages.google-ai-generativelanguage.dist (python314Packages.google-ai-generativelanguage.dist.dist)
+- opencode-claude-auth
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.google-ai-generativelanguage
-- python313Packages.google-ai-generativelanguage.dist (python313Packages.google-ai-generativelanguage.dist.dist)
-- python314Packages.google-ai-generativelanguage
-- python314Packages.google-ai-generativelanguage.dist (python314Packages.google-ai-generativelanguage.dist.dist)
+- opencode-claude-auth
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.google-ai-generativelanguage
-- python313Packages.google-ai-generativelanguage.dist (python313Packages.google-ai-generativelanguage.dist.dist)
-- python314Packages.google-ai-generativelanguage
-- python314Packages.google-ai-generativelanguage.dist (python314Packages.google-ai-generativelanguage.dist.dist)
+- opencode-claude-auth
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.google-ai-generativelanguage
-- python313Packages.google-ai-generativelanguage.dist (python313Packages.google-ai-generativelanguage.dist.dist)
-- python314Packages.google-ai-generativelanguage
-- python314Packages.google-ai-generativelanguage.dist (python314Packages.google-ai-generativelanguage.dist.dist)
+- opencode-claude-auth
