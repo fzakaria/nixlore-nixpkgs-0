@@ -1,59 +1,50 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.78 -> 2.1.80
-Date: Fri, 20 Mar 2026 07:18:18 +0000
-Message-ID: <501544.c4096195012@nixpkgs.nixlore.dev>
-In-Reply-To: <501544@nixpkgs.nixlore.dev>
-References: <501544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libplacebo: 7.351.0 -> 7.360.1
+Date: Fri, 20 Mar 2026 07:19:37 +0000
+Message-ID: <501547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501544#issuecomment-4096195012
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501547
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://code.videolan.org/videolan/libplacebo/-/tags/v7.360.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Additionally, according to this [commit](https://github.com/mpv-player/mpv/commit/022fbd16b99187d51f1961da788c2720cf3036ec), mpv developers have set version 7.360.1 as the minimum requirement for mpv upstream, and likely for the next release as well.
 
-Command: `nixpkgs-review pr 501544`
-Commit: [`1efa526d33998705901c8ab9273acf00ee608bc2`](https://github.com/NixOS/nixpkgs/commit/1efa526d33998705901c8ab9273acf00ee608bc2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1efa526d33998705901c8ab9273acf00ee608bc2..pull/501544/head))
-Merge: [`24b478e43b96f713a402ff1d610b484ce23c332b`](https://github.com/NixOS/nixpkgs/commit/24b478e43b96f713a402ff1d610b484ce23c332b)
+## Things done
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/23332811560
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/501547
+base-commit: f0f6ab73166e5857db9b99011e40c24c08df3c04
