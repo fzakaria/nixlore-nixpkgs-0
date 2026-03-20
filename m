@@ -1,32 +1,17 @@
 From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] github-copilot-cli: fix build by preserving original filename
-Date: Fri, 20 Mar 2026 20:08:07 +0000
-Message-ID: <501183.c4100707283@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 20:20:05 +0000
+Message-ID: <501183.c4100758691@nixpkgs.nixlore.dev>
 In-Reply-To: <501183@nixpkgs.nixlore.dev>
 References: <501183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501183#issuecomment-4100707283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501183#issuecomment-4100758691
 X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand why moving it under `$out/libexec/copilot` will preserve the filename yet.
+> While this fixes the problem when I run copilot from my terminal (kitty) or via tmux, I still get the very same error when I run copilot within the neovim terminal. Strange.
 
-Appears to only work when the filename is `copilot` both for the wrapped executable and the executable called inside the wrapper:
-
-```
-makeCWrapper '/nix/store/8kd7zazxaxmgy8j45di11b07mjs12qsm-github-copilot-cli-1.0.4/libexec/copilot' \
-    --add-flags '--no-auto-update'
-```
-
-That's why two directories are required. Already tried something like:
-
-```
-install -Dm755 copilot $out/bin/copilot-unwrapped
-makeWrapper $out/bin/copilot-unwrapped $out/bin/copilot \
-  --add-flags "--no-auto-update"
-```
-
-But that fails with the same error.
+I suspect calling from the Neovim terminal also breaks assumptions of the self-referencing logic that has been implemented upstream. Would be interesting to see if that happens in Neovim for a non-nixos/nixpkgs install as well.
