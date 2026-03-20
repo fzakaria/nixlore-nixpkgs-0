@@ -1,296 +1,48 @@
-From: "Samuel Silva" <samuel@ossystems.com.br>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lam: add NixOS module
-Date: Fri, 20 Mar 2026 17:58:01 +0000
-Message-ID: <501690.patch.af6ef763a2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <501690@nixpkgs.nixlore.dev>
-References: <501690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xdg: Add xdg-utils to portal package list
+Date: Fri, 20 Mar 2026 17:59:39 +0000
+Message-ID: <501691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501690/commits/af6ef763a2c8d2cb6bc3115b7ba14419bcff1673
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501691
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a NixOS module for LDAP Account Manager with nginx + php-fpm,
-writable state via systemd BindPaths, and automatic config seeding.
----
- nixos/modules/module-list.nix           |   1 +
- nixos/modules/services/web-apps/lam.nix | 256 ++++++++++++++++++++++++
- 2 files changed, 257 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/lam.nix
+This PR exposes xdg-utils when xdg portals are enabled. Usually, this is handled for DEs but for WMs and headless-installations (where RDP or VNC is used) this seems to be required
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 7ed613ef87f0..c08a548058fa 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1683,6 +1683,7 @@
-   ./services/web-apps/keycloak.nix
-   ./services/web-apps/kimai.nix
-   ./services/web-apps/komga.nix
-+  ./services/web-apps/lam.nix
-   ./services/web-apps/lanraragi.nix
-   ./services/web-apps/lasuite-docs.nix
-   ./services/web-apps/lasuite-meet.nix
-diff --git a/nixos/modules/services/web-apps/lam.nix b/nixos/modules/services/web-apps/lam.nix
-new file mode 100644
-index 000000000000..3d7d42f5cc1c
---- /dev/null
-+++ b/nixos/modules/services/web-apps/lam.nix
-@@ -0,0 +1,256 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.lam;
-+  php = cfg.package.php;
-+
-+  hashPasswordPhp = pkgs.writeText "lam-hash-password.php" ''
-+    <?php
-+    $salt = bin2hex(random_bytes(16));
-+    $password = trim(file_get_contents($argv[1]));
-+    echo "{CRYPT-SHA512}" . crypt($password, '$6$' . $salt) . " " . base64_encode($salt);
-+  '';
-+
-+  configCfgJson = builtins.toJSON ({ default = "lam"; } // cfg.settings);
-+
-+  profileJsons = lib.mapAttrs (_name: builtins.toJSON) cfg.profiles;
-+
-+  accountProfileDir = pkgs.linkFarm "lam-account-profiles" (
-+    lib.mapAttrsToList (name: attrs: {
-+      inherit name;
-+      path = pkgs.writeText "lam-profile-${name}" (
-+        lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "${k}: ${v}") attrs)
-+      );
-+    }) cfg.accountProfiles
-+  );
-+
-+  seedConfigs =
-+    if cfg.masterPasswordFile != null then
-+      ''
-+        HASH=$(${php}/bin/php ${hashPasswordPhp} ${cfg.masterPasswordFile})
-+
-+        echo ${lib.escapeShellArg configCfgJson} | \
-+          ${php}/bin/php -r 'echo json_encode(array_merge(json_decode(stream_get_contents(STDIN), true), ["password" => $argv[1]]), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);' "$HASH" \
-+          > "$configDir/config.cfg"
-+
-+        ${lib.concatStringsSep "\n" (
-+          lib.mapAttrsToList (name: json: ''
-+            echo ${lib.escapeShellArg json} | \
-+              ${php}/bin/php -r 'echo json_encode(array_merge(json_decode(stream_get_contents(STDIN), true), ["Passwd" => $argv[1]]), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);' "$HASH" \
-+              > "$configDir/${name}.conf"
-+          '') profileJsons
-+        )}
-+      ''
-+    else
-+      ''
-+        if [ ! -f "$configDir/config.cfg" ]; then
-+          cp "${cfg.package}/share/lam/config/config.cfg.sample" "$configDir/config.cfg"
-+        fi
-+        if [ ! -f "$configDir/lam.conf" ]; then
-+          for f in "${cfg.package}/share/lam/config/"*.sample.conf; do
-+            cp "$f" "$configDir/$(basename "$f" .sample.conf).conf"
-+          done
-+        fi
-+      '';
-+in
-+{
-+  options = {
-+    services.lam = {
-+      enable = lib.mkEnableOption "LDAP Account Manager (LAM)";
-+
-+      package = lib.mkPackageOption pkgs "lam" { };
-+
-+      virtualHost = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = "lam";
-+        description = ''
-+          Name of the nginx virtualhost to use and setup.
-+          If null, do not setup any virtualhost.
-+        '';
-+      };
-+
-+      openFirewall = lib.mkEnableOption "opening HTTP/HTTPS ports in the firewall";
-+
-+      stateDir = lib.mkOption {
-+        type = lib.types.str;
-+        default = "/var/lib/lam";
-+        description = ''
-+          Directory for writable LAM state (config, sessions, tmp).
-+        '';
-+      };
-+
-+      masterPasswordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        description = ''
-+          Path to a file containing the master configuration password.
-+          When set, server profiles and global settings are managed
-+          declaratively and rewritten on every service start.
-+        '';
-+      };
-+
-+      settings = lib.mkOption {
-+        type = lib.types.attrsOf lib.types.anything;
-+        default = { };
-+        description = "Freeform config.cfg settings.";
-+      };
-+
-+      profiles = lib.mkOption {
-+        type = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
-+        default = { };
-+        example = lib.literalExpression ''
-+          {
-+            lam = {
-+              ServerURL = "ldap://localhost:389";
-+              Admins = "cn=admin,dc=example,dc=com";
-+            };
-+          }
-+        '';
-+        description = "Server profiles. Each key becomes a <name>.conf file.";
-+      };
-+
-+      accountProfiles = lib.mkOption {
-+        type = lib.types.attrsOf (lib.types.attrsOf lib.types.str);
-+        default = { };
-+        example = lib.literalExpression ''
-+          {
-+            "default.user" = {
-+              "posixAccount_homeDirectory" = "/home/$user";
-+              "posixAccount_loginShell" = "/bin/bash";
-+            };
-+          }
-+        '';
-+        description = ''
-+          Account profiles. Each key becomes a file in
-+          templates/profiles/ (e.g. "default.user").
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    services.phpfpm.pools.lam = {
-+      user = "lam";
-+      phpPackage = php;
-+      phpEnv.LOCALE_ARCHIVE = "${config.i18n.glibcLocales}/lib/locale/locale-archive";
-+      settings = lib.mapAttrs (_name: lib.mkDefault) {
-+        "listen.owner" = "nginx";
-+        "listen.group" = "nginx";
-+        "listen.mode" = "0600";
-+        "pm" = "dynamic";
-+        "pm.max_children" = 75;
-+        "pm.start_servers" = 1;
-+        "pm.min_spare_servers" = 1;
-+        "pm.max_spare_servers" = 4;
-+        "pm.max_requests" = 500;
-+        "pm.process_idle_timeout" = 30;
-+        "catch_workers_output" = 1;
-+      };
-+    };
-+
-+    services.nginx = lib.mkIf (cfg.virtualHost != null) {
-+      enable = true;
-+      virtualHosts."${cfg.virtualHost}" = {
-+        root = "${cfg.package}/share/lam";
-+        locations = {
-+          "/" = {
-+            index = "index.html";
-+            tryFiles = "$uri $uri/ /index.html";
-+          };
-+          "~ /config/" = {
-+            extraConfig = ''
-+              deny all;
-+              return 404;
-+            '';
-+          };
-+          "~ \\.php$" = {
-+            extraConfig = ''
-+              try_files $fastcgi_script_name =404;
-+              include                   ${config.services.nginx.package}/conf/fastcgi.conf;
-+              fastcgi_split_path_info   ^(.+\.php)(.*)$;
-+              fastcgi_pass              unix:${config.services.phpfpm.pools.lam.socket};
-+              fastcgi_param             SCRIPT_FILENAME  $document_root$fastcgi_script_name;
-+              fastcgi_param             PATH_INFO        $fastcgi_path_info;
-+            '';
-+          };
-+        };
-+      };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [
-+      80
-+      443
-+    ];
-+
-+    systemd.services.phpfpm-lam = {
-+      preStart = ''
-+        configDir="${cfg.stateDir}/config"
-+
-+        ${seedConfigs}
-+
-+        for subdir in language selfService templates; do
-+          if [ -d "${cfg.package}/share/lam/config/$subdir" ] && [ ! -d "$configDir/$subdir" ]; then
-+            cp -a "${cfg.package}/share/lam/config/$subdir" "$configDir/$subdir"
-+          fi
-+        done
-+
-+        ${lib.optionalString (cfg.accountProfiles != { }) ''
-+          mkdir -p "$configDir/templates/profiles"
-+          for f in ${accountProfileDir}/*; do
-+            cp "$f" "$configDir/templates/profiles/$(basename "$f")"
-+          done
-+        ''}
-+      '';
-+      serviceConfig = {
-+        ReadWritePaths = [ cfg.stateDir ];
-+        BindPaths = [
-+          "${cfg.stateDir}/config:${cfg.package}/share/lam/config"
-+          "${cfg.stateDir}/sess:${cfg.package}/share/lam/sess"
-+          "${cfg.stateDir}/tmp:${cfg.package}/share/lam/tmp"
-+        ];
-+      };
-+    };
-+
-+    systemd.tmpfiles.settings."lam" = builtins.listToAttrs (
-+      map
-+        (
-+          { name, mode }:
-+          {
-+            name = "${cfg.stateDir}/${name}";
-+            value.d = {
-+              inherit mode;
-+              user = "lam";
-+              group = "lam";
-+            };
-+          }
-+        )
-+        [
-+          {
-+            name = "config";
-+            mode = "0750";
-+          }
-+          {
-+            name = "sess";
-+            mode = "0700";
-+          }
-+          {
-+            name = "tmp";
-+            mode = "0700";
-+          }
-+        ]
-+    );
-+
-+    users.users.lam = {
-+      description = "LDAP Account Manager service user";
-+      isSystemUser = true;
-+      group = "lam";
-+    };
-+
-+    users.groups.lam = { };
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501691
+base-commit: 5eca60ad25c52a961f3352fdf0c070bf509b2343
