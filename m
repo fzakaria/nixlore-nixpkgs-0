@@ -1,30 +1,50 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.modelscope: add ryan4yin as maintainer
-Date: Fri, 20 Mar 2026 13:07:39 +0000
-Message-ID: <501633.patch.69d9c044b90f@nixpkgs.nixlore.dev>
-In-Reply-To: <501633@nixpkgs.nixlore.dev>
-References: <501633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qogir-icon-theme: 2025-02-15 -> 0-unstable-2025-11-04
+Date: Fri, 20 Mar 2026 13:09:24 +0000
+Message-ID: <501634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501633/commits/69d9c044b90fad58ed6472e8b6315ca0809f33b4
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501634
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/modelscope/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/modelscope/default.nix b/pkgs/development/python-modules/modelscope/default.nix
-index fbbc23c1c5cc..f30b7bdb2317 100644
---- a/pkgs/development/python-modules/modelscope/default.nix
-+++ b/pkgs/development/python-modules/modelscope/default.nix
-@@ -43,6 +43,7 @@ buildPythonPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       kyehn
-       doronbehar
-+      ryan4yin
-     ];
-   };
- })
+Since 2025-02-15 there have been [commits](https://github.com/vinceliuice/Qogir-icon-theme/compare/2025-02-15..master), but no new releases, hence the switch to the `0-unstable-<date>` scheme, similar to [qogir-kde](https://github.com/NixOS/nixpkgs/blob/8782ca90fbe694361313f528b0761a7c20475a63/pkgs/by-name/qo/qogir-kde/package.nix).
+
+Also, there's an [upstream issue](https://github.com/vinceliuice/Qogir-icon-theme/issues/170) with missing icons. I added a patch.
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501634
+base-commit: c7673e9a9a58dde446a5fe1d089d6cc12aa41238
