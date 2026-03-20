@@ -1,16 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.14.5 -> 1.14.6
+Subject: [PATCH 1/1] vencord: 1.14.5 -> 1.14.6
 Date: Fri, 20 Mar 2026 23:46:44 +0000
-Message-ID: <501781.c4101488678@nixpkgs.nixlore.dev>
-In-Reply-To: <501781@nixpkgs.nixlore.dev>
-References: <501781@nixpkgs.nixlore.dev>
+Message-ID: <501792.patch.86ffcea3a7f4@nixpkgs.nixlore.dev>
+In-Reply-To: <501792@nixpkgs.nixlore.dev>
+References: <501792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501781#issuecomment-4101488678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501792/commits/86ffcea3a7f40e58e0e0601d5148085767ddbbe8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #501792
+(cherry picked from commit 21bdfc6f95ce9bc2f6428d27ab7b2316540f91f7)
+---
+ pkgs/by-name/ve/vencord/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 448f9cdf9fb8..67fedf81acc2 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -19,13 +19,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.14.5";
++  version = "1.14.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FZ00lhPr4R0Bo8zwBfc/Y8eMfbTcRxjH3YwDBm1NSQk=";
++    hash = "sha256-Wl89sRv49os6uRuYQVB/LgsOD7Rz3DPoxqeeELyY/o4=";
+   };
+ 
+   patches = [ ./fix-deps.patch ];
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_10;
+     fetcherVersion = 2;
+-    hash = "sha256-K9rjPsODn56kM2k5KZHxY99n8fKvWbRbxuxFpYVXYks=";
++    hash = "sha256-b8Ko87Ddu3jcigbxluhsADJTsGVatiW5snXSXtrYho0=";
+   };
+ 
+   nativeBuildInputs = [
