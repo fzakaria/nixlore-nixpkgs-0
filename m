@@ -1,65 +1,53 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] djgpp_i586: use finalAttrs
-Date: Fri, 20 Mar 2026 23:32:50 +0000
-Message-ID: <501790.patch.e6666d1c36e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] djgpp_i686: migrate lowPrio wrapper to by-name to reduce merge conflicts
+Date: Fri, 20 Mar 2026 23:32:51 +0000
+Message-ID: <501790.patch.d5c4368a8549@nixpkgs.nixlore.dev>
 In-Reply-To: <501790@nixpkgs.nixlore.dev>
 References: <501790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501790/commits/e6666d1c36e55fb7de638364bdaf569eeab40618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501790/commits/d5c4368a85491b2586dac8ce7c7d7847f5c56a1d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dj/djgpp_i586/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/dj/djgpp_i686/package.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix        |  6 ------
+ 2 files changed, 10 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/dj/djgpp_i686/package.nix
 
-diff --git a/pkgs/by-name/dj/djgpp_i586/package.nix b/pkgs/by-name/dj/djgpp_i586/package.nix
-index 4c85860603f9..06732e2ab1ac 100644
---- a/pkgs/by-name/dj/djgpp_i586/package.nix
-+++ b/pkgs/by-name/dj/djgpp_i586/package.nix
-@@ -23,14 +23,14 @@ assert lib.elem targetArchitecture [
-   "i586"
-   "i686"
- ];
--gcc14Stdenv.mkDerivation rec {
-+gcc14Stdenv.mkDerivation (finalAttrs: {
-   pname = "djgpp";
-   version = s.gccVersion;
-   src = s.src;
+diff --git a/pkgs/by-name/dj/djgpp_i686/package.nix b/pkgs/by-name/dj/djgpp_i686/package.nix
+new file mode 100644
+index 000000000000..06478cc7a8a8
+--- /dev/null
++++ b/pkgs/by-name/dj/djgpp_i686/package.nix
+@@ -0,0 +1,10 @@
++{
++  lib,
++  djgpp_i586,
++}:
++
++lib.lowPrio (
++  djgpp_i586.override {
++    targetArchitecture = "i686";
++  }
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60f96ea75f5b..1b3377fdfc23 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -335,12 +335,6 @@ with pkgs;
+   dinghy = with python3Packages; toPythonApplication dinghy;
  
-   patchPhase = ''
-     runHook prePatch
--    for f in "build-djgpp.sh" "script/${version}" "setenv/copyfile.sh"; do
-+    for f in "build-djgpp.sh" "script/${finalAttrs.version}" "setenv/copyfile.sh"; do
-       substituteInPlace "$f" --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
-     done
-   ''
-@@ -39,8 +39,8 @@ gcc14Stdenv.mkDerivation rec {
-   # to patch after it extracts
+   djgpp = djgpp_i586;
+-  djgpp_i686 = lowPrio (
+-    callPackage ../development/compilers/djgpp {
+-      targetArchitecture = "i686";
+-      stdenv = gcc14Stdenv;
+-    }
+-  );
  
-   + lib.optionalString (targetArchitecture == "i686") ''
--    sed -i 's/i586/i686/g' setenv/setenv script/${version}
--    sed -i '/Building DXE tools./a sed -i "s/i586/i686/g" src/makefile.def src/dxe/makefile.dxe' script/${version}
-+    sed -i 's/i586/i686/g' setenv/setenv script/${finalAttrs.version}
-+    sed -i '/Building DXE tools./a sed -i "s/i586/i686/g" src/makefile.def src/dxe/makefile.dxe' script/${finalAttrs.version}
-   ''
-   + ''
-     runHook postPatch
-@@ -84,7 +84,7 @@ gcc14Stdenv.mkDerivation rec {
-     ln -s "${s.mpc}"        "${s.mpc.name}"
-     ln -s "${s.mpfr}"       "${s.mpfr.name}"
-     popd
--    DJGPP_PREFIX=$out ./build-djgpp.sh ${version}
-+    DJGPP_PREFIX=$out ./build-djgpp.sh ${finalAttrs.version}
-     runHook postBuild
-   '';
+   dnf-plugins-core = with python3Packages; toPythonApplication dnf-plugins-core;
  
-@@ -105,4 +105,4 @@ gcc14Stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ hughobrien ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
--}
-+})
