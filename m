@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
-Date: Fri, 20 Mar 2026 01:14:53 +0000
-Message-ID: <500511.c4094716893@nixpkgs.nixlore.dev>
-In-Reply-To: <500511@nixpkgs.nixlore.dev>
-References: <500511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cwal: 0.5.0 -> 0.7.0
+Date: Fri, 20 Mar 2026 02:33:50 +0000
+Message-ID: <500188.r3979016977@nixpkgs.nixlore.dev>
+In-Reply-To: <500188@nixpkgs.nixlore.dev>
+References: <500188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511#issuecomment-4094716893
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500188#pullrequestreview-3979016977
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At least one of them (don't remember which one), did crash at runtime because some native library needed libx11, which is no longer in LD_LIBRARY_PATH. So yeah, all of them should be checked one by one I guess.
+Approved.
 
-So presumably it needed libx11 for some reason other than Avalonia.X11.  Perhaps we should just keep the `prependToVar dotnetRuntimeDeps` for now in addition to patching the assemblies?
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
