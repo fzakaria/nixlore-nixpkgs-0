@@ -1,36 +1,45 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cantarell-fonts: remove ad-hoc fix
-Date: Fri, 20 Mar 2026 16:17:32 +0000
-Message-ID: <501667.patch.f3bc304e73b6@nixpkgs.nixlore.dev>
-In-Reply-To: <501667@nixpkgs.nixlore.dev>
-References: <501667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datalad: 1.3.2 -> 1.3.4
+Date: Fri, 20 Mar 2026 16:17:42 +0000
+Message-ID: <501592.c4099349276@nixpkgs.nixlore.dev>
+In-Reply-To: <501592@nixpkgs.nixlore.dev>
+References: <501592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501667/commits/f3bc304e73b6ed9651ac00904529a089b8aa50b9
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501592#issuecomment-4099349276
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/50855#issuecomment-1809263970
----
- pkgs/by-name/ca/cantarell-fonts/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cantarell-fonts/package.nix b/pkgs/by-name/ca/cantarell-fonts/package.nix
-index 0fc209464ea1..b0c3a47edf08 100644
---- a/pkgs/by-name/ca/cantarell-fonts/package.nix
-+++ b/pkgs/by-name/ca/cantarell-fonts/package.nix
-@@ -33,12 +33,6 @@ stdenv.mkDerivation rec {
-     appstream-glib
-   ];
- 
--  # ad-hoc fix for https://github.com/NixOS/nixpkgs/issues/50855
--  # until we fix gettext's envHook
--  preBuild = ''
--    export GETTEXTDATADIRS="$GETTEXTDATADIRS_FOR_BUILD"
--  '';
--
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
-   outputHash = "sha256-OjHj4h3n+/ozbrLaiH4bGppQ+2LA2RB/sZQVO9EPOEw=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501592`
+Commit: `c1bc45591b9de3422f77c60a5e309fe38dc87dee`
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.heudiconv
+- python313Packages.heudiconv.dist
+- python314Packages.heudiconv
+- python314Packages.heudiconv.dist
+
+  :white_check_mark: 12 packages built:
+
+- datalad (python313Packages.datalad)
+- datalad-gooey (python313Packages.datalad-gooey)
+- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
+- datalad.dist (python313Packages.datalad.dist)
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
+- python314Packages.datalad
+- python314Packages.datalad-gooey
+- python314Packages.datalad-gooey.dist
+- python314Packages.datalad-next
+- python314Packages.datalad-next.dist
+- python314Packages.datalad.dist
