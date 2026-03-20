@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntpd-rs: cleanup, fetch upstream certificates patch
-Date: Fri, 20 Mar 2026 00:29:57 +0000
-Message-ID: <500513.rc2963419209@nixpkgs.nixlore.dev>
-In-Reply-To: <500513.rc2943379964@nixpkgs.nixlore.dev>
-References: <500513@nixpkgs.nixlore.dev> <500513.rc2943379964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
+Date: Fri, 20 Mar 2026 01:14:53 +0000
+Message-ID: <500511.c4094716893@nixpkgs.nixlore.dev>
+In-Reply-To: <500511@nixpkgs.nixlore.dev>
+References: <500511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500513#discussion_r2963419209
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511#issuecomment-4094716893
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
-> @@ -1,14 +1,14 @@
-> [...]
-> -  nixosTests,
-> +  lib,
->    nix-update-script,
-> -  testers,
-> +  nixosTests,
-> +  pandoc,
-> +  rustPlatform,
-> +  stdenvNoCC,
+> At least one of them (don't remember which one), did crash at runtime because some native library needed libx11, which is no longer in LD_LIBRARY_PATH. So yeah, all of them should be checked one by one I guess.
 
-Because we are not using `cc`.
+So presumably it needed libx11 for some reason other than Avalonia.X11.  Perhaps we should just keep the `prependToVar dotnetRuntimeDeps` for now in addition to patching the assemblies?
