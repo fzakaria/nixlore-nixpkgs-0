@@ -1,29 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] shogihome: 1.26.1 -> 1.27.0
-Date: Fri, 20 Mar 2026 02:04:36 +0000
-Message-ID: <501495.c4094886578@nixpkgs.nixlore.dev>
-In-Reply-To: <501495@nixpkgs.nixlore.dev>
-References: <501495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hg-git: fix build failure
+Date: Fri, 20 Mar 2026 02:04:37 +0000
+Message-ID: <501498.c4094886637@nixpkgs.nixlore.dev>
+In-Reply-To: <501498@nixpkgs.nixlore.dev>
+References: <501498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501495#issuecomment-4094886578
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501498#issuecomment-4094886637
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 501498`
+Commit: [`124b04f20535fee17c9f1b2b7e21834fdc60c3be`](https://github.com/NixOS/nixpkgs/commit/124b04f20535fee17c9f1b2b7e21834fdc60c3be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/124b04f20535fee17c9f1b2b7e21834fdc60c3be..pull/501498/head))
+Merge: [`c03bb52f80c4689c00149b5de4aaa5be21938d4e`](https://github.com/NixOS/nixpkgs/commit/c03bb52f80c4689c00149b5de4aaa5be21938d4e)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23325839682
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.hg-git
+- python313Packages.hg-git.dist
+- python314Packages.hg-git
+- python314Packages.hg-git.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.hg-git
+- python313Packages.hg-git.dist
+- python314Packages.hg-git
+- python314Packages.hg-git.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.hg-git
+- python313Packages.hg-git.dist
+- python314Packages.hg-git
+- python314Packages.hg-git.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.hg-git
+- python313Packages.hg-git.dist
+- python314Packages.hg-git
+- python314Packages.hg-git.dist
