@@ -1,51 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tyro: 1.0.8 -> 1.0.10
-Date: Fri, 20 Mar 2026 16:28:00 +0000
-Message-ID: <501670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tyro: 1.0.8 -> 1.0.10
+Date: Fri, 20 Mar 2026 16:28:01 +0000
+Message-ID: <501670.patch.0729df29d65c@nixpkgs.nixlore.dev>
+In-Reply-To: <501670@nixpkgs.nixlore.dev>
+References: <501670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501670/commits/0729df29d65c8b0b0bd7fd2b638c9ac5f3132af3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/brentyi/tyro/compare/v1.0.8...v1.0.10
+
 Changelog: https://github.com/brentyi/tyro/releases/tag/v1.0.10
-
-cc @hoh
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501670
-base-commit: a93bb0c6adf16f318c77a98c9884f5bdb5ca8f0d
+ pkgs/development/python-modules/tyro/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tyro/default.nix b/pkgs/development/python-modules/tyro/default.nix
+index c7e5298da2a8..1a50bfdaf78c 100644
+--- a/pkgs/development/python-modules/tyro/default.nix
++++ b/pkgs/development/python-modules/tyro/default.nix
+@@ -27,16 +27,16 @@
+   universal-pathlib,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "tyro";
+-  version = "1.0.8";
++  version = "1.0.10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "brentyi";
+     repo = "tyro";
+-    tag = "v${version}";
+-    hash = "sha256-GTgbzGIIZrkMUgjqMWZVXRVhp9mcxfnDQ/dRApotjww=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k8f0eSeBBCROSsf7WooapDIFoy1G4Guxpbb7eNbj6ps=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -80,8 +80,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "CLI interfaces & config objects, from types";
+     homepage = "https://github.com/brentyi/tyro";
+-    changelog = "https://github.com/brentyi/tyro/releases/tag/${src.tag}";
++    changelog = "https://github.com/brentyi/tyro/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hoh ];
+   };
+-}
++})
