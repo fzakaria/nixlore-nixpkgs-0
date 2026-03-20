@@ -1,55 +1,36 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cantarell-fonts: remove ad-hoc fix
-Date: Fri, 20 Mar 2026 16:17:31 +0000
-Message-ID: <501667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cantarell-fonts: remove ad-hoc fix
+Date: Fri, 20 Mar 2026 16:17:32 +0000
+Message-ID: <501667.patch.f3bc304e73b6@nixpkgs.nixlore.dev>
+In-Reply-To: <501667@nixpkgs.nixlore.dev>
+References: <501667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501667/commits/f3bc304e73b6ed9651ac00904529a089b8aa50b9
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/NixOS/nixpkgs/issues/50855#issuecomment-1809263970
-
-I noticed the referenced issue is resolved so the fix no longer seems necessary.
-
-Tested with the original steps to reproduce:
-
-> Change the hash in pkgs/data/fonts/cantarell-fonts/default.nix and then:
-> nix-build '<nixpkgs>' -A cantarell-fonts
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501667
-base-commit: a93bb0c6adf16f318c77a98c9884f5bdb5ca8f0d
+ pkgs/by-name/ca/cantarell-fonts/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cantarell-fonts/package.nix b/pkgs/by-name/ca/cantarell-fonts/package.nix
+index 0fc209464ea1..b0c3a47edf08 100644
+--- a/pkgs/by-name/ca/cantarell-fonts/package.nix
++++ b/pkgs/by-name/ca/cantarell-fonts/package.nix
+@@ -33,12 +33,6 @@ stdenv.mkDerivation rec {
+     appstream-glib
+   ];
+ 
+-  # ad-hoc fix for https://github.com/NixOS/nixpkgs/issues/50855
+-  # until we fix gettext's envHook
+-  preBuild = ''
+-    export GETTEXTDATADIRS="$GETTEXTDATADIRS_FOR_BUILD"
+-  '';
+-
+   outputHashAlgo = "sha256";
+   outputHashMode = "recursive";
+   outputHash = "sha256-OjHj4h3n+/ozbrLaiH4bGppQ+2LA2RB/sZQVO9EPOEw=";
