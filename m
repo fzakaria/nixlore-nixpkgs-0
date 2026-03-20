@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml-version: 4.0.3 -> 4.0.4
-Date: Fri, 20 Mar 2026 13:44:49 +0000
-Message-ID: <501640.patch.b1119ffd8870@nixpkgs.nixlore.dev>
-In-Reply-To: <501640@nixpkgs.nixlore.dev>
-References: <501640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.modelscope: 1.35.0 -> 1.35.1, add ryan4yin as a maintainer
+Date: Fri, 20 Mar 2026 13:45:47 +0000
+Message-ID: <501633.c4098070195@nixpkgs.nixlore.dev>
+In-Reply-To: <501633@nixpkgs.nixlore.dev>
+References: <501633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501640/commits/b1119ffd8870c0ddeeec183302aa0c42e8544593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501633#issuecomment-4098070195
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocaml-version/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-version/default.nix b/pkgs/development/ocaml-modules/ocaml-version/default.nix
-index b3efb92d0b91..c72a4528bb87 100644
---- a/pkgs/development/ocaml-modules/ocaml-version/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-version/default.nix
-@@ -7,11 +7,11 @@
- 
- buildDunePackage rec {
-   pname = "ocaml-version";
--  version = "4.0.3";
-+  version = "4.0.4";
- 
-   src = fetchurl {
-     url = "https://github.com/ocurrent/ocaml-version/releases/download/v${version}/ocaml-version-${version}.tbz";
--    hash = "sha256-GM5e7fTKWhx6tSJ9xfNdW2fy8wYWhmbf3uGvqGKQm7M=";
-+    hash = "sha256-6sviBLiEjcCtLcnk74vGy4ZTALVd1Rd5INUzAzn+HO4=";
-   };
- 
-   checkInputs = [ alcotest ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501633`
+Commit: `21159287362430617179482c0a7f0a5498f7bffb`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.modelscope
+- python313Packages.modelscope.dist
+- python313Packages.paddlex
+- python313Packages.paddlex.dist
+- python314Packages.modelscope
+- python314Packages.modelscope.dist
+- python314Packages.paddlex
+- python314Packages.paddlex.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.modelscope
+- python313Packages.modelscope.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.paddlex
+- python313Packages.paddlex.dist
+- python314Packages.modelscope
+- python314Packages.modelscope.dist
+- python314Packages.paddlex
+- python314Packages.paddlex.dist
