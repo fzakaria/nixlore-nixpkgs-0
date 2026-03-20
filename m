@@ -1,25 +1,33 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dask-gateway: fix build
-Date: Fri, 20 Mar 2026 10:28:02 +0000
-Message-ID: <501429.rc2965010103@nixpkgs.nixlore.dev>
-In-Reply-To: <501429.patch.9e8d8485af99@nixpkgs.nixlore.dev>
-References: <501429@nixpkgs.nixlore.dev> <501429.patch.9e8d8485af99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ds-store: fix build
+Date: Fri, 20 Mar 2026 10:31:37 +0000
+Message-ID: <501479.rc2965024317@nixpkgs.nixlore.dev>
+In-Reply-To: <501479.patch.e153efbb3cba@nixpkgs.nixlore.dev>
+References: <501479@nixpkgs.nixlore.dev> <501479.patch.e153efbb3cba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501429#discussion_r2965010103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501479#discussion_r2965024317
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-gateway/default.nix b/pkgs/development/python-modules/dask-gateway/default.nix
-> @@ -23,7 +23,7 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/ds-store/default.nix b/pkgs/development/python-modules/ds-store/default.nix
+> @@ -19,6 +19,11 @@ buildPythonPackage rec {
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "setuptools==80.9.0" "setuptools"
+> +  '';
+> +
+>    nativeBuildInputs = [ setuptools ];
 >  
->    sourceRoot = "${src.name}/dask-gateway";
->  
-> -  nativeBuildInputs = [ setuptools ];
-> +  nativeBuildInputs = [ hatchling ];
+>    propagatedBuildInputs = [ mac-alias ];
 
 ```suggestion
-  build-system = [ hatchling ];
+build-system = [ setuptools ];
+
+dependencies = [ mac-alias ];
 ```
+
+I know those two things are not in the scope of your original change, but since you're fixing it, let's just fix those 2 nits there as well.
