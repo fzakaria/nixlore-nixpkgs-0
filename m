@@ -1,105 +1,102 @@
-From: "Christopher Kaster" <me@atomicptr.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odin: build box2d vendor package (#373413)
-Date: Fri, 20 Mar 2026 10:07:42 +0000
-Message-ID: <501570.patch.559099da2cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <501570@nixpkgs.nixlore.dev>
-References: <501570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-rq: 3.2.2 -> 4.0.1
+Date: Fri, 20 Mar 2026 10:08:40 +0000
+Message-ID: <501568.c4096991624@nixpkgs.nixlore.dev>
+In-Reply-To: <501568@nixpkgs.nixlore.dev>
+References: <501568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501570/commits/559099da2cf56944d07b58db88c008fbef805e0d
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501568#issuecomment-4096991624
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odin/box2d-no-network.patch | 21 +++++++++++++++++++++
- pkgs/by-name/od/odin/package.nix            | 18 ++++++++++++++++++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/od/odin/box2d-no-network.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/od/odin/box2d-no-network.patch b/pkgs/by-name/od/odin/box2d-no-network.patch
-new file mode 100644
-index 000000000000..3fc0906a9ad6
---- /dev/null
-+++ b/pkgs/by-name/od/odin/box2d-no-network.patch
-@@ -0,0 +1,21 @@
-+diff --git a/vendor/box2d/build_box2d.sh b/vendor/box2d/build_box2d.sh
-+index 8d2a7c0..32edb9e 100755
-+--- a/vendor/box2d/build_box2d.sh
-++++ b/vendor/box2d/build_box2d.sh
-+@@ -2,7 +2,6 @@
-+ set -eu
-+ 
-+-VERSION="3.1.1"
-+-RELEASE="https://github.com/erincatto/box2d/archive/refs/tags/v$VERSION.tar.gz"
-++VERSION="${BOX2D_VERSION:?}"
-+ 
-+ cd "$(dirname "$0")"
-+ 
-+@@ -9,2 +9,6 @@
-+-curl -O -L "$RELEASE"
-++if [[ -z "${BOX2D_TARBALL:-}" ]]; then
-++	printf '%s\n' "BOX2D_TARBALL is required" >&2
-++	exit 1
-++fi
-++cp "$BOX2D_TARBALL" "v$VERSION.tar.gz"
-+ tar -xzvf "v$VERSION.tar.gz"
-diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-index abf868f23623..ae06dea8f89c 100644
---- a/pkgs/by-name/od/odin/package.nix
-+++ b/pkgs/by-name/od/odin/package.nix
-@@ -1,14 +1,26 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchurl,
-   makeBinaryWrapper,
-   which,
-+  cmake,
-   nix-update-script,
-   llvmPackages,
-+  enableBox2d ? true,
- }:
- 
- let
-   inherit (llvmPackages) stdenv;
-+  box2dVersion = "3.1.1";
-+  box2dTarball =
-+    if enableBox2d then
-+      fetchurl {
-+        url = "https://github.com/erincatto/box2d/archive/refs/tags/v${box2dVersion}.tar.gz";
-+        hash = "sha256-+275FLUPQxLX2SGmAOq8EjGLs8VaC4wLkGCPpEiO8uQ=";
-+      }
-+    else
-+      null;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odin";
-@@ -28,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # available on Nix based systems. Instead, use the "system" Raylib version,
-     # which can be provided by a pure Nix expression, for example in a shell.
-     ./system-raylib.patch
-+    ./box2d-no-network.patch
-   ];
- 
-   postPatch = ''
-@@ -52,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     makeBinaryWrapper
-     which
-+    cmake
-   ];
- 
-   installPhase = ''
-@@ -84,6 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
-     $out/share/vendor/miniaudio/src/build_miniaudio.sh
-     $out/share/vendor/kb_text_shape/src/build_unix.sh
- 
-+    if [ "${lib.boolToString enableBox2d}" = "true" ]; then
-+      BOX2D_TARBALL=${box2dTarball} BOX2D_VERSION=${box2dVersion} $out/share/vendor/box2d/build_box2d.sh
-+    fi
-+
-     runHook postInstall
-   '';
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501568`
+Commit: `3e3cf342b90c4fd3ec87c01b2fa47976376cbf38`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netbox_4_2
+- netbox_4_3
+
+  :x: 8 packages failed to build:
+
+- python314Packages.wagtail
+- python314Packages.wagtail-factories
+- python314Packages.wagtail-factories.dist
+- python314Packages.wagtail-localize
+- python314Packages.wagtail-localize.dist
+- python314Packages.wagtail-modeladmin
+- python314Packages.wagtail-modeladmin.dist
+- python314Packages.wagtail.dist
+
+  :white_check_mark: 60 packages built:
+
+- netbox (netbox_4_4)
+- peering-manager
+- python313Packages.django-rq
+- python313Packages.django-rq.dist
+- python313Packages.django-tasks
+- python313Packages.django-tasks.dist
+- python313Packages.modelsearch
+- python313Packages.modelsearch.dist
+- python313Packages.netbox-attachments
+- python313Packages.netbox-attachments.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-contract
+- python313Packages.netbox-contract.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-floorplan-plugin
+- python313Packages.netbox-floorplan-plugin.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-napalm-plugin
+- python313Packages.netbox-napalm-plugin.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.netbox-topology-views
+- python313Packages.netbox-topology-views.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
+- python314Packages.django-rq
+- python314Packages.django-rq.dist
+- python314Packages.django-tasks
+- python314Packages.django-tasks.dist
+- python314Packages.modelsearch
+- python314Packages.modelsearch.dist
+- python314Packages.netbox-bgp
+- python314Packages.netbox-bgp.dist
+- python314Packages.netbox-documents
+- python314Packages.netbox-documents.dist
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-interface-synchronization.dist
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-plugin-prometheus-sd.dist
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-qrcode.dist
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-reorder-rack.dist
+- python314Packages.netbox-routing
+- python314Packages.netbox-routing.dist
