@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.541.2 -> 2.541.3
-Date: Fri, 20 Mar 2026 13:01:57 +0000
-Message-ID: <501042.c4097839985@nixpkgs.nixlore.dev>
-In-Reply-To: <501042@nixpkgs.nixlore.dev>
-References: <501042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Fri, 20 Mar 2026 13:04:08 +0000
+Message-ID: <500971.rc2965662331@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc2965499299@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc2965499299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501042#issuecomment-4097839985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2965662331
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #501627
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/package.nix b/pkgs/by-name/ni/nix-required-mounts/package.nix
+> @@ -37,13 +37,20 @@ python3Packages.buildPythonApplication {
+>    inherit pname version;
+>    pyproject = true;
+>  
+> -  src = lib.cleanSource ./.;
+> +  src = lib.cleanSource ./nix-required-mounts;
+
+your suggestion to provide a pytest hook transitively made it necessary to give this project a real python package structure. if you check the code out and can make it work without this structure, i am happy to accept your patch.
