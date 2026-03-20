@@ -1,15 +1,15 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "tasiaiso" <tasiaiso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl-lsp: init at 0.5.3
-Date: Wed, 18 Mar 2026 05:19:28 +0000
-Message-ID: <474002.closed.1773811168@nixpkgs.nixlore.dev>
-In-Reply-To: <474002@nixpkgs.nixlore.dev>
-References: <474002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: 3.27 -> 3.27.2
+Date: Fri, 20 Mar 2026 16:33:17 +0000
+Message-ID: <473780.c4099432164@nixpkgs.nixlore.dev>
+In-Reply-To: <473780@nixpkgs.nixlore.dev>
+References: <473780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474002
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473780#issuecomment-4099432164
+X-GitHub-Login: tasiaiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+gpsd < 3.27.1 is vulnerable to CVE-2025-67268 and CVE-2025-67269, should this change be backported to 25.11?
