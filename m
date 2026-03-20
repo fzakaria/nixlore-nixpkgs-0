@@ -1,95 +1,52 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump cachix/cachix-action from 16 to 17
-Date: Fri, 20 Mar 2026 11:23:05 +0000
-Message-ID: <501598.patch.f4056f3bd169@nixpkgs.nixlore.dev>
-In-Reply-To: <501598@nixpkgs.nixlore.dev>
-References: <501598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/testing: fix testScript eval for functions without elipsis
+Date: Fri, 20 Mar 2026 11:24:41 +0000
+Message-ID: <501599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501598/commits/f4056f3bd169790cdc8ddea632f6ea1180e40df2
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501599
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 16 to 17.
-- [Release notes](https://github.com/cachix/cachix-action/releases)
-- [Commits](https://github.com/cachix/cachix-action/compare/3ba601ff5bbb07c7220846facfa2cd81eeee15a1...1eb2ef646ac0255473d23a5907ad7b04ce94065c)
+The nspawn container support (23f1e6370d1e) added a `containers` argument to the testScript caller. This breaks tests whose testScript uses strict pattern matching without ellipsis, e.g. `{ nodes }:`, since Nix rejects unexpected arguments.
+
+Use `builtins.intersectAttrs` to only pass arguments the function actually expects, making the caller forward-compatible with future argument additions.
+
+Fixes: 23f1e6370d1e ("nixos/test-driver: add support for nspawn containers")
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-updated-dependencies:
-- dependency-name: cachix/cachix-action
-  dependency-version: '17'
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/build.yml | 2 +-
- .github/workflows/check.yml | 2 +-
- .github/workflows/eval.yml  | 2 +-
- .github/workflows/lint.yml  | 4 ++--
- 4 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index ff8ee5068117..8cc2e8e19630 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -67,7 +67,7 @@ jobs:
-           # Sandbox is disabled on MacOS by default.
-           extra_nix_config: sandbox = true
- 
--      - uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
-+      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-         with:
-           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index 5162580ed80b..e6125fb557ea 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -87,7 +87,7 @@ jobs:
- 
-       - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
- 
--      - uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
-+      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-         with:
-           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 4db9079e186f..255ac58a86f8 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -182,7 +182,7 @@ jobs:
-       - name: Install Nix
-         uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
- 
--      - uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
-+      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-         with:
-           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index 860e4538b484..0cd358a17730 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -72,7 +72,7 @@ jobs:
- 
-       - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
- 
--      - uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
-+      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-         with:
-           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-@@ -102,7 +102,7 @@ jobs:
- 
-       - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
- 
--      - uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
-+      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-         with:
-           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+GitHub: https://github.com/NixOS/nixpkgs/pull/501599
+base-commit: 3d7f7a3f17fb5d149b2246522b3a756c3e9ab9fd
