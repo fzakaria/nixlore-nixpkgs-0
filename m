@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xonsh: clean up disabled tests
-Date: Fri, 20 Mar 2026 15:23:16 +0000
-Message-ID: <499853.c4099002812@nixpkgs.nixlore.dev>
-In-Reply-To: <499853@nixpkgs.nixlore.dev>
-References: <499853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.81.5 -> 0.82.0
+Date: Fri, 20 Mar 2026 17:53:18 +0000
+Message-ID: <500027.c4099943292@nixpkgs.nixlore.dev>
+In-Reply-To: <500027@nixpkgs.nixlore.dev>
+References: <500027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499853#issuecomment-4099002812
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500027#issuecomment-4099943292
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6587
+We could merge https://github.com/NixOS/nixpkgs/pull/500901 instead, that also includes the recent fix version bump.
