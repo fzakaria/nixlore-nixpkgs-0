@@ -1,24 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-cli: 0.13.24 -> 0.14.1
-Date: Fri, 20 Mar 2026 10:21:31 +0000
-Message-ID: <501468.r3980662745@nixpkgs.nixlore.dev>
-In-Reply-To: <501468@nixpkgs.nixlore.dev>
-References: <501468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmania: 1.1.0 -> 1.2.0
+Date: Fri, 20 Mar 2026 10:22:05 +0000
+Message-ID: <501549.c4097061624@nixpkgs.nixlore.dev>
+In-Reply-To: <501549@nixpkgs.nixlore.dev>
+References: <501549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501468#pullrequestreview-3980662745
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501549#issuecomment-4097061624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+@Maxwell-lt wants to merge this PR.
 
-Thanks for your first PR !
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Maxwell-lt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Maxwell-lt is a maintainer of all touched packages.
 
-Diff LGTM - except very very minor nits:
-
-1. The PR title is incorrect
-2. The last commit message is incorrect
-
-From both of them, you can remove the word `upgrade `, there is not need to have it there.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
