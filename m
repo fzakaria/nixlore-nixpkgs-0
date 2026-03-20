@@ -1,40 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.lance-namespace: 0.5.2 -> 0.6.1
-Date: Fri, 20 Mar 2026 23:51:30 +0000
-Message-ID: <501794.patch.02a06cb579ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.lancedb: 0.29.2 -> 0.30.1
+Date: Fri, 20 Mar 2026 23:51:31 +0000
+Message-ID: <501794.patch.8f4ed6ae4837@nixpkgs.nixlore.dev>
 In-Reply-To: <501794@nixpkgs.nixlore.dev>
 References: <501794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501794/commits/02a06cb579ee8702ec3fff0897faa8738646634e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501794/commits/8f4ed6ae483777c88325e8a8c421810d6f01b090
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance-namespace/compare/v0.5.2...v0.6.1
----
- pkgs/development/python-modules/lance-namespace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/lancedb/lancedb/compare/python-v0.29.2...python-v0.30.1
 
-diff --git a/pkgs/development/python-modules/lance-namespace/default.nix b/pkgs/development/python-modules/lance-namespace/default.nix
-index 87fc6c6ae1ff..924c61d190fa 100644
---- a/pkgs/development/python-modules/lance-namespace/default.nix
-+++ b/pkgs/development/python-modules/lance-namespace/default.nix
-@@ -30,14 +30,14 @@
+Changelog: https://github.com/lancedb/lancedb/releases/tag/python-v0.30.1
+---
+ pkgs/development/python-modules/lancedb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index afa7092d857d..ded3466b2ea0 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
+@@ -42,21 +42,21 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "lance-namespace";
--  version = "0.5.2";
-+  version = "0.6.1";
+   pname = "lancedb";
+-  version = "0.29.2";
++  version = "0.30.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "lancedb";
-     repo = "lance-namespace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6Vfy/A9ZrvHM4M/3ZCmq+xv/WxSh9eRaTlbk+ejvSUY=";
-+    hash = "sha256-eN50KkYOOs209oB5O7AOMXuYpOjXWU6mccRGPgM/4DQ=";
+     repo = "lancedb";
+     tag = "python-v${finalAttrs.version}";
+-    hash = "sha256-sOgRGn0romt5xJ70c+GSqNoRAp0D9F9hEq6bm7JRK/Y=";
++    hash = "sha256-LzuzVl6cTkn1Owd91bHi5JS43KZUhd/ZD9biS21MdVs=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python/lance_namespace";
+   buildAndTestSubdir = "python";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-GQA5RuxpYmrNqNrpW4GLZlXrphflErmR5PeeVcs6ZJQ=";
++    hash = "sha256-U5wpWN6e26187DYeT85l6TxBnUu8rD+UzE98OIkretc=";
+   };
+ 
+   build-system = [ rustPlatform.maturinBuildHook ];
