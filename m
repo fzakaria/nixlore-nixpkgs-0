@@ -1,24 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Fri, 20 Mar 2026 15:29:50 +0000
-Message-ID: <500971.rc2966443181@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.rc2956736913@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.rc2956736913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaraco-test: use pytest 8.3
+Date: Fri, 20 Mar 2026 15:58:57 +0000
+Message-ID: <500838.merged.1774022337@nixpkgs.nixlore.dev>
+In-Reply-To: <500838@nixpkgs.nixlore.dev>
+References: <500838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2966443181
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500838
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/src/nix_required_mounts.py
-> @@ -49,15 +59,28 @@ class Pattern(TypedDict):
->  parser.add_argument("-v", "--verbose", action="count", default=0)
->  
->  
-> -def symlink_parents(p: Path) -> List[Path]:
-> +def symlink_paths_closure(p: Path) -> List[Path]:
-> +    """Traverses a chain of symlinks to collect every intermediate path up to the final destination."""
-
-I addressed this now, including test cases.
+Merged into master as 1b739aed3e5aa68fb2436b05b7ade616b8f2fc33.
