@@ -1,43 +1,76 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "artsiomkaltovich" <artsiomkaltovich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stage-1/secrets: Fix source values
-Date: Fri, 20 Mar 2026 18:37:08 +0000
-Message-ID: <501701.patch.0b0b08da608e@nixpkgs.nixlore.dev>
-In-Reply-To: <501701@nixpkgs.nixlore.dev>
-References: <501701@nixpkgs.nixlore.dev>
+Subject: NixOS: Installation of system with specified root password but with user with no password lead to inability to use sudo in a system
+Date: Fri, 20 Mar 2026 18:38:54 +0000
+Message-ID: <501702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501701/commits/0b0b08da608e9e5827333842951bf232b67719e5
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501702
+X-GitHub-Login: artsiomkaltovich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Paths should not be copied, and nulls should become the dest.
+### Nixpkgs version
 
-Fixes #493445
+- Stable (25.11)
+
+### Describe the bug
+
+NixOS: Installation of system with specified root password but with user with no password lead to inability to use sudo in a system
+
+### Steps to reproduce
+
+- Run an Installation of NixOS (in graphic mode)
+- Specify use with no password
+- Specify root password
+- Load in a fresh system
+
+Actual behaviour:
+- Root password is not accepted
+
+### Expected behaviour
+
+sudo ... allow to run commands as root
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Unfortunetly I've already uninstall the system
+
+### Notify maintainers
+
+
+
 ---
- nixos/modules/system/boot/stage-1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 21137a5790ff..fd21bbb20116 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -731,7 +731,7 @@ in
-             config = {
-               generateSecretCommand = lib.mkIf (config.source != null) (
-                 pkgs.writeShellScript "copy-secret" ''
--                  cp -Lr ${config.source} "$out"
-+                  cp -Lr ${toString config.source} "$out"
-                 ''
-               );
-             };
-@@ -876,7 +876,7 @@ in
-       # The legacy boot.initrd.secrets option didn't type-check the attr
-       # names, so we need to optionally prepend a slash.
-       name = "${lib.optionalString (!lib.hasPrefix "/" dest) "/"}${dest}";
--      value.source = if dest != null then source else dest;
-+      value.source = if source != null then source else dest;
-     }) config.boot.initrd.secrets;
- 
-     system.build = mkMerge [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/501702
