@@ -1,27 +1,24 @@
-From: "lenianiva" <lenianiva@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxytunnel: init at 1.12.3
-Date: Fri, 20 Mar 2026 10:19:57 +0000
-Message-ID: <501526.rc2964975970@nixpkgs.nixlore.dev>
-In-Reply-To: <501526.rc2964862876@nixpkgs.nixlore.dev>
-References: <501526@nixpkgs.nixlore.dev> <501526.rc2964862876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-cli: 0.13.24 -> 0.14.1
+Date: Fri, 20 Mar 2026 10:21:31 +0000
+Message-ID: <501468.r3980662745@nixpkgs.nixlore.dev>
+In-Reply-To: <501468@nixpkgs.nixlore.dev>
+References: <501468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501526#discussion_r2964975970
-X-GitHub-Login: lenianiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501468#pullrequestreview-3980662745
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proxytunnel/package.nix b/pkgs/by-name/pr/proxytunnel/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "proxytunnel";
-> +  version = "1.12.3";
-> +  src = fetchFromGitHub {
-> +    owner = "proxytunnel";
-> +    repo = finalAttrs.pname;
+Hello,
 
-I replaced `repo` with `proxytunnel` and referenced these variables in `meta` using `finalAttrs`.
+Thanks for your first PR !
+
+Diff LGTM - except very very minor nits:
+
+1. The PR title is incorrect
+2. The last commit message is incorrect
+
+From both of them, you can remove the word `upgrade `, there is not need to have it there.
