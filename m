@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgx: init at 0.7.0
-Date: Fri, 20 Mar 2026 22:41:37 +0000
-Message-ID: <501326.merged.1774046497@nixpkgs.nixlore.dev>
-In-Reply-To: <501326@nixpkgs.nixlore.dev>
-References: <501326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 3.1.4 -> 3.2.0
+Date: Fri, 20 Mar 2026 22:46:29 +0000
+Message-ID: <501522.r3984436084@nixpkgs.nixlore.dev>
+In-Reply-To: <501522@nixpkgs.nixlore.dev>
+References: <501522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501326
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501522#pullrequestreview-3984436084
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13d870256aea0376dd4a4643b384c3518fce0a1b.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
