@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] varnish60: 6.0.16 -> 6.0.17, varnish77: mark as vulnerable to VSV00018
-Date: Fri, 20 Mar 2026 11:23:00 +0000
-Message-ID: <501597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] varnish: migrate src to new url
+Date: Fri, 20 Mar 2026 11:23:01 +0000
+Message-ID: <501597.patch.23ed54540b07@nixpkgs.nixlore.dev>
+In-Reply-To: <501597@nixpkgs.nixlore.dev>
+References: <501597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501597/commits/23ed54540b071cc00bef6d7c8357a874d9010832
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #501351.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 56e140efc5a7fe4529b5010e529a3ee0bd7db912)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501597
-base-commit: 8ce4eb7953f519221f5bec4f09f23198a71e8f79
+ pkgs/servers/varnish/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index c96b9b11df59..8c0c71cd16fe 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -31,7 +31,7 @@ let
+       inherit version;
+ 
+       src = fetchurl {
+-        url = "https://varnish-cache.org/_downloads/${pname}-${version}.tgz";
++        url = "https://vinyl-cache.org/_downloads/${pname}-${version}.tgz";
+         inherit hash;
+       };
+ 
