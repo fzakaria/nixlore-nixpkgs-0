@@ -1,31 +1,29 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vikunja: 2.1.0 -> 2.2.0
-Date: Fri, 20 Mar 2026 14:59:49 +0000
-Message-ID: <501656.patch.f42ffdbe5f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vikunja-desktop: 2.1.0 -> 2.2.0
+Date: Fri, 20 Mar 2026 14:59:50 +0000
+Message-ID: <501656.patch.d4c5abafeb87@nixpkgs.nixlore.dev>
 In-Reply-To: <501656@nixpkgs.nixlore.dev>
 References: <501656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501656/commits/f42ffdbe5f849d9463c834478b07912b950264c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501656/commits/d4c5abafeb874bba68a87f948ec6ea8329f01557
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-vikunja/vikunja/blob/v2.2.0/CHANGELOG.md
-https://vikunja.io/changelog/vikunja-v2.2.0-was-released
 ---
- pkgs/by-name/vi/vikunja/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/vi/vikunja-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index d66f71f8c894..2fdac3f12f66 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -14,12 +14,12 @@
- }:
+diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
+index 658e44a14d11..7bc7ddba29ac 100644
+--- a/pkgs/by-name/vi/vikunja-desktop/package.nix
++++ b/pkgs/by-name/vi/vikunja-desktop/package.nix
+@@ -15,12 +15,12 @@
  
  let
+   executableName = "vikunja-desktop";
 -  version = "2.1.0";
 +  version = "2.2.0";
    src = fetchFromGitHub {
@@ -35,23 +33,14 @@ index d66f71f8c894..2fdac3f12f66 100644
 -    hash = "sha256-R9PNhH5s3W9c1qHYmV9H5CkBvUtUFU+yzF+eEU2ybdo=";
 +    hash = "sha256-QmFuPKbhPX+pgUPmeUglmg2OvqBRpeeA9Xz0l1tscfM=";
    };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_10_29_2;
+     fetcherVersion = 1;
+-    hash = "sha256-yiVlEr1gi2g3m+hkYfDv6qd/wRlwwknM6lAaIeR58Ok=";
++    hash = "sha256-4+r+1Yi3BS7LHFIY4VOGMhG2RW/KcTy67oqkfXiMW7k=";
+   };
  
-   frontend = stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +37,7 @@ let
-         ;
-       pnpm = pnpm_10_29_2;
-       fetcherVersion = 1;
--      hash = "sha256-oY8DXJFFwLBjUno3EithLhmnA8hTksq4xgMSSOGtwuo=";
-+      hash = "sha256-F9vvthDDlj3WCmfejNlWvF52YW8p3X4DipceEbCUMSs=";
-     };
- 
-     nativeBuildInputs = [
-@@ -97,7 +97,7 @@ buildGoModule {
-       mage
-     ];
- 
--  vendorHash = "sha256-VLy5yybeueVEjb9SijYPQnXoTz7lxBksHTzBxt+TdG4=";
-+  vendorHash = "sha256-yRSrsVbIEav+ye7wTehIzEh5/YqfOZpIqx2xFCpTfDo=";
- 
-   inherit frontend;
- 
+   env = {
