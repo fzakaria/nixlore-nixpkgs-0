@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jezcope" <jezcope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_less_691_=E2=86=92_692?=
-Date: Fri, 20 Mar 2026 20:52:04 +0000
-Message-ID: <501760.closed.1774039924@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 20:55:25 +0000
+Message-ID: <501760.c4100904619@nixpkgs.nixlore.dev>
 In-Reply-To: <501760@nixpkgs.nixlore.dev>
 References: <501760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501760
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501760#issuecomment-4100904619
+X-GitHub-Login: jezcope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+sorry, thought I'd searched properly for this one! 🤦
