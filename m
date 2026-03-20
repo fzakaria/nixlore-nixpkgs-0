@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-25.11] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
-Date: Fri, 20 Mar 2026 10:42:05 +0000
-Message-ID: <501580.r3980757089@nixpkgs.nixlore.dev>
-In-Reply-To: <501580@nixpkgs.nixlore.dev>
-References: <501580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
+Date: Fri, 20 Mar 2026 10:42:11 +0000
+Message-ID: <501581.r3980757456@nixpkgs.nixlore.dev>
+In-Reply-To: <501581@nixpkgs.nixlore.dev>
+References: <501581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501580#pullrequestreview-3980757089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501581#pullrequestreview-3980757456
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,7 +26,7 @@ If you need to merge this PR despite the warnings, please [dismiss](https://docs
 <blockquote>
 
 [!WARNING]
-Difference between ef8536ed489f311d61aeaa4b36a0f9e6a510c06d and original a4620e9203a55133ffcd71f578b875de6e9e0727 may warrant inspection.
+Difference between 7670138505fe38f636836ed4f8b91f82d5d2802c and original a4620e9203a55133ffcd71f578b875de6e9e0727 may warrant inspection.
 Show diff
 ``````````diff
 @@ Metadata
@@ -55,4 +55,4 @@ Show diff
 ``````````
 </blockquote>
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/23339282221/job/67888732466?pr=501580) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/23339285464/job/67888741754?pr=501581) with slightly better highlighting._
