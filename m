@@ -1,59 +1,24 @@
-From: "clementpoiret" <clement@linux.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-pass-cli: fix never updated package
-Date: Fri, 20 Mar 2026 08:46:15 +0000
-Message-ID: <501557.patch.5d70c341f9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <501557@nixpkgs.nixlore.dev>
-References: <501557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] curl: 8.18.0 -> 8.19.0
+Date: Fri, 20 Mar 2026 08:47:36 +0000
+Message-ID: <501558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501557/commits/5d70c341f9cc14f6157c1070063d3503b69b0501
-X-GitHub-Login: clementpoiret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501558
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-pass-cli/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #499006.
 
-diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-index da098da08e9f..7067166ab475 100644
---- a/pkgs/by-name/pr/proton-pass-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
-@@ -37,9 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  nativeCheckInputs = [
-+  nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
-+  doInstallCheck = true;
-   versionCheckProgram = "${placeholder "out"}/bin/pass-cli";
-   versionCheckProgramArg = "--version";
- 
-@@ -71,13 +72,22 @@ stdenv.mkDerivation (finalAttrs: {
-           common-updater-scripts
-         ]
-       }"
--      NEW_VERSION=$(curl --silent https://proton.me/download/pass-cli/versions.json | jq '.passCliVersions.version' --raw-output)
-+      NEW_VERSION=$(curl --silent https://proton.me/download/pass-cli/versions.json \
-+        | jq '.passCliVersions.version' --raw-output)
-+
-       if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
-           echo "No update available."
-           exit 0
-       fi
-+
-+      PKG_FILE="pkgs/by-name/pr/proton-pass-cli/package.nix"
-       for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
--        update-source-version "proton-pass-cli" "$NEW_VERSION" --ignore-same-version --source-key="sources.$platform"
-+        # After iter 1 the version field already equals $NEW_VERSION.
-+        # Reset it so update-source-version detects a diff and re-prefetches.
-+        sed -i "s|version = \"$NEW_VERSION\"|version = \"${finalAttrs.version}\"|" \
-+          "$PKG_FILE"
-+        update-source-version "proton-pass-cli" "$NEW_VERSION" \
-+          --source-key="sources.$platform"
-       done
-     '';
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501558
+base-commit: 69c4a050179328f88e5b5b2d8404665fc43c4006
