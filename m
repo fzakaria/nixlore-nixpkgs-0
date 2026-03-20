@@ -1,41 +1,55 @@
-From: "metamorphosis-dev" <metamorphosis-dev@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.4.6-1 -> 0.4.7-4
-Date: Fri, 20 Mar 2026 18:17:24 +0000
-Message-ID: <501696.patch.1b94b4c546aa@nixpkgs.nixlore.dev>
-In-Reply-To: <501696@nixpkgs.nixlore.dev>
-References: <501696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: fix testScript eval for functions without elipsis
+Date: Fri, 20 Mar 2026 18:17:30 +0000
+Message-ID: <501599.r3983284340@nixpkgs.nixlore.dev>
+In-Reply-To: <501599@nixpkgs.nixlore.dev>
+References: <501599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501696/commits/1b94b4c546aa16ad4527fb74d55dbb579766af58
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501599#pullrequestreview-3983284340
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+If we do this, I'd much prefer an eval warning for deprecation and a fix in-tree for all affected tests, it's not that many after all:
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index f60b84bb508d..af12ffd6a653 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,12 +7,12 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-linux = "0.4.5-2";
--  hash_aarch64-linux = "sha256-BeF9FNMde9RW2icdq07zkWQafge7ViWKvR+xupRIdjE=";
--  version_aarch64-darwin = "0.4.6-1";
--  hash_aarch64-darwin = "sha256-CpeBUXpBAOJPEZAb3neY5pWRSGNcy4Usgsm6qyI5PVA=";
--  version_x86_64-linux = "0.4.6-1";
--  hash_x86_64-linux = "sha256-FHZ64zmnqHrQyX4ift/lVUzW+HiCVkXpWVa4hkssX/k=";
-+  version_aarch64-linux = "0.4.7-4";
-+  hash_aarch64-linux = "sha256-4gGg8CULPhAw1ZytaHmJNBqNyVVNO2LV+tm3AUi2sJo=";
-+  version_aarch64-darwin = "0.4.7-4";
-+  hash_aarch64-darwin = "sha256-V0m5oK+HCBaZPr6tAJVa98jb3IEPWs6ccAa/1GXsgy8=";
-+  version_x86_64-linux = "0.4.7-4";
-+  hash_x86_64-linux = "sha256-2dSgBr2B+PIUi/YCBmXDWXQWEEId6Qymh1JQuAPG/xU=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+```
+nixos/tests/spire.nix
+61:   testScript =
+62:     { nodes }:
+
+nixos/tests/nixops/default.nix
+59:       testScript =
+60:         { nodes }:
+
+nixos/tests/drbd.nix
+57:   testScript =
+58:     { nodes }:
+
+nixos/tests/rspamd-trainer.nix
+139:   testScript =
+140:     { nodes }:
+
+nixos/tests/parsedmarc/default.nix
+93:     testScript =
+94:       { nodes }:
+204:       testScript =
+205:         { nodes }:
+
+nixos/tests/munge.nix
+14:   testScript =
+15:     { nodes }:
+
+nixos/tests/discourse.nix
+167:   testScript =
+168:     { nodes }:
+
+nixos/tests/web-apps/snipe-it.nix
+46:   testScript =
+47:     { nodes }:
+
+nixos/tests/web-apps/peering-manager.nix
+20:   testScript =
+21:     { nodes }:
+```
