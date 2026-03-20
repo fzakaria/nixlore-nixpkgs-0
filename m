@@ -1,50 +1,133 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sirial: init at 1.1.1
-Date: Fri, 20 Mar 2026 17:27:32 +0000
-Message-ID: <501682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sirial: init at 1.1.1
+Date: Fri, 20 Mar 2026 17:27:33 +0000
+Message-ID: <501682.patch.3215f10fc226@nixpkgs.nixlore.dev>
+In-Reply-To: <501682@nixpkgs.nixlore.dev>
+References: <501682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501682/commits/3215f10fc22629683ba5349cd321e259072dbcd4
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rhythmic Delay VST, from the maker of qdelay, gate12, time12, filtr, reevr and ripplerx.
-
-https://github.com/tiagolr/sirial
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501682
-base-commit: bf2681e24f98979e4fa22bf50c71f039c563ad0b
+ pkgs/by-name/si/sirial/package.nix | 108 +++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/si/sirial/package.nix
+
+diff --git a/pkgs/by-name/si/sirial/package.nix b/pkgs/by-name/si/sirial/package.nix
+new file mode 100644
+index 000000000000..ec2f6325c5c4
+--- /dev/null
++++ b/pkgs/by-name/si/sirial/package.nix
+@@ -0,0 +1,108 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  alsa-lib,
++  fontconfig,
++  freetype,
++  libx11,
++  libxcomposite,
++  libxcursor,
++  libxdmcp,
++  libxext,
++  libxinerama,
++  libxrandr,
++  libxtst,
++  writableTmpDirAsHomeHook,
++
++  buildVST3 ? true,
++  buildLV2 ? stdenv.isLinux,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sirial";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "tiagolr";
++    repo = "sirial";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-Mx+DzNaj+oS9piQvBgMVMJl3+ZVg8NjJkh/WU/fMZ74=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    writableTmpDirAsHomeHook # fontconfig cache
++  ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++  ]
++  ++ lib.optionals stdenv.isLinux [
++    alsa-lib
++    libx11
++    libxcomposite
++    libxcursor
++    libxdmcp
++    libxext
++    libxinerama
++    libxrandr
++    libxtst
++  ];
++
++  enableParallelBuilding = true;
++
++  cmakeFlags = [
++    (lib.cmakeBool "COPY_PLUGIN_AFTER_BUILD" false)
++    (lib.cmakeBool "BUILD_STANDALONE" false)
++    (lib.cmakeBool "BUILD_VST3" buildVST3)
++    (lib.cmakeBool "BUILD_LV2" buildLV2)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux (toString [
++    # juce, compiled in this build as part of a Git submodule, uses `-flto` as
++    # a Link Time Optimization flag, and instructs the plugin compiled here to
++    # use this flag to. This breaks the build for us. Using _fat_ LTO allows
++    # successful linking while still providing LTO benefits. If our build of
++    # `juce` was used as a dependency, we could have patched that `-flto` line
++    # in our juce's source, but that is not possible because it is used as a
++    # Git Submodule.
++    "-ffat-lto-objects"
++  ]);
++
++  installPhase = ''
++    runHook preInstall
++
++    pushd Sirial_artefacts/Release
++      ${lib.optionalString buildVST3 ''
++        mkdir -p $out/lib/vst3
++        cp -r VST3/Sirial.vst3 $out/lib/vst3
++      ''}
++      ${lib.optionalString buildLV2 ''
++        mkdir -p $out/lib/lv2
++        cp -r LV2/Sirial.lv2 $out/lib/lv2
++      ''}
++    popd
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Rhythmic delay with 16 serial delay lines for intricate patterns";
++    homepage = "https://github.com/tiagolr/sirial";
++    changelog = "https://github.com/tiagolr/sirial/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      magnetophon
++    ];
++    platforms = lib.platforms.all;
++  };
++})
