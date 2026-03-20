@@ -1,28 +1,51 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context7-mcp: init at 2.1.4
-Date: Fri, 20 Mar 2026 00:52:59 +0000
-Message-ID: <501304.c4094659522@nixpkgs.nixlore.dev>
-In-Reply-To: <501304@nixpkgs.nixlore.dev>
-References: <501304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.124.0 -> 7.0.51
+Date: Fri, 20 Mar 2026 00:54:42 +0000
+Message-ID: <501472.c4094664755@nixpkgs.nixlore.dev>
+In-Reply-To: <501472@nixpkgs.nixlore.dev>
+References: <501472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501304#issuecomment-4094659522
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501472#issuecomment-4094664755
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 501304`
-Commit: `43bb7d583961ec8cb2fdc349848add8d8ec0f617`
+Command: `nixpkgs-review pr 501472`
+Commit: [`966e2f9a676a6d319bc022d70adbfd78e85e4986`](https://github.com/NixOS/nixpkgs/commit/966e2f9a676a6d319bc022d70adbfd78e85e4986) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/966e2f9a676a6d319bc022d70adbfd78e85e4986..pull/501472/head))
+Merge: [`13f1299fbef80593435199c8ae9e08bf9c5d7cee`](https://github.com/NixOS/nixpkgs/commit/13f1299fbef80593435199c8ae9e08bf9c5d7cee)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23323385074
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 1 package failed to build:
 
-- context7-mcp
-- nixpkgs-manual
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
