@@ -1,15 +1,41 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport 25.11] teams-for-linux: 2.7.7 -> 2.7.12
-Date: Fri, 20 Mar 2026 13:50:00 +0000
-Message-ID: <501220.merged.1774014600@nixpkgs.nixlore.dev>
-In-Reply-To: <501220@nixpkgs.nixlore.dev>
-References: <501220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wttrbar: 0.14.0 -> 0.14.3
+Date: Fri, 20 Mar 2026 13:50:54 +0000
+Message-ID: <501462.c4098099084@nixpkgs.nixlore.dev>
+In-Reply-To: <501462@nixpkgs.nixlore.dev>
+References: <501462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501462#issuecomment-4098099084
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 5e8106cbfd5df6bec802200053756d416a13387e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501462`
+Commit: `349d1d7c90857eb86620eedce891b499693a3acc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
