@@ -1,18 +1,17 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beads: 0.42.0 -> 1.0.0
-Date: Fri, 20 Mar 2026 14:01:54 +0000
-Message-ID: <498876.c4098161229@nixpkgs.nixlore.dev>
-In-Reply-To: <498876@nixpkgs.nixlore.dev>
-References: <498876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sextractor: init at unstable-2026-03-11
+Date: Fri, 20 Mar 2026 15:24:47 +0000
+Message-ID: <498950.c4099023598@nixpkgs.nixlore.dev>
+In-Reply-To: <498950@nixpkgs.nixlore.dev>
+References: <498950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498876#issuecomment-4098161229
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498950#issuecomment-4099023598
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KevinEdry looks like you didn't put the right account in `maintainers.nix`, so notifications about this package didn't reach you (https://github.com/NixOS/nixpkgs/pull/464143)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Could you take a look at this ?
-Also are you fine with taking @imcvampire as a co-maintainer ?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6589
