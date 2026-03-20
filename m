@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luaPackages.{bcrypt,enet,etlua,luacov-reporter-lcov,nginx-lua-prometheus}: init
-Date: Fri, 20 Mar 2026 14:23:07 +0000
-Message-ID: <501454.rc2966061886@nixpkgs.nixlore.dev>
-In-Reply-To: <501454.rc2963341262@nixpkgs.nixlore.dev>
-References: <501454@nixpkgs.nixlore.dev> <501454.rc2963341262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydal: 20260216.1 -> 20260313.1
+Date: Fri, 20 Mar 2026 14:27:53 +0000
+Message-ID: <501382.merged.1774016873@nixpkgs.nixlore.dev>
+In-Reply-To: <501382@nixpkgs.nixlore.dev>
+References: <501382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501454#discussion_r2966061886
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501382
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -675,6 +675,39 @@ final: prev: {
-> [...]
-> +        tag = "v1.3.0";
-> +        hash = "sha256-CVCNeivP6tefUMseoZjiO5wMYBEPNWMy2+0KnmEIuT0=";
-> +      };
-> +
-> +      disabled = luaOlder "5.1";
-> +
-> +      meta = {
-> +        homepage = "https://github.com/leafo/etlua";
-
-I see what you mean, having a logic to autodisable the tests can be tricky. Till then you can have `doCheck = !isLua55`
+Merged into master as a66178e59e7403c0899988f5788188b20a83892f.
