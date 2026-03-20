@@ -1,66 +1,46 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-prefetch-darcs: print status to stderr; fetchdarcs: --no-cache in sandbox
-Date: Fri, 20 Mar 2026 12:01:01 +0000
-Message-ID: <501607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-prefetch-darcs: print status to stderr
+Date: Fri, 20 Mar 2026 12:01:02 +0000
+Message-ID: <501607.patch.be1c8f9551b1@nixpkgs.nixlore.dev>
+In-Reply-To: <501607@nixpkgs.nixlore.dev>
+References: <501607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501607/commits/be1c8f9551b125bcdf2b82102d4d53121189dd80
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- • /dev/tty can’t be redirected & could be useful for debugging
- • Darcs will not be able to even reach the cache in the sandbox anyhow
- • also fix up 1 mismatching indentation
-```console
-$ result/bin/nix-prefetch-darcs https://darcs.toastal.in.th/pl-pretty | jq
-Finished cloning.        
-{
-  "repository": "https://darcs.toastal.in.th/pl-pretty",
-  "weak-hash": "57acac26c478f6c1b7e4a02ecc015df1c791c6dd",
-  "context": "/nix/store/2025hvjcwbzfg31ij1h6lgspq28k7kq9-fetchdarcs-context.txt",
-  "date": "2026-01-30T18:02:27Z",
-  "path": "/nix/store/xx66jdkb0a9hrb8brnrps7kfqbz3dali-fetchdarcs",
-  "sha256": "1cjhmpv02n7w0cnhc82kbi4slblj0hfjvazzdkz75m5rm0z2962f",
-  "hash": "sha256-TpgkPqi51HL+bP+rLR0Eki6qSVxTIAYtA/xYAfatULI="
-}
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
+• /dev/tty can’t be redirected
+• also fix up 1 mismatching indentation
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501607
-base-commit: 4e5dce42b48cb560bfc4dc55a243ee5ab0dbd719
+ pkgs/build-support/fetchdarcs/nix-prefetch-darcs | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/fetchdarcs/nix-prefetch-darcs b/pkgs/build-support/fetchdarcs/nix-prefetch-darcs
+index 5277dc367ca3..b379aa2b23c3 100755
+--- a/pkgs/build-support/fetchdarcs/nix-prefetch-darcs
++++ b/pkgs/build-support/fetchdarcs/nix-prefetch-darcs
+@@ -27,7 +27,7 @@ usage() {
+ while [ $# -gt 0 ]; do
+ 	case "$1" in
+ 		--quiet)
+-		  quiet=1; shift 1 ;;
++			quiet=1; shift 1 ;;
+ 		--name)
+ 			name="$2"; shift 2 ;;
+ 		--repo)
+@@ -127,11 +127,7 @@ if [ -z "$final_path" ]; then
+ 
+ 	cd "$tmp_clone"
+ 	# Do not print Darcs progress to stdout (else stdout isn’t parsable JSON)
+-	if [ -t 1 ]; then
+-		darcs clone $clone_args "$repository" "$name" >/dev/tty
+-	else
+-		darcs clone $clone_args "$repository" "$name" >/dev/null
+-	fi
++	darcs clone "$clone_args" "$repository" "$name" 1>&2
+ 	# Will put the current Darcs context into the store.
+ 	new_context="$tmp_clone/${name}-context.txt"
+ 	darcs log --repodir="$tmp_clone/$name" --context > "$new_context"
