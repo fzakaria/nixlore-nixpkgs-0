@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] curl: 8.18.0 -> 8.19.0
-Date: Fri, 20 Mar 2026 08:47:36 +0000
-Message-ID: <501558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: 8.18.0 -> 8.19.0
+Date: Fri, 20 Mar 2026 08:47:37 +0000
+Message-ID: <501558.patch.410cd0349e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <501558@nixpkgs.nixlore.dev>
+References: <501558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501558/commits/410cd0349e8d8c853fc7f3cd4bbf84dae24ad52f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #499006.
+https://curl.se/ch/8.19.0.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes CVE-2026-3805
+Fixes CVE-2026-3784
+Fixes CVE-2026-3783
+Fixes CVE-2026-1965
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit df6cab7c12820f42c8b586be4ad87d900475b0be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501558
-base-commit: 69c4a050179328f88e5b5b2d8404665fc43c4006
+ pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 8e406e0190f6..e49cc075b43a 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -86,7 +86,7 @@ assert
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "8.18.0";
++  version = "8.19.0";
+ 
+   src = fetchurl {
+     urls = [
+@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+       }/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-QN95Fm50qiAUk2XhHuTHmKRq1Xw05PaP0TEA4smpGUY=";
++    hash = "sha256-TrQUiXkNGeGQ16x+GOgoV83Wivj05mspLO1WLTM/Ed8=";
+   };
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
