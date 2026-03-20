@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rafameou" <rafameou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oathkeeper: 25.4.0 -> 26.2.0
-Date: Fri, 20 Mar 2026 20:01:14 +0000
-Message-ID: <501734.c4100677193@nixpkgs.nixlore.dev>
-In-Reply-To: <501734@nixpkgs.nixlore.dev>
-References: <501734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 2025-1.7 -> 2026-1.0
+Date: Fri, 20 Mar 2026 20:01:21 +0000
+Message-ID: <501723.r3983795486@nixpkgs.nixlore.dev>
+In-Reply-To: <501723@nixpkgs.nixlore.dev>
+References: <501723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501734#issuecomment-4100677193
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501723#pullrequestreview-3983795486
+X-GitHub-Login: rafameou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6592
+Working correctly.
+
+Reviewed-by: rafameou <rafameou@users.noreply.github.com>
