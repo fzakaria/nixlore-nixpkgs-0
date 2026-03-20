@@ -1,22 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.gtk3: fix build add missing dependencies
-Date: Fri, 20 Mar 2026 23:28:30 +0000
-Message-ID: <501253.rc2968377381@nixpkgs.nixlore.dev>
-In-Reply-To: <501253.patch.ab63eaf5d166@nixpkgs.nixlore.dev>
-References: <501253@nixpkgs.nixlore.dev> <501253.patch.ab63eaf5d166@nixpkgs.nixlore.dev>
+Subject: Re: nixos/snipe-it: Permission denied: '/run/keys/snipe-it/appkey' when setting up snipe-it
+Date: Fri, 20 Mar 2026 23:29:25 +0000
+Message-ID: <501276.c4101442928@nixpkgs.nixlore.dev>
+In-Reply-To: <501276@nixpkgs.nixlore.dev>
+References: <501276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501253#discussion_r2968377381
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501276#issuecomment-4101442928
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -495,6 +501,7 @@ in
->        util-linux
->        libselinux
->        libsepol
-> +      systemd
+Ah, didn't realize `/run/keys/` was already setup. Did you add `snipeit` to the `keys` group?
 
-Why are these libraries in nativeBuildInputs?
+I imagine the command you are talking about does the same thing that you are doing manually, and it doesn't look like it gets run automatically by the nixos service.
