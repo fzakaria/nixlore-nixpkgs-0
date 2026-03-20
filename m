@@ -1,57 +1,51 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.tess: modernize
-Date: Fri, 20 Mar 2026 01:24:44 +0000
-Message-ID: <501491.patch.da6c1d34386d@nixpkgs.nixlore.dev>
-In-Reply-To: <501491@nixpkgs.nixlore.dev>
-References: <501491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.124.0 -> 7.0.51
+Date: Fri, 20 Mar 2026 01:28:52 +0000
+Message-ID: <501472.c4094766125@nixpkgs.nixlore.dev>
+In-Reply-To: <501472@nixpkgs.nixlore.dev>
+References: <501472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501491/commits/da6c1d34386d8cc47e7f1bb537d4c453a148b41b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501472#issuecomment-4094766125
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tess/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tess/default.nix b/pkgs/development/python-modules/tess/default.nix
-index 91bdc55ae52c..ef6d4966e155 100644
---- a/pkgs/development/python-modules/tess/default.nix
-+++ b/pkgs/development/python-modules/tess/default.nix
-@@ -1,22 +1,22 @@
- {
--  lib,
-   buildPythonPackage,
--  fetchPypi,
-   cython,
--  setuptools,
-+  fetchPypi,
-+  lib,
-   numpy,
--  scipy,
-   pytestCheckHook,
-   python,
-+  scipy,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "tess";
-   version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-5Ic06+K7CWRh1t2v3aJ5JlBACvHXqQyYzvU71jZJFtI=";
-   };
- 
-@@ -50,4 +50,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ drawbu ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501472`
+Commit: [`966e2f9a676a6d319bc022d70adbfd78e85e4986`](https://github.com/NixOS/nixpkgs/commit/966e2f9a676a6d319bc022d70adbfd78e85e4986) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/966e2f9a676a6d319bc022d70adbfd78e85e4986..pull/501472/head))
+Merge: [`13f1299fbef80593435199c8ae9e08bf9c5d7cee`](https://github.com/NixOS/nixpkgs/commit/13f1299fbef80593435199c8ae9e08bf9c5d7cee)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23323385074
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
