@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tolkonepiu" <tolkonepiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 6.1.1 -> 6.2.0
-Date: Fri, 20 Mar 2026 12:45:13 +0000
-Message-ID: <501504.c4097756057@nixpkgs.nixlore.dev>
-In-Reply-To: <501504@nixpkgs.nixlore.dev>
-References: <501504@nixpkgs.nixlore.dev>
+Subject: Re: ghostty-bin: fails to launch on aarch64-darwin with code signature invalid since 1.3.0
+Date: Fri, 20 Mar 2026 12:50:34 +0000
+Message-ID: <501200.c4097782194@nixpkgs.nixlore.dev>
+In-Reply-To: <501200@nixpkgs.nixlore.dev>
+References: <501200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501504#issuecomment-4097756057
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501200#issuecomment-4097782194
+X-GitHub-Login: tolkonepiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+I found an important detail: I use nix-darwin + Home Manager, and Home Manager copies the app bundle into `~/Applications/Home Manager Apps`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aduh95 is a maintainer of all touched packages.
+I also retested this:
+- extracting the official `Ghostty.dmg` manually worked
+- `nix run github:NixOS/nixpkgs/nixos-unstable#ghostty-bin` launched successfully
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Given that, this does not currently look like a general `ghostty-bin` packaging issue in nixpkgs. It seems more likely that the problem appears specifically after Home Manager copies the `.app` into `~/Applications/Home Manager Apps` on the latest macOS.
