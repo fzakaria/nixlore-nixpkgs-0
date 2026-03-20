@@ -1,50 +1,68 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qui: 1.14.1 -> 1.15.0
-Date: Fri, 20 Mar 2026 12:28:24 +0000
-Message-ID: <501620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qui: 1.14.1 -> 1.15.0
+Date: Fri, 20 Mar 2026 12:28:25 +0000
+Message-ID: <501620.patch.44f7732a9b56@nixpkgs.nixlore.dev>
+In-Reply-To: <501620@nixpkgs.nixlore.dev>
+References: <501620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501620/commits/44f7732a9b56ab8ed01343c5810f0b025272b38e
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/autobrr/qui/releases/tag/v1.15.0
-
-Explicitly requires Go 1.26, so change over to `buildGo126Module`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501620
-base-commit: cbe59b1b5fa53c1d5bd5481b8c381044a0141ec8
+ pkgs/by-name/qu/qui/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
+index a74e9ca023da..fe06be4bb593 100644
+--- a/pkgs/by-name/qu/qui/package.nix
++++ b/pkgs/by-name/qu/qui/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo126Module,
+   fetchFromGitHub,
+   stdenvNoCC,
+   nixosTests,
+@@ -12,14 +12,14 @@
+   typescript,
+   versionCheckHook,
+ }:
+-buildGoModule (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "qui";
+-  version = "1.14.1";
++  version = "1.15.0";
+   src = fetchFromGitHub {
+     owner = "autobrr";
+     repo = "qui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DfIqjYcRdE0ZlhB+wvgyYvwxInqH40VIQ9s/efGepdI=";
++    hash = "sha256-TdZNccViu+YArjziohnAHJ5js97iMD8qA5iGUPBbwDU=";
+   };
+ 
+   qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
+@@ -43,8 +43,8 @@ buildGoModule (finalAttrs: {
+         sourceRoot
+         ;
+       pnpm = pnpm_9;
+-      fetcherVersion = 2;
+-      hash = "sha256-HzbwKFZaXQEjE7ELiqjHqLbkfM9YkyWqPNwXGUqW550=";
++      fetcherVersion = 3;
++      hash = "sha256-9ZPtkxRWzYm9SIYj/ncaKXo/xkyAamdcdFwvfbseb20=";
+     };
+ 
+     postBuild = ''
+@@ -56,7 +56,7 @@ buildGoModule (finalAttrs: {
+     '';
+   });
+ 
+-  vendorHash = "sha256-PeGWnnIxcxXzZdOaRUzUD7pG3CJTDDgjvXXJeSo9+hc=";
++  vendorHash = "sha256-eex2smQRfArp1+aWNh+yBV4AtHNSEEPRsyZVkDDOt5w=";
+ 
+   preBuild = ''
+     cp -r ${finalAttrs.qui-web}/* web/dist
