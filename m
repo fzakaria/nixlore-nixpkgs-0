@@ -1,52 +1,50 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_nixtamal:_1.1.4_=E2=86=92_1.1.5;_multi-output_deriv?= =?utf-8?q?ation?=
-Date: Fri, 20 Mar 2026 15:53:58 +0000
-Message-ID: <501660@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_nixtamal:_1.1.4_=E2=86=92_1.1.5?=
+Date: Fri, 20 Mar 2026 15:53:59 +0000
+Message-ID: <501660.patch.054c4c0be94d@nixpkgs.nixlore.dev>
+In-Reply-To: <501660@nixpkgs.nixlore.dev>
+References: <501660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501660/commits/054c4c0be94d0136924b26bf0a7775d2d8bcb1c0
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implements the `nixtamal.bin` & errors bubble up stderr, not stdout
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501660
-base-commit: 50e6e147d704e1f510c85093b548fd8d7301f7f7
+ pkgs/by-name/ni/nixtamal/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+index 047bf43687a4..904b19f8d32f 100644
+--- a/pkgs/by-name/ni/nixtamal/package.nix
++++ b/pkgs/by-name/ni/nixtamal/package.nix
+@@ -18,7 +18,7 @@
+ 
+ ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "nixtamal";
+-  version = "1.1.4";
++  version = "1.1.5";
+   release_year = 2026;
+ 
+   minimalOCamlVersion = "5.3";
+@@ -27,7 +27,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     url = "https://darcs.toastal.in.th/nixtamal/stable/";
+     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
+     rev = finalAttrs.version;
+-    hash = "sha256-iLjVuNS0pgoWoXp/Yr6ovEazXqhe5bflqtuzFupxmw0=";
++    hash = "sha256-viMbqPq/XyvRt7AsVk/wT1hbWlZGXqiOfp4SccqyOI8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -119,7 +119,8 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+       Nixtamal’s keys features
+ 
+       • Automate the manual work of input pinning, allowing to lock & refresh inputs
+-      • Declaritive KDL manifest file over imperative CLI flags
++      • Declarative KDL manifest file over imperative CLI flags
++      • diff/grep-friendly lockfile
+       • Host, forge, VCS-agnostic
+       • Choose eval time fetchers (builtins) or build time fetchers (Nixpkgs, default) — which opens up fetching Darcs, Pijul, & Fossil
+       • Supports mirrors
