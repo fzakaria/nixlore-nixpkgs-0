@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] triton-llvm: Set LLVM_TOOL_LLVM_DRIVER_BUILD=ON to use a single symlinked binary
-Date: Fri, 20 Mar 2026 12:42:09 +0000
-Message-ID: <501365.merged.1774010529@nixpkgs.nixlore.dev>
-In-Reply-To: <501365@nixpkgs.nixlore.dev>
-References: <501365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cool-retro-term: 1.2.0 -> 2.0.0-beta1
+Date: Fri, 20 Mar 2026 12:42:51 +0000
+Message-ID: <501506.c4097744305@nixpkgs.nixlore.dev>
+In-Reply-To: <501506@nixpkgs.nixlore.dev>
+References: <501506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501365
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501506#issuecomment-4097744305
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b7dc68c903ed600df9139c551a40ecafc3bb4f7.
+I have no stake in this package and a huge backlog that I can barely handle, so I have to decline.
