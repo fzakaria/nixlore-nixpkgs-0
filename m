@@ -1,17 +1,16 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: heroic
-Date: Fri, 20 Mar 2026 20:49:18 +0000
-Message-ID: <501725.c4100878254@nixpkgs.nixlore.dev>
-In-Reply-To: <501725@nixpkgs.nixlore.dev>
-References: <501725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.wandb: 0.25.0 -> 0.25.1
+Date: Fri, 20 Mar 2026 20:50:33 +0000
+Message-ID: <501733.c4100883390@nixpkgs.nixlore.dev>
+In-Reply-To: <501733@nixpkgs.nixlore.dev>
+References: <501733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501725#issuecomment-4100878254
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501733#issuecomment-4100883390
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds on latest master nix build nixpkgs/96025f4b25be7003e4b87d28cea51880da2f7ec7#heroic 
-
-on x86 linux
+protobuf 7.34.0 is not yet supported.
+https://github.com/wandb/wandb/issues/11548
