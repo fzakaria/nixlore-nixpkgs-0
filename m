@@ -1,15 +1,15 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.20.2-Beta -> 0.20.3-Beta
-Date: Fri, 20 Mar 2026 16:47:59 +0000
-Message-ID: <501530.closed.1774025279@nixpkgs.nixlore.dev>
-In-Reply-To: <501530@nixpkgs.nixlore.dev>
-References: <501530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.155.3 -> 0.158.0
+Date: Fri, 20 Mar 2026 16:51:06 +0000
+Message-ID: <501531.c4099549375@nixpkgs.nixlore.dev>
+In-Reply-To: <501531@nixpkgs.nixlore.dev>
+References: <501531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501530
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501531#issuecomment-4099549375
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You can `git commit --amend` with no changes and then force push to re-run ci.
