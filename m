@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "d-r-a-b" <d-r-a-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Fri, 20 Mar 2026 22:15:12 +0000
-Message-ID: <500971.rc2968194282@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.rc2968169775@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.rc2968169775@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openimagedenoise
+Date: Fri, 20 Mar 2026 22:26:20 +0000
+Message-ID: <500946.c4101259160@nixpkgs.nixlore.dev>
+In-Reply-To: <500946@nixpkgs.nixlore.dev>
+References: <500946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2968194282
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500946#issuecomment-4101259160
+X-GitHub-Login: d-r-a-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-> @@ -100,6 +230,188 @@ def validate_mounts(pattern: Pattern) -> List[Tuple[PathString, PathString, bool
-> [...]
-> +    ...     paths = [(tt.subst(x), tt.subst(y)) for x, y in paths]
-> +    ...     paths_far_up = paths
-> +    >>> print(pformat(paths_chain_jump))
-> +    [('/guest/chain/a', '${TMP}/chain/a'),
-> +     ('/guest/chain/b', '${TMP}/chain/b'),
-> +     ('/guest/chain/c', '${TMP}/chain/c'),
-> +     ('/guest/jump/a', '${TMP}/jump/a'),
-> +     ('/guest/jump/c/d', '${TMP}/jump/c/d')]
-
-Hmm right, symlink targets should be preserved, at least when they're absolute paths 🤔
+Closed by #501114
