@@ -1,27 +1,24 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.84.2 -> 2.88.1
-Date: Fri, 20 Mar 2026 11:22:03 +0000
-Message-ID: <501595.c4097350578@nixpkgs.nixlore.dev>
-In-Reply-To: <501595@nixpkgs.nixlore.dev>
-References: <501595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] varnish60: 6.0.16 -> 6.0.17, varnish77: mark as vulnerable to VSV00018
+Date: Fri, 20 Mar 2026 11:23:00 +0000
+Message-ID: <501597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501595#issuecomment-4097350578
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #501351.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 501595`
-Commit: `c885e68f084c66fe1428c26e8c431ac437928f94`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- supabase-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/501597
+base-commit: 8ce4eb7953f519221f5bec4f09f23198a71e8f79
