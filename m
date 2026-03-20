@@ -1,15 +1,15 @@
-From: "zricethezav" <zricethezav@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterleaks: init at 1.1.1
-Date: Fri, 20 Mar 2026 12:35:39 +0000
-Message-ID: <500481.c4097708798@nixpkgs.nixlore.dev>
-In-Reply-To: <500481@nixpkgs.nixlore.dev>
-References: <500481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmalloc: init at 0.7.4
+Date: Fri, 20 Mar 2026 13:42:06 +0000
+Message-ID: <500360.c4098050697@nixpkgs.nixlore.dev>
+In-Reply-To: <500360@nixpkgs.nixlore.dev>
+References: <500360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500481#issuecomment-4097708798
-X-GitHub-Login: zricethezav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500360#issuecomment-4098050697
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for switching over!
+It seems this hack could let this package build successfully on aarch64-linux(cross-compile) and x86_64-linux, I don't have darwin devices by my hand so please check it for me.
