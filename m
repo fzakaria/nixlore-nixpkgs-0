@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Arun0A" <Arun0A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: 2.18.0 -> 2.19.2
-Date: Fri, 20 Mar 2026 09:42:45 +0000
-Message-ID: <501510.c4096878254@nixpkgs.nixlore.dev>
-In-Reply-To: <501510@nixpkgs.nixlore.dev>
-References: <501510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydal: 20260216.1 -> 20260313.1
+Date: Fri, 20 Mar 2026 09:43:00 +0000
+Message-ID: <501382.c4096879290@nixpkgs.nixlore.dev>
+In-Reply-To: <501382@nixpkgs.nixlore.dev>
+References: <501382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501510#issuecomment-4096878254
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501382#issuecomment-4096879290
+X-GitHub-Login: Arun0A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+I checked the upstream diff, and I don’t see any new dependencies changes or build system modifications.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+It is just a small runtime behavior adjustments (normalizing empty strings to None in some cases) which look safe overall.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+So this update looks fine to me.
