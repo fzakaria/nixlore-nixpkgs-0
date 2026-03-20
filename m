@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaraco-test: use pytest 8.3
-Date: Fri, 20 Mar 2026 15:58:57 +0000
-Message-ID: <500838.merged.1774022337@nixpkgs.nixlore.dev>
-In-Reply-To: <500838@nixpkgs.nixlore.dev>
-References: <500838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Fri, 20 Mar 2026 16:47:01 +0000
+Message-ID: <500971.rc2966836312@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc2954187675@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc2954187675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500838
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2966836312
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b739aed3e5aa68fb2436b05b7ade616b8f2fc33.
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/package.nix b/pkgs/by-name/ni/nix-required-mounts/package.nix
+> @@ -44,6 +44,10 @@ python3Packages.buildPythonApplication {
+>      python3Packages.setuptools
+>    ];
+>  
+> +  checkPhase = ''
+> +    python3 test.py
+> +  '';
+> +
+
+Seems like bikeshedding to me at this point. I am still open for good reasons.
