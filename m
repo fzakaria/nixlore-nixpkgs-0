@@ -1,41 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wttrbar: 0.14.0 -> 0.14.3
-Date: Fri, 20 Mar 2026 13:50:54 +0000
-Message-ID: <501462.c4098099084@nixpkgs.nixlore.dev>
-In-Reply-To: <501462@nixpkgs.nixlore.dev>
-References: <501462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.630 -> 4.2.653
+Date: Fri, 20 Mar 2026 13:55:17 +0000
+Message-ID: <501296.r3981694192@nixpkgs.nixlore.dev>
+In-Reply-To: <501296@nixpkgs.nixlore.dev>
+References: <501296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501462#issuecomment-4098099084
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501296#pullrequestreview-3981694192
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 501462`
-Commit: `349d1d7c90857eb86620eedce891b499693a3acc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wttrbar
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wttrbar
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wttrbar
+Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
