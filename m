@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-pipewire-idle-inhibit: 0.7.0 -> 0.7.1
-Date: Fri, 20 Mar 2026 02:04:30 +0000
-Message-ID: <501299.c4094885991@nixpkgs.nixlore.dev>
-In-Reply-To: <501299@nixpkgs.nixlore.dev>
-References: <501299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.0.38 -> 3.0.39
+Date: Fri, 20 Mar 2026 02:04:35 +0000
+Message-ID: <501487.c4094886495@nixpkgs.nixlore.dev>
+In-Reply-To: <501487@nixpkgs.nixlore.dev>
+References: <501487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501299#issuecomment-4094885991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501487#issuecomment-4094886495
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rafameou wants to merge this PR.
+@chillcicada wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: rafameou is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rafameou is a maintainer of all touched packages.
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
