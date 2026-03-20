@@ -1,38 +1,27 @@
-From: "rowanG077" <goemansrowan@gmail.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.332.0 -> 2.333.0
-Date: Fri, 20 Mar 2026 09:10:07 +0000
-Message-ID: <501561.patch.1c50a42a6c43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.332.0 -> 2.333.0
+Date: Fri, 20 Mar 2026 09:19:12 +0000
+Message-ID: <501561.c4096775054@nixpkgs.nixlore.dev>
 In-Reply-To: <501561@nixpkgs.nixlore.dev>
 References: <501561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501561/commits/1c50a42a6c43124cc0bb3bb8603fe7107b56da99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501561#issuecomment-4096775054
 X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-index 9942dc5eedd4..07a62fa1c702 100644
---- a/pkgs/by-name/gi/github-runner/package.nix
-+++ b/pkgs/by-name/gi/github-runner/package.nix
-@@ -35,13 +35,13 @@ assert builtins.all (
- 
- buildDotnetModule (finalAttrs: {
-   pname = "github-runner";
--  version = "2.332.0";
-+  version = "2.333.0";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jxeuyomWBzynwYHvmNi5CcP9+z2odl7W3uXOGVgv2PY=";
-+    hash = "sha256-7jOQTEgWHd0w7Nvtqd+gJggPFYhneR8CqkGDt1tSccM=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git-revision
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501561`
+Commit: `1c50a42a6c43124cc0bb3bb8603fe7107b56da99`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- github-runner
