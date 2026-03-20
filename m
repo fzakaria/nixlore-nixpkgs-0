@@ -1,17 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planify: 4.18.0 -> 4.18.3
-Date: Fri, 20 Mar 2026 00:22:50 +0000
-Message-ID: <501112.c4094571174@nixpkgs.nixlore.dev>
-In-Reply-To: <501112@nixpkgs.nixlore.dev>
-References: <501112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autotier: fix build with boost 1.89+
+Date: Fri, 20 Mar 2026 00:41:53 +0000
+Message-ID: <501145.c4094628248@nixpkgs.nixlore.dev>
+In-Reply-To: <501145@nixpkgs.nixlore.dev>
+References: <501145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501112#issuecomment-4094571174
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501145#issuecomment-4094628248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not entirely sure why this pings pantheon maintainers?
+@philipwilk wants to merge this PR.
 
-This was named `elementary-planner` before year 2023 and was previously designed for elementary OS 🤷
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: philipwilk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: philipwilk is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
