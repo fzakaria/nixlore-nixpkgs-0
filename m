@@ -1,21 +1,55 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hevel: init at 0-unstable-2026-05-07, neuswc: init at 0-unstable-2026-10-02, neuwld: init at 0-unstable-2026-08-13, nixos/hevel: init
-Date: Fri, 20 Mar 2026 07:05:09 +0000
-Message-ID: <501543.c4096120877@nixpkgs.nixlore.dev>
-In-Reply-To: <501543@nixpkgs.nixlore.dev>
-References: <501543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 2.18.2 -> 3.0.0
+Date: Fri, 20 Mar 2026 07:05:58 +0000
+Message-ID: <501417.c4096127098@nixpkgs.nixlore.dev>
+In-Reply-To: <501417@nixpkgs.nixlore.dev>
+References: <501417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501543#issuecomment-4096120877
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501417#issuecomment-4096127098
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ricardomaps I'm trying to get hevel working on NixOS.  Perhaps you can help me to take a look at this?  Currently, it's not launching properly:
+## `nixpkgs-review` result
 
-```
-$ hevel
-ERROR: Could not connect to swc-launch
-cannot initialize swc
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501417`
+Commit: [`cd0e413a2b3d84dc3291b75b3f40461ae7a03ea7`](https://github.com/NixOS/nixpkgs/commit/cd0e413a2b3d84dc3291b75b3f40461ae7a03ea7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd0e413a2b3d84dc3291b75b3f40461ae7a03ea7..pull/501417/head))
+Merge: [`c7deb3aca99f5cc2806b6a459157c1e7cb666819`](https://github.com/NixOS/nixpkgs/commit/c7deb3aca99f5cc2806b6a459157c1e7cb666819)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/23331045309
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
