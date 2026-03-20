@@ -1,88 +1,109 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proton-authenticator: fails to launch with wayland, fails to fully launch with x11
-Date: Fri, 20 Mar 2026 10:02:23 +0000
-Message-ID: <501569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whois: make it read /etc/whois.conf
+Date: Fri, 20 Mar 2026 10:06:49 +0000
+Message-ID: <501565.c4096983623@nixpkgs.nixlore.dev>
+In-Reply-To: <501565@nixpkgs.nixlore.dev>
+References: <501565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501569
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501565#issuecomment-4096983623
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 501565`
+Commit: [`052c4a65389d8d5f0809f8d2d09a8fe905654198`](https://github.com/NixOS/nixpkgs/commit/052c4a65389d8d5f0809f8d2d09a8fe905654198) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/052c4a65389d8d5f0809f8d2d09a8fe905654198..pull/501565/head))
+Merge: [`45a3c506be3fc88b09fa0a0d6adeb5b4c13c83e8`](https://github.com/NixOS/nixpkgs/commit/45a3c506be3fc88b09fa0a0d6adeb5b4c13c83e8)
 
-app fails to launch
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/23337631388
 
-### Steps to reproduce
+Download packages from cache:
 
-launch `proton-authenticator` under wayland or `GDK_BACKEND=x11 proton-authenticaotr` to launch using x11 (xwayland)
-
-### Expected behaviour
-
-app launches fully
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-normal launch:
-```console
-Gdk-Message: 09:59:22.160: Error 71 (Protocol error) dispatching to Wayland display.
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-501565-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/2hr9w7h6nrgbg1nl6r4i4x9qjvkd4zml-asn-0.80.0 \
+  /nix/store/9acqj03w6dcn1mjf6g0mjqijalbpdp11-firehol-3.1.8 \
+  /nix/store/sqah1wbms9dx8scscbbhz9j9zwm3hhqx-librenms-26.2.0 \
+  /nix/store/l3nj2jd8mzg70nbhc11zjb6w6f7vvk6x-whois-5.6.6
 ```
-x11 launch:
-```console
-Failed to create GBM buffer of size 800x600: Invalid argument
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-501565-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/hjs38y2nzgvh14lsfsf6s4vnsh3kwaw1-asn-0.80.0 \
+  /nix/store/qs2ph0bhc7f4dw16myv19kvbxiqldkv2-firehol-3.1.8 \
+  /nix/store/r3shjbppf6li80a0wql2dijy2fdvpf22-librenms-26.2.0 \
+  /nix/store/ss12vhy1k5acs5m4240cc1ym72bdwdzy-whois-5.6.6
 ```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-501565-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/b953410x23qndvs11rfj9cwcz0f4fl18-asn-0.80.0 \
+  /nix/store/lqhmda7zipcwf0lznrssg5ba4nncp9f6-whois-5.6.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-501565-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/44zdjxdsnplmrvlk3fvrbz34y8ibbiz9-asn-0.80.0 \
+  /nix/store/xj07vvgibjx959489bamqnb6cni2w3if-whois-5.6.6
+```
+---
+### `x86_64-linux`
 
-### Additional context
+  :white_check_mark: 4 packages built:
 
-this might be upstream
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.8, NixOS, 26.05 (Yarara), 26.05pre964459.cda48547b432`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.0
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/julia/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/julia/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/julia/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/julia/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/julia/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/store/rr46kyd9vdfwvyif6xh8awdarg1scbkj-gnome-settings-daemon-49.1/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/x85phs4q3mz781kfra3vb5k1kdrhvyj7-lix-2.94.0/share`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
-
-### Notify maintainers
-
-@felschr 
+- asn
+- firehol
+- librenms
+- whois
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- asn
+- firehol
+- librenms
+- whois
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/501569
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- asn
+- whois
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- asn
+- whois
