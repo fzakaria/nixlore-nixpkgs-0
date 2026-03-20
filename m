@@ -1,43 +1,63 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediamtx: 1.16.3 -> 1.17.0
-Date: Fri, 20 Mar 2026 20:31:25 +0000
-Message-ID: <501750.patch.87b672f0d061@nixpkgs.nixlore.dev>
-In-Reply-To: <501750@nixpkgs.nixlore.dev>
-References: <501750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: fix never updated package
+Date: Fri, 20 Mar 2026 20:37:15 +0000
+Message-ID: <501557.c4100829070@nixpkgs.nixlore.dev>
+In-Reply-To: <501557@nixpkgs.nixlore.dev>
+References: <501557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501750/commits/87b672f0d061c79af28aed356503d36e1e19cd31
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501557#issuecomment-4100829070
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/bluenviron/mediamtx/releases/tag/v1.17.0
----
- pkgs/by-name/me/mediamtx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Are you sure, you're actually executing the binary installed via nixpkgs?
 
-diff --git a/pkgs/by-name/me/mediamtx/package.nix b/pkgs/by-name/me/mediamtx/package.nix
-index 27efbf01f718..8059c6c0e60a 100644
---- a/pkgs/by-name/me/mediamtx/package.nix
-+++ b/pkgs/by-name/me/mediamtx/package.nix
-@@ -15,16 +15,16 @@ in
- buildGo126Module (finalAttrs: {
-   pname = "mediamtx";
-   # check for hls.js version updates in internal/servers/hls/hlsjsdownloader/VERSION
--  version = "1.16.3";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "bluenviron";
-     repo = "mediamtx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TjeNm6gfhw+5IWtlojdO24k/N8oDZddFgQY7/e+dlPY=";
-+    hash = "sha256-k+XpnoERFJdpjvyby6vvRyJst9nA2NDq3cMkGL7kRQE=";
-   };
- 
--  vendorHash = "sha256-JHM7yNUaT1UjK0t97ppxW9dTAwcSdF8gmPat5+k3uzo=";
-+  vendorHash = "sha256-h3i9pSjCs4A2HBiVF8yz0BN6n9UmuOxNurPFlxFGxtw=";
- 
-   postPatch = ''
-     cp ${hlsJs} internal/servers/hls/hls.min.js
+With the following changes:
+
+```diff
+   stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+
+-  nativeCheckInputs = [
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  versionCheckProgram = "${placeholder "out"}/bin/pass-cli";
+-  versionCheckProgramArg = "--version";
+
+   passthru = {
+     sources = {
+```
+
+The `versionCheckHook` passed just fine
+
+```
+pass-cli-macos-aarch64> structuredAttrs is enabled
+pass-cli-macos-aarch64>
+pass-cli-macos-aarch64> trying https://proton.me/download/pass-cli/1.6.1/pass-cli-macos-aarch64
+pass-cli-macos-aarch64>   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+pass-cli-macos-aarch64>                                  Dload  Upload  Total   Spent   Left   Speed
+pass-cli-macos-aarch64> 100 34.11M 100 34.11M   0      0 29.28M      0   00:01   00:01         19.17M
+proton-pass-cli> Using versionCheckHook
+proton-pass-cli> Running phase: patchPhase
+proton-pass-cli> Running phase: updateAutotoolsGnuConfigScriptsPhase
+proton-pass-cli> Running phase: configurePhase
+proton-pass-cli> no configure script, doing nothing
+proton-pass-cli> Running phase: buildPhase
+proton-pass-cli> no Makefile or custom buildPhase, doing nothing
+proton-pass-cli> Running phase: installPhase
+proton-pass-cli> Running phase: fixupPhase
+proton-pass-cli> checking for references to /nix/var/nix/builds/nix-49579-701270550/ in /nix/store/irqn5ary7x6cni6xzz18wwbfb0gcili9-proton-pass-cli-1.6.1...
+proton-pass-cli> patching script interpreter paths in /nix/store/irqn5ary7x6cni6xzz18wwbfb0gcili9-proton-pass-cli-1.6.1
+proton-pass-cli> stripping (with command strip and flags -S) in  /nix/store/irqn5ary7x6cni6xzz18wwbfb0gcili9-proton-pass-cli-1.6.1/bin
+proton-pass-cli> Running phase: installCheckPhase
+proton-pass-cli> Executing versionCheckPhase
+proton-pass-cli> Successfully managed to find version 1.6.1 in the output of the command /nix/store/irqn5ary7x6cni6xzz18wwbfb0gcili9-proton-pass-cli-1.6.1/bin/pass-cli --version
+proton-pass-cli> Proton Pass CLI 1.6.1 (0977a19)
+proton-pass-cli> Finished versionCheckPhase
+proton-pass-cli> no Makefile or custom installCheckPhase, doing nothing
+```
