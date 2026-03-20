@@ -1,17 +1,15 @@
-From: "ricardomaps" <ricardomaps@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hevel: init at 0-unstable-2026-05-07, neuswc: init at 0-unstable-2026-10-02, neuwld: init at 0-unstable-2026-08-13, nixos/hevel: init
-Date: Fri, 20 Mar 2026 18:13:10 +0000
-Message-ID: <501543.c4100074922@nixpkgs.nixlore.dev>
-In-Reply-To: <501543@nixpkgs.nixlore.dev>
-References: <501543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.15.6 -> 0.15.7
+Date: Fri, 20 Mar 2026 18:13:59 +0000
+Message-ID: <501405.merged.1774030439@nixpkgs.nixlore.dev>
+In-Reply-To: <501405@nixpkgs.nixlore.dev>
+References: <501405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501543#issuecomment-4100074922
-X-GitHub-Login: ricardomaps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501405
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ricardomaps Thanks for the suggestions. Would you like to be added as a maintainer?
-
-I'm not currently in the maintainers list :( but I'd like to if it's not a super hassle
+Merged into staging-nixos as 0ce0e18fe0b09c944df2ab7e47a524ca3d5f7b19.
