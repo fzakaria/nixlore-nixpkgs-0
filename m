@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] styluslabs-write{,-bin}: update, add update script, and refactor
-Date: Fri, 13 Mar 2026 13:19:32 +0000
-Message-ID: <437318.c4055021488@nixpkgs.nixlore.dev>
-In-Reply-To: <437318@nixpkgs.nixlore.dev>
-References: <437318@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: unityhub-fhs-env causes font rendering issues
+Date: Fri, 20 Mar 2026 10:37:51 +0000
+Message-ID: <437455.c4097137314@nixpkgs.nixlore.dev>
+In-Reply-To: <437455@nixpkgs.nixlore.dev>
+References: <437455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437318#issuecomment-4055021488
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437455#issuecomment-4097137314
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping the `-bin` variant is a different subject not related to the changes done in this PR, if any of you feel the need to remove the `-bin` variant please feel free to open a new PR for that.
-
-So please only review the changes actually done in this PR.
+Closing since stale & I don't use this anymore to test
