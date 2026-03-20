@@ -1,57 +1,29 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: 4.4.0 -> 4.4.1
-Date: Fri, 20 Mar 2026 15:44:34 +0000
-Message-ID: <501638.r3982388933@nixpkgs.nixlore.dev>
-In-Reply-To: <501638@nixpkgs.nixlore.dev>
-References: <501638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2026-03-10 -> 0-unstable-2026-03-19
+Date: Fri, 20 Mar 2026 15:47:19 +0000
+Message-ID: <501647.c4099174413@nixpkgs.nixlore.dev>
+In-Reply-To: <501647@nixpkgs.nixlore.dev>
+References: <501647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501638#pullrequestreview-3982388933
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501647#issuecomment-4099174413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@deejayem wants to merge this PR.
 
-LGTM.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: deejayem is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: deejayem is a maintainer of all touched packages.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 501638`
-Commit: [`4481eeae3b1d31f6a5739e74d81fb221f2438c2d`](https://github.com/NixOS/nixpkgs/commit/4481eeae3b1d31f6a5739e74d81fb221f2438c2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4481eeae3b1d31f6a5739e74d81fb221f2438c2d..pull/501638/head))
-Merge: [`090c96d5fca4df44018f5986a4f8a81eafb973a1`](https://github.com/NixOS/nixpkgs/commit/090c96d5fca4df44018f5986a4f8a81eafb973a1)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23348211143
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-codspeed
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-codspeed
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cargo-codspeed
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cargo-codspeed
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
