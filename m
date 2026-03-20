@@ -1,17 +1,15 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pihole: 6.1.4 -> 6.4
-Date: Fri, 20 Mar 2026 15:48:20 +0000
-Message-ID: <498231.r3982416831@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 15:54:04 +0000
+Message-ID: <498231.merged.1774022044@nixpkgs.nixlore.dev>
 In-Reply-To: <498231@nixpkgs.nixlore.dev>
 References: <498231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498231#pullrequestreview-3982416831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498231
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Merged into master as dd3cc5425e060da0049d6d7d4ffd4bc874ab6e2c.
