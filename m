@@ -1,105 +1,48 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix: 1.10.1 -> 1.11.0
+Subject: [PATCH 0/1] mediamtx: 1.16.3 -> 1.17.0
 Date: Fri, 20 Mar 2026 20:31:24 +0000
-Message-ID: <501710.c4100805236@nixpkgs.nixlore.dev>
-In-Reply-To: <501710@nixpkgs.nixlore.dev>
-References: <501710@nixpkgs.nixlore.dev>
+Message-ID: <501750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501710#issuecomment-4100805236
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501750
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release notes: https://github.com/bluenviron/mediamtx/releases/tag/v1.17.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 501710`
-Commit: `a4a24dbdf436d2eaff34f1208752d12b9695a2ae`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 15 packages built:
-
-- cachix (cachix.bin)
-- devenv
-- haskell.package-list
-- haskellPackages.cachix
-- haskellPackages.cachix-api
-- haskellPackages.cachix-api.doc
-- haskellPackages.cachix.bin
-- haskellPackages.cachix.doc
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-agent.doc
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cli.doc
-- hci
-- hercules-ci-agent
-- omnix
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- cachix (cachix.bin)
-- devenv
-- haskell.package-list
-- haskellPackages.cachix
-- haskellPackages.cachix-api
-- haskellPackages.cachix-api.doc
-- haskellPackages.cachix.bin
-- haskellPackages.cachix.doc
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-agent.doc
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cli.doc
-- hci
-- hercules-ci-agent
-- omnix
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 15 packages built:
-
-- cachix (cachix.bin)
-- devenv
-- haskell.package-list
-- haskellPackages.cachix
-- haskellPackages.cachix-api
-- haskellPackages.cachix-api.doc
-- haskellPackages.cachix.bin
-- haskellPackages.cachix.doc
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-agent.doc
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cli.doc
-- hci
-- hercules-ci-agent
-- omnix
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- cachix (cachix.bin)
-- devenv
-- haskell.package-list
-- haskellPackages.cachix
-- haskellPackages.cachix-api
-- haskellPackages.cachix-api.doc
-- haskellPackages.cachix.bin
-- haskellPackages.cachix.doc
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-agent.doc
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cli.doc
-- hci
-- hci.doc
-- hercules-ci-agent
-- omnix
+GitHub: https://github.com/NixOS/nixpkgs/pull/501750
+base-commit: 96025f4b25be7003e4b87d28cea51880da2f7ec7
