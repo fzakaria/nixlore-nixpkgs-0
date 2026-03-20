@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] electron-{source,bin,chromedriver}: updates
-Date: Fri, 20 Mar 2026 10:46:03 +0000
-Message-ID: <501579.c4097174113@nixpkgs.nixlore.dev>
-In-Reply-To: <501579@nixpkgs.nixlore.dev>
-References: <501579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
+Date: Fri, 20 Mar 2026 10:47:35 +0000
+Message-ID: <501581.closed.1774003655@nixpkgs.nixlore.dev>
+In-Reply-To: <501581@nixpkgs.nixlore.dev>
+References: <501581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501579#issuecomment-4097174113
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501581
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on x86_64-linux
+Closed without merging.
