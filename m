@@ -1,17 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_33: 33.5 -> 33.6
-Date: Fri, 20 Mar 2026 18:13:02 +0000
-Message-ID: <501693.r3983262520@nixpkgs.nixlore.dev>
-In-Reply-To: <501693@nixpkgs.nixlore.dev>
-References: <501693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: fix testScript eval for functions without elipsis
+Date: Fri, 20 Mar 2026 18:14:09 +0000
+Message-ID: <501599.rc2967273049@nixpkgs.nixlore.dev>
+In-Reply-To: <501599.patch.00f5ae0602cb@nixpkgs.nixlore.dev>
+References: <501599@nixpkgs.nixlore.dev> <501599.patch.00f5ae0602cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501693#pullrequestreview-3983262520
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501599#discussion_r2967273049
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-Since this PR also causes 921 rebuilds, it may also be considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably either `staging-nixos` or `staging`).
+> diff --git a/nixos/lib/testing/testScript.nix b/nixos/lib/testing/testScript.nix
+> @@ -14,6 +14,13 @@ in
+>    options = {
+>      testScript = mkOption {
+>        type = either str (functionTo str);
+> +      apply =
+> +        v:
+> +        if lib.isFunction v then
+> +          # Only pass args the testScript function expects.
+> +          args: v (builtins.intersectAttrs (lib.functionArgs v) args)
+
+If we add a backwards-compat hack, can we please add a deprecation warning, please?
