@@ -1,73 +1,50 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "lenianiva" <lenianiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metropolis: init at 0.1.3
-Date: Fri, 20 Mar 2026 05:49:49 +0000
-Message-ID: <501525.patch.64e594318667@nixpkgs.nixlore.dev>
-In-Reply-To: <501525@nixpkgs.nixlore.dev>
-References: <501525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] proxytunnel: init at 1.12.3
+Date: Fri, 20 Mar 2026 05:50:29 +0000
+Message-ID: <501526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501525/commits/64e594318667d8d305c73b682156c0c477f0f5c0
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501526
+X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metropolis/package.nix | 48 ++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/me/metropolis/package.nix
+Note that this package doesn't have tests: https://github.com/proxytunnel/proxytunnel
 
-diff --git a/pkgs/by-name/me/metropolis/package.nix b/pkgs/by-name/me/metropolis/package.nix
-new file mode 100644
-index 000000000000..aad950cd8879
---- /dev/null
-+++ b/pkgs/by-name/me/metropolis/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "metropolis";
-+  version = "0.1.3";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "5c0";
-+    repo = "metropolis";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Z8+FVSkEDMQhRKqpP1g2eLvpXzaQC0hcmrX3Ht/P5yI=";
-+  };
-+
-+  cargoHash = "sha256-H/yiasZAx5wdr2OlTLEewH+tgdi0QP9NkeUnLu+XuDc=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+  meta = {
-+    description = "Cyberpunk system monitor";
-+    longDescription = ''
-+      "The year is 20XX. Your processes aren't just rows in a table.
-+      They're the residents.  Your CPU isn't just silicon.  It's the
-+      infrastructure.  And the city?  The city is breathing."
-+
-+      Metropolis is a high-performance, narrative-driven system
-+      monitor built for the terminal.  It transcends traditional
-+      hardware monitoring by transforming raw kernel metrics into a
-+      living, breathing Cyberpunk Skyline.
-+
-+      Every flicker of a neon sign, every shuttle streaking across the
-+      sky, and every drop of rain is a direct reflection of your
-+      system's heartbeat.
-+    '';
-+    homepage = "https://github.com/5c0/metropolis";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "metropolis";
-+  };
-+})
+It is packaged in [Kali Linux](https://www.kali.org/tools/proxytunnel/) and [Debian](https://manpages.debian.org/testing/proxytunnel/proxytunnel.1).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501526
+base-commit: 5ba249aa104c36c3542e3017d85cf55196732b7b
