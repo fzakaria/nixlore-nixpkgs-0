@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-desktop: 1.7.15 -> 1.7.21, use electron 41
-Date: Fri, 20 Mar 2026 10:51:12 +0000
-Message-ID: <499911.c4097200508@nixpkgs.nixlore.dev>
-In-Reply-To: <499911@nixpkgs.nixlore.dev>
-References: <499911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pince: fix qt wrapping
+Date: Fri, 20 Mar 2026 10:59:56 +0000
+Message-ID: <499937.c4097249707@nixpkgs.nixlore.dev>
+In-Reply-To: <499937@nixpkgs.nixlore.dev>
+References: <499937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499911#issuecomment-4097200508
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499937#issuecomment-4097249707
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #501583
+What issues does this cause?
+
+I have:
+``` nix
+  nativeBuildInputs = [
+    cmake
+    gobject-introspection
+    qt6.qttools
+    qt6.wrapQtAppsHook
+    makeWrapper
+  ];
+```
+
+Doesn't this add the QtAppHook anyway?
