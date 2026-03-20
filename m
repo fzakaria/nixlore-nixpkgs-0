@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] web-ext: 8.10.0 -> 10.6.0
-Date: Thu, 12 Mar 2026 05:18:24 +0000
-Message-ID: <446938.c4044051842@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 04:43:08 +0000
+Message-ID: <446938.c4095503178@nixpkgs.nixlore.dev>
 In-Reply-To: <446938@nixpkgs.nixlore.dev>
 References: <446938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446938#issuecomment-4044051842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446938#issuecomment-4095503178
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for web-ext is: https://github.com/mozilla/web-ext
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/mozilla/web-ext/releases/tag/9.4.0)
+- [Release on GitHub](https://github.com/mozilla/web-ext/releases/tag/10.0.0)
 
-- [Compare changes on GitHub](https://github.com/mozilla/web-ext/compare/8.10.0...9.4.0)
+- [Compare changes on GitHub](https://github.com/mozilla/web-ext/compare/8.10.0...10.0.0)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for web-ext is: https://github.com/mozilla/web-ext
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 9.4.0 with grep in /nix/store/2gdmn3p0vdpkmikk504wr0s953clhpq2-web-ext-9.4.0
-- found 9.4.0 in filename of file in /nix/store/2gdmn3p0vdpkmikk504wr0s953clhpq2-web-ext-9.4.0
+- found 10.0.0 with grep in /nix/store/55c014zyjk1x75lsrr723fffpcmszn1r-web-ext-10.0.0
+- found 10.0.0 in filename of file in /nix/store/55c014zyjk1x75lsrr723fffpcmszn1r-web-ext-10.0.0
 
 ---
 
@@ -55,7 +55,7 @@ web-ext
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/2gdmn3p0vdpkmikk504wr0s953clhpq2-web-ext-9.4.0 \
+nix-store -r /nix/store/55c014zyjk1x75lsrr723fffpcmszn1r-web-ext-10.0.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -67,16 +67,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A web-ext https://github.com/r-ryantm/nixpkgs/archive/ff6ad357352640a054d3c50145e6de7126e00926.tar.gz
+nix-build -A web-ext https://github.com/r-ryantm/nixpkgs/archive/97dd09cab29c72c3fde554551c038d94aece6c6a.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/ff6ad357352640a054d3c50145e6de7126e00926#web-ext
+nix build github:r-ryantm/nixpkgs/97dd09cab29c72c3fde554551c038d94aece6c6a#web-ext
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/2gdmn3p0vdpkmikk504wr0s953clhpq2-web-ext-9.4.0
-ls -la /nix/store/2gdmn3p0vdpkmikk504wr0s953clhpq2-web-ext-9.4.0/bin
+ls -la /nix/store/55c014zyjk1x75lsrr723fffpcmszn1r-web-ext-10.0.0
+ls -la /nix/store/55c014zyjk1x75lsrr723fffpcmszn1r-web-ext-10.0.0/bin
 ```
 ---
 
@@ -94,7 +94,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `ff6ad357352640a054d3c50145e6de7126e00926`
+Commit: `97dd09cab29c72c3fde554551c038d94aece6c6a`
 
 ---
 ### `x86_64-linux`
