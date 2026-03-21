@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvnd: 1.0.3 -> 1.0.5
-Date: Sat, 21 Mar 2026 15:19:28 +0000
-Message-ID: <501282.r3986144383@nixpkgs.nixlore.dev>
-In-Reply-To: <501282@nixpkgs.nixlore.dev>
-References: <501282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.45.0 -> 2.46.0
+Date: Sat, 21 Mar 2026 15:22:13 +0000
+Message-ID: <501371.merged.1774106533@nixpkgs.nixlore.dev>
+In-Reply-To: <501371@nixpkgs.nixlore.dev>
+References: <501371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501282#pullrequestreview-3986144383
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501371
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as ab554d53e65fbf00db0a5b15767b3522ade807d5.
