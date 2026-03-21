@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 3.14.0 -> 3.14.1
-Date: Sat, 21 Mar 2026 07:53:16 +0000
-Message-ID: <501876.patch.ee5c94d117a3@nixpkgs.nixlore.dev>
-In-Reply-To: <501876@nixpkgs.nixlore.dev>
-References: <501876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleini: 4.22 -> 4.25
+Date: Sat, 21 Mar 2026 07:55:18 +0000
+Message-ID: <501862.c4102795974@nixpkgs.nixlore.dev>
+In-Reply-To: <501862@nixpkgs.nixlore.dev>
+References: <501862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501876/commits/ee5c94d117a3c421b0af96158dec42779980814b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501862#issuecomment-4102795974
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vale/package.nix b/pkgs/by-name/va/vale/package.nix
-index 3b26c3d066fa..c91a81ebbf76 100644
---- a/pkgs/by-name/va/vale/package.nix
-+++ b/pkgs/by-name/va/vale/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "3.14.0";
-+  version = "3.14.1";
- 
-   subPackages = [ "cmd/vale" ];
- 
-@@ -19,7 +19,7 @@ buildGoModule rec {
-     owner = "errata-ai";
-     repo = "vale";
-     tag = "v${version}";
--    hash = "sha256-NvArrKa/Y16yttUW40IEKrz2REuJq51rBa/Qt8T9+n4=";
-+    hash = "sha256-vzOUBqoD3zwPHDN8fWn+gEWU9+EDNO92uqI6ub2of9A=";
-   };
- 
-   vendorHash = "sha256-jyDvC/UOqkZf8sgHl/jJ8dWPnWWmDIRJDSGgT0bWkb4=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501862`
+Commit: [`c51ee14c6cf03e7fcc7fa33c9d72716beda2559b`](https://github.com/NixOS/nixpkgs/commit/c51ee14c6cf03e7fcc7fa33c9d72716beda2559b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c51ee14c6cf03e7fcc7fa33c9d72716beda2559b..pull/501862/head))
+Merge: [`154cd8f9809f30c893f2d5952e15c90378f31d01`](https://github.com/NixOS/nixpkgs/commit/154cd8f9809f30c893f2d5952e15c90378f31d01)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23374557936
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- devilutionx
+- eden
+- li-ri
+- simpleini
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- devilutionx
+- eden
+- li-ri
+- simpleini
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- simpleini
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- simpleini
