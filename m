@@ -1,88 +1,50 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.50.6_=E2=86=92_2.52.0?=
-Date: Sat, 21 Mar 2026 03:10:48 +0000
-Message-ID: <501831.patch.10d125b9afe7@nixpkgs.nixlore.dev>
-In-Reply-To: <501831@nixpkgs.nixlore.dev>
-References: <501831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-js: 3.21.4 -> 4.0.2
+Date: Sat, 21 Mar 2026 03:12:49 +0000
+Message-ID: <501832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501831/commits/10d125b9afe78d6267c981d1bc6324822522ccc4
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501832
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.6...webkitgtk-2.52.0
-https://webkitgtk.org/2026/03/18/webkitgtk2.52.0-released.html
-https://webkitgtk.org/security/WSA-2026-0001.html
+Builds on darwin, but dosen't yet work on linux.
 
-Usage of libwoff2 has been disabled when freetype has woff2 support.
-https://bugs.webkit.org/show_bug.cgi?id=257627
+Closes https://github.com/NixOS/nixpkgs/issues/453637.
 
-Support for libsoup2 has been removed.
-https://bugs.webkit.org/show_bug.cgi?id=300163
+## Things done
 
-Fixes CVE-2025-46299.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index b347a8f8bbaa..5f7e98ae0ead 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -60,7 +60,6 @@
-   sqlite,
-   gst-plugins-base,
-   gst-plugins-bad,
--  woff2,
-   bubblewrap,
-   libseccomp,
-   libbacktrace,
-@@ -85,7 +84,7 @@ in
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.50.6";
-+  version = "2.52.0";
-   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
- 
-   outputs = [
-@@ -100,7 +99,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Kygav4iU/8YXIVLlZgt17u7b4cxD1ng9Cdx598hlu0I=";
-+    hash = "sha256-sxxV8YGUrIO6CMm5O77/71en7P9/Qch00XqeeFPcoZ8=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
-@@ -145,6 +144,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     enchant
-     expat
-     flite
-+    freetype
-     libavif
-     libepoxy
-     libjxl
-@@ -173,12 +173,10 @@ clangStdenv.mkDerivation (finalAttrs: {
-     nettle
-     p11-kit
-     sqlite
--    woff2
-   ]
-   ++ lib.optionals clangStdenv.hostPlatform.isBigEndian [
-     # https://bugs.webkit.org/show_bug.cgi?id=274032
-     fontconfig
--    freetype
-   ]
-   ++ lib.optionals clangStdenv.hostPlatform.isDarwin [
-     libedit
-@@ -221,7 +219,6 @@ clangStdenv.mkDerivation (finalAttrs: {
-     [
-       "-DENABLE_INTROSPECTION=ON"
-       "-DPORT=GTK"
--      "-DUSE_SOUP2=${cmakeBool false}"
-       "-DUSE_LIBSECRET=${cmakeBool withLibsecret}"
-       "-DENABLE_EXPERIMENTAL_FEATURES=${cmakeBool enableExperimental}"
-     ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/501832
+base-commit: ebc4539c082ac47d8c703c72514a183ab4e91abe
