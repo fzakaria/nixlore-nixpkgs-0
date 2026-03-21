@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] electron-source.electron_37: remove, electron_37-bin: mark as insecure
-Date: Sat, 21 Mar 2026 11:02:41 +0000
-Message-ID: <501587.merged.1774090961@nixpkgs.nixlore.dev>
-In-Reply-To: <501587@nixpkgs.nixlore.dev>
-References: <501587@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: Installation of system with specified root password but with user with no password lead to inability to use sudo in a system
+Date: Sat, 21 Mar 2026 11:08:27 +0000
+Message-ID: <501702.c4103103381@nixpkgs.nixlore.dev>
+In-Reply-To: <501702@nixpkgs.nixlore.dev>
+References: <501702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501587
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501702#issuecomment-4103103381
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 98780e4a7cd9338472611a82e301beef6ffbb049.
+`sudo` doesn't use root's password, that's the whole idea behind it, if you have root credentials, you can just use regular `su`.
