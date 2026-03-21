@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
-Date: Sat, 21 Mar 2026 11:32:44 +0000
-Message-ID: <493229.rc2969481708@nixpkgs.nixlore.dev>
-In-Reply-To: <493229.patch.94c35115220d@nixpkgs.nixlore.dev>
-References: <493229@nixpkgs.nixlore.dev> <493229.patch.94c35115220d@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 11:36:05 +0000
+Message-ID: <493229.rc2969484532@nixpkgs.nixlore.dev>
+In-Reply-To: <493229.rc2969481708@nixpkgs.nixlore.dev>
+References: <493229@nixpkgs.nixlore.dev> <493229.rc2969481708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2969481708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2969484532
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        buildFile=$resolvedBuildFile
 > +        return 0
 
-IMO we should also remove this to keep parity with `nixos-rebuild`.
+Ah ok, this is only used when `--attr` is passed? If yes, that is ok.
