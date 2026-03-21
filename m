@@ -1,19 +1,15 @@
-From: "crueter" <crueter@users.noreply.github.com>
+From: "katjakwast" <katjakwast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] eden: 0.1.1 -> 0.2.0
-Date: Sat, 21 Mar 2026 15:08:50 +0000
-Message-ID: <501957.r3986133565@nixpkgs.nixlore.dev>
-In-Reply-To: <501957@nixpkgs.nixlore.dev>
-References: <501957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: 0.2602.0 -> 26.0.3
+Date: Sat, 21 Mar 2026 15:09:13 +0000
+Message-ID: <501934.c4103532250@nixpkgs.nixlore.dev>
+In-Reply-To: <501934@nixpkgs.nixlore.dev>
+References: <501934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501957#pullrequestreview-3986133565
-X-GitHub-Login: crueter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501934#issuecomment-4103532250
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good in its current form. Not sure when we will stable release, but build system changes are highly unlikely as I'm generally unavailable for a long time.
-
-Reviewed-by: crueter <crueter@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
