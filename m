@@ -1,15 +1,17 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenvx: 1.51.1 -> 1.57.2
-Date: Sat, 21 Mar 2026 06:31:14 +0000
-Message-ID: <500959.c4102468129@nixpkgs.nixlore.dev>
-In-Reply-To: <500959@nixpkgs.nixlore.dev>
-References: <500959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcc: 9.4.3 -> 9.6.2
+Date: Sat, 21 Mar 2026 06:49:27 +0000
+Message-ID: <500890.c4102601569@nixpkgs.nixlore.dev>
+In-Reply-To: <500890@nixpkgs.nixlore.dev>
+References: <500890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500959#issuecomment-4102468129
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500890#issuecomment-4102601569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI the bot was failing due to that upstream issue => https://nixpkgs-update-logs.nix-community.org/dotenvx/2026-03-16.log
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6597
