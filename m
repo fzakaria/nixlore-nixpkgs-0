@@ -1,27 +1,19 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "roamingparrot" <roamingparrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] or-tools, pybind11-protobuf: fix build with protobuf 34
-Date: Sat, 21 Mar 2026 09:25:43 +0000
-Message-ID: <501639.rc2969373371@nixpkgs.nixlore.dev>
-In-Reply-To: <501639.rc2967409799@nixpkgs.nixlore.dev>
-References: <501639@nixpkgs.nixlore.dev> <501639.rc2967409799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixedit: init at 0.1.0
+Date: Sat, 21 Mar 2026 09:40:25 +0000
+Message-ID: <501736.c4102958129@nixpkgs.nixlore.dev>
+In-Reply-To: <501736@nixpkgs.nixlore.dev>
+References: <501736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501639#discussion_r2969373371
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501736#issuecomment-4102958129
+X-GitHub-Login: roamingparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-> @@ -206,6 +206,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    '';
->  
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    ctest --output-on-failure -E "python_math_opt_.*"
-> +    runHook postCheck
-> +  '';
-> +
+> see https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-become-a-maintainer and the maintainer-list.nix file for help, you need to add to this file so that your lib.maintainers entry has data attached
+> 
+> this commit should come prior to the package init
 
-I split into two commits. I'm not exactly sure this is related, I just did a "nix flake update", things fell apart, and I'm trying to fix things. Obviously some other party did an upgrade on whatever package without running a thorough nix review. Also the pybind11_protobuf situation is sad because there are no releases, an old main branch, and some CI branches fixing thing from some private repo.
+thank you for the feedback, i should've check how the maintainer role was aquired - I am creating a pull request adding myself as a maintainer with me details, this is how i have interpolated the instructions. Thank you for your continued support.
