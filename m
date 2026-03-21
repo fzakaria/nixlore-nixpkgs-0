@@ -1,58 +1,39 @@
-From: "Eric Yen" <eric@ericyen.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] anytype: include nativeHostMessaging
-Date: Sat, 21 Mar 2026 16:11:08 +0000
-Message-ID: <501978.patch.6cd4878e149a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] tantivy-go: 1.0.4 -> 1.0.5
+Date: Sat, 21 Mar 2026 16:11:09 +0000
+Message-ID: <501978.patch.f50a58f779ea@nixpkgs.nixlore.dev>
 In-Reply-To: <501978@nixpkgs.nixlore.dev>
 References: <501978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501978/commits/6cd4878e149a3fdacf40df5f72004cb33b64a41b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501978/commits/f50a58f779eadfa04742ecade281d8915bf051be
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f399abc1b47edd804b5be97eff92ec07064b7c5)
+(cherry picked from commit 0545d68f2c9d370d5a4cfa20a41e8f7a7d26da4c)
 ---
- pkgs/by-name/an/anytype/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ta/tantivy-go/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 5841da25a4e9..5609b377d1cc 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -8,6 +8,8 @@
-   anytype-heart,
-   libsecret,
-   electron,
-+  go,
-+  lsof,
-   makeDesktopItem,
-   copyDesktopItems,
-   commandLineArgs ? "",
-@@ -42,6 +44,7 @@ buildNpmPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
+index 5c93fc203c85..fc1661dc097f 100644
+--- a/pkgs/by-name/ta/tantivy-go/package.nix
++++ b/pkgs/by-name/ta/tantivy-go/package.nix
+@@ -6,13 +6,13 @@
  
-   nativeBuildInputs = [
-     pkg-config
-+    go
-     copyDesktopItems
-   ];
-   buildInputs = [ libsecret ];
-@@ -67,6 +70,7 @@ buildNpmPackage (finalAttrs: {
-     done
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tantivy-go";
+-  version = "1.0.4";
++  version = "1.0.5";
  
-     npm run build
-+    npm run build:nmh
+   src = fetchFromGitHub {
+     owner = "anyproto";
+     repo = "tantivy-go";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ksHw+62JwQrzxLuXwYfTLOkC22Miz1Rpl5XX8+vPBcM=";
++    hash = "sha256-HZCCZXD0HLL9ojL3ZtUxhso3epAKYkemd7zEfD+/P4o=";
+   };
  
-     runHook postBuild
-   '';
-@@ -97,6 +101,9 @@ buildNpmPackage (finalAttrs: {
-       --add-flags $out/lib/anytype/ \
-       --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-+    wrapProgram $out/lib/anytype/dist/nativeMessagingHost \
-+       --prefix PATH : ${lib.makeBinPath [ lsof ]}
-+
-     runHook postInstall
-   '';
- 
+   sourceRoot = "${finalAttrs.src.name}/rust";
