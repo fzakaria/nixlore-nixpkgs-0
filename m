@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
-Date: Sat, 21 Mar 2026 16:33:14 +0000
-Message-ID: <493229.rc2969781232@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 17:51:06 +0000
+Message-ID: <493229.rc2969872896@nixpkgs.nixlore.dev>
 In-Reply-To: <493229.rc2969485630@nixpkgs.nixlore.dev>
 References: <493229@nixpkgs.nixlore.dev> <493229.rc2969485630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2969781232
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2969872896
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          stdout=PIPE,
 > +        stderr=DEVNULL,
 
-So use `capture_output=True` instead, this way we at least capture whatever is outputted in the debug logs to help understanding possibly issues.
+Done.
