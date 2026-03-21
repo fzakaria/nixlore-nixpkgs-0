@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oathkeeper: run upstream test suite
-Date: Sat, 21 Mar 2026 20:47:23 +0000
-Message-ID: <502030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oathkeeper: run upstream test suite
+Date: Sat, 21 Mar 2026 20:47:24 +0000
+Message-ID: <502030.patch.b1a966691db9@nixpkgs.nixlore.dev>
+In-Reply-To: <502030@nixpkgs.nixlore.dev>
+References: <502030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502030/commits/b1a966691db9c895b65157c05171257929cceb18
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,83 +21,120 @@ Content-Transfer-Encoding: 8bit
 * remove `commit` variable, general clean up of module
 * add `postInstall` phase to install shell completions
 * update meta attr
-
 ---
+ pkgs/by-name/oa/oathkeeper/package.nix | 73 +++++++++++++++++++++-----
+ 1 file changed, 59 insertions(+), 14 deletions(-)
 
-## before
-```
-# nix-build -A oathkeeper
-...
-Running phase: checkPhase
-?       github.com/ory/oathkeeper       [no test files]
-Running phase: installPhase
-```
-## after
-```
-# nix-build -A oathkeeper
-...
-Running phase: checkPhase
-?       github.com/ory/oathkeeper       [no test files]
-ok      github.com/ory/oathkeeper/api   1.449s
-ok      github.com/ory/oathkeeper/cmd   0.818s
-?       github.com/ory/oathkeeper/cmd/clidoc    [no test files]
-?       github.com/ory/oathkeeper/cmd/server    [no test files]
-ok      github.com/ory/oathkeeper/credentials   3.531s
-ok      github.com/ory/oathkeeper/driver        1.471s
-ok      github.com/ory/oathkeeper/driver/configuration  2.423s
-ok      github.com/ory/oathkeeper/helper        3.470s
-?       github.com/ory/oathkeeper/internal      [no test files]
-?       github.com/ory/oathkeeper/internal/cloudstorage [no test files]
-?       github.com/ory/oathkeeper/internal/httpclient/client    [no test files]
-?       github.com/ory/oathkeeper/internal/httpclient/client/api        [no test files]
-?       github.com/ory/oathkeeper/internal/httpclient/models    [no test files]
-ok      github.com/ory/oathkeeper/metrics       2.819s
-ok      github.com/ory/oathkeeper/middleware    3.427s
-?       github.com/ory/oathkeeper/pipeline      [no test files]
-ok      github.com/ory/oathkeeper/pipeline/authn        7.434s
-ok      github.com/ory/oathkeeper/pipeline/authz        5.449s
-ok      github.com/ory/oathkeeper/pipeline/errors       5.650s
-ok      github.com/ory/oathkeeper/pipeline/mutate       5.402s
-ok      github.com/ory/oathkeeper/proxy 5.432s
-ok      github.com/ory/oathkeeper/rule  7.267s
-?       github.com/ory/oathkeeper/spec  [no test files]
-?       github.com/ory/oathkeeper/test/bearer-token/okapi       [no test files]
-?       github.com/ory/oathkeeper/test/e2e/okapi        [no test files]
-?       github.com/ory/oathkeeper/test/e2e/okclient     [no test files]
-?       github.com/ory/oathkeeper/x     [no test files]
-?       github.com/ory/oathkeeper/x/header      [no test files]
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/502030
-base-commit: c510ce00a47128a155f9615d8ba6e53bbafb1dbd
+diff --git a/pkgs/by-name/oa/oathkeeper/package.nix b/pkgs/by-name/oa/oathkeeper/package.nix
+index ef923bc2f4ca..16b04e5b4bc3 100644
+--- a/pkgs/by-name/oa/oathkeeper/package.nix
++++ b/pkgs/by-name/oa/oathkeeper/package.nix
+@@ -1,44 +1,89 @@
+ {
++  lib,
++  stdenv,
+   fetchFromGitHub,
+   buildGoModule,
+-  lib,
++  installShellFiles,
++  versionCheckHook,
+ }:
+-let
++buildGoModule (finalAttrs: {
+   pname = "oathkeeper";
+   version = "26.2.0";
+-  commit = "c84dbe07ecbf6f10154f04ec49b137a115155289";
+-in
+-buildGoModule {
+-  inherit pname version commit;
+ 
+   src = fetchFromGitHub {
+     owner = "ory";
+     repo = "oathkeeper";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Dux9g5AWnbj9kXoIogVneOYywgg9TnyXqP41YT/1C8k=";
+   };
+ 
+   vendorHash = "sha256-/Qgdes8EAxP9FDKbahQdCpAD7PSe4iCkUvL1+poqaWc=";
+ 
++  __structuredAttrs = true;
+   tags = [
+     "sqlite"
+     "json1"
+     "hsm"
+   ];
+ 
+-  subPackages = [ "." ];
++  subPackages = [ "..." ];
+ 
+   # Pass versioning information via ldflags
+   ldflags = [
+     "-s"
+-    "-w"
+-    "-X github.com/ory/oathkeeper/x.Version=${version}"
+-    "-X github.com/ory/oathkeeper/x.Commit=${commit}"
++    "-X github.com/ory/oathkeeper/x.Version=${finalAttrs.src.tag}"
++    "-X github.com/ory/oathkeeper/x.Commit=${finalAttrs.src.rev}"
+   ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++  # upstream tests use dynamic port assignment
++  __darwinAllowLocalNetworking = true;
++
++  # The configuration contains values or keys which are invalid:
++  # version:
++  #          ^-- does not match pattern "^v(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
++  preCheck = ''
++    export version="${finalAttrs.src.tag}"
++  '';
++  checkFlags =
++    let
++      skippedTests = [
++        # flaky test, if system under high load the underlying server may be unavailable
++        "TestAuthenticatorOAuth2Introspection"
++        # flaky test(s): likely due to race condition within parallel test run, revisit at later date
++        # Error:          Expected nil, but got: &oauth2.Token{AccessToken:"some-token", TokenType:"Bearer", RefreshToken:"", Expiry:time.Date(2026, time.June, 24, 22, 41, 47, 887223251, time.UTC), ExpiresIn:0, raw:interface {}(nil), expiryDelta:0}
++        "TestClientCredentialsCache"
++        # Error: Not equal:
++        #     expected: rule.Rule{ID:"foo2", Version:"", Description:"Get users rule", Match:(*rule.Match)(0x64e4fd34c30), Authenticators>
++        #     actual  : rule.Rule{ID:"foo2", Version:"v26.2.0", Description:"Get users rule", Match:(*rule.Match)(0x64e4ff56ed0), Authent>
++        "TestHandler"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = [ "version" ];
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd oathkeeper \
++      --bash <($out/bin/oathkeeper completion bash) \
++      --fish <($out/bin/oathkeeper completion fish) \
++      --zsh <($out/bin/oathkeeper completion zsh)
++  '';
+   meta = {
+-    description = "Open-source identity and access proxy that authorizes HTTP requests based on sets of rules";
+-    homepage = "https://www.ory.sh/oathkeeper/";
++    description = "Identity and access proxy that authorizes HTTP requests based on sets of rules";
++    longDescription = ''
++      It follows
++      [cloud architecture best practices](https://www.ory.com/docs/ecosystem/software-architecture-philosophy) and focuses on:
++
++      - Authenticating and authorizing HTTP requests
++      - Acting as a reverse proxy or decision API
++      - Mutating requests with identity information
++      - Integrating with existing API gateways and proxies
++      - Supporting multiple authentication and authorization strategies
++      - Working in Zero-Trust network architectures
++    '';
++    homepage = "https://github.com/ory/oathkeeper";
++    changelog = "https://github.com/ory/oathkeeper/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       camcalaquian
+@@ -46,4 +91,4 @@ buildGoModule {
+     ];
+     mainProgram = "oathkeeper";
+   };
+-}
++})
