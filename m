@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] eden: set cmake flags according to upstream recommendation
-Date: Sat, 21 Mar 2026 14:26:38 +0000
-Message-ID: <501957.patch.ba82fa2a97e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] eden.nx_tzdb: update source
+Date: Sat, 21 Mar 2026 14:26:39 +0000
+Message-ID: <501957.patch.cfcb985d5264@nixpkgs.nixlore.dev>
 In-Reply-To: <501957@nixpkgs.nixlore.dev>
 References: <501957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501957/commits/ba82fa2a97e95c86d3014ff8e712c2bc28be7220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501957/commits/cfcb985d52648de885623bf1566f50f72e94043f
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/ed/eden/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/ed/eden/nx_tzdb.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ed/eden/package.nix b/pkgs/by-name/ed/eden/package.nix
-index 4d27d0f2e7c0..67bc9cae1607 100644
---- a/pkgs/by-name/ed/eden/package.nix
-+++ b/pkgs/by-name/ed/eden/package.nix
-@@ -146,14 +146,13 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ed/eden/nx_tzdb.nix b/pkgs/by-name/ed/eden/nx_tzdb.nix
+index 9c47643448dc..db1c6f8ad4fb 100644
+--- a/pkgs/by-name/ed/eden/nx_tzdb.nix
++++ b/pkgs/by-name/ed/eden/nx_tzdb.nix
+@@ -11,8 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "230326";
  
-     # use system libraries
-     (lib.cmakeBool "CPMUTIL_FORCE_SYSTEM" true)
--    (lib.cmakeBool "YUZU_USE_EXTERNAL_SDL2" false)
--    (lib.cmakeBool "YUZU_USE_BUNDLED_FFMPEG" false)
-     (lib.cmakeFeature "YUZU_TZDB_PATH" "${nx_tzdb}")
- 
-     # enable some optional features
-     (lib.cmakeBool "YUZU_USE_QT_WEB_ENGINE" true)
-     (lib.cmakeBool "YUZU_USE_QT_MULTIMEDIA" true)
-     (lib.cmakeBool "ENABLE_QT_TRANSLATION" true)
-+    (lib.cmakeBool "ENABLE_LTO" true)
- 
-     # We dont want to bother upstream with potentially outdated compat reports
-     (lib.cmakeBool "YUZU_ENABLE_COMPATIBILITY_REPORTING" false)
+   src = fetchFromGitea {
+-    domain = "git.crueter.xyz";
+-    owner = "misc";
++    domain = "git.eden-emu.dev";
++    owner = "eden-emu";
+     repo = "tzdb_to_nx";
+     tag = finalAttrs.version;
+     hash = "sha256-koz7C63oHVfrhrf9lfdUqw6idJWi21XRKQnb5PdoEb4=";
