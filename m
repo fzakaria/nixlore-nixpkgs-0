@@ -1,15 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] kimai: add an upstream patch to fix CVE-2026-28685
-Date: Sat, 21 Mar 2026 19:22:38 +0000
-Message-ID: <499270.merged.1774120958@nixpkgs.nixlore.dev>
-In-Reply-To: <499270@nixpkgs.nixlore.dev>
-References: <499270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xperifirm: init at 5.8.1
+Date: Sat, 21 Mar 2026 19:32:36 +0000
+Message-ID: <499538.rc2970049766@nixpkgs.nixlore.dev>
+In-Reply-To: <499538.patch.5d4ba9cc6d49@nixpkgs.nixlore.dev>
+References: <499538@nixpkgs.nixlore.dev> <499538.patch.5d4ba9cc6d49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499270
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499538#discussion_r2970049766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d0121796c5237a80f4379431de1a572eacf593a0.
+> diff --git a/pkgs/by-name/xp/xperifirm/package.nix b/pkgs/by-name/xp/xperifirm/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +      --suffix GTK_PATH : "${gnome-themes-extra}/lib/gtk-2.0" \
+> +      --set GTK2_RC_FILES "$out/etc/gtk-2.0/gtkrc"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Allows you to download the current firmware for all Sony Xperia-line smartphones, tablets and accessories released since 2013 (excluding Xperia R1/R1 Plus).";
+
+```suggestion
+    description = "Allows you to download the current firmware for all Sony Xperia-line smartphones, tablets and accessories released since 2013 (excluding Xperia R1/R1 Plus)";
+```
