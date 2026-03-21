@@ -1,132 +1,45 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] critiq: init at 1.12.6
-Date: Sat, 21 Mar 2026 01:09:03 +0000
-Message-ID: <501812.patch.44276b8b4feb@nixpkgs.nixlore.dev>
-In-Reply-To: <501812@nixpkgs.nixlore.dev>
-References: <501812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archey4: init at 4.15.0.0
+Date: Sat, 21 Mar 2026 01:09:22 +0000
+Message-ID: <501813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501812/commits/44276b8b4feb9ea9a18fc0dae51261b430b0537c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501813
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/critiq/package.nix | 107 +++++++++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/cr/critiq/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/cr/critiq/package.nix b/pkgs/by-name/cr/critiq/package.nix
-new file mode 100644
-index 000000000000..fac7c362cfcb
---- /dev/null
-+++ b/pkgs/by-name/cr/critiq/package.nix
-@@ -0,0 +1,107 @@
-+{
-+  alsa-lib,
-+  autoPatchelfHook,
-+  cups,
-+  dpkg,
-+  fetchurl,
-+  gtk3,
-+  lib,
-+  libgbm,
-+  libsecret,
-+  makeBinaryWrapper,
-+  musl,
-+  nss,
-+  stdenvNoCC,
-+  undmg,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "critiq";
-+  version = "1.12.6";
-+
-+  src = fetchurl (
-+    finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}")
-+  );
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ]
-+  ++ (
-+    if stdenvNoCC.hostPlatform.isLinux then
-+      [
-+        autoPatchelfHook
-+        dpkg
-+      ]
-+    else
-+      [ undmg ]
-+  );
-+
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    alsa-lib
-+    cups
-+    gtk3
-+    libgbm
-+    libsecret
-+    musl
-+    nss
-+  ];
-+
-+  sourceRoot = lib.optionalString stdenvNoCC.hostPlatform.isDarwin "Critiq.app";
-+
-+  unpackPhase = lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
-+    runHook preUnpack
-+
-+    dpkg-deb --extract $src $out
-+
-+    runHook postUnpack
-+  '';
-+
-+  postInstall = ''
-+    mkdir --parents $out/bin
-+  ''
-+  + lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
-+    mv $out/usr/share $out
-+    rmdir $out/usr
-+    makeWrapper $out/opt/Critiq/critiq $out/bin/critiq \
-+      --prefix PATH : $PATH
-+  ''
-+  + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
-+    mkdir -p "$out"/Applications
-+    cp -r . "$out"/Applications/Critiq.app
-+    makeWrapper "$out"/Applications/Critiq.app/Contents/MacOS/Critiq "$out"/bin/critiq
-+  '';
-+
-+  passthru.sources =
-+    let
-+      baseUrl = "https://downloads.getcritiq.dev/releases/v${finalAttrs.version}";
-+    in
-+    {
-+      aarch64-darwin = {
-+        url = "${baseUrl}/Critiq_${finalAttrs.version}_arm64.dmg";
-+        hash = "sha256-CGAWKui/Rq09suX+ykHdawJJD9/106FF4JThuwiLRnk=";
-+      };
-+      x86_64-linux = {
-+        url = "${baseUrl}/Critiq.deb";
-+        hash = "sha256-5WC1EikwXAg9G2+pDJsq7JzEUWFPc+kaht0fBSjmhq0=";
-+      };
-+    };
-+
-+  meta = {
-+    description = "Native Git client for code review";
-+    longDescription = ''
-+      Compare branches, review PRs with inline comments, trace history
-+      with blame, full language support and symbol indexing all in one
-+      native workspace.
-+    '';
-+    homepage = "https://getcritiq.dev";
-+    license = lib.licenses.unfree;
-+    mainProgram = "critiq";
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    platforms = lib.attrNames finalAttrs.passthru.sources;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501813
+base-commit: 8846d18cddfd9bc99e04ed82e5b5d3f04c8ee1aa
