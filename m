@@ -1,22 +1,16 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] wpewebkit,webkitgtk_{6_0,4_1}: refactor to unified common.nix; add webkit WPE Port
-Date: Sat, 21 Mar 2026 07:18:23 +0000
-Message-ID: <501400.r3984003482@nixpkgs.nixlore.dev>
-In-Reply-To: <501400@nixpkgs.nixlore.dev>
-References: <501400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgx: init at 0.7.0
+Date: Sat, 21 Mar 2026 08:15:45 +0000
+Message-ID: <501326.c4102822401@nixpkgs.nixlore.dev>
+In-Reply-To: <501326@nixpkgs.nixlore.dev>
+References: <501326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400#pullrequestreview-3984003482
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501326#issuecomment-4102822401
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This PR and `webkitgtk` share the same upstream codebase. Rather than maintaining two separate top-level packages that will inevitably drift, it might make sense to:
-
-1. Introduce a single `webkit` package (or a shared `common.nix`) that captures the common build logic
-2. Have `webkitgtk` and `wpewebkit` as thin wrappers selecting the appropriate port via `-DPORT=GTK` / `-DPORT=WPE` + additional CMake flags
-
-This would avoid duplicating the dependency list and make future updates easier to apply to both ports at once.
+Successfully created backport PR for `release-25.11`:
+- #501880
