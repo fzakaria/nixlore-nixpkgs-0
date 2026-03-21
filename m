@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] moz-idb-edit: init at unstable-2025-10-13
-Date: Sat, 21 Mar 2026 06:45:22 +0000
-Message-ID: <501762.rc2969232076@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 06:46:08 +0000
+Message-ID: <501762.rc2969232825@nixpkgs.nixlore.dev>
 In-Reply-To: <501762.patch.7649f068809e@nixpkgs.nixlore.dev>
 References: <501762@nixpkgs.nixlore.dev> <501762.patch.7649f068809e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501762#discussion_r2969232076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501762#discussion_r2969232825
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,8 +17,14 @@ Content-Transfer-Encoding: 8bit
 > +{
 > +  lib,
 > +  python3,
+> +  fetchgit,
+> +}:
+> +
+> +with python3.pkgs;
 
-prolly nitpick (don't remember if it's documented), but `python3Packages` is easier to override if someone needs to customize smth
+
+`with` before attrsets (especially `with lib;`, _especially_ file-wide ones, _**especially**_ multiple ones) has been abused to death in the past and is now frowned upon[^1]
+
+[^1]: `with` before small scopes, like lists, is fine
 ```suggestion
-  python3Packages,
 ```
