@@ -1,15 +1,16 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ovftool: fix fetching
-Date: Sat, 21 Mar 2026 22:42:14 +0000
-Message-ID: <500608.merged.1774132934@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 22:42:53 +0000
+Message-ID: <500608.c4104688538@nixpkgs.nixlore.dev>
 In-Reply-To: <500608@nixpkgs.nixlore.dev>
 References: <500608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500608
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500608#issuecomment-4104688538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac16d739e5a4183362510084288c35d5f61c9ac6.
+Successfully created backport PR for `release-25.11`:
+- #502051
