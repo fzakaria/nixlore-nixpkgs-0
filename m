@@ -1,40 +1,48 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 26.5.5 -> 26.5.6
-Date: Sat, 21 Mar 2026 15:23:00 +0000
-Message-ID: <501971.patch.f9c53749f801@nixpkgs.nixlore.dev>
-In-Reply-To: <501971@nixpkgs.nixlore.dev>
-References: <501971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove savtrip from the beam team
+Date: Sat, 21 Mar 2026 15:24:04 +0000
+Message-ID: <501972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501971/commits/f9c53749f8018e401cbce1e91a3b9caae8609300
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501972
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/keycloak/keycloak/releases/tag/26.5.6
-Full changelog: https://github.com/keycloak/keycloak/compare/26.5.5...26.5.6
+Still a maintainer on other packages but no longer require maintainer status on beam team.
 
-(cherry picked from commit af0b3d6e368ea4623f0bd62eb25b96154de51d11)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index c9b45b475fe5..f23b6ec54046 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keycloak";
--  version = "26.5.5";
-+  version = "26.5.6";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
--    hash = "sha256-k6keuENMQ1S+4YN67E6vc48W8x4Le0Bw9E1+UBLyxh0=";
-+    hash = "sha256-lkBSzM0kPYe3301EJkY/NShaKpBz+7NuAK/MPNLwMX4=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/501972
+base-commit: 5178a470f3644d4ed38ffa055f1820d758604ec7
