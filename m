@@ -1,48 +1,54 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ascii: 3.31 -> 3.32
-Date: Sat, 21 Mar 2026 23:57:28 +0000
-Message-ID: <502069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ascii: 3.31 -> 3.32
+Date: Sat, 21 Mar 2026 23:57:29 +0000
+Message-ID: <502069.patch.04580fc37da7@nixpkgs.nixlore.dev>
+In-Reply-To: <502069@nixpkgs.nixlore.dev>
+References: <502069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502069/commits/04580fc37da736fe27b83dff992ee71148c6fee7
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/esr/ascii/-/compare/3.31...3.32?from_project_id=11422203
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502069
-base-commit: e23feebdb9554980c4aac19d89c7a6b8d61ec90a
+ pkgs/by-name/as/ascii/package.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/as/ascii/package.nix b/pkgs/by-name/as/ascii/package.nix
+index 386729bb5288..66a3bdddbc4b 100644
+--- a/pkgs/by-name/as/ascii/package.nix
++++ b/pkgs/by-name/as/ascii/package.nix
+@@ -8,26 +8,22 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ascii";
+-  version = "3.31";
++  version = "3.32";
+ 
+   src = fetchFromGitLab {
+     owner = "esr";
+     repo = "ascii";
+     tag = finalAttrs.version;
+-    hash = "sha256-fXVREwjiSpLdwNAm6hbuPiCNFqFlpeBiwKsXGaMiY6s=";
++    hash = "sha256-dqleZdqJIjwUy6Ky0329iLfYSluAgHs68LHgLkQcu5Y=";
+   };
+ 
+   nativeBuildInputs = [
+     asciidoctor
+   ];
+ 
+-  prePatch = ''
+-    sed -i -e "s|^PREFIX = .*|PREFIX = $out|" Makefile
+-  '';
+-
+-  preInstall = ''
+-    mkdir -vp "$out/bin" "$out/share/man/man1"
+-  '';
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
+ 
+   passthru.updateScript = gitUpdater { };
+ 
