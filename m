@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ndonfris.fish-lsp: 0.1.19 -> 0.1.20
-Date: Sat, 21 Mar 2026 08:12:23 +0000
-Message-ID: <501879.patch.8a6e2b1e0e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <501879@nixpkgs.nixlore.dev>
-References: <501879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rgx: init at 0.7.0
+Date: Sat, 21 Mar 2026 08:15:43 +0000
+Message-ID: <501880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501879/commits/8a6e2b1e0e5bd2072b7b1c684f184b2da62749d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/ndonfris.fish-lsp/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #501326.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ndonfris.fish-lsp/default.nix b/pkgs/applications/editors/vscode/extensions/ndonfris.fish-lsp/default.nix
-index 099e2a4b2ca8..85066de0f914 100644
---- a/pkgs/applications/editors/vscode/extensions/ndonfris.fish-lsp/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ndonfris.fish-lsp/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ndonfris";
-     name = "fish-lsp";
--    version = "0.1.19";
--    hash = "sha256-xvt8pI+Esqm4klOzSa2GPd4y00lTED5uN+VFCHTY56w=";
-+    version = "0.1.20";
-+    hash = "sha256-aDqAbzWaMJ1k/2Pu3j+WRaIGMrS6J2bImbSfBmelDKM=";
-   };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501880
+base-commit: 7fbf1d6172b32857a1aa3c778c8c3bf1451f73c1
