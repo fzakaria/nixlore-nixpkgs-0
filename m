@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfsTools: 4.7.4 -> 4.7.5
-Date: Sat, 21 Mar 2026 17:04:32 +0000
-Message-ID: <495688.c4103731757@nixpkgs.nixlore.dev>
-In-Reply-To: <495688@nixpkgs.nixlore.dev>
-References: <495688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butane: 0.26.0 -> 0.27.0
+Date: Sat, 21 Mar 2026 17:04:33 +0000
+Message-ID: <496041.c4103731785@nixpkgs.nixlore.dev>
+In-Reply-To: <496041@nixpkgs.nixlore.dev>
+References: <496041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495688#issuecomment-4103731757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496041#issuecomment-4103731785
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
