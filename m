@@ -1,49 +1,37 @@
-From: "gigamonster256" <gigamonster256@users.noreply.github.com>
+From: "Caleb Norton" <n0603919@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.uploadserver: init at 6.0.1
-Date: Sat, 21 Mar 2026 21:03:42 +0000
-Message-ID: <502032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add gigamonster256
+Date: Sat, 21 Mar 2026 21:03:43 +0000
+Message-ID: <502032.patch.26b4ea433f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <502032@nixpkgs.nixlore.dev>
+References: <502032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502032/commits/26b4ea433f8bd206ae9645122b2a0d40c32a0096
 X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python's http.server extended to include a file upload page at /upload
-https://github.com/Densaugeo/uploadserver
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502032
-base-commit: 82648ce63b377a06483b22146b2c62c77ea41cb4
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fca8333325bf..27bd6e74a195 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9683,6 +9683,14 @@
+     github = "Gigahawk";
+     githubId = 10356230;
+   };
++  gigamonster256 = {
++    email = "n0603919@outlook.com";
++    github = "gigamonster256";
++    githubId = 19415285;
++    matrix = "@gigamonster256:matrix.org";
++    name = "Caleb Norton";
++    keys = [ { fingerprint = "483A 112B 3567 C4F0 DF89  74E1 D776 F570 2D7E 83AB"; } ];
++  };
+   giggio = {
+     email = "giggio@giggio.net";
+     github = "giggio";
