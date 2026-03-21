@@ -1,60 +1,75 @@
 From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fmodstudio: init at 2.03.12
-Date: Sat, 21 Mar 2026 02:37:29 +0000
-Message-ID: <501824.patch.b93135673709@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fmodstudioapi: init at 2.03.12
+Date: Sat, 21 Mar 2026 02:37:30 +0000
+Message-ID: <501824.patch.a2653a987d25@nixpkgs.nixlore.dev>
 In-Reply-To: <501824@nixpkgs.nixlore.dev>
 References: <501824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501824/commits/b9313567370922c35d8387862075497b70d3a54a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501824/commits/a2653a987d25024e363f02fdae0ef75a406da5c3
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fm/fmodstudio/package.nix | 145 +++++++++++++++++++++++++
- pkgs/by-name/fm/fmodstudio/update.sh   |  50 +++++++++
- 2 files changed, 195 insertions(+)
- create mode 100644 pkgs/by-name/fm/fmodstudio/package.nix
- create mode 100755 pkgs/by-name/fm/fmodstudio/update.sh
+ pkgs/by-name/fm/fmodstudioapi/package.nix | 222 ++++++++++++++++++++++
+ pkgs/by-name/fm/fmodstudioapi/update.sh   |  50 +++++
+ 2 files changed, 272 insertions(+)
+ create mode 100644 pkgs/by-name/fm/fmodstudioapi/package.nix
+ create mode 100755 pkgs/by-name/fm/fmodstudioapi/update.sh
 
-diff --git a/pkgs/by-name/fm/fmodstudio/package.nix b/pkgs/by-name/fm/fmodstudio/package.nix
+diff --git a/pkgs/by-name/fm/fmodstudioapi/package.nix b/pkgs/by-name/fm/fmodstudioapi/package.nix
 new file mode 100644
-index 000000000000..723eeb02e0b0
+index 000000000000..5d16f1f72d31
 --- /dev/null
-+++ b/pkgs/by-name/fm/fmodstudio/package.nix
-@@ -0,0 +1,145 @@
++++ b/pkgs/by-name/fm/fmodstudioapi/package.nix
+@@ -0,0 +1,222 @@
 +{
 +  lib,
-+  stdenvNoCC,
 +  stdenv,
++  stdenvNoCC,
 +  runCommand,
-+  curl,
-+  jq,
++  versionCheckHook,
++  copyDesktopItems,
++  makeDesktopItem,
 +  cacert,
-+  dpkg,
++  jq,
 +  _7zz,
 +  autoPatchelfHook,
++  curl,
 +  qt6,
 +  icu56,
-+  darwin,
-+  withDoc ? false, # 14M
-+  withExamples ? false, # 53M
++  withFsbank ? withFsbankTool,
++  withStudio ? true,
++  withFsbankTool ? false,
++  withFmodProfiler ? false,
++  withResonanceAudio ? false,
++  withFmodHaptics ? false,
++  withDoc ? false,
 +}:
 +
 +let
 +  isLinux = stdenv.hostPlatform.isLinux;
 +in
++
++assert
++  !isLinux
++  || stdenv.hostPlatform.isx86_64
++  || !withFsbankTool && !withFmodProfiler && !withResonanceAudio;
++assert !isLinux || withFsbank || !withFsbankTool;
++assert !isLinux || stdenv.hostPlatform.isx86 || !withFsbank;
++assert isLinux || !withFmodHaptics;
++
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "fmodstudio";
++  pname = "fmodstudioapi";
 +  version = "2.03.12";
 +
 +  src =
-+    runCommand "fmodstudio-download"
++    runCommand "fmodstudioapi-download"
 +      {
-+        name = "fmodstudio${lib.replaceString "." "" finalAttrs.version}${
-+          if isLinux then "linux64-installer.deb" else "mac-installer.dmg"
++        name = "fmodstudioapi${lib.replaceString "." "" finalAttrs.version}${
++          if isLinux then "linux.tar.gz" else "mac-installer.dmg"
 +        }";
 +        nativeBuildInputs = [
 +          curl
@@ -65,16 +80,16 @@ index 000000000000..723eeb02e0b0
 +        outputHashMode = "flat";
 +        outputHash =
 +          if isLinux then
-+            "sha256-jV1GqVqcvRMtK5zgnG4ENbpM3zGm106YfldoG4Ptq8c="
++            "sha256-Wz5LJnXRZN7GaFwTT9tbyZiRkgyJr93C1LdFyFH5THI="
 +          else
-+            "sha256-3lUXnHn4qrZa84z6c6RNtD6Yo3oRHLrswBBkyLzSi2c=";
++            "sha256-uHDXO8WCLpYpvOX9Y495QidbTvquW4+EjyMb5YMumYs=";
 +        impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
 +          "NIX_FMOD_USERNAME"
 +          "NIX_FMOD_PASSWORD"
 +          "NIX_FMOD_USER"
 +          "NIX_FMOD_TOKEN"
 +        ];
-+        upstreamPath = "files/fmodstudio/tool/${if isLinux then "Linux" else "Mac"}/";
++        upstreamPath = "files/fmodstudio/api/${if isLinux then "Linux" else "Mac"}/";
 +      }
 +      ''
 +        if [[ -z "$NIX_FMOD_TOKEN" ]] || [[ -z "$NIX_FMOD_USER" ]]; then
@@ -103,78 +118,140 @@ index 000000000000..723eeb02e0b0
 +
 +  nativeBuildInputs =
 +    if isLinux then
-+      [
-+        dpkg
-+        autoPatchelfHook
-+        qt6.wrapQtAppsHook
-+      ]
++      [ autoPatchelfHook ] ++ lib.optionals (withFsbankTool || withFmodProfiler) [ qt6.wrapQtAppsHook ]
 +    else
-+      [ _7zz ] ++ lib.optional (!withDoc || !withExamples) darwin.autoSignDarwinBinariesHook;
++      [ _7zz ];
 +
-+  buildInputs = lib.optionals isLinux [
-+    stdenv.cc.cc
-+    icu56
-+    qt6.qtbase
-+    qt6.qtwebengine
-+  ];
++  buildInputs = lib.optionals isLinux (
++    [ stdenv.cc.cc ]
++    ++ lib.optionals (withFsbankTool || withFmodProfiler) [
++      icu56
++      qt6.qtbase
++    ]
++  );
 +
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString isLinux ''
-+    mkdir -p $out/{bin,opt/fmodstudio/lib}
-+    ${lib.optionalString withDoc "cp -ar opt/fmodstudio/documentation $out/opt/fmodstudio"}
-+    ${lib.optionalString withExamples "cp -ar opt/fmodstudio/examples $out/opt/fmodstudio"}
-+    cp -ar opt/fmodstudio/{Plugins,Scripts,fmodstudio{,cl}} $out/opt/fmodstudio
-+    cp -a opt/fmodstudio/lib/lib{fsbvorbis,opus,studio}.* $out/opt/fmodstudio/lib
-+    cp -ar usr/* $out
-+    ln -s $out/opt/fmodstudio/fmodstudio{,cl} -t $out/bin
-+  ''
-+  + lib.optionalString (!isLinux) ''
-+    mkdir -p $out/{Applications,bin}
-+    cp -ar "FMOD Studio.app" $out/Applications
-+    ${lib.optionalString (
-+      !withDoc
-+    ) "rm -r \"$out/Applications/FMOD Studio.app/Contents/Resources/documentation\""}
-+    ${lib.optionalString (
-+      !withExamples
-+    ) "rm -r \"$out/Applications/FMOD Studio.app/Contents/Resources/examples\""}
-+    tee > $out/bin/fmodstudio <<EOF
-+    #!/bin/sh
-+    exec open -n "$out/Applications/FMOD Studio.app" --args "\$@"
-+    EOF
-+    chmod +x $out/bin/fmodstudio
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
++  installPhase =
++    let
++      libPath =
++        if isLinux then
++          {
++            i386 = "x86/";
++            x86_64 = "x86_64/";
++            arm = "arm/";
++            arm64 = "arm64/";
++          }
++          .${stdenvNoCC.hostPlatform.linuxArch}
++        else
++          "";
++    in
++    ''
++      runHook preInstall
 +
-+  preFixup = lib.optionalString isLinux ''
-+    substituteInPlace $out/share/applications/fmodstudio.desktop \
-+      --replace-fail Exec=/opt/fmodstudio/fmodstudio Exec=fmodstudio
-+  '';
++      install -Dm644 doc/LICENSE.TXT -t $out/share/licenses/fmodstudioapi
++      mkdir -p $out/{include,lib}
++      cp -a api/core/lib/${libPath}* $out/lib
++      cp -a api/core/inc/* $out/include
++    ''
++    + lib.optionalString withStudio ''
++      cp -a api/studio/lib/${libPath}* $out/lib
++      cp -a api/studio/inc/* $out/include
++    ''
++    + lib.optionalString withFsbank ''
++      cp -a api/fsbank/lib/${libPath}* $out/lib
++      cp -a api/fsbank/inc/* $out/include
++    ''
++    + lib.optionalString withDoc ''
++      mkdir -p $out/share/doc
++      cp -r "doc/FMOD API User Manual" $out/share/doc
++    ''
++    + lib.optionalString (isLinux && withFsbankTool) ''
++      install -Dm755 bin/fsbank{,_gui} -t $out/bin
++    ''
++    + lib.optionalString (!isLinux && withFsbankTool) ''
++      mkdir -p $out/{Applications,bin}
++      cp -r "tools/FSBank.app" $out/Applications
++      tee > $out/bin/fsbank_gui <<EOF
++      #!/bin/sh
++      exec open -n "$out/Applications/FSBank.app" --args "\$@"
++      EOF
++      chmod +x $out/bin/fsbank_gui
++    ''
++    + lib.optionalString (isLinux && withFmodProfiler) ''
++      install -Dm755 bin/fmodprofiler -t $out/bin
++    ''
++    + lib.optionalString (!isLinux && withFmodProfiler) ''
++      mkdir -p $out/{Applications,bin}
++      cp -r "tools/FMOD Profiler.app" $out/Applications
++      tee > $out/bin/fmodprofiler <<EOF
++      #!/bin/sh
++      exec open -n "$out/Applications/FMOD Profiler.app" --args "\$@"
++      EOF
++      chmod +x $out/bin/fmodprofiler
++    ''
++    + lib.optionalString withResonanceAudio ''
++      cp -a plugins/resonance_audio/lib/* $out/lib
++      cp -a plugins/resonance_audio/inc/* $out/include
++      install -Dm644 plugins/resonance_audio/license.txt -t $out/share/licenses/fmodstudioapi/resonance_audio
++    ''
++    + lib.optionalString withFmodHaptics ''
++      cp -a plugins/fmod_haptics/lib/* $out/lib
++    ''
++    + ''
++      runHook postInstall
++    '';
++
++  desktopItems =
++    lib.optional withFsbankTool (makeDesktopItem {
++      name = "fsbank";
++      exec = "fsbank_gui";
++      desktopName = "FSBank";
++      comment = "FMOD SoundBank Generator";
++      categories = [
++        "AudioVideo"
++        "Audio"
++      ];
++    })
++    ++ lib.optional withFmodProfiler (makeDesktopItem {
++      name = "fmodprofiler";
++      exec = "fmodprofiler";
++      desktopName = "FMOD Profiler";
++      categories = [
++        "AudioVideo"
++        "Audio"
++      ];
++    });
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = withFsbankTool && isLinux;
++  versionCheckProgram = "${placeholder "out"}/bin/fsbank";
++  versionCheckProgramArg = "-help";
 +
 +  meta = {
-+    description = "Desktop application for creation of adaptive audio";
++    description = "Library for integration of the FMOD run-time with custom engines";
 +    homepage = "https://www.fmod.com";
-+    downloadPage = "https://www.fmod.com/download#fmodstudio";
-+    changelog = "https://www.fmod.com/docs/${finalAttrs.version}/studio/welcome-to-fmod-studio-revision-history.html";
++    downloadPage = "https://www.fmod.com/download#fmodengine";
++    changelog = "https://www.fmod.com/docs/${finalAttrs.version}/api/welcome-revision-history.html";
 +    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ ulysseszhan ];
 +    platforms = [
 +      "x86_64-linux"
++      "i686-linux"
++      "aarch64-linux"
++      "armv7l-linux"
 +      "x86_64-darwin"
 +      "aarch64-darwin"
 +    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "fmodstudio";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode
++    ];
 +  };
 +})
-diff --git a/pkgs/by-name/fm/fmodstudio/update.sh b/pkgs/by-name/fm/fmodstudio/update.sh
+diff --git a/pkgs/by-name/fm/fmodstudioapi/update.sh b/pkgs/by-name/fm/fmodstudioapi/update.sh
 new file mode 100755
-index 000000000000..5e3e9f1f4dd6
+index 000000000000..d2998a89deb8
 --- /dev/null
-+++ b/pkgs/by-name/fm/fmodstudio/update.sh
++++ b/pkgs/by-name/fm/fmodstudioapi/update.sh
 @@ -0,0 +1,50 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p curl jq
@@ -184,7 +261,7 @@ index 000000000000..5e3e9f1f4dd6
 +set -euo pipefail
 +
 +attr() {
-+  nix-instantiate --eval -A fmodstudio.$1 ${2:+--system $2} --json | jq -r
++  nix-instantiate --eval -A fmodstudioapi.$1 ${2:+--system $2} --json | jq -r
 +}
 +
 +read -p "Enter FMOD username/email: " username
@@ -208,7 +285,7 @@ index 000000000000..5e3e9f1f4dd6
 +
 +old_version=$(attr version)
 +new_version=$(curl -s "https://www.fmod.com/api-downloads" "${token[@]}" \
-+  | jq -r '.downloads.categories[] | select(.title == "FMOD Studio") | .products[0].versions | max_by(.version) | .version')
++  | jq -r '.downloads.categories[] | select(.title == "FMOD Engine") | .products[0].versions | max_by(.version) | .version')
 +if [[ "$new_version" == "$old_version" ]]; then
 +  echo "Already up to date"
 +  exit 0
