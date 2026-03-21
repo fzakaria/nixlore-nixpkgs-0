@@ -1,46 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goupile: move NIX_CFLAGS_COMPILE into env for structuredAttrs
-Date: Sat, 21 Mar 2026 23:30:07 +0000
-Message-ID: <502062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goupile: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Sat, 21 Mar 2026 23:30:08 +0000
+Message-ID: <502062.patch.41e30226dd10@nixpkgs.nixlore.dev>
+In-Reply-To: <502062@nixpkgs.nixlore.dev>
+References: <502062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502062/commits/41e30226dd102470de86124de965f52223d56ddb
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502062
-base-commit: 325aa771e3453ef9c3b6f94f63f333db749ad467
+ pkgs/by-name/go/goupile/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/go/goupile/package.nix b/pkgs/by-name/go/goupile/package.nix
+index a99a5f88539e..91bf214ed0ab 100644
+--- a/pkgs/by-name/go/goupile/package.nix
++++ b/pkgs/by-name/go/goupile/package.nix
+@@ -43,7 +43,9 @@ stdenv'.mkDerivation (finalAttrs: {
+   ];
+ 
+   # pipe2() is only exposed with _GNU_SOURCE
+-  NIX_CFLAGS_COMPILE = [ "-D_GNU_SOURCE" ];
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-D_GNU_SOURCE"
++  ];
+ 
+   buildPhase = ''
+     runHook preBuild
