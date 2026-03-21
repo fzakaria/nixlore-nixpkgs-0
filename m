@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] butane: 0.26.0 -> 0.27.0
-Date: Sat, 21 Mar 2026 17:12:59 +0000
-Message-ID: <496041.merged.1774113179@nixpkgs.nixlore.dev>
-In-Reply-To: <496041@nixpkgs.nixlore.dev>
-References: <496041@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_openafs:_1.8.14_=E2=86=92_1.8.15?=
+Date: Sat, 21 Mar 2026 17:26:24 +0000
+Message-ID: <495924.merged.1774113984@nixpkgs.nixlore.dev>
+In-Reply-To: <495924@nixpkgs.nixlore.dev>
+References: <495924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496041
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76268fa94d130d06eff2057a2e31571922037be9.
+Merged into master as 9325ab5b7809fe39fcb8c1f851e1bb30a17a35da.
