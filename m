@@ -1,48 +1,42 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.46.1 -> 0.46.2
-Date: Sat, 21 Mar 2026 08:29:16 +0000
-Message-ID: <501885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.46.1 -> 0.46.2
+Date: Sat, 21 Mar 2026 08:29:17 +0000
+Message-ID: <501885.patch.54b9582d13af@nixpkgs.nixlore.dev>
+In-Reply-To: <501885@nixpkgs.nixlore.dev>
+References: <501885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501885/commits/54b9582d13af461680f6d6fdae4ee138dfd60d23
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes 
+Changelog:
+https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes
 Diff: https://github.com/kovidgoyal/kitty/compare/v0.46.1...v0.46.2
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501885
-base-commit: c5ddcb8a1028f7f83cce8781cecc5aee65886dc6
+ pkgs/by-name/ki/kitty/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index ffc34485e77c..b993a6140ac5 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -51,14 +51,14 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.46.1";
++  version = "0.46.2";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     tag = "v${version}";
+-    hash = "sha256-cGMmzddP+YsyEl9IDt4rtChYZeh9n/7RfWJ87Evv6Tc=";
++    hash = "sha256-x+jBQrg3Iaj6PLMF1hIjS46odxv5GxPMcvC9JddYCHo=";
+   };
+ 
+   goModules =
