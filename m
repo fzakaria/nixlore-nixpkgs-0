@@ -1,117 +1,55 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-js: 3.21.4 -> 4.0.2
-Date: Sat, 21 Mar 2026 03:12:50 +0000
-Message-ID: <501832.patch.5fecdfd3e015@nixpkgs.nixlore.dev>
-In-Reply-To: <501832@nixpkgs.nixlore.dev>
-References: <501832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netifd: unstable-2023-11-27 -> 0-unstable-2026-02-26
+Date: Sat, 21 Mar 2026 03:13:16 +0000
+Message-ID: <501833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501832/commits/5fecdfd3e015c11c17a2b4bf4a435b0216a75c53
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501833
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protoc-gen-js/package.nix | 53 ++++++++++-------------
- 1 file changed, 22 insertions(+), 31 deletions(-)
+Updated to latest HEAD to fix cmake 4 compilation problem.
 
-diff --git a/pkgs/by-name/pr/protoc-gen-js/package.nix b/pkgs/by-name/pr/protoc-gen-js/package.nix
-index 5d16360767f7..a212e1291304 100644
---- a/pkgs/by-name/pr/protoc-gen-js/package.nix
-+++ b/pkgs/by-name/pr/protoc-gen-js/package.nix
-@@ -1,6 +1,5 @@
- {
-   stdenv,
--  gcc14Stdenv,
-   lib,
-   buildBazelPackage,
-   bazel_7,
-@@ -8,65 +7,57 @@
-   cctools,
- }:
- 
--let
--  # fails to build with gcc15, see https://github.com/NixOS/nixpkgs/issues/475586
--  buildBazelPackage' =
--    if stdenv.cc.isGNU then
--      buildBazelPackage.override {
--        stdenv = gcc14Stdenv;
--      }
--    else
--      buildBazelPackage;
--in
--buildBazelPackage' rec {
-+buildBazelPackage rec {
-   pname = "protoc-gen-js";
--  version = "3.21.4";
-+  version = "4.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "protobuf-javascript";
--    rev = "v${version}";
--    hash = "sha256-eIOtVRnHv2oz4xuVc4aL6JmhpvlODQjXHt1eJHsjnLg=";
-+    tag = "v${version}";
-+    hash = "sha256-vFTR7dwquZht4st90bFQ9CJMYBPbL+DWO0uQ3xsXIBU=";
-   };
- 
-   bazel = bazel_7;
-   bazelTargets = [ "generator:protoc-gen-js" ];
--  bazelBuildFlags = lib.optionals stdenv.cc.isClang [
--    "--cxxopt=-x"
--    "--cxxopt=c++"
--    "--host_cxxopt=-x"
--    "--host_cxxopt=c++"
-+  bazelBuildFlags = [
-+    # error: module zlib~//:z does not depend on a module exporting 'stddef.h'
-+    "--features=-module_maps"
-+    # error: module abseil-cpp~//absl/crc:crc_internal does not depend on a module exporting 'arm_acle.h'
-+    "--host_features=-module_maps"
-+    # error: 'clock_gettime' is only available on macOS 10.12 or newer
-+    "--macos_minimum_os=10.12"
-+    "--host_macos_minimum_os=10.12"
-   ];
--  removeRulesCC = false;
--  removeLocalConfigCC = false;
- 
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    LIBTOOL = "${cctools}/bin/libtool";
-+    LIBTOOL = lib.getExe' cctools "libtool";
-   };
- 
-   fetchAttrs = {
--    preInstall = ''
--      rm -rv "$bazelOut/external/host_platform"
--    '';
--
--    hash = "sha256-znkwUs984vbinz/BLo1uxQ+PvxkpXo719lJu4TD1Vmg=";
-+    hash = "sha256-Oy7FiOCDmDBBPfKvkz8JTDt45iw8uJvgUvCAnhay4Bw=";
-   };
- 
-   buildAttrs.installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     install -Dm755 bazel-bin/generator/protoc-gen-js $out/bin/
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
-     description = "Protobuf plugin for generating JavaScript code";
-     mainProgram = "protoc-gen-js";
-     homepage = "https://github.com/protocolbuffers/protobuf-javascript";
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = with lib.platforms; linux ++ darwin;
-     license = with lib.licenses; [
-       asl20
-       bsd3
-     ];
--    sourceProvenance = [ lib.sourceTypes.fromSource ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      prince213
-+    ];
-   };
- }
+Per OpenWrt's package [Makefile](https://github.com/openwrt/openwrt/blob/b9299ae0e7b939659d2549fe1e69768eeb1cf944/package/network/config/netifd/Makefile#L24) this should link to their `libnl-tiny` fork. It contains some debug functions called by netifd such as `nl_socket_set_tx_debug_cb` and `nl_socket_set_rx_debug_cb` which isn't in upstream libnl.
+
+The `maybe-uninitialized` error seems to not trigger with current gcc, thus also removed the CFLAGS.
+
+Ref #445447
+Ref #452993
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501833
+base-commit: d4fb0d80e14a26bfde150b85f5a795328aa95803
