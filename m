@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-linode: init at 5.4.0
-Date: Sat, 21 Mar 2026 14:35:04 +0000
-Message-ID: <481297.merged.1774103704@nixpkgs.nixlore.dev>
-In-Reply-To: <481297@nixpkgs.nixlore.dev>
-References: <481297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
+Date: Sat, 21 Mar 2026 21:37:00 +0000
+Message-ID: <481455.r3986895225@nixpkgs.nixlore.dev>
+In-Reply-To: <481455@nixpkgs.nixlore.dev>
+References: <481455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481297
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#pullrequestreview-3986895225
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e52d49a2ad3176914527e2929373674d472bc311.
+Approved.
+
+Reviewed-by: repparw <repparw@users.noreply.github.com>
