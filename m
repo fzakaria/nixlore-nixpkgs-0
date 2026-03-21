@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telemt: init at 3.3.15
-Date: Sat, 21 Mar 2026 01:39:27 +0000
-Message-ID: <501040.c4101785494@nixpkgs.nixlore.dev>
-In-Reply-To: <501040@nixpkgs.nixlore.dev>
-References: <501040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix-apple: init at 3.13.0
+Date: Sat, 21 Mar 2026 02:52:14 +0000
+Message-ID: <500784.rc2968793931@nixpkgs.nixlore.dev>
+In-Reply-To: <500784.rc2948809098@nixpkgs.nixlore.dev>
+References: <500784@nixpkgs.nixlore.dev> <500784.rc2948809098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501040#issuecomment-4101785494
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500784#discussion_r2968793931
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ki/kiwix-apple/package.nix b/pkgs/by-name/ki/kiwix-apple/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  meta = {
+> +    description = "Offline reader for Web content";
+> +    mainProgram = "kiwix";
+> +    platforms = lib.platforms.darwin;
+> +    homepage = "https://get.kiwix.org/en/solutions/applications/";
+> +    downloadPage = "https://get.kiwix.org/en/solutions/applications/kiwix-reader/";
+> +    changelog = "https://github.com/kiwix/kiwix-apple/releases/tag/${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Plus;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6595
+Confirmed that GPLv3+ is the license
