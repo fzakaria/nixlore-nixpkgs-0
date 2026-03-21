@@ -1,34 +1,51 @@
-From: "weriomat" <engel@weriomat.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] syncstorage-rs: add weriomat as maintainer
-Date: Sat, 21 Mar 2026 13:19:51 +0000
-Message-ID: <501943.patch.c2c2e67f864d@nixpkgs.nixlore.dev>
-In-Reply-To: <501943@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycangjie: fix build with non-default python versions
+Date: Sat, 21 Mar 2026 13:19:55 +0000
+Message-ID: <501944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943/commits/c2c2e67f864dfc9ea9de3f9cd887dcd93601084f
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501944
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncstorage-rs/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+`find_installation()` without the `name_or_path` argument [uses the Python interpreter that Meson was built with](https://mesonbuild.com/Python-module.html#find_installation), which may not be the one we're using to build pycangjie.
 
-diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
-index 038d5bada924..d33d7b930951 100644
---- a/pkgs/by-name/sy/syncstorage-rs/package.nix
-+++ b/pkgs/by-name/sy/syncstorage-rs/package.nix
-@@ -98,7 +98,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/mozilla-services/syncstorage-rs";
-     changelog = "https://github.com/mozilla-services/syncstorage-rs/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.mpl20;
--    maintainers = with lib.maintainers; [ titaniumtown ];
-+    maintainers = with lib.maintainers; [
-+      titaniumtown
-+      weriomat
-+    ];
-     platforms = lib.platforms.linux;
-     mainProgram = "syncserver";
-   };
+Hydra: https://hydra.nixos.org/build/324644501/nixlog/1
+Tracking: #475732
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `python3{12,13,14}Packages.pycangjie`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501944
+base-commit: 1886cce33be515a0b09ed89f8847612c54dc7708
