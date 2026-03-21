@@ -1,48 +1,67 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ovito: 3.14.1 -> 3.15.0; move icon to spec-compliant location
-Date: Sat, 21 Mar 2026 03:05:02 +0000
-Message-ID: <501830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ovito: 3.14.1 -> 3.15.0
+Date: Sat, 21 Mar 2026 03:05:03 +0000
+Message-ID: <501830.patch.46e6d90edc01@nixpkgs.nixlore.dev>
+In-Reply-To: <501830@nixpkgs.nixlore.dev>
+References: <501830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501830/commits/46e6d90edc01af66c211b4d66730c7914c8aa88c
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501830
-base-commit: be638f4c5210aaa00deb44aca658790e6dfe149f
+ pkgs/by-name/ov/ovito/package.nix | 10 +++++++---
+ pkgs/by-name/ov/ovito/zstd.patch  | 13 -------------
+ 2 files changed, 7 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/by-name/ov/ovito/zstd.patch
+
+diff --git a/pkgs/by-name/ov/ovito/package.nix b/pkgs/by-name/ov/ovito/package.nix
+index ab4eaaa8e06b..15c3dd93554d 100644
+--- a/pkgs/by-name/ov/ovito/package.nix
++++ b/pkgs/by-name/ov/ovito/package.nix
+@@ -21,16 +21,20 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ovito";
+-  version = "3.14.1";
++  version = "3.15.0";
+ 
+   src = fetchFromGitLab {
+     owner = "stuko";
+     repo = "ovito";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SKE07bk/8cZ2etQtLrGZyp2DrNiyVk6mrgxlvJmG+Xk=";
++    hash = "sha256-017GjyHPHqrZt03lRFJn9yxFhD6HHyhX5vxsRX06PdA=";
+     fetchSubmodules = true;
+   };
+-  patches = [ ./zstd.patch ];
++
++  postPatch = ''
++    substituteInPlace src/ovito/core/CMakeLists.txt \
++      --replace-fail " IF(OVITO_BUILD_CONDA)" " IF(TRUE)"
++  '';
+ 
+   nativeBuildInputs = [
+     cmake
+diff --git a/pkgs/by-name/ov/ovito/zstd.patch b/pkgs/by-name/ov/ovito/zstd.patch
+deleted file mode 100644
+index f5a9ce28ee09..000000000000
+--- a/pkgs/by-name/ov/ovito/zstd.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/ovito/core/CMakeLists.txt b/src/ovito/core/CMakeLists.txt
+-index 1b49746a6..7fda02bf4 100755
+---- a/src/ovito/core/CMakeLists.txt
+-+++ b/src/ovito/core/CMakeLists.txt
+-@@ -188,7 +188,7 @@ IF(ZLIB_FOUND)
+-         IF(OVITO_BUILD_CONDA)
+-             TARGET_LINK_LIBRARIES(Core PUBLIC zstd::libzstd)
+-         ELSE()
+--            TARGET_LINK_LIBRARIES(Core PUBLIC zstd::libzstd_static)
+-+            TARGET_LINK_LIBRARIES(Core PUBLIC zstd::libzstd)
+-         ENDIF()
+-         # Build the zstd zlib-wrapper source files.
+-         TARGET_INCLUDE_DIRECTORIES(Core PUBLIC "$<BUILD_INTERFACE:${OVITO_SOURCE_BASE_DIR}/src/3rdparty/zstd/zlibWrapper>")
