@@ -1,32 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.optimum-onnx: remove superfluous optional-dependencies
-Date: Sat, 21 Mar 2026 15:19:54 +0000
-Message-ID: <501969.patch.2d1d7bfd728c@nixpkgs.nixlore.dev>
-In-Reply-To: <501969@nixpkgs.nixlore.dev>
-References: <501969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/perl-packages: switch to replace-fail
+Date: Sat, 21 Mar 2026 15:21:22 +0000
+Message-ID: <501968.r3986145780@nixpkgs.nixlore.dev>
+In-Reply-To: <501968@nixpkgs.nixlore.dev>
+References: <501968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501969/commits/2d1d7bfd728cfba217a9d0b2c83bd5bf607a3675
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501968#pullrequestreview-3986145780
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/optimum-onnx/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/optimum-onnx/default.nix b/pkgs/development/python-modules/optimum-onnx/default.nix
-index 02e65623a6b9..6da7b47d7dcd 100644
---- a/pkgs/development/python-modules/optimum-onnx/default.nix
-+++ b/pkgs/development/python-modules/optimum-onnx/default.nix
-@@ -47,9 +47,6 @@ buildPythonPackage rec {
-       onnxruntime
-     ];
-     # onnxruntime-gpu = [ onnxruntime-gpu ];
--    quality = [
--      ruff
--    ];
-   };
- 
-   pythonImportsCheck = [ "optimum.onnxruntime" ];
+The PR's base branch is set to `master`, but this PR causes 18558 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
