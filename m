@@ -1,54 +1,55 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-fzf-tab: use finalAttrs
-Date: Sat, 21 Mar 2026 17:50:45 +0000
-Message-ID: <502005.patch.07fd6ce57f11@nixpkgs.nixlore.dev>
-In-Reply-To: <502005@nixpkgs.nixlore.dev>
-References: <502005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [25.11] podman-desktop: 1.22.1 -> 1.23.1
+Date: Sat, 21 Mar 2026 17:51:09 +0000
+Message-ID: <502006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502005/commits/07fd6ce57f119cb5e01e93ba28e40a1bea603d6f
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502006
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-fzf-tab/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Manual backports of:
+- #462400
+- #463074
 
-diff --git a/pkgs/by-name/zs/zsh-fzf-tab/package.nix b/pkgs/by-name/zs/zsh-fzf-tab/package.nix
-index cd540161f611..24aa1d245042 100644
---- a/pkgs/by-name/zs/zsh-fzf-tab/package.nix
-+++ b/pkgs/by-name/zs/zsh-fzf-tab/package.nix
-@@ -11,14 +11,14 @@
- let
-   INSTALL_PATH = "${placeholder "out"}/share/fzf-tab";
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zsh-fzf-tab";
-   version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Aloxaf";
-     repo = "fzf-tab";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-8atbysoOyCBW2OYKmdc91x9V/Mk3eyg3hvzvhJpQ32w=";
-   };
- 
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://github.com/Aloxaf/fzf-tab";
-     description = "Replace zsh's default completion selection menu with fzf";
--    changelog = "https://github.com/Aloxaf/fzf-tab/releases/tag/v${finalAttrs.version}"
-+    changelog = "https://github.com/Aloxaf/fzf-tab/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       diredocks
-@@ -104,4 +104,4 @@ stdenv.mkDerivation rec {
-     ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+Related to Electron 38 EOL:
+
+- https://github.com/NixOS/nixpkgs/issues/499490
+- https://github.com/NixOS/nixpkgs/pull/501999
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502006
+base-commit: 347876bb3b581a5714f01db50cb92e681bfdc80d
