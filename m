@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bubblewrap: 0.11.0 -> 0.11.1
-Date: Sat, 21 Mar 2026 21:12:29 +0000
-Message-ID: <502034.patch.04cddf7ba05a@nixpkgs.nixlore.dev>
-In-Reply-To: <502034@nixpkgs.nixlore.dev>
-References: <502034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krr: 1.7.1 -> 1.28.0
+Date: Sat, 21 Mar 2026 21:14:48 +0000
+Message-ID: <502031.c4104427199@nixpkgs.nixlore.dev>
+In-Reply-To: <502031@nixpkgs.nixlore.dev>
+References: <502031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502034/commits/04cddf7ba05a70cc71785666e1979af534587dd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#issuecomment-4104427199
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bubblewrap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
-index b8f75fa1a6c3..925037321863 100644
---- a/pkgs/by-name/bu/bubblewrap/package.nix
-+++ b/pkgs/by-name/bu/bubblewrap/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bubblewrap";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "bubblewrap";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-8IDMLQPeO576N1lizVudXUmTV6hNOiowjzRpEWBsZ+U=";
-+    hash = "sha256-sp5XYkTuoL778p5xQRDtFbX0ocdJuRbVxJCkKbEUgZs=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502031`
+Commit: [`f578882bbeb5ec06f779adf98b028ecf342a35a7`](https://github.com/NixOS/nixpkgs/commit/f578882bbeb5ec06f779adf98b028ecf342a35a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f578882bbeb5ec06f779adf98b028ecf342a35a7..pull/502031/head))
+Merge: [`6da79ebdcab99e97f2ea413887823f8d3dfb35b0`](https://github.com/NixOS/nixpkgs/commit/6da79ebdcab99e97f2ea413887823f8d3dfb35b0)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23388852417
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- krr
+- krr.dist
+- python313Packages.prometrix
+- python313Packages.prometrix.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- krr
+- krr.dist
+- python313Packages.prometrix
+- python313Packages.prometrix.dist
