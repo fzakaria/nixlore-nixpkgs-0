@@ -1,39 +1,37 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs: Add missing aliases pulumi-kubernetes, pulumiverse-talos
-Date: Sat, 21 Mar 2026 15:33:47 +0000
-Message-ID: <501973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs: Add missing aliases pulumi-kubernetes, pulumiverse-talos
+Date: Sat, 21 Mar 2026 15:33:48 +0000
+Message-ID: <501973.patch.3da498c518ea@nixpkgs.nixlore.dev>
+In-Reply-To: <501973@nixpkgs.nixlore.dev>
+References: <501973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501973/commits/3da498c518ea4917dd5cf0166444162e015b8071
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to add those aliases in #489848 and #489894  :sweat_smile: 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501973
-base-commit: 942f0685ddcb618ad9344b2dc520f4d48a70b955
+ pkgs/top-level/python-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6af457d153f5..91e3fa92ccda 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13011,10 +13011,14 @@ self: super: with self; {
+ 
+   pulumi-hcloud = pkgs.pulumiPackages.pulumi-hcloud.sdks.python;
+ 
++  pulumi-kubernetes = pkgs.pulumiPackages.pulumi-kubernetes.sdks.python;
++
+   pulumi-linode = pkgs.pulumiPackages.pulumi-linode.sdks.python;
+ 
+   pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
+ 
++  pulumiverse-talos = pkgs.pulumiPackages.pulumiverse-talos.sdks.python;
++
+   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
+ 
+   pure-eval = callPackage ../development/python-modules/pure-eval { };
