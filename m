@@ -1,13 +1,13 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hugo: 0.155.3 -> 0.158.0
-Date: Sat, 21 Mar 2026 16:31:32 +0000
-Message-ID: <501960.c4103676140@nixpkgs.nixlore.dev>
-In-Reply-To: <501960@nixpkgs.nixlore.dev>
-References: <501960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [25.11] rstudio: 2025.09.1+401 -> 2026.01.1+403
+Date: Sat, 21 Mar 2026 16:35:44 +0000
+Message-ID: <501976.c4103684536@nixpkgs.nixlore.dev>
+In-Reply-To: <501976@nixpkgs.nixlore.dev>
+References: <501976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501960#issuecomment-4103676140
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501976#issuecomment-4103684536
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,39 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 501960`
-Commit: `0790c02eaffe4ddfbbfb5bb25d5cc1033a74b3ff`
+Command: `nixpkgs-review pr 501976`
+Commit: `0af4fabe71a08135ec5bd9594c92adfa9aa115d9`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 4 packages built:
 
-- blowfish-tools
-- hugo
-
----
-
-Error logs: `x86_64-linux`
-
-hugo
-<pre>            FAIL: testscripts/commands/mod__hugodirectsum.txt:1: unexpected command failure
-
-    --- FAIL: TestCommands/mod (0.08s)
-        testscript.go:584: # Test the hugo mod commands. (0.076s)
-            &gt; dostounix golden/vendor.txt
-            &gt; dostounix golden/go.mod.testsubmod
-            &gt; hugo mod graph
-            [stderr]
-            go: no module dependencies to download
-            go: github.com/bep/empty-hugo-module@upgrade: module github.com/bep/empty-hugo-module: git ls-remote -q --end-of-options https://github.com/bep/empty-hugo-module in $WORK/hugocache/modules/filecache/modules/pkg/mod/cache/vcs/ff61a5b25b1734af8f64548a7c04d6f92ac2f179a2db8a5ea278d6a7157ebad7: exit status 128:
-            	fatal: unable to access &#x27;https://github.com/bep/empty-hugo-module/&#x27;: Could not resolve host: github.com
-            failed to load modules: failed to get [&quot;github.com/bep/empty-hugo-module@upgrade&quot;]: failed to execute &#x27;go [get github.com/bep/empty-hugo-module@upgrade]&#x27;: failed to execute binary &quot;go&quot; with args [get github.com/bep/empty-hugo-module@upgrade]: go: github.com/bep/empty-hugo-module@upgrade: module github.com/bep/empty-hugo-module: git ls-remote -q --end-of-options https://github.com/bep/empty-hugo-module in $WORK/hugocache/modules/filecache/modules/pkg/mod/cache/vcs/ff61a5b25b1734af8f64548a7c04d6f92ac2f179a2db8a5ea278d6a7157ebad7: exit status 128:
-            	fatal: unable to access &#x27;https://github.com/bep/empty-hugo-module/&#x27;: Could not resolve host: github.com
-             *errors.errorString
-            [exit status 1]
-            FAIL: testscripts/commands/mod.txt:6: unexpected command failure
-
-FAIL
-FAIL	github.com/gohugoio/hugo	0.507s
-FAIL</pre>
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
