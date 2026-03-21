@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matter-server: fix fetching of PAA certificates from DCL
-Date: Sat, 21 Mar 2026 15:06:00 +0000
-Message-ID: <499926.c4103526285@nixpkgs.nixlore.dev>
-In-Reply-To: <499926@nixpkgs.nixlore.dev>
-References: <499926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.6.10 -> 3.7.0-ea.1
+Date: Sat, 21 Mar 2026 16:04:41 +0000
+Message-ID: <499919.r3986186243@nixpkgs.nixlore.dev>
+In-Reply-To: <499919@nixpkgs.nixlore.dev>
+References: <499919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499926#issuecomment-4103526285
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499919#pullrequestreview-3986186243
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI failure.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: djds <djds@users.noreply.github.com>
