@@ -1,99 +1,51 @@
-From: "Shiven Garia" <shivengaria@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle.fetchDeps: add overrideDeps parameter
-Date: Sat, 21 Mar 2026 13:40:53 +0000
-Message-ID: <501947.patch.f9fa1005c207@nixpkgs.nixlore.dev>
-In-Reply-To: <501947@nixpkgs.nixlore.dev>
-References: <501947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.propka: fix build
+Date: Sat, 21 Mar 2026 13:41:39 +0000
+Message-ID: <501948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501947/commits/f9fa1005c2073f353ea1acc6b5bf26ebb18b905d
-X-GitHub-Login: Shiven0504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501948
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some Gradle packages depend on URLs whose content changes
-frequently (e.g., snapshot indices), causing the hash in
-deps.json to become stale. Add an overrideDeps parameter that
-lets users transform the decompressed dependency map before
-fetching, allowing them to remove, replace, or redirect
-specific URLs.
+Upstream PR: https://github.com/jensengroup/propka/pull/202
 
-Fixes #501643
+Hydra: https://hydra.nixos.org/build/324643659/nixlog/1
+Tracking: #475732
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `python3{12,13,14}Packages.propka`, `python314Packages.pdb2pqr`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- doc/languages-frameworks/gradle.section.md    | 39 +++++++++++++++++++
- .../build-managers/gradle/fetch-deps.nix      |  4 +-
- 2 files changed, 42 insertions(+), 1 deletion(-)
-
-diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
-index 8f3659d3dd6d..173d619b9075 100644
---- a/doc/languages-frameworks/gradle.section.md
-+++ b/doc/languages-frameworks/gradle.section.md
-@@ -140,6 +140,45 @@ The update script does the following:
-   package, can be absolute). In nixpkgs, it's discouraged to have the
-   lockfiles be named anything other than `deps.json`. Consider creating
-   subdirectories if your package requires multiple `deps.json` files.
-+- `overrideDeps` - a function that transforms the decompressed
-+  dependency map before fetching. Defaults to `lib.id` (no-op). The
-+  function receives an attrset of
-+  `{ url = { hash = "sha256-..."; }; ... }` and must return a modified
-+  version. This is useful for dependencies with URLs whose content
-+  changes frequently (e.g., snapshot indices), where the hash in
-+  `deps.json` becomes stale.
-+
-+## Overriding Dependencies {#gradle-overriding-deps}
-+
-+Some Gradle dependencies have URLs that change content frequently
-+(e.g., snapshot indices). When this happens, the hash in `deps.json`
-+becomes stale and the build breaks. Rather than constantly updating the
-+lockfile, you can use `overrideDeps` to modify the resolved dependency
-+map at build time.
-+
-+Remove a volatile URL:
-+
-+```nix
-+mitmCache = gradle.fetchDeps {
-+  inherit (finalAttrs) pname;
-+  data = ./deps.json;
-+  overrideDeps = deps: removeAttrs deps [
-+    "https://repo.example.com/snapshots/com/example/play-sdk/index/snapshot.gz"
-+  ];
-+};
-+```
-+
-+Replace a hash:
-+
-+```nix
-+mitmCache = gradle.fetchDeps {
-+  inherit (finalAttrs) pname;
-+  data = ./deps.json;
-+  overrideDeps = deps: deps // {
-+    "https://example.com/artifact.jar" = { hash = "sha256-newHash..."; };
-+  };
-+};
-+```
- 
- ## Environment {#gradle-environment}
- 
-diff --git a/pkgs/development/tools/build-managers/gradle/fetch-deps.nix b/pkgs/development/tools/build-managers/gradle/fetch-deps.nix
-index 9bb4686072fa..17a9a1f4c41b 100644
---- a/pkgs/development/tools/build-managers/gradle/fetch-deps.nix
-+++ b/pkgs/development/tools/build-managers/gradle/fetch-deps.nix
-@@ -22,6 +22,8 @@ in
-   # redirect stdout to stderr to allow the update script to be used with update script combinators
-   silent ? true,
-   useBwrap ? stdenv.hostPlatform.isLinux,
-+  # function to override the decompressed dependency map before fetching
-+  overrideDeps ? lib.id,
- }@attrs:
- 
- let
-@@ -254,7 +256,7 @@ let
-             };
-       };
- 
--  finalData = visitAttrs { } [ ] data';
-+  finalData = overrideDeps (visitAttrs { } [ ] data');
- in
- mitm-cache.fetch {
-   name = "${pkg.pname or pkg.name}-deps";
+GitHub: https://github.com/NixOS/nixpkgs/pull/501948
+base-commit: 21c7f0e6b0fe7fe7ca0872f2da461d4c07b8fe7d
