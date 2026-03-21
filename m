@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleini: 4.22 -> 4.25
-Date: Sat, 21 Mar 2026 07:55:18 +0000
-Message-ID: <501862.c4102795974@nixpkgs.nixlore.dev>
-In-Reply-To: <501862@nixpkgs.nixlore.dev>
-References: <501862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: make LOVE games support darwin or fixed on darwin
+Date: Sat, 21 Mar 2026 07:56:43 +0000
+Message-ID: <501873.c4102797572@nixpkgs.nixlore.dev>
+In-Reply-To: <501873@nixpkgs.nixlore.dev>
+References: <501873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501862#issuecomment-4102795974
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873#issuecomment-4102797572
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,42 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 501862`
-Commit: [`c51ee14c6cf03e7fcc7fa33c9d72716beda2559b`](https://github.com/NixOS/nixpkgs/commit/c51ee14c6cf03e7fcc7fa33c9d72716beda2559b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c51ee14c6cf03e7fcc7fa33c9d72716beda2559b..pull/501862/head))
-Merge: [`154cd8f9809f30c893f2d5952e15c90378f31d01`](https://github.com/NixOS/nixpkgs/commit/154cd8f9809f30c893f2d5952e15c90378f31d01)
+Command: `nixpkgs-review pr 501873`
+Commit: [`f186b8fd3a23fc0ba9177207b2a60790ab7eec12`](https://github.com/NixOS/nixpkgs/commit/f186b8fd3a23fc0ba9177207b2a60790ab7eec12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f186b8fd3a23fc0ba9177207b2a60790ab7eec12..pull/501873/head))
+Merge: [`e0dc21d8c14aebd929b277e8f01137ce04ec38b0`](https://github.com/NixOS/nixpkgs/commit/e0dc21d8c14aebd929b277e8f01137ce04ec38b0)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23374557936
+Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/23375155476
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- devilutionx
-- eden
-- li-ri
-- simpleini
+- techmino
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- devilutionx
-- eden
-- li-ri
-- simpleini
+- techmino
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 7 packages built:
 
-- simpleini
+- _90secondportraits
+- mari0
+- mrrescue
+- orthorobot
+- sienna
+- stone-kingdoms
+- techmino
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 7 packages built:
 
-- simpleini
+- _90secondportraits
+- mari0
+- mrrescue
+- orthorobot
+- sienna
+- stone-kingdoms
+- techmino
