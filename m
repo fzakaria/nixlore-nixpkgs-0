@@ -1,38 +1,24 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 2.20.11 -> 2.20.13
-Date: Sat, 21 Mar 2026 13:28:30 +0000
-Message-ID: <501945.patch.3b3f71dd95e0@nixpkgs.nixlore.dev>
-In-Reply-To: <501945@nixpkgs.nixlore.dev>
-References: <501945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mautrix-whatsapp: 26.01 -> 26.02
+Date: Sat, 21 Mar 2026 13:29:57 +0000
+Message-ID: <501946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501945/commits/3b3f71dd95e0b9b5cf26f66cb2f09319a3594bb0
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #491145.
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 9b92b50eb7d7..1212cd2f8271 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -29,13 +29,13 @@
-   lndir,
- }:
- let
--  version = "2.20.11";
-+  version = "2.20.13";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     tag = "v${version}";
--    hash = "sha256-Bn5k6h80nSNxWYsIpqVLXp+udzxDCY8f/jbgDvyATM0=";
-+    hash = "sha256-Oh0iFcGWsiPe7xCHw1+9z3BuWikEshVDLWeBPHrEJA0=";
-   };
- 
-   python = python3.override {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501946
+base-commit: 339e6f7841d6a785c1ca468e02cd0be88db5604e
