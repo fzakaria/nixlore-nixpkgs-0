@@ -1,66 +1,59 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.qtile: 0.34.1 -> 0.35.0
-Date: Sat, 21 Mar 2026 17:24:02 +0000
-Message-ID: <501995.patch.bb6507df77a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.qtile-extras: 0.34.1 -> 0.35.0
+Date: Sat, 21 Mar 2026 17:24:03 +0000
+Message-ID: <501995.patch.bf3fe34f3745@nixpkgs.nixlore.dev>
 In-Reply-To: <501995@nixpkgs.nixlore.dev>
 References: <501995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501995/commits/bb6507df77a969d09a078225c861c5acf39b43da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501995/commits/bf3fe34f3745b0ed3a30390bd26ee05929cf22fc
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qtile/default.nix          | 21 ++-----------------
- 1 file changed, 2 insertions(+), 19 deletions(-)
+ .../python-modules/qtile-extras/default.nix        | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index e7ed8e255fa8..7c5454fea78d 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
+diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
+index f636eed0e849..0a81a4ba04f6 100644
+--- a/pkgs/development/python-modules/qtile-extras/default.nix
++++ b/pkgs/development/python-modules/qtile-extras/default.nix
 @@ -2,7 +2,6 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
 -  fetchpatch,
-   cairocffi,
-   dbus-fast,
-   aiohttp,
-@@ -38,7 +37,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "qtile";
+   anyio,
+   gobject-introspection,
+   gtk3,
+@@ -24,7 +23,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "qtile-extras";
 -  version = "0.34.1";
 +  version = "0.35.0";
    # nixpkgs-update: no auto update
-   # should be updated alongside with `qtile-extras`
- 
-@@ -48,25 +47,9 @@ buildPythonPackage (finalAttrs: {
-     owner = "qtile";
-     repo = "qtile";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PPyI+IGvHBQusVmU3D26VjYjLaa9+94KUqNwbQSzeaI=";
-+    hash = "sha256-5XHzlS/Knw/VmVtnM7wToJ/F12GAa2lwdWuXBJHXnZM=";
+   # should be updated alongside with `qtile`
+   pyproject = true;
+@@ -33,18 +32,9 @@ buildPythonPackage rec {
+     owner = "elParaguayo";
+     repo = "qtile-extras";
+     tag = "v${version}";
+-    hash = "sha256-CtmTZmUQlqkDPd++n3fPbRB4z1NA4ZxnmIR84IjsURw=";
++    hash = "sha256-xZ1pxe1EUnnjqz+46R4R9DWKi7M2j1pgvY4uy1dBak8=";
    };
  
 -  patches = [
--    # The patch below makes upstream's build script search for wayland-scanner
--    # simply in $PATH, and not via `pkg-config`. This allows us to put
--    # wayland-scanner in nativeBuildInputs and keep using `strictDeps`. See:
--    #
--    # https://github.com/qtile/qtile/pull/5726
--    #
--    # Upstream has merged the PR directly - without creating a merge commit, so
--    # using a range is required.
+-    # Remove unpack of widget.eval call in tests
+-    # https://github.com/elParaguayo/qtile-extras/pull/460
 -    (fetchpatch {
--      name = "qtile-PR5726-wayland-scanner-pkg-config.patch";
--      url = "https://github.com/qtile/qtile/compare/f0243abee5e6b94ef92b24e99d09037a4f40272b..553845bd17f38a6d1dee763a23c1b015df894794.patch";
--      hash = "sha256-hRArLC4nQMAbT//QhQeAUL1o7OCV0zvrlJztDavI0K0=";
+-      url = "https://github.com/elParaguayo/qtile-extras/commit/359964520a9dcd2c7e12680bfc53e359d74c489b.patch?full_index=1";
+-      hash = "sha256-nKt39bTaBbvEC5jWU6XH0pigTs4hpSmMIwFe/A9YdJA=";
 -    })
 -  ];
 -
-   build-system = [
-     setuptools
-     setuptools-scm
+   build-system = [ setuptools-scm ];
+ 
+   dependencies = [ gtk3 ];
