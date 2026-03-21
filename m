@@ -1,70 +1,36 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "RiversJin" <RiversJin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simpleini: 4.22 -> 4.25
-Date: Sat, 21 Mar 2026 07:11:47 +0000
-Message-ID: <501862.patch.c51ee14c6cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <501862@nixpkgs.nixlore.dev>
-References: <501862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plasma-login-manager: use display-manager.service to prevent session kill on switch
+Date: Sat, 21 Mar 2026 07:16:01 +0000
+Message-ID: <501863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501862/commits/c51ee14c6cf03e7fcc7fa33c9d72716beda2559b
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501863
+X-GitHub-Login: RiversJin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simpleini/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/si/simpleini/package.nix b/pkgs/by-name/si/simpleini/package.nix
-index f2185767900e..402e30dbed71 100644
---- a/pkgs/by-name/si/simpleini/package.nix
-+++ b/pkgs/by-name/si/simpleini/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   gtest,
-   nix-update-script,
-@@ -10,14 +9,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simpleini";
--  version = "4.22";
-+  version = "4.25";
- 
-   src = fetchFromGitHub {
-     name = "simpleini-sources-${finalAttrs.version}";
-     owner = "brofield";
-     repo = "simpleini";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H4J4+v/3A8ZTOp4iMeiZ0OClu68oP4vUZ8YOFZbllcM=";
-+    hash = "sha256-1JTVjMfEuWqlyYAm4Er6HPjrP2Tnt0ntai8oVvIEOu0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,14 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [ (lib.cmakeBool "SIMPLEINI_USE_SYSTEM_GTEST" true) ];
- 
--  patches = [
--    # Fixes for cmake export from master, can be removed after the next release
--    (fetchpatch {
--      url = "https://github.com/brofield/simpleini/commit/aeacf861a8ad8add5f4974792a88ffea393e41db.patch";
--      hash = "sha256-lpoQHff8JwfljMUxL6Y2MqsGDZtDPjnOIKSIJ1rqrAI=";
--    })
--  ];
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-@@ -55,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       HeitorAugustoLN
-+      miniharinn
-     ];
-     platforms = lib.platforms.all;
-   };
+The Plasma Login Manager (PLM) NixOS module currently uses `systemd.packages` to import the upstream `plasmalogin.service` unit, which has `Alias=display-manager.service`. This alias causes systemd to create a `ConsistsOf` dependency between `graphical.target` and `plasmalogin.service`. When `switch-to-configuration` restarts `graphical.target` during `nixos-rebuild switch`, PLM gets stopped as a side effect, killing the active user session.
+
+## Changes
+
+- Remove `systemd.packages = [ cfg.package ]` to avoid importing the upstream `plasmalogin.service` unit (and its problematic alias)
+- Use NixOS's standard `display-manager.service` via `services.displayManager.execCmd` instead
+- Force `systemd.services.display-manager.enable = true` (because `default.nix` disables it when no known DM like SDDM/GDM is detected)
+- Add PLM to `display-manager.service`'s PATH and replicate the upstream unit's `After=` and `Conflicts=` directives
+- Remove the now-unnecessary `systemd.services.plasmalogin` block
+
+This follows the same pattern used by SDDM and GDM modules, which also use the NixOS `display-manager.service` wrapper. The `display-manager.service` has `restartIfChanged = false` and `stopIfChanged = false` by default, preventing it from being killed during system activation.
+
+## Testing
+
+Tested on a NixOS system running KDE Plasma 6 with Plasma Login Manager. After this change:
+- PLM starts correctly via `display-manager.service`
+- `nixos-rebuild switch` no longer kills the active user session
+- Auto-login continues to work
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501863
+base-commit: fc13f912eba083c87459c3705a45b278f7e4d0fc
