@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Kladki" <Kladki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ppf-datamatrix: init at 0.2
-Date: Sat, 21 Mar 2026 04:49:17 +0000
-Message-ID: <500933.merged.1774068557@nixpkgs.nixlore.dev>
-In-Reply-To: <500933@nixpkgs.nixlore.dev>
-References: <500933@nixpkgs.nixlore.dev>
+Subject: Re: distrobox: version mismatch in sub-commands
+Date: Sat, 21 Mar 2026 05:44:31 +0000
+Message-ID: <500701.c4102367903@nixpkgs.nixlore.dev>
+In-Reply-To: <500701@nixpkgs.nixlore.dev>
+References: <500701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500933
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500701#issuecomment-4102367903
+X-GitHub-Login: Kladki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cb37a5dc5af37e6e506e14fae238c809847aef3.
+Seems you're right, deleting and re-creating them fixed the issue.
