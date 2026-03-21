@@ -1,27 +1,32 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: Installation of system with specified root password but with user with no password lead to inability to use sudo in a system
-Date: Sat, 21 Mar 2026 12:00:55 +0000
-Message-ID: <501702.c4103190285@nixpkgs.nixlore.dev>
-In-Reply-To: <501702@nixpkgs.nixlore.dev>
-References: <501702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: 0.8.3 -> 0.9.0
+Date: Sat, 21 Mar 2026 12:01:55 +0000
+Message-ID: <501615.c4103191928@nixpkgs.nixlore.dev>
+In-Reply-To: <501615@nixpkgs.nixlore.dev>
+References: <501615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501702#issuecomment-4103190285
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501615#issuecomment-4103191928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem is that sudo still requires some password even if user profile doesn't have any. And it doesn't accept neither empty nor root password, if fact you are totally incapable to use sudo command in this case.
+@cterence wants to merge this PR.
 
-But that is correct `sudo` behaviour.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: cterence is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cterence is a maintainer of all touched packages.
 
-I'm not certain about how you have set up that particular user (I guess you have `hashedPassword = null;` which is the default or `hashedPassword = "";`), but if you want a user to be able to use sudo with their password, they need to have a password assigned or they need to have `NOPASSWD` enabled in the sudo config.
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-From the setting's documentation:
-
-> If set to an empty string (""), this user will be able to log in without being asked for a password (but not via remote services such as SSH, **or indirectly via su or sudo**)
-
-Emphasis mine.
-
-It won't accept an empty password because the password isn't empty, and it won't support the root password because it checks the user's password. But again, if you have root credentials, you're supposed to use `su`, not `sudo`.
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
