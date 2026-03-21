@@ -1,105 +1,127 @@
-From: "eilvelia" <hi@eilvelia.cat>
+From: "tones111" <tones111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lief-patchelf: init at 0.17.6
-Date: Sat, 21 Mar 2026 16:17:08 +0000
-Message-ID: <501980.patch.18d2003ca6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <501980@nixpkgs.nixlore.dev>
-References: <501980@nixpkgs.nixlore.dev>
+Subject: cosmic-settings-daemon: can't build due to duplicate git source
+Date: Sat, 21 Mar 2026 16:17:31 +0000
+Message-ID: <501981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501980/commits/18d2003ca6fc222ba5283ae4e42181382cb22d6c
-X-GitHub-Login: eilvelia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501981
+X-GitHub-Login: tones111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lief-patchelf/package.nix | 80 +++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/li/lief-patchelf/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/lief-patchelf/package.nix b/pkgs/by-name/li/lief-patchelf/package.nix
-new file mode 100644
-index 000000000000..f667cb0af76b
---- /dev/null
-+++ b/pkgs/by-name/li/lief-patchelf/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchzip,
-+  rustPlatform,
-+  installShellFiles,
-+  versionCheckHook,
-+}:
-+
-+let
-+  version = "0.17.6";
-+
-+  # lief-ffi downloads this at build time via lief-build, we prefetch
-+  # it and point LIEF_RUST_PRECOMPILED at the result.
-+  # https://github.com/lief-project/LIEF/blob/d336834b11521ad1a93694f9f8f008149444f7c3/doc/sphinx/api/rust/index.rst#precompiled-ffi-bindings
-+  lief-rs = fetchzip {
-+    url = "https://github.com/lief-project/LIEF/releases/download/${version}/LIEF-rs-${stdenv.hostPlatform.rust.rustcTarget}.zip";
-+    hash =
-+      {
-+        x86_64-linux = "sha256-zrSYfuIwlcmJ7dvRHq7ybyYKsBpiDMM8NG+0e1cFqS0=";
-+        aarch64-linux = "sha256-bpGlvPry9exMNMKzWkz8VUpFqxIZnLvJFKy49HW1uME=";
-+        x86_64-darwin = "sha256-Kb5R42SMelP6ShC5QuN7nRSvkndgUgxyL6EiBY4Jr+s=";
-+        aarch64-darwin = "sha256-EjU2I4iNSLB8oP3VKEZHrkVVTJ3SLXLSHG4wrMlQ6Og=";
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+    stripRoot = false;
-+  };
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "lief-patchelf";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "lief-project";
-+    repo = "LIEF";
-+    tag = version;
-+    hash = "sha256-WcWKGIQIGngfzW+VnrZEnRPX2w4syNw+so2aqwSgecw=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/tools";
-+
-+  cargoHash = "sha256-Ht1DKFLveye5/qaIYAHZ4cP55nvPqJfpguFr/b/Yheg=";
-+
-+  env.LIEF_RUST_PRECOMPILED = "${lief-rs}";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd lief-patchelf \
-+      --bash <($out/bin/lief-patchelf --generate bash) \
-+      --fish <($out/bin/lief-patchelf --generate fish) \
-+      --zsh <($out/bin/lief-patchelf --generate zsh)
-+
-+    $out/bin/lief-patchelf --generate-manpage lief-patchelf.1
-+    installManPage lief-patchelf.1
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Patchelf based on LIEF";
-+    homepage = "https://lief.re/doc/latest/tools/lief-patchelf/index.html";
-+    changelog = "https://github.com/lief-project/LIEF/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ eilvelia ];
-+    mainProgram = "lief-patchelf";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode
-+    ];
-+  };
-+})
+- Unstable (26.05)
+
+### Describe the bug
+
+Attempting to `nixos-rebuild build` produces an error while building `cosmic-settings-daemon-1.0.8.drv`.
+
+```
+error: Cannot build '/nix/store/anljrdxq4kgcrr6qk08y5pyajc4h63hp-cosmic-settings-daemon-1.0.8.drv'.
+       Reason: builder failed with exit code 101.
+
+...
+
+       > error: source `original-source-git-5` defines source https://github.com/pop-os/dbus-settings-bindings, but that source is already defined by `original-source-git-7`
+       > note: Sources are not allowed to be defined multiple times.
+```
+
+### Steps to reproduce
+
+`nixos-rebuild build`
+
+### Expected behaviour
+
+The build completes without errors.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Attempting to `nixos-rebuild build` produces the following error:
+
+error: Cannot build '/nix/store/anljrdxq4kgcrr6qk08y5pyajc4h63hp-cosmic-settings-daemon-1.0.8.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/g6n9fbyk2yggnilnq8dllv75wmyb4npi-cosmic-settings-daemon-1.0.8
+       Last 17 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/kqw0j2nr3pmgjzy6kg836wi1bniscm0q-source
+       > source root is source
+       > Executing cargoSetupPostUnpackHook
+       > Finished cargoSetupPostUnpackHook
+       > Running phase: patchPhase
+       > Executing cargoSetupPostPatchHook
+       > Validating consistency between /build/source/Cargo.lock and /build/cosmic-settings-daemon-1.0.8-vendor/Cargo.lock
+       > Finished cargoSetupPostPatchHook
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Executing cargoBuildHook
+       > cargoBuildHook flags: -j 8 --target x86_64-unknown-linux-gnu --offline --profile release
+       > warning: /build/source/Cargo.toml: unused manifest key: dependencies.cosmic-theme.export
+       > error: source `original-source-git-5` defines source https://github.com/pop-os/dbus-settings-bindings, but that source is already defined by `original-source-git-7`
+       > note: Sources are not allowed to be defined multiple times.
+       For full logs, run:
+         nix log /nix/store/anljrdxq4kgcrr6qk08y5pyajc4h63hp-cosmic-settings-daemon-1.0.8.drv
+```
+
+### Additional context
+
+My NixOS configuration had been working fine and the only change was running `nix flake update`. I'm enabling cosmic with
+```
+  services = {
+    displayManager.cosmic-greeter.enable = true;
+    desktopManager.cosmic.enable = true;
+  };
+```
+
+Since the error mentions duplicate git sources, it's probably worth noting I build git with gui support
+```
+    programs.git = {
+      enable = true;
+      package = pkgs.git.override { guiSupport = true; };
+      prompt.enable = true;
+    };
+```
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.13, NixOS, 26.05 (Yarara), 26.05.20260222.aaf43e7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/lzlad3lryg3a6hh16r2fgw6lswyc2mh9-source`
+```
+
+### Notify maintainers
+
+@alyssais @nyabinary @HeitorAugustoLN @Pandapip1 @a-kenji @ahoneybun @drakon64 @michaelBelsanti @thefossguy
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/501981
