@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 4.1.1 -> 6.14.0
-Date: Sat, 21 Mar 2026 17:06:34 +0000
-Message-ID: <501935.c4103734802@nixpkgs.nixlore.dev>
-In-Reply-To: <501935@nixpkgs.nixlore.dev>
-References: <501935@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: iamb
+Date: Sat, 21 Mar 2026 17:07:04 +0000
+Message-ID: <501937.c4103735639@nixpkgs.nixlore.dev>
+In-Reply-To: <501937@nixpkgs.nixlore.dev>
+References: <501937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501935#issuecomment-4103734802
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501937#issuecomment-4103735639
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@urbas Do you know why the tests are hanging?
+https://github.com/matrix-org/matrix-rust-sdk/issues/6254
