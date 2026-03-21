@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.11.2 -> 1.12.0
-Date: Sat, 21 Mar 2026 14:51:37 +0000
-Message-ID: <499839.c4103490892@nixpkgs.nixlore.dev>
-In-Reply-To: <499839@nixpkgs.nixlore.dev>
-References: <499839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matter-server: fix fetching of PAA certificates from DCL
+Date: Sat, 21 Mar 2026 15:06:00 +0000
+Message-ID: <499926.c4103526285@nixpkgs.nixlore.dev>
+In-Reply-To: <499926@nixpkgs.nixlore.dev>
+References: <499926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499839#issuecomment-4103490892
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499926#issuecomment-4103526285
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2873
+CI failure.
