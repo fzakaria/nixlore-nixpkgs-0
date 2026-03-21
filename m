@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] routersploit, python3Packages.threat9-test-bed: fixes
-Date: Sat, 21 Mar 2026 00:48:38 +0000
-Message-ID: <499454.c4101657969@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 00:54:39 +0000
+Message-ID: <499454.c4101669262@nixpkgs.nixlore.dev>
 In-Reply-To: <499454@nixpkgs.nixlore.dev>
 References: <499454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#issuecomment-4101657969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#issuecomment-4101669262
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 499454`
 Commit: [`fab265c4a0d8aff6d9ab70790bbdbb2bbf83a00f`](https://github.com/NixOS/nixpkgs/commit/fab265c4a0d8aff6d9ab70790bbdbb2bbf83a00f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fab265c4a0d8aff6d9ab70790bbdbb2bbf83a00f..pull/499454/head))
 Merge: [`31f77bf4307d7d68304dc830e9546cc169ef0824`](https://github.com/NixOS/nixpkgs/commit/31f77bf4307d7d68304dc830e9546cc169ef0824)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23368215251
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23368362518
 
 Download packages from cache:
 
@@ -95,7 +95,7 @@ nix-store -r --add-root nixpkgs-pr-499454-aarch64-linux \
 Error logs: `x86_64-darwin`
 
 python313Packages.threat9-test-bed
-<pre>  /nix/build/nix-12350-154081211/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
+<pre>  /nix/build/nix-11362-3307839442/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
     from telnetlib import Telnet
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -114,10 +114,10 @@ FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_credentials - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_udp_service_mock.py::test_udp_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
-================= 14 failed, 3 deselected, 4 warnings in 2.90s =================</pre>
+================= 14 failed, 3 deselected, 4 warnings in 2.75s =================</pre>
 
 python314Packages.threat9-test-bed
-<pre>  /nix/build/nix-12350-154081212/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
+<pre>  /nix/build/nix-11362-3307839443/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
     from telnetlib import Telnet
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -136,7 +136,7 @@ FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_credentials - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_udp_service_mock.py::test_udp_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
-================= 14 failed, 3 deselected, 4 warnings in 2.81s =================</pre>
+================= 14 failed, 3 deselected, 4 warnings in 2.66s =================</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
@@ -155,7 +155,7 @@ FAILED tests/service_mocks/test_udp_service_mock.py::test_udp_service_mock_add_b
 Error logs: `aarch64-darwin`
 
 python313Packages.threat9-test-bed
-<pre>  /nix/build/nix-10318-618186163/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
+<pre>  /nix/build/nix-41391-470935749/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
     from telnetlib import Telnet
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -174,10 +174,10 @@ FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_credentials - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_udp_service_mock.py::test_udp_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
-================= 14 failed, 3 deselected, 4 warnings in 0.57s =================</pre>
+================= 14 failed, 3 deselected, 4 warnings in 0.77s =================</pre>
 
 python314Packages.threat9-test-bed
-<pre>  /nix/build/nix-10318-618186164/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
+<pre>  /nix/build/nix-41391-470935750/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
     from telnetlib import Telnet
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -196,4 +196,4 @@ FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_credentials - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_telnet_service_mock.py::test_telnet_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
 FAILED tests/service_mocks/test_udp_service_mock.py::test_udp_service_mock_add_banner - PermissionError: [Errno 1] Operation not permitted
-================= 14 failed, 3 deselected, 4 warnings in 0.50s =================</pre>
+================= 14 failed, 3 deselected, 4 warnings in 0.69s =================</pre>
