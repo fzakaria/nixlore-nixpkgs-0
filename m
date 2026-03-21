@@ -1,50 +1,86 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srelay: fix signal handler build faliure
-Date: Sat, 21 Mar 2026 07:36:33 +0000
-Message-ID: <501871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srelay: fix signal handler build faliure
+Date: Sat, 21 Mar 2026 07:36:34 +0000
+Message-ID: <501871.patch.ce12bff96d67@nixpkgs.nixlore.dev>
+In-Reply-To: <501871@nixpkgs.nixlore.dev>
+References: <501871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501871/commits/ce12bff96d6782297fb602cbbd4ff11ec2bc385e
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With newer glibc and gcc toolchain, type checking is stricter. This PR patch that.
-
-Fixes #501681
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501871
-base-commit: e4838214c0952bd8ef5f71c027ecfa0ecfed36a5
+ pkgs/by-name/sr/srelay/package.nix          |  5 ++-
+ pkgs/by-name/sr/srelay/signal-handler.patch | 44 +++++++++++++++++++++
+ 2 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/sr/srelay/signal-handler.patch
+
+diff --git a/pkgs/by-name/sr/srelay/package.nix b/pkgs/by-name/sr/srelay/package.nix
+index 3f1dc4030110..7dee9d37efaf 100644
+--- a/pkgs/by-name/sr/srelay/package.nix
++++ b/pkgs/by-name/sr/srelay/package.nix
+@@ -14,7 +14,10 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "1sn6005aqyfvrlkm5445cyyaj6h6wfyskfncfmds55x34hfyxpvl";
+   };
+ 
+-  patches = [ ./arm.patch ];
++  patches = [
++    ./arm.patch
++    ./signal-handler.patch
++  ];
+ 
+   buildInputs = [ libxcrypt ];
+ 
+diff --git a/pkgs/by-name/sr/srelay/signal-handler.patch b/pkgs/by-name/sr/srelay/signal-handler.patch
+new file mode 100644
+index 000000000000..04a3307d8058
+--- /dev/null
++++ b/pkgs/by-name/sr/srelay/signal-handler.patch
+@@ -0,0 +1,44 @@
++diff --git a/main.c b/main.c
++index 00d1cf3..3526cfd 100644
++--- a/main.c
+++++ b/main.c
++@@ -675,7 +675,7 @@ int main(int argc, char **argv)
++     msg_out(warn, "cannot open pidfile %s", pidfile);
++   }
++ 
++-  setsignal(SIGHUP, reload);
+++  setsignal(SIGHUP, do_sighup);
++   setsignal(SIGINT, SIG_IGN);
++   setsignal(SIGQUIT, SIG_IGN);
++   setsignal(SIGILL, SIG_IGN);
++@@ -690,7 +690,7 @@ int main(int argc, char **argv)
++   setsignal(SIGSYS, SIG_IGN);
++   setsignal(SIGPIPE, SIG_IGN);
++   setsignal(SIGALRM, SIG_IGN);
++-  setsignal(SIGTERM, cleanup);
+++  setsignal(SIGTERM, do_sigterm);
++   setsignal(SIGUSR1, SIG_IGN);
++   setsignal(SIGUSR2, SIG_IGN);
++ #ifdef SIGPOLL
++@@ -737,7 +737,7 @@ int main(int argc, char **argv)
++     }
++   } else {
++ #endif
++-    setsignal(SIGCHLD, reapchild);
+++    setsignal(SIGCHLD, do_sigchld);
++     setregid(-1, PROCGID);
++     setreuid(-1, PROCUID);
++     msg_out(norm, "Starting: MAX_CH(%d)", max_child);
++diff --git a/srelay.h b/srelay.h
++index 3e4d5e7..35010f0 100644
++--- a/srelay.h
+++++ b/srelay.h
++@@ -366,7 +366,7 @@ struct user_pass {
++ };
++ 
++ #ifndef SIGFUNC_DEFINED
++-typedef void            (*sigfunc_t)();
+++typedef void            (*sigfunc_t)(int);
++ #endif
++ 
++ #ifndef MAX
