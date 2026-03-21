@@ -1,87 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.optimum: update dependencies
-Date: Sat, 21 Mar 2026 15:19:53 +0000
-Message-ID: <501969.patch.8ee3e5635309@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.optimum-onnx: remove superfluous optional-dependencies
+Date: Sat, 21 Mar 2026 15:19:54 +0000
+Message-ID: <501969.patch.2d1d7bfd728c@nixpkgs.nixlore.dev>
 In-Reply-To: <501969@nixpkgs.nixlore.dev>
 References: <501969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501969/commits/8ee3e56353090fa6ac70990ca9b8d30a4cff7a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501969/commits/2d1d7bfd728cfba217a9d0b2c83bd5bf607a3675
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/optimum/default.nix        | 41 ++++---------------
- 1 file changed, 8 insertions(+), 33 deletions(-)
+ pkgs/development/python-modules/optimum-onnx/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/optimum/default.nix b/pkgs/development/python-modules/optimum/default.nix
-index e19e48bcffc8..8a884f4dfef4 100644
---- a/pkgs/development/python-modules/optimum/default.nix
-+++ b/pkgs/development/python-modules/optimum/default.nix
-@@ -15,14 +15,7 @@
-   transformers,
- 
-   # optional-dependencies
--  diffusers,
--  h5py,
--  onnx,
--  onnxruntime,
--  protobuf,
--  tensorflow,
--  tf2onnx,
--  timm,
-+  optimum-onnx,
- }:
- 
- buildPythonPackage rec {
-@@ -47,33 +40,16 @@ buildPythonPackage rec {
-     packaging
-     torch
-     transformers
--  ]
--  ++ transformers.optional-dependencies.sentencepiece;
-+  ];
- 
-   optional-dependencies = {
--    onnxruntime = [
--      onnx
--      datasets
--      protobuf
--      onnxruntime
+diff --git a/pkgs/development/python-modules/optimum-onnx/default.nix b/pkgs/development/python-modules/optimum-onnx/default.nix
+index 02e65623a6b9..6da7b47d7dcd 100644
+--- a/pkgs/development/python-modules/optimum-onnx/default.nix
++++ b/pkgs/development/python-modules/optimum-onnx/default.nix
+@@ -47,9 +47,6 @@ buildPythonPackage rec {
+       onnxruntime
+     ];
+     # onnxruntime-gpu = [ onnxruntime-gpu ];
+-    quality = [
+-      ruff
 -    ];
--    exporters = [
--      onnx
--      timm
--      onnxruntime
--      protobuf
-+    onnx = [
-+      optimum-onnx
-     ];
--    exporters-tf = [
--      onnx
--      timm
--      h5py
--      tf2onnx
--      onnxruntime
--      numpy
--      datasets
--      tensorflow
--    ];
--    diffusers = [ diffusers ];
-+    onnxruntime = [
-+      optimum-onnx
-+    ]
-+    ++ optimum-onnx.optional-dependencies.onnxruntime;
-     intel = [
-       # optimum-intel
-     ];
-@@ -90,7 +66,6 @@ buildPythonPackage rec {
-       # optimum-graphcore
-     ];
-     habana = [
--      transformers
-       # optimum-habana
-     ];
-     neuron = [
+   };
+ 
+   pythonImportsCheck = [ "optimum.onnxruntime" ];
