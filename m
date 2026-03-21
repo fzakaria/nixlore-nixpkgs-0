@@ -1,46 +1,56 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: 4.0.16.2944 -> 4.0.17.2952
-Date: Sat, 21 Mar 2026 00:57:51 +0000
-Message-ID: <501809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: 4.0.16.2944 -> 4.0.17.2952
+Date: Sat, 21 Mar 2026 00:57:52 +0000
+Message-ID: <501809.patch.265d204da2c6@nixpkgs.nixlore.dev>
+In-Reply-To: <501809@nixpkgs.nixlore.dev>
+References: <501809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501809/commits/265d204da2c6616afd5356c935779004b5625d7b
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501809
-base-commit: 28afc93f3c091ae6cacfba64d8a486fab9c9af07
+ pkgs/by-name/so/sonarr/deps.json   | 4 ++--
+ pkgs/by-name/so/sonarr/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/so/sonarr/deps.json b/pkgs/by-name/so/sonarr/deps.json
+index a024d530ea4d..d3dabaab642f 100644
+--- a/pkgs/by-name/so/sonarr/deps.json
++++ b/pkgs/by-name/so/sonarr/deps.json
+@@ -955,8 +955,8 @@
+   },
+   {
+     "pname": "SixLabors.ImageSharp",
+-    "version": "3.1.7",
+-    "hash": "sha256-jMD/FiIwW1kNhTI6hKig8/QFOO3eTQX/C22cSAcKBH4="
++    "version": "3.1.12",
++    "hash": "sha256-FR8v74w4P/1AZdW5ARW0y8zgDqLtvhxQmL1CKv68xR0="
+   },
+   {
+     "pname": "Swashbuckle.AspNetCore.Annotations",
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index 7e4e03b2b966..653a91393e6d 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -21,7 +21,7 @@
+   applyPatches,
+ }:
+ let
+-  version = "4.0.16.2944";
++  version = "4.0.17.2952";
+   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
+   # the already patched lockfile to `fetchYarnDeps`.
+   src = applyPatches {
+@@ -29,7 +29,7 @@ let
+       owner = "Sonarr";
+       repo = "Sonarr";
+       tag = "v${version}";
+-      hash = "sha256-ec/fxCUvKd6/+zrWLccnOsCwnZucZkEeCz9VpzdtjTg=";
++      hash = "sha256-nOpCKQqX6lHBcLtIC18CZ0nCrhXTjpEPcO0L2/kcNEo=";
+     };
+     postPatch = ''
+       mv src/NuGet.Config NuGet.Config
