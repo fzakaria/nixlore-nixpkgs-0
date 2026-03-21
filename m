@@ -1,23 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.qtile{,-extras}: 0.34.1 -> 0.35.0
-Date: Sat, 21 Mar 2026 22:39:18 +0000
-Message-ID: <501995.rc2970437621@nixpkgs.nixlore.dev>
-In-Reply-To: <501995.patch.6d3f2f36a187@nixpkgs.nixlore.dev>
-References: <501995@nixpkgs.nixlore.dev> <501995.patch.6d3f2f36a187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ovftool: fix fetching
+Date: Sat, 21 Mar 2026 22:42:51 +0000
+Message-ID: <502051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501995#discussion_r2970437621
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-> @@ -22,29 +22,20 @@
->    xorg-server,
->    nixosTests,
->  }:
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
+Bot-based backport to `release-25.11`, triggered by a label in #500608.
 
-Nit: I personally prefer putting the `finalAttrs` pattern changes in a different commit.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502051
+base-commit: 28a4f67cf83abc35c97e13273270ba864d166ec4
