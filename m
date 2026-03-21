@@ -1,69 +1,17 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "evan-goode" <evan-goode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.nikola: fix build
-Date: Sat, 21 Mar 2026 16:21:08 +0000
-Message-ID: <501982.patch.c135983031a3@nixpkgs.nixlore.dev>
-In-Reply-To: <501982@nixpkgs.nixlore.dev>
-References: <501982@nixpkgs.nixlore.dev>
+Subject: Re: processing: 3D sketch can no longer run on x86_64-linux
+Date: Sat, 21 Mar 2026 16:28:27 +0000
+Message-ID: <501949.c4103671516@nixpkgs.nixlore.dev>
+In-Reply-To: <501949@nixpkgs.nixlore.dev>
+References: <501949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501982/commits/c135983031a30e3bb30c219a96d6f039b288bde1
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501949#issuecomment-4103671516
+X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR: https://github.com/getnikola/nikola/pull/3878
----
- .../python-modules/nikola/default.nix          | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Thanks for reporting, I can reproduce this on a NixOS 25.11 system running processing from latest nixpkgs master (3fa46ee820becf1d416b14dfd8f6ae11b0abee53) . I initially thought this might be a problem with a mismatched graphics stack, but https://github.com/nix-community/nixGL does not seem to help.
 
-diff --git a/pkgs/development/python-modules/nikola/default.nix b/pkgs/development/python-modules/nikola/default.nix
-index f08614c2af3d..6b3e212dfe8a 100644
---- a/pkgs/development/python-modules/nikola/default.nix
-+++ b/pkgs/development/python-modules/nikola/default.nix
-@@ -7,6 +7,7 @@
-   docutils,
-   doit,
-   feedparser,
-+  fetchpatch,
-   fetchPypi,
-   freezegun,
-   ghp-import,
-@@ -34,6 +35,7 @@
-   requests,
-   ruamel-yaml,
-   setuptools,
-+  stdenv,
-   toml,
-   typogrify,
-   unidecode,
-@@ -51,6 +53,15 @@ buildPythonPackage rec {
-     hash = "sha256-Y219b/wqsk9MJknoaV+LtWBOMJFT6ktgt4b6yuA6scc=";
-   };
- 
-+  patches = [
-+    # Upstream PR: https://github.com/getnikola/nikola/pull/3878
-+    (fetchpatch {
-+      name = "python-3.14.patch";
-+      url = "https://github.com/getnikola/nikola/commit/635366b64149055844f2d2ef6070b456bd4ba245.patch";
-+      hash = "sha256-TmrYHEIvC8ZKngBJnnKcyU5S4kjzIjLk7KKm72hXx1A=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -106,6 +117,13 @@ buildPythonPackage rec {
-     "test_format_date_locale_variants"
-   ];
- 
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Segfault in darwin sandbox via watchdog
-+    "tests/integration/test_dev_server_auto.py::test_serves_root_dir"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "nikola" ];
- 
-   meta = {
+3D sketches worked on the nixpkgs commit (d3d4c0ec0a4fc706ea2c03d2a859e1fbb2869564) right before https://github.com/NixOS/nixpkgs/pull/466611. We may have missed testing 3D sketches before merging it. I'll investigate further.
