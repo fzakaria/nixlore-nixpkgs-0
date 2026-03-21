@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Subserial" <Subserial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: guitarix
-Date: Thu, 19 Mar 2026 18:01:04 +0000
-Message-ID: <493717.closed.1773943264@nixpkgs.nixlore.dev>
-In-Reply-To: <493717@nixpkgs.nixlore.dev>
-References: <493717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayshot: 1.3.1 -> 1.4.5
+Date: Sat, 21 Mar 2026 03:12:47 +0000
+Message-ID: <493595.c4101993210@nixpkgs.nixlore.dev>
+In-Reply-To: <493595@nixpkgs.nixlore.dev>
+References: <493595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493717
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493595#issuecomment-4101993210
+X-GitHub-Login: Subserial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@id3v1669 done
