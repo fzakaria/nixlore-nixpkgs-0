@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxplay: 1.73.3 -> 1.73.5
-Date: Sat, 21 Mar 2026 11:41:45 +0000
-Message-ID: <501859.merged.1774093305@nixpkgs.nixlore.dev>
-In-Reply-To: <501859@nixpkgs.nixlore.dev>
-References: <501859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-claude-auth: 0.5.5 -> 0.7.3
+Date: Sat, 21 Mar 2026 11:45:02 +0000
+Message-ID: <501877.merged.1774093502@nixpkgs.nixlore.dev>
+In-Reply-To: <501877@nixpkgs.nixlore.dev>
+References: <501877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501859
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501877
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07817cf062a93e9a5c8085f557aada36d34d6d4c.
+Merged into master as da9604f38e30ad8f92a26893edbb8e5332247de8.
