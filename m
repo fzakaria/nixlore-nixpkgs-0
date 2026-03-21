@@ -1,15 +1,15 @@
-From: "TomatoCream" <TomatoCream@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aeron, aeron-cpp: 1.50.2 -> 1.54.0
-Date: Sat, 21 Mar 2026 13:52:07 +0000
-Message-ID: <501950.reopened.1774101127@nixpkgs.nixlore.dev>
-In-Reply-To: <501950@nixpkgs.nixlore.dev>
-References: <501950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: 2.19.0 -> 2.25.0
+Date: Sat, 21 Mar 2026 13:52:55 +0000
+Message-ID: <501875.c4103384507@nixpkgs.nixlore.dev>
+In-Reply-To: <501875@nixpkgs.nixlore.dev>
+References: <501875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501950
-X-GitHub-Login: TomatoCream
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501875#issuecomment-4103384507
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
