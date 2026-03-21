@@ -1,51 +1,45 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycangjie: fix build with non-default python versions
-Date: Sat, 21 Mar 2026 13:19:55 +0000
-Message-ID: <501944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycangjie: fix build with non-default python versions
+Date: Sat, 21 Mar 2026 13:19:56 +0000
+Message-ID: <501944.patch.d0034cbbc04f@nixpkgs.nixlore.dev>
+In-Reply-To: <501944@nixpkgs.nixlore.dev>
+References: <501944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501944/commits/d0034cbbc04f16c6ef81a56e2c171e753351be16
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`find_installation()` without the `name_or_path` argument [uses the Python interpreter that Meson was built with](https://mesonbuild.com/Python-module.html#find_installation), which may not be the one we're using to build pycangjie.
+`find_installation()` without the `name_or_path` argument uses the
+Python interpreter that Meson was built with [1], which may not be the
+one we're using to build pycangjie.
 
-Hydra: https://hydra.nixos.org/build/324644501/nixlog/1
-Tracking: #475732
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `python3{12,13,14}Packages.pycangjie`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://mesonbuild.com/Python-module.html#find_installation
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501944
-base-commit: 1886cce33be515a0b09ed89f8847612c54dc7708
+ pkgs/development/python-modules/pycangjie/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pycangjie/default.nix b/pkgs/development/python-modules/pycangjie/default.nix
+index 18f400ac2847..a6313eff5f65 100644
+--- a/pkgs/development/python-modules/pycangjie/default.nix
++++ b/pkgs/development/python-modules/pycangjie/default.nix
+@@ -25,6 +25,17 @@ buildPythonPackage rec {
+     hash = "sha256-REWX6u3Rc72+e5lIImBwV5uFoBBUTMM5BOfYdKIFL4k=";
+   };
+ 
++  # `find_installation()` without the `name_or_path` argument uses the
++  # Python interpreter that Meson was built with, which may not be the
++  # one we're using to build pycangjie.
++  # https://mesonbuild.com/Python-module.html#find_installation
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail \
++        "import('python').find_installation()" \
++        "import('python').find_installation('python3')"
++  '';
++
+   preConfigure = ''
+     (
+       cd subprojects
