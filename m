@@ -1,50 +1,15 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-signal: 26.02.2 -> 26.03
-Date: Sat, 21 Mar 2026 12:02:23 +0000
-Message-ID: <501922.patch.82c1fac12bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <501922@nixpkgs.nixlore.dev>
-References: <501922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.baidubce_baiducloud: 1.22.20 -> 1.22.21
+Date: Sat, 21 Mar 2026 12:03:23 +0000
+Message-ID: <501894.merged.1774094603@nixpkgs.nixlore.dev>
+In-Reply-To: <501894@nixpkgs.nixlore.dev>
+References: <501894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501922/commits/82c1fac12bb9b7d0422eb34c74128c317394c202
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501894
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2a13157b6f40bb905a5a5e5633718931ee7cbc1)
----
- pkgs/by-name/ma/mautrix-signal/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
-index 1763bbbc6b42..df308096af69 100644
---- a/pkgs/by-name/ma/mautrix-signal/package.nix
-+++ b/pkgs/by-name/ma/mautrix-signal/package.nix
-@@ -20,14 +20,14 @@ let
- in
- buildGoModule rec {
-   pname = "mautrix-signal";
--  version = "26.02.2";
--  tag = "v0.2602.2";
-+  version = "26.03";
-+  tag = "v0.2603.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     inherit tag;
--    hash = "sha256-+VhplU/7FR8itvjqsn4wwfUlDiIQZmhXgh8rNm/mjS8=";
-+    hash = "sha256-6CTgzhAojDBn7mArysuSh9GUGaleUHb4HFNq+shpKy4=";
-   };
- 
-   buildInputs =
-@@ -44,7 +44,7 @@ buildGoModule rec {
- 
-   CGO_LDFLAGS = lib.optional withGoolm [ cppStdLib ];
- 
--  vendorHash = "sha256-TFz5P8czj8J9+QTFHjffCldw8Je2+DiM49W7jv5rY/I=";
-+  vendorHash = "sha256-RDr8EUqix8XXMTUGCwCCkQyuvYQeZ8wpYM/dU2dw0m0=";
- 
-   ldflags = [
-     "-X"
+Merged into master as 7d1d8357408b449a3999612df298893f0ea1187d.
