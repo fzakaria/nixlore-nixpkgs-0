@@ -1,12 +1,12 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
-Date: Fri, 20 Mar 2026 13:04:20 +0000
-Message-ID: <493229.rc2965663174@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 09:07:52 +0000
+Message-ID: <493229.rc2969348992@nixpkgs.nixlore.dev>
 In-Reply-To: <493229.rc2942760983@nixpkgs.nixlore.dev>
 References: <493229@nixpkgs.nixlore.dev> <493229.rc2942760983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2965663174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2969348992
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        elif Path("system.nix").exists():
 > +            return cls(Path("system.nix"), attr)
 
-Yes, both to be backward compatibile.
+Done.
