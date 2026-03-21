@@ -1,48 +1,58 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ovito: move icon to spec-compliant location, resize
-Date: Sat, 21 Mar 2026 03:05:04 +0000
-Message-ID: <501830.patch.dedb7ef47c24@nixpkgs.nixlore.dev>
-In-Reply-To: <501830@nixpkgs.nixlore.dev>
-References: <501830@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.50.6_=E2=86=92_2.52.0?=
+Date: Sat, 21 Mar 2026 03:10:47 +0000
+Message-ID: <501831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501830/commits/dedb7ef47c2451727fe2d20628a772bc93df663d
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501831
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/ovito/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.6...webkitgtk-2.52.0
+https://webkitgtk.org/2026/03/18/webkitgtk2.52.0-released.html
+https://webkitgtk.org/security/WSA-2026-0001.html
 
-diff --git a/pkgs/by-name/ov/ovito/package.nix b/pkgs/by-name/ov/ovito/package.nix
-index 15c3dd93554d..29482befe143 100644
---- a/pkgs/by-name/ov/ovito/package.nix
-+++ b/pkgs/by-name/ov/ovito/package.nix
-@@ -15,6 +15,7 @@
-   openssl,
-   python3,
-   qt6Packages,
-+  imagemagick,
-   copyDesktopItems,
-   nix-update-script,
- }:
-@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     qt6Packages.wrapQtAppsHook
-+    imagemagick
-     copyDesktopItems
-   ];
- 
-@@ -83,7 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
-       };
-     in
-     ''
--      install -Dm644 ${icon} $out/share/pixmaps/ovito.png
-+      mkdir -p $out/share/icons/hicolor/512x512/apps
-+      magick ${icon} -resize 512x512 $out/share/icons/hicolor/512x512/apps/ovito.png
-     '';
- 
-   passthru.updateScript = nix-update-script { };
+Usage of libwoff2 has been disabled when freetype has woff2 support.
+https://bugs.webkit.org/show_bug.cgi?id=257627
+
+Support for libsoup2 has been removed.
+https://bugs.webkit.org/show_bug.cgi?id=300163
+
+Fixes CVE-2025-46299.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501831
+base-commit: e2288cadd99f8c691692184ef6bef980dd5f0027
