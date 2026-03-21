@@ -1,138 +1,103 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.16.2 -> 1.16.6
-Date: Sat, 21 Mar 2026 15:53:14 +0000
-Message-ID: <501975.r3986174276@nixpkgs.nixlore.dev>
-In-Reply-To: <501975@nixpkgs.nixlore.dev>
-References: <501975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.0
+Date: Sat, 21 Mar 2026 15:56:52 +0000
+Message-ID: <501974.c4103616701@nixpkgs.nixlore.dev>
+In-Reply-To: <501974@nixpkgs.nixlore.dev>
+References: <501974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501975#pullrequestreview-3986174276
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501974#issuecomment-4103616701
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Lossless Scaling working as well.
-```
-Faugus Launcher 1.16.5
-
-=== GLOBAL ENVIRONMENT VARIABLES ===
-PROTON_FSR4_RDNA3_UPGRADE=1
-PROTON_USE_NTSYNC=1
-
-=== ENVIRONMENT VARIABLES ===
-DRI_PRIME=1
-GAMEID=battlenet
-LOG_DIR=battlenet
-LSFGVK_DLL_PATH=/home/keenan/.local/share/Steam/steamapps/common/Lossless Scaling/Lossless.dll
-LSFGVK_ENV=1
-LSFGVK_FLOW_SCALE=1.0
-LSFGVK_MULTIPLIER=1
-LSFGVK_PERFORMANCE_MODE=0
-LSFG_DLL_PATH=/home/keenan/.local/share/Steam/steamapps/common/Lossless Scaling/Lossless.dll
-LSFG_EXPERIMENTAL_PRESENT_MODE=fifo
-LSFG_FLOW_SCALE=1.0
-LSFG_HDR_MODE=0
-LSFG_LEGACY=1
-LSFG_MULTIPLIER=1
-LSFG_PERFORMANCE_MODE=0
-PROTONFIXES_DISABLE=1
-PROTONPATH=GE-Proton10-proton-cachyos-nero-nix
-PROTON_BATTLEYE_RUNTIME=/home/keenan/.config/faugus-launcher/components/be
-PROTON_EAC_RUNTIME=/home/keenan/.config/faugus-launcher/components/eac
-PROTON_ENABLE_HDR=1
-PROTON_ENABLE_WAYLAND=1
-PROTON_USE_WOW64=1
-WINEPREFIX=/home/keenan/Games/faugus/battlenet
-WINE_SIMULATE_WRITECOPY=1
-
-=== UMU-LAUNCHER COMMAND ===
-/nix/store/0gc3yamz4v1zshzg9iqwrmr6zh81p4fn-umu-launcher-1.3.0/bin/umu-run '/home/keenan/Games/faugus/battlenet/drive_c/Program Files (x86)/Battle.net/Battle.net.exe'
-
-Updating UMU-Launcher... 1.4.0-rc3-patch2
-Components are up to date.
-INFO: umu-launcher version 1.3.0 (3.13.12 (main, Feb  3 2026, 17:53:27) [GCC 15.2.0])
-INFO: steamrt3 is up to date
-pressure-vessel-wrap[1102098]: W: Unable to determine architecture of provider / ldconfig: Error reading "(null)" ELF header: invalid `Elf' handle
-pressure-vessel-wrap[1102098]: W: "run/opengl-driver/share/drirc.d" is unlikely to appear in "/run/host"
-pressure-vessel-wrap[1102098]: W: "run/opengl-driver-32/share/drirc.d" is unlikely to appear in "/run/host"
-pressure-vessel-wrap[1102098]: W: "run/opengl-driver/share/drirc.d" is unlikely to appear in "/run/host"
-pv-adverb[1102236]: W: Cannot run /sbin/ldconfig: Failed to execute child process “/sbin/ldconfig” (Too many levels of symbolic links)
-pv-adverb[1102236]: W: Recovering by keeping our previous LD_LIBRARY_PATH
-pv-adverb[1102236]: W: Cannot create temporary directory for platform specific libraries: mkdirat: No such file or directory
-pv-adverb[1102236]: W: Cannot create temporary directory for locales: mkdirat: No such file or directory
-ProtonFixes[1102247] WARN: Skipping fix execution. We are probably running a unit test.
-ProtonFixes[1102247] INFO: Found reachable URL https://download.amd.com/dir/bin/amdxcffx64.dll/67A4D2BC10ad000/amdxcffx64.dll
-ProtonFixes[1102247] INFO: Using version 4.0.0 of amdxcffx64.dll
-ProtonFixes[1102247] INFO: Using version 4.0.0 of amdxcffx64.dll
-ProtonFixes[1102247] INFO: Automatic FSR4 upgrade enabled.
-ProtonFixes[1102247] WARN: Skipping fix execution. We are probably running a unit test.
-Proton: /home/keenan/Games/faugus/battlenet/drive_c/Program Files (x86)/Battle.net/Battle.net.exe
-lsfg-vk: Loaded configuration for explorer.exe:
-  Using DLL from: /home/keenan/.local/share/Steam/steamapps/common/Lossless Scaling/Lossless.dll
-  Multiplier: 1
-  Flow Scale: 1
-  Performance Mode: Disabled
-  HDR Mode: Disabled
-lsfg-vk: Shaders extracted successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Loaded configuration for Agent.exe:
-  Using DLL from: /home/keenan/.local/share/Steam/steamapps/common/Lossless Scaling/Lossless.dll
-  Multiplier: 1
-  Flow Scale: 1
-  Performance Mode: Disabled
-  HDR Mode: Disabled
-lsfg-vk: Shaders extracted successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Loaded configuration for CrBrowserMain:
-  Using DLL from: /home/keenan/.local/share/Steam/steamapps/common/Lossless Scaling/Lossless.dll
-  Multiplier: 1
-  Flow Scale: 1
-  Performance Mode: Disabled
-  HDR Mode: Disabled
-lsfg-vk: Shaders extracted successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Vulkan device layer initialized successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Swapchain context created (using 5 images).
-lsfg-vk: Swapchain context created (using 5 images).
-lsfg-vk: Swapchain context created (using 5 images).
-lsfg-vk: Loaded configuration for Agent.exe:
-  Using DLL from: /home/keenan/.local/share/Steam/steamapps/common/Lossless Scaling/Lossless.dll
-  Multiplier: 1
-  Flow Scale: 1
-  Performance Mode: Disabled
-  HDR Mode: Disabled
-lsfg-vk: Shaders extracted successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Vulkan instance layer initialized successfully.
-lsfg-vk: Swapchain context created (using 5 images).
-lsfg-vk: Swapchain context created (using 5 images).
-```
-## `nixpkgs-review` result for [#501975](https://github.com/NixOS/nixpkgs/pull/501975)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 501975`
-Commit: [`8630c7cf5bda355489e6b4d2b9a4259ae0bb4d18`](https://github.com/NixOS/nixpkgs/commit/8630c7cf5bda355489e6b4d2b9a4259ae0bb4d18) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8630c7cf5bda355489e6b4d2b9a4259ae0bb4d18..pull/501975/head))
-Merge: [`99db4463b756094d6bac92eb94811e34d58244a3`](https://github.com/NixOS/nixpkgs/commit/99db4463b756094d6bac92eb94811e34d58244a3)
+Command: `nixpkgs-review pr 501974`
+Commit: [`dc98d61147cec5566841c3fc2438aa8ab3cb9072`](https://github.com/NixOS/nixpkgs/commit/dc98d61147cec5566841c3fc2438aa8ab3cb9072) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc98d61147cec5566841c3fc2438aa8ab3cb9072..pull/501974/head))
+Merge: [`cead59f59f91d00bc351fd830eac1d1cf6e2605f`](https://github.com/NixOS/nixpkgs/commit/cead59f59f91d00bc351fd830eac1d1cf6e2605f)
 
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/23383114782
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/23382942571
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- faugus-launcher
+- gimp-with-plugins
+- gimp-with-plugins.man
+
+  :white_check_mark: 8 packages built:
+
+- gimp (gimpPlugins.gimp)
+- gimp.dev (gimpPlugins.gimp.dev)
+- gimp.devdoc (gimpPlugins.gimp.devdoc)
+- gimp.man (gimpPlugins.gimp.man)
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.resynthesizer
+- xapp-thumbnailers
+
+---
+
+Error logs: `x86_64-linux`
+
+gimp-with-plugins
+<pre>
+Builder called die: Cannot wrap &#x27;/nix/store/f7iv0wyqi81p7vhslsb92mcqz3ikbxpc-gimp-with-plugins-3.2.0/bin/gimp-3.0&#x27; because it is not an executable file
+Backtrace:
+7 assertExecutable /nix/store/qmbai9ywd5lvigv0rq1i8ap5pf4b67ym-make-shell-wrapper-hook/nix-support/setup-hook
+227 wrapProgramShell /nix/store/qmbai9ywd5lvigv0rq1i8ap5pf4b67ym-make-shell-wrapper-hook/nix-support/setup-hook
+222 wrapProgram /nix/store/qmbai9ywd5lvigv0rq1i8ap5pf4b67ym-make-shell-wrapper-hook/nix-support/setup-hook
+6 source /build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90
+1805 genericBuild /nix/store/s2grcjv8pklvkajk3mkh75aja5dppx6z-stdenv-linux/setup
+1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
+3 main /nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh
+</pre>
 
 ---
 ### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- gimp-with-plugins
+- gimp-with-plugins.man
+
+  :white_check_mark: 8 packages built:
+
+- gimp (gimpPlugins.gimp)
+- gimp.dev (gimpPlugins.gimp.dev)
+- gimp.devdoc (gimpPlugins.gimp.devdoc)
+- gimp.man (gimpPlugins.gimp.man)
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.resynthesizer
+- xapp-thumbnailers
+
+---
+
+Error logs: `aarch64-linux`
+
+gimp-with-plugins
+<pre>
+Builder called die: Cannot wrap &#x27;/nix/store/mz8bilr96d0ymhyv03yl8sq1jysx76an-gimp-with-plugins-3.2.0/bin/gimp-3.0&#x27; because it is not an executable file
+Backtrace:
+7 assertExecutable /nix/store/0ygy2snaxznz1vjq8sqx6yyqg4vq4s52-make-shell-wrapper-hook/nix-support/setup-hook
+227 wrapProgramShell /nix/store/0ygy2snaxznz1vjq8sqx6yyqg4vq4s52-make-shell-wrapper-hook/nix-support/setup-hook
+222 wrapProgram /nix/store/0ygy2snaxznz1vjq8sqx6yyqg4vq4s52-make-shell-wrapper-hook/nix-support/setup-hook
+6 source /build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90
+1805 genericBuild /nix/store/baxp79r5sbdi2jz7c3czzz5ab1wd2xjj-stdenv-linux/setup
+1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
+3 main /nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh
+</pre>
+
+---
+### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
