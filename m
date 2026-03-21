@@ -1,106 +1,47 @@
-From: "Morgan Jones" <me@numin.it>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ovftool: fix fetching
-Date: Sat, 21 Mar 2026 22:42:52 +0000
-Message-ID: <502051.patch.cf378a9bc842@nixpkgs.nixlore.dev>
-In-Reply-To: <502051@nixpkgs.nixlore.dev>
-References: <502051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cgt-calc: 1.14.0-unstable-2026-02-23 -> 2.0.0
+Date: Sat, 21 Mar 2026 22:43:05 +0000
+Message-ID: <502052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502051/commits/cf378a9bc842a07fc22370c8d67a6fc04d5570d9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502052
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent changes to fetchurl break what we were doing. Write our own
-fetcher.
 
-(cherry picked from commit 39e45782b594d62e8fdb0f5343156bea3f68583d)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ov/ovftool/package.nix | 54 ++++++++++++++++++++---------
- 1 file changed, 38 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/by-name/ov/ovftool/package.nix b/pkgs/by-name/ov/ovftool/package.nix
-index fe4888375a97..dde5696aaffd 100644
---- a/pkgs/by-name/ov/ovftool/package.nix
-+++ b/pkgs/by-name/ov/ovftool/package.nix
-@@ -1,6 +1,7 @@
- {
-   autoPatchelfHook,
-   c-ares,
-+  cacert,
-   curl,
-   darwin,
-   expat,
-@@ -17,6 +18,7 @@
-   openssl,
-   stdenv,
-   unzip,
-+  writeShellScript,
-   xercesc,
-   zlib,
-   acceptBroadcomEula ? false,
-@@ -48,27 +50,47 @@ let
-           ;
-       };
-     in
--    fetchurl {
-+    stdenv.mkDerivation {
-       name = fileName;
-       url =
-         (mkBaseUrl toolId)
-         + "?p_p_id=SDK_AND_TOOL_DETAILS_INSTANCE_iwlk&p_p_lifecycle=2&p_p_resource_id=documentDownloadArtifact";
--      curlOptsList = [
--        "--json"
--        requestJson
--      ];
--      downloadToTemp = true;
--      nativeBuildInputs = [ jq ];
--      postFetch = ''
--        # Try again with the new URL
--        urls="$(jq -r 'if (.success == true) then .data.downloadUrl else error(. | tostring) end' < "$downloadedFile" || exit $?)" \
--          downloadToTemp="" \
--          curlOptsList="" \
--          curlOpts="" \
--          postFetch="" \
--          exec "$SHELL" "''${BASH_ARGV[@]}"
-+      builder = writeShellScript "builder.sh" ''
-+        curlVersion=$(${curl}/bin/curl -V | head -1 | cut -d' ' -f2)
-+
-+        curl=(
-+          ${lib.getExe curl}
-+          --location
-+          --retry 3
-+          --user-agent "curl/$curlVersion Nixpkgs/${lib.trivial.release}"
-+          --cacert ${cacert}/etc/ssl/certs/ca-bundle.crt
-+          $NIX_CURL_FLAGS
-+        )
-+
-+        "''${curl[@]}" --json ${lib.escapeShellArg requestJson} --output details.json "$url"
-+
-+        echo "Details: $(<details.json)" >&2
-+        url="$(jq -r 'if (.success == true) then .data.downloadUrl else error(. | tostring) end' < details.json || exit 1)"
-+
-+        echo "Redirect URL: $url" >&2
-+        if [ -n "$url" ]; then
-+          "''${curl[@]}" --output "$out" "$url"
-+        else
-+          echo "Couldn't get redirect URL, exiting." >&2
-+          exit 1
-+        fi
-       '';
--      inherit hash;
-+      nativeBuildInputs = [
-+        curl
-+        jq
-+      ];
-+      outputHashAlgo = "sha256";
-+      outputHash = hash;
-+
-+      impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
-+        # This variable allows the user to pass additional options to curl
-+        "NIX_CURL_FLAGS"
-+      ];
-     };
- 
-   ovftoolSystems = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/502052
+base-commit: ac16d739e5a4183362510084288c35d5f61c9ac6
