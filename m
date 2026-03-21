@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ntpd-rs: fix build on darwin
-Date: Sat, 21 Mar 2026 17:38:27 +0000
-Message-ID: <502002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntpd-rs: fix build on darwin
+Date: Sat, 21 Mar 2026 17:38:28 +0000
+Message-ID: <502002.patch.552027d0ae6e@nixpkgs.nixlore.dev>
+In-Reply-To: <502002@nixpkgs.nixlore.dev>
+References: <502002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502002/commits/552027d0ae6e28830cfecfd41b537b8e4640684e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #501712.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cfc52594765377d4eabc74dfd403602471557cdd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502002
-base-commit: 95e12d67d58fa2b29191fe9129e2cbd4cf86b7f8
+ pkgs/by-name/nt/ntpd-rs/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
+index 29cd663a8f8f..2560299f0e4b 100644
+--- a/pkgs/by-name/nt/ntpd-rs/package.nix
++++ b/pkgs/by-name/nt/ntpd-rs/package.nix
+@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage rec {
+     installShellFiles
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   # These fail based on timestamp issues with bundled certificates
+   # See https://github.com/NixOS/nixpkgs/issues/497682 & https://github.com/pendulum-project/ntpd-rs/pull/2133
+   checkFlags = [
