@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cterence" <cterence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] or-tools, pybind11-protobuf: fix build with protobuf 34
-Date: Sat, 21 Mar 2026 12:08:49 +0000
-Message-ID: <501639.merged.1774094929@nixpkgs.nixlore.dev>
-In-Reply-To: <501639@nixpkgs.nixlore.dev>
-References: <501639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: 0.8.3 -> 0.9.0
+Date: Sat, 21 Mar 2026 12:19:20 +0000
+Message-ID: <501615.r3985969382@nixpkgs.nixlore.dev>
+In-Reply-To: <501615@nixpkgs.nixlore.dev>
+References: <501615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501639
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501615#pullrequestreview-3985969382
+X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32b3a63e73344065b7c58be95784aec9e7992320.
+Approved.
+
+Reviewed-by: cterence <cterence@users.noreply.github.com>
