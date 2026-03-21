@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panache: 2.19.0 -> 2.25.0
-Date: Sat, 21 Mar 2026 14:11:29 +0000
-Message-ID: <501875.merged.1774102289@nixpkgs.nixlore.dev>
-In-Reply-To: <501875@nixpkgs.nixlore.dev>
-References: <501875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.17.7 -> 1.17.8
+Date: Sat, 21 Mar 2026 14:11:39 +0000
+Message-ID: <501933.r3986078176@nixpkgs.nixlore.dev>
+In-Reply-To: <501933@nixpkgs.nixlore.dev>
+References: <501933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501875
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501933#pullrequestreview-3986078176
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad86856e3b9965c3d845365f270bb27d657e55f4.
+Approved.
+
+Tested on x86_64-linux.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
