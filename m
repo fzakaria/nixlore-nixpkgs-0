@@ -1,57 +1,48 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super: 0.2.0 -> 0.3.0
-Date: Sat, 21 Mar 2026 08:28:38 +0000
-Message-ID: <501827.r3985798308@nixpkgs.nixlore.dev>
-In-Reply-To: <501827@nixpkgs.nixlore.dev>
-References: <501827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.46.1 -> 0.46.2
+Date: Sat, 21 Mar 2026 08:29:16 +0000
+Message-ID: <501885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501827#pullrequestreview-3985798308
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501885
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changelog: https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes 
+Diff: https://github.com/kovidgoyal/kitty/compare/v0.46.1...v0.46.2
 
-LGTM, works.
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-## `nixpkgs-review` result
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 501827`
-Commit: [`caba602edb761f3b0668873a7c637d86e972a33f`](https://github.com/NixOS/nixpkgs/commit/caba602edb761f3b0668873a7c637d86e972a33f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/caba602edb761f3b0668873a7c637d86e972a33f..pull/501827/head))
-Merge: [`b131706afd36a594142e23e2b81d5599e27f9b1f`](https://github.com/NixOS/nixpkgs/commit/b131706afd36a594142e23e2b81d5599e27f9b1f)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23375571155
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- super
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- super
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- super
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- super
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/501885
+base-commit: c5ddcb8a1028f7f83cce8781cecc5aee65886dc6
