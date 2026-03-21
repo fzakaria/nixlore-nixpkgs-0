@@ -1,22 +1,27 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "lveneris" <lveneris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: 2601 -> 2603
-Date: Sat, 21 Mar 2026 20:22:18 +0000
-Message-ID: <498691.rc2970159916@nixpkgs.nixlore.dev>
-In-Reply-To: <498691.rc2970086702@nixpkgs.nixlore.dev>
-References: <498691@nixpkgs.nixlore.dev> <498691.rc2970086702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helium: init at 0.20.3
+Date: Sat, 21 Mar 2026 22:08:32 +0000
+Message-ID: <498572.rc2970379710@nixpkgs.nixlore.dev>
+In-Reply-To: <498572.rc2966889136@nixpkgs.nixlore.dev>
+References: <498572@nixpkgs.nixlore.dev> <498572.rc2966889136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498691#discussion_r2970159916
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#discussion_r2970379710
+X-GitHub-Login: lveneris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -183,6 +193,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional withQt qt6.wrapQtAppsHook;
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -153,16 +155,17 @@ stdenv.mkDerivation {
+> [...]
+>      in
+>      ''
+>        mkdir -p "$out/bin"
 >  
->    buildInputs = [
-> +    jemalloc
+> -      makeWrapper "${browserBinary}" "$out/bin/chromium" \
+> +      makeWrapper "${browserBinary}" "$out/bin/${browserName}" \
+>          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+> +        --add-flags "--user-data-dir=\''${CHROME_USER_DATA_DIR:-\''${CHROME_CONFIG_HOME:-\''${XDG_CONFIG_HOME:-\''${HOME}/.config}}/${browserName}}" \
 
-Apologies, it was kept by mistake when I was updating to the new release before I added jemalloc_glibc submodule to be fetched, it won't build with that jemalloc anyway since it needs specifically the FEX one, so this dependency does nothing. PR to remove it: https://github.com/NixOS/nixpkgs/pull/502021
+oh my apologies, i was unaware. i can change that when i get home, but it does complicate things compared with just using `helium`
