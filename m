@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jx: 3.16.56 -> 3.16.58
-Date: Sat, 21 Mar 2026 07:28:58 +0000
-Message-ID: <501868.patch.b189c4de8400@nixpkgs.nixlore.dev>
-In-Reply-To: <501868@nixpkgs.nixlore.dev>
-References: <501868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-arc: 0.2.0 -> 0.2.2
+Date: Sat, 21 Mar 2026 07:29:10 +0000
+Message-ID: <501866.c4102764342@nixpkgs.nixlore.dev>
+In-Reply-To: <501866@nixpkgs.nixlore.dev>
+References: <501866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501868/commits/b189c4de840077646e2b9a2677ecf9d9efbac4e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501866#issuecomment-4102764342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jx/jx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/jx/jx/package.nix b/pkgs/by-name/jx/jx/package.nix
-index 67c13e322a0a..752b2c9c8001 100644
---- a/pkgs/by-name/jx/jx/package.nix
-+++ b/pkgs/by-name/jx/jx/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "jx";
--  version = "3.16.56";
-+  version = "3.16.58";
- 
-   src = fetchFromGitHub {
-     owner = "jenkins-x";
-     repo = "jx";
-     rev = "v${version}";
--    sha256 = "sha256-boCljgzKLtCuLsgUwrDidKjZYvDnqnJYRnERMzN6Dgw=";
-+    sha256 = "sha256-oNjio4A7qNqG1gmm8vsFJSfchavKVYaOvWFuTgJ6aP8=";
-   };
- 
-   vendorHash = "sha256-1ErjD+1MdbKN4EPaQX0jxNzoN9dB8beH1csdx1IPKl8=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
