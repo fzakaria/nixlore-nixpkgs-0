@@ -1,48 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: remove isXen
-Date: Sat, 21 Mar 2026 04:49:25 +0000
-Message-ID: <501848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: remove isXen
+Date: Sat, 21 Mar 2026 04:49:26 +0000
+Message-ID: <501848.patch.abdbeb7205c9@nixpkgs.nixlore.dev>
+In-Reply-To: <501848@nixpkgs.nixlore.dev>
+References: <501848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501848/commits/abdbeb7205c949417349d58b3640d6c5f61d69fa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 follow up from https://github.com/NixOS/nixpkgs/commit/25208eeaba9e009a8248d1f720d1d5cc130dd05a
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501848
-base-commit: 7cb37a5dc5af37e6e506e14fae238c809847aef3
+ pkgs/os-specific/linux/kernel/build.nix   | 1 -
+ pkgs/os-specific/linux/kernel/generic.nix | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+index c24bb2dd0717..e7068efa3afe 100644
+--- a/pkgs/os-specific/linux/kernel/build.nix
++++ b/pkgs/os-specific/linux/kernel/build.nix
+@@ -530,7 +530,6 @@ lib.makeOverridable (
+         isHardened
+         withRust
+         ;
+-      isXen = lib.warn "The isXen attribute is deprecated. All Nixpkgs kernels that support it now have Xen enabled." true;
+       baseVersion = lib.head (lib.splitString "-rc" version);
+       kernelOlder = lib.versionOlder baseVersion;
+       kernelAtLeast = lib.versionAtLeast baseVersion;
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 9d4c4f19f1c5..32f8fd8f5e9b 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -317,7 +317,6 @@ lib.makeOverridable (
+             isZen
+             isHardened
+             ;
+-          isXen = lib.warn "The isXen attribute is deprecated. All Nixpkgs kernels that support it now have Xen enabled." true;
+ 
+           # Adds dependencies needed to edit the config:
+           # nix-shell '<nixpkgs>' -A linux.configEnv --command 'make nconfig'
