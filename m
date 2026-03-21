@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quake-shareware: init at 1.06
-Date: Sat, 21 Mar 2026 18:18:08 +0000
-Message-ID: <501176.c4103888173@nixpkgs.nixlore.dev>
-In-Reply-To: <501176@nixpkgs.nixlore.dev>
-References: <501176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rizu: init at 0-unstable-2026-11-02
+Date: Sat, 21 Mar 2026 22:08:08 +0000
+Message-ID: <501068.rc2970378295@nixpkgs.nixlore.dev>
+In-Reply-To: <501068.patch.3d8dd0a6cdc2@nixpkgs.nixlore.dev>
+References: <501068@nixpkgs.nixlore.dev> <501068.patch.3d8dd0a6cdc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501176#issuecomment-4103888173
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501068#discussion_r2970378295
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think that's acceptable?
+> diff --git a/pkgs/by-name/ri/rizu/package.nix b/pkgs/by-name/ri/rizu/package.nix
+> @@ -0,0 +1,346 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    copyDesktopItems
+> +  ];
+> +
+> +  patches = [
+> +    # change all writing to the userdata dir in the installation dir into the love default app data dir
+> +    ./writable-userdata.patch
 
-I think so. Like I said before, there are lots of options. Take a look at [taradino](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ta/taradino/package.nix) or [keen4](https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/ke/keen4/package.nix#L34) for possible inspiration.
+is this upstreamable ?
