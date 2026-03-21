@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-copilot-cli: 1.0.4 update broke the app entirely
-Date: Sat, 21 Mar 2026 02:51:49 +0000
-Message-ID: <500198.closed.1774061509@nixpkgs.nixlore.dev>
-In-Reply-To: <500198@nixpkgs.nixlore.dev>
-References: <500198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudflared: 2026.2.0 -> 2026.3.0
+Date: Sat, 21 Mar 2026 05:42:39 +0000
+Message-ID: <500336.r3985620647@nixpkgs.nixlore.dev>
+In-Reply-To: <500336@nixpkgs.nixlore.dev>
+References: <500336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500198
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500336#pullrequestreview-3985620647
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: wrbbz <wrbbz@users.noreply.github.com>
