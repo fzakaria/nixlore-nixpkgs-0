@@ -1,103 +1,101 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ory-hydra: run upstream test suite
-Date: Sat, 21 Mar 2026 20:46:11 +0000
-Message-ID: <502029.patch.4e1d75500f5e@nixpkgs.nixlore.dev>
-In-Reply-To: <502029@nixpkgs.nixlore.dev>
-References: <502029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oathkeeper: run upstream test suite
+Date: Sat, 21 Mar 2026 20:47:23 +0000
+Message-ID: <502030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502029/commits/4e1d75500f5ea0a07adea07df96a4762f8ac6f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502030
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add `subPackages` attr to build and test relevant artifacts, remove
-  custom `checkPhase`
-* add __darwinAllowLocalNetworking, __structuredAttrs
-* update comment (https://github.com/NixOS/nixpkgs/pull/502029#discussion_r3016666366)
-* use `finalAttrs.src.tag` (https://github.com/NixOS/nixpkgs/pull/502029#discussion_r3016668229)
-* remove `-failfast` switch (https://github.com/NixOS/nixpkgs/pull/502029#discussion_r3016669901)
-* fix tests by adding `export GOFLAGS=''${GOFLAGS//-trimpath/}`
-* add `postInstall` to install shell completion, update meta attrs
----
- pkgs/by-name/or/ory-hydra/package.nix | 38 ++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 4 deletions(-)
+* add `subPackages` attr which will find and build all targets,
+  including tests
+* app/tests require `version` or `VERSION` env var to match a specific
+  pattern otherwise will throw a configuration error
+* add versionCheckPhase and prepend version w/ `v` in ldflags
+* add __darwinAllowLocalNetworking
+* remove `commit` variable, general clean up of module
+* add `postInstall` phase to install shell completions
+* update meta attr
 
-diff --git a/pkgs/by-name/or/ory-hydra/package.nix b/pkgs/by-name/or/ory-hydra/package.nix
-index 14ab16c90129..237ec0a80b80 100644
---- a/pkgs/by-name/or/ory-hydra/package.nix
-+++ b/pkgs/by-name/or/ory-hydra/package.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
-+  installShellFiles,
- }:
- buildGoModule (finalAttrs: {
-   pname = "hydra";
-@@ -17,6 +19,7 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-KVCoDATyt5Qp0r3vGwdXqkjh0FEdNyKi6mXk99D6HD8=";
- 
-+  __structuredAttrs = true;
-   # `json1` not needed (see: https://github.com/ory/hydra/commit/93edc9ad894771c67f46ae2c57ee7e50382d73cd)
-   # `sqlite_omit_load_extension` consistency with upstream (see: https://github.com/ory/hydra/blob/master/.docker/Dockerfile-local-build#L20C58-L20C84). Will disable sqlite runtime extension loading (see: https://sqlite.org/loadext.html)
-   tags = [
-@@ -25,22 +28,49 @@ buildGoModule (finalAttrs: {
-     "sqlite_omit_load_extension"
-   ];
- 
--  subPackages = [ "." ];
-+  subPackages = [ "..." ];
- 
-   ldflags = [
-     "-s"
--    "-X github.com/ory/hydra/v2/driver/config.Version=v${finalAttrs.version}"
-+    "-X github.com/ory/hydra/v2/driver/config.Version=${finalAttrs.src.tag}"
-     "-X github.com/ory/hydra/v2/driver/config.Commit=${finalAttrs.src.rev}"
-   ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+  # tests use dynamic port assignment via port `0`
-+  __darwinAllowLocalNetworking = true;
-+  preCheck = ''
-+    export version="${finalAttrs.src.tag}"
-+  '';
-+  checkFlags = [
-+    "-short"
-+  ];
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = [ "version" ];
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd hydra \
-+      --bash <($out/bin/hydra completion bash) \
-+      --fish <($out/bin/hydra completion fish) \
-+      --zsh <($out/bin/hydra completion zsh)
-+  '';
-+
-   meta = {
-     description = "OpenID Certified™ OAuth 2.0 Server and OpenID Connect Provider";
--    homepage = "https://www.ory.com/hydra";
--    changelog = "https://github.com/ory/hydra/releases/tag/v${finalAttrs.version}";
-+    longDescription = ''
-+      Server implementation of the OAuth 2.0 authorization framework and the OpenID Connect Core 1.0. It follows
-+      [cloud architecture best practices](https://www.ory.com/docs/ecosystem/software-architecture-philosophy) and focuses on:
-+
-+      - OAuth 2.0 and OpenID Connect flows
-+      - Token issuance and validation
-+      - Client management
-+      - Consent and login flow orchestration
-+      - JWKS management
-+      - Low latency and high throughput
-+    '';
-+    homepage = "https://github.com/ory/hydra";
-+    changelog = "https://github.com/ory/hydra/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       debtquity
+---
+
+## before
+```
+# nix-build -A oathkeeper
+...
+Running phase: checkPhase
+?       github.com/ory/oathkeeper       [no test files]
+Running phase: installPhase
+```
+## after
+```
+# nix-build -A oathkeeper
+...
+Running phase: checkPhase
+?       github.com/ory/oathkeeper       [no test files]
+ok      github.com/ory/oathkeeper/api   1.449s
+ok      github.com/ory/oathkeeper/cmd   0.818s
+?       github.com/ory/oathkeeper/cmd/clidoc    [no test files]
+?       github.com/ory/oathkeeper/cmd/server    [no test files]
+ok      github.com/ory/oathkeeper/credentials   3.531s
+ok      github.com/ory/oathkeeper/driver        1.471s
+ok      github.com/ory/oathkeeper/driver/configuration  2.423s
+ok      github.com/ory/oathkeeper/helper        3.470s
+?       github.com/ory/oathkeeper/internal      [no test files]
+?       github.com/ory/oathkeeper/internal/cloudstorage [no test files]
+?       github.com/ory/oathkeeper/internal/httpclient/client    [no test files]
+?       github.com/ory/oathkeeper/internal/httpclient/client/api        [no test files]
+?       github.com/ory/oathkeeper/internal/httpclient/models    [no test files]
+ok      github.com/ory/oathkeeper/metrics       2.819s
+ok      github.com/ory/oathkeeper/middleware    3.427s
+?       github.com/ory/oathkeeper/pipeline      [no test files]
+ok      github.com/ory/oathkeeper/pipeline/authn        7.434s
+ok      github.com/ory/oathkeeper/pipeline/authz        5.449s
+ok      github.com/ory/oathkeeper/pipeline/errors       5.650s
+ok      github.com/ory/oathkeeper/pipeline/mutate       5.402s
+ok      github.com/ory/oathkeeper/proxy 5.432s
+ok      github.com/ory/oathkeeper/rule  7.267s
+?       github.com/ory/oathkeeper/spec  [no test files]
+?       github.com/ory/oathkeeper/test/bearer-token/okapi       [no test files]
+?       github.com/ory/oathkeeper/test/e2e/okapi        [no test files]
+?       github.com/ory/oathkeeper/test/e2e/okclient     [no test files]
+?       github.com/ory/oathkeeper/x     [no test files]
+?       github.com/ory/oathkeeper/x/header      [no test files]
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502030
+base-commit: c510ce00a47128a155f9615d8ba6e53bbafb1dbd
