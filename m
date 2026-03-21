@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rgx: init at 0.7.0
-Date: Sat, 21 Mar 2026 08:15:43 +0000
-Message-ID: <501880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rgx: init at 0.7.0
+Date: Sat, 21 Mar 2026 08:15:44 +0000
+Message-ID: <501880.patch.026bbd916e70@nixpkgs.nixlore.dev>
+In-Reply-To: <501880@nixpkgs.nixlore.dev>
+References: <501880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501880/commits/026bbd916e7056ec473c20215c323c2eb53d47d5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #501326.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 944b56a0a4eea57f2571e9df057f66d40ca8b576)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501880
-base-commit: 7fbf1d6172b32857a1aa3c778c8c3bf1451f73c1
+ pkgs/by-name/rg/rgx/package.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/rg/rgx/package.nix
+
+diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
+new file mode 100644
+index 000000000000..dd5d3e4ca122
+--- /dev/null
++++ b/pkgs/by-name/rg/rgx/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rgx";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "brevity1swos";
++    repo = "rgx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Yb0ZjITRTmYZYW4OAYlxtuZRmW4yeOMNEqnexLa6TXo=";
++  };
++
++  cargoHash = "sha256-i1+ZRUFw+EXbs7MRhoFvgz622eH05XZvEiyjYMY9RYM=";
++
++  meta = {
++    homepage = "https://github.com/brevity1swos/rgx";
++    description = "Terminal regex tester with real-time matching and multi-engine support";
++    changelog = "https://github.com/brevity1swos/rgx/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      asl20 # or
++      mit
++    ];
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    mainProgram = "rgx";
++  };
++})
