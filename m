@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsimd: 13.2.0 -> 14.2.0
-Date: Sat, 21 Mar 2026 14:00:12 +0000
-Message-ID: <501953.patch.ea2270e693fb@nixpkgs.nixlore.dev>
-In-Reply-To: <501953@nixpkgs.nixlore.dev>
-References: <501953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mautrix-whatsapp: 26.02 -> 26.03
+Date: Sat, 21 Mar 2026 14:02:19 +0000
+Message-ID: <501954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501953/commits/ea2270e693fbac201fe6699abc29fb7385f504d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xs/xsimd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #500456.
 
-diff --git a/pkgs/by-name/xs/xsimd/package.nix b/pkgs/by-name/xs/xsimd/package.nix
-index 0a3cabfc2969..16bc76c8f559 100644
---- a/pkgs/by-name/xs/xsimd/package.nix
-+++ b/pkgs/by-name/xs/xsimd/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xsimd";
--  version = "13.2.0";
-+  version = "14.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "xtensor-stack";
-     repo = "xsimd";
-     tag = finalAttrs.version;
--    hash = "sha256-L4ttJxP46uNwQAEUMoJ8rsc51Le2GeIGbT1kX7ZzcPA=";
-+    hash = "sha256-BTiN4B3//wlB3nmOoluM/7bL7J7YIBp5afih9zUP1yw=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isDarwin [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501954
+base-commit: 780eb2d204e62d81c3d541a3f1c418ea6bb4240d
