@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlog: 2.8.8 -> 2.8.9
-Date: Sat, 21 Mar 2026 08:17:33 +0000
-Message-ID: <501572.c4102824904@nixpkgs.nixlore.dev>
-In-Reply-To: <501572@nixpkgs.nixlore.dev>
-References: <501572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixedit: init at 0.1.0
+Date: Sat, 21 Mar 2026 08:18:32 +0000
+Message-ID: <501736.r3985792644@nixpkgs.nixlore.dev>
+In-Reply-To: <501736@nixpkgs.nixlore.dev>
+References: <501736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501572#issuecomment-4102824904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501736#pullrequestreview-3985792644
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Haennetz wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Haennetz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Haennetz is a maintainer of all touched packages.
+see https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-become-a-maintainer and the maintainer-list.nix file for help, you need to add to this file so that your lib.maintainers entry has data attached 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+this commit should come prior to the package init
