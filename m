@@ -1,27 +1,27 @@
-From: "dumbmoron" <dumbmoron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Sat, 21 Mar 2026 19:07:15 +0000
-Message-ID: <498572.rc2970003797@nixpkgs.nixlore.dev>
-In-Reply-To: <498572.rc2966889136@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev> <498572.rc2966889136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
+Date: Sat, 21 Mar 2026 19:36:33 +0000
+Message-ID: <498612.rc2970058167@nixpkgs.nixlore.dev>
+In-Reply-To: <498612.patch.c7dfcad894b8@nixpkgs.nixlore.dev>
+References: <498612@nixpkgs.nixlore.dev> <498612.patch.c7dfcad894b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#discussion_r2970003797
-X-GitHub-Login: dumbmoron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#discussion_r2970058167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-> @@ -153,16 +155,17 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -233,15 +213,13 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->      in
->      ''
->        mkdir -p "$out/bin"
->  
-> -      makeWrapper "${browserBinary}" "$out/bin/chromium" \
-> +      makeWrapper "${browserBinary}" "$out/bin/${browserName}" \
->          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-> +        --add-flags "--user-data-dir=\''${CHROME_USER_DATA_DIR:-\''${CHROME_CONFIG_HOME:-\''${XDG_CONFIG_HOME:-\''${HOME}/.config}}/${browserName}}" \
+>    ]
+> -  ++ lib.optionals (!libsOnly) kernel.moduleBuildDependencies;
+> -
+> -  disallowedReferences = lib.optionals (!libsOnly) [ kernel.dev ];
+> +  ++ lib.optional (lib.versionOlder version "530") which
+> +  # NVIDIA has changed the compression format of their driver to zstd since version 530.30.02
+> +  # https://forums.developer.nvidia.com/t/linux-solaris-and-freebsd-driver-530-30-02-beta/244406
+> +  ++ lib.optional (lib.versionAtLeast version "530") zstd;
 
-for helium, the conventional location for user data is `~/.config/net.imput.helium`, not `~/.config/helium` - not sure if that is expected to be preserved here
+We could simplify this with an if then else
