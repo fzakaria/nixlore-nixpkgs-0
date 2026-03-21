@@ -1,47 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_guile-json-rpc:_0.5.0_=E2=86=92_0.6.1?=
-Date: Sat, 21 Mar 2026 21:16:58 +0000
-Message-ID: <502035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_guile-json-rpc:_0.5.0_=E2=86=92_0.6.1?=
+Date: Sat, 21 Mar 2026 21:16:59 +0000
+Message-ID: <502035.patch.947a588637de@nixpkgs.nixlore.dev>
+In-Reply-To: <502035@nixpkgs.nixlore.dev>
+References: <502035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502035/commits/947a588637de34336fe833f091559b4cf250fb5e
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/rgherdt/scheme-json-rpc/compare/0.5.0...0.6.1
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502035
-base-commit: c12d2b2628ca44d02d7bb15a65d13c75b3d8199c
+ pkgs/by-name/gu/guile-json-rpc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gu/guile-json-rpc/package.nix b/pkgs/by-name/gu/guile-json-rpc/package.nix
+index 6fb0522f4474..c503e70e8eba 100644
+--- a/pkgs/by-name/gu/guile-json-rpc/package.nix
++++ b/pkgs/by-name/gu/guile-json-rpc/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "guile-json-rpc";
+-  version = "0.5.0";
++  version = "0.6.1";
+ 
+   src = fetchFromCodeberg {
+     owner = "rgherdt";
+     repo = "scheme-json-rpc";
+     tag = finalAttrs.version;
+-    hash = "sha256-xCykgq0L6PDqjXfNwsqV9u1nFiK9t+qCUgIgzZoIsxc=";
++    hash = "sha256-3Wb3ZtcFQCOESe0Yq4cEG2jJ4+dOjlf9LKrclHhpkbU=";
+   };
+ 
+   strictDeps = true;
