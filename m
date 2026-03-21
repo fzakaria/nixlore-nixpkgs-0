@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcc: 9.4.3 -> 9.6.2
-Date: Sat, 21 Mar 2026 06:49:27 +0000
-Message-ID: <500890.c4102601569@nixpkgs.nixlore.dev>
-In-Reply-To: <500890@nixpkgs.nixlore.dev>
-References: <500890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentrack: 2026.1.0-unstable-2026-03-05 -> 2026.1.0-unstable-2026-03-16
+Date: Sat, 21 Mar 2026 08:53:03 +0000
+Message-ID: <500905.r3985812641@nixpkgs.nixlore.dev>
+In-Reply-To: <500905@nixpkgs.nixlore.dev>
+References: <500905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500890#issuecomment-4102601569
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500905#pullrequestreview-3985812641
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6597
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
