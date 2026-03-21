@@ -1,24 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] various: use installFonts hook
-Date: Sat, 21 Mar 2026 03:02:48 +0000
-Message-ID: <495715.rc2968825465@nixpkgs.nixlore.dev>
-In-Reply-To: <495715.rc2877340025@nixpkgs.nixlore.dev>
-References: <495715@nixpkgs.nixlore.dev> <495715.rc2877340025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: 0.18.0 -> 0.19.0
+Date: Sat, 21 Mar 2026 16:36:12 +0000
+Message-ID: <495921.c4103685193@nixpkgs.nixlore.dev>
+In-Reply-To: <495921@nixpkgs.nixlore.dev>
+References: <495921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2968825465
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495921#issuecomment-4103685193
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/aporetic-bin/package.nix b/pkgs/by-name/ap/aporetic-bin/package.nix
-> @@ -18,15 +19,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->  
->    nativeBuildInputs = [ installFonts ];
->  
-> +  passthru.updateScript = nix-update-script { };
+@NixOS/nixpkgs-merge-bot merge
 
-> For a trivial package like this, this does nothing.
-
-This actually isn’t always true! We [recommend having an explicit `updateScript`, even if it’s just `nix-update-script`](https://github.com/NixOS/nixpkgs/tree/master/pkgs#automatic-package-updates), especially because it pulls from sources other than Repology (unlike nixpkgs-update).
+A bit late, I missed the notification.
