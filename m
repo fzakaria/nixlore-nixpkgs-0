@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-nextest: 0.9.131 -> 0.9.132
-Date: Sat, 21 Mar 2026 00:43:48 +0000
-Message-ID: <501805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-nextest: 0.9.131 -> 0.9.132
+Date: Sat, 21 Mar 2026 00:43:49 +0000
+Message-ID: <501805.patch.5329c266b9db@nixpkgs.nixlore.dev>
+In-Reply-To: <501805@nixpkgs.nixlore.dev>
+References: <501805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501805/commits/5329c266b9db96c6a7252e4e5e0503e1f9986fa6
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/nextest-rs/nextest/compare/cargo-nextest-0.9.131...cargo-nextest-0.9.132
 
 Changelog: https://nexte.st/changelog/#0.9.132
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501805
-base-commit: 28afc93f3c091ae6cacfba64d8a486fab9c9af07
+ pkgs/by-name/ca/cargo-nextest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-nextest/package.nix b/pkgs/by-name/ca/cargo-nextest/package.nix
+index 1b7d3cd8ce27..43bfe17ee71c 100644
+--- a/pkgs/by-name/ca/cargo-nextest/package.nix
++++ b/pkgs/by-name/ca/cargo-nextest/package.nix
+@@ -8,13 +8,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-nextest";
+-  version = "0.9.131";
++  version = "0.9.132";
+ 
+   src = fetchFromGitHub {
+     owner = "nextest-rs";
+     repo = "nextest";
+     tag = "cargo-nextest-${finalAttrs.version}";
+-    hash = "sha256-nZfvxpBT8Uo+41Jpoff1gRGWVJJK7KbeCwD3DMQR8RM=";
++    hash = "sha256-UikUhfVfBhP2HZxUFovY5Il9lqzFTITBWMSeRxRXWtk=";
+   };
+ 
+   # FIXME: we don't support dtrace probe generation on macOS until we have a dtrace build: https://github.com/NixOS/nixpkgs/pull/392918
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ./no-dtrace-macos.patch
+   ];
+ 
+-  cargoHash = "sha256-lS1+BhznJVjMm4BYyM/NqgAB+B6758PeRU0aVtatqIM=";
++  cargoHash = "sha256-mz6Gykzztf2OV/yifk0X0luSzv6BCVHqUCk0gWsxi2U=";
+ 
+   cargoBuildFlags = [
+     "-p"
