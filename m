@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vencord: 1.14.5 -> 1.14.6
-Date: Sat, 21 Mar 2026 04:38:59 +0000
-Message-ID: <501792.c4102248341@nixpkgs.nixlore.dev>
-In-Reply-To: <501792@nixpkgs.nixlore.dev>
-References: <501792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmartthings: 3.7.0 -> 3.7.2
+Date: Sat, 21 Mar 2026 04:40:01 +0000
+Message-ID: <501841.merged.1774068001@nixpkgs.nixlore.dev>
+In-Reply-To: <501841@nixpkgs.nixlore.dev>
+References: <501841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501792#issuecomment-4102248341
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501841
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ab32808feca29c57674bc0fc6fb3c075f2cd28dc.
