@@ -1,17 +1,15 @@
-From: "supinie" <supinie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: remove supinie from maintainers
-Date: Sat, 21 Mar 2026 16:41:39 +0000
-Message-ID: <500469.c4103693471@nixpkgs.nixlore.dev>
-In-Reply-To: <500469@nixpkgs.nixlore.dev>
-References: <500469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tkey-ssh-agent: 1.0.0 -> 1.1.0
+Date: Sat, 21 Mar 2026 17:30:32 +0000
+Message-ID: <500473.merged.1774114232@nixpkgs.nixlore.dev>
+In-Reply-To: <500473@nixpkgs.nixlore.dev>
+References: <500473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500469#issuecomment-4103693471
-X-GitHub-Login: supinie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500473
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I agree that I should be removed from a maintainer of Servo certainly - it has gotten to the point where I am do not understand enough to be able to meaningfully contribute.
-
-With respect to preflight and cnsprcy, however, I actively monitor both upstreams for updates. Cnsprcy is in the process of a refactor hence no new updates in a while.
+Merged into master as 0cb6e8e7d20c69365ac2f4148659d88ea16341bf.
