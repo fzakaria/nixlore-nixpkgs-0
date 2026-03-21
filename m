@@ -1,15 +1,19 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] earbuds: 0.1.9-unstable-2024-06-28 -> 0.2.0
-Date: Sun, 15 Mar 2026 00:39:33 +0000
-Message-ID: <473215.closed.1773535173@nixpkgs.nixlore.dev>
-In-Reply-To: <473215@nixpkgs.nixlore.dev>
-References: <473215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirtd: allow passt-based networking
+Date: Sat, 21 Mar 2026 07:19:12 +0000
+Message-ID: <473249.r3985755673@nixpkgs.nixlore.dev>
+In-Reply-To: <473249@nixpkgs.nixlore.dev>
+References: <473249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473215
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473249#pullrequestreview-3985755673
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM, thanks
+
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
