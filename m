@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: 0-unstable-2026-03-11 -> 0-unstable-2026-03-17
-Date: Sat, 21 Mar 2026 08:58:53 +0000
-Message-ID: <501892.patch.54a9708f457f@nixpkgs.nixlore.dev>
-In-Reply-To: <501892@nixpkgs.nixlore.dev>
-References: <501892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: make LOVE games support darwin or fixed on darwin
+Date: Sat, 21 Mar 2026 09:03:04 +0000
+Message-ID: <501873.c4102900115@nixpkgs.nixlore.dev>
+In-Reply-To: <501873@nixpkgs.nixlore.dev>
+References: <501873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501892/commits/54a9708f457f060e8bc095d8be01daad3ec22830
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873#issuecomment-4102900115
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 736959391ede..846355f57666 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "0-unstable-2026-03-11";
-+  version = "0-unstable-2026-03-17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "2cffc375f750066e8b60957b7ff47f223e66849f";
--    hash = "sha256-WuDt/dWWbkE5ebGfo1RttxLyc7srzjCqXRBHuxIiTBU=";
-+    rev = "288b8103ded283594db8bccaa3918fa5cfb63e3c";
-+    hash = "sha256-PQKL9NMzYT0JHBTbn8Ed9b/bxDKaWXi5hCGWsQpaPok=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501873`
+Commit: [`f186b8fd3a23fc0ba9177207b2a60790ab7eec12`](https://github.com/NixOS/nixpkgs/commit/f186b8fd3a23fc0ba9177207b2a60790ab7eec12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f186b8fd3a23fc0ba9177207b2a60790ab7eec12..pull/501873/head))
+Merge: [`e0dc21d8c14aebd929b277e8f01137ce04ec38b0`](https://github.com/NixOS/nixpkgs/commit/e0dc21d8c14aebd929b277e8f01137ce04ec38b0)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23376196836
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- techmino
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- techmino
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- _90secondportraits
+- mari0
+- mrrescue
+- orthorobot
+- sienna
+- stone-kingdoms
+- techmino
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- _90secondportraits
+- mari0
+- mrrescue
+- orthorobot
+- sienna
+- stone-kingdoms
+- techmino
