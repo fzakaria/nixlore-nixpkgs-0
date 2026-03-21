@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fex: remove unnecessary jemalloc dependency
-Date: Sat, 21 Mar 2026 23:20:57 +0000
-Message-ID: <502021.r3987112406@nixpkgs.nixlore.dev>
-In-Reply-To: <502021@nixpkgs.nixlore.dev>
-References: <502021@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-settings-daemon: can't build due to duplicate git source
+Date: Sat, 21 Mar 2026 23:25:06 +0000
+Message-ID: <501981.c4104822421@nixpkgs.nixlore.dev>
+In-Reply-To: <501981@nixpkgs.nixlore.dev>
+References: <501981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502021#pullrequestreview-3987112406
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501981#issuecomment-4104822421
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I think this is due to multiple dependencies having `source = "git+https://github.com/pop-os/dbus-settings-bindings#<commit>"` at different commit hashes. This builds fine if they all have the same commit. It seems like this is something that `cargoBuildHook` should support.
