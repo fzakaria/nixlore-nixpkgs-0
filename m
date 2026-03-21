@@ -1,15 +1,25 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: 1.4.1 -> 1.4.2
-Date: Fri, 20 Mar 2026 00:23:22 +0000
-Message-ID: <494490.merged.1773966202@nixpkgs.nixlore.dev>
-In-Reply-To: <494490@nixpkgs.nixlore.dev>
-References: <494490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: 125 -> 126
+Date: Sat, 21 Mar 2026 17:23:21 +0000
+Message-ID: <494399.c4103763221@nixpkgs.nixlore.dev>
+In-Reply-To: <494399@nixpkgs.nixlore.dev>
+References: <494399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494490
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494399#issuecomment-4103763221
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6e1cac334f3d6134d5e4cd1fc45235d09e800779.
+Looks like there's a newer version available: https://github.com/WebAssembly/binaryen/releases/tag/version_128
+
+I removed the patches and was able to build on x86_64-linux, tested against the hello-world project at https://wasm-bindgen.github.io/wasm-bindgen/ and wasm-pack.
+
+```
+[INFO]: found wasm-opt at "/nix/store/k868mkl8y6scmx50k9kjhbr4rgcdsf9k-binaryen-128/bin/wasm-opt"
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: Optional fields missing from Cargo.toml: 'repository', 'license'. These are not necessary, but recommended
+[INFO]: ✨   Done in 3.08s
+[INFO]: 📦   Your wasm pkg is ready to publish at src/hello-wasm/pkg.
+```
