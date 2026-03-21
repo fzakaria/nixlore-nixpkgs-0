@@ -1,110 +1,29 @@
-From: "shellhazard" <shellhazard@tutanota.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fmd-server: 0.13.0 -> 0.14.0
-Date: Sat, 21 Mar 2026 11:34:45 +0000
-Message-ID: <501917.patch.d4c44a75d0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <501917@nixpkgs.nixlore.dev>
-References: <501917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxplay: 1.73.3 -> 1.73.5
+Date: Sat, 21 Mar 2026 11:36:36 +0000
+Message-ID: <501859.c4103154002@nixpkgs.nixlore.dev>
+In-Reply-To: <501859@nixpkgs.nixlore.dev>
+References: <501859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501917/commits/d4c44a75d0d98b9a198e462a01c26e6a8f363c75
-X-GitHub-Login: shellhazard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501859#issuecomment-4103154002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fm/fmd-server/package.nix | 61 +++++++++++++++++++++++---
- 1 file changed, 55 insertions(+), 6 deletions(-)
+@azuwis wants to merge this PR.
 
-diff --git a/pkgs/by-name/fm/fmd-server/package.nix b/pkgs/by-name/fm/fmd-server/package.nix
-index 824e4bf40cda..fe91af556fa8 100644
---- a/pkgs/by-name/fm/fmd-server/package.nix
-+++ b/pkgs/by-name/fm/fmd-server/package.nix
-@@ -2,23 +2,69 @@
-   lib,
-   buildGoModule,
-   fetchFromGitLab,
-+  fetchPnpmDeps,
-+  nodejs_22,
-+  pnpm_10,
-+  pnpmConfigHook,
-+  stdenv,
-   nix-update-script,
-   versionCheckHook,
- }:
- let
--  version = "0.13.0";
-+  version = "0.14.0";
-+  nodejs = nodejs_22;
- in
--buildGoModule {
-+buildGoModule (finalAttrs: {
-   pname = "fmd-server";
-   inherit version;
-+
-   src = fetchFromGitLab {
-     owner = "fmd-foss";
-     repo = "fmd-server";
-     tag = "v${version}";
--    hash = "sha256-pIVsdoen45YWG/V8qW/DE/yet4o+8MqpVHgHh70Fty8=";
-+    hash = "sha256-6dqLJDVQfwwNW40Wsu0Sb2kqtDLLJxQeSUcnFasLyN0=";
-   };
- 
--  vendorHash = "sha256-d8QP6k7vEX0jBcpIMZymgOFYyKqGhND4Xa+mANg172s=";
-+  webui = stdenv.mkDerivation {
-+    pname = "fmd-server-webui";
-+    inherit (finalAttrs) version src;
-+
-+    sourceRoot = "${finalAttrs.src.name}/web";
-+
-+    pnpmDeps = fetchPnpmDeps {
-+      inherit (finalAttrs) pname version src;
-+      pnpm = pnpm_10;
-+      fetcherVersion = 3;
-+      sourceRoot = "${finalAttrs.src.name}/web";
-+      hash = "sha256-8emvxvsP60RxV7F7dBIyexKW51u+sPl2+NO/tfH+OLc=";
-+    };
-+
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpmConfigHook
-+      pnpm_10
-+    ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      pnpm build
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp -r dist/* $out
-+      runHook postInstall
-+    '';
-+  };
-+
-+  vendorHash = "sha256-cFIg9mOSQbrYHW4kg4aTeTaF+gy1jNpAlg8qepb81Jc=";
-+
-+  preBuild = ''
-+    mkdir -p web/dist/
-+    cp -r ${finalAttrs.webui}/* web/dist/
-+  '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "version";
-@@ -31,8 +77,11 @@ buildGoModule {
-     homepage = "https://fmd-foss.org/";
-     downloadPage = "https://gitlab.com/fmd-foss/fmd-server";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ j0hax ];
-+    maintainers = with lib.maintainers; [
-+      j0hax
-+      shellhazard
-+    ];
-     teams = [ lib.teams.ngi ];
-     mainProgram = "fmd-server";
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: azuwis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: azuwis is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
