@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shrinkray: 26.2.20.0 -> 26.3.17.0
-Date: Sat, 21 Mar 2026 06:45:20 +0000
-Message-ID: <501856.patch.1f6741517975@nixpkgs.nixlore.dev>
-In-Reply-To: <501856@nixpkgs.nixlore.dev>
-References: <501856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moz-idb-edit: init at unstable-2025-10-13
+Date: Sat, 21 Mar 2026 06:45:22 +0000
+Message-ID: <501762.rc2969232076@nixpkgs.nixlore.dev>
+In-Reply-To: <501762.patch.7649f068809e@nixpkgs.nixlore.dev>
+References: <501762@nixpkgs.nixlore.dev> <501762.patch.7649f068809e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501856/commits/1f6741517975a5442a7900fcd00feb3de06120cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501762#discussion_r2969232076
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shrinkray/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mo/moz-idb-edit/package.nix b/pkgs/by-name/mo/moz-idb-edit/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  lib,
+> +  python3,
 
-diff --git a/pkgs/by-name/sh/shrinkray/package.nix b/pkgs/by-name/sh/shrinkray/package.nix
-index c7e16519b944..6793df62d72f 100644
---- a/pkgs/by-name/sh/shrinkray/package.nix
-+++ b/pkgs/by-name/sh/shrinkray/package.nix
-@@ -12,14 +12,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "shrinkray";
--  version = "26.2.20.0";
-+  version = "26.3.17.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "DRMacIver";
-     repo = "shrinkray";
-     tag = "v${version}";
--    hash = "sha256-KsIWFR5gyFt35yLz/102hET+JMhEU0ukhzwb9MzewSs=";
-+    hash = "sha256-1sdUfgT/2fC6zpFR20okmaueqdjJ5nWwUl3n8nsGXTU=";
-   };
-   postPatch = ''
-     substituteInPlace tests/test_main.py \
+prolly nitpick (don't remember if it's documented), but `python3Packages` is easier to override if someone needs to customize smth
+```suggestion
+  python3Packages,
+```
