@@ -1,58 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] haskellPackages.cabal2nix-unstable: build against Cabal 3.16
-Date: Sat, 21 Mar 2026 14:58:02 +0000
-Message-ID: <501962.patch.25eb3594716b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] haskellPackages.cabal2nix-unstable: 2026-01-25 -> 2026-03-07 (#494199)
+Date: Sat, 21 Mar 2026 14:58:03 +0000
+Message-ID: <501962.patch.3d244148a502@nixpkgs.nixlore.dev>
 In-Reply-To: <501962@nixpkgs.nixlore.dev>
 References: <501962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501962/commits/25eb3594716b6f1c344ca632d82aeb228084e27b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501962/commits/3d244148a5025725c34b75e39c787c6b64e2a4da
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hpack and cabal2nix support it now.
----
- .../haskell-modules/configuration-common.nix  | 21 ++-----------------
- 1 file changed, 2 insertions(+), 19 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 78cab79157da..20143b847b53 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -143,6 +143,8 @@ with haskellLib;
- 
-         cabal-install-solver = super.cabal-install-solver.overrideScope cabalInstallOverlay;
- 
-+        cabal2nix-unstable = super.cabal2nix-unstable.overrideScope cabalInstallOverlay;
-+
-         # Needs cabal-install >= 3.8 /as well as/ matching Cabal
-         guardian = lib.pipe (super.guardian.overrideScope cabalInstallOverlay) [
-           # Tests need internet access (run stack)
-@@ -157,25 +159,6 @@ with haskellLib;
-     guardian
-     ;
- 
--  # cabal2nix depends on hpack which doesn't support Cabal >= 3.16
--  cabal2nix-unstable = super.cabal2nix-unstable.override (
--    prev:
--    # Manually override the relevant dependencies to reduce rebuild amount
--    let
--      cabalOverride = {
--        Cabal = self.Cabal_3_14_2_0;
--      };
--    in
--    cabalOverride
--    // lib.mapAttrs (_: drv: drv.override cabalOverride) {
--      inherit (prev)
--        distribution-nixpkgs
--        hackage-db
--        hpack
--        ;
--    }
--  );
--
-   # Extensions wants a specific version of Cabal for its list of Haskell
-   # language extensions.
-   extensions = doJailbreak (
+[nixlore: commit 3d244148a5025725c34b75e39c787c6b64e2a4da is a merge and has no patch of its own.]
