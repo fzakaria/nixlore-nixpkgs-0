@@ -1,15 +1,24 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-whiskers: 2.5.1 -> 2.8.0
-Date: Sat, 21 Mar 2026 16:23:37 +0000
-Message-ID: <491572.closed.1774110217@nixpkgs.nixlore.dev>
-In-Reply-To: <491572@nixpkgs.nixlore.dev>
-References: <491572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add XWiki web app
+Date: Sat, 21 Mar 2026 18:11:10 +0000
+Message-ID: <491912.rc2969907171@nixpkgs.nixlore.dev>
+In-Reply-To: <491912.patch.195ebbda1680@nixpkgs.nixlore.dev>
+References: <491912@nixpkgs.nixlore.dev> <491912.patch.195ebbda1680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491572
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491912#discussion_r2969907171
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -239,6 +239,8 @@
+>  
+>  - Added `dell-bios-fan-control` package and service.
+>  
+> +- Added `xwiki` package and service.
+
+```suggestion
+- Added `xwiki` package and a acompanying module.
+```
