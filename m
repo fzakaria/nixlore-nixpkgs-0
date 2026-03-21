@@ -1,54 +1,27 @@
-From: "eilvelia" <eilvelia@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-cli: 0.0.34 -> 0.0.36
-Date: Sat, 21 Mar 2026 13:03:46 +0000
-Message-ID: <501828.rc2969563959@nixpkgs.nixlore.dev>
-In-Reply-To: <501828.patch.5a5e5aa877b2@nixpkgs.nixlore.dev>
-References: <501828@nixpkgs.nixlore.dev> <501828.patch.5a5e5aa877b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmk-cli: init at 0.5.0
+Date: Sat, 21 Mar 2026 13:03:59 +0000
+Message-ID: <501939.rc2969564324@nixpkgs.nixlore.dev>
+In-Reply-To: <501939.patch.7e305c5e6ab2@nixpkgs.nixlore.dev>
+References: <501939@nixpkgs.nixlore.dev> <501939.patch.7e305c5e6ab2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501828#discussion_r2969563959
-X-GitHub-Login: eilvelia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501939#discussion_r2969564324
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filen-cli/package.nix b/pkgs/by-name/fi/filen-cli/package.nix
-> @@ -1,83 +1,140 @@
+> diff --git a/pkgs/by-name/zm/zmk-cli/package.nix b/pkgs/by-name/zm/zmk-cli/package.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +    EOF
-> +    chmod +x filen-version
-> +    versionCheckProgram="$(pwd)/filen-version"
-> +  '';
-> 
-> -  # Writes $HOME/Library/Application Support on darwin
-> +  # Writes /var/empty/Library on darwin
->    doInstallCheck = !stdenv.hostPlatform.isDarwin;
+> +    west
+> +  ];
+> +
+> +  # dacite<2.0.0,>=1.9.2 not satisfied by version 1.9.1
+> +  # mako<2.0.0,>=1.3.10 not satisfied by version 1.3.10.dev0
+> +  # ruamel-yaml<0.19.0,>=0.18.17 not satisfied by version 0.19.1
+> +  # typer<0.22.0,>=0.21.0 not satisfied by version 0.24.0
+> +  pythonRelaxDeps = true;
 
-```suggestion
-  nativeInstallCheckInputs = [
-    versionCheckHook
-    writableTmpDirAsHomeHook
-  ];
-  versionCheckKeepEnvironment = [ "HOME" ];
-  preVersionCheck = ''
-    cat > filen-version << EOF
-    #!/bin/sh
-    exec $out/bin/filen --skip-update "\$@"
-    EOF
-    chmod +x filen-version
-    versionCheckProgram="$(pwd)/filen-version"
-  '';
-  doInstallCheck = true;
-```
-Before the suggested change, versionCheckHook fails even on x86_64-linux when run in https://github.com/Defelo/nixpkgs-review-gha with the following error:
-```
-filen-cli> Did not find version 0.0.36 in the output of the command /build/source/filen-version --help
-filen-cli> 90 |     if (!configPath || configPath.length === 0) {
-filen-cli> 91 |         throw new Error("Could not find homedir path.");
-filen-cli> 92 |     }
-filen-cli> 93 |     configPath = path_1.default.join(configPath, "@filen", "webdav");
-filen-cli> 94 |     if (!fs_extra_1.default.existsSync(configPath)) {
-filen-cli> 95 |         fs_extra_1.default.mkdirSync(configPath, {
-filen-cli>                                 ^
-filen-cli> EACCES: permission denied, mkdir '/"'
-```
+I tried explicitly listing the packages here but it does not seem to work for ruamel-yaml.
