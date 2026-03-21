@@ -1,48 +1,52 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 26.02 -> 26.03
-Date: Sat, 21 Mar 2026 14:02:20 +0000
-Message-ID: <501954.patch.ae035db042ee@nixpkgs.nixlore.dev>
-In-Reply-To: <501954@nixpkgs.nixlore.dev>
-References: <501954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustls-ffi: 0.15.0 -> 0.15.1
+Date: Sat, 21 Mar 2026 14:06:00 +0000
+Message-ID: <501955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501954/commits/ae035db042ee362b2547740538c3741b4a055b07
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501955
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 308ca12c918d04312a4dc6c3f3929a1df7191e61)
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This addresses [RUSTSEC-2026-0049](https://rustsec.org/advisories/RUSTSEC-2026-0049) by updating rustls-ffi from 0.15.0 to 0.15.1. See the [upstream release notes](https://github.com/rustls/rustls-ffi/releases/tag/v0.15.1) for more information.
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index a9c8d6eb934d..34874b675012 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -14,20 +14,20 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "26.02";
--  tag = "v0.2602.0";
-+  version = "26.03";
-+  tag = "v0.2603.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     inherit tag;
--    hash = "sha256-FcjLOZdXXj6B7Yk6shLQyd9X+UAUdnThNk0qHN3TgGE=";
-+    hash = "sha256-iLPcMi/6262r+jq3RIkiUckniwTFsaajy5EwYFRaenU=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
--  vendorHash = "sha256-kzEitFzdmeS6kKaDSMpS6pliApwa3tUObd66X+cYkek=";
-+  vendorHash = "sha256-+B/WF0tt7cqfvM07jHpPZHzI5frQOKhxYMFl4asSPqg=";
- 
-   ldflags = [
-     "-s"
+Additionally, this commit fixes the pass-through tests which otherwise failed with a configure error of the form:
+
+  "the detected TLS library does not support QUIC, making --with-ngtcp2 a no-no"
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501955
+base-commit: 534f776745b79c2c8e4834092378b129a97e16cb
