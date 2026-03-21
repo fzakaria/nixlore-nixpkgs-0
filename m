@@ -1,17 +1,17 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jsongrep: init at 0.7.0
-Date: Sat, 21 Mar 2026 22:49:54 +0000
-Message-ID: <486338.r3987049473@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 22:52:26 +0000
+Message-ID: <486338.c4104717748@nixpkgs.nixlore.dev>
 In-Reply-To: <486338@nixpkgs.nixlore.dev>
 References: <486338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486338#pullrequestreview-3987049473
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486338#issuecomment-4104717748
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: futile <futile@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2874
