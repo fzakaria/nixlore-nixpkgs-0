@@ -1,15 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] Merge staging-next into staging
-Date: Sat, 21 Mar 2026 14:59:09 +0000
-Message-ID: <501962.patch.7e22215b7e12@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] haskell.packages.ghc9141.scrod: test on Hydra
+Date: Sat, 21 Mar 2026 14:59:10 +0000
+Message-ID: <501962.patch.237695574b65@nixpkgs.nixlore.dev>
 In-Reply-To: <501962@nixpkgs.nixlore.dev>
 References: <501962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501962/commits/7e22215b7e12c8b7382dd850ece234f94cce2e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501962/commits/237695574b65f260f58cf68838d6cb4b33aae960
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7e22215b7e12c8b7382dd850ece234f94cce2e2a is a merge and has no patch of its own.]
+---
+ .../haskell-modules/configuration-ghc-9.14.x.nix            | 6 ++++++
+ pkgs/top-level/release-haskell.nix                          | 3 +++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+index 8b24d8acc949..c49601539418 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+@@ -70,6 +70,12 @@ with haskellLib;
+   xhtml = null;
+   Win32 = null;
+ 
++  #
++  # Only support GHC 9.14
++  #
++
++  scrod = doDistribute (unmarkBroken super.scrod);
++
+   #
+   # Version upgrades
+   #
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 54037b97aa98..b1a09f083b0b 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -560,6 +560,9 @@ let
+       ] released;
+       hashable = released;
+       primitive = released;
++      scrod = [
++        compilerNames.ghc9141
++      ];
+       semaphore-compat = [
+         # Compiler < 9.8 don't have the semaphore-compat core package, but
+         # requires unix >= 2.8.1.0 which implies GHC >= 9.6 for us.
