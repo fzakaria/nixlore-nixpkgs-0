@@ -1,50 +1,43 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] anytype: unpin electron
-Date: Sat, 21 Mar 2026 16:11:06 +0000
-Message-ID: <501978.patch.d14709f2f427@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] anytype: fix build by pinning to nodejs_22
+Date: Sat, 21 Mar 2026 16:11:07 +0000
+Message-ID: <501978.patch.bed5a0f51614@nixpkgs.nixlore.dev>
 In-Reply-To: <501978@nixpkgs.nixlore.dev>
 References: <501978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501978/commits/d14709f2f42776b4d10544d67469f951a78e946d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501978/commits/bed5a0f5161421991ae6052fcd776d0a342360df
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9270b92e576ac9b1b09fb0b28e303a9bb45cbefc)
+See https://github.com/NixOS/nixpkgs/issues/474535.
+
+(cherry picked from commit 478ecd0c1c37064ba6b1d2cfd053fd4323807ccc)
 ---
- pkgs/by-name/an/anytype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/an/anytype/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 48ce3fe4510b..8f29d6c41447 100644
+index 8f29d6c41447..5841da25a4e9 100644
 --- a/pkgs/by-name/an/anytype/package.nix
 +++ b/pkgs/by-name/an/anytype/package.nix
-@@ -6,7 +6,7 @@
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   buildNpmPackage,
++  nodejs_22,
    pkg-config,
    anytype-heart,
    libsecret,
--  electron_37,
-+  electron,
-   makeDesktopItem,
-   copyDesktopItems,
-   commandLineArgs ? "",
-@@ -44,7 +44,7 @@ buildNpmPackage (finalAttrs: {
+@@ -32,6 +33,9 @@ buildNpmPackage (finalAttrs: {
  
-   npmFlags = [
-     # keytar needs to be built against electron's ABI
--    "--nodedir=${electron_37.headers}"
-+    "--nodedir=${electron.headers}"
-   ];
+   npmDepsHash = "sha256-GIGqaB7GeLDtxr8rV19o/nBqIlkjlLF/pR/mwGSogQE=";
  
-   patches = [
-@@ -87,7 +87,7 @@ buildNpmPackage (finalAttrs: {
- 
-     cp LICENSE.md $out/share
- 
--    makeWrapper '${lib.getExe electron_37}' $out/bin/anytype \
-+    makeWrapper '${lib.getExe electron}' $out/bin/anytype \
-       --set-default ELECTRON_IS_DEV 0 \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-       --add-flags $out/lib/anytype/ \
++  # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
++  nodejs = nodejs_22;
++
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+   };
