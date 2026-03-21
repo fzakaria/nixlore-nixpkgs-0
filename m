@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] routersploit, python3Packages.threat9-test-bed: fixes
-Date: Sat, 21 Mar 2026 02:16:47 +0000
-Message-ID: <499454.c4101853793@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 02:23:04 +0000
+Message-ID: <499454.c4101866919@nixpkgs.nixlore.dev>
 In-Reply-To: <499454@nixpkgs.nixlore.dev>
 References: <499454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#issuecomment-4101853793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499454#issuecomment-4101866919
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 499454`
 Commit: [`fab265c4a0d8aff6d9ab70790bbdbb2bbf83a00f`](https://github.com/NixOS/nixpkgs/commit/fab265c4a0d8aff6d9ab70790bbdbb2bbf83a00f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fab265c4a0d8aff6d9ab70790bbdbb2bbf83a00f..pull/499454/head))
 Merge: [`31f77bf4307d7d68304dc830e9546cc169ef0824`](https://github.com/NixOS/nixpkgs/commit/31f77bf4307d7d68304dc830e9546cc169ef0824)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23369751640
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23369937511
 
 Download packages from cache:
 
@@ -64,6 +64,8 @@ nix-store -r --add-root nixpkgs-pr-499454-x86_64-darwin \
   ' \
   /nix/store/i5ndl092jyy2sz73qwbm6ppfxydapwfb-python3.13-threat9-test-bed-0.6.0 \
   /nix/store/gz29cwwg7y1abzv74si538fa55l7vc4a-python3.13-threat9-test-bed-0.6.0-dist \
+  /nix/store/nikmzks6l6c3y9p61ybrai19waw48bv2-python3.14-threat9-test-bed-0.6.0 \
+  /nix/store/9x13fwjqhi52jjac6fwa1wwmb8jpdjmq-python3.14-threat9-test-bed-0.6.0-dist \
   /nix/store/5r1l67wcav6vq7msrz3v5hci3fznszy1-routersploit-3.4.7 \
   /nix/store/0fx6rvfg6nahja3zdaal55s6afciwlq1-routersploit-3.4.7-dist
 ```
@@ -77,6 +79,8 @@ nix-store -r --add-root nixpkgs-pr-499454-aarch64-darwin \
   ' \
   /nix/store/c3kcrylnr93gvlawp86h86ww49bbc1ca-python3.13-threat9-test-bed-0.6.0 \
   /nix/store/20jp1k8rc619sdb49zh4nillgqzkj00n-python3.13-threat9-test-bed-0.6.0-dist \
+  /nix/store/1a465nlkk43w8pf1z5jirlbdsb88w1f4-python3.14-threat9-test-bed-0.6.0 \
+  /nix/store/nggffkbr66bmgygr9kvsyqfzd3bdsrmx-python3.14-threat9-test-bed-0.6.0-dist \
   /nix/store/rjq8dk39j3sir9pad13683skvb9qhpvm-routersploit-3.4.7 \
   /nix/store/51j9vhb285cfgkpdp9b7gimiygf8rcv9-routersploit-3.4.7-dist
 ```
@@ -107,81 +111,23 @@ nix-store -r --add-root nixpkgs-pr-499454-aarch64-darwin \
 ---
 ### `x86_64-darwin` (sandbox = false)
 
-  :x: 2 packages failed to build:
-
-- python314Packages.threat9-test-bed
-- python314Packages.threat9-test-bed.dist
-
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 6 packages built:
 
 - python313Packages.threat9-test-bed
 - python313Packages.threat9-test-bed.dist
+- python314Packages.threat9-test-bed
+- python314Packages.threat9-test-bed.dist
 - routersploit
 - routersploit.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-python314Packages.threat9-test-bed
-<pre>  /nix/build/nix-10240-3932148835/source/tests/service_mocks/test_telnet_service_mock.py:73: SyntaxWarning: &quot;\$&quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\$&quot;? A raw string is also an option.
-    tn.expect([login + b&quot;@target:~\$&quot;], 1.0)
-
-tests/service_mocks/test_telnet_service_mock.py:108
-  /nix/build/nix-10240-3932148835/source/tests/service_mocks/test_telnet_service_mock.py:108: SyntaxWarning: &quot;\$&quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\$&quot;? A raw string is also an option.
-    _, match_object, foo = tn.expect([login + b&quot;@target:~\$&quot;], 1.0)
-
-tests/service_mocks/test_telnet_service_mock.py:1
-  /nix/build/nix-10240-3932148835/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
-    from telnetlib import Telnet
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_trash - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_empty_response - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_error - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_found - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_not_found - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_redirect - OSError: [Errno 48] Address already in use
-============ 6 failed, 8 passed, 3 deselected, 4 warnings in 4.29s =============</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = false)
 
-  :x: 2 packages failed to build:
-
-- python314Packages.threat9-test-bed
-- python314Packages.threat9-test-bed.dist
-
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 6 packages built:
 
 - python313Packages.threat9-test-bed
 - python313Packages.threat9-test-bed.dist
+- python314Packages.threat9-test-bed
+- python314Packages.threat9-test-bed.dist
 - routersploit
 - routersploit.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python314Packages.threat9-test-bed
-<pre>  /nix/build/nix-38521-1574558653/source/tests/service_mocks/test_telnet_service_mock.py:73: SyntaxWarning: &quot;\$&quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\$&quot;? A raw string is also an option.
-    tn.expect([login + b&quot;@target:~\$&quot;], 1.0)
-
-tests/service_mocks/test_telnet_service_mock.py:108
-  /nix/build/nix-38521-1574558653/source/tests/service_mocks/test_telnet_service_mock.py:108: SyntaxWarning: &quot;\$&quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\$&quot;? A raw string is also an option.
-    _, match_object, foo = tn.expect([login + b&quot;@target:~\$&quot;], 1.0)
-
-tests/service_mocks/test_telnet_service_mock.py:1
-  /nix/build/nix-38521-1574558653/source/tests/service_mocks/test_telnet_service_mock.py:1: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard &#x27;telnetlib&#x27;, but instead a separately installed &#x27;standard-telnetlib&#x27;.
-    from telnetlib import Telnet
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_trash - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_empty_response - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_error - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_found - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_not_found - OSError: [Errno 48] Address already in use
-FAILED tests/service_mocks/test_http_scenario_service.py::test_http_scenario_service_redirect - OSError: [Errno 48] Address already in use
-============ 6 failed, 8 passed, 3 deselected, 4 warnings in 2.20s =============</pre>
