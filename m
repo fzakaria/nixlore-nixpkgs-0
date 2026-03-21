@@ -1,19 +1,27 @@
-From: "jpaju" <jpaju@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: add metals-mcp binary for MCP server support
-Date: Sat, 21 Mar 2026 09:32:23 +0000
-Message-ID: <500736.r3985852198@nixpkgs.nixlore.dev>
-In-Reply-To: <500736@nixpkgs.nixlore.dev>
-References: <500736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Sat, 21 Mar 2026 10:06:46 +0000
+Message-ID: <500971.rc2969407345@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc2968257168@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc2968257168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500736#pullrequestreview-3985852198
-X-GitHub-Login: jpaju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r2969407345
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -100,6 +230,190 @@ def validate_mounts(pattern: Pattern) -> List[Tuple[PathString, PathString, bool
+> [...]
+> +    ...     paths_far_up = paths
+> +
+> +    >>> print(pformat(paths_chain_jump))
+> +    [('${TMP}/chain/a', '${TMP}/chain/a'),
+> +     ('/guest/chain/b', '${TMP}/chain/b'),
+> +     ('/guest/chain/c', '${TMP}/chain/c'),
+> +     ('/guest/jump/a', '${TMP}/jump/a'),
+> +     ('/guest/jump/c/d', '${TMP}/jump/c/d')]
 
-Tested this locally and it works as expected! Thanks for the contribution 🙏
-
-Reviewed-by: jpaju <jpaju@users.noreply.github.com>
+?
