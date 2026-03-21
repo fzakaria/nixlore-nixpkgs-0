@@ -1,22 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jwygoda-netsome" <jwygoda-netsome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.paramiko: invoke is a required dependency
-Date: Fri, 20 Mar 2026 16:05:33 +0000
-Message-ID: <452656.r3982516542@nixpkgs.nixlore.dev>
-In-Reply-To: <452656@nixpkgs.nixlore.dev>
-References: <452656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] litestream: 0.3.13 -> 0.5.2
+Date: Sat, 21 Mar 2026 20:35:08 +0000
+Message-ID: <452750.r3986767739@nixpkgs.nixlore.dev>
+In-Reply-To: <452750@nixpkgs.nixlore.dev>
+References: <452750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452656#pullrequestreview-3982516542
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452750#pullrequestreview-3986767739
+X-GitHub-Login: jwygoda-netsome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 33 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 4def26f6e59f6059e1ff4367f743f530739046bf 97bfb0f1a3cf04ab71e5df9f95aefa40a93f4b72
-  git push --force-with-lease
-  ```
+Approved.
+
+Reviewed-by: jwygoda-netsome <jwygoda-netsome@users.noreply.github.com>
