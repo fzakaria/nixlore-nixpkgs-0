@@ -1,52 +1,71 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustls-ffi: 0.15.0 -> 0.15.1
-Date: Sat, 21 Mar 2026 14:06:00 +0000
-Message-ID: <501955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustls-ffi: 0.15.0 -> 0.15.1
+Date: Sat, 21 Mar 2026 14:06:01 +0000
+Message-ID: <501955.patch.2a894ad59322@nixpkgs.nixlore.dev>
+In-Reply-To: <501955@nixpkgs.nixlore.dev>
+References: <501955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501955/commits/2a894ad59322825411a3968c9795f05d7d8ea2e9
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses [RUSTSEC-2026-0049](https://rustsec.org/advisories/RUSTSEC-2026-0049) by updating rustls-ffi from 0.15.0 to 0.15.1. See the [upstream release notes](https://github.com/rustls/rustls-ffi/releases/tag/v0.15.1) for more information.
+This addresses RUSTSEC-2026-0049 by updating rustls-ffi from 0.15.0 to
+0.15.1.
 
-Additionally, this commit fixes the pass-through tests which otherwise failed with a configure error of the form:
+Additionally, it fixes the pass-through tests which otherwise failed
+with a configure error of the form:
 
-  "the detected TLS library does not support QUIC, making --with-ngtcp2 a no-no"
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  "the detected TLS library does not support QUIC, making --with-ngtcp2
+  a no-no"
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501955
-base-commit: 534f776745b79c2c8e4834092378b129a97e16cb
+ pkgs/by-name/ru/rustls-ffi/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
+index dd918af7ca30..71f69ebf2ec5 100644
+--- a/pkgs/by-name/ru/rustls-ffi/package.nix
++++ b/pkgs/by-name/ru/rustls-ffi/package.nix
+@@ -15,18 +15,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rustls-ffi";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rustls";
+     repo = "rustls-ffi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-m92kWH+J8wuGmI0msrp2aginY1K51iqgi3+u4ncmfts=";
++    hash = "sha256-mqC5uKkFIVVZW+7Z+8PF2lhx/6TVsKX4DW6oQuMMtDw=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-gqc6en59QQpD14hOgRuGEPWLvrkyGn9tPR9vQmRAxIg=";
++    hash = "sha256-ugU2tfG9VUvOhMeOQ4A+MBQIEw+bYb2dZllXrztQtrg=";
+   };
+ 
+   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -62,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     curl = curl.override {
+       opensslSupport = false;
+       rustlsSupport = true;
++      http3Support = false; # rustls-ffi doesn't yet support QUIC
+       rustls-ffi = finalAttrs.finalPackage;
+     };
+     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+@@ -76,6 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
+       asl20
+       isc
+     ];
+-    maintainers = [ lib.maintainers.lesuisse ];
++    maintainers = [
++      lib.maintainers.lesuisse
++      lib.maintainers.cpu
++    ];
+   };
+ })
