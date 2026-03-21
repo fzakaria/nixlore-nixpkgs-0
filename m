@@ -1,57 +1,48 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [25.11] rstudio: 2025.09.1+401 -> 2026.01.1+403
-Date: Sat, 21 Mar 2026 16:04:43 +0000
-Message-ID: <501976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rstudio: 2025.09.1+401 -> 2025.09.2+418
+Date: Sat, 21 Mar 2026 16:04:44 +0000
+Message-ID: <501976.patch.c50c0467fcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <501976@nixpkgs.nixlore.dev>
+References: <501976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501976/commits/c50c0467fcf1fb1fae86d2219313bd76e81cea04
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backports of:
-- #458979
-- #476062
-- #477606
-- #382071
-- #492275
-
-Related to Electron 37 EOL:
-- https://github.com/NixOS/nixpkgs/issues/483957
-- https://github.com/NixOS/nixpkgs/pull/501587
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit afbb72a7a63d415207783cfcb9d218deeb932c37)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501976
-base-commit: 3fb5085b76f2ecd84183d01a831bf6f0c32e0b6f
+ pkgs/by-name/rs/rstudio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
+index 1d1609663904..784e57ec0a48 100644
+--- a/pkgs/by-name/rs/rstudio/package.nix
++++ b/pkgs/by-name/rs/rstudio/package.nix
+@@ -87,13 +87,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "RStudio";
+-  version = "2025.09.1+401";
++  version = "2025.09.2+418";
+ 
+   src = fetchFromGitHub {
+     owner = "rstudio";
+     repo = "rstudio";
+     tag = "v${version}";
+-    hash = "sha256-FVK/1trMVFEv17HbUpaISC9gyE2HBKtdZWjxbgdXALc=";
++    hash = "sha256-UFhvNLamKZQ9IBjEtDvSPOUILqGphDDOVb7ZZ8dnfVU=";
+   };
+ 
+   # sources fetched into _deps via cmake's FetchContent
+@@ -252,7 +252,7 @@ stdenv.mkDerivation rec {
+     name = "rstudio-${version}-npm-deps";
+     inherit src;
+     postPatch = "cd ${npmRoot}";
+-    hash = "sha256-HfJsm/UauA5Vdi22WfTJGiI9K979Sw7RYApYdZU0AUs=";
++    hash = "sha256-/5GgRusDRyBMr5581ypTMzhqkvjpzYBaniFos524bEw=";
+   };
+ 
+   preConfigure = ''
