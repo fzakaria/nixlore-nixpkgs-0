@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.53.3 -> 0.54.2
-Date: Sat, 21 Mar 2026 14:36:29 +0000
-Message-ID: <497984.c4103462449@nixpkgs.nixlore.dev>
-In-Reply-To: <497984@nixpkgs.nixlore.dev>
-References: <497984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] opensmtpd-filter-dkimsign: fix libexec path inconsistency
+Date: Sat, 21 Mar 2026 14:42:28 +0000
+Message-ID: <497807.r3986103972@nixpkgs.nixlore.dev>
+In-Reply-To: <497807@nixpkgs.nixlore.dev>
+References: <497807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497984#issuecomment-4103462449
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497807#pullrequestreview-3986103972
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6599
+Darwin failures are pre-existing
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
