@@ -1,84 +1,54 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler: prevent hadrian from setting libffi/gmp flags in stage0
-Date: Sat, 21 Mar 2026 16:30:14 +0000
-Message-ID: <501983.patch.371b41adec9d@nixpkgs.nixlore.dev>
-In-Reply-To: <501983@nixpkgs.nixlore.dev>
-References: <501983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hugo: 0.155.3 -> 0.158.0
+Date: Sat, 21 Mar 2026 16:31:09 +0000
+Message-ID: <501960.c4103675546@nixpkgs.nixlore.dev>
+In-Reply-To: <501960@nixpkgs.nixlore.dev>
+References: <501960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501983/commits/371b41adec9d68610910bbc3b36926929d2cd646
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501960#issuecomment-4103675546
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/ghc/common-hadrian.nix          |  9 ++++++
- .../compilers/ghc/hadrian-headers-hack.patch  | 31 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/compilers/ghc/hadrian-headers-hack.patch
+Thanks for looking into this. In the future, I appreciate any direct feedback, and would be happy to consider and make requested changes. Is there any specific reason you closed my PR and re-opened this instead of that?
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 88d0f9882ba4..b473debadd72 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -325,6 +325,10 @@
-         ./ghc-9.6-or-later-docs-sphinx-9.patch
-       ]
- 
-+      ++ lib.optionals (stdenv.hostPlatform != stdenv.targetPlatform || stdenv.buildPlatform != stdenv.hostPlatform) [
-+        ./hadrian-headers-hack.patch
-+      ]
-+
-       ++ (import ./common-llvm-patches.nix { inherit lib version fetchpatch; });
- 
-     stdenv = stdenvNoCC;
-@@ -770,6 +774,11 @@ stdenv.mkDerivation (
-       buildCC
-       # stage0 builds terminfo unconditionally, so we always need ncurses
-       ncurses
-+    ] ++ lib.optionals (!enableNativeBignum) [
-+      gmp
-+    ] ++ lib.optionals (libffi != null) [
-+      # TODO(@AlexandreTunstall,@alexfmpe,@sternenseemann): revisit w.r.t. libffi handling in GHC >= 10
-+      libffi
-     ];
- 
-     # Prevent stage0 ghc from leaking into the final result. This was an issue
-diff --git a/pkgs/development/compilers/ghc/hadrian-headers-hack.patch b/pkgs/development/compilers/ghc/hadrian-headers-hack.patch
-new file mode 100644
-index 000000000000..5e7961f33ae3
---- /dev/null
-+++ b/pkgs/development/compilers/ghc/hadrian-headers-hack.patch
-@@ -0,0 +1,31 @@
-+diff --git a/hadrian/src/Settings/Packages.hs b/hadrian/src/Settings/Packages.hs
-+index 5346545d93..c9bcf21a9f 100644
-+--- a/hadrian/src/Settings/Packages.hs
-++++ b/hadrian/src/Settings/Packages.hs
-+@@ -150,7 +150,7 @@ packageArgs = do
-+           -- the Stage1 libraries, as we already know that the bootstrap
-+           -- compiler comes with the same versions as the one we are building.
-+           --
-+-            builder (Cabal Setup) ? cabalExtraDirs ffiIncludeDir ffiLibraryDir
-++            notStage0 ? builder (Cabal Setup) ? cabalExtraDirs ffiIncludeDir ffiLibraryDir
-+           , builder (Cabal Flags) ? ifM stage0
-+               (andM [cross, bootCross] `cabalFlag` "internal-interpreter")
-+               (arg "internal-interpreter")
-+@@ -261,7 +261,7 @@ ghcBignumArgs = package ghcBignum ? do
-+ 
-+                        -- Ensure that the ghc-bignum package registration includes
-+                        -- knowledge of the system gmp's library and include directories.
-+-                     , notM (flag GmpInTree) ? cabalExtraDirs includesGmp librariesGmp
-++                     , notStage0 ? notM (flag GmpInTree) ? cabalExtraDirs includesGmp librariesGmp
-+                      ]
-+                   ]
-+                _ -> mempty
-+@@ -424,7 +424,7 @@ rtsPackageArgs = package rts ? do
-+               [ cabalExtraDirs libdwIncludeDir libdwLibraryDir
-+               , cabalExtraDirs libnumaIncludeDir libnumaLibraryDir
-+               , cabalExtraDirs libzstdIncludeDir libzstdLibraryDir
-+-              , useSystemFfi ? cabalExtraDirs ffiIncludeDir ffiLibraryDir
-++              , notStage0 ? useSystemFfi ? cabalExtraDirs ffiIncludeDir ffiLibraryDir
-+               ]
-+         , builder (Cc (FindCDependencies CDep)) ? cArgs
-+         , builder (Cc (FindCDependencies  CxxDep)) ? cArgs
+When I was making my changes, I did find it odd that this was failing, and made your suggested fix. I received the following error when I added git as a native check input.
+
+```
+error: Cannot build '/nix/store/xw5fic04csln3n9fa2f5bxcy1db0qsrm-hugo-0.158.0.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/07pm1dwim5d1b0r644k2i4la2iqp82sq-hugo-0.158.0
+       Last 25 log lines:
+       >         testscript.go:584: > dostounix golden/vendor.txt
+       >             > hugo mod vendor
+       >             [stderr]
+       >             hugo: collected modules in 1529 msfailed to load modules: failed to download module github.com/bep/hugo-mod-misc/dummy-content@v0.2.0: failed to execute 'go [mod download -json github.com/bep/hugo-mod-misc/dummy-content@v0.2.0]': failed to execute binary "go" with args [mod download -json github.com/bep/hugo-mod-misc/dummy-content@v0.2.0]:  *errors.errorString: github.com/bep/hugo-mod-misc/dummy-content@v0.2.0: invalid version: git ls-remote -q --end-of-options https://github.com/bep/hugo-mod-misc in $WORK/hugocache/modules/filecache/modules/pkg/mod/cache/vcs/6226c025f47fd99edce4dbaea75ee936108fc6ac4ef8679e468a34d731f499e4: exit status 128:
+       >               fatal: unable to access 'https://github.com/bep/hugo-mod-misc/': Could not resolve host: github.com
+       >             [exit status 1]
+       >             FAIL: testscripts/commands/mod_vendor__versions.txt:3: unexpected command failure
+       >
+       >     --- FAIL: TestCommands/hugo__static_issue14507 (1.52s)
+       >         testscript.go:584: > hugo
+       >             [stdout]
+       >             Total in 1481 ms
+       >             [stderr]
+       >             go: no module dependencies to download
+       >             go: github.com/gohugoio/hugoTestModule2@upgrade: module github.com/gohugoio/hugoTestModule2: git ls-remote -q --end-of-options https://github.com/gohugoio/hugoTestModule2 in $WORK/hugocache/modules/filecache/modules/pkg/mod/cache/vcs/d2f91cdfc76314648077ca39b736383f6f0c08314f7cec8ae977d44a738e2220: exit status 128:
+       >                   fatal: unable to access 'https://github.com/gohugoio/hugoTestModule2/': Could not resolve host: github.com
+       >             hugo: collected modules in 1480 msfailed to load modules: failed to get ["github.com/gohugoio/hugoTestModule2@upgrade"]: failed to execute 'go [get github.com/gohugoio/hugoTestModule2@upgrade]': failed to execute binary "go" with args [get github.com/gohugoio/hugoTestModule2@upgrade]: go: github.com/gohugoio/hugoTestModule2@upgrade: module github.com/gohugoio/hugoTestModule2: git ls-remote -q --end-of-options https://github.com/gohugoio/hugoTestModule2 in $WORK/hugocache/modules/filecache/modules/pkg/mod/cache/vcs/d2f91cdfc76314648077ca39b736383f6f0c08314f7cec8ae977d44a738e2220: exit status 128:
+       >               fatal: unable to access 'https://github.com/gohugoio/hugoTestModule2/': Could not resolve host: github.com
+       >              *errors.errorString
+       >             [exit status 1]
+       >             FAIL: testscripts/commands/hugo__static_issue14507.txt:1: unexpected command failure
+       >
+       > FAIL
+       > FAIL      github.com/gohugoio/hugo        1.770s
+       > FAIL
+       For full logs, run:
+         nix log /nix/store/xw5fic04csln3n9fa2f5bxcy1db0qsrm-hugo-0.158.0.drv
+```
+
+`github.com` resolves fine on my host. Do I need to set anything up to support this kind of test? I'm new to nixpkgs contribution, so this led me to believe that checks were intentionally run in a network sandbox, and I figured any tests that relied on the internet may not be supported. I know this is the case with `nixosTests`. Any chance I have something misconfigured? Or the sandboxing is setup differently between `aarch64-darwin` and `x86_64-linux`?
