@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] btrfs-progs: use separateDebugInfo
-Date: Sat, 21 Mar 2026 21:29:33 +0000
-Message-ID: <500826.closed.1774128573@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 21:29:34 +0000
+Message-ID: <500826.reopened.1774128574@nixpkgs.nixlore.dev>
 In-Reply-To: <500826@nixpkgs.nixlore.dev>
 References: <500826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
