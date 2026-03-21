@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarkus: 3.32.3 -> 3.32.4
-Date: Sat, 21 Mar 2026 08:55:04 +0000
-Message-ID: <501891.patch.43e9c058c393@nixpkgs.nixlore.dev>
-In-Reply-To: <501891@nixpkgs.nixlore.dev>
-References: <501891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py3dtiles: 12.1.0 -> 12.1.1
+Date: Sat, 21 Mar 2026 08:57:33 +0000
+Message-ID: <501807.r3985818124@nixpkgs.nixlore.dev>
+In-Reply-To: <501807@nixpkgs.nixlore.dev>
+References: <501807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501891/commits/43e9c058c39343b52d5311b31e7a76ed15b641fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501807#pullrequestreview-3985818124
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quarkus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-index 08cbff897283..dedf6f18a4c6 100644
---- a/pkgs/by-name/qu/quarkus/package.nix
-+++ b/pkgs/by-name/qu/quarkus/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quarkus-cli";
--  version = "3.32.3";
-+  version = "3.32.4";
- 
-   src = fetchurl {
-     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
--    hash = "sha256-D7clT77NDpnoAbXG4EkA/bw1mwPyw3/HOubvGJDG/c0=";
-+    hash = "sha256-cfNgh2idBZxO4xKP4gShMHmVOyaX9JxEmwyMp6cXPj8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
