@@ -1,19 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxext-rediraffe: fix build
-Date: Sat, 21 Mar 2026 15:27:28 +0000
-Message-ID: <501461.r3986152139@nixpkgs.nixlore.dev>
-In-Reply-To: <501461@nixpkgs.nixlore.dev>
-References: <501461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mvnd: 1.0.3 -> 1.0.5
+Date: Sat, 21 Mar 2026 15:30:18 +0000
+Message-ID: <501282.merged.1774107018@nixpkgs.nixlore.dev>
+In-Reply-To: <501282@nixpkgs.nixlore.dev>
+References: <501282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501461#pullrequestreview-3986152139
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501282
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Merged into master as 942f0685ddcb618ad9344b2dc520f4d48a70b955.
