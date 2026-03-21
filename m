@@ -1,49 +1,53 @@
 From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] stone-kingdoms: support darwin
-Date: Sat, 21 Mar 2026 07:44:53 +0000
-Message-ID: <501873.patch.73b24a747096@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] techmino: fix on darwin
+Date: Sat, 21 Mar 2026 07:44:54 +0000
+Message-ID: <501873.patch.4e9826d86de1@nixpkgs.nixlore.dev>
 In-Reply-To: <501873@nixpkgs.nixlore.dev>
 References: <501873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873/commits/73b24a747096bfb9293241990cdac33ece15e9b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873/commits/4e9826d86de1ec3ad386eaeeb8179e71146a1242
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stone-kingdoms/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/techmino/ccloader.nix | 2 +-
+ pkgs/by-name/te/techmino/package.nix  | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stone-kingdoms/package.nix b/pkgs/by-name/st/stone-kingdoms/package.nix
-index 50896d2cf1e1..0da1d7fc0274 100644
---- a/pkgs/by-name/st/stone-kingdoms/package.nix
-+++ b/pkgs/by-name/st/stone-kingdoms/package.nix
-@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
-   src = fetchFromGitLab {
-     owner = "stone-kingdoms";
-     repo = "stone-kingdoms";
--    rev = version;
-+    tag = version;
-     hash = "sha256-W2hzJg22O857Kh7CJVVHV5qu8QKjXCwW3hmgKBc0n2g=";
-   };
+diff --git a/pkgs/by-name/te/techmino/ccloader.nix b/pkgs/by-name/te/techmino/ccloader.nix
+index 010ecf59e6db..345c7a054cfc 100644
+--- a/pkgs/by-name/te/techmino/ccloader.nix
++++ b/pkgs/by-name/te/techmino/ccloader.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
  
-@@ -46,7 +46,7 @@ stdenvNoCC.mkDerivation rec {
-     strip-nondeterminism --type zip stone-kingdoms.love
-     install -Dm755 -t $out/share/games/lovegames/ stone-kingdoms.love
-     install -Dm644 assets/other/icon.png $out/share/icons/hicolor/256x256/apps/stone-kingdoms.png
--    makeWrapper ${love}/bin/love $out/bin/stone-kingdoms \
-+    makeWrapper ${lib.getExe love} $out/bin/stone-kingdoms \
-       --add-flags $out/share/games/lovegames/stone-kingdoms.love
-     runHook postInstall
+-    gcc -shared cold_clear_wrapper.c -lcold_clear -lluajit-${luajit.luaversion} -o CCLoader.so
++    $CC -shared cold_clear_wrapper.c -o CCLoader.so -lcold_clear -lluajit-${luajit.luaversion}
+ 
+     runHook postBuild
    '';
-@@ -54,7 +54,7 @@ stdenvNoCC.mkDerivation rec {
-   meta = {
-     description = "Real-time strategy game made with LÖVE based on the original Stronghold by Firefly studios";
-     homepage = "https://gitlab.com/stone-kingdoms/stone-kingdoms";
--    platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/te/techmino/package.nix b/pkgs/by-name/te/techmino/package.nix
+index 57688306d715..a64d29bdcca7 100644
+--- a/pkgs/by-name/te/techmino/package.nix
++++ b/pkgs/by-name/te/techmino/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     cp $src $out/share/games/lovegames/techmino.love
+ 
+     mkdir -p $out/bin
+-    makeWrapper ${love}/bin/love $out/bin/techmino \
++    makeWrapper ${lib.getExe love} $out/bin/techmino \
+       --add-flags $out/share/games/lovegames/techmino.love \
+       --suffix LUA_CPATH : ${ccloader}/lib/lua/${luajit.luaversion}/CCLoader.so
+ 
+@@ -76,6 +76,7 @@ stdenv.mkDerivation rec {
+     downloadPage = "https://github.com/26F-Studio/Techmino/releases";
+     homepage = "https://github.com/26F-Studio/Techmino/";
+     license = lib.licenses.lgpl3;
 +    platforms = love.meta.platforms;
-     license = with lib.licenses; [
-       asl20 # engine
-       unfree # game assets
+     mainProgram = "techmino";
+     maintainers = with lib.maintainers; [ chayleaf ];
+   };
