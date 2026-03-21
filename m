@@ -1,31 +1,35 @@
-From: "Simon Gardling" <titaniumtown@proton.me>
+From: "weriomat" <engel@weriomat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] syncstorage-rs: add titaniumtown as maintainer
-Date: Sat, 21 Mar 2026 13:19:49 +0000
-Message-ID: <501943.patch.628f83c70112@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] maintainers: add weriomat
+Date: Sat, 21 Mar 2026 13:19:50 +0000
+Message-ID: <501943.patch.2239eb640a48@nixpkgs.nixlore.dev>
 In-Reply-To: <501943@nixpkgs.nixlore.dev>
 References: <501943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943/commits/628f83c70112c069b472e39dc022e19fc19ec01f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943/commits/2239eb640a48a5bf932dde389499906fc91d57b3
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/syncstorage-rs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
-index 4b9a7682db76..038d5bada924 100644
---- a/pkgs/by-name/sy/syncstorage-rs/package.nix
-+++ b/pkgs/by-name/sy/syncstorage-rs/package.nix
-@@ -98,7 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/mozilla-services/syncstorage-rs";
-     changelog = "https://github.com/mozilla-services/syncstorage-rs/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.mpl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ titaniumtown ];
-     platforms = lib.platforms.linux;
-     mainProgram = "syncserver";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e56e767957b0..8c3375123811 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30451,6 +30451,12 @@
+     github = "wentasah";
+     githubId = 140542;
    };
++  weriomat = {
++    name = "Elias Engel";
++    email = "nixpkgs@weriomat.com";
++    github = "weriomat";
++    githubId = 59094810;
++  };
+   wesleyjrz = {
+     email = "dev@wesleyjrz.com";
+     name = "Wesley V. Santos Jr.";
