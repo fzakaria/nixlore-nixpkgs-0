@@ -1,27 +1,19 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: temporary fix for matrix-sdk-sqlite failure
-Date: Sat, 21 Mar 2026 22:52:07 +0000
-Message-ID: <501997.c4104717118@nixpkgs.nixlore.dev>
-In-Reply-To: <501997@nixpkgs.nixlore.dev>
-References: <501997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.88.132 -> 1.88.134
+Date: Sat, 21 Mar 2026 22:52:35 +0000
+Message-ID: <502050.r3987054119@nixpkgs.nixlore.dev>
+In-Reply-To: <502050@nixpkgs.nixlore.dev>
+References: <502050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501997#issuecomment-4104717118
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502050#pullrequestreview-3987054119
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Testing currently. No issue so far.
 
-Command: `nixpkgs-review pr 501997`
-Commit: `6a8a32481c1bc5daf8438faf5836a4f25dbca7d6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- iamb
+Reviewed-by: buckley310 <buckley310@users.noreply.github.com>
