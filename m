@@ -1,17 +1,54 @@
-From: "Sharparam" <Sharparam@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-cli: 0.0.34 -> 0.0.36
-Date: Sat, 21 Mar 2026 15:03:46 +0000
-Message-ID: <501828.c4103522362@nixpkgs.nixlore.dev>
-In-Reply-To: <501828@nixpkgs.nixlore.dev>
-References: <501828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nutils: 9.1 -> 9.2
+Date: Sat, 21 Mar 2026 15:03:50 +0000
+Message-ID: <501964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501828#issuecomment-4103522362
-X-GitHub-Login: Sharparam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501964
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @eilvelia, especially for the output hashes! I've applied the suggestions and made sure it still works on at least x86-64-linux and aarch64-darwin.
+Changelog: https://github.com/evalf/nutils/releases/tag/v9.2
+Diff: https://github.com/evalf/nutils/compare/v9.1...v9.2
 
-The version check now works on my macOS machine as well.
+This also fixes the build of `python314Packages.nutils`.
+
+Hydra: https://hydra.nixos.org/build/324641005
+Tracking: #475732
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `python3{12,13,14}Packages.nutils`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501964
+base-commit: 586cc552eb269c96a9a9a708ad2e651fba0d9cc6
