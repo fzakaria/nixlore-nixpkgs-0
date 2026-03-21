@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.226.0 -> 3.227.0
-Date: Sat, 21 Mar 2026 14:51:14 +0000
-Message-ID: <501632.merged.1774104674@nixpkgs.nixlore.dev>
-In-Reply-To: <501632@nixpkgs.nixlore.dev>
-References: <501632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: fix testScript eval for functions without elipsis
+Date: Sat, 21 Mar 2026 14:52:50 +0000
+Message-ID: <501599.closed.1774104770@nixpkgs.nixlore.dev>
+In-Reply-To: <501599@nixpkgs.nixlore.dev>
+References: <501599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501632
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 586cc552eb269c96a9a9a708ad2e651fba0d9cc6.
+Closed without merging.
