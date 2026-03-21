@@ -1,48 +1,57 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] koodo-reader: 2.2.3 -> 2.2.4
-Date: Sat, 21 Mar 2026 11:15:00 +0000
-Message-ID: <501910.patch.7aa378dd68ab@nixpkgs.nixlore.dev>
-In-Reply-To: <501910@nixpkgs.nixlore.dev>
-References: <501910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [25.11] super-productivity: 17.0.12 -> 17.2.1
+Date: Sat, 21 Mar 2026 11:21:05 +0000
+Message-ID: <501911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501910/commits/7aa378dd68abfe7e883d24297deefad750d42be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501911
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34c0180093214c7e89c76c6aea144bc26712fea8)
----
- pkgs/by-name/ko/koodo-reader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backports of:
+- #487546
+- #488447
+- #490915
+- #493267
+- #486574
 
-diff --git a/pkgs/by-name/ko/koodo-reader/package.nix b/pkgs/by-name/ko/koodo-reader/package.nix
-index 5fc8f3031b09..c1013d200b71 100644
---- a/pkgs/by-name/ko/koodo-reader/package.nix
-+++ b/pkgs/by-name/ko/koodo-reader/package.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "koodo-reader";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "troyeguo";
-     repo = "koodo-reader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VQC1xvFw6TDw6P3UcQ4Y++UpjSgEGiRh0M+i1Z8O+N4=";
-+    hash = "sha256-KUcI+0+ICMdwAF30CLM3QdS+X8UnYiHhcYkvEQ6WgS8=";
-   };
- 
-   patches = [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     inherit (finalAttrs) src patches;
--    hash = "sha256-p5Lj1x3bF+5HANHG9ubnMRtZ8hJlQRbdlfB/JMrJZCI=";
-+    hash = "sha256-XyFcY0XeNdNzLuqfv9Z2/41875Nl5OrAT/QVyI/+OQc=";
-   };
- 
-   nativeBuildInputs = [
+Related to Electron 37 EOL:
+- https://github.com/NixOS/nixpkgs/issues/483957
+- https://github.com/NixOS/nixpkgs/pull/501587
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501911
+base-commit: 339e6f7841d6a785c1ca468e02cd0be88db5604e
