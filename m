@@ -1,15 +1,31 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moz-idb-edit: init at unstable-2025-10-13
-Date: Sat, 21 Mar 2026 06:51:17 +0000
-Message-ID: <501762.r3985714444@nixpkgs.nixlore.dev>
-In-Reply-To: <501762@nixpkgs.nixlore.dev>
-References: <501762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.3.0 -> 2.3.1
+Date: Sat, 21 Mar 2026 06:55:39 +0000
+Message-ID: <501857.c4102648189@nixpkgs.nixlore.dev>
+In-Reply-To: <501857@nixpkgs.nixlore.dev>
+References: <501857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501762#pullrequestreview-3985714444
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501857#issuecomment-4102648189
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501857`
+Commit: `910e01104e8afe063faa05c0a11fced63957805e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- grepm
+- mutt
+- mutt.doc
+- mutt.info
+- nixpkgs-manual
