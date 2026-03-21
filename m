@@ -1,48 +1,50 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re2c: apply patch for CVE-2026-2903
+Subject: [PATCH 1/1] inetutils: apply patches for CVE-2026-32746 and CVE-2026-28372
 Date: Sat, 21 Mar 2026 09:05:13 +0000
-Message-ID: <501895.patch.6d9c81c30563@nixpkgs.nixlore.dev>
-In-Reply-To: <501895@nixpkgs.nixlore.dev>
-References: <501895@nixpkgs.nixlore.dev>
+Message-ID: <501896.patch.9809d984d78c@nixpkgs.nixlore.dev>
+In-Reply-To: <501896@nixpkgs.nixlore.dev>
+References: <501896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501895/commits/6d9c81c30563d4518041351a26b0f8ac6eaa3f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501896/commits/9809d984d78ce0f2c61248109a8e4f8374a2eea6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/494744 / CVE-2026-2903
+Fixes #495296
+Fixes #500351
 
-(cherry picked from commit 61288782add47302823e827e4f31891cb0ea5760)
+https://lists.gnu.org/archive/html/bug-inetutils/2026-03/msg00031.html
+https://lists.gnu.org/archive/html/bug-inetutils/2026-02/msg00000.html
+(cherry picked from commit ba5589fc4fc4b9d7225b61b0d5ed462452db1bad)
 ---
- pkgs/by-name/re/re2c/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/in/inetutils/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/re/re2c/package.nix b/pkgs/by-name/re/re2c/package.nix
-index f3cd39eb7c81..1e699a3cbfbc 100644
---- a/pkgs/by-name/re/re2c/package.nix
-+++ b/pkgs/by-name/re/re2c/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   autoreconfHook,
-   nix-update-script,
-   python3,
-@@ -23,6 +24,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-ihtAB6HLgYhX+FKPFy01RByy/M468YrHv2v5wB9bJws=";
-   };
- 
-+  patches = [
+diff --git a/pkgs/by-name/in/inetutils/package.nix b/pkgs/by-name/in/inetutils/package.nix
+index 4ebc0e111e61..c6b725df11d2 100644
+--- a/pkgs/by-name/in/inetutils/package.nix
++++ b/pkgs/by-name/in/inetutils/package.nix
+@@ -40,6 +40,21 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://codeberg.org/inetutils/inetutils/commit/ccba9f748aa8d50a38d7748e2e60362edd6a32cc.patch";
+       hash = "sha256-ws+ed5vb7kVMHEbqK7yj6FUT355pTv2RZEYuXs5M7Io=";
+     })
 +    (fetchpatch {
-+      name = "CVE-2026-2903.patch";
-+      url = "https://github.com/skvadrik/re2c/commit/febeb977936f9519a25d9fbd10ff8256358cdb97.patch";
-+      hash = "sha256-JqnGfK48wpbWHb3aD9Fj3DOyoqHpbjvowppY/Vg5YWA=";
++      name = "CVE-2026-28372.patch";
++      url = "https://codeberg.org/inetutils/inetutils/commit/4db2f19f4caac03c7f4da6363c140bd70df31386.patch";
++      excludes = [
++        "NEWS.md"
++        "THANKS"
++      ];
++      hash = "sha256-ASgcaNC+yo3Hth4M32IVbD3jFt8mxcGtLfl+ULNt4Ag=";
 +    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     python3
++    (fetchpatch {
++      name = "CVE-2026-32746.patch";
++      url = "https://codeberg.org/inetutils/inetutils/commit/6864598a29b652a6b69a958f5cd1318aa2b258af.patch";
++      excludes = [ "NEWS.md" ];
++      hash = "sha256-gQH4BZG9rkyGtOQjBqItx+fEBda/Wgg9f46VYPV8HLw=";
++    })
+   ];
+ 
+   strictDeps = true;
