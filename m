@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_openafs:_1.8.14_=E2=86=92_1.8.15?=
-Date: Sat, 21 Mar 2026 01:21:00 +0000
-Message-ID: <495924.c4101751933@nixpkgs.nixlore.dev>
-In-Reply-To: <495924@nixpkgs.nixlore.dev>
-References: <495924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] various: use installFonts hook
+Date: Sat, 21 Mar 2026 03:02:48 +0000
+Message-ID: <495715.rc2968825465@nixpkgs.nixlore.dev>
+In-Reply-To: <495715.rc2877340025@nixpkgs.nixlore.dev>
+References: <495715@nixpkgs.nixlore.dev> <495715.rc2877340025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495924#issuecomment-4101751933
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2968825465
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ap/aporetic-bin/package.nix b/pkgs/by-name/ap/aporetic-bin/package.nix
+> @@ -18,15 +19,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>  
+>    nativeBuildInputs = [ installFonts ];
+>  
+> +  passthru.updateScript = nix-update-script { };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6594
+> For a trivial package like this, this does nothing.
+
+This actually isn’t always true! We [recommend having an explicit `updateScript`, even if it’s just `nix-update-script`](https://github.com/NixOS/nixpkgs/tree/master/pkgs#automatic-package-updates), especially because it pulls from sources other than Repology (unlike nixpkgs-update).
