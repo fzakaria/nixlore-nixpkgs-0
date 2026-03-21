@@ -1,39 +1,54 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] catppuccin-whiskers: add update script
-Date: Sat, 21 Mar 2026 10:59:55 +0000
-Message-ID: <501906.patch.fe837b6c78ef@nixpkgs.nixlore.dev>
-In-Reply-To: <501906@nixpkgs.nixlore.dev>
-References: <501906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests: fix eval of several tests
+Date: Sat, 21 Mar 2026 11:05:13 +0000
+Message-ID: <501907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501906/commits/fe837b6c78ef115cdc04bc1a1597940e397dc3c3
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501907
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catppuccin-whiskers/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+The addition of the nspawn backend introduced a second argument passed to the attribute-set passed to `testScript`, i.e. containers[1].
 
-diff --git a/pkgs/by-name/ca/catppuccin-whiskers/package.nix b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
-index e5802acdfaf9..7d28f73047ca 100644
---- a/pkgs/by-name/ca/catppuccin-whiskers/package.nix
-+++ b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  nix-update-script,
- }:
- let
-   version = "2.9.0";
-@@ -19,6 +20,8 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-40IPDdxKTWYxsCfsECsXDGwfxXiTEIelxIGAFv3xlU4=";
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://github.com/catppuccin/whiskers";
-     description = "Templating tool to simplify the creation of Catppuccin ports";
+Note: this is by no means intended to replace the compat fix from #501599, I believe we shouldn't have deprecated invocations in-tree at all, hence the change on this end.
+
+cc @kmein @tfc @mic92
+
+[1] https://github.com/NixOS/nixpkgs/pull/478109
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501907
+base-commit: 586cc552eb269c96a9a9a708ad2e651fba0d9cc6
