@@ -1,59 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.qtile-extras: 0.34.1 -> 0.35.0
-Date: Sat, 21 Mar 2026 17:24:03 +0000
-Message-ID: <501995.patch.bf3fe34f3745@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.qtile-extras: use finalAttrs
+Date: Sat, 21 Mar 2026 17:24:04 +0000
+Message-ID: <501995.patch.6d3f2f36a187@nixpkgs.nixlore.dev>
 In-Reply-To: <501995@nixpkgs.nixlore.dev>
 References: <501995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501995/commits/bf3fe34f3745b0ed3a30390bd26ee05929cf22fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501995/commits/6d3f2f36a1870cbd27f4203d2ee015eec6da522d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qtile-extras/default.nix        | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/qtile-extras/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-index f636eed0e849..0a81a4ba04f6 100644
+index 0a81a4ba04f6..41646062a4c6 100644
 --- a/pkgs/development/python-modules/qtile-extras/default.nix
 +++ b/pkgs/development/python-modules/qtile-extras/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   anyio,
-   gobject-introspection,
-   gtk3,
-@@ -24,7 +23,7 @@
+@@ -21,7 +21,7 @@
+   xorg-server,
+   nixosTests,
  }:
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "qtile-extras";
--  version = "0.34.1";
-+  version = "0.35.0";
+   version = "0.35.0";
    # nixpkgs-update: no auto update
-   # should be updated alongside with `qtile`
-   pyproject = true;
-@@ -33,18 +32,9 @@ buildPythonPackage rec {
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "elParaguayo";
      repo = "qtile-extras";
-     tag = "v${version}";
--    hash = "sha256-CtmTZmUQlqkDPd++n3fPbRB4z1NA4ZxnmIR84IjsURw=";
-+    hash = "sha256-xZ1pxe1EUnnjqz+46R4R9DWKi7M2j1pgvY4uy1dBak8=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-xZ1pxe1EUnnjqz+46R4R9DWKi7M2j1pgvY4uy1dBak8=";
    };
  
--  patches = [
--    # Remove unpack of widget.eval call in tests
--    # https://github.com/elParaguayo/qtile-extras/pull/460
--    (fetchpatch {
--      url = "https://github.com/elParaguayo/qtile-extras/commit/359964520a9dcd2c7e12680bfc53e359d74c489b.patch?full_index=1";
--      hash = "sha256-nKt39bTaBbvEC5jWU6XH0pigTs4hpSmMIwFe/A9YdJA=";
--    })
--  ];
--
-   build-system = [ setuptools-scm ];
- 
-   dependencies = [ gtk3 ];
+@@ -97,8 +97,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Extra modules and widgets for the Qtile tiling window manager";
+     homepage = "https://github.com/elParaguayo/qtile-extras";
+-    changelog = "https://github.com/elParaguayo/qtile-extras/blob/${src.tag}/CHANGELOG";
++    changelog = "https://github.com/elParaguayo/qtile-extras/blob/${finalAttrs.src.tag}/CHANGELOG";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ arjan-s ];
+   };
+-}
++})
