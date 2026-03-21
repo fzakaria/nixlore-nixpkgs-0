@@ -1,49 +1,52 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zsh-fzf-tab: 1.2.0 -> 1.3.0
-Date: Sat, 21 Mar 2026 17:50:43 +0000
-Message-ID: <502005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zsh-fzf-tab: 1.2.0 -> 1.3.0
+Date: Sat, 21 Mar 2026 17:50:44 +0000
+Message-ID: <502005.patch.d7457caa6a0a@nixpkgs.nixlore.dev>
+In-Reply-To: <502005@nixpkgs.nixlore.dev>
+References: <502005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502005/commits/d7457caa6a0ade0f5a9165a0214887a19dccebd6
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/Aloxaf/fzf-tab/releases/tag/v1.3.0
-Diff: https://github.com/Aloxaf/fzf-tab/compare/v1.2.0...v1.3.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502005
-base-commit: 5e40dc287bf1e4e2c372bafb7cfeae95a7419ee2
+ pkgs/by-name/zs/zsh-fzf-tab/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zs/zsh-fzf-tab/package.nix b/pkgs/by-name/zs/zsh-fzf-tab/package.nix
+index a6f8c75be9bd..cd540161f611 100644
+--- a/pkgs/by-name/zs/zsh-fzf-tab/package.nix
++++ b/pkgs/by-name/zs/zsh-fzf-tab/package.nix
+@@ -13,13 +13,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "zsh-fzf-tab";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Aloxaf";
+     repo = "fzf-tab";
+     rev = "v${version}";
+-    hash = "sha256-q26XVS/LcyZPRqDNwKKA9exgBByE0muyuNb0Bbar2lY=";
++    hash = "sha256-8atbysoOyCBW2OYKmdc91x9V/Mk3eyg3hvzvhJpQ32w=";
+   };
+ 
+   strictDeps = true;
+@@ -96,8 +96,12 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "https://github.com/Aloxaf/fzf-tab";
+     description = "Replace zsh's default completion selection menu with fzf";
++    changelog = "https://github.com/Aloxaf/fzf-tab/releases/tag/v${finalAttrs.version}"
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ diredocks ];
++    maintainers = with lib.maintainers; [
++      diredocks
++      miniharinn
++    ];
+     platforms = lib.platforms.unix;
+   };
+ }
