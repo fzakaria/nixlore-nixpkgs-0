@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] openexr: 3.3.5 -> 3.3.8
-Date: Sat, 21 Mar 2026 09:03:36 +0000
-Message-ID: <501893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openexr: 3.3.5 -> 3.3.8
+Date: Sat, 21 Mar 2026 09:03:37 +0000
+Message-ID: <501893.patch.a0d4f84468b3@nixpkgs.nixlore.dev>
+In-Reply-To: <501893@nixpkgs.nixlore.dev>
+References: <501893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501893/commits/a0d4f84468b355c5eaf81093376a83afc5cc83ee
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #494981.
+Fixes https://github.com/NixOS/nixpkgs/issues/494664 / CVE-2026-26981
+Fixes https://github.com/NixOS/nixpkgs/issues/496657 / CVE-2026-27622
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes:
+https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.3.8
+https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.3.7
+https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.3.6
+(cherry picked from commit 9276f66460637b6d326082fadf4e3b25f28301f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501893
-base-commit: af6b7bd41576a5244f900f06f698be14f0a30981
+ pkgs/development/libraries/openexr/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index 24287d428065..70353953b642 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "3.3.5";
++  version = "3.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    hash = "sha256-J1SButHDPy0gGkVOZKfemaMF0MY/lifB5n39+3GRKR8=";
++    hash = "sha256-bJJdfr+OybCl8L27m1uRynGaU1V8D70bSzQjkDuqMDU=";
+   };
+ 
+   outputs = [
