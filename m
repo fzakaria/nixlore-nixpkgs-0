@@ -1,50 +1,38 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] libixion: 0.19.0 -> 0.20.0
-Date: Sat, 21 Mar 2026 22:14:00 +0000
-Message-ID: <502046.patch.6786c4d9bc77@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] liborcus: 0.19.2 -> 0.21.0
+Date: Sat, 21 Mar 2026 22:14:01 +0000
+Message-ID: <502046.patch.53666bd0ea87@nixpkgs.nixlore.dev>
 In-Reply-To: <502046@nixpkgs.nixlore.dev>
 References: <502046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502046/commits/6786c4d9bc772326b45f06def6b4a8e621469e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502046/commits/53666bd0ea875efc8fcd1ff4d03983c10ede6fa8
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pin boost to 1_88
 ---
- pkgs/by-name/li/libixion/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/liborcus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libixion/package.nix b/pkgs/by-name/li/libixion/package.nix
-index 3a525d8400b5..0e39b8de19d2 100644
---- a/pkgs/by-name/li/libixion/package.nix
-+++ b/pkgs/by-name/li/libixion/package.nix
-@@ -4,20 +4,22 @@
-   fetchFromGitLab,
-   autoreconfHook,
-   pkg-config,
--  boost,
-+  boost188,
-   mdds,
-   python3,
- }:
--
-+let
-+  boost = boost188;
-+in
+diff --git a/pkgs/by-name/li/liborcus/package.nix b/pkgs/by-name/li/liborcus/package.nix
+index a91620301b8a..acb3f9636eb6 100644
+--- a/pkgs/by-name/li/liborcus/package.nix
++++ b/pkgs/by-name/li/liborcus/package.nix
+@@ -13,13 +13,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libixion";
--  version = "0.19.0";
-+  version = "0.20.0";
+   pname = "liborcus";
+-  version = "0.19.2";
++  version = "0.21.0";
  
    src = fetchFromGitLab {
-     owner = "ixion";
-     repo = "ixion";
+     owner = "orcus";
+     repo = "orcus";
      rev = finalAttrs.version;
--    hash = "sha256-BrexWRaxrLTWuoU62kqws3tlSqVOHecSV5MXc4ZezFs=";
-+    hash = "sha256-v72ihA/V21zM2xHe8t5MKYag1RUC9bWGpq7Sr7x+YIw=";
+-    hash = "sha256-+9C52H99c/kL5DEIoXV+WcLnTftRbicRLQN/FdIXBw8=";
++    hash = "sha256-vR/TtfUOa2Fmc4APfqG+Xu+mTAILGV+/JJnnmNHNJdQ=";
    };
  
    nativeBuildInputs = [
