@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] shadps4: 0.13.0 -> 0.15.0, shadps4-qtlauncher: init at 224
-Date: Sat, 21 Mar 2026 19:44:40 +0000
-Message-ID: <474696.rc2970073960@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 21:28:45 +0000
+Message-ID: <474696.rc2970294187@nixpkgs.nixlore.dev>
 In-Reply-To: <474696.rc2830402033@nixpkgs.nixlore.dev>
 References: <474696@nixpkgs.nixlore.dev> <474696.rc2830402033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696#discussion_r2970073960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696#discussion_r2970294187
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    install -Dm644 -t $out/share/applications $src/dist/net.shadps4.shadPS4.desktop
 > +    install -Dm644 -t $out/share/metainfo $src/dist/net.shadps4.shadPS4.metainfo.xml
 
-So use .. or so
+Done.
