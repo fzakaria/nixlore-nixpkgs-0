@@ -1,22 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] top-level/perl-packages: switch to replace-fail
-Date: Sat, 21 Mar 2026 15:34:43 +0000
-Message-ID: <501968.r3986158685@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 15:34:51 +0000
+Message-ID: <501968.closed.1774107291@nixpkgs.nixlore.dev>
 In-Reply-To: <501968@nixpkgs.nixlore.dev>
 References: <501968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501968#pullrequestreview-3986158685
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 353 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 7d1d8357408b449a3999612df298893f0ea1187d 32d2124f73800dc34ec31d881fd1b737032ad6cf
-  git push --force-with-lease
-  ```
+Closed without merging.
