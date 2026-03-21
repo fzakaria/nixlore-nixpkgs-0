@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super: 0.2.0 -> 0.3.0
-Date: Sat, 21 Mar 2026 08:31:21 +0000
-Message-ID: <501827.c4102840696@nixpkgs.nixlore.dev>
-In-Reply-To: <501827@nixpkgs.nixlore.dev>
-References: <501827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .devcontainer: update devcontainer image version to 5-linux
+Date: Sat, 21 Mar 2026 08:31:58 +0000
+Message-ID: <501854.closed.1774081918@nixpkgs.nixlore.dev>
+In-Reply-To: <501854@nixpkgs.nixlore.dev>
+References: <501854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501827#issuecomment-4102840696
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501854
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
