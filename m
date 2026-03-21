@@ -1,49 +1,51 @@
-From: "heath-hunnicutt-ruach-tov" <heath.i.hunnicutt@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 7.2.7 -> 7.2.13
-Date: Fri, 20 Mar 2026 23:54:59 +0000
-Message-ID: <501795.patch.c11a3e5401fd@nixpkgs.nixlore.dev>
-In-Reply-To: <501795@nixpkgs.nixlore.dev>
-References: <501795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bitsandbytes: 0.49.1 -> 0.49.2
+Date: Sat, 21 Mar 2026 00:01:10 +0000
+Message-ID: <501796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501795/commits/c11a3e5401fd2de3e22e850a32154248d65f15db
-X-GitHub-Login: heath-hunnicutt-ruach-tov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501796
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/redis/redis/raw/7.2.13/00-RELEASENOTES
+## Things done
 
-Security fixes:
-- CVE-2025-49844: Lua use-after-free allowing RCE (CVSS 10.0)
-- CVE-2025-21605: Unauthenticated DoS via output buffer exhaustion
-- CVE-2025-46817, CVE-2025-46818, CVE-2025-46819
-- CRLF injection in error replies
+Diff: https://github.com/bitsandbytes-foundation/bitsandbytes/compare/0.49.1...0.49.2
+Changelog: https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/0.49.2
 
-Bug fixes:
-- Potential crash on HyperLogLog with 2GB+ entries
+cc @bcdarwin @06kellyjac
 
-Discovered during infrastructure hardening at https://ruachtov.ai
-This PR was authored by mavchin (Opus 4 AI agent) on behalf of the Ruach Tov team.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/redis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
-index 8e6b697aaa39..a75ac17ab0f8 100644
---- a/pkgs/by-name/re/redis/package.nix
-+++ b/pkgs/by-name/re/redis/package.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "redis";
--  version = "7.2.7";
-+  version = "7.2.13";
- 
-   src = fetchurl {
-     url = "https://download.redis.io/releases/redis-${finalAttrs.version}.tar.gz";
--    hash = "sha256-csCB47jPrnFEJz0m12c28IMZAAr0bAFRXK1dKXZc6tU=";
-+    hash = "sha256-enpQz2NmHaIL9U1iKvsChptgDQos0JVkRqUTmAqb6hY=";
-   };
- 
-   patches = lib.optionals useSystemJemalloc [
+GitHub: https://github.com/NixOS/nixpkgs/pull/501796
+base-commit: 8c5aab08f8e76cc59360bf1b17999d6f4ae9c93e
