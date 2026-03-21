@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/testing: fix testScript eval for functions without elipsis
-Date: Sat, 21 Mar 2026 14:52:50 +0000
-Message-ID: <501599.closed.1774104770@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 14:52:51 +0000
+Message-ID: <501599.reopened.1774104771@nixpkgs.nixlore.dev>
 In-Reply-To: <501599@nixpkgs.nixlore.dev>
 References: <501599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
