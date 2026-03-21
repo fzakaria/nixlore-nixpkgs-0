@@ -1,15 +1,22 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.18.0 -> 7.20.0
-Date: Sat, 21 Mar 2026 05:11:54 +0000
-Message-ID: <499949.closed.1774069914@nixpkgs.nixlore.dev>
-In-Reply-To: <499949@nixpkgs.nixlore.dev>
-References: <499949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow direct access to pmem formatted as a filesystem
+Date: Sat, 21 Mar 2026 08:37:21 +0000
+Message-ID: <500028.r3985802973@nixpkgs.nixlore.dev>
+In-Reply-To: <500028@nixpkgs.nixlore.dev>
+References: <500028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499949
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500028#pullrequestreview-3985802973
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `staging`, but 22 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto a9ea53011649194e35af7527c75fc0c2303a61a5 ffea2de20e7a64a009da9025433d099c4dc3d0d9
+  git push --force-with-lease
+  ```
