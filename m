@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.copier: 9.11.3 -> 9.14.0
-Date: Sat, 21 Mar 2026 17:12:19 +0000
-Message-ID: <492901.c4103744323@nixpkgs.nixlore.dev>
-In-Reply-To: <492901@nixpkgs.nixlore.dev>
-References: <492901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] anytype: 0.53.1 -> 0.54.2
+Date: Sat, 21 Mar 2026 17:51:25 +0000
+Message-ID: <492818.c4103819047@nixpkgs.nixlore.dev>
+In-Reply-To: <492818@nixpkgs.nixlore.dev>
+References: <492818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492901#issuecomment-4103744323
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492818#issuecomment-4103819047
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Committership is a global thing (not per-package), and because of this, becoming one requires a rather high level of trust. You can learn more about the process in https://github.com/NixOS/nixpkgs-committers/issues/63 (and other things in that repository).
+Superseeded by #501978.
