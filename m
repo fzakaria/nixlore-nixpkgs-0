@@ -1,49 +1,171 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "andre4ik3" <andre4ik3@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] orthorobot: support darwin
+Subject: [PATCH 1/1] zapret2: init at 0.9.5
 Date: Sat, 21 Mar 2026 07:44:51 +0000
-Message-ID: <501873.patch.5205069742ac@nixpkgs.nixlore.dev>
-In-Reply-To: <501873@nixpkgs.nixlore.dev>
-References: <501873@nixpkgs.nixlore.dev>
+Message-ID: <501874.patch.fc5e671ac81e@nixpkgs.nixlore.dev>
+In-Reply-To: <501874@nixpkgs.nixlore.dev>
+References: <501874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873/commits/5205069742acab3c7d2c8cd675ccf19922f772cc
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501874/commits/fc5e671ac81ef782de649fab0dd31c096d0bb8e1
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Brensom <44341137+Brensom@users.noreply.github.com>
 ---
- pkgs/by-name/or/orthorobot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/za/zapret2/package.nix | 145 ++++++++++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
+ create mode 100644 pkgs/by-name/za/zapret2/package.nix
 
-diff --git a/pkgs/by-name/or/orthorobot/package.nix b/pkgs/by-name/or/orthorobot/package.nix
-index 30342fe88487..416ea142b70c 100644
---- a/pkgs/by-name/or/orthorobot/package.nix
-+++ b/pkgs/by-name/or/orthorobot/package.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "Stabyourself";
-     repo = "orthorobot";
--    rev = "v${finalAttrs.version}";
+diff --git a/pkgs/by-name/za/zapret2/package.nix b/pkgs/by-name/za/zapret2/package.nix
+new file mode 100644
+index 000000000000..d6c2729bd30e
+--- /dev/null
++++ b/pkgs/by-name/za/zapret2/package.nix
+@@ -0,0 +1,145 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++  makeWrapper,
++  pkg-config,
++  curl,
++  netcat,
++  gawk,
++  gnugrep,
++  luajit,
++  ipset,
++  libcap,
++  libmnl,
++  libnfnetlink,
++  libnetfilter_queue,
++  systemdLibs,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zapret2";
++  version = "0.9.5";
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "bol-van";
++    repo = "zapret2";
 +    tag = "v${finalAttrs.version}";
-     sha256 = "1ca6hvd890kxmamsmsfiqzw15ngsvb4lkihjb6kabgmss61a6s5p";
-   };
- 
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
-     install -Dm444 -t $out/share/games/lovegames/ orthorobot.love
--    makeWrapper ${love}/bin/love $out/bin/orthorobot \
-+    makeWrapper ${lib.getExe love} $out/bin/orthorobot \
-                 --add-flags $out/share/games/lovegames/orthorobot.love
-     runHook postInstall
-   '';
-@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Recharge the robot";
-     mainProgram = "orthorobot";
--    platforms = lib.platforms.linux;
-+    platforms = love.meta.platforms;
-     license = lib.licenses.wtfpl;
-     downloadPage = "https://stabyourself.net/orthorobot/";
-   };
++    hash = "sha256-KdkUCfxxe2ddcYebvKsslIUBkl5g7Rc/f+xY00hy5JM=";
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse --short=12 HEAD > COMMIT
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    luajit
++    zlib
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libcap
++    libmnl
++    libnfnetlink
++    libnetfilter_queue
++    ipset
++    systemdLibs
++  ];
++
++  postPatch = ''
++    substituteInPlace "init.d/systemd/nfqws2@.service" \
++      --replace-fail "ExecSearchPath=/opt/zapret2/nfq2" "ExecSearchPath=$out/bin"
++  '';
++
++  preBuild = ''
++    makeFlagsArray+=("CFLAGS=-DZAPRET_GH_VER=${finalAttrs.src.tag} -DZAPRET_GH_HASH=`cat $src/COMMIT`")
++  '';
++
++  makeFlags = [
++    (if stdenv.hostPlatform.isLinux then "systemd" else "bsd")
++    "TGT=${placeholder "out"}/bin"
++  ];
++
++  env = {
++    ZAPRET_BASE = "${placeholder "out"}/share/zapret2";
++    ZAPRET_RW = "/etc/zapret2";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$ZAPRET_BASE"
++    for spec in "blockcheck2.sh" "blockcheck2.d" "common" "ipset" "lua"; do
++      cp -R "$spec" "$ZAPRET_BASE/"
++    done
++
++    pushd docs
++    mkdir -p "$doc/share/doc/zapret2"
++    cp *.md changes*.txt "$doc/share/doc/zapret2"
++    popd
++
++    wrapProgram "$ZAPRET_BASE/blockcheck2.sh" \
++      --set ZAPRET_BASE "$ZAPRET_BASE" \
++      --set ZAPRET_RW "$ZAPRET_RW" \
++      --set NFQWS2 "$out/bin/nfqws2" \
++      --set DVTWS2 "$out/bin/dvtws2" \
++      --set MDIG "$out/bin/mdig" \
++      --prefix "PATH" : "${
++        lib.makeBinPath [
++          curl
++          netcat
++          # don't wrap with iptables/nftables so that it uses the one from the
++          # system path (depending on the networking firewall backend)
++        ]
++      }"
++
++    for file in "$ZAPRET_BASE/ipset"/*.sh; do
++      if [ -x "$file" ]; then
++        wrapProgram "$file" \
++          --set ZAPRET_BASE "$ZAPRET_BASE" \
++          --set ZAPRET_RW "$ZAPRET_RW" \
++          --prefix "PATH" : "${
++            lib.makeBinPath [
++              gawk
++              gnugrep
++            ]
++          }"
++      fi
++    done
++
++    ln -s "$ZAPRET_BASE/blockcheck2.sh" "$out/bin/blockcheck2"
++
++    ${lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -Dm644 "init.d/systemd/nfqws2@.service" -t "$out/lib/systemd/system"
++    ''}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Anti-DPI software for bypassing DPI systems";
++    homepage = "https://github.com/bol-van/zapret2";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    # Darwin lacks ipdivert in kernel (making dvtws2 unusable) and zapret2
++    # doesn't include tpws
++    broken = stdenv.hostPlatform.isDarwin;
++    maintainers = with lib.maintainers; [ andre4ik3 ];
++    mainProgram = if stdenv.hostPlatform.isLinux then "nfqws2" else "dvtws2";
++  };
++})
