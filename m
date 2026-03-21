@@ -1,52 +1,41 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fedora-backgrounds: switch to replace-fail
-Date: Sat, 21 Mar 2026 14:54:34 +0000
-Message-ID: <501961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fedora-backgrounds: switch to replace-fail
+Date: Sat, 21 Mar 2026 14:54:35 +0000
+Message-ID: <501961.patch.221e42a6d599@nixpkgs.nixlore.dev>
+In-Reply-To: <501961@nixpkgs.nixlore.dev>
+References: <501961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501961/commits/221e42a6d599ddd64a93dd0739d27b303a115e9b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates the patching commands in the `fedora-backgrounds` package to make the build process more robust by ensuring that substitutions fail if the target string is not found. This helps catch potential issues early during the build.
-
-Build robustness improvements:
-
-* Changed all `substituteInPlace` commands in `generic.nix` to use the `--replace-fail` flag instead of `--replace`, so the build will fail if a replacement string is not found.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501961
-base-commit: 586cc552eb269c96a9a9a708ad2e651fba0d9cc6
+ pkgs/data/misc/fedora-backgrounds/generic.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/misc/fedora-backgrounds/generic.nix b/pkgs/data/misc/fedora-backgrounds/generic.nix
+index e3735865927e..1211a29c9f0e 100644
+--- a/pkgs/data/misc/fedora-backgrounds/generic.nix
++++ b/pkgs/data/misc/fedora-backgrounds/generic.nix
+@@ -20,14 +20,14 @@ stdenvNoCC.mkDerivation {
+   postPatch = ''
+     for f in default/Makefile extras/Makefile; do
+       substituteInPlace $f \
+-        --replace "usr/share" "share" \
+-        --replace "/usr/bin/" "" \
+-        --replace "/bin/" ""
++        --replace-fail "usr/share" "share" \
++        --replace-fail "/usr/bin/" "" \
++        --replace-fail "/bin/" ""
+     done
+ 
+     for f in $(find . -name '*.xml'); do
+       substituteInPlace $f \
+-        --replace "/usr/share" "$out/share"
++        --replace-fail "/usr/share" "$out/share"
+     done;
+   '';
+ 
