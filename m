@@ -1,38 +1,30 @@
-From: "Colin" <colin@uninsane.org>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] spdlog: fix musl build
-Date: Sat, 21 Mar 2026 14:59:28 +0000
-Message-ID: <501962.patch.e783cdf76a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] haskell.packages.ghc914.hie-bios: jailbreak
+Date: Sat, 21 Mar 2026 14:59:29 +0000
+Message-ID: <501962.patch.e576b4e5cb4f@nixpkgs.nixlore.dev>
 In-Reply-To: <501962@nixpkgs.nixlore.dev>
 References: <501962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501962/commits/e783cdf76a452fba728fa3a392daf153693f9b43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501962/commits/e576b4e5cb4f644d5427715fe38cc9292393d74c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spdlog/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/sp/spdlog/package.nix b/pkgs/by-name/sp/spdlog/package.nix
-index 11589629b129..c25ad11767cd 100644
---- a/pkgs/by-name/sp/spdlog/package.nix
-+++ b/pkgs/by-name/sp/spdlog/package.nix
-@@ -25,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-bL3hQmERXNwGmDoi7+wLv/TkppGhG6cO47k1iZvJGzY=";
-   };
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+index c49601539418..5c4b38c84f6f 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+@@ -82,6 +82,7 @@ with haskellLib;
  
-+  patches = [
-+    (fetchpatch {
-+      # Remove when updating past 1.17.0. Fixes `pkgsMusl.spdlog` build.
-+      url = "https://github.com/gabime/spdlog/commit/0f7562a0f9273cfc71fddc6ae52ebff7a490fa04.patch";
-+      name = "tests-timezone-Provide-DST-rules-when-setting-TZ-on-POSIX-systems";
-+      hash = "sha256-jsw3AgTXeRdU2ncuzAkYp6SPrBKntz2I3NLOjAPkW78=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   # Required to build tests, even if they aren't executed
-   buildInputs = [ catch2_3 ];
+   ghc-exactprint = doDistribute self.ghc-exactprint_1_14_0_0;
+   hedgehog = doDistribute self.hedgehog_1_7;
++  hie-bios = doDistribute (dontCheck self.hie-bios_0_18_0); # Tests access homeless-shelter.
+   lifted-async = doDistribute self.lifted-async_0_11_0;
+   parallel = doDistribute self.parallel_3_3_0_0;
+   tagged = doDistribute self.tagged_0_8_10;
