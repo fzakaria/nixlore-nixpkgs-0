@@ -1,48 +1,42 @@
-From: "davidlghellin" <davidlghellin@users.noreply.github.com>
+From: =?utf-8?q?David_L=C3=B3pez?= <hola@devel0pez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sail: 0.5.2 -> 0.5.3
-Date: Sat, 21 Mar 2026 14:38:17 +0000
-Message-ID: <501958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sail: 0.5.2 -> 0.5.3
+Date: Sat, 21 Mar 2026 14:38:18 +0000
+Message-ID: <501958.patch.daca8fcb7ba9@nixpkgs.nixlore.dev>
+In-Reply-To: <501958@nixpkgs.nixlore.dev>
+References: <501958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501958/commits/daca8fcb7ba9a3fa90b03390e0b2a34c01d95614
 X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lakehq/sail/releases/tag/v0.5.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501958
-base-commit: 693e35bc972a98408cd01952a3234e9629eee7e3
+ pkgs/by-name/sa/sail/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sail/package.nix b/pkgs/by-name/sa/sail/package.nix
+index 478eaf7d48bb..7802eee190d1 100644
+--- a/pkgs/by-name/sa/sail/package.nix
++++ b/pkgs/by-name/sa/sail/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sail";
+-  version = "0.5.2";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "lakehq";
+     repo = "sail";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z2XOce95VTlZSTaxRMkTYoXVRiT8cgAk/lK/zLu2Zpo=";
++    hash = "sha256-PPtA/I2M99wiO7XRsR5UfPejjDXk/6sag5lhqwCctqo=";
+   };
+ 
+-  cargoHash = "sha256-aZBABAFA3vVxTImRqZAZ/RwUQIQU+VvKzbRfIM0k8FU=";
++  cargoHash = "sha256-/NnaXzXvTT7ZRGGLjDpKFjcX65rz++MrWZYYO3JvBUU=";
+ 
+   cargoBuildFlags = [
+     "-p"
