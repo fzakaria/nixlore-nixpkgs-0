@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-v5: 0.8.2 -> 0.12.1
-Date: Sat, 21 Mar 2026 02:19:45 +0000
-Message-ID: <467266.closed.1774059585@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 02:19:50 +0000
+Message-ID: <467266.reopened.1774059590@nixpkgs.nixlore.dev>
 In-Reply-To: <467266@nixpkgs.nixlore.dev>
 References: <467266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
