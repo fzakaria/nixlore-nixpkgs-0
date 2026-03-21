@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gpsd: 3.27 -> 3.27.2
-Date: Sat, 21 Mar 2026 01:56:00 +0000
-Message-ID: <501818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpsd: 3.27 -> 3.27.2
+Date: Sat, 21 Mar 2026 01:56:01 +0000
+Message-ID: <501818.patch.d25e50de6852@nixpkgs.nixlore.dev>
+In-Reply-To: <501818@nixpkgs.nixlore.dev>
+References: <501818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501818/commits/d25e50de6852176b6bf80d59438dc6b23b298034
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473780.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://gitlab.com/gpsd/gpsd/-/blob/release-3.27.2/NEWS
+(cherry picked from commit 077cb274dfe6dfea4bcdccb17343194eb04d06e8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/501818
-base-commit: b6202066f0c0f15bf24ac554b1460b83cd7f0802
+ pkgs/by-name/gp/gpsd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gp/gpsd/package.nix b/pkgs/by-name/gp/gpsd/package.nix
+index 5713a9bea696..61d23dbc6d13 100644
+--- a/pkgs/by-name/gp/gpsd/package.nix
++++ b/pkgs/by-name/gp/gpsd/package.nix
+@@ -35,11 +35,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gpsd";
+-  version = "3.27";
++  version = "3.27.2";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-YZUpLdeRC+aMtwGNRRZig+rv0/nbl3P81umnjUnqyZk=";
++    sha256 = "sha256-67Zu2SAYt5zsiO+2DjWllpJe70ZQLPA9b/CupjbudGE=";
+   };
+ 
+   # TODO: render & install HTML documentation using asciidoctor
