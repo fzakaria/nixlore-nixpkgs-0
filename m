@@ -1,29 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panache: 2.19.0 -> 2.25.0
-Date: Sat, 21 Mar 2026 14:06:15 +0000
-Message-ID: <501875.c4103409697@nixpkgs.nixlore.dev>
-In-Reply-To: <501875@nixpkgs.nixlore.dev>
-References: <501875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustls-ffi: 0.15.0 -> 0.15.1
+Date: Sat, 21 Mar 2026 14:06:26 +0000
+Message-ID: <501955.rc2969627154@nixpkgs.nixlore.dev>
+In-Reply-To: <501955.patch.2a894ad59322@nixpkgs.nixlore.dev>
+References: <501955@nixpkgs.nixlore.dev> <501955.patch.2a894ad59322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501875#issuecomment-4103409697
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501955#discussion_r2969627154
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars wants to merge this PR.
+> diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
+> @@ -76,6 +77,6 @@ stdenv.mkDerivation (finalAttrs: {
+>        asl20
+>        isc
+>      ];
+> -    maintainers = [ lib.maintainers.lesuisse ];
+> +    maintainers = [ lib.maintainers.lesuisse lib.maintainers.cpu ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jolars is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+cc @LeSuisse Are you open to another maintainer here? :-)
