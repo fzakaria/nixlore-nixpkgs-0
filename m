@@ -1,43 +1,48 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] junicode: make tlDeps a function
-Date: Sat, 21 Mar 2026 21:20:35 +0000
-Message-ID: <502036.patch.5453592efaf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] mftrace: make tlDeps a function
+Date: Sat, 21 Mar 2026 21:20:36 +0000
+Message-ID: <502036.patch.ea5108ac0f25@nixpkgs.nixlore.dev>
 In-Reply-To: <502036@nixpkgs.nixlore.dev>
 References: <502036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502036/commits/5453592efaf42a5cd6c6a41acf7e8d4b7af2ef0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502036/commits/ea5108ac0f256ba9d56f97cbf57e4546f42a6714
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/junicode/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/mf/mftrace/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ju/junicode/package.nix b/pkgs/by-name/ju/junicode/package.nix
-index fbf232c6c2f7..a3fbd2989009 100644
---- a/pkgs/by-name/ju/junicode/package.nix
-+++ b/pkgs/by-name/ju/junicode/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
+diff --git a/pkgs/by-name/mf/mftrace/package.nix b/pkgs/by-name/mf/mftrace/package.nix
+index 98aafdba2ee4..9405cab06b32 100644
+--- a/pkgs/by-name/mf/mftrace/package.nix
++++ b/pkgs/by-name/mf/mftrace/package.nix
+@@ -7,7 +7,6 @@
+   python3,
+   fontforge,
+   potrace,
 -  texlive,
-   callPackage,
+   fetchpatch2,
  }:
  
-@@ -47,9 +46,9 @@ stdenvNoCC.mkDerivation rec {
+@@ -59,12 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapProgram $out/bin/mftrace --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}
    '';
  
-   passthru = {
--    tlDeps = with texlive; [
--      xkeyval
--      fontspec
-+    tlDeps = ps: [
-+      ps.xkeyval
-+      ps.fontspec
-     ];
+-  # experimental texlive.combine support
+-  # (note that only the bin/ folder will be combined into texlive)
+-  passthru.tlDeps = with texlive; [
+-    kpathsea
+-    t1utils
+-    metafont
++  # for use with texlive.withPackages
++  passthru.tlDeps = ps: [
++    ps.kpathsea
++    ps.t1utils
++    ps.metafont
+   ];
  
-     tests = callPackage ./tests.nix { };
+   meta = {
