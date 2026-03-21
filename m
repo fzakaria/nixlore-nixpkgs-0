@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add XWiki web app
-Date: Sat, 21 Mar 2026 18:34:24 +0000
-Message-ID: <491912.rc2969949029@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2026 18:34:41 +0000
+Message-ID: <491912.rc2969949334@nixpkgs.nixlore.dev>
 In-Reply-To: <491912.patch.7396644aee51@nixpkgs.nixlore.dev>
 References: <491912@nixpkgs.nixlore.dev> <491912.patch.7396644aee51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491912#discussion_r2969949029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491912#discussion_r2969949334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    machine.wait_for_open_port(8080)
 > +    print(machine.succeed("curl -sS --connect-timeout 5 --max-time 180 -D /tmp/xwiki-headers.txt -o /tmp/xwiki-body.html http://localhost:8080/ || true"))
 
-```suggestion
-    print(machine.succeed("curl -sS --connect-timeout 5 --max-time 180 -D /tmp/xwiki-headers.txt -o /tmp/xwiki-body.html http://localhost:8080/"))
-```
-
-Why does it have a max time of 180?
+I do not think we want to use print everywhere
