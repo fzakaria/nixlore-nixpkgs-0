@@ -1,29 +1,25 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [25.11] anytype: 0.53.1 -> 0.54.9
-Date: Sat, 21 Mar 2026 17:07:37 +0000
-Message-ID: <501978.c4103736610@nixpkgs.nixlore.dev>
-In-Reply-To: <501978@nixpkgs.nixlore.dev>
-References: <501978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: de-duplicate git sources by selector
+Date: Sat, 21 Mar 2026 17:08:31 +0000
+Message-ID: <501979.c4103738117@nixpkgs.nixlore.dev>
+In-Reply-To: <501979@nixpkgs.nixlore.dev>
+References: <501979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501978#issuecomment-4103736610
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501979#issuecomment-4103738117
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hmm, looking at this more closely, I don't think this is the right fix if the aim is to match `cargo vendor`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`cargo vendor` deduplicates to:
 
-Command: `nixpkgs-review pr 501978`
-Commit: `740123530879c706c629de01f491f65021fe7559`
+```toml
+[source."git+https://github.com/pop-os/dbus-settings-bindings"]
+git = "https://github.com/pop-os/dbus-settings-bindings"
+replace-with = "vendored-sources"
+```
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- anytype
-- anytype-heart
-- tantivy-go
+I'll switch to a draft for now.
