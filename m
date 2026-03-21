@@ -1,29 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.11.2 -> 1.12.1
-Date: Sat, 21 Mar 2026 11:36:37 +0000
-Message-ID: <501886.c4103154026@nixpkgs.nixlore.dev>
-In-Reply-To: <501886@nixpkgs.nixlore.dev>
-References: <501886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deezer-desktop: 7.1.100 -> 7.1.110
+Date: Sat, 21 Mar 2026 11:38:52 +0000
+Message-ID: <501916.c4103159109@nixpkgs.nixlore.dev>
+In-Reply-To: <501916@nixpkgs.nixlore.dev>
+References: <501916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501886#issuecomment-4103154026
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501916#issuecomment-4103159109
+X-GitHub-Login: FelixLusseau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@piotrkwiecinski wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 501916`
+Commit: [`6044fcf6dd8a7924f507e86037622b5a2ca54fee`](https://github.com/NixOS/nixpkgs/commit/6044fcf6dd8a7924f507e86037622b5a2ca54fee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6044fcf6dd8a7924f507e86037622b5a2ca54fee..pull/501916/head))
+Merge: [`99034d134972786f6824f298c9dce1736ea2558a`](https://github.com/NixOS/nixpkgs/commit/99034d134972786f6824f298c9dce1736ea2558a)
+
+Logs: https://github.com/FelixLusseau/nixpkgs-review-gha/actions/runs/23378821024
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- deezer-desktop
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- deezer-desktop
