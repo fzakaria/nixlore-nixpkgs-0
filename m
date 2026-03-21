@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.baidubce_baiducloud: 1.22.20 -> 1.22.21
-Date: Sat, 21 Mar 2026 09:04:49 +0000
-Message-ID: <501894.patch.71a15ffd4883@nixpkgs.nixlore.dev>
-In-Reply-To: <501894@nixpkgs.nixlore.dev>
-References: <501894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] re2c: apply patch for CVE-2026-2903
+Date: Sat, 21 Mar 2026 09:05:12 +0000
+Message-ID: <501895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501894/commits/71a15ffd4883ba48d17011c5272e6edacd43c4e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501895
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #495014.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3d56b7466a1d..9f91515a605f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -101,11 +101,11 @@
-     "vendorHash": "sha256-quoFrJbB1vjz+MdV+jnr7FPACHuUe5Gx9POLubD2IaM="
-   },
-   "baidubce_baiducloud": {
--    "hash": "sha256-zCv7K1+lGPVhroEySEV9gKSHTIqIsYHtfYlrv6LBH3c=",
-+    "hash": "sha256-LEGtcyDWGcTj9A1NKH80E4BkCoze2ktUqVr1GIIoNHc=",
-     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
-     "owner": "baidubce",
-     "repo": "terraform-provider-baiducloud",
--    "rev": "v1.22.20",
-+    "rev": "v1.22.21",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/501895
+base-commit: af6b7bd41576a5244f900f06f698be14f0a30981
