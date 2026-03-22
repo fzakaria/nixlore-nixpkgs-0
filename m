@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] persistent-cache-cpp: 1.0.9 -> 1.0.10
-Date: Sun, 22 Mar 2026 21:53:34 +0000
-Message-ID: <499830.merged.1774216414@nixpkgs.nixlore.dev>
-In-Reply-To: <499830@nixpkgs.nixlore.dev>
-References: <499830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dotnet: march 2026 releases
+Date: Sun, 22 Mar 2026 23:20:57 +0000
+Message-ID: <499865.c4107190465@nixpkgs.nixlore.dev>
+In-Reply-To: <499865@nixpkgs.nixlore.dev>
+References: <499865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499830
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499865#issuecomment-4107190465
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07f665ea0fe5129e494776b9aa60b2a0d5a18f67.
+>  Is this blocking you?
+
+The update bot evals all of the updateScripts so this is blocking it from ingesting new ones.
