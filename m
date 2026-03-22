@@ -1,50 +1,34 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-unwrapped: include .inc.properties files
-Date: Sun, 22 Mar 2026 18:06:33 +0000
-Message-ID: <502262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: include .inc.properties files
+Date: Sun, 22 Mar 2026 18:06:34 +0000
+Message-ID: <502262.patch.83d1265485f5@nixpkgs.nixlore.dev>
+In-Reply-To: <502262@nixpkgs.nixlore.dev>
+References: <502262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502262/commits/83d1265485f584a1f559e269ccc16a74744ec1db
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an issue where we were not applying the `.inc.properties` files to the source which caused some issues with the browser. The implementation will be changed in the next version as the place where those files are stored will be changed upstream so this implementation isn't final. This is mostly my fault caused in #498625 due to not checking the `librewolf-patches.py` for updates.
-
-Thanks to **any1here** for bringing this up in https://github.com/NixOS/nixpkgs/pull/500810#issuecomment-4106582733.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502262
-base-commit: 6d30bcb936a9d76c26c304f036028a457a8c8b79
+ pkgs/by-name/li/librewolf-unwrapped/librewolf.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+index 2a964bb1ab76..9e920cd6c140 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+@@ -40,6 +40,11 @@ rec {
+     echo "patching appstrings.properties"
+     find . -path '*/appstrings.properties' -exec sed -i s/Firefox/LibreWolf/ {} \;
+ 
++    for fn in $(find "${source}/l10n/en-US/browser/chrome/browser" -type f -name '*.inc.properties'); do
++      target_fn=$(echo "$fn" | sed "s,${source}/l10n/en-US/browser,browser/locales/en-US," | sed "s,\.inc\.properties$,.properties,")
++      cat "$fn" >> "$target_fn"
++    done
++
+     for fn in $(find "${source}/l10n/en-US/browser" -type f -name '*.inc.ftl'); do
+       target_fn=$(echo "$fn" | sed "s,${source}/l10n,browser/locales," | sed "s,\.inc\.ftl$,.ftl,")
+       cat "$fn" >> "$target_fn"
