@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starfox64recomp: init at 1.0.3
-Date: Sat, 21 Mar 2026 19:53:38 +0000
-Message-ID: <474000.merged.1774122818@nixpkgs.nixlore.dev>
-In-Reply-To: <474000@nixpkgs.nixlore.dev>
-References: <474000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aonsoku: 0.9.1 -> 0.10.2
+Date: Sun, 22 Mar 2026 20:38:52 +0000
+Message-ID: <473896.c4106945090@nixpkgs.nixlore.dev>
+In-Reply-To: <473896@nixpkgs.nixlore.dev>
+References: <473896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#issuecomment-4106945090
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6678b182862f4b369bd4c15f3ddbc995fce0c26b.
+Hey sorry for disappearing, college got pretty brutal. Yeah, feel free to do it
