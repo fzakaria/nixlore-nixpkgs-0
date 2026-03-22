@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fmoda3" <fmoda3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: fix check of config file
-Date: Sun, 22 Mar 2026 13:23:27 +0000
-Message-ID: <501959.r3988136398@nixpkgs.nixlore.dev>
-In-Reply-To: <501959@nixpkgs.nixlore.dev>
-References: <501959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge: 1.11.2 -> 1.11.3
+Date: Sun, 22 Mar 2026 13:27:45 +0000
+Message-ID: <502037.c4106260564@nixpkgs.nixlore.dev>
+In-Reply-To: <502037@nixpkgs.nixlore.dev>
+References: <502037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501959#pullrequestreview-3988136398
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502037#issuecomment-4106260564
+X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
