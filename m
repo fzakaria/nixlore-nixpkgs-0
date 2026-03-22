@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardopc: fix broken homepage link
-Date: Sun, 22 Mar 2026 22:02:40 +0000
-Message-ID: <502178.r3988658642@nixpkgs.nixlore.dev>
-In-Reply-To: <502178@nixpkgs.nixlore.dev>
-References: <502178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.eliot: fix build
+Date: Sun, 22 Mar 2026 22:03:11 +0000
+Message-ID: <502174.r3988659132@nixpkgs.nixlore.dev>
+In-Reply-To: <502174@nixpkgs.nixlore.dev>
+References: <502174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502178#pullrequestreview-3988658642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502174#pullrequestreview-3988659132
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
