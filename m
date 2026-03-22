@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus: 6.22.0 -> 6.0.6
-Date: Sun, 22 Mar 2026 17:07:25 +0000
-Message-ID: <502249.patch.a9345303ff23@nixpkgs.nixlore.dev>
-In-Reply-To: <502249@nixpkgs.nixlore.dev>
-References: <502249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-keepassxc: 0.14.1 -> 0.14.2
+Date: Sun, 22 Mar 2026 17:08:05 +0000
+Message-ID: <502219.c4106609743@nixpkgs.nixlore.dev>
+In-Reply-To: <502219@nixpkgs.nixlore.dev>
+References: <502219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502249/commits/a9345303ff232a9584dc77056b18d442a5ce0e7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502219#issuecomment-4106609743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/incus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index 8d2039dbf683..5e3edbe754f2 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  hash = "sha256-KanD657VNxcf7xjFkEoQZJz3hB12KOuAAEInNZoQmcY=";
--  version = "6.22.0";
--  vendorHash = "sha256-9ksX6/atzRkPCXrMZj0q+sEV0RY9UJ1QgGmc4YWs2Uw=";
-+  hash = "sha256-DgPSH5t1Zx2X9T8dbpz54M5nXNcCJbdfcq9AEd8kmYo=";
-+  version = "6.0.6";
-+  vendorHash = "sha256-bVJwg9VaiSgfpKo+e2oMsYgmaKk42dktq0pahcfbjp0=";
-   patches = [ ];
-   nixUpdateExtraArgs = [
-     "--override-filename=pkgs/by-name/in/incus/package.nix"
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-502219-to-release-25.11 origin/release-25.11
+cd .worktree/backport-502219-to-release-25.11
+git switch --create backport-502219-to-release-25.11
+git cherry-pick -x 1463a6f296c4e927b6a1a370c3ede7c3c258022c
+```
