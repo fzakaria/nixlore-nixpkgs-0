@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
-Date: Sat, 21 Mar 2026 21:17:50 +0000
-Message-ID: <492490.c4104434141@nixpkgs.nixlore.dev>
-In-Reply-To: <492490@nixpkgs.nixlore.dev>
-References: <492490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atticd: use `garage` in the test instead of `minio`
+Date: Sun, 22 Mar 2026 10:46:00 +0000
+Message-ID: <492528.c4105983662@nixpkgs.nixlore.dev>
+In-Reply-To: <492528@nixpkgs.nixlore.dev>
+References: <492528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#issuecomment-4104434141
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492528#issuecomment-4105983662
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have ldac headphones and try to debug it tomorrow
+@LeSuisse can we merge this?
