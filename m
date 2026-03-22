@@ -1,48 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libde265: 1.0.16 -> 1.0.18
-Date: Sun, 22 Mar 2026 06:16:49 +0000
-Message-ID: <502119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libde265: 1.0.16 -> 1.0.18
+Date: Sun, 22 Mar 2026 06:16:50 +0000
+Message-ID: <502119.patch.d7018b1d3a39@nixpkgs.nixlore.dev>
+In-Reply-To: <502119@nixpkgs.nixlore.dev>
+References: <502119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502119/commits/d7018b1d3a396fdb17284d1d4df3613abfc8e3cd
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/strukturag/libde265/compare/v1.0.16...v1.0.18
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502119
-base-commit: 3230274b9b3ed1551039ddb12883d9c20a10433d
+ pkgs/by-name/li/libde265/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
+index a9c4b5d9dacd..51e24c6ed5ac 100644
+--- a/pkgs/by-name/li/libde265/package.nix
++++ b/pkgs/by-name/li/libde265/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.0.16";
++  version = "1.0.18";
+   pname = "libde265";
+ 
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4Y7tuVeDLoONU6/R/47QhGtzBiM9mtl4O++CN+KCUn4=";
++    hash = "sha256-N6K82ElrzrMSNKfPTDsc5onrxucIJ8niwFgbaEPPd2I=";
+   };
+ 
+   nativeBuildInputs = [
