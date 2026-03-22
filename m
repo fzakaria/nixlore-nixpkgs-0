@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: verify that capabilities strings are valid
-Date: Sun, 22 Mar 2026 21:24:19 +0000
-Message-ID: <502310.r3988625358@nixpkgs.nixlore.dev>
-In-Reply-To: <502310@nixpkgs.nixlore.dev>
-References: <502310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: include .inc.properties files
+Date: Sun, 22 Mar 2026 21:25:22 +0000
+Message-ID: <502262.c4107016351@nixpkgs.nixlore.dev>
+In-Reply-To: <502262@nixpkgs.nixlore.dev>
+References: <502262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502310#pullrequestreview-3988625358
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502262#issuecomment-4107016351
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+From my testing permission still worked...mostly. Permission prompts show up and are blocking access correctly. The permissions can still be set on a per-site base in the settings. Only the permissions panel didn't show any results. Some things in the security tab also only show `UnknownUnknown`  because of this but this only seems cosmetic. This is still a major oversight from my side so thanks for bringing this up.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+I'm still going to mark this as security critical.
