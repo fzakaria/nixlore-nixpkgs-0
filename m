@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.greenplanet-energy-api: don't test coverage
-Date: Sun, 22 Mar 2026 19:04:00 +0000
-Message-ID: <502273.merged.1774206240@nixpkgs.nixlore.dev>
-In-Reply-To: <502273@nixpkgs.nixlore.dev>
-References: <502273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasmusic-toolbar: 3.7.0 -> 4.0.0
+Date: Sun, 22 Mar 2026 19:06:00 +0000
+Message-ID: <502272.merged.1774206360@nixpkgs.nixlore.dev>
+In-Reply-To: <502272@nixpkgs.nixlore.dev>
+References: <502272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502273
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502272
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af2f21cd2572cdb77813db0741a3bb7865c6f43e.
+Merged into master as 5133dc50b939306b50f68abbb116a26bdbbcaf71.
