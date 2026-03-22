@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net-cpp: 3.2.0 -> 3.2.1
-Date: Sun, 22 Mar 2026 20:38:44 +0000
-Message-ID: <499827.merged.1774211924@nixpkgs.nixlore.dev>
-In-Reply-To: <499827@nixpkgs.nixlore.dev>
-References: <499827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.msigdbr: 25.1.1 -> 26.1.0
+Date: Sun, 22 Mar 2026 20:45:11 +0000
+Message-ID: <499713.c4106954844@nixpkgs.nixlore.dev>
+In-Reply-To: <499713@nixpkgs.nixlore.dev>
+References: <499713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499827
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499713#issuecomment-4106954844
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 174289e8dc0ae0b211a32e644a2cba30842e7656.
+Thanks for this, sorry I didn't get to it more quickly. We've started working on a tree bump in #500546, so I'll close in favour of that. The contribution is appreciated, and good to know you tested it's functionality.
