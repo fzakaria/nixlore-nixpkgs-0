@@ -1,28 +1,70 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aimp: init at 6.00.3051
-Date: Sun, 22 Mar 2026 01:35:25 +0000
-Message-ID: <501789.c4105087335@nixpkgs.nixlore.dev>
-In-Reply-To: <501789@nixpkgs.nixlore.dev>
-References: <501789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.21-unstable-2026-02-11 -> 1.0.21-unstable-2026-03-29
+Date: Sun, 22 Mar 2026 01:42:15 +0000
+Message-ID: <502044.c4105094823@nixpkgs.nixlore.dev>
+In-Reply-To: <502044@nixpkgs.nixlore.dev>
+References: <502044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501789#issuecomment-4105087335
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502044#issuecomment-4105094823
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sophronesis wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: sophronesis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 502044 --checkout commit --package libsodium --package python313Packages.pynacl --package libsodium.passthru.tests`
+Commit: `b942b41acdc77b2adc977e1c81877e08a83ec6be`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- libsodium
+- libsodium.debug (libsodium.debug.debug, libsodium.debug.dev)
+- libsodium.dev (libsodium.dev.debug, libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- libsodium
+- libsodium.debug (libsodium.debug.debug, libsodium.debug.dev)
+- libsodium.dev (libsodium.dev.debug, libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- libsodium
+- libsodium.dev (libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- libsodium
+- libsodium.dev (libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
