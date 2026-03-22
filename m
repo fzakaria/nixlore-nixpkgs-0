@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etcd_3_{4,5,6}: update
-Date: Sun, 22 Mar 2026 17:09:28 +0000
-Message-ID: <502215.r3988335229@nixpkgs.nixlore.dev>
-In-Reply-To: <502215@nixpkgs.nixlore.dev>
-References: <502215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: 5.0.1 -> 5.0.2
+Date: Sun, 22 Mar 2026 17:10:28 +0000
+Message-ID: <502216.merged.1774199428@nixpkgs.nixlore.dev>
+In-Reply-To: <502216@nixpkgs.nixlore.dev>
+References: <502216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502215#pullrequestreview-3988335229
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502216
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tests OK.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as ebfa953ed67e17324c4085465ff0f306c5896228.
