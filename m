@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiqc: remove superfluous dependencies
-Date: Sun, 22 Mar 2026 23:19:16 +0000
-Message-ID: <502276.merged.1774221556@nixpkgs.nixlore.dev>
-In-Reply-To: <502276@nixpkgs.nixlore.dev>
-References: <502276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprprop: 0.1-unstable-2026-02-19 -> 0.1-unstable-2026-10-22
+Date: Sun, 22 Mar 2026 23:21:31 +0000
+Message-ID: <502077.c4107191311@nixpkgs.nixlore.dev>
+In-Reply-To: <502077@nixpkgs.nixlore.dev>
+References: <502077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502276
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502077#issuecomment-4107191311
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae065515855e121f09557ac39b2f134c3908a3b.
+Only contains a grimblast change
