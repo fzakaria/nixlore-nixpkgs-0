@@ -1,30 +1,32 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Claude Code has a Workspace Trust Dialog Bypass via Repo-Controlled Settings File
-Date: Sun, 22 Mar 2026 12:55:11 +0000
-Message-ID: <502199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdelay: 1.1.1 -> 1.1.2
+Date: Sun, 22 Mar 2026 12:57:13 +0000
+Message-ID: <502143.c4106218744@nixpkgs.nixlore.dev>
+In-Reply-To: <502143@nixpkgs.nixlore.dev>
+References: <502143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502199
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502143#issuecomment-4106218744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33068](https://nvd.nist.gov/vuln/detail/CVE-2026-33068)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0681)
-- affected package maintainers: cc @omarjatoi, @malob, @markus1189
+@magnetophon wants to merge this PR.
 
-## Description
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages.
 
-Claude Code is an agentic coding tool. Versions prior to 2.1.53 resolved the permission mode from settings files, including the repo-controlled .claude/settings.json, before determining whether to display the workspace trust confirmation dialog. A malicious repository could set permissions.defaultMode to bypassPermissions in its committed .claude/settings.json, causing the trust dialog to be silently skipped on first open. This allowed a user to be placed into a permissive mode without seeing the trust confirmation prompt, making it easier for an attacker-controlled repository to gain tool execution without explicit user consent. This issue has been patched in version 2.1.53.
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Affected packages
-- `claude-code` (2.1.25@nixos-25.11, 2.1.77@nixos-unstable)
-
-## Additional comment
-```
-Vulnerability remains unfixed on NixOS 25.11
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/502199
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
