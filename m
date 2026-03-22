@@ -1,31 +1,29 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: apply hacl patch unconditionally
-Date: Sun, 22 Mar 2026 21:01:56 +0000
-Message-ID: <502307.patch.b624ca79ab57@nixpkgs.nixlore.dev>
-In-Reply-To: <502307@nixpkgs.nixlore.dev>
-References: <502307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsbck: 1.0.2 -> 1.0.3
+Date: Sun, 22 Mar 2026 21:02:59 +0000
+Message-ID: <502305.c4106982281@nixpkgs.nixlore.dev>
+In-Reply-To: <502305@nixpkgs.nixlore.dev>
+References: <502305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502307/commits/b624ca79ab57c801dc90148eedd8ed0cb6d83ec6
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502305#issuecomment-4106982281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/cpython/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@beeb wants to merge this PR.
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 62a699d02483..e9b414ebb8db 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -427,7 +427,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # backport fix for https://github.com/python/cpython/issues/95855
-     ./platform-triplet-detection.patch
-   ]
--  ++ optionals (static && pythonAtLeast "3.14") [
-+  ++ optionals (pythonAtLeast "3.14") [
-     # https://github.com/python/cpython/issues/146264
-     # https://github.com/python/cpython/pull/146265
-     ./3.14/hacl-static-ldeps-for-static-modules.patch
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: beeb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: beeb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
