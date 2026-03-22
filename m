@@ -1,52 +1,45 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: bump package-build to 4.0.0-unstable-2026-03-17
-Date: Sun, 22 Mar 2026 01:08:55 +0000
-Message-ID: <502085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: bump package-build to 4.0.0-unstable-2026-03-17
+Date: Sun, 22 Mar 2026 01:08:56 +0000
+Message-ID: <502085.patch.1dee45845ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <502085@nixpkgs.nixlore.dev>
+References: <502085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502085/commits/1dee45845ee835953b34ebb6e3723150ccc05fd2
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes build failure of emacs.pkgs.lichess.  See also [1], [2] and [3].
+This fixes build failure of emacs.pkgs.lichess.  See also [1], [2] and
+[3].
 
 [1]: https://github.com/NixOS/nixpkgs/pull/494565
 [2]: https://github.com/melpa/melpa/pull/9872
 [3]: https://github.com/NixOS/nixpkgs/pull/502084
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502085
-base-commit: 6f57233eb278a6aacc76e9659735df925b80ae29
+ pkgs/applications/editors/emacs/build-support/melpa.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
+index 2e1d5d1cbc06..8f56ff55c9f7 100644
+--- a/pkgs/applications/editors/emacs/build-support/melpa.nix
++++ b/pkgs/applications/editors/emacs/build-support/melpa.nix
+@@ -20,12 +20,13 @@ let
+   };
+ 
+   packageBuild = stdenv.mkDerivation {
+-    name = "package-build";
++    pname = "package-build";
++    version = "4.0.0-unstable-2026-03-17";
+     src = fetchFromGitHub {
+       owner = "melpa";
+       repo = "package-build";
+-      rev = "d1722503145facf96631ac118ec0213a73082b76";
+-      hash = "sha256-utsZLm9IF9UkTwxFWvJmwA3Ox4tlMeNNTo+f/CqYJGA=";
++      rev = "c25ea902ac4fceb1eb998d46ac176a1de077439b";
++      hash = "sha256-JkdKCfMi+D2ls/Aiz9OPdtLSv1+938BRBJqsIYJIfBM=";
+     };
+ 
+     prePatch = ''
