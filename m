@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keto: run upstream test suite
-Date: Sun, 22 Mar 2026 18:04:38 +0000
-Message-ID: <502025.c4106703578@nixpkgs.nixlore.dev>
-In-Reply-To: <502025@nixpkgs.nixlore.dev>
-References: <502025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wttrbar: 0.14.3 -> 0.14.4
+Date: Sun, 22 Mar 2026 18:11:54 +0000
+Message-ID: <501800.merged.1774203114@nixpkgs.nixlore.dev>
+In-Reply-To: <501800@nixpkgs.nixlore.dev>
+References: <501800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502025#issuecomment-4106703578
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501800
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/darwin-attempt-to-bind-to-random-port-via-port-0-fails/76493/2
+Merged into master as 6d30bcb936a9d76c26c304f036028a457a8c8b79.
