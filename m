@@ -1,33 +1,53 @@
-From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitmproxy-linux: fix fetchCargoVendor path
-Date: Sun, 22 Mar 2026 16:22:00 +0000
-Message-ID: <502241.patch.ef3e770dea3b@nixpkgs.nixlore.dev>
-In-Reply-To: <502241@nixpkgs.nixlore.dev>
-References: <502241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.weasel: 0.4.3 -> 1.0.0
+Date: Sun, 22 Mar 2026 16:28:11 +0000
+Message-ID: <502242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502241/commits/ef3e770dea3bd577ed634ddaeddebecc2b6ff57c
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502242
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #387337 changed the directory layout of the vendored sources to include
-a sub directory per dependency type.
----
- pkgs/development/python-modules/mitmproxy-linux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/mitmproxy-linux/default.nix b/pkgs/development/python-modules/mitmproxy-linux/default.nix
-index 342ef131b55b..085f9cdbf645 100644
---- a/pkgs/development/python-modules/mitmproxy-linux/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy-linux/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage {
-   pyproject = true;
- 
-   postPatch = ''
--    substituteInPlace ../mitmproxy-rs-*-vendor/aya-build-*/src/lib.rs \
-+    substituteInPlace ../mitmproxy-rs-*-vendor/*/aya-build-*/src/lib.rs \
-       --replace-fail '"+nightly",' "" \
-       --replace-fail '"-Z",' "" \
-       --replace-fail '"build-std=core",' ""
+- **python3Packages.confection: 0.1.5 -> 1.2.2**
+- **python3Packages.weasel: 0.4.3 -> 1.0.0**
+- **python3Packages.thinc: 8.3.6 -> 8.3.12**
+- **python3Packages.docling-core: 2.64.0 -> 2.70.2**
+
+---
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502242
+base-commit: dc4129e68cc2d12195a996d39ba6992a5d652c10
