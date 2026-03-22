@@ -1,19 +1,29 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 1.21.1 -> 1.21.3
-Date: Sun, 22 Mar 2026 05:24:21 +0000
-Message-ID: <502045.r3987680390@nixpkgs.nixlore.dev>
-In-Reply-To: <502045@nixpkgs.nixlore.dev>
-References: <502045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slixmpp-omemo: init at 2.1.0
+Date: Sun, 22 Mar 2026 05:31:32 +0000
+Message-ID: <501897.rc2971058987@nixpkgs.nixlore.dev>
+In-Reply-To: <501897.patch.8237393b9276@nixpkgs.nixlore.dev>
+References: <501897@nixpkgs.nixlore.dev> <501897.patch.8237393b9276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502045#pullrequestreview-3987680390
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501897#discussion_r2971058987
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/slixmpp-omemo/default.nix b/pkgs/development/python-modules/slixmpp-omemo/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  twomemo,
+> +  typing-extensions,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "slixmpp-omemo";
+> +  version = "2.1.0";
+> +  format = "pyproject";
 
-Verified working on darwin.
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+```suggestion
+  pyproject = true;
+```
