@@ -1,31 +1,27 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua5: lua5_2_compat -> lua5_5_compat
-Date: Sun, 22 Mar 2026 21:49:49 +0000
-Message-ID: <502316.patch.5d80fd696ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <502316@nixpkgs.nixlore.dev>
-References: <502316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hegel-ip-client: init at 0.1.4
+Date: Sun, 22 Mar 2026 21:50:06 +0000
+Message-ID: <502288.rc2972143515@nixpkgs.nixlore.dev>
+In-Reply-To: <502288.patch.7e89adfffa73@nixpkgs.nixlore.dev>
+References: <502288@nixpkgs.nixlore.dev> <502288.patch.7e89adfffa73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502316/commits/5d80fd696ff559164f36413b322195f05f357d68
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502288#discussion_r2972143515
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/hegel-ip-client/default.nix b/pkgs/development/python-modules/hegel-ip-client/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "boazca";
+> +    repo = "hegel-ip-client";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-IKOtZ6mxbFvH1cLT45j/OD3OzAwy6vmtdF584LS5M7A=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb60833f9f21..8e96250bce05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5056,7 +5056,7 @@ with pkgs;
-     luajit_openresty
-     ;
- 
--  lua5 = lua5_2_compat;
-+  lua5 = lua5_5_compat;
-   lua = lua5;
- 
-   lua51Packages = recurseIntoAttrs lua5_1.pkgs;
+maybe add a comment about there not being upstream tests? not strictly necessary, though.
