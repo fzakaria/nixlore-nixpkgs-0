@@ -1,17 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] appium-inspector: 2025.8.2 -> 2026.2.1
-Date: Sun, 22 Mar 2026 09:35:09 +0000
-Message-ID: <502001.r3987951708@nixpkgs.nixlore.dev>
-In-Reply-To: <502001@nixpkgs.nixlore.dev>
-References: <502001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
+Date: Sun, 22 Mar 2026 09:40:10 +0000
+Message-ID: <502043.r3987946084@nixpkgs.nixlore.dev>
+In-Reply-To: <502043@nixpkgs.nixlore.dev>
+References: <502043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502001#pullrequestreview-3987951708
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#pullrequestreview-3987946084
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+Please also split your commit into 2 since you added 2 package: `jwt_tool` and `python3Packages.cprint`
