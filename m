@@ -1,10 +1,12 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sampo: 0.12.0 -> 0.17.0
-Date: Sun, 22 Mar 2026 13:51:09 +0000
-Message-ID: <502209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sampo: 0.12.0 -> 0.17.0
+Date: Sun, 22 Mar 2026 13:51:10 +0000
+Message-ID: <502209.patch.ce7cb362fd35@nixpkgs.nixlore.dev>
+In-Reply-To: <502209@nixpkgs.nixlore.dev>
+References: <502209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502209/commits/ce7cb362fd3528d6bcb0983072d5399bb5429e72
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +18,44 @@ Changelog:
 - https://github.com/bruits/sampo/releases/tag/sampo-v0.15.0
 - https://github.com/bruits/sampo/releases/tag/sampo-v0.14.0
 - https://github.com/bruits/sampo/releases/tag/sampo-v0.13.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502209
-base-commit: 3ad363af8b057036e4d325d3d8ded3c36ca36f73
+ pkgs/by-name/sa/sampo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sampo/package.nix b/pkgs/by-name/sa/sampo/package.nix
+index d4bdc781f31c..2f2dc365998c 100644
+--- a/pkgs/by-name/sa/sampo/package.nix
++++ b/pkgs/by-name/sa/sampo/package.nix
+@@ -9,20 +9,20 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sampo";
+-  version = "0.12.0";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bruits";
+     repo = "sampo";
+     tag = "sampo-v${finalAttrs.version}";
+-    hash = "sha256-0E9dvyu6mGbuMH8Lf/rVTn3skVq9kaVjQG2eLH8a2IY=";
++    hash = "sha256-NY73wGLS5r7C5GoF6p9Yf1d9nhbis/QZWAgnIVjytjA=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ];
+ 
+-  cargoHash = "sha256-gooShQWJY9UKYq99o7qhyz6ROK+VXYG2PpygdVWG0iM=";
++  cargoHash = "sha256-9Z0Jdx220+GrdNZPcJnjxqSOp6GHFXomtME0qczHbvs=";
+ 
+   cargoBuildFlags = [
+     "-p"
+@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=sampo-v([0-9\.]*)" ]; };
+ 
+   meta = {
+     description = "Automate changelogs, versioning, and publishing—even for monorepos across multiple package registries";
