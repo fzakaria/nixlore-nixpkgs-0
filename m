@@ -1,73 +1,149 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-subprocess: 1.5.3 -> 1.5.4
-Date: Sun, 22 Mar 2026 18:20:46 +0000
-Message-ID: <502266.patch.ab9b92fc8bf1@nixpkgs.nixlore.dev>
-In-Reply-To: <502266@nixpkgs.nixlore.dev>
-References: <502266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.weasel: 0.4.3 -> 1.0.0
+Date: Sun, 22 Mar 2026 18:21:29 +0000
+Message-ID: <502242.c4106729824@nixpkgs.nixlore.dev>
+In-Reply-To: <502242@nixpkgs.nixlore.dev>
+References: <502242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502266/commits/ab9b92fc8bf1e149506ce49e226fb44759606b4a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502242#issuecomment-4106729824
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aklajnert/pytest-subprocess/compare/1.5.3...1.5.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/aklajnert/pytest-subprocess/blob/1.5.4/HISTORY.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502242`
+Commit: `e1be7722b39258c20031f259ab83085cd2228edc`
+
 ---
- .../pytest-subprocess/default.nix              | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
-index 72b67c58a3d2..b46373b85b9b 100644
---- a/pkgs/development/python-modules/pytest-subprocess/default.nix
-+++ b/pkgs/development/python-modules/pytest-subprocess/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonAtLeast,
-   fetchpatch,
-   setuptools,
-   pytest,
-@@ -17,23 +16,22 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-subprocess";
--  version = "1.5.3";
-+  version = "1.5.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aklajnert";
-     repo = "pytest-subprocess";
-     tag = version;
--    hash = "sha256-3vBYOk/P78NOjAbs3fT6py5QOOK3fX+AKtO4j5vxZfk=";
-+    hash = "sha256-TFTY6enuyzQx0U+qHVde71VHqVa0oEGbSJUwhMAsI7Q=";
-   };
- 
--  patches = lib.optionals (pythonAtLeast "3.13") [
-+  patches = [
-+    # https://github.com/aklajnert/pytest-subprocess/pull/202
-     (fetchpatch {
--      # python 3.14 compat
--      # the patch however breaks 3.12:
--      # https://github.com/aklajnert/pytest-subprocess/issues/192
--      url = "https://github.com/aklajnert/pytest-subprocess/commit/be30d9a94ba45afb600717e3fcd95b8b2ff2c60e.patch";
--      hash = "sha256-TYk/Zu2MF+ROEKTgZI1rzA2MlW2it++xElfGZS0Dn5s=";
-+      name = "fix-test_any_matching_program.patch";
-+      url = "https://github.com/aklajnert/pytest-subprocess/commit/14c571b9b72a7b7e429189a9455fc715e6f0dbce.patch";
-+      hash = "sha256-xDj5KSyv+JXRuMoUKpIr5oDN9y8V14LApRXbzNi9HI8=";
-     })
-   ];
- 
-@@ -51,8 +49,6 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  pytestFlags = [ "-Wignore::DeprecationWarning" ];
--
-   meta = {
-     description = "Plugin to fake subprocess for pytest";
-     homepage = "https://github.com/aklajnert/pytest-subprocess";
+  :x: 98 packages failed to build:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- alpaca
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- newelle
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- tts
+- tts.dist
+
+  :white_check_mark: 22 packages built:
+
+- python313Packages.confection
+- python313Packages.confection.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+- python313Packages.thinc
+- python313Packages.thinc.dist
+- python313Packages.weasel
+- python313Packages.weasel.dist
+- python314Packages.confection
+- python314Packages.confection.dist
+- python314Packages.deepsearch-toolkit
+- python314Packages.deepsearch-toolkit.dist
+- python314Packages.docling-core
+- python314Packages.docling-core.dist
+- python314Packages.docling-ibm-models
+- python314Packages.docling-ibm-models.dist
+- python314Packages.thinc
+- python314Packages.thinc.dist
