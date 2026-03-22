@@ -1,15 +1,22 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uploadserver: init at 6.0.1
-Date: Sun, 22 Mar 2026 01:58:52 +0000
-Message-ID: <502032.r3987250326@nixpkgs.nixlore.dev>
-In-Reply-To: <502032@nixpkgs.nixlore.dev>
-References: <502032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krr: 1.7.1 -> 1.28.0
+Date: Sun, 22 Mar 2026 02:00:02 +0000
+Message-ID: <502031.rc2970667412@nixpkgs.nixlore.dev>
+In-Reply-To: <502031.patch.4855a49b47af@nixpkgs.nixlore.dev>
+References: <502031@nixpkgs.nixlore.dev> <502031.patch.4855a49b47af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502032#pullrequestreview-3987250326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r2970667412
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `pytestCheckHook`.
+> diff --git a/pkgs/by-name/kr/krr/package.nix b/pkgs/by-name/kr/krr/package.nix
+> @@ -8,45 +8,72 @@
+>  
+>  python3.pkgs.buildPythonPackage rec {
+
+```suggestion
+python3.pkgs.buildPythonApplication rec {
+```
