@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.optimum: update dependencies
-Date: Sun, 22 Mar 2026 09:31:14 +0000
-Message-ID: <501969.merged.1774171874@nixpkgs.nixlore.dev>
-In-Reply-To: <501969@nixpkgs.nixlore.dev>
-References: <501969@nixpkgs.nixlore.dev>
+Subject: Re: optimum: wrong dependency for extra "onnxruntime"
+Date: Sun, 22 Mar 2026 09:31:15 +0000
+Message-ID: <501920.closed.1774171875@nixpkgs.nixlore.dev>
+In-Reply-To: <501920@nixpkgs.nixlore.dev>
+References: <501920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501920
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c502f446e72ce078239925b16b306954a5424e1.
+Closed.
