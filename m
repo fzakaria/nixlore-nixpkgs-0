@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ultimate-doom-builder: fix render device error by adding missing libraries
-Date: Sat, 21 Mar 2026 16:16:42 +0000
-Message-ID: <498085.merged.1774109802@nixpkgs.nixlore.dev>
-In-Reply-To: <498085@nixpkgs.nixlore.dev>
-References: <498085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tracexec: 0.13.1 -> 0.17.0
+Date: Sun, 22 Mar 2026 11:54:09 +0000
+Message-ID: <498244.r3988068256@nixpkgs.nixlore.dev>
+In-Reply-To: <498244@nixpkgs.nixlore.dev>
+References: <498244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498085
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498244#pullrequestreview-3988068256
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2195b637e415d6a7ad05bac07ac5d379bd6db6a7.
+Approved.
+
+Thank you!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
