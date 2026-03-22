@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tf-summarize: 0.3.15 -> 0.3.20
-Date: Sun, 22 Mar 2026 20:08:21 +0000
-Message-ID: <502292.patch.7fe0511ae5ae@nixpkgs.nixlore.dev>
-In-Reply-To: <502292@nixpkgs.nixlore.dev>
-References: <502292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-nixos: reduce test dependencies
+Date: Sun, 22 Mar 2026 20:10:13 +0000
+Message-ID: <502275.c4106901290@nixpkgs.nixlore.dev>
+In-Reply-To: <502275@nixpkgs.nixlore.dev>
+References: <502275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502292/commits/7fe0511ae5ae58f60a96ae09b0f4fdc66c9ae41a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502275#issuecomment-4106901290
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tf-summarize/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tf/tf-summarize/package.nix b/pkgs/by-name/tf/tf-summarize/package.nix
-index f286ee7c2f31..66ba7c11c794 100644
---- a/pkgs/by-name/tf/tf-summarize/package.nix
-+++ b/pkgs/by-name/tf/tf-summarize/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tf-summarize";
--  version = "0.3.15";
-+  version = "0.3.20";
- 
-   src = fetchFromGitHub {
-     owner = "dineshba";
-     repo = "tf-summarize";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-m0XQkxcNW0QTYd3tPz9v13dsiI/jUV0eJW0Oo2vKKtk=";
-+    hash = "sha256-+u1akn3cEWoRza8IyJLh5GFJAxd2VVnusVKUFtcr0MY=";
-   };
- 
-   vendorHash = "sha256-ncXJCOmpf6cuZd7JouAlyae/+pbjmlByrT3Z32EZEhc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502275`
+Commit: [`3a3773f277b2d4ef59a0904fefda3c8cdac40bed`](https://github.com/NixOS/nixpkgs/commit/3a3773f277b2d4ef59a0904fefda3c8cdac40bed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a3773f277b2d4ef59a0904fefda3c8cdac40bed..pull/502275/head))
+Merge: [`049bad9bb0b00cbb2712e64a7b6f1f13c690bad7`](https://github.com/NixOS/nixpkgs/commit/049bad9bb0b00cbb2712e64a7b6f1f13c690bad7)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/23411399719
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
