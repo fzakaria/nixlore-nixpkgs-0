@@ -1,29 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turingdb: 1.22 -> 1.23
-Date: Sun, 22 Mar 2026 10:14:58 +0000
-Message-ID: <502160.c4105942983@nixpkgs.nixlore.dev>
-In-Reply-To: <502160@nixpkgs.nixlore.dev>
-References: <502160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optimum-onnx: undo dependency relaxation
+Date: Sun, 22 Mar 2026 10:16:17 +0000
+Message-ID: <502151.c4105944995@nixpkgs.nixlore.dev>
+In-Reply-To: <502151@nixpkgs.nixlore.dev>
+References: <502151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502160#issuecomment-4105942983
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502151#issuecomment-4105944995
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roquess wants to merge this PR.
+So I just tried to patch with:
+```nix
+  postPatch = ''
+    substituteInPlace optimum/onnxruntime/modeling_seq2seq.py \
+      --replace-fail "AutoModelForVision2Seq" "AutoModelForImageTextToText"
+  '';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: roquess is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: roquess is a maintainer of all touched packages.
+```
+just to run
+```python
+>>> from optimum.onnxruntime import ORTModelForVision2Seq
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    from optimum.onnxruntime import ORTModelForVision2Seq
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/transformers/utils/import_utils.py", line 2096, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/transformers/utils/import_utils.py", line 2290, in _get_module
+    raise e
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/transformers/utils/import_utils.py", line 2288, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/optimum/onnxruntime/modeling_seq2seq.py", line 40, in <module>
+    from optimum.exporters.onnx import main_export
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/transformers/utils/import_utils.py", line 2096, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/transformers/utils/import_utils.py", line 2290, in _get_module
+    raise e
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/transformers/utils/import_utils.py", line 2288, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/optimum/exporters/onnx/__main__.py", line 28, in <module>
+    from optimum.exporters.onnx.convert import onnx_export_from_model
+  File "/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/optimum/exporters/onnx/convert.py", line 30, in <module>
+    from transformers.modeling_utils import get_parameter_dtype
+ImportError: cannot import name 'get_parameter_dtype' from 'transformers.modeling_utils' (/nix/store/1gx9dlb0qfvznsc4m8jycdwvydg02iry-python3-3.13.12-env/lib/python3.13/site-packages/transformers/modeling_utils.py)
+>>>
+```
+And it leads to yet another deprecated function. It should be upstreams responsibility to keep up with new versions but pinning versions is so easy in python that many just don't do it.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+If using transformers_4 is not an option then I'd close this PR because the effort to make a patch that goes beyond just renaming classes would be way above what I planned to do here.
