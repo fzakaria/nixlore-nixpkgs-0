@@ -1,15 +1,19 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optimum-onnx: undo dependency relaxation
-Date: Sun, 22 Mar 2026 17:43:51 +0000
-Message-ID: <502151.c4106670799@nixpkgs.nixlore.dev>
-In-Reply-To: <502151@nixpkgs.nixlore.dev>
-References: <502151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.homepluscontrol: drop
+Date: Sun, 22 Mar 2026 17:53:21 +0000
+Message-ID: <502159.r3988382626@nixpkgs.nixlore.dev>
+In-Reply-To: <502159@nixpkgs.nixlore.dev>
+References: <502159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502151#issuecomment-4106670799
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502159#pullrequestreview-3988382626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So then downgrades must happen on top-level by overriding python3Packages? Or what is the purpose of keeping older versions in python3Packages?
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
