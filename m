@@ -1,29 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] treewide: make LOVE games support darwin or fixed on darwin
-Date: Sun, 22 Mar 2026 09:22:30 +0000
-Message-ID: <501873.rc2971297189@nixpkgs.nixlore.dev>
-In-Reply-To: <501873.rc2971121481@nixpkgs.nixlore.dev>
-References: <501873@nixpkgs.nixlore.dev> <501873.rc2971121481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
+Date: Sun, 22 Mar 2026 09:25:42 +0000
+Message-ID: <502043.rc2971299916@nixpkgs.nixlore.dev>
+In-Reply-To: <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
+References: <502043@nixpkgs.nixlore.dev> <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873#discussion_r2971297189
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#discussion_r2971299916
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_9/_90secondportraits/package.nix b/pkgs/by-name/_9/_90secondportraits/package.nix
-> @@ -70,15 +70,15 @@ stdenv.mkDerivation rec {
-> [...]
->      runHook postInstall
->    '';
->  
->    meta = {
->      description = "Silly speed painting game";
->      mainProgram = "90secondportraits";
-> -    platforms = lib.platforms.linux;
-> +    platforms = lib.platforms.all;
+> diff --git a/pkgs/by-name/jw/jwt_tool/package.nix b/pkgs/by-name/jw/jwt_tool/package.nix
+> @@ -0,0 +1,43 @@
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
 
-Makes sense in cases where there's lots of runtime dependencies that have different supported platforms, where it's easier to set it to all platforms and let `buildInputs` fail. 
-
-But in this case for all these packages they only dependend on love so I'd go with what is easy to understand rather than easy to implement.
+```suggestion
+python3.pkgs.buildPythonApplication (finalAttrs: {
+```
