@@ -1,47 +1,31 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: apply hacl patch unconditionally
-Date: Sun, 22 Mar 2026 21:01:55 +0000
-Message-ID: <502307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: apply hacl patch unconditionally
+Date: Sun, 22 Mar 2026 21:01:56 +0000
+Message-ID: <502307.patch.b624ca79ab57@nixpkgs.nixlore.dev>
+In-Reply-To: <502307@nixpkgs.nixlore.dev>
+References: <502307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502307/commits/b624ca79ab57c801dc90148eedd8ed0cb6d83ec6
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502307
-base-commit: 289da69226f8e3ea5b86afa2cbd1f30e8faedd44
+ pkgs/development/interpreters/python/cpython/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 62a699d02483..e9b414ebb8db 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -427,7 +427,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # backport fix for https://github.com/python/cpython/issues/95855
+     ./platform-triplet-detection.patch
+   ]
+-  ++ optionals (static && pythonAtLeast "3.14") [
++  ++ optionals (pythonAtLeast "3.14") [
+     # https://github.com/python/cpython/issues/146264
+     # https://github.com/python/cpython/pull/146265
+     ./3.14/hacl-static-ldeps-for-static-modules.patch
