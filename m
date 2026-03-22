@@ -1,25 +1,24 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system/activation: use structuredAttrs instead of passAsFile
-Date: Sun, 22 Mar 2026 16:37:46 +0000
-Message-ID: <498925.rc2971744414@nixpkgs.nixlore.dev>
-In-Reply-To: <498925.rc2971671021@nixpkgs.nixlore.dev>
-References: <498925@nixpkgs.nixlore.dev> <498925.rc2971671021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/trivial-builders: use structuredAttrs instead of passAsFile
+Date: Sun, 22 Mar 2026 16:43:48 +0000
+Message-ID: <498935.rc2971751203@nixpkgs.nixlore.dev>
+In-Reply-To: <498935.rc2930479131@nixpkgs.nixlore.dev>
+References: <498935@nixpkgs.nixlore.dev> <498935.rc2930479131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498925#discussion_r2971744414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935#discussion_r2971751203
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-> @@ -70,6 +69,9 @@ let
->        inherit (config.system) extraDependencies;
->      }
->      // config.system.systemBuilderArgs
-> +    // {
-> +      __structuredAttrs = true;
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -142,6 +143,9 @@ rec {
+>              // derivationArgs.meta or { };
+>            passthru = passthru // derivationArgs.passthru or { };
+>          }
+> +        // optionalAttrs (!__structuredAttrs) {
+> +          passAsFile = [ "text" ] ++ derivationArgs.passAsFile;
+> +        }
 
-It seemed like a footgun to allow the caller to set `__structuredAttrs = false;` via `systemBuilderArgs` if we rely on it being true to avoid problems with potential large `$text` variables, so I put it last to override it no matter what.
-
-If you think this should still be allowed for power users, I can move it into the main attrset instead.
+I think you were right about your other command and thus we don't need this.
