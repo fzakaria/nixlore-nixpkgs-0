@@ -1,50 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cvxpy: 1.8.1 -> 1.8.2
-Date: Sun, 22 Mar 2026 22:32:24 +0000
-Message-ID: <502326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cvxpy: 1.8.1 -> 1.8.2
+Date: Sun, 22 Mar 2026 22:32:25 +0000
+Message-ID: <502326.patch.95edbad18caa@nixpkgs.nixlore.dev>
+In-Reply-To: <502326@nixpkgs.nixlore.dev>
+References: <502326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502326/commits/95edbad18caad327169d2308a76ac953eb641d1f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/cvxpy/cvxpy/compare/v1.8.1...v1.8.2
+
 Changelog: https://github.com/cvxpy/cvxpy/releases/tag/v1.8.2
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502326
-base-commit: fb6c1561b7b7c84d93681904ffb811400b49900d
+ pkgs/development/python-modules/cvxpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index 8511e46f836d..712a4b46ede7 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "cvxpy";
+-  version = "1.8.1";
++  version = "1.8.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cvxpy";
+     repo = "cvxpy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7bLvVvOthbEe+Ry/NQCxP5El9K8qITIGwJzypooT2mw=";
++    hash = "sha256-MDKTuiePzqdIJlTRxbCOxoaEAisGx368iWbwKEB97QU=";
+   };
+ 
+   postPatch =
