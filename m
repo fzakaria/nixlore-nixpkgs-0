@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.nipype: 1.10.0 -> 1.11.0
-Date: Sun, 22 Mar 2026 14:35:19 +0000
-Message-ID: <496102.c4106359302@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2026 14:51:18 +0000
+Message-ID: <496102.c4106396794@nixpkgs.nixlore.dev>
 In-Reply-To: <496102@nixpkgs.nixlore.dev>
 References: <496102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496102#issuecomment-4106359302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496102#issuecomment-4106396794
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 496102`
-Commit: `a1234208aa0c57fe6cfcd050e0bf37984c6bda91`
+Commit: [`a1234208aa0c57fe6cfcd050e0bf37984c6bda91`](https://github.com/NixOS/nixpkgs/commit/a1234208aa0c57fe6cfcd050e0bf37984c6bda91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1234208aa0c57fe6cfcd050e0bf37984c6bda91..pull/496102/head))
+Merge: [`466a1ad9a35eeff03ee680d279f8893dc5bb9954`](https://github.com/NixOS/nixpkgs/commit/466a1ad9a35eeff03ee680d279f8893dc5bb9954)
 
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23405316523
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-496102-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/pn33ngsbqiv50jqjzq7zlv51j7x6x44k-python3.13-etelemetry-0.3.1 \
+  /nix/store/b86fsjf03jhvnqfdvizap47wcbgxf6wk-python3.13-etelemetry-0.3.1-dist \
+  /nix/store/rn2xbh2v6yrqxpfxhin7jc7kp5wsqgqa-python3.13-heudiconv-1.3.4 \
+  /nix/store/g5v5pmxmbbx2fg2wqm2sl8sbylp4d27z-python3.13-heudiconv-1.3.4-dist \
+  /nix/store/qw0q9hm6lsx3qxc61dl9kc35gka6a4xa-python3.13-nipype-1.11.0 \
+  /nix/store/g9ahzkl825z9bw76prhifsxaglk0j7p3-python3.13-nipype-1.11.0-dist \
+  /nix/store/a4xylpw61hvb37blqq3ff87psmkih6s5-python3.13-niworkflows-1.14.4 \
+  /nix/store/99c1bdlk1c51lqh74ircjl0f4r6lhmvr-python3.13-niworkflows-1.14.4-dist \
+  /nix/store/0jbckp8gr9zs7b5grnms4qgihd8wxnaj-python3.14-etelemetry-0.3.1 \
+  /nix/store/l244z84xpqmhv6zl6bs1j3hprax8m01c-python3.14-etelemetry-0.3.1-dist \
+  /nix/store/ar145qkq9anw3x07rw454azmc4ms5x3x-python3.14-heudiconv-1.3.4 \
+  /nix/store/fhnn6vlb2r3vjnfxdq0l11imnvmb5v9j-python3.14-heudiconv-1.3.4-dist \
+  /nix/store/1ysp8i667akzwmi3xxfcqzlmr6ncpr1z-python3.14-nipype-1.11.0 \
+  /nix/store/5fr1di4yszn0wv467yqy180856a31wsp-python3.14-nipype-1.11.0-dist \
+  /nix/store/9xbms2nahxpm8bz0185gb8bs470f7imc-python3.14-niworkflows-1.14.4 \
+  /nix/store/n6j23xi9jmlxxkzy8mr32vxskbqx70g9-python3.14-niworkflows-1.14.4-dist
+```
 ---
 ### `x86_64-linux`
-
-  :x: 16 packages failed to build:
-
-- python313Packages.etelemetry
-- python313Packages.etelemetry.dist
-- python313Packages.heudiconv
-- python313Packages.heudiconv.dist
-- python313Packages.nipype
-- python313Packages.nipype.dist
-- python313Packages.niworkflows
-- python313Packages.niworkflows.dist
-- python314Packages.etelemetry
-- python314Packages.etelemetry.dist
-- python314Packages.heudiconv
-- python314Packages.heudiconv.dist
-- python314Packages.nipype
-- python314Packages.nipype.dist
-- python314Packages.niworkflows
-- python314Packages.niworkflows.dist
-
----
-### `aarch64-linux`
 
   :white_check_mark: 16 packages built:
 
@@ -62,124 +70,3 @@ Commit: `a1234208aa0c57fe6cfcd050e0bf37984c6bda91`
 - python314Packages.nipype.dist
 - python314Packages.niworkflows
 - python314Packages.niworkflows.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python313Packages.niworkflows
-- python313Packages.niworkflows.dist
-- python314Packages.niworkflows
-- python314Packages.niworkflows.dist
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.etelemetry
-- python313Packages.etelemetry.dist
-- python313Packages.heudiconv
-- python313Packages.heudiconv.dist
-- python313Packages.nipype
-- python313Packages.nipype.dist
-- python314Packages.etelemetry
-- python314Packages.etelemetry.dist
-- python314Packages.heudiconv
-- python314Packages.heudiconv.dist
-- python314Packages.nipype
-- python314Packages.nipype.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.etelemetry
-<pre>etelemetry/client.py:38: RuntimeError
-_____________________________ test_check_available _____________________________
-
-    @pytest.mark.skipif(no_cxn, reason=&quot;No connection&quot;)
-    def test_check_available():
-        repo = &quot;invalidrepo&quot;
-        res = check_available_version(repo, &quot;0.1.0&quot;)
-        assert res is None
-        repo = &quot;github/hub&quot;
-        res = check_available_version(repo, &quot;0.1.0&quot;)
-&gt;       assert &quot;version&quot; in res
-               ^^^^^^^^^^^^^^^^
-E       TypeError: argument of type &#x27;NoneType&#x27; is not iterable
-
-etelemetry/tests/test_client.py:66: TypeError
-=========================== short test summary info ============================
-FAILED etelemetry/tests/test_client.py::test_etrequest - RuntimeError: Connection to server could not be made
-FAILED etelemetry/tests/test_client.py::test_get_project - RuntimeError: Connection to server could not be made
-FAILED etelemetry/tests/test_client.py::test_check_available - TypeError: argument of type &#x27;NoneType&#x27; is not iterable
-========================= 3 failed, 1 passed in 1.98s ==========================</pre>
-
-python314Packages.etelemetry
-<pre>etelemetry/client.py:38: RuntimeError
-_____________________________ test_check_available _____________________________
-
-    @pytest.mark.skipif(no_cxn, reason=&quot;No connection&quot;)
-    def test_check_available():
-        repo = &quot;invalidrepo&quot;
-        res = check_available_version(repo, &quot;0.1.0&quot;)
-        assert res is None
-        repo = &quot;github/hub&quot;
-        res = check_available_version(repo, &quot;0.1.0&quot;)
-&gt;       assert &quot;version&quot; in res
-               ^^^^^^^^^^^^^^^^
-E       TypeError: argument of type &#x27;NoneType&#x27; is not a container or iterable
-
-etelemetry/tests/test_client.py:66: TypeError
-=========================== short test summary info ============================
-FAILED etelemetry/tests/test_client.py::test_etrequest - RuntimeError: Connection to server could not be made
-FAILED etelemetry/tests/test_client.py::test_get_project - RuntimeError: Connection to server could not be made
-FAILED etelemetry/tests/test_client.py::test_check_available - TypeError: argument of type &#x27;NoneType&#x27; is not a container or iterable
-========================= 3 failed, 1 passed in 2.08s ==========================</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-python313Packages.niworkflows
-<pre>            mem_str = os.popen(&quot;sysctl hw.memsize&quot;).read().strip().split(&quot; &quot;)[-1]
-&gt;           memory_gb = float(mem_str) / (1024.0**3)
-                        ^^^^^^^^^^^^^^
-E           ValueError: could not convert string to float: &#x27;&#x27;
-
-/nix/store/r96iv77g8s5zh4wkzzwsfc3bdfq5n0v4-python3.13-nipype-1.11.0/lib/python3.13/site-packages/nipype/utils/profiler.py:213: ValueError
-=============================== warnings summary ===============================
-niworkflows/interfaces/freesurfer.py:45
-  /nix/var/nix/builds/nix-53894-4238795527/source/niworkflows/interfaces/freesurfer.py:45: PendingDeprecationWarning: Niworkflows will be deprecating reporting in favor of a standalone library &quot;nireports&quot;.
-    from .reportlets.registration import BBRegisterRPT, MRICoregRPT
-
-niworkflows/interfaces/reportlets/base.py:29
-  /nix/var/nix/builds/nix-53894-4238795527/source/niworkflows/interfaces/reportlets/base.py:29: PendingDeprecationWarning: Niworkflows will be deprecating visualizations in favor of a standalone library &quot;nireports&quot;.
-    from ...viz.utils import compose_view, cuts_from_bbox
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED niworkflows/engine/tests/test_plugin.py::test_plugin_defaults - ValueError: could not convert string to float: &#x27;&#x27;
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-=========== 1 failed, 2 passed, 19 deselected, 2 warnings in 12.40s ============</pre>
-
-python314Packages.niworkflows
-<pre>            mem_str = os.popen(&quot;sysctl hw.memsize&quot;).read().strip().split(&quot; &quot;)[-1]
-&gt;           memory_gb = float(mem_str) / (1024.0**3)
-                        ^^^^^^^^^^^^^^
-E           ValueError: could not convert string to float: &#x27;&#x27;
-
-/nix/store/x2wjc98k6zp506hgzg3n7wsj4m8kb11n-python3.14-nipype-1.11.0/lib/python3.14/site-packages/nipype/utils/profiler.py:213: ValueError
-=============================== warnings summary ===============================
-niworkflows/interfaces/freesurfer.py:45
-  /nix/var/nix/builds/nix-55882-2671461295/source/niworkflows/interfaces/freesurfer.py:45: PendingDeprecationWarning: Niworkflows will be deprecating reporting in favor of a standalone library &quot;nireports&quot;.
-    from .reportlets.registration import BBRegisterRPT, MRICoregRPT
-
-niworkflows/interfaces/reportlets/base.py:29
-  /nix/var/nix/builds/nix-55882-2671461295/source/niworkflows/interfaces/reportlets/base.py:29: PendingDeprecationWarning: Niworkflows will be deprecating visualizations in favor of a standalone library &quot;nireports&quot;.
-    from ...viz.utils import compose_view, cuts_from_bbox
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED niworkflows/engine/tests/test_plugin.py::test_plugin_defaults - ValueError: could not convert string to float: &#x27;&#x27;
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-============ 1 failed, 2 passed, 19 deselected, 2 warnings in 8.95s ============</pre>
