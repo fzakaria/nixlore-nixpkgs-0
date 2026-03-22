@@ -1,15 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: optimum: wrong dependency for extra "onnxruntime"
-Date: Sun, 22 Mar 2026 09:31:15 +0000
-Message-ID: <501920.closed.1774171875@nixpkgs.nixlore.dev>
-In-Reply-To: <501920@nixpkgs.nixlore.dev>
-References: <501920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
+Date: Sun, 22 Mar 2026 09:31:54 +0000
+Message-ID: <502043.rc2971304971@nixpkgs.nixlore.dev>
+In-Reply-To: <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
+References: <502043@nixpkgs.nixlore.dev> <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501920
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#discussion_r2971304971
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/jw/jwt_tool/package.nix b/pkgs/by-name/jw/jwt_tool/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin
+> +    cp ./jwt_tool.py $out/bin/${pname}
+> +    chmod +x $out/bin/${pname}
+> +    patchShebangs $out/bin
+
+```suggestion
+    install -Dm755 jwt_tool.py $out/bin/jwt_tool
+```
