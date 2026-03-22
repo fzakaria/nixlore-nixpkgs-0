@@ -1,37 +1,33 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] direnv: Disable Cgo to build a static executable
-Date: Sun, 22 Mar 2026 22:42:33 +0000
-Message-ID: <502331.patch.fce63b53fdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <502331@nixpkgs.nixlore.dev>
-References: <502331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] motioneye: init at 0.43.1
+Date: Sun, 22 Mar 2026 22:42:52 +0000
+Message-ID: <502230.rc2972211512@nixpkgs.nixlore.dev>
+In-Reply-To: <502230.patch.faa5144a470d@nixpkgs.nixlore.dev>
+References: <502230@nixpkgs.nixlore.dev> <502230.patch.faa5144a470d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502331/commits/fce63b53fdbd2bf390ddec2039a00f93c49e6a60
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502230#discussion_r2972211512
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix segmentation faults happening because of an incompatible libc when setting `LD_LIBRARY_PATH`.
+> diff --git a/pkgs/by-name/mo/motioneye/package.nix b/pkgs/by-name/mo/motioneye/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    hash = "sha256-ckOgYmOP5irjNutcC3FMZPBexn/CldG0UtFZ+tPYNJ4=";
+> +  };
+> +
+> +  build-system = with pp; [
+> +    setuptools
+> +  ];
+> +
+> +  dependencies = with pp; [
 
-This was originally reported to pyproject.nix in https://github.com/pyproject-nix/pyproject.nix/issues/405 but is a nixpkgs issue.
+```suggestion
+  build-system = with python3Packages; [
+    setuptools
+  ];
 
-(cherry picked from commit e9c060893ad966ba8803591a985cfdc10b610ffa)
----
- pkgs/by-name/di/direnv/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/di/direnv/package.nix b/pkgs/by-name/di/direnv/package.nix
-index 255b2b1f3d77..dadf9c26a427 100644
---- a/pkgs/by-name/di/direnv/package.nix
-+++ b/pkgs/by-name/di/direnv/package.nix
-@@ -25,6 +25,9 @@ buildGoModule rec {
-   # we have no bash at the moment for windows
-   BASH_PATH = lib.optionalString (!stdenv.hostPlatform.isWindows) "${bash}/bin/bash";
- 
-+  # Build a static executable to avoid environment runtime impurities
-+  env.CGO_ENABLED = 0;
-+
-   # replace the build phase to use the GNUMakefile instead
-   buildPhase = ''
-     make BASH_PATH=$BASH_PATH
+  dependencies = with python3Packages; [
+```
