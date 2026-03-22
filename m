@@ -1,17 +1,19 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: direct pre-signed download link
-Date: Sun, 22 Mar 2026 13:19:11 +0000
-Message-ID: <498820.c4106248482@nixpkgs.nixlore.dev>
-In-Reply-To: <498820@nixpkgs.nixlore.dev>
-References: <498820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system/activation: use structuredAttrs instead of passAsFile
+Date: Sun, 22 Mar 2026 14:43:14 +0000
+Message-ID: <498925.r3988202688@nixpkgs.nixlore.dev>
+In-Reply-To: <498925@nixpkgs.nixlore.dev>
+References: <498925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498820#issuecomment-4106248482
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498925#pullrequestreview-3988202688
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anything interesting in the error logs?
+Changes requested.
 
-No, nothing special. I set the loglevel to 0 to be sure, but there is nothing suspicious, the request is served normally, the file is found correctly.
+Isn't passAsFile used to avoid "argument list too long" error on big closures?
+
+Is passAsFile incompatible with structuredAttrs? (I get the feeling that this PR conflates two different concepts.)
