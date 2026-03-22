@@ -1,20 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gephipy: init at 0.0.2
-Date: Sun, 22 Mar 2026 19:05:03 +0000
-Message-ID: <501711.rc2971933950@nixpkgs.nixlore.dev>
-In-Reply-To: <501711.patch.7d3d9514ffea@nixpkgs.nixlore.dev>
-References: <501711@nixpkgs.nixlore.dev> <501711.patch.7d3d9514ffea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1/secrets: Fix source values
+Date: Sun, 22 Mar 2026 19:46:57 +0000
+Message-ID: <501701.c4106864954@nixpkgs.nixlore.dev>
+In-Reply-To: <501701@nixpkgs.nixlore.dev>
+References: <501701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501711#discussion_r2971933950
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501701#issuecomment-4106864954
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gephipy/default.nix b/pkgs/development/python-modules/gephipy/default.nix
+Hi, original author of #493445 here. Sorry for not reviewing in time.
 
-and i forgot that `--replace` is deprcated in favour of `--replace-fail`
-```suggestion
-    substituteInPlace gephipy/gephipy.py --replace-fail "jvm.start()" 'jvm.start(gephi_jar_path="${gephi-toolkit.passthru.jar}")'
-```
+I did think about the security implications of the pre-refactor and the post-refactor, but it seems like I was under the erroneous assumption that it was best practice that path literals should not be used for specifying the paths to secrets at all. I was assuming that if a user were to set e.g. `boot.initrd.secretPaths."/foo".source = ./bar`, they knew what they were doing and fully intended to copy `./bar` into the store.
+
+As for the fix - I agree with you that it's probably for the best to remove the store-based fallback mechanism entirely, since it goes against the entire point of initrd _secrets_. I think the best way to do this would be to modify the `boot.loader.supportsInitrdSecrets` assertion in `nixos/modules/system/boot/stage-1.nix` to always fail if there is at least one initrd secret and `supportsInitrdSecrets` is false, and additionally remove the fallback code in `nixos/modules/system/boot/stage-1.nix` and `nixos/modules/system/boot/systemd/initrd-secrets.nix`. Gonna make a PR for that as soon as I have time.
