@@ -1,28 +1,27 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "iWisp360" <iWisp360@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.31.9 -> 1.31.10
-Date: Sun, 22 Mar 2026 00:12:44 +0000
-Message-ID: <501541.c4104988308@nixpkgs.nixlore.dev>
-In-Reply-To: <501541@nixpkgs.nixlore.dev>
-References: <501541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] wpewebkit,webkitgtk_{6_0,4_1}: refactor to unified common.nix; add webkit WPE Port
+Date: Sun, 22 Mar 2026 00:13:01 +0000
+Message-ID: <501400.rc2970591877@nixpkgs.nixlore.dev>
+In-Reply-To: <501400.rc2970169376@nixpkgs.nixlore.dev>
+References: <501400@nixpkgs.nixlore.dev> <501400.rc2970169376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501541#issuecomment-4104988308
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400#discussion_r2970591877
+X-GitHub-Login: iWisp360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/webkit/common.nix b/pkgs/development/libraries/webkit/common.nix
+> @@ -76,17 +76,32 @@
+> [...]
+>    testers,
+>    fetchpatch,
+> +  libwpe,
+> +  useGtkPort,
+> +  meta,
+> +  abiVersion ? "6.0",
+> +  libjpeg,
+> +  ...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 501541`
-Commit: `0c063461e1d7a53b58fadf59719490baa675523d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gallery-dl
-- gallery-dl.dist
+Compilation actually requires gobject-introspection and gi-docgen
