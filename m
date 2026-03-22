@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
-Date: Sun, 22 Mar 2026 09:31:54 +0000
-Message-ID: <502043.rc2971304971@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2026 09:32:29 +0000
+Message-ID: <502043.rc2971305439@nixpkgs.nixlore.dev>
 In-Reply-To: <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
 References: <502043@nixpkgs.nixlore.dev> <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#discussion_r2971304971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#discussion_r2971305439
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/jw/jwt_tool/package.nix b/pkgs/by-name/jw/jwt_tool/package.nix
 > @@ -0,0 +1,43 @@
 > [...]
-> +  ];
+> +    runHook postInstall
+> +  '';
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    cp ./jwt_tool.py $out/bin/${pname}
-> +    chmod +x $out/bin/${pname}
-> +    patchShebangs $out/bin
+> +  meta = {
+> +    description = "A toolkit for testing, tweaking and cracking JSON Web Tokens";
+> +    mainProgram = "jwt_tool";
+> +    homepage = "https://github.com/ticarpi/jwt_tool";
+> +    license = lib.licenses.gpl3;
 
 ```suggestion
-    install -Dm755 jwt_tool.py $out/bin/jwt_tool
+    license = lib.licenses.gpl3Only;
 ```
