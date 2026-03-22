@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/trivial-builders: use structuredAttrs instead of passAsFile
-Date: Sun, 22 Mar 2026 15:16:09 +0000
-Message-ID: <498935.c4106435303@nixpkgs.nixlore.dev>
-In-Reply-To: <498935@nixpkgs.nixlore.dev>
-References: <498935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system/activation: use structuredAttrs instead of passAsFile
+Date: Sun, 22 Mar 2026 15:32:17 +0000
+Message-ID: <498925.c4106462271@nixpkgs.nixlore.dev>
+In-Reply-To: <498925@nixpkgs.nixlore.dev>
+References: <498925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935#issuecomment-4106435303
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498925#issuecomment-4106462271
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope to review this with my thinking cap on soon. Do not block on me for merge though, if a review arrives sooner.
+> E.g., I've verified this works as a general test case:
+
+Thanks. I can understand why that fixes the "setting up the build env" part, but not why `printf "%s" "$text" > $out` doesn't fail with `Argument list too long`. Anyway, your test shows it works, I'll approve.
