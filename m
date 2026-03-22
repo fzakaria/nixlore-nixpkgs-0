@@ -1,49 +1,31 @@
-From: "DSeeLP" <DSeeLP@users.noreply.github.com>
+From: "DSeeLP" <46624152+DSeeLP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dart.fetchGitHashesScript: fetch submodules to match behavior of fetchgit
-Date: Sun, 22 Mar 2026 22:16:17 +0000
-Message-ID: <502322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dart.fetchGitHashesScript: fetch submodules to match behavior of fetchgit
+Date: Sun, 22 Mar 2026 22:16:18 +0000
+Message-ID: <502322.patch.d777e6d6e44f@nixpkgs.nixlore.dev>
+In-Reply-To: <502322@nixpkgs.nixlore.dev>
+References: <502322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502322/commits/d777e6d6e44fee9a3d350ac763d739bd2d6844f4
 X-GitHub-Login: DSeeLP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to add a update script to finamp.
-See [pubspec.lock.json](https://github.com/NixOS/nixpkgs/blob/1dd3f2f3af9f111c226c70e42e81fc916f8554c6/pkgs/by-name/fi/finamp/pubspec.lock.json#L1424-L1434) [packages repo](https://github.com/jmshrv/packages.git)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502322
-base-commit: ede6a815c29e35c1e9638ed68f6e3c034af5b629
+ pkgs/development/compilers/dart/fetch-git-hashes.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dart/fetch-git-hashes.py b/pkgs/development/compilers/dart/fetch-git-hashes.py
+index b2b3f67746db..fdb34830bc12 100755
+--- a/pkgs/development/compilers/dart/fetch-git-hashes.py
++++ b/pkgs/development/compilers/dart/fetch-git-hashes.py
+@@ -9,7 +9,7 @@ from pathlib import Path
+ 
+ def fetch_git_hash(url: str, rev: str) -> str:
+     result = subprocess.run(
+-        ["nix-prefetch-git", "--url", url, "--rev", rev],
++        ["nix-prefetch-git", "--fetch-submodules", "--url", url, "--rev", rev],
+         capture_output=True,
+         text=True,
+         check=True,
