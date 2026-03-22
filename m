@@ -1,186 +1,88 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.thinc: 8.3.6 -> 8.3.12
-Date: Sun, 22 Mar 2026 16:28:14 +0000
-Message-ID: <502242.patch.f1dc23578e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.docling-core: 2.64.0 -> 2.70.2
+Date: Sun, 22 Mar 2026 16:28:15 +0000
+Message-ID: <502242.patch.e1be7722b392@nixpkgs.nixlore.dev>
 In-Reply-To: <502242@nixpkgs.nixlore.dev>
 References: <502242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502242/commits/f1dc23578e991a12c3ce62dc77ba2d16e8b2e0eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502242/commits/e1be7722b39258c20031f259ab83085cd2228edc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/explosion/thinc/releases/tag/release-v8.3.12
----
- .../python-modules/thinc/default.nix          | 63 +++++++++++++------
- .../thinc/fix-blas-ctypedefs.patch            | 49 +++++++++++++++
- 2 files changed, 94 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/thinc/fix-blas-ctypedefs.patch
+Diff: https://github.com/docling-project/docling-core/compare/v2.64.0...v2.70.2
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index 8da83f9766fb..0663dd68023d 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -1,33 +1,44 @@
- {
-   lib,
--  blas,
--  blis,
-   buildPythonPackage,
--  catalogue,
--  confection,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  blis,
-   cymem,
-   cython,
--  fetchPypi,
--  hypothesis,
--  mock,
-   murmurhash,
-   numpy,
-   preshed,
--  pydantic,
--  pytestCheckHook,
+Changelog: https://github.com/docling-project/docling-core/blob/v2.70.2/CHANGELOG.md
+---
+ .../python-modules/docling-core/default.nix   | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
+index e19e098dcbde..48d380bf8c01 100644
+--- a/pkgs/development/python-modules/docling-core/default.nix
++++ b/pkgs/development/python-modules/docling-core/default.nix
+@@ -8,6 +8,7 @@
    setuptools,
-+
-+  # buildInputs
-+  blas,
-+
-+  # dependencies
-+  catalogue,
-+  confection,
-+  pydantic,
-   srsly,
-   wasabi,
-+
-+  # tests
-+  coverage,
-+  hypothesis,
-+  mock,
-+  pytestCheckHook,
- }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "thinc";
--  version = "8.3.6";
-+  version = "8.3.12";
+   # dependencies
++  defusedxml,
+   jsonref,
+   jsonschema,
+   latex2mathml,
+@@ -31,14 +32,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "docling-core";
+-  version = "2.64.0";
++  version = "2.70.2";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-SZg/m33cQ0OpUyaUqRGN0hbXpgBSCiGEmkO2wmjsbK0=";
-+  src = fetchFromGitHub {
-+    owner = "explosion";
-+    repo = "thinc";
-+    tag = "release-v${finalAttrs.version}";
-+    hash = "sha256-8nf+AWAD7Fy50XRJDINmyk42F7KMDhGgATwqbln3r04=";
+   src = fetchFromGitHub {
+     owner = "docling-project";
+     repo = "docling-core";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-22UJuHKUKyaIXcFOJvBWZibxBpibENZqVVFmZalWGx0=";
++    hash = "sha256-YRvvizPwc3sJ6FgZfhadixDayMIGS1zTo+bnHBS7FMg=";
    };
  
    build-system = [
-@@ -57,25 +68,41 @@ buildPythonPackage rec {
-     wasabi
+@@ -46,7 +47,13 @@ buildPythonPackage (finalAttrs: {
+     setuptools
    ];
  
-+  pythonImportsCheck = [ "thinc" ];
-+
++  pythonRelaxDeps = [
++    "defusedxml"
++    "pillow"
++    "typer"
++  ];
+   dependencies = [
++    defusedxml
+     jsonref
+     jsonschema
+     latex2mathml
+@@ -62,14 +69,7 @@ buildPythonPackage (finalAttrs: {
+     typing-extensions
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "pillow"
+-    "typer"
+-  ];
+-
+-  pythonImportsCheck = [
+-    "docling_core"
+-  ];
++  pythonImportsCheck = [ "docling_core" ];
+ 
    nativeCheckInputs = [
-+    coverage
-     hypothesis
-     mock
-     pytestCheckHook
+     gitpython
+@@ -83,6 +83,7 @@ buildPythonPackage (finalAttrs: {
+     "test/test_code_chunker.py"
+     "test/test_code_chunking_strategy.py"
+     "test/test_hybrid_chunker.py"
++    "test/test_line_chunker.py"
    ];
- 
-+  # avoid local paths, relative imports wont resolve correctly
-   preCheck = ''
--    # avoid local paths, relative imports wont resolve correctly
-     mv thinc/tests tests
-     rm -r thinc
-   '';
- 
--  pythonImportsCheck = [ "thinc" ];
-+  pytestFlags = [
-+    # UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
-+    "-Wignore::UserWarning"
-+  ];
-+
-+  disabledTestPaths = [
-+    # pydantic.v1.error_wrappers.ValidationError: 1 validation error for DefaultsSchema
-+    "tests/test_config.py"
-+  ];
-+
-+  disabledTests = [
-+    # RecursionError: Stack overflow (used 8148 kB)
-+    "test_pickle_with_flatten"
-+  ];
  
    meta = {
-     description = "Library for NLP machine learning";
-     homepage = "https://github.com/explosion/thinc";
--    changelog = "https://github.com/explosion/thinc/releases/tag/v${version}";
-+    changelog = "https://github.com/explosion/thinc/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
-diff --git a/pkgs/development/python-modules/thinc/fix-blas-ctypedefs.patch b/pkgs/development/python-modules/thinc/fix-blas-ctypedefs.patch
-new file mode 100644
-index 000000000000..03dd549002d3
---- /dev/null
-+++ b/pkgs/development/python-modules/thinc/fix-blas-ctypedefs.patch
-@@ -0,0 +1,49 @@
-+diff --git a/thinc/backends/cblas.pxd b/thinc/backends/cblas.pxd
-+index c608d87..1ae1281 100644
-+--- a/thinc/backends/cblas.pxd
-++++ b/thinc/backends/cblas.pxd
-+@@ -2,21 +2,21 @@ from libcpp.memory cimport shared_ptr
-+ 
-+ ctypedef void (*sgemm_ptr)(bint transA, bint transB, int M, int N, int K,
-+                            float alpha, const float* A, int lda, const float* B,
-+-                           int ldb, float beta, float* C, int ldc) nogil
-++                           int ldb, float beta, float* C, int ldc) noexcept nogil
-+ ctypedef void (*dgemm_ptr)(bint transA, bint transB, int M, int N, int K,
-+                            double alpha, const double* A, int lda, const double* B,
-+-                           int ldb, double beta, double* C, int ldc) nogil
-++                           int ldb, double beta, double* C, int ldc) noexcept nogil
-+ 
-+ 
-+ ctypedef void (*saxpy_ptr)(int N, float alpha, const float* X, int incX,
-+-                           float *Y, int incY) nogil
-++                           float *Y, int incY) noexcept nogil
-+ 
-+ 
-+ ctypedef void (*daxpy_ptr)(int N, double alpha, const double* X, int incX,
-+-                           double *Y, int incY) nogil
-++                           double *Y, int incY) noexcept nogil
-+ 
-+-ctypedef void (*sscal_ptr)(int N, float alpha, float* X, int incX) nogil
-+-ctypedef void (*dscal_ptr)(int N, double alpha, double* X, int incX) nogil
-++ctypedef void (*sscal_ptr)(int N, float alpha, float* X, int incX) noexcept nogil
-++ctypedef void (*dscal_ptr)(int N, double alpha, double* X, int incX) noexcept nogil
-+ 
-+ # Forward-declaration of the BlasFuncs struct. This struct must be opaque, so
-+ # that consumers of the CBlas class cannot become dependent on its size or
-+diff --git a/thinc/backends/cblas.pyx b/thinc/backends/cblas.pyx
-+index 896b604..9a9e63e 100644
-+--- a/thinc/backends/cblas.pyx
-++++ b/thinc/backends/cblas.pyx
-+@@ -5,10 +5,10 @@ from libcpp.memory cimport make_shared
-+ 
-+ 
-+ # Single- and double-precision wrappers for `blis.cy.scalv`
-+-cdef void blis_sscal(int N, float alpha, float* X, int incX) nogil:
-++cdef void blis_sscal(int N, float alpha, float* X, int incX) noexcept nogil:
-+     blis.cy.scalv(blis.cy.NO_CONJUGATE, N, alpha, X, incX)
-+ 
-+-cdef void blis_dscal(int N, double alpha, double* X, int incX) nogil:
-++cdef void blis_dscal(int N, double alpha, double* X, int incX) noexcept nogil:
-+     blis.cy.scalv(blis.cy.NO_CONJUGATE, N, alpha, X, incX)
-+ 
-+ 
