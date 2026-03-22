@@ -1,50 +1,77 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] herdtools7: init at 7.58
-Date: Sun, 22 Mar 2026 14:02:49 +0000
-Message-ID: <502217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] herdtools7: init at 7.58
+Date: Sun, 22 Mar 2026 14:02:50 +0000
+Message-ID: <502217.patch.57ba93e41316@nixpkgs.nixlore.dev>
+In-Reply-To: <502217@nixpkgs.nixlore.dev>
+References: <502217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502217/commits/57ba93e41316edd3e4d5f5a4e0bcaf5f9daa76dc
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/herd/herdtools7
-
-This tool is for running litmus tests, including the ones in the Linux kernel (https://github.com/torvalds/linux/tree/master/tools/memory-model).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502217
-base-commit: 5d428d54b5d84468a946a527c99103b1bce215de
+ pkgs/by-name/he/herdtools7/package.nix | 52 ++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/he/herdtools7/package.nix
+
+diff --git a/pkgs/by-name/he/herdtools7/package.nix b/pkgs/by-name/he/herdtools7/package.nix
+new file mode 100644
+index 000000000000..ad2146819d4c
+--- /dev/null
++++ b/pkgs/by-name/he/herdtools7/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  fetchFromGitHub,
++  ocamlPackages,
++  python3,
++}:
++
++ocamlPackages.buildDunePackage rec {
++  pname = "herdtools7";
++  version = "7.58";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "herd";
++    repo = "herdtools7";
++    rev = version;
++    hash = "sha256-0+tyzuEPji/mCsN6ez4C+iJz5IroV3zAjVsbgG6lPJo=";
++  };
++
++  nativeBuildInputs = [
++    python3
++    ocamlPackages.menhir
++  ];
++
++  propagatedBuildInputs = with ocamlPackages; [
++    menhirLib
++    zarith
++  ];
++
++  env = {
++    DUNE_CACHE = "disabled";
++  };
++
++  preBuild = ''
++    ./version-gen.sh $out
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/herdtools7
++    cp -r herd/libdir $out/share/herdtools7/herd
++    cp -r litmus/libdir $out/share/herdtools7/litmus
++    cp -r jingle/libdir $out/share/herdtools7/jingle
++  '';
++
++  meta = {
++    homepage = "https://github.com/herd/herdtools7";
++    description = "The Herd toolsuite to deal with .cat memory models";
++    license = lib.licenses.cecill-b;
++    maintainers = with lib.maintainers; [ garyguo ];
++  };
++}
