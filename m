@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.moshfeu.compare-folders: 0.27.0 -> 0.28.0
-Date: Sun, 22 Mar 2026 15:34:00 +0000
-Message-ID: <502234.patch.0cd1670c8742@nixpkgs.nixlore.dev>
-In-Reply-To: <502234@nixpkgs.nixlore.dev>
-References: <502234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etcd_3_{4,5,6}: update
+Date: Sun, 22 Mar 2026 15:39:56 +0000
+Message-ID: <502215.c4106474472@nixpkgs.nixlore.dev>
+In-Reply-To: <502215@nixpkgs.nixlore.dev>
+References: <502215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502234/commits/0cd1670c87424811007894369b2c33aead5a9a74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502215#issuecomment-4106474472
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That failure isn't related to this bump, I think. Also we've discussed this in https://github.com/NixOS/nixpkgs/pull/435349, sadly `python-etcd` is just very out of date. No explicit python 3.14 support has ever been added. The 3.13 build does seem to be still working:
+- https://hydra.nixos.org/job/nixpkgs/unstable/python313Packages.python-etcd.x86_64-linux/all
+- https://hydra.nixos.org/job/nixpkgs/unstable/python314Packages.python-etcd.x86_64-linux/all
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6a9ec4966e79..9fb6b9e5636a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3073,8 +3073,8 @@ let
-         mktplcRef = {
-           name = "compare-folders";
-           publisher = "moshfeu";
--          version = "0.27.0";
--          hash = "sha256-v4ZIcrYa+5RXSX0OM5atXMcmN/EgAH6qqWS1vksxXpI=";
-+          version = "0.28.0";
-+          hash = "sha256-QoaZ/P2lIaJQjD9RF7+pUJkOneR9olCe6xuT/9vsiZ4=";
-         };
- 
-         meta = {
+I suppose we could open up an issue/pr with something like `patches = [ ... ] ++ lib.optionals (python.pythonAtLeast "3.14") [ ./python-3.14.patch ];`?
