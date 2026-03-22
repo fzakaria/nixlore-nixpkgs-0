@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snx-rs: 5.2.2 -> 5.2.3
-Date: Sun, 22 Mar 2026 23:08:35 +0000
-Message-ID: <502338.patch.5f1a9a21a82e@nixpkgs.nixlore.dev>
-In-Reply-To: <502338@nixpkgs.nixlore.dev>
-References: <502338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2,grub2_{efi,ieee1275,light,pvgrub_image,xen,xen_pvh}: migrate to by-name
+Date: Sun, 22 Mar 2026 23:14:25 +0000
+Message-ID: <502332.c4107181257@nixpkgs.nixlore.dev>
+In-Reply-To: <502332@nixpkgs.nixlore.dev>
+References: <502332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502338/commits/5f1a9a21a82e08d4b818da2884edf04668d42cf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502332#issuecomment-4107181257
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snx-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-index 3ba274d94136..8826325c3a88 100644
---- a/pkgs/by-name/sn/snx-rs/package.nix
-+++ b/pkgs/by-name/sn/snx-rs/package.nix
-@@ -15,13 +15,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "snx-rs";
--  version = "5.2.2";
-+  version = "5.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "ancwrd1";
-     repo = "snx-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MGgvpFpcAkwZlFXkz5oEYarU1/9qBuUGGvFqaGi/teU=";
-+    hash = "sha256-GeEUOgFEYBzTsORUSxI/fU5sn7RlRWetf2sNHkt9VsY=";
-   };
- 
-   passthru.updateScript = nix-update-script { };
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     versionCheckHook
-   ];
- 
--  cargoHash = "sha256-0tfNqRM6AwBokZ4rHhQmtAYggslEMqTKJitJ9qbid4Y=";
-+  cargoHash = "sha256-2BXJSlVSQVhxc/bxY0ycd/g8ZZ+Ye5gMuM4Sh5W0jyI=";
- 
-   doInstallCheck = true;
-   versionCheckProgram = "${placeholder "out"}/bin/snx-rs";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502332`
+Commit: [`9bee1db907636917378c722f613dd36bf333cb4d`](https://github.com/NixOS/nixpkgs/commit/9bee1db907636917378c722f613dd36bf333cb4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9bee1db907636917378c722f613dd36bf333cb4d..pull/502332/head))
+Merge: [`d3171a213a1773bcc65f480c07c39fd945a1ab38`](https://github.com/NixOS/nixpkgs/commit/d3171a213a1773bcc65f480c07c39fd945a1ab38)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23414772238
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
