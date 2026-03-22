@@ -1,19 +1,15 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nakama: 3.37.0 -> 3.38.0
-Date: Sun, 22 Mar 2026 18:59:34 +0000
-Message-ID: <501728.r3988464779@nixpkgs.nixlore.dev>
-In-Reply-To: <501728@nixpkgs.nixlore.dev>
-References: <501728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gephipy: init at 0.0.2
+Date: Sun, 22 Mar 2026 19:02:11 +0000
+Message-ID: <501711.c4106793847@nixpkgs.nixlore.dev>
+In-Reply-To: <501711@nixpkgs.nixlore.dev>
+References: <501711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501728#pullrequestreview-3988464779
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501711#issuecomment-4106793847
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: qxrein <qxrein@users.noreply.github.com>
+forgot another thing: since you're adding a package to a scope, use its full attrpath (`python3Packages.gephipy`) in the commit (and PR) title, so that CI knows what to check for
