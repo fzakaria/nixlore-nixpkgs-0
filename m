@@ -1,27 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] treewide: make LOVE games support darwin or fixed on darwin
-Date: Sun, 22 Mar 2026 06:38:58 +0000
-Message-ID: <501873.rc2971148882@nixpkgs.nixlore.dev>
-In-Reply-To: <501873.rc2971121481@nixpkgs.nixlore.dev>
-References: <501873@nixpkgs.nixlore.dev> <501873.rc2971121481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.0
+Date: Sun, 22 Mar 2026 06:43:42 +0000
+Message-ID: <501974.rc2971153382@nixpkgs.nixlore.dev>
+In-Reply-To: <501974.patch.b46cbaeafffe@nixpkgs.nixlore.dev>
+References: <501974@nixpkgs.nixlore.dev> <501974.patch.b46cbaeafffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873#discussion_r2971148882
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501974#discussion_r2971153382
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_9/_90secondportraits/package.nix b/pkgs/by-name/_9/_90secondportraits/package.nix
-> @@ -70,15 +70,15 @@ stdenv.mkDerivation rec {
-> [...]
->      runHook postInstall
->    '';
->  
->    meta = {
->      description = "Silly speed painting game";
->      mainProgram = "90secondportraits";
-> -    platforms = lib.platforms.linux;
-> +    platforms = lib.platforms.all;
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
 
-This is okay but unncessary because the platform checking is implied by the string interpolation.
+Is this still needed? It worked without it on gimp master.
