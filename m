@@ -1,42 +1,52 @@
-From: "Leon Klingele" <git@leonklingele.de>
+From: "barrettruth" <barrettruth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 2.11.3 -> 2.11.4
-Date: Sun, 22 Mar 2026 18:09:02 +0000
-Message-ID: <502263.patch.a20303261151@nixpkgs.nixlore.dev>
-In-Reply-To: <502263@nixpkgs.nixlore.dev>
-References: <502263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimdoc-language-server: init at 0.1.2
+Date: Sun, 22 Mar 2026 18:10:08 +0000
+Message-ID: <502264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502263/commits/a203032611518ddc510905f0c3383dc6b91cd03f
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502264
+X-GitHub-Login: barrettruth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/golangci-lint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Language server for vim help files (vimdoc). Provides diagnostics,
+formatting, completion, hover, go-to-definition, references, rename,
+document symbols, folding, and document links for `*.txt` vimdoc files.
 
-diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
-index 9f5be86817eb..33e2eee4fb1c 100644
---- a/pkgs/by-name/go/golangci-lint/package.nix
-+++ b/pkgs/by-name/go/golangci-lint/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "golangci-lint";
--  version = "2.11.3";
-+  version = "2.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VD46VOSBzVeeJ86FYLEPTsy23MUQapDPPYiO3/Ki8Mw=";
-+    hash = "sha256-B19aLvfNRY9TOYw/71f2vpNUuSIz8OI4dL0ijGezsas=";
-   };
- 
--  vendorHash = "sha256-k/lsDC6thW3B1zcn+OXjSmwmiW8pm0HM+g/z+N3AQek=";
-+  vendorHash = "sha256-xuoj4+U4tB5gpABKq4Dbp2cxnljxdYoBbO8A7DqPM5E=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 
+https://github.com/barrettruth/vimdoc-language-server
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502264
+base-commit: eca6229ec0acf012fc4dd2b4fc0e178c5fb78151
