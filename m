@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.19.4_=E2=86=92_1.20.2,_the-foundati?= =?utf-8?q?on:_1.11.0_=E2=86=92_1.12.0?=
-Date: Sun, 22 Mar 2026 14:21:18 +0000
-Message-ID: <501092.c4106338406@nixpkgs.nixlore.dev>
-In-Reply-To: <501092@nixpkgs.nixlore.dev>
-References: <501092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscgoesbrrr: init at 2.1.20
+Date: Sun, 22 Mar 2026 15:46:59 +0000
+Message-ID: <501153.rc2971685313@nixpkgs.nixlore.dev>
+In-Reply-To: <501153.patch.64da4ae72c12@nixpkgs.nixlore.dev>
+References: <501153@nixpkgs.nixlore.dev> <501153.patch.64da4ae72c12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501092#issuecomment-4106338406
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501153#discussion_r2971685313
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/os/oscgoesbrrr/package.nix b/pkgs/by-name/os/oscgoesbrrr/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +  nodejs_24,
+> +  pnpmConfigHook,
+> +  pnpm_10,
+> +  electron_40,
+> +
+> +  nodejs ? nodejs_24,
+> +  pnpm ? pnpm_10.override { nodejs = nodejs; },
+> +  electron ? electron_40,
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6601
+the `?` operator means that these will fallback to whatever follows it if no value is set. but nodejs, pnpm and electron always have default values so they will never use the values on the right hand side of the `?`
