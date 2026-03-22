@@ -1,65 +1,48 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.homevolt: init at 0.5.0
-Date: Sun, 22 Mar 2026 20:40:32 +0000
-Message-ID: <502294.c4106947618@nixpkgs.nixlore.dev>
-In-Reply-To: <502294@nixpkgs.nixlore.dev>
-References: <502294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ndppd: 0.2.5 -> 0.2.6
+Date: Sun, 22 Mar 2026 20:44:13 +0000
+Message-ID: <502302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502294#issuecomment-4106947618
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502302
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Several bugfixes available upstream for a while.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 502294`
-Commit: [`36ab7b93935b5137f7a66478ee98b8bad9aaaa2f`](https://github.com/NixOS/nixpkgs/commit/36ab7b93935b5137f7a66478ee98b8bad9aaaa2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36ab7b93935b5137f7a66478ee98b8bad9aaaa2f..pull/502294/head))
-Merge: [`cf44877c4031443d2914ac9059360de24364df8a`](https://github.com/NixOS/nixpkgs/commit/cf44877c4031443d2914ac9059360de24364df8a)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23411926787
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.homevolt
-- python313Packages.homevolt.dist
-- python314Packages.homevolt
-- python314Packages.homevolt.dist
-- tests.home-assistant-component-tests.homevolt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.homevolt
-- python313Packages.homevolt.dist
-- python314Packages.homevolt
-- python314Packages.homevolt.dist
-- tests.home-assistant-component-tests.homevolt
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.homevolt
-- python313Packages.homevolt.dist
-- python314Packages.homevolt
-- python314Packages.homevolt.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.homevolt
-- python313Packages.homevolt.dist
-- python314Packages.homevolt
-- python314Packages.homevolt.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/502302
+base-commit: f4ad4aa87dc7c1ff26efb05c6a7e589379d6509f
