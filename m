@@ -1,70 +1,40 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsodium: 1.0.21-unstable-2026-02-11 -> 1.0.21-unstable-2026-03-29
-Date: Sun, 22 Mar 2026 01:42:15 +0000
-Message-ID: <502044.c4105094823@nixpkgs.nixlore.dev>
-In-Reply-To: <502044@nixpkgs.nixlore.dev>
-References: <502044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.escapism: fix build, enable tests, cleanup
+Date: Sun, 22 Mar 2026 01:42:41 +0000
+Message-ID: <501757.rc2970655224@nixpkgs.nixlore.dev>
+In-Reply-To: <501757.rc2970548017@nixpkgs.nixlore.dev>
+References: <501757@nixpkgs.nixlore.dev> <501757.rc2970548017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502044#issuecomment-4105094823
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501757#discussion_r2970655224
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/escapism/default.nix b/pkgs/development/python-modules/escapism/default.nix
+> @@ -2,18 +2,25 @@
+> [...]
+>  
+> +  build-system = [
+> +    setuptools
+> +    setuptools-scm
+> +  ];
+> +
+>    # No tests distributed
+>    doCheck = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.0.2, pluggy-1.6.0
+rootdir: /build/escapism-1.1.0
+configfile: pyproject.toml
+collected 40 items
 
-Command: `nixpkgs-review pr 502044 --checkout commit --package libsodium --package python313Packages.pynacl --package libsodium.passthru.tests`
-Commit: `b942b41acdc77b2adc977e1c81877e08a83ec6be`
+tests/test_escapism.py .....                                             [ 12%]
+tests/test_slugs.py ...................................                  [100%]
 
----
-### `x86_64-linux`
+============================== 40 passed in 0.03s ==============================
+```
 
-  :white_check_mark: 7 packages built:
-
-- libsodium
-- libsodium.debug (libsodium.debug.debug, libsodium.debug.dev)
-- libsodium.dev (libsodium.dev.debug, libsodium.dev.dev)
-- libsodium.passthru.tests.pkg-config
-- python313Packages.pynacl
-- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
-- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- libsodium
-- libsodium.debug (libsodium.debug.debug, libsodium.debug.dev)
-- libsodium.dev (libsodium.dev.debug, libsodium.dev.dev)
-- libsodium.passthru.tests.pkg-config
-- python313Packages.pynacl
-- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
-- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- libsodium
-- libsodium.dev (libsodium.dev.dev)
-- libsodium.passthru.tests.pkg-config
-- python313Packages.pynacl
-- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
-- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- libsodium
-- libsodium.dev (libsodium.dev.dev)
-- libsodium.passthru.tests.pkg-config
-- python313Packages.pynacl
-- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
-- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
+i guess comment about "no tests distributed" was outdated
