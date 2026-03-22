@@ -1,48 +1,38 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.lomiri-clock-app: Fix OCR further
-Date: Sun, 22 Mar 2026 20:02:26 +0000
-Message-ID: <502290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.lomiri-clock-app: Fix OCR further
+Date: Sun, 22 Mar 2026 20:02:27 +0000
+Message-ID: <502290.patch.16ffd4ed5183@nixpkgs.nixlore.dev>
+In-Reply-To: <502290@nixpkgs.nixlore.dev>
+References: <502290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502290/commits/16ffd4ed5183bc28a7562a065fd5fff54f095af9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Localised strings still struggle to be found consistently. Issue seems to be that the app has a somewhat small horizontal max size, leaving more than half of the screen at the same colour as the app's text. Set IceWM's background colour to #FFFFFF to fix that discrepancy in background colours.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Localised strings still struggle to be found consistently. Issue seems to be that the app has a somewhat small
+horizontal max size, leaving more than half of the screen at the same colour as the app's text. Set IceWM's
+background colour to #FFFFFF to fix that discrepancy in background colours.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502290
-base-commit: 1060558431a7164fbb807026e7705345f825948c
+ nixos/tests/lomiri-clock-app.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/tests/lomiri-clock-app.nix b/nixos/tests/lomiri-clock-app.nix
+index 6b607cfff5f2..07e8db615ebd 100644
+--- a/nixos/tests/lomiri-clock-app.nix
++++ b/nixos/tests/lomiri-clock-app.nix
+@@ -18,6 +18,12 @@
+         variables = {
+           UITK_ICON_THEME = "suru";
+         };
++
++        # App has a somewhat small horizontal max size and a white background, while we configure IceWM to have a black background.
++        # Makes OCR less reliable, often completely fails to find the localised text. Force background to be white instead.
++        etc."icewm/prefoverride".text = ''
++          DesktopBackgroundColor=#FFFFFF
++        '';
+       };
+ 
+       i18n.supportedLocales = [ "all" ];
