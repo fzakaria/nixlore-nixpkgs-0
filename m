@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: 5.0.1 -> 5.0.2
-Date: Sun, 22 Mar 2026 17:10:28 +0000
-Message-ID: <502216.merged.1774199428@nixpkgs.nixlore.dev>
-In-Reply-To: <502216@nixpkgs.nixlore.dev>
-References: <502216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.busylight-core: 0.15.3 -> 2.0.1
+Date: Sun, 22 Mar 2026 17:11:11 +0000
+Message-ID: <502125.merged.1774199471@nixpkgs.nixlore.dev>
+In-Reply-To: <502125@nixpkgs.nixlore.dev>
+References: <502125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502216
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502125
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebfa953ed67e17324c4085465ff0f306c5896228.
+Merged into master as abc94e5bfb8ffb725949aa0b702ffcd8652f7dbc.
