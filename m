@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Knuspii" <Knuspii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dblab: 0.34.3 -> 0.38.0
-Date: Sun, 22 Mar 2026 20:37:36 +0000
-Message-ID: <502301.patch.a3001367f60c@nixpkgs.nixlore.dev>
-In-Reply-To: <502301@nixpkgs.nixlore.dev>
-References: <502301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calcli: init at 0.1.2
+Date: Sun, 22 Mar 2026 20:38:21 +0000
+Message-ID: <502158.c4106944305@nixpkgs.nixlore.dev>
+In-Reply-To: <502158@nixpkgs.nixlore.dev>
+References: <502158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502301/commits/a3001367f60c019c43c3d325e93a4878e48470c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502158#issuecomment-4106944305
+X-GitHub-Login: Knuspii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dblab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/db/dblab/package.nix b/pkgs/by-name/db/dblab/package.nix
-index 974b44424125..8d2687b74fbe 100644
---- a/pkgs/by-name/db/dblab/package.nix
-+++ b/pkgs/by-name/db/dblab/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dblab";
--  version = "0.34.3";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "danvergara";
-     repo = "dblab";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mK5DpFD1FgKmZscqJGHy+HY+GlYm2a6UgPFJHhjwtnU=";
-+    hash = "sha256-0tkIDWAub+wfoJ760m1kU7XYnGNner/zLtCod6UPF60=";
-   };
- 
--  vendorHash = "sha256-NhBT0dBS3jKgWHxCMVV6NUMcvqCbKS+tlm3y1YI/sAE=";
-+  vendorHash = "sha256-B5wyERNUkJIrKjKET9HX3F43CFW6aBtzAarkAuhxw9o=";
- 
-   ldflags = [ "-s -w -X main.version=${finalAttrs.version}" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502158`
+Commit: `9ffe43c9f5e8ae86436a0bef6bf2e02e17e1553a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- calcli
