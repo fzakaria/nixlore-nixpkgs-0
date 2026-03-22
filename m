@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] caddy: use Go 1.26
-Date: Sun, 22 Mar 2026 09:25:55 +0000
-Message-ID: <502150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: use Go 1.26
+Date: Sun, 22 Mar 2026 09:25:56 +0000
+Message-ID: <502150.patch.a7f60d6e554e@nixpkgs.nixlore.dev>
+In-Reply-To: <502150@nixpkgs.nixlore.dev>
+References: <502150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502150/commits/a7f60d6e554edb9a845ae749eb62ed79a75cbf17
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502142.
+Use Go 1.26 to fix caddy.withPlugins build.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9955a9fef281957b723b4320a574ec286f89874c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502150
-base-commit: 3e0d6a8f6a6abd64fa27a29153bc1c7686484b11
+ pkgs/by-name/ca/caddy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+index ce42ab713e46..a75257febcf5 100644
+--- a/pkgs/by-name/ca/caddy/package.nix
++++ b/pkgs/by-name/ca/caddy/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGo125Module,
++  buildGoModule,
+   callPackage,
+   fetchFromGitHub,
+   nixosTests,
+@@ -19,7 +19,7 @@ let
+     hash = "sha256-D1qI7TDJpSvtgpo1FsPZk6mpqRvRharFZ8soI7Mn3RE=";
+   };
+ in
+-buildGo125Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "caddy";
+   inherit version;
+ 
