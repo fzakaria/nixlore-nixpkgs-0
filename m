@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsel: init at 3.1.0
-Date: Sun, 22 Mar 2026 00:46:43 +0000
-Message-ID: <495743.merged.1774140403@nixpkgs.nixlore.dev>
-In-Reply-To: <495743@nixpkgs.nixlore.dev>
-References: <495743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix cygwin build
+Date: Sun, 22 Mar 2026 16:39:22 +0000
+Message-ID: <495836.rc2971746185@nixpkgs.nixlore.dev>
+In-Reply-To: <495836.rc2960940042@nixpkgs.nixlore.dev>
+References: <495836@nixpkgs.nixlore.dev> <495836.rc2960940042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495743
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495836#discussion_r2971746185
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1628c2b013d7c59782d2bd2abb88605d9780c668.
+> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+> @@ -37,15 +42,22 @@ let
+> [...]
+> +      ) deterministic-host-uname
+> +      ++ lib.optional stdenv.hostPlatform.isCygwin autoreconfHook;
+>  
+>      buildInputs = lib.optionals (lib.versionAtLeast version "9.0") [
+>        zlib
+>      ];
+>  
+> +    autoreconfFlags = if stdenv.hostPlatform.isCygwin then "unix" else null;
+
+These things are both like this to avoid rebuilds.  I can clean this up and send to staging if that's preferred.
