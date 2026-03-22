@@ -1,17 +1,32 @@
-From: "alan-strohm" <alan-strohm@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpm: 1.1.0 -> 1.2.0
-Date: Sun, 22 Mar 2026 06:16:25 +0000
-Message-ID: <500041.c4105646341@nixpkgs.nixlore.dev>
-In-Reply-To: <500041@nixpkgs.nixlore.dev>
-References: <500041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 3.11 -> 3.12
+Date: Sun, 22 Mar 2026 06:26:57 +0000
+Message-ID: <499859.c4105659184@nixpkgs.nixlore.dev>
+In-Reply-To: <499859@nixpkgs.nixlore.dev>
+References: <499859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500041#issuecomment-4105646341
-X-GitHub-Login: alan-strohm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499859#issuecomment-4105659184
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've run `jpm help` and `jpm show-paths` and they work fine. 
+## `nixpkgs-review` result
 
-There's no release notes AFAICT.  The revision history is here: https://github.com/janet-lang/jpm/compare/v1.1.0...v1.2.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499859`
+Commit: `34c521aa2928ec0f0b376f60d33816fe768ea60d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- iwd
+- iwd.debug
+- iwd.doc
+- iwd.man
+- iwd.test
+- nixpkgs-manual
