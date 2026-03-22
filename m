@@ -1,61 +1,29 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sampo: 0.12.0 -> 0.17.0
-Date: Sun, 22 Mar 2026 13:51:10 +0000
-Message-ID: <502209.patch.ce7cb362fd35@nixpkgs.nixlore.dev>
-In-Reply-To: <502209@nixpkgs.nixlore.dev>
-References: <502209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-go: 1.8.5 -> 1.8.7
+Date: Sun, 22 Mar 2026 13:51:51 +0000
+Message-ID: <502186.c4106293711@nixpkgs.nixlore.dev>
+In-Reply-To: <502186@nixpkgs.nixlore.dev>
+References: <502186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502209/commits/ce7cb362fd3528d6bcb0983072d5399bb5429e72
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502186#issuecomment-4106293711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://github.com/bruits/sampo/releases/tag/sampo-v0.17.0
-- https://github.com/bruits/sampo/releases/tag/sampo-v0.16.0
-- https://github.com/bruits/sampo/releases/tag/sampo-v0.15.0
-- https://github.com/bruits/sampo/releases/tag/sampo-v0.14.0
-- https://github.com/bruits/sampo/releases/tag/sampo-v0.13.0
----
- pkgs/by-name/sa/sampo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@paepckehh wants to merge this PR.
 
-diff --git a/pkgs/by-name/sa/sampo/package.nix b/pkgs/by-name/sa/sampo/package.nix
-index d4bdc781f31c..2f2dc365998c 100644
---- a/pkgs/by-name/sa/sampo/package.nix
-+++ b/pkgs/by-name/sa/sampo/package.nix
-@@ -9,20 +9,20 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sampo";
--  version = "0.12.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "bruits";
-     repo = "sampo";
-     tag = "sampo-v${finalAttrs.version}";
--    hash = "sha256-0E9dvyu6mGbuMH8Lf/rVTn3skVq9kaVjQG2eLH8a2IY=";
-+    hash = "sha256-NY73wGLS5r7C5GoF6p9Yf1d9nhbis/QZWAgnIVjytjA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ openssl ];
- 
--  cargoHash = "sha256-gooShQWJY9UKYq99o7qhyz6ROK+VXYG2PpygdVWG0iM=";
-+  cargoHash = "sha256-9Z0Jdx220+GrdNZPcJnjxqSOp6GHFXomtME0qczHbvs=";
- 
-   cargoBuildFlags = [
-     "-p"
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=sampo-v([0-9\.]*)" ]; };
- 
-   meta = {
-     description = "Automate changelogs, versioning, and publishing—even for monorepos across multiple package registries";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paepckehh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
