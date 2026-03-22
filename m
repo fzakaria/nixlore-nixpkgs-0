@@ -1,40 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.escapism: fix build, enable tests, cleanup
-Date: Sun, 22 Mar 2026 01:42:41 +0000
-Message-ID: <501757.rc2970655224@nixpkgs.nixlore.dev>
-In-Reply-To: <501757.rc2970548017@nixpkgs.nixlore.dev>
-References: <501757@nixpkgs.nixlore.dev> <501757.rc2970548017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.21-unstable-2026-02-11 -> 1.0.21-unstable-2026-03-29
+Date: Sun, 22 Mar 2026 01:42:44 +0000
+Message-ID: <502044.r3987243305@nixpkgs.nixlore.dev>
+In-Reply-To: <502044@nixpkgs.nixlore.dev>
+References: <502044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501757#discussion_r2970655224
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502044#pullrequestreview-3987243305
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/escapism/default.nix b/pkgs/development/python-modules/escapism/default.nix
-> @@ -2,18 +2,25 @@
-> [...]
->  
-> +  build-system = [
-> +    setuptools
-> +    setuptools-scm
-> +  ];
-> +
->    # No tests distributed
->    doCheck = false;
+Approved.
 
-```
-============================= test session starts ==============================
-platform linux -- Python 3.13.12, pytest-9.0.2, pluggy-1.6.0
-rootdir: /build/escapism-1.1.0
-configfile: pyproject.toml
-collected 40 items
-
-tests/test_escapism.py .....                                             [ 12%]
-tests/test_slugs.py ...................................                  [100%]
-
-============================== 40 passed in 0.03s ==============================
-```
-
-i guess comment about "no tests distributed" was outdated
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
