@@ -1,19 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gephipy: init at 0.0.2
-Date: Sun, 22 Mar 2026 17:43:00 +0000
-Message-ID: <501711.rc2971826195@nixpkgs.nixlore.dev>
-In-Reply-To: <501711.patch.7d3d9514ffea@nixpkgs.nixlore.dev>
-References: <501711@nixpkgs.nixlore.dev> <501711.patch.7d3d9514ffea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins: Drop default packages from `package` option
+Date: Sun, 22 Mar 2026 18:02:58 +0000
+Message-ID: <501713.r3988393745@nixpkgs.nixlore.dev>
+In-Reply-To: <501713@nixpkgs.nixlore.dev>
+References: <501713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501711#discussion_r2971826195
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501713#pullrequestreview-3988393745
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gephipy/default.nix b/pkgs/development/python-modules/gephipy/default.nix
+Approved.
 
-```suggestion
-})
-```
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
