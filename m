@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.modernz: 0.3.0 -> 0.3.1
-Date: Sun, 22 Mar 2026 22:08:19 +0000
-Message-ID: <502319.patch.858749d31347@nixpkgs.nixlore.dev>
-In-Reply-To: <502319@nixpkgs.nixlore.dev>
-References: <502319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tink-tinkey: init at 1.14.1
+Date: Sun, 22 Mar 2026 22:11:02 +0000
+Message-ID: <502320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502319/commits/858749d313476617b7c08e76fde5c8b897d98c3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/modernz.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding tink-tinkey from https://github.com/tink-crypto/tink-tinkey.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/modernz.nix b/pkgs/by-name/mp/mpv/scripts/modernz.nix
-index ac8ac744fa0a..89ddee312500 100644
---- a/pkgs/by-name/mp/mpv/scripts/modernz.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/modernz.nix
-@@ -8,14 +8,14 @@
- }:
- buildLua (finalAttrs: {
-   pname = "modernz";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   scriptPath = "modernz.lua";
-   src = fetchFromGitHub {
-     owner = "Samillion";
-     repo = "ModernZ";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9jth8TCAx/cmbAfO8s+1WPpMDuF79gQtVlC4OG2adrA=";
-+    hash = "sha256-xHiKE84qBYa8wnLMhrTnOZPLwdY7ddW7ayIfFz1dIRw=";
-   };
- 
-   nativeBuildInputs = [ installFonts ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502320
+base-commit: 013da27ec1c136218f2dd22ed0cd481cabb223ed
