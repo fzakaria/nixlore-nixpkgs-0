@@ -1,27 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flower: init at 0.0.1
-Date: Sun, 22 Mar 2026 14:18:54 +0000
-Message-ID: <492868.rc2971582535@nixpkgs.nixlore.dev>
-In-Reply-To: <492868.rc2971271213@nixpkgs.nixlore.dev>
-References: <492868@nixpkgs.nixlore.dev> <492868.rc2971271213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protontricks: 1.13.1 -> 1.14.0
+Date: Sun, 22 Mar 2026 16:48:22 +0000
+Message-ID: <493039.merged.1774198102@nixpkgs.nixlore.dev>
+In-Reply-To: <493039@nixpkgs.nixlore.dev>
+References: <493039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492868#discussion_r2971582535
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493039
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flower/package.nix b/pkgs/by-name/fl/flower/package.nix
-> @@ -0,0 +1,146 @@
-> [...]
-> +    maintainers = with maintainers; [ philocalyst ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +      "x86_64-darwin"
-> +      "aarch64-darwin"
-> +    ];
-> +  };
-
-Fixed as well.
+Merged into master as 35d3967f58ae9e0da8e762a939c5f721705b237f.
