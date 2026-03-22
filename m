@@ -1,15 +1,15 @@
-From: "ThyMYthOS" <ThyMYthOS@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add XWiki web app
-Date: Sun, 22 Mar 2026 16:38:29 +0000
-Message-ID: <491912.c4106563587@nixpkgs.nixlore.dev>
-In-Reply-To: <491912@nixpkgs.nixlore.dev>
-References: <491912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmarlaapi: 1.0.1 -> 1.0.2
+Date: Sun, 22 Mar 2026 16:51:56 +0000
+Message-ID: <491659.merged.1774198316@nixpkgs.nixlore.dev>
+In-Reply-To: <491659@nixpkgs.nixlore.dev>
+References: <491659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491912#issuecomment-4106563587
-X-GitHub-Login: ThyMYthOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491659
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for your review! Do you prefer rebased and fixed commits or fixup commits on top of the current commits?
+Merged into master as a46287a632d6849740a70b5451774f34f972003c.
