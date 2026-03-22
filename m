@@ -1,27 +1,15 @@
-From: "lveneris" <lveneris@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Sat, 21 Mar 2026 22:08:32 +0000
-Message-ID: <498572.rc2970379710@nixpkgs.nixlore.dev>
-In-Reply-To: <498572.rc2966889136@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev> <498572.rc2966889136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: add missing client variants
+Date: Sun, 22 Mar 2026 06:10:18 +0000
+Message-ID: <498722.merged.1774159818@nixpkgs.nixlore.dev>
+In-Reply-To: <498722@nixpkgs.nixlore.dev>
+References: <498722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#discussion_r2970379710
-X-GitHub-Login: lveneris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498722
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-> @@ -153,16 +155,17 @@ stdenv.mkDerivation {
-> [...]
->      in
->      ''
->        mkdir -p "$out/bin"
->  
-> -      makeWrapper "${browserBinary}" "$out/bin/chromium" \
-> +      makeWrapper "${browserBinary}" "$out/bin/${browserName}" \
->          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-> +        --add-flags "--user-data-dir=\''${CHROME_USER_DATA_DIR:-\''${CHROME_CONFIG_HOME:-\''${XDG_CONFIG_HOME:-\''${HOME}/.config}}/${browserName}}" \
-
-oh my apologies, i was unaware. i can change that when i get home, but it does complicate things compared with just using `helium`
+Merged into master as 30d7949dc1867f563005574fe35f3dbf019b67c9.
