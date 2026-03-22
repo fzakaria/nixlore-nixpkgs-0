@@ -1,32 +1,50 @@
-From: "chordtoll" <chordtoll@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shark: fix after boost upgrade
-Date: Sun, 22 Mar 2026 00:53:47 +0000
-Message-ID: <502060.c4105042700@nixpkgs.nixlore.dev>
-In-Reply-To: <502060@nixpkgs.nixlore.dev>
-References: <502060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvpn3: fix unused result from proto ParseString
+Date: Sun, 22 Mar 2026 00:53:50 +0000
+Message-ID: <502078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502060#issuecomment-4105042700
-X-GitHub-Login: chordtoll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502078
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This was previously failing with an "unused-result" error. This patches that fix, and builds properly afterwards. A patch has been submitted to the development list.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Resolves #502073
 
-Command: `nixpkgs-review pr 502060`
-Commit: `915c4836e118052d9e474dfc5e52fb8d8acebf41`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- otb
-- python313Packages.pyotb
-- python313Packages.pyotb.dist
-- python314Packages.pyotb
-- python314Packages.pyotb.dist
-- shark
+GitHub: https://github.com/NixOS/nixpkgs/pull/502078
+base-commit: 1628c2b013d7c59782d2bd2abb88605d9780c668
