@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colmap: unstable-3.12.5-openimageio -> 4.0.2
-Date: Sun, 22 Mar 2026 21:13:41 +0000
-Message-ID: <501046.merged.1774214021@nixpkgs.nixlore.dev>
-In-Reply-To: <501046@nixpkgs.nixlore.dev>
-References: <501046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport staging-25.11] Various: Move to Qt6
+Date: Sun, 22 Mar 2026 21:22:21 +0000
+Message-ID: <500663.c4107011974@nixpkgs.nixlore.dev>
+In-Reply-To: <500663@nixpkgs.nixlore.dev>
+References: <500663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501046
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500663#issuecomment-4107011974
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99ff70ac8eff9bdec124cbbf6a8faf4f8207e685.
+@fsagbuya whats is motivation for backport ? unless it fixes some issues it probably doesn't pass backport criteria
