@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.271.0 -> 0.276.0
-Date: Sun, 22 Mar 2026 15:11:29 +0000
-Message-ID: <502099.c4106428190@nixpkgs.nixlore.dev>
-In-Reply-To: <502099@nixpkgs.nixlore.dev>
-References: <502099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacectl: 1.19.0 -> 1.20.1
+Date: Sun, 22 Mar 2026 15:11:30 +0000
+Message-ID: <502163.c4106428216@nixpkgs.nixlore.dev>
+In-Reply-To: <502163@nixpkgs.nixlore.dev>
+References: <502163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502099#issuecomment-4106428190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502163#issuecomment-4106428216
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
