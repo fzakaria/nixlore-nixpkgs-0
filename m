@@ -1,40 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.greenplanet-energy-api: don't test coverage
-Date: Sun, 22 Mar 2026 18:45:42 +0000
-Message-ID: <502273.patch.ca7652a21b70@nixpkgs.nixlore.dev>
-In-Reply-To: <502273@nixpkgs.nixlore.dev>
-References: <502273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimdoc-language-server: init at 0.1.2
+Date: Sun, 22 Mar 2026 18:47:25 +0000
+Message-ID: <502264.rc2971910585@nixpkgs.nixlore.dev>
+In-Reply-To: <502264.patch.ef68c92298e7@nixpkgs.nixlore.dev>
+References: <502264@nixpkgs.nixlore.dev> <502264.patch.ef68c92298e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502273/commits/ca7652a21b702d416bdf5d699e3cbb4dc6a5b949
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502264#discussion_r2971910585
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/greenplanet-energy-api/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/vi/vimdoc-language-server/package.nix b/pkgs/by-name/vi/vimdoc-language-server/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "barrettruth";
+> +    repo = "vimdoc-language-server";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-gN1xbpMhQgVLNeLJRpWt1XCCGmwc0NIwhwaotx1K37U=";
+> +  };
+> +
+> +  cargoHash = "sha256-oiqmRXfSjZLRGDnPf8o/Or1CnTltvSx9o3GKcNcUi4M=";
 
-diff --git a/pkgs/development/python-modules/greenplanet-energy-api/default.nix b/pkgs/development/python-modules/greenplanet-energy-api/default.nix
-index f712f3ba3a0a..5aa98eb06ffb 100644
---- a/pkgs/development/python-modules/greenplanet-energy-api/default.nix
-+++ b/pkgs/development/python-modules/greenplanet-energy-api/default.nix
-@@ -5,7 +5,7 @@
-   setuptools,
-   aiohttp,
-   pytest-asyncio,
--  pytest-cov,
-+  pytest-cov-stub,
-   aioresponses,
-   pytestCheckHook,
- }:
-@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     pytest-asyncio
--    pytest-cov
-+    pytest-cov-stub
-     aioresponses
-     pytestCheckHook
-   ];
+Add `versionCheckHook`. Although when I build the derivation and run `vimdoc-language-server --version` I get `0.0.2` as output. Since you are the author of the package maybe you could fix this in your project, and then amend this commit with a newer release?
+
+```suggestion
+  fetchFromGitHub,
+  versionCheckHook,
+}:
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "vimdoc-language-server";
+  version = "0.1.0";
+
+  src = fetchFromGitHub {
+    owner = "barrettruth";
+    repo = "vimdoc-language-server";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-gN1xbpMhQgVLNeLJRpWt1XCCGmwc0NIwhwaotx1K37U=";
+  };
+  
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  cargoHash = "sha256-oiqmRXfSjZLRGDnPf8o/Or1CnTltvSx9o3GKcNcUi4M=";
+```
