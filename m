@@ -1,27 +1,15 @@
-From: "Knuspii" <Knuspii@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calcli: init at 0.1.2
-Date: Sun, 22 Mar 2026 20:38:21 +0000
-Message-ID: <502158.c4106944305@nixpkgs.nixlore.dev>
-In-Reply-To: <502158@nixpkgs.nixlore.dev>
-References: <502158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 1001eb8-unstable-2026-03-13 -> 0.4.3-nightly.dd56a3a-unstable-2026-03-20
+Date: Sun, 22 Mar 2026 20:38:44 +0000
+Message-ID: <502291.merged.1774211924@nixpkgs.nixlore.dev>
+In-Reply-To: <502291@nixpkgs.nixlore.dev>
+References: <502291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502158#issuecomment-4106944305
-X-GitHub-Login: Knuspii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502291
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502158`
-Commit: `9ffe43c9f5e8ae86436a0bef6bf2e02e17e1553a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- calcli
+Merged into master as f4ad4aa87dc7c1ff26efb05c6a7e589379d6509f.
