@@ -1,32 +1,158 @@
-From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] security-ca: make ca bundle overrideable via internal option
-Date: Sun, 22 Mar 2026 06:50:10 +0000
-Message-ID: <501605.c4105682668@nixpkgs.nixlore.dev>
-In-Reply-To: <501605@nixpkgs.nixlore.dev>
-References: <501605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] graphicsmagick: 1.3.45 -> 1.3.46
+Date: Sun, 22 Mar 2026 07:56:29 +0000
+Message-ID: <501703.c4105754469@nixpkgs.nixlore.dev>
+In-Reply-To: <501703@nixpkgs.nixlore.dev>
+References: <501703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501605#issuecomment-4105682668
-X-GitHub-Login: haras-unicorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501703#issuecomment-4105754469
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What problem does that solve which cannot already be solved with lib.mkForce?
+## `nixpkgs-review` result
 
-I can't use lib.mkForce on a read-only field.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I try setting it like so
+Command: `nixpkgs-review pr 501703`
+Commit: `072df8baeccd2d8e135087bd7e4da302a23c714b`
 
-```nix
-        security.pki.caBundle = lib.mkForce "/etc/ssl/certs/ca-bundle.crt";
-```
+---
+### `x86_64-linux`
 
-but i get this
+  :white_check_mark: 132 packages built:
 
-```nix
-
-       error: The option `nodes.machine.security.pki.caBundle' is read-only, but it's set multiple times. Definition values:
-       - In `/nix/store/p38m1pqvxgh66fyrd1qfsgap4z6da1va-source/src/critical/openssl/nixpkgs.nix, via option flake.nixosModules.critical-openssl-nixpkgs': "/etc/ssl/certs/ca-bundle.crt"
-       - In `/nix/store/sizirny50f893gx0gbivbqyys4fxghnq-source/nixos/modules/security/ca.nix': "/nix/store/2mcs9c3r0ja4gz250673nmmil1ji9wac-nss-cacert-3.117/etc/ssl/certs/ca-bundle.crt"
-```
+- ansel
+- auto-multiple-choice
+- bottles
+- darktable
+- docuseal
+- dosbox
+- eduke32
+- fastlane
+- fileshelter
+- gama
+- gdlauncher-carbon
+- gimp-with-plugins
+- gimp-with-plugins.man
+- gimp2-with-plugins
+- gimp2-with-plugins.man
+- gimp2Plugins.gmic
+- gimpPlugins.gmic
+- gitlab
+- gitlab-ee
+- gmic
+- gmic-qt
+- gmic.dev
+- gmic.lib
+- gmic.man
+- gnudatalanguage
+- graphicsmagick
+- graphicsmagick-imagemagick-compat
+- graphicsmagick-imagemagick-compat.man
+- graphicsmagick.man
+- graphicsmagick_q16
+- graphicsmagick_q16.man
+- herwig
+- jupyter-all
+- keen4
+- lms
+- lmstudio
+- megapixels
+- minc_widgets
+- octave
+- octave-kernel.launcher
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.financial
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.image-acquisition
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- offpunk
+- offpunk.dist
+- open-watcom-v2
+- open-watcom-v2-full
+- open-watcom-v2-full-unwrapped
+- open-watcom-v2-unwrapped
+- openems
+- photoflare
+- photoprism
+- photoqt
+- python312Packages.python-csxcad
+- python312Packages.python-csxcad.dist
+- python312Packages.python-openems
+- python312Packages.python-openems.dist
+- python312Packages.rivet
+- python313Packages.python-csxcad
+- python313Packages.python-csxcad.dist
+- rivet (python313Packages.rivet)
+- redmine
+- rubyPackages.jekyll-favicon (rubyPackages_3_3.jekyll-favicon)
+- rubyPackages.mini_magick (rubyPackages_3_3.mini_magick)
+- rubyPackages_3_4.jekyll-favicon
+- rubyPackages_3_4.mini_magick
+- rubyPackages_4_0.jekyll-favicon
+- rubyPackages_4_0.mini_magick
+- scribus
+- sla2pdf
+- sla2pdf.dist
+- tclPackages.tclmagick
+- thepeg
+- timg
+- vdrPlugins.nopacity
+- vdrPlugins.text2skin
+- vpv
+- wt (wt4)
+- xastir
+- xcode-install
