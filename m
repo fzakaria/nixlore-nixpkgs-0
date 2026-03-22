@@ -1,35 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.121 -> 3.122
-Date: Sun, 22 Mar 2026 00:11:07 +0000
-Message-ID: <502071.patch.f03457b338dd@nixpkgs.nixlore.dev>
-In-Reply-To: <502071@nixpkgs.nixlore.dev>
-References: <502071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tinyio: 0.3.0 -> 0.4.0
+Date: Sun, 22 Mar 2026 00:13:36 +0000
+Message-ID: <502059.merged.1774138416@nixpkgs.nixlore.dev>
+In-Reply-To: <502059@nixpkgs.nixlore.dev>
+References: <502059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502071/commits/f03457b338dd3fc18d119ac878d9ef9b1e262caf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502059
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_122.rst
-(cherry picked from commit ac99bd3036da6645439823b2a935d2f8418e2ca1)
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index ca5abfd8f663..38c9da81b18c 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.121";
--  hash = "sha256-zloUvwiaT/ivyhxMrEzPKHOKySgGFUzV1Kr9pEC0g3w=";
-+  version = "3.122";
-+  hash = "sha256-RJUaC1LZvmfUK/4D6/fD2ge9I4bm1+UGxgKG1mX1Fjc=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Merged into master as f50d162f79d84d94db500a2a8aa8c5c12d2e3210.
