@@ -1,18 +1,34 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ardour: add aarch64-darwin support
-Date: Sun, 22 Mar 2026 14:36:42 +0000
-Message-ID: <502132.c4106361382@nixpkgs.nixlore.dev>
-In-Reply-To: <502132@nixpkgs.nixlore.dev>
-References: <502132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] siyuan: 3.5.4 -> 3.6.1
+Date: Sun, 22 Mar 2026 14:38:45 +0000
+Message-ID: <502223.c4106364853@nixpkgs.nixlore.dev>
+In-Reply-To: <502223@nixpkgs.nixlore.dev>
+References: <502223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502132#issuecomment-4106361382
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502223#issuecomment-4106364853
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure you can't upstream part of this?
+## `nixpkgs-review` result
 
-In any case, this is above my paygrade, and I'm not a mac user.
-I'd prefer if this was a separate package, cause I don;t want to be responsible for maintaining it, sorry.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502223`
+Commit: `5466d683e8a2e5e2a9a7966206aa1ba2f06b6934`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- siyuan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- siyuan
