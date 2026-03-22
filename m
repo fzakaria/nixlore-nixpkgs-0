@@ -1,18 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncstdlib: 3.13.3 -> 3.14.0
-Date: Sun, 22 Mar 2026 00:11:14 +0000
-Message-ID: <501837.c4104986081@nixpkgs.nixlore.dev>
-In-Reply-To: <501837@nixpkgs.nixlore.dev>
-References: <501837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shrinkray: 26.2.20.0 -> 26.3.17.0
+Date: Sun, 22 Mar 2026 00:13:43 +0000
+Message-ID: <501856.r3987195804@nixpkgs.nixlore.dev>
+In-Reply-To: <501856@nixpkgs.nixlore.dev>
+References: <501856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501837#issuecomment-4104986081
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501856#pullrequestreview-3987195804
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would we just add `disable = ...` to packages like `python314.deal-solver` which seem to not support it now?
+Approved.
 
-No need to deal with that in this PR.
-But let's ping its maintainer @gador.
+shrinkray is currently broken at runtime, but #502007 fixes it with or without this upgrade, so we might as well take it.
+
+Reviewed-by: andersk <andersk@users.noreply.github.com>
