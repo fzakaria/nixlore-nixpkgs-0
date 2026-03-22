@@ -1,33 +1,19 @@
-From: "Sim-hu" <gisa0142@gmail.com>
+From: "Sim-hu" <Sim-hu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigen: fix broken homepage link
-Date: Sun, 22 Mar 2026 11:34:33 +0000
-Message-ID: <502179.patch.4ff338c21cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <502179@nixpkgs.nixlore.dev>
-References: <502179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amtterm: fix broken homepage link
+Date: Sun, 22 Mar 2026 11:34:53 +0000
+Message-ID: <502180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502179/commits/4ff338c21cbfad515ca789f00be2c6c31d8eaa8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502180
 X-GitHub-Login: Sim-hu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous homepage at antigen.sharats.me has an expired SSL
-certificate. Updated to point to the GitHub repository instead.
----
- pkgs/by-name/an/antigen/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The previous homepage at `https://www.kraxel.org/cgit/amtterm/` returns a 404. The package source is already fetched from the GitHub mirror at `kraxel/amtterm`, so this updates the homepage to point there instead.
 
-diff --git a/pkgs/by-name/an/antigen/package.nix b/pkgs/by-name/an/antigen/package.nix
-index 4082d2a20e65..9f0fdde85c31 100644
---- a/pkgs/by-name/an/antigen/package.nix
-+++ b/pkgs/by-name/an/antigen/package.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Plugin manager for zsh";
--    homepage = "https://antigen.sharats.me/";
-+    homepage = "https://github.com/zsh-users/antigen";
-     license = lib.licenses.mit;
-   };
- })
+Ref #60004
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502180
+base-commit: e1e423f183cde97926ac113d8a4de5a5042a7264
