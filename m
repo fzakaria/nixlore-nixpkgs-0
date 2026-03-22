@@ -1,38 +1,39 @@
 From: "Danylo Kondratiev" <danylo@posteo.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] guile-json-rpc: 0.5.0 -> 0.6.1
-Date: Sun, 22 Mar 2026 10:45:14 +0000
-Message-ID: <502169.patch.6bd3b5e9ed14@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] guile-srfi-145: 0-unstable-2023-06-04 -> 0-unstable-2025-08-11
+Date: Sun, 22 Mar 2026 10:45:15 +0000
+Message-ID: <502169.patch.30f607a2cc4e@nixpkgs.nixlore.dev>
 In-Reply-To: <502169@nixpkgs.nixlore.dev>
 References: <502169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502169/commits/6bd3b5e9ed1451c261592cd3b920a82a7aae7f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502169/commits/30f607a2cc4e237fc8c1040216f86ee56cfbe9e9
 X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-json-rpc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gu/guile-srfi-145/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-json-rpc/package.nix b/pkgs/by-name/gu/guile-json-rpc/package.nix
-index 6fb0522f4474..c503e70e8eba 100644
---- a/pkgs/by-name/gu/guile-json-rpc/package.nix
-+++ b/pkgs/by-name/gu/guile-json-rpc/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/gu/guile-srfi-145/package.nix b/pkgs/by-name/gu/guile-srfi-145/package.nix
+index c8b48bbb2bb4..822101d5468b 100644
+--- a/pkgs/by-name/gu/guile-srfi-145/package.nix
++++ b/pkgs/by-name/gu/guile-srfi-145/package.nix
+@@ -7,13 +7,13 @@
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "guile-json-rpc";
--  version = "0.5.0";
-+  version = "0.6.1";
+ stdenv.mkDerivation {
+   pname = "guile-srfi-145";
+-  version = "0-unstable-2023-06-04";
++  version = "0-unstable-2025-08-11";
  
    src = fetchFromCodeberg {
      owner = "rgherdt";
-     repo = "scheme-json-rpc";
-     tag = finalAttrs.version;
--    hash = "sha256-xCykgq0L6PDqjXfNwsqV9u1nFiK9t+qCUgIgzZoIsxc=";
-+    hash = "sha256-3Wb3ZtcFQCOESe0Yq4cEG2jJ4+dOjlf9LKrclHhpkbU=";
+     repo = "srfi";
+-    rev = "e598c28eb78e9c3e44f5c3c3d997ef28abb6f32e";
+-    hash = "sha256-kvM2v/nDou0zee4+qcO5yN2vXt2y3RUnmKA5S9iKFE0=";
++    rev = "1f78a684e73c8d82fdd116716e341bc177e8d229";
++    hash = "sha256-mVIAg3QrH6+0VFWZ22KHGhxMn8lRYHj154b7YQf+maE=";
    };
  
    strictDeps = true;
