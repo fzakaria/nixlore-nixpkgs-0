@@ -1,12 +1,12 @@
 From: "NullString1" <NullString1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] objection: fix missing android dependencies and objection agent
-Date: Sun, 22 Mar 2026 19:51:21 +0000
-Message-ID: <498541.rc2971994047@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2026 19:52:05 +0000
+Message-ID: <498541.rc2971994903@nixpkgs.nixlore.dev>
 In-Reply-To: <498541.rc2970029185@nixpkgs.nixlore.dev>
 References: <498541@nixpkgs.nixlore.dev> <498541.rc2970029185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498541#discussion_r2971994047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498541#discussion_r2971994903
 X-GitHub-Login: NullString1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
