@@ -1,48 +1,35 @@
-From: "Siphcy" <Siphcy@users.noreply.github.com>
+From: "Siphcy" <boxpinton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calcli: init at 0.1.2
-Date: Sun, 22 Mar 2026 09:43:04 +0000
-Message-ID: <502158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add siphcy
+Date: Sun, 22 Mar 2026 09:43:05 +0000
+Message-ID: <502158.patch.1d14494a48a7@nixpkgs.nixlore.dev>
+In-Reply-To: <502158@nixpkgs.nixlore.dev>
+References: <502158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502158/commits/1d14494a48a79a71edb805e53066a0ef9a4e7893
 X-GitHub-Login: Siphcy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/Siphcy/calcli
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+maintainers: fixed id type
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502158
-base-commit: 5f37d1b7dedc9657004027fa101fc2c0b781e133
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fca8333325bf..09a6c947271b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25080,6 +25080,11 @@
+     githubId = 42943030;
+     email = "ayfpan@ucla.edu";
+   };
++  siphcy = {
++    name = "Siphcy";
++    github = "Siphcy";
++    githubId = 97303914;
++  };
+   sir4ur0n = {
+     github = "sir4ur0n";
+     githubId = 1204125;
