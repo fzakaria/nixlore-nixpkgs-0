@@ -1,26 +1,15 @@
-From: "PRESFIL" <PRESFIL@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] throne: 1.0.13 -> 1.1.2
-Date: Sun, 22 Mar 2026 08:10:08 +0000
-Message-ID: <489883.c4105770637@nixpkgs.nixlore.dev>
-In-Reply-To: <489883@nixpkgs.nixlore.dev>
-References: <489883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overturemaps: 0.17.0 -> 0.19.0
+Date: Sun, 22 Mar 2026 09:46:50 +0000
+Message-ID: <489580.merged.1774172810@nixpkgs.nixlore.dev>
+In-Reply-To: <489580@nixpkgs.nixlore.dev>
+References: <489580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489883#issuecomment-4105770637
-X-GitHub-Login: PRESFIL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489580
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I switched to yours `nixpkgs` fork. I can't fully test TUN-mode because can't enable DNS-hijack:
-
-- https://github.com/throneproj/Throne/issues/1295
-
-Without DNS-hijack I getting following error:
-
-```
-ERROR[0000] dns/underlying[dns-direct]: No default interface
-```
-
-We might even have to wait until 1.1.2 because it's a cross-platform bug,
-hopefully there will be a minor release in Throne to fix it.
+Merged into master as c122ee2306d32b7e801c075782f538dcfbe64571.
