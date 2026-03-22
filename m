@@ -1,15 +1,27 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] anytype: 0.53.1 -> 0.54.2
-Date: Sat, 21 Mar 2026 17:51:25 +0000
-Message-ID: <492818.closed.1774115485@nixpkgs.nixlore.dev>
-In-Reply-To: <492818@nixpkgs.nixlore.dev>
-References: <492818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flower: init at 0.0.1
+Date: Sun, 22 Mar 2026 08:49:37 +0000
+Message-ID: <492868.rc2971266443@nixpkgs.nixlore.dev>
+In-Reply-To: <492868.patch.4d29ff06b3ff@nixpkgs.nixlore.dev>
+References: <492868@nixpkgs.nixlore.dev> <492868.patch.4d29ff06b3ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492818
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492868#discussion_r2971266443
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/fl/flower/package.nix b/pkgs/by-name/fl/flower/package.nix
+> @@ -0,0 +1,146 @@
+> [...]
+> +  cmake,
+> +  zlib,
+> +  cacert,
+> +}:
+> +
+> +let
+> +  pname = "flower";
+> +  version = "0.0.1";
+
+Where is this version taken from? I don't see any tagged releases in the repo.
