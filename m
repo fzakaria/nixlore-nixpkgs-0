@@ -1,31 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.greenplanet-energy-api: don't test coverage
-Date: Sun, 22 Mar 2026 18:58:14 +0000
-Message-ID: <502273.c4106787815@nixpkgs.nixlore.dev>
-In-Reply-To: <502273@nixpkgs.nixlore.dev>
-References: <502273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komikku: 1.105.0 -> 50.0.1
+Date: Sun, 22 Mar 2026 19:00:56 +0000
+Message-ID: <502279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502273#issuecomment-4106787815
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502279
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://codeberg.org/valos/Komikku/releases/tag/v50.0.0
+https://codeberg.org/valos/Komikku/compare/v1.105.0...v50.0.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 502273`
-Commit: `ca7652a21b702d416bdf5d699e3cbb4dc6a5b949`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.greenplanet-energy-api
-- python313Packages.greenplanet-energy-api.dist
-- python314Packages.greenplanet-energy-api
-- python314Packages.greenplanet-energy-api.dist
-- tests.home-assistant-component-tests.green_planet_energy
+GitHub: https://github.com/NixOS/nixpkgs/pull/502279
+base-commit: c4b21248f8a010f0a5e089c54c5f3d357fdce67d
