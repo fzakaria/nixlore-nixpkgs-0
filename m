@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigen: fix broken homepage link
-Date: Sun, 22 Mar 2026 22:02:32 +0000
-Message-ID: <502179.r3988658512@nixpkgs.nixlore.dev>
-In-Reply-To: <502179@nixpkgs.nixlore.dev>
-References: <502179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardopc: fix broken homepage link
+Date: Sun, 22 Mar 2026 22:02:40 +0000
+Message-ID: <502178.r3988658642@nixpkgs.nixlore.dev>
+In-Reply-To: <502178@nixpkgs.nixlore.dev>
+References: <502178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502179#pullrequestreview-3988658512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502178#pullrequestreview-3988658642
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
