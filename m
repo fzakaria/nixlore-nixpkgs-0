@@ -1,37 +1,29 @@
-From: "GnomedDev" <daisy2005thomas@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] azahar: Run preInstall and postInstall in installPhase
-Date: Sun, 22 Mar 2026 11:35:43 +0000
-Message-ID: <502181.patch.1fefaf1db20c@nixpkgs.nixlore.dev>
-In-Reply-To: <502181@nixpkgs.nixlore.dev>
-References: <502181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: 0.2.1 -> 0.2.8
+Date: Sun, 22 Mar 2026 11:35:54 +0000
+Message-ID: <502157.c4106073234@nixpkgs.nixlore.dev>
+In-Reply-To: <502157@nixpkgs.nixlore.dev>
+References: <502157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502181/commits/1fefaf1db20c30f5cfeee339f6d420ea7e04d26c
-X-GitHub-Login: GnomedDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502157#issuecomment-4106073234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azahar/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-index 2aae283d6e8c..0edc749c12e1 100644
---- a/pkgs/by-name/az/azahar/package.nix
-+++ b/pkgs/by-name/az/azahar/package.nix
-@@ -148,10 +148,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   installPhase = optionalString stdenv.isDarwin ''
-+    runHook preInstall
-+
-     mkdir -p $out/Applications $out/bin
- 
-     cp ./bin/Release/${finalAttrs.pname}-room $out/bin
-     cp -r ./bin/Release/${finalAttrs.pname}.app $out/Applications
-+
-+    runHook postInstall
-   '';
- 
-   preFixup = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
