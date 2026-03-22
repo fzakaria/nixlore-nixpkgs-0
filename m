@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/node/import-npm-lock: use printf instead of echo
-Date: Sun, 22 Mar 2026 15:04:29 +0000
-Message-ID: <502187.merged.1774191869@nixpkgs.nixlore.dev>
-In-Reply-To: <502187@nixpkgs.nixlore.dev>
-References: <502187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] siyuan: 3.5.4 -> 3.6.1
+Date: Sun, 22 Mar 2026 15:05:49 +0000
+Message-ID: <502223.r3988226051@nixpkgs.nixlore.dev>
+In-Reply-To: <502223@nixpkgs.nixlore.dev>
+References: <502223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502187
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502223#pullrequestreview-3988226051
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c553d3eaba2f6dabfa8647ed180690a9bf969ed9.
+Approved.
+
+LGTM, Thanks for backporting!
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
