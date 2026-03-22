@@ -1,39 +1,15 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.1.7.31-34366 -> 4.1.8.29-36603 for darwin
-Date: Sun, 22 Mar 2026 01:40:53 +0000
-Message-ID: <502088.patch.83dd021f6891@nixpkgs.nixlore.dev>
-In-Reply-To: <502088@nixpkgs.nixlore.dev>
-References: <502088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euphonica: 0.98.1-beta.1 -> 0.99.1-beta
+Date: Sun, 22 Mar 2026 01:40:55 +0000
+Message-ID: <502067.merged.1774143655@nixpkgs.nixlore.dev>
+In-Reply-To: <502067@nixpkgs.nixlore.dev>
+References: <502067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502088/commits/83dd021f68911c761ff68bca9b8bbdca09c41c2c
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index a265c5ae7384..dafc0e61d4d1 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.1.7.31-34366";
-+          version = "4.1.8.29-36603";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-oU1qypU24wiHSdUo8H76A1hxKCDf3I3Fq/4xbNGbjDo=";
-+            hash = "sha256-QwWXDyJjqN2CB1dOZTb5Uv4qU4y8klUlsUS1Ny6M/ac=";
-           };
-         };
-     in
+Merged into master as 69804fe56d505bdcfcd3f2bb9661bebcb2a1d5ec.
