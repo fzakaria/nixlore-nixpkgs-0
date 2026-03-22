@@ -1,24 +1,20 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] build-support/trivial-builders: use structuredAttrs instead of passAsFile
-Date: Sun, 22 Mar 2026 16:43:48 +0000
-Message-ID: <498935.rc2971751203@nixpkgs.nixlore.dev>
-In-Reply-To: <498935.rc2930479131@nixpkgs.nixlore.dev>
-References: <498935@nixpkgs.nixlore.dev> <498935.rc2930479131@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2026 16:49:28 +0000
+Message-ID: <498935.c4106579928@nixpkgs.nixlore.dev>
+In-Reply-To: <498935@nixpkgs.nixlore.dev>
+References: <498935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935#discussion_r2971751203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935#issuecomment-4106579928
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -142,6 +143,9 @@ rec {
->              // derivationArgs.meta or { };
->            passthru = passthru // derivationArgs.passthru or { };
->          }
-> +        // optionalAttrs (!__structuredAttrs) {
-> +          passAsFile = [ "text" ] ++ derivationArgs.passAsFile;
-> +        }
+Most of those PR should require less thinking now; the previous complicated handling of `structuredAttrs` doesn't seem to be necessary as there was already a fallback in place in case `$textPath` doesn't exist. I now only replaced `echo -n` with `printf "%s"` for better handling of large arguments in that part of the code.
 
-I think you were right about your other command and thus we don't need this.
+* If `__structuredAttrs` is true, `$textPath` won't exist, but `$text` will be passed safely via `.attrs.sh` anyway.
+* If `__structuredAttrs` is false, `passAsFile` will work as before.
+
+`writeCBin` seems trivial to migrate to `__structuredAttrs` completely, while `symlinkJoin` needs some thinking but currently does *not* work with `__structuredAttrs` so I've chosen to force it to `false` for now while I work on it, but I can leave that part out.
