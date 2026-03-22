@@ -1,41 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.31 -> 0.5.0, add update script
-Date: Sun, 22 Mar 2026 18:55:35 +0000
-Message-ID: <495854.rc2971922116@nixpkgs.nixlore.dev>
-In-Reply-To: <495854.rc2971879058@nixpkgs.nixlore.dev>
-References: <495854@nixpkgs.nixlore.dev> <495854.rc2971879058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: add krunkit to PATH on aarch64-darwin
+Date: Sun, 22 Mar 2026 19:52:36 +0000
+Message-ID: <496002.merged.1774209156@nixpkgs.nixlore.dev>
+In-Reply-To: <496002@nixpkgs.nixlore.dev>
+References: <496002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495854#discussion_r2971922116
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
-> @@ -125,20 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -            || (echo "${cmakeKey} differs from expected version!"; exit 1)
-> -        '';
-> -      in
-> -      (versionCheck "OBJECTS" objects-version)
-> -      + (versionCheck "OPENMSX" openmsx-version)
-> -      + (versionCheck "OPENSFX" opensfx-version)
-> -      + (versionCheck "TITLE_SEQUENCE" title-sequences-version)
-> -    );
-
-How about something like this? Builds just fine.
-
-``` nix
-  preConfigure =
-    let
-      versionCheck = assetKey: url: ''
-        grep -qF '"${url}"' assets.json \
-          || (echo "${assetKey} differs from expected version!"; exit 1)
-      '';
-    in
-    (versionCheck "objects" objects.url)
-    + (versionCheck "openmusic" openmusic.url)
-    + (versionCheck "opensfx" opensfx.url)
-    + (versionCheck "title-sequences" title-sequences.url);
-```
+Merged into master as 323314d3f409428e69ccd4eaecc15a92935789d6.
