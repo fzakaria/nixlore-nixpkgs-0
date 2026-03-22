@@ -1,46 +1,32 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.filebytes: fetch `src` from GitHub
-Date: Sun, 22 Mar 2026 10:26:53 +0000
-Message-ID: <502166.patch.fc1206e1f761@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.filebytes: fix `meta.license`
+Date: Sun, 22 Mar 2026 10:26:54 +0000
+Message-ID: <502166.patch.468b4dc4f9ec@nixpkgs.nixlore.dev>
 In-Reply-To: <502166@nixpkgs.nixlore.dev>
 References: <502166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502166/commits/fc1206e1f7612e05f31583f264126602a69a0875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502166/commits/468b4dc4f9ec0b8231880b3a5a78f3308f133f16
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sashs/filebytes/blob/v0.10.2/COPYING
 ---
- pkgs/development/python-modules/filebytes/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/filebytes/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/filebytes/default.nix b/pkgs/development/python-modules/filebytes/default.nix
-index 2a7a73578ae0..7cc04c3f03cd 100644
+index 7cc04c3f03cd..92866eedeaf2 100644
 --- a/pkgs/development/python-modules/filebytes/default.nix
 +++ b/pkgs/development/python-modules/filebytes/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   fetchpatch,
- }:
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
  
-@@ -10,9 +10,11 @@ buildPythonPackage rec {
-   version = "0.10.2";
-   format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0h97i6h525hg401dvvaa5krxi184qpvldbdn0izmirvr9pvh4hkn";
-+  src = fetchFromGitHub {
-+    owner = "sashs";
-+    repo = "filebytes";
-+    tag = "v${version}";
-+    hash = "sha256-8DGVCqWnEiqLCKWAYWrAjr50ZB6SMPMH+VqMqpALnVo=";
+   meta = {
+     homepage = "https://scoding.de/filebytes-introduction";
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.bsd3;
+     description = "Scripts to parse ELF, PE, Mach-O and OAT (Android Runtime)";
+     maintainers = with lib.maintainers; [ bennofs ];
    };
- 
-   patches = [
