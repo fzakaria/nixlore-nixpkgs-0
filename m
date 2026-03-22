@@ -1,15 +1,17 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.fetchNupkg: neutralize avalonia.buildservices
-Date: Sun, 22 Mar 2026 16:59:35 +0000
-Message-ID: <500497.c4106594934@nixpkgs.nixlore.dev>
-In-Reply-To: <500497@nixpkgs.nixlore.dev>
-References: <500497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.fetchNupkg: use patchcil in avalonia.x11 override and add more libs
+Date: Sun, 22 Mar 2026 17:02:43 +0000
+Message-ID: <500511.c4106599736@nixpkgs.nixlore.dev>
+In-Reply-To: <500511@nixpkgs.nixlore.dev>
+References: <500511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500497#issuecomment-4106594934
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500511#issuecomment-4106599736
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, darwin builds fail (due to sandboxing?): https://github.com/NixOS/nixpkgs/pull/489579#issuecomment-3887876730
+> I was thinking about this and it's probably overkill to keep this unconditionally.  It shouldn't be too hard to do a basic check of all these apps and add it to the ones that need it.
+
+Couldn't we instead run patchcil on the final app derivation instead of in overrides? I somehow feel like this might be another dependency with DllImports (although it could also be one doing `NativeLibrary` shenanigans)
