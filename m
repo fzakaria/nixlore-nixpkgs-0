@@ -1,15 +1,25 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "Knuspii" <Knuspii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsbck: 1.0.2 -> 1.0.3
-Date: Sun, 22 Mar 2026 21:00:21 +0000
-Message-ID: <502305.c4106978045@nixpkgs.nixlore.dev>
-In-Reply-To: <502305@nixpkgs.nixlore.dev>
-References: <502305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calcli: init at 0.1.2
+Date: Sun, 22 Mar 2026 21:00:56 +0000
+Message-ID: <502158.r3988603214@nixpkgs.nixlore.dev>
+In-Reply-To: <502158@nixpkgs.nixlore.dev>
+References: <502158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502305#issuecomment-4106978045
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502158#pullrequestreview-3988603214
+X-GitHub-Login: Knuspii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+I've tested this using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] **Builds successfully** on `x86_64-linux`.
+- [x] **Basic checks**:
+  - `calcli -e 2+2` outputs `4`.
+  - `calcli --help` also works.
+
+Everything looks good to me! 👍
+
+Reviewed-by: Knuspii <Knuspii@users.noreply.github.com>
