@@ -1,15 +1,28 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HomeBox has an Auth Rate Limit Bypass via IP Spoofing
-Date: Sun, 22 Mar 2026 17:42:44 +0000
-Message-ID: <496660.closed.1774201364@nixpkgs.nixlore.dev>
-In-Reply-To: <496660@nixpkgs.nixlore.dev>
-References: <496660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.4.22 -> 6.5.9
+Date: Sun, 22 Mar 2026 17:58:08 +0000
+Message-ID: <496916.rc2971845159@nixpkgs.nixlore.dev>
+In-Reply-To: <496916.patch.20a971a14bfe@nixpkgs.nixlore.dev>
+References: <496916@nixpkgs.nixlore.dev> <496916.patch.20a971a14bfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496660
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496916#discussion_r2971845159
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+> @@ -5,44 +5,45 @@
+> [...]
+>    fetchNpmDeps,
+>    buildPackages,
+> -  php84,
+> +  php85,
+>    nixosTests,
+>    nix-update-script,
+>    dataDir ? "/var/lib/firefly-iii",
+> +  php' ? php85,
+
+```suggestion
+```
