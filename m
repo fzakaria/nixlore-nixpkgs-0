@@ -1,47 +1,80 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] siyuan: 3.6.0 -> 3.6.1
-Date: Sun, 22 Mar 2026 14:21:51 +0000
-Message-ID: <502223.patch.b83d6ed4f117@nixpkgs.nixlore.dev>
-In-Reply-To: <502223@nixpkgs.nixlore.dev>
-References: <502223@nixpkgs.nixlore.dev>
+Subject: aarch64-darwin: dotnet-sdk 8.0.419 aborts in ICU during `dotnet --info` (breaks wrapped installCheck)
+Date: Sun, 22 Mar 2026 14:23:01 +0000
+Message-ID: <502224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502223/commits/b83d6ed4f11734c9e0b9142da17e78e3d617c50d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502224
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68c6bc9644c05251c8ea138bdced7baa27c2a050)
----
- pkgs/by-name/si/siyuan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
-index 97749a37da01..9e753db8d9c5 100644
---- a/pkgs/by-name/si/siyuan/package.nix
-+++ b/pkgs/by-name/si/siyuan/package.nix
-@@ -35,20 +35,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "siyuan";
--  version = "3.6.0";
-+  version = "3.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "siyuan-note";
-     repo = "siyuan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0CP9ypx1w2s949oDYYvv96p8xvhPZs5y1FLWoUBN5r4=";
-+    hash = "sha256-Qsqg6WKfpPOZwvH6aFcDVjIAJcBckClqE/1g92JvR2M=";
-   };
- 
-   kernel = buildGoModule {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/kernel";
--    vendorHash = "sha256-IAkohYOF8s8NFsy/fagVXddtym6URop6tvEIB6H8gI0=";
-+    vendorHash = "sha256-R+/njKBraRPgWLnhBXy969ILA/fn0wyq6OkYgJnS1WM=";
- 
-     patches = [
-       (replaceVars ./set-pandoc-path.patch {
+`dotnet-sdk 8.0.419` crashes with `Abort trap: 6` on `aarch64-darwin` (macOS 26.4) when running `dotnet --info`. This breaks the `installCheckPhase` of `dotnet-sdk-wrapped`, which runs `HOME=$(mktemp -d) $out/bin/dotnet --info`.
+
+The crash occurs in ICU's locale initialization. Setting `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` bypasses ICU and allows `dotnet --info` to complete successfully — this is a workaround, not a fix.
+
+This appears distinct from #294088, which maintainers have scoped to Rosetta/x86_64-darwin hang behavior.
+
+## Steps To Reproduce
+
+On aarch64-darwin (macOS 26.4), building `dotnetCorePackages.sdk_8_0` (which produces `dotnet-sdk-wrapped-8.0.419`) from source triggers the failure during `installCheckPhase`. This assumes the package is not already present in the local store.
+```bash
+nix build github:NixOS/nixpkgs/9cf7092bdd60#dotnetCorePackages.sdk_8_0 --no-substitute
+```
+The crash also reproduces outside the Nix build sandbox using the nix-packaged SDK directly:
+```bash
+# Fails with exit 134 (SIGABRT)
+nix shell github:NixOS/nixpkgs/9cf7092bdd60#dotnetCorePackages.sdk_8_0 --command sh -c 'HOME=$(mktemp -d) dotnet --info'
+
+# Succeeds when ICU is bypassed (workaround, not a fix)
+nix shell github:NixOS/nixpkgs/9cf7092bdd60#dotnetCorePackages.sdk_8_0 --command sh -c 'DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 HOME=$(mktemp -d) dotnet --info'
+```
+## Build log
+```
+Running phase: installCheckPhase
+.NET SDK:
+ Version:           8.0.419
+ Commit:            dd994f60cd
+/nix/store/.../stdenv-darwin/setup: line 1774: 16561 Abort trap: 6   HOME=$(mktemp -d) $out/bin/dotnet --info
+```
+## Crash analysis
+
+The macOS crash report shows the faulting thread aborting inside ICU:
+```
+abort()
+  <- icu::Locale::Payload::move(icu::Locale::Payload&&)
+    <- icu::Locale::Locale(icu::Locale&&)
+      <- icu::number::UnlocalizedNumberFormatter(...)
+        <- icu::number::impl::NumberPropertyMapper::create(...)
+          <- icu::DecimalFormat::touch(...)
+            <- icu::DecimalFormat::DecimalFormat(...)
+              <- icu::NumberFormat::makeInstance(...)
+                <- unum_open
+                  <- GetLocaleInfoDecimalFormatSymbol
+                    <- GlobalizationNative_GetLocaleInfoString
+```
+`DYLD_PRINT_LIBRARIES=1` output shows both the system ICU and the Nix-packaged ICU (76) are loaded into the process:
+```
+/usr/lib/libicucore.A.dylib                          (system)
+/nix/store/.../ICU-76104.4/lib/libicucore.A.dylib    (nix)
+/nix/store/.../ICU-76104.4/lib/libicuuc.76.1.dylib   (nix)
+/nix/store/.../ICU-76104.4/lib/libicudata.76.1.dylib (nix)
+/nix/store/.../ICU-76104.4/lib/libicui18n.76.1.dylib (nix)
+```
+Both system and Nix ICU libraries are present in the process. It is unclear whether that mixed loading is causal, but it seems relevant.
+
+## Impact
+
+This can break downstream source builds that need .NET SDK 8 on `aarch64-darwin`. Observed downstream failure: `prowlarr`.
+
+## System information
+
+- System: `aarch64-darwin`
+- macOS: 26.4 (25E241) — Darwin 25.4.0
+- Nixpkgs: unstable, revision `9cf7092bdd60` (`26.05pre964972`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502224
