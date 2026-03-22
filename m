@@ -1,17 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.optimum: update dependencies
-Date: Sun, 22 Mar 2026 09:25:56 +0000
-Message-ID: <501969.r3987946214@nixpkgs.nixlore.dev>
-In-Reply-To: <501969@nixpkgs.nixlore.dev>
-References: <501969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
+Date: Sun, 22 Mar 2026 09:26:10 +0000
+Message-ID: <502043.rc2971300322@nixpkgs.nixlore.dev>
+In-Reply-To: <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
+References: <502043@nixpkgs.nixlore.dev> <502043.patch.500d95ecc298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501969#pullrequestreview-3987946214
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#discussion_r2971300322
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/jw/jwt_tool/package.nix b/pkgs/by-name/jw/jwt_tool/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  pname = "jwt_tool";
+> +  version = "2.3.0";
+> +  format = "other";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ticarpi";
+> +    repo = "jwt_tool";
+> +    tag = "v${version}";
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
