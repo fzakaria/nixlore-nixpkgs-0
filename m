@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gephipy: init at 0.0.2
-Date: Sun, 22 Mar 2026 04:28:09 +0000
-Message-ID: <501711.c4105444507@nixpkgs.nixlore.dev>
-In-Reply-To: <501711@nixpkgs.nixlore.dev>
-References: <501711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rpy2-robjects: 3.6.3 -> 3.6.4
+Date: Sun, 22 Mar 2026 05:42:59 +0000
+Message-ID: <501559.closed.1774158179@nixpkgs.nixlore.dev>
+In-Reply-To: <501559@nixpkgs.nixlore.dev>
+References: <501559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501711#issuecomment-4105444507
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501559
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also squash commits, only two should remain: new maintainer and new package
+Closed without merging.
