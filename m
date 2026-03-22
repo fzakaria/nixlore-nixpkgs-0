@@ -1,44 +1,39 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] etcd_3_4: 3.4.39 -> 3.4.42
-Date: Sun, 22 Mar 2026 14:01:09 +0000
-Message-ID: <502215.patch.77ea61a3a5f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] etcd_3_5: 3.5.27 -> 3.5.28
+Date: Sun, 22 Mar 2026 14:01:10 +0000
+Message-ID: <502215.patch.324374f8c06e@nixpkgs.nixlore.dev>
 In-Reply-To: <502215@nixpkgs.nixlore.dev>
 References: <502215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502215/commits/77ea61a3a5f6fc35f97fa9872cbda562462e6433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502215/commits/324374f8c06e377c7790fbedd15c09e6a0ea7350
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/etcd-io/etcd/compare/v3.4.39...v3.4.42
 ---
- pkgs/by-name/et/etcd_3_4/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/et/etcd_3_5/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/et/etcd_3_4/package.nix b/pkgs/by-name/et/etcd_3_4/package.nix
-index 9d300f6a94e2..bba5518bc5b1 100644
---- a/pkgs/by-name/et/etcd_3_4/package.nix
-+++ b/pkgs/by-name/et/etcd_3_4/package.nix
-@@ -7,17 +7,17 @@
+diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
+index f7e7021f817e..6378c409d76d 100644
+--- a/pkgs/by-name/et/etcd_3_5/package.nix
++++ b/pkgs/by-name/et/etcd_3_5/package.nix
+@@ -8,11 +8,11 @@
+ }:
  
- buildGoModule rec {
-   pname = "etcd";
--  version = "3.4.39";
-+  version = "3.4.42";
+ let
+-  version = "3.5.27";
+-  etcdSrcHash = "sha256-ne0uKpS7KQL/Efi5sMdnD8PQl5phDivBEM1PrsSxVf4=";
+-  etcdServerVendorHash = "sha256-6vu0ttbes5uN+m/tW/zuPZgyc1z+VcNpoJauykxBUUY=";
+-  etcdUtlVendorHash = "sha256-Z8Rc19p5Sigg71/r9yURE6LNHqHjah3b/ZfxI0nH4qc=";
+-  etcdCtlVendorHash = "sha256-uAo50jN69YKuW3NCRtc9HE8AnqKWtZQ+sJvwgw1BJj0=";
++  version = "3.5.28";
++  etcdSrcHash = "sha256-D4c+YfNQATW8/9m/5edPKtG9qQa8MxpbpDTCZY6cvA4=";
++  etcdServerVendorHash = "sha256-IiGoG/5HJBZXhWhluK1uQVOXRk2I4VDokT7EcjhEnWU=";
++  etcdUtlVendorHash = "sha256-mUzwpxAsUhXdK70BwtjWJqjzLpDnNFNXW6tHP81c72w=";
++  etcdCtlVendorHash = "sha256-Bn3mirDqs9enpNTlp65YWiQRKpc+B6wD33b0xkaqSKE=";
  
    src = fetchFromGitHub {
      owner = "etcd-io";
-     repo = "etcd";
-     rev = "v${version}";
--    hash = "sha256-S1aNEd7pPgSu8vFhXIYFjEvfBG3OtmuKCvD5Zgj0m30=";
-+    hash = "sha256-Ue5Mcksy3LiXLaVdxNz83V9qrxQfzxL5kw4rZobYcvY=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-CqeSRyWDw1nCKlAI46iJXT5XjI3elxufx87QIlHwp1w=";
-+  vendorHash = "sha256-DqKVZ4Z2RMRwi4Z/6Rh3SE6NSyuHePSYrIM7sPyPC74=";
- 
-   preBuild = ''
-     go mod tidy
