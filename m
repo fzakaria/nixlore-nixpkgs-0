@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.5.10 -> 3.6.0
-Date: Sun, 22 Mar 2026 02:47:22 +0000
-Message-ID: <500300.c4105173205@nixpkgs.nixlore.dev>
-In-Reply-To: <500300@nixpkgs.nixlore.dev>
-References: <500300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-switch-cli: init at 5.0.1
+Date: Sun, 22 Mar 2026 04:03:53 +0000
+Message-ID: <500302.rc2970847731@nixpkgs.nixlore.dev>
+In-Reply-To: <500302.rc2966040256@nixpkgs.nixlore.dev>
+References: <500302@nixpkgs.nixlore.dev> <500302.rc2966040256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500300#issuecomment-4105173205
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500302#discussion_r2970847731
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/cc/cc-switch-cli/package.nix b/pkgs/by-name/cc/cc-switch-cli/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "cc-switch-cli";
+> +  version = "5.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "SaladDay";
+> +    repo = "cc-switch-cli";
+> +    rev = "v${finalAttrs.version}";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-500300-to-release-25.11 origin/release-25.11
-cd .worktree/backport-500300-to-release-25.11
-git switch --create backport-500300-to-release-25.11
-git cherry-pick -x ee02688302e986ac507db6347298c524bf1250c5
-```
+Good catch! Thank you!
