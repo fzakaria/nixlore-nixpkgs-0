@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quake-shareware: init at 1.06
-Date: Sun, 22 Mar 2026 13:35:58 +0000
-Message-ID: <501176.c4106272340@nixpkgs.nixlore.dev>
-In-Reply-To: <501176@nixpkgs.nixlore.dev>
-References: <501176@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.19.4_=E2=86=92_1.20.2,_the-foundati?= =?utf-8?q?on:_1.11.0_=E2=86=92_1.12.0?=
+Date: Sun, 22 Mar 2026 14:21:18 +0000
+Message-ID: <501092.c4106338406@nixpkgs.nixlore.dev>
+In-Reply-To: <501092@nixpkgs.nixlore.dev>
+References: <501092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501176#issuecomment-4106272340
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501092#issuecomment-4106338406
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`taradino` has the shareware switch because it affects the produced executable. If I understood correctly then in case of `ironwail` the exact same binary can play both the regular and shareware version depending on the provided data. In that case I would avoid adding the override option to the package because it will force rebuild just to copy the data. I think a better solution is to create a `buildEnv` wrapper that symlinks both engine and data into a single output, similarly to [zeroad](https://github.com/NixOS/nixpkgs/blob/bbfd20b61d8e16cd361dd55cb8da9652f9987c18/pkgs/by-name/ze/zeroad/package.nix). The engine could be made overridable so that you could do something like `quake-shareware.override { engine = vkquake }`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6601
