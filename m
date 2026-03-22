@@ -1,27 +1,25 @@
 From: "Knuspii" <Knuspii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonar: init at 0.2.9
-Date: Sun, 22 Mar 2026 21:11:45 +0000
-Message-ID: <501774.c4106996384@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2026 21:20:02 +0000
+Message-ID: <501774.r3988621370@nixpkgs.nixlore.dev>
 In-Reply-To: <501774@nixpkgs.nixlore.dev>
 References: <501774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501774#issuecomment-4106996384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501774#pullrequestreview-3988621370
 X-GitHub-Login: Knuspii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I've tested this using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] **Builds successfully** on `x86_64-linux`.
+- [x] **Basic checks**:
+  - `sonar version` outputs `sonar v0.1.8 (linux/amd64)`.
+  - `sonar -h` also works.
 
-Command: `nixpkgs-review pr 501774`
-Commit: `b2f3ebe95db461eb987104eef6961f2d81d2e4b3`
+Everything looks good to me! 👍
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sonar
+Reviewed-by: Knuspii <Knuspii@users.noreply.github.com>
