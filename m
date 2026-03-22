@@ -1,31 +1,25 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heatseeker: 1.10.0 -> 1.10.1
-Date: Sun, 22 Mar 2026 21:47:35 +0000
-Message-ID: <502134.r3988645166@nixpkgs.nixlore.dev>
-In-Reply-To: <502134@nixpkgs.nixlore.dev>
-References: <502134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azahar: Fix packaging issues on MacOS
+Date: Sun, 22 Mar 2026 21:48:35 +0000
+Message-ID: <502181.rc2972141562@nixpkgs.nixlore.dev>
+In-Reply-To: <502181.patch.1fefaf1db20c@nixpkgs.nixlore.dev>
+References: <502181@nixpkgs.nixlore.dev> <502181.patch.1fefaf1db20c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502134#pullrequestreview-3988645166
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502181#discussion_r2972141562
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
+> @@ -145,10 +147,20 @@ stdenv.mkDerivation (finalAttrs: {
+>      (cmakeBool "ENABLE_SSE42" enableSSE42)
+>    ];
+>  
+> +  installPhase = optionalString stdenv.isDarwin ''
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502134`
-Commit: `4bf9a3d67425694c5ee15b7099cd19ae306edc9b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- heatseeker
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+This should either be a `postInstall` or we should run pre- and post-install hooks.
+```suggestion
+  postInstall = optionalString stdenv.isDarwin ''
+```
