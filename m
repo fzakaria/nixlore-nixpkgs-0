@@ -1,17 +1,27 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils: improve error message
-Date: Sun, 22 Mar 2026 06:17:34 +0000
-Message-ID: <502047.r3987790577@nixpkgs.nixlore.dev>
-In-Reply-To: <502047@nixpkgs.nixlore.dev>
-References: <502047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: make LOVE games support darwin or fixed on darwin
+Date: Sun, 22 Mar 2026 06:38:58 +0000
+Message-ID: <501873.rc2971148882@nixpkgs.nixlore.dev>
+In-Reply-To: <501873.rc2971121481@nixpkgs.nixlore.dev>
+References: <501873@nixpkgs.nixlore.dev> <501873.rc2971121481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502047#pullrequestreview-3987790577
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873#discussion_r2971148882
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/_9/_90secondportraits/package.nix b/pkgs/by-name/_9/_90secondportraits/package.nix
+> @@ -70,15 +70,15 @@ stdenv.mkDerivation rec {
+> [...]
+>      runHook postInstall
+>    '';
+>  
+>    meta = {
+>      description = "Silly speed painting game";
+>      mainProgram = "90secondportraits";
+> -    platforms = lib.platforms.linux;
+> +    platforms = lib.platforms.all;
 
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+This is okay but unncessary because the platform checking is implied by the string interpolation.
