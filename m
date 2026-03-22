@@ -1,19 +1,17 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mtkclient: 2.1.2 -> 2.1.4.1 (+ udev, desktop item)
-Date: Sun, 22 Mar 2026 12:35:32 +0000
-Message-ID: <497644.c4106189289@nixpkgs.nixlore.dev>
-In-Reply-To: <497644@nixpkgs.nixlore.dev>
-References: <497644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitool: a72 -> a73
+Date: Sun, 22 Mar 2026 15:52:31 +0000
+Message-ID: <497856.c4106494106@nixpkgs.nixlore.dev>
+In-Reply-To: <497856@nixpkgs.nixlore.dev>
+References: <497856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497644#issuecomment-4106189289
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497856#issuecomment-4106494106
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot that this was still open, will test and ready-for-review this PR most likely today.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Mtkclient also requires kamakiri patch for the kernel, I think we can introduce something like
-
-I personally have little interest in creating and maintaining that module since I wouldn't use it, but feel free to propose one in a separate PR.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6602
