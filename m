@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_serial-studio:_3.1.10-unstable-2025-12-12_?= =?utf-8?q?=E2=86=92_3.2.4?=
-Date: Sun, 22 Mar 2026 23:01:28 +0000
-Message-ID: <500491.rc2972233617@nixpkgs.nixlore.dev>
-In-Reply-To: <500491.patch.fc8d1962a284@nixpkgs.nixlore.dev>
-References: <500491@nixpkgs.nixlore.dev> <500491.patch.fc8d1962a284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
+Date: Sun, 22 Mar 2026 23:45:29 +0000
+Message-ID: <500271.c4107225178@nixpkgs.nixlore.dev>
+In-Reply-To: <500271@nixpkgs.nixlore.dev>
+References: <500271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500491#discussion_r2972233617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4107225178
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serial-studio/package.nix b/pkgs/by-name/se/serial-studio/package.nix
-> @@ -4,29 +4,34 @@
-> [...]
-> +    hash = "sha256-KY7ePFeO29jKnaFbP5IJo1Z/OqldTvmZUGuzZ+yqyK8=";
->    };
->  
->    nativeBuildInputs = [
->      cmake
->      qt6.wrapQtAppsHook
->      pkg-config
-> +    wrapGAppsHook3 # required for FileChooser
-
-We must disable automatic wrapping for gapps and manually add them to wrapQtAppsHook to prevent double wrapping
+No, they can be merged independently (though I'd still want to look over it for that one more time)
