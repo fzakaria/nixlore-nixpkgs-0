@@ -1,17 +1,17 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsbck: 1.0.2 -> 1.0.3
-Date: Sun, 22 Mar 2026 20:53:00 +0000
-Message-ID: <502305.r3988595981@nixpkgs.nixlore.dev>
-In-Reply-To: <502305@nixpkgs.nixlore.dev>
-References: <502305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk11: 11.0.31+0 -> 11.0.31+1
+Date: Sun, 22 Mar 2026 20:55:19 +0000
+Message-ID: <502168.c4106970165@nixpkgs.nixlore.dev>
+In-Reply-To: <502168@nixpkgs.nixlore.dev>
+References: <502168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502305#pullrequestreview-3988595981
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502168#issuecomment-4106970165
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So it turns out 11.0.31 hasn't been released yet. 11.0.31+0 - the version currently on main introduced in https://github.com/NixOS/nixpkgs/commit/2fb78891aeaa6255b279ec8ad93b826799d0cefa - is a pre-release version. It was introduced in order to address issues eith glibc. But instead of doing that we should have backported the fixes for glibc back to 11.0.30.
 
-Reviewed-by: beeb <beeb@users.noreply.github.com>
+Closing this to see if we can make that work.
