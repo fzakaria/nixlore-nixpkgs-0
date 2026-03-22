@@ -1,17 +1,29 @@
-From: "samemrecebi" <samemrecebi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: fix darwin build
-Date: Sun, 22 Mar 2026 00:23:23 +0000
-Message-ID: <501797.c4105003791@nixpkgs.nixlore.dev>
-In-Reply-To: <501797@nixpkgs.nixlore.dev>
-References: <501797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shrinkray: 26.2.20.0 -> 26.3.17.0
+Date: Sun, 22 Mar 2026 00:54:05 +0000
+Message-ID: <501856.c4105043012@nixpkgs.nixlore.dev>
+In-Reply-To: <501856@nixpkgs.nixlore.dev>
+References: <501856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501797#issuecomment-4105003791
-X-GitHub-Login: samemrecebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501856#issuecomment-4105043012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is weird, I've had 2 people build it and it just worked. Not sure why this check was different @SuperSandroBot I'll do some digging. Strip should definitely _not_ run on the icon file.
+@andersk wants to merge this PR.
 
-I disabled stripping in the overlay as a temp fix as I couldn’t get it to build without doing that on aarch64 Darwin
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: andersk is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
