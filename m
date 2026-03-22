@@ -1,69 +1,29 @@
-From: "azban" <me@azban.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvpn3: fix unused result from proto ParseString
-Date: Sun, 22 Mar 2026 00:53:51 +0000
-Message-ID: <502078.patch.39667bac1674@nixpkgs.nixlore.dev>
-In-Reply-To: <502078@nixpkgs.nixlore.dev>
-References: <502078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.23.0 -> 2.23.1
+Date: Sun, 22 Mar 2026 00:54:04 +0000
+Message-ID: <502072.c4105042991@nixpkgs.nixlore.dev>
+In-Reply-To: <502072@nixpkgs.nixlore.dev>
+References: <502072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502078/commits/39667bac1674e067f5b00ff6d533469a354a893d
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502072#issuecomment-4105042991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was previously failing with an "unused-result" error. This patches
-that fix, and builds properly afterwards. A patch has been submitted to
-the development list.
----
- ...lt-from-DcoKeyConfig_ParseFromString.patch | 28 +++++++++++++++++++
- pkgs/by-name/op/openvpn3/package.nix          |  1 +
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/op/openvpn3/0001-handle-result-from-DcoKeyConfig_ParseFromString.patch
+@wangxiaoerYah wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/openvpn3/0001-handle-result-from-DcoKeyConfig_ParseFromString.patch b/pkgs/by-name/op/openvpn3/0001-handle-result-from-DcoKeyConfig_ParseFromString.patch
-new file mode 100644
-index 000000000000..38878fa02c1e
---- /dev/null
-+++ b/pkgs/by-name/op/openvpn3/0001-handle-result-from-DcoKeyConfig_ParseFromString.patch
-@@ -0,0 +1,28 @@
-+From ee192f35d29ecae64dc00b4736e1870274b58cc8 Mon Sep 17 00:00:00 2001
-+From: azban <me@azban.net>
-+Date: Sat, 21 Mar 2026 18:41:34 -0600
-+Subject: [PATCH] handle result from DcoKeyConfig_ParseFromString
-+
-+This previously failed with error unused-result. This checks the result and throws an exception if the parsing fails.
-+---
-+ src/netcfg/netcfg-dco.cpp | 4 +++-
-+ 1 file changed, 3 insertions(+), 1 deletion(-)
-+
-+diff --git a/src/netcfg/netcfg-dco.cpp b/src/netcfg/netcfg-dco.cpp
-+index 290c12a8..f41836bf 100644
-+--- a/src/netcfg/netcfg-dco.cpp
-++++ b/src/netcfg/netcfg-dco.cpp
-+@@ -265,7 +265,9 @@ void NetCfgDCO::method_new_key(GVariant *params)
-+     std::string key_config = glib2::Value::Extract<std::string>(params, 1);
-+ 
-+     DcoKeyConfig dco_kc;
-+-    dco_kc.ParseFromString(base64->decode(key_config));
-++    if (!dco_kc.ParseFromString(base64->decode(key_config))) {
-++        throw NetCfgException("Failed to parse DCO key config");
-++    }
-+ 
-+     auto copyKeyDirection = [](const DcoKeyConfig_KeyDirection &src, KoRekey::KeyDirection &dst)
-+     {
-+-- 
-+2.51.2
-+
-diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
-index d9e8b9ad99a8..58e4e73c1284 100644
---- a/pkgs/by-name/op/openvpn3/package.nix
-+++ b/pkgs/by-name/op/openvpn3/package.nix
-@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Should be fixed in v26: https://codeberg.org/OpenVPN/openvpn3-linux/issues/70
-     ./v25-latest-linux-fix.patch
-+    ./0001-handle-result-from-DcoKeyConfig_ParseFromString.patch
-   ];
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: wangxiaoerYah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wangxiaoerYah is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
