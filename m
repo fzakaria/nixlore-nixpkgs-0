@@ -1,24 +1,24 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.python314: fix build
-Date: Sun, 22 Mar 2026 00:10:49 +0000
-Message-ID: <502058.rc2970590169@nixpkgs.nixlore.dev>
-In-Reply-To: <502058.rc2970528500@nixpkgs.nixlore.dev>
-References: <502058@nixpkgs.nixlore.dev> <502058.rc2970528500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nss_latest: 3.121 -> 3.122
+Date: Sun, 22 Mar 2026 00:11:06 +0000
+Message-ID: <502071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502058#discussion_r2970590169
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -427,6 +427,11 @@ stdenv.mkDerivation (finalAttrs: {
->      # backport fix for https://github.com/python/cpython/issues/95855
->      ./platform-triplet-detection.patch
->    ]
-> +  ++ optionals (static && pythonAtLeast "3.14") [
+Bot-based backport to `release-25.11`, triggered by a label in #501912.
 
-I also felt icky but seeing other patches applied conditionally as well, e.g. `mimetypes.patch`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Will send a staging follow-up if it merges.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502071
+base-commit: 28a4f67cf83abc35c97e13273270ba864d166ec4
