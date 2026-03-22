@@ -1,15 +1,15 @@
-From: "Siphcy" <Siphcy@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calcli: init at 0.1.2
-Date: Sun, 22 Mar 2026 09:40:32 +0000
-Message-ID: <502147.closed.1774172432@nixpkgs.nixlore.dev>
-In-Reply-To: <502147@nixpkgs.nixlore.dev>
-References: <502147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-03-19
+Date: Sun, 22 Mar 2026 09:41:27 +0000
+Message-ID: <502155.merged.1774172487@nixpkgs.nixlore.dev>
+In-Reply-To: <502155@nixpkgs.nixlore.dev>
+References: <502155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502147
-X-GitHub-Login: Siphcy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502155
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as 1b334982300007356d6ab4b87fc124163e595841.
