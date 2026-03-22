@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ok-nick" <ok-nick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] vikunja: 2.1.0 -> 2.2.0
-Date: Sun, 22 Mar 2026 14:52:51 +0000
-Message-ID: <502211.merged.1774191171@nixpkgs.nixlore.dev>
-In-Reply-To: <502211@nixpkgs.nixlore.dev>
-References: <502211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c2patool: 0.26.37 -> 0.26.50
+Date: Sun, 22 Mar 2026 14:54:24 +0000
+Message-ID: <502100.r3988216706@nixpkgs.nixlore.dev>
+In-Reply-To: <502100@nixpkgs.nixlore.dev>
+References: <502100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502211
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502100#pullrequestreview-3988216706
+X-GitHub-Login: ok-nick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ea7647c09fd03ae30dd4c4a4c798a9ce36f35a1c.
+Approved.
+
+Reviewed-by: ok-nick <ok-nick@users.noreply.github.com>
