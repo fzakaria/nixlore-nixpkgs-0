@@ -1,27 +1,45 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: 125 -> 126
-Date: Sun, 22 Mar 2026 01:23:58 +0000
-Message-ID: <494399.c4105075357@nixpkgs.nixlore.dev>
-In-Reply-To: <494399@nixpkgs.nixlore.dev>
-References: <494399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysaunum: init at 0.5.0
+Date: Sun, 22 Mar 2026 20:20:36 +0000
+Message-ID: <494463.c4106917931@nixpkgs.nixlore.dev>
+In-Reply-To: <494463@nixpkgs.nixlore.dev>
+References: <494463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494399#issuecomment-4105075357
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494463#issuecomment-4106917931
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like there's a newer version available: https://github.com/WebAssembly/binaryen/releases/tag/version_128
-> 
-> I removed the patches and was able to build on x86_64-linux, tested against the hello-world project at https://wasm-bindgen.github.io/wasm-bindgen/ and wasm-pack.
-> 
-> ```
-> [INFO]: found wasm-opt at "/nix/store/k868mkl8y6scmx50k9kjhbr4rgcdsf9k-binaryen-128/bin/wasm-opt"
-> [INFO]: Optimizing wasm binaries with `wasm-opt`...
-> [INFO]: Optional fields missing from Cargo.toml: 'repository', 'license'. These are not necessary, but recommended
-> [INFO]: ✨   Done in 3.08s
-> [INFO]: 📦   Your wasm pkg is ready to publish at src/hello-wasm/pkg.
-> ```
+## `nixpkgs-review` result
 
-Also tested and it works on aarch64-darwin with the sandbox enabled.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494463`
+Commit: [`cd42c2221d0671f3e01ccd0b3af77ccef37c8b22`](https://github.com/NixOS/nixpkgs/commit/cd42c2221d0671f3e01ccd0b3af77ccef37c8b22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd42c2221d0671f3e01ccd0b3af77ccef37c8b22..pull/494463/head))
+Merge: [`0adac80312b509be9c2f98058c3edc9a11130ef1`](https://github.com/NixOS/nixpkgs/commit/0adac80312b509be9c2f98058c3edc9a11130ef1)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23411570677
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- python313Packages.pysaunum
+- python313Packages.pysaunum.dist
+- python314Packages.pysaunum
+- python314Packages.pysaunum.dist
+- tests.home-assistant-component-tests.saunum
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- python313Packages.pysaunum
+- python313Packages.pysaunum.dist
+- python314Packages.pysaunum
+- python314Packages.pysaunum.dist
+- tests.home-assistant-component-tests.saunum
