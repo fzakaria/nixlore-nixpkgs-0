@@ -1,15 +1,23 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.hypeR: revert outdated fix
-Date: Sun, 22 Mar 2026 20:45:46 +0000
-Message-ID: <502016.merged.1774212346@nixpkgs.nixlore.dev>
-In-Reply-To: <502016@nixpkgs.nixlore.dev>
-References: <502016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 4.1.1 -> 6.14.0
+Date: Sun, 22 Mar 2026 21:06:30 +0000
+Message-ID: <501935.c4106987828@nixpkgs.nixlore.dev>
+In-Reply-To: <501935@nixpkgs.nixlore.dev>
+References: <501935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502016
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501935#issuecomment-4106987828
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 58c88e344ea895ff6955ec3ddc496e02d0c9a70c.
+> @urbas Do you know why the tests are hanging?
+
+Unfortunately, no, but I see this error in some tests:
+```
+python3.14-amitfin-oref_alert> >           pytest.fail(f"Disallowed {record.levelname} log: {message}")
+python3.14-amitfin-oref_alert> E           Failed: Disallowed ERROR log: Error during setup of component frontend: No module named 'hass_frontend'
+python3.14-amitfin-oref_alert>
+python3.14-amitfin-oref_alert> tests/conftest.py:81: Failed
+```
