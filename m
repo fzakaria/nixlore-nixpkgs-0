@@ -1,55 +1,61 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: allow use of protobuf 7
-Date: Sun, 22 Mar 2026 20:59:01 +0000
-Message-ID: <502298.c4106975976@nixpkgs.nixlore.dev>
-In-Reply-To: <502298@nixpkgs.nixlore.dev>
-References: <502298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shark: fix after boost upgrade
+Date: Sun, 22 Mar 2026 20:59:16 +0000
+Message-ID: <502060.c4106976397@nixpkgs.nixlore.dev>
+In-Reply-To: <502060@nixpkgs.nixlore.dev>
+References: <502060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502298#issuecomment-4106975976
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502060#issuecomment-4106976397
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 502298`
-Commit: `506b0000f1fba609f8ac9da6af0364b6c3e3ea1b`
+Command: `nixpkgs-review pr 502060`
+Commit: [`915c4836e118052d9e474dfc5e52fb8d8acebf41`](https://github.com/NixOS/nixpkgs/commit/915c4836e118052d9e474dfc5e52fb8d8acebf41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/915c4836e118052d9e474dfc5e52fb8d8acebf41..pull/502060/head))
+Merge: [`a06865f5c808fb633c252f3d6e521d12d3bd7f4b`](https://github.com/NixOS/nixpkgs/commit/a06865f5c808fb633c252f3d6e521d12d3bd7f4b)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/23408280965
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 6 packages built:
 
-- dbx
-- dbx.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python314Packages.mmcv
-- python314Packages.mmcv.dist
+- otb
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
+- python314Packages.pyotb
+- python314Packages.pyotb.dist
+- shark
 
-  :white_check_mark: 20 packages built:
+---
+### `aarch64-linux`
 
-- mlflow-server
-- mlflow-server.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
-- python314Packages.mmengine
-- python314Packages.mmengine.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
+  :white_check_mark: 6 packages built:
+
+- otb
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
+- python314Packages.pyotb
+- python314Packages.pyotb.dist
+- shark
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shark
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shark
