@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] motioneye: init at 0.43.1
-Date: Sun, 22 Mar 2026 22:42:25 +0000
-Message-ID: <502230.rc2972211144@nixpkgs.nixlore.dev>
-In-Reply-To: <502230.patch.faa5144a470d@nixpkgs.nixlore.dev>
-References: <502230@nixpkgs.nixlore.dev> <502230.patch.faa5144a470d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] direnv: Disable Cgo to build a static executable
+Date: Sun, 22 Mar 2026 22:42:32 +0000
+Message-ID: <502331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502230#discussion_r2972211144
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/motioneye/package.nix b/pkgs/by-name/mo/motioneye/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  python3Packages,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +let
-> +  pp = python3Packages;
-> +in
-> +pp.buildPythonApplication rec {
+Bot-based backport to `release-25.11`, triggered by a label in #486452.
 
-```suggestion
-python3Packages.buildPythonApplication rec {
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502331
+base-commit: 98bf8103e311377ca1d648c22f56332756d89bb2
