@@ -1,19 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Arteneko" <Arteneko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stirling-pdf: 2.6.0 -> 2.8.0; nixos/stirling-pdf: add integration tests
-Date: Sun, 22 Mar 2026 09:42:38 +0000
-Message-ID: <499612.rc2971314014@nixpkgs.nixlore.dev>
-In-Reply-To: <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
-References: <499612@nixpkgs.nixlore.dev> <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpm: 1.1.0 -> 1.2.0
+Date: Sun, 22 Mar 2026 10:03:00 +0000
+Message-ID: <500041.c4105927290@nixpkgs.nixlore.dev>
+In-Reply-To: <500041@nixpkgs.nixlore.dev>
+References: <500041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499612#discussion_r2971314014
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500041#issuecomment-4105927290
+X-GitHub-Login: Arteneko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stirling-pdf/package.nix b/pkgs/by-name/st/stirling-pdf/package.nix
+> Has anyone tried running this? I noticed that the relevant checkbox is unchecked; did you check the release notes checkbox instead by mistake? (I don't see any release notes.)
 
-Can we make the license unfree? https://github.com/Stirling-Tools/Stirling-PDF/?tab=License-1-ov-file#readme is not really MIT
+my bad for the checkboxes, i was tired and didn't cover all of them, i'll update them now.
 
-cc @TomaSajt
+i've been running this specific pkgdef on both my nixos-linux and macos (nix-darwin ARM) for a week or two now without issue so i can at least attest that they do work on both those systems.
+
+and indeed no release notes were provided by the project afaik.
