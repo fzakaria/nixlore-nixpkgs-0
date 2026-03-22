@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit: 357 -> 359
-Date: Sun, 22 Mar 2026 15:03:50 +0000
-Message-ID: <502228.patch.db05e94d2d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <502228@nixpkgs.nixlore.dev>
-References: <502228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/node/import-npm-lock: use printf instead of echo
+Date: Sun, 22 Mar 2026 15:04:29 +0000
+Message-ID: <502187.merged.1774191869@nixpkgs.nixlore.dev>
+In-Reply-To: <502187@nixpkgs.nixlore.dev>
+References: <502187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502228/commits/db05e94d2d9f7d4ee055314f343a93c0dedd4b5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502187
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 3972a43790b3..e962b1da1466 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -53,13 +53,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit";
--  version = "357";
-+  version = "359";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit";
-     tag = finalAttrs.version;
--    hash = "sha256-4KckFQmFin0dkq9ouHRXSrkmlmsTRtAcW8Ln/Vjhylc=";
-+    hash = "sha256-iYPBGd2G+IH0z8zNoUh4Aw7uMqKOTWa+ozl/SEtsZUY=";
-     fetchSubmodules = true;
-   };
- 
+Merged into staging as c553d3eaba2f6dabfa8647ed180690a9bf969ed9.
