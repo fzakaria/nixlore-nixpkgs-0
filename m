@@ -1,57 +1,62 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.scikit-rf: fix build
-Date: Mon, 23 Mar 2026 05:36:03 +0000
-Message-ID: <502409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scikit-rf: fix build
+Date: Mon, 23 Mar 2026 05:36:04 +0000
+Message-ID: <502409.patch.4e73ee573ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <502409@nixpkgs.nixlore.dev>
+References: <502409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502409/commits/4e73ee573ed8ed82cf236fb5222ddbe144fd18fc
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python313Packages.scikit-rf:
-  - https://hydra.nixos.org/build/322432372
-  - https://hydra.nixos.org/build/322432369
-  - https://hydra.nixos.org/build/322432371
-  - https://hydra.nixos.org/build/322432368
-- python314Packages.scikit-rf:
-  - https://hydra.nixos.org/build/322471255
-  - https://hydra.nixos.org/build/322471250
-  - https://hydra.nixos.org/build/322471253
-  - https://hydra.nixos.org/build/322471254
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502409
-base-commit: 4724d5647207377bede08da3212f809cbd94a648
+ .../python-modules/scikit-rf/default.nix        | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scikit-rf/default.nix b/pkgs/development/python-modules/scikit-rf/default.nix
+index 4d90c831fbcb..e8494603680d 100644
+--- a/pkgs/development/python-modules/scikit-rf/default.nix
++++ b/pkgs/development/python-modules/scikit-rf/default.nix
+@@ -22,6 +22,7 @@
+   pytestCheckHook,
+   pytest-cov-stub,
+   pytest-mock,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -44,6 +45,8 @@ buildPythonPackage rec {
+     pandas
+   ];
+ 
++  pythonRemoveDeps = [ "pre-commit" ];
++
+   optional-dependencies = {
+     plot = [ matplotlib ];
+     xlsx = [ openpyxl ];
+@@ -72,13 +75,17 @@ buildPythonPackage rec {
+     networkx
+     pytestCheckHook
+     pytest-cov-stub
++    writableTmpDirAsHomeHook
+   ];
+ 
+-  # test_calibration.py generates a divide by zero error on darwin
+-  # and fails on Linux after updates of dependenceis
+-  # https://github.com/scikit-rf/scikit-rf/issues/972
+-  disabledTestPaths = [
+-    "skrf/calibration/tests/test_calibration.py"
++  pytestFlags = [ "-Wignore::pytest.PytestUnraisableExceptionWarning" ];
++
++  disabledTests = [
++    # numpy.exceptions.VisibleDeprecationWarning: dtype(): align should be
++    #  passed as Python or NumPy boolean but got `align=0`
++    "test_constructor_from_pathlib"
++    "test_constructor_from_pickle"
++    "test_constructor_from_touchstone_special_encoding"
+   ];
+ 
+   pythonImportsCheck = [ "skrf" ];
