@@ -1,57 +1,52 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nbsphinx: fix build
-Date: Mon, 23 Mar 2026 07:14:25 +0000
-Message-ID: <502449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nbsphinx: fix build
+Date: Mon, 23 Mar 2026 07:14:26 +0000
+Message-ID: <502449.patch.fd4397f40059@nixpkgs.nixlore.dev>
+In-Reply-To: <502449@nixpkgs.nixlore.dev>
+References: <502449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502449/commits/fd4397f4005979a3db6dedd62294b98247d2128d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python313Packages.nbsphinx
-  - https://hydra.nixos.org/build/322421264
-  - https://hydra.nixos.org/build/322421260
-  - https://hydra.nixos.org/build/322421263
-  - https://hydra.nixos.org/build/322421262
-- python314Packages.nbsphinx
-  - https://hydra.nixos.org/build/322460398
-  - https://hydra.nixos.org/build/322460394
-  - https://hydra.nixos.org/build/322460395
-  - https://hydra.nixos.org/build/322460392
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502449
-base-commit: 9a50eb242f5449d99c3b44dfb5b0eac6fc38807f
+ .../development/python-modules/nbsphinx/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nbsphinx/default.nix b/pkgs/development/python-modules/nbsphinx/default.nix
+index cb8470681163..6dc9e73b5427 100644
+--- a/pkgs/development/python-modules/nbsphinx/default.nix
++++ b/pkgs/development/python-modules/nbsphinx/default.nix
+@@ -1,9 +1,9 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchpatch,
+   fetchPypi,
+   setuptools,
++  setuptools-scm,
+   docutils,
+   jinja2,
+   nbconvert,
+@@ -21,14 +21,11 @@ buildPythonPackage rec {
+     inherit pname version;
+     hash = "sha256-0HZZCDmajuK1e+euiBzy6ljWbbOve78z5utI+DvqVJU=";
+   };
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/spatialaudio/nbsphinx/commit/a921973a5d8ecc39c6e02184572b79ab72c9978c.patch";
+-      hash = "sha256-uxfSaOESWn8uVcUm+1ADzQgMQDEqaTs0TbfNYsS+E6I=";
+-    })
+-  ];
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     docutils
