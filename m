@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildEnv: enable structuredAttrs
-Date: Mon, 23 Mar 2026 15:10:31 +0000
-Message-ID: <470402.rc2975684158@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2026 15:22:39 +0000
+Message-ID: <470402.rc2975757360@nixpkgs.nixlore.dev>
 In-Reply-To: <470402.rc2617290664@nixpkgs.nixlore.dev>
 References: <470402@nixpkgs.nixlore.dev> <470402.rc2617290664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470402#discussion_r2975684158
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470402#discussion_r2975757360
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          extraPathsFrom = toString (lib.optional includeClosures (writeClosure pathsForClosure));
 > +        };
 
-Sorry for not responding to this sooner; this PR was sitting at the bottom of my stack of patches to make `__structuredAttrs` work and since it did its job for my testing purposes I never got back to it. Are you planning on picking up your competing (and superior) PR in the near future? If you are I'll wait for that to land; if not I'll try to improve this one to move forward.
+@philiptaron completed the tests for the depending PR #432957, and he is planning to merge it soon. (Reviews are appreciated!)
+
+As PR #434815 is working, I should be able to integrate it with Philip's tests after PR #432957 lands.
