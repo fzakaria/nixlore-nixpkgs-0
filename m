@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-pod: 0-unstable-2024-08-23 -> 1.0.0-unstable-2026-03-23
-Date: Mon, 23 Mar 2026 05:09:52 +0000
-Message-ID: <502405.patch.b98cec8825dd@nixpkgs.nixlore.dev>
-In-Reply-To: <502405@nixpkgs.nixlore.dev>
-References: <502405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-clipboard: 2.2.1 -> 2.3.0
+Date: Mon, 23 Mar 2026 05:09:57 +0000
+Message-ID: <502362.c4108050262@nixpkgs.nixlore.dev>
+In-Reply-To: <502362@nixpkgs.nixlore.dev>
+References: <502362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502405/commits/b98cec8825dda493c7ab41cc5b04e2a8db016df7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502362#issuecomment-4108050262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kashw2 wants to merge this PR.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 7098d00718d2..9d5a6ad9662c 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -1962,10 +1962,10 @@
-   };
- 
-   pod = {
--    version = "0-unstable-2024-08-23";
-+    version = "1.0.0-unstable-2026-03-23";
-     url = "github:tree-sitter-perl/tree-sitter-pod/release";
--    rev = "0bf8387987c21bf2f8ed41d2575a8f22b139687f";
--    hash = "sha256-yV2kVAxWxdyIJ3g2oivDc01SAQF0lc7UMT2sfv9lKzI=";
-+    rev = "3f15a3f11b422753fbf985190dceacb4bbf80ecf";
-+    hash = "sha256-Yu6sK+tGtFVgAZUE3pfoMLzMNwxQQuQu/ZtrM45tNHs=";
- 
-     meta = {
-       license = lib.licenses.artistic2;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
