@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shattered-pixel-dungeon: 3.3.7 -> 3.3.8
-Date: Mon, 23 Mar 2026 19:43:16 +0000
-Message-ID: <502787.patch.befb70169c98@nixpkgs.nixlore.dev>
-In-Reply-To: <502787@nixpkgs.nixlore.dev>
-References: <502787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_iwe_0.0.60_=E2=86=92_0.0.64?=
+Date: Mon, 23 Mar 2026 19:46:04 +0000
+Message-ID: <502788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502787/commits/befb70169c982d9b039c61d465df861ab4169b62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502788
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shattered-pixel-dungeon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix b/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix
-index e5cc2afa3388..3ca5ff778b5b 100644
---- a/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix
-+++ b/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix
-@@ -6,13 +6,13 @@
- 
- callPackage ./generic.nix rec {
-   pname = "shattered-pixel-dungeon";
--  version = "3.3.7";
-+  version = "3.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "00-Evan";
-     repo = "shattered-pixel-dungeon";
-     tag = "v${version}";
--    hash = "sha256-nWsIaAj4IqQWmNOGFOFJ+oX0Nz6DlWEp/47/qrcZ8qs=";
-+    hash = "sha256-FRYuMjDk6UzmLeaR4MoONXYvNng7uC1xkxbDSiI3gnU=";
-   };
- 
-   patches = [ ];
+- Unstable (26.05)
+
+### Package name
+
+iwe
+
+### Upstream version
+
+0.0.64
+
+### Nixpkgs version
+
+0.0.60
+
+### Changelog
+
+https://github.com/iwe-org/iwe/releases
+
+### Additional context
+
+N/A
+
+### Notify maintainers
+
+@phrmendes @HeitorAugustoLN
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502788
