@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.moshfeu.compare-folders: 0.27.0 -> 0.28.0
-Date: Mon, 23 Mar 2026 21:03:06 +0000
-Message-ID: <502234.merged.1774299786@nixpkgs.nixlore.dev>
-In-Reply-To: <502234@nixpkgs.nixlore.dev>
-References: <502234@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_fastmail-desktop_broken_on_25.11_=E2=80=94_upstream_removed?= =?utf-8?q?_1.0.7?=
+Date: Mon, 23 Mar 2026 21:03:34 +0000
+Message-ID: <502357.closed.1774299814@nixpkgs.nixlore.dev>
+In-Reply-To: <502357@nixpkgs.nixlore.dev>
+References: <502357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502234
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502357
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb263dba9fec7be8fd10627781e27a9df929b036.
+Closed.
