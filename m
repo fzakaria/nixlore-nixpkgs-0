@@ -1,33 +1,29 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.1.42 -> 0.1.58
-Date: Mon, 23 Mar 2026 17:55:26 +0000
-Message-ID: <502565.rc2976648935@nixpkgs.nixlore.dev>
-In-Reply-To: <502565.rc2975206097@nixpkgs.nixlore.dev>
-References: <502565@nixpkgs.nixlore.dev> <502565.rc2975206097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeditor: 1.4.7 -> 1.4.8
+Date: Mon, 23 Mar 2026 17:57:58 +0000
+Message-ID: <502678.c4112622779@nixpkgs.nixlore.dev>
+In-Reply-To: <502678@nixpkgs.nixlore.dev>
+References: <502678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502565#discussion_r2976648935
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502678#issuecomment-4112622779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-> @@ -37,16 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->      # Building all tests takes too long, and filtering by profile does not solve it.
->      # It also causes flaky results on Darwin in Hydra.
-> -    "--test"
-> -    "cli_*"
-> -
-> -    # Prefer the "smoke" profile over "ci" to exclude flaky tests: https://github.com/rvben/rumdl/pull/341
-> -    "--profile"
-> -    "smoke"
+@UlyssesZh wants to merge this PR.
 
-```nix
-  # Required for checkPhase
-  __darwinAllowLocalNetworking = true;
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
 
-
-Adding this fixed the build on GHA. This package had it before, so we should restore it for TCP tests on Darwin.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
