@@ -1,40 +1,29 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_34: 2.34.2 -> 2.34.3
-Date: Mon, 23 Mar 2026 23:34:00 +0000
-Message-ID: <502859.patch.5f8d05d518ec@nixpkgs.nixlore.dev>
-In-Reply-To: <502859@nixpkgs.nixlore.dev>
-References: <502859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cljfmt: 0.16.1 -> 0.16.3
+Date: Mon, 23 Mar 2026 23:40:54 +0000
+Message-ID: <502728.c4114415898@nixpkgs.nixlore.dev>
+In-Reply-To: <502728@nixpkgs.nixlore.dev>
+References: <502728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502859/commits/5f8d05d518ecd08919a1c693e8348dea7c86ecec
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502728#issuecomment-4114415898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.34.2...2.34.3
----
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@sg-qwt wants to merge this PR.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 2e2701fc7f34..d2605cb60f3b 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -225,14 +225,14 @@ lib.makeExtensible (
- 
-       nixComponents_2_34 =
-         (nixDependencies.callPackage ./modular/packages.nix rec {
--          version = "2.34.2";
-+          version = "2.34.3";
-           inherit (self.nix_2_33.meta) teams;
-           otherSplices = generateSplicesForNixComponents "nixComponents_2_34";
-           src = fetchFromGitHub {
-             owner = "NixOS";
-             repo = "nix";
-             tag = version;
--            hash = "sha256-f2GohMEufOqm6Flw+yWxnLF6LXGh6XNTY1abhQosQ0Q=";
-+            hash = "sha256-8tEhH20gzQ7QV14gNlOHW7D80SFO94Nk3Cz5mKmiTRE=";
-           };
-         }).appendPatches
-           patches_common;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: sg-qwt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sg-qwt is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
