@@ -1,15 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlformat:_0.28.1_=E2=86=92_0.29.0?=
-Date: Mon, 23 Mar 2026 05:48:21 +0000
-Message-ID: <501560.merged.1774244901@nixpkgs.nixlore.dev>
-In-Reply-To: <501560@nixpkgs.nixlore.dev>
-References: <501560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixedit: init at 0.1.0
+Date: Mon, 23 Mar 2026 07:04:04 +0000
+Message-ID: <501736.rc2973236503@nixpkgs.nixlore.dev>
+In-Reply-To: <501736.patch.fc561f5ef8dc@nixpkgs.nixlore.dev>
+References: <501736@nixpkgs.nixlore.dev> <501736.patch.fc561f5ef8dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501560
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501736#discussion_r2973236503
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50775c57564678d6f5cdb829e49b07d6f8d6096d.
+> diff --git a/pkgs/by-name/ni/nixedit/package.nix b/pkgs/by-name/ni/nixedit/package.nix
+> @@ -0,0 +1,48 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  ncurses,
+> +}:
+
+```suggestion
+  nix-update-script,
+}:
+```
