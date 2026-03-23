@@ -1,29 +1,29 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/64] python3Packages.bthomehub5-devicelist: remove me from maintainers
-Date: Mon, 23 Mar 2026 19:33:56 +0000
-Message-ID: <502781.patch.a1f3a6aaaa94@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/64] python3Packages.mozart-api: remove me from maintainers
+Date: Mon, 23 Mar 2026 19:33:57 +0000
+Message-ID: <502781.patch.d374f1614906@nixpkgs.nixlore.dev>
 In-Reply-To: <502781@nixpkgs.nixlore.dev>
 References: <502781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/a1f3a6aaaa941a1c85fc3c70f8343537e704d97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/d374f16149068dcea3a59b94f340db7255760a51
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bthomehub5-devicelist/default.nix            | 2 +-
+ pkgs/development/python-modules/mozart-api/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bthomehub5-devicelist/default.nix b/pkgs/development/python-modules/bthomehub5-devicelist/default.nix
-index 2c4b9562c16b..a3915eb1d6f0 100644
---- a/pkgs/development/python-modules/bthomehub5-devicelist/default.nix
-+++ b/pkgs/development/python-modules/bthomehub5-devicelist/default.nix
-@@ -35,6 +35,6 @@ buildPythonPackage rec {
-     description = "Returns a list of devices currently connected to a BT Home Hub 5";
-     homepage = "https://github.com/ahobsonsayers/bthomehub5-devicelist";
-     license = lib.licenses.bsd2;
+diff --git a/pkgs/development/python-modules/mozart-api/default.nix b/pkgs/development/python-modules/mozart-api/default.nix
+index 495bbab10507..0e5cdee4e574 100644
+--- a/pkgs/development/python-modules/mozart-api/default.nix
++++ b/pkgs/development/python-modules/mozart-api/default.nix
+@@ -52,6 +52,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/bang-olufsen/mozart-open-api";
+     changelog = "https://github.com/bang-olufsen/mozart-open-api/releases/tag/${version}";
+     license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
    };
