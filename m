@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tinyssh: 20250501 -> 20260301
-Date: Mon, 23 Mar 2026 21:31:58 +0000
-Message-ID: <502825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinyssh: 20250501 -> 20260301
+Date: Mon, 23 Mar 2026 21:31:59 +0000
+Message-ID: <502825.patch.aaced0b186b5@nixpkgs.nixlore.dev>
+In-Reply-To: <502825@nixpkgs.nixlore.dev>
+References: <502825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502825/commits/aaced0b186b57b4d62a24432c19d12dba20f636b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #495658.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 79333a86a6d36263d4965e72d00703b9cb447106)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502825
-base-commit: 611cc44c8f88c69a28c853b5e7b7f17d4941c988
+ pkgs/by-name/ti/tinyssh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinyssh/package.nix b/pkgs/by-name/ti/tinyssh/package.nix
+index 254afaa63513..f7715c5f2e5c 100644
+--- a/pkgs/by-name/ti/tinyssh/package.nix
++++ b/pkgs/by-name/ti/tinyssh/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tinyssh";
+-  version = "20250501";
++  version = "20260301";
+ 
+   src = fetchFromGitHub {
+     owner = "janmojzis";
+     repo = "tinyssh";
+     tag = finalAttrs.version;
+-    hash = "sha256-72UHCJ8XaJ2lwXAOnLlhDUQOEElFkyCVswgFtYEuxPA=";
++    hash = "sha256-tg4Qi+0yQ0aObqDb1e/hFyJdvtsnW9pC3CYJ9vzZ8aY=";
+   };
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
