@@ -1,15 +1,21 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ds-store: fix build
-Date: Mon, 23 Mar 2026 02:26:13 +0000
-Message-ID: <501479.c4107585653@nixpkgs.nixlore.dev>
-In-Reply-To: <501479@nixpkgs.nixlore.dev>
-References: <501479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.taskw-ng: fix build
+Date: Mon, 23 Mar 2026 02:49:56 +0000
+Message-ID: <501431.c4107641427@nixpkgs.nixlore.dev>
+In-Reply-To: <501431@nixpkgs.nixlore.dev>
+References: <501431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501479#issuecomment-4107585653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501431#issuecomment-4107641427
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix for cx-freeze: https://github.com/NixOS/nixpkgs/pull/502380
+@thunze Oh thanks for pointing this out!
+
+I reverted the bump commit and set `skipBulkUpdate`. It should work with the update script:
+```py
+def _skip_bulk_update(attr_name: str) -> bool:
+    return bool(_get_attr_value(f"{attr_name}.skipBulkUpdate"))
+```
