@@ -1,32 +1,93 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.5.2 -> 2.7.1
-Date: Mon, 23 Mar 2026 12:06:12 +0000
-Message-ID: <500609.r3991265051@nixpkgs.nixlore.dev>
-In-Reply-To: <500609@nixpkgs.nixlore.dev>
-References: <500609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.9.5 -> 0.9.6
+Date: Mon, 23 Mar 2026 13:09:06 +0000
+Message-ID: <500582.c4110486108@nixpkgs.nixlore.dev>
+In-Reply-To: <500582@nixpkgs.nixlore.dev>
+References: <500582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500609#pullrequestreview-3991265051
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500582#issuecomment-4110486108
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version constraint to the `python3Packages.nitropy` is not satisfied (https://github.com/Nitrokey/nitrokey-app2/blob/4686b5679496db8da8c6882be9b4f85f3aa4adbf/pyproject.toml#L36, `nitrokey = "^0.5.0-rc.1"`). There is no non-release candidate 0.5.0 yet.
+## `nixpkgs-review` result
 
-The program fails at startup.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500582`
+Commit: [`4919484fe1b187f00d1ff10c1215c0a6ea48a2f4`](https://github.com/NixOS/nixpkgs/commit/4919484fe1b187f00d1ff10c1215c0a6ea48a2f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4919484fe1b187f00d1ff10c1215c0a6ea48a2f4..pull/500582/head))
+Merge: [`878bdcec96c3e5318c3de11711ebdc30d7c12d7a`](https://github.com/NixOS/nixpkgs/commit/878bdcec96c3e5318c3de11711ebdc30d7c12d7a)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23437580841
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-500582-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/j4h4q9581rl18gr2xkm0hxjmm8hfspvh-clash-rs-0.9.6
 ```
-$ ./results/nitrokey-app2-x86_64-linux/bin/nitrokeyapp
-Traceback (most recent call last):
-  File "/nix/store/28nz8ca14dbpgywyq6p24w8dibjqhkvc-nitrokey-app2-2.6.0/bin/.nitrokeyapp-wrapped", line 6, in <module>
-    from nitrokeyapp.__main__ import main
-  File "/nix/store/28nz8ca14dbpgywyq6p24w8dibjqhkvc-nitrokey-app2-2.6.0/lib/python3.13/site-packages/nitrokeyapp/__main__.py", line 8, in <module>
-    from nitrokeyapp.gui import GUI
-  File "/nix/store/28nz8ca14dbpgywyq6p24w8dibjqhkvc-nitrokey-app2-2.6.0/lib/python3.13/site-packages/nitrokeyapp/gui.py", line 13, in <module>
-    from nitrokeyapp.device_data import DeviceData
-  File "/nix/store/28nz8ca14dbpgywyq6p24w8dibjqhkvc-nitrokey-app2-2.6.0/lib/python3.13/site-packages/nitrokeyapp/device_data.py", line 13, in <module>
-    from nitrokeyapp.utils import should_use_ccid
-  File "/nix/store/28nz8ca14dbpgywyq6p24w8dibjqhkvc-nitrokey-app2-2.6.0/lib/python3.13/site-packages/nitrokeyapp/utils.py", line 3, in <module>
-    from nitrokey.trussed import should_default_ccid
-ImportError: cannot import name 'should_default_ccid' from 'nitrokey.trussed' (/nix/store/s2z40gqnwrcghgnfwg3rvsf2bpaf75ch-python3.13-nitrokey-0.4.2/lib/python3.13/site-packages/nitrokey/trussed/__init__.py)
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-500582-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/5n961rrkrp5p7qrybfx7gpb5fa1nbprg-clash-rs-0.9.6
 ```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-500582-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/hlnrc6m4fr77klkxqghlkkglsn6fg8js-clash-rs-0.9.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-500582-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/2dj0i6q72fj8ipdx8lcdaszzby2yb7i5-clash-rs-0.9.6
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-rs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- clash-rs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- clash-rs
