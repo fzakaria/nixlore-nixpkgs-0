@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: de-duplicate git sources by selector
-Date: Mon, 23 Mar 2026 20:20:39 +0000
-Message-ID: <501979.c4113452339@nixpkgs.nixlore.dev>
-In-Reply-To: <501979@nixpkgs.nixlore.dev>
-References: <501979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: 2.26.1 -> 2.26.2
+Date: Mon, 23 Mar 2026 20:20:48 +0000
+Message-ID: <501836.merged.1774297248@nixpkgs.nixlore.dev>
+In-Reply-To: <501836@nixpkgs.nixlore.dev>
+References: <501836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501979#issuecomment-4113452339
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501836
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, we can automatically deduplicate, but is that what we really want? Why should we give one of the revisions priority over the other? They are not the same.
-
-Also: did this work before https://github.com/NixOS/nixpkgs/pull/387337 ? I fail to imagine how it could have been broken because of it.
+Merged into master as c7e44f7e67ac7ed5e9e3fa89632783825781c381.
