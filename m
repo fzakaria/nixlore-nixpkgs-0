@@ -1,52 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 146.0.7680.153 -> 146.0.7680.164
-Date: Mon, 23 Mar 2026 21:09:10 +0000
-Message-ID: <502819.patch.5c8055a8e153@nixpkgs.nixlore.dev>
-In-Reply-To: <502819@nixpkgs.nixlore.dev>
-References: <502819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswanNM: 6.0.4 -> 6.0.5
+Date: Mon, 23 Mar 2026 21:09:24 +0000
+Message-ID: <502778.c4113723555@nixpkgs.nixlore.dev>
+In-Reply-To: <502778@nixpkgs.nixlore.dev>
+References: <502778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502819/commits/5c8055a8e153e1ceb36ec343547efe584c4452de
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502778#issuecomment-4113723555
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop_23.html
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 1abb6a50004d..fc4c55d7d282 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -184,11 +184,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "146.0.7680.153";
-+    version = "146.0.7680.164";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-b/DLXbvHbjUWFyJTXLoL0I6a/3r1YaVowNqr3oQ0imA=";
-+      hash = "sha256-9t2HFaPxDwzTey57iDGpY1nqhWx0faIi07JiOuZRs3Q=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -302,11 +302,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "146.0.7680.154";
-+    version = "146.0.7680.165";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/aduhru4wjcwjo2cuql7gnsdev6hq_146.0.7680.154/GoogleChrome-146.0.7680.154.dmg";
--      hash = "sha256-u/i8fYn53BbQGFlBFTEayNpSQoeNPBJEBXr2KFArgW8=";
-+      url = "http://dl.google.com/release2/chrome/acieaz5gurxr6um2wu2e5hogjueq_146.0.7680.165/GoogleChrome-146.0.7680.165.dmg";
-+      hash = "sha256-g9smFwpu8F3WrYX+eUkYuEdhzR2rSAzt8/nVPG8xaEg=";
-     };
- 
-     dontPatch = true;
+https://github.com/NixOS/nixpkgs/pull/502782
