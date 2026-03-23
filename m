@@ -1,15 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_akkoma-fe:_3.12.0-unstable-2025-12-07_=E2=86=92?= =?utf-8?q?_3.18.0?=
-Date: Mon, 23 Mar 2026 21:41:11 +0000
-Message-ID: <502827.c4113869781@nixpkgs.nixlore.dev>
-In-Reply-To: <502827@nixpkgs.nixlore.dev>
-References: <502827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: 0.84.0 -> 0.84.1
+Date: Mon, 23 Mar 2026 21:42:00 +0000
+Message-ID: <502815.merged.1774302120@nixpkgs.nixlore.dev>
+In-Reply-To: <502815@nixpkgs.nixlore.dev>
+References: <502815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502827#issuecomment-4113869781
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@azban, if you have time to spare, I would appreciate a quick review.
+Merged into master as 333c2ecc0d22f001fd0334c7f64e739e941d0987.
