@@ -1,38 +1,37 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] go_1_25: 1.25.7 -> 1.25.8
-Date: Mon, 23 Mar 2026 08:09:25 +0000
-Message-ID: <502472.patch.cf14c5d71520@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python312: 3.12.12 -> 3.12.13
+Date: Mon, 23 Mar 2026 08:09:26 +0000
+Message-ID: <502472.patch.04037997cecb@nixpkgs.nixlore.dev>
 In-Reply-To: <502472@nixpkgs.nixlore.dev>
 References: <502472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/cf14c5d715205b9c849d6d76424a152fbe6a69bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/04037997cecb7400110bdb6c876cbf3635551cef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.25.minor
-(cherry picked from commit f043b3a754002757ee81167fa580ddcc3b434a31)
+https://docs.python.org/release/3.12.13/whatsnew/changelog.html
+(cherry picked from commit 5c994fe2b1e540ff83aa59ba370918ad5aae4776)
 ---
- pkgs/development/compilers/go/1.25.nix | 4 ++--
+ pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-index 15924f0934bd..3fdeb9003593 100644
---- a/pkgs/development/compilers/go/1.25.nix
-+++ b/pkgs/development/compilers/go/1.25.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.25.7";
-+  version = "1.25.8";
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 2e3bc851f5ad..9b617307a8bc 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -71,10 +71,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "12";
+-        patch = "12";
++        patch = "13";
+         suffix = "";
+       };
+-      hash = "sha256-+4WhNBSwKMSboYu9UjwtBVowtWsYuSzkVOosUe3GVsQ=";
++      hash = "sha256-wIvGWoGXHB3VeDGCgmUDNpRmx+ZzdNFkZRmt8FIHtoQ=";
+       inherit passthruFun;
+     };
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-F48oMoICdLQ+F30y8Go+uwEp5CfdIKXkyI3ywXY88Qo=";
-+    hash = "sha256-6YjUokRqx/4/baoImljpk2pSo4E1Wt7ByJgyMKjWxZ4=";
-   };
- 
-   strictDeps = true;
