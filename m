@@ -1,46 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbclPackages.cl-ana_dot_hdf-cffi: move NIX_LDFLAGS into env for structuredAttrs
-Date: Mon, 23 Mar 2026 11:49:38 +0000
-Message-ID: <502555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbclPackages.cl-ana_dot_hdf-cffi: move NIX_LDFLAGS into env for structuredAttrs
+Date: Mon, 23 Mar 2026 11:49:39 +0000
+Message-ID: <502555.patch.e07f871210d8@nixpkgs.nixlore.dev>
+In-Reply-To: <502555@nixpkgs.nixlore.dev>
+References: <502555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502555/commits/e07f871210d893fb810aca2dcbd1d891961a7389
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502555
-base-commit: 4bc640b4d0c9a9bfce203e134c6d9722089e1d2a
+ pkgs/development/lisp-modules/ql.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
+index 68812dfa6429..c4ebf589f0cf 100644
+--- a/pkgs/development/lisp-modules/ql.nix
++++ b/pkgs/development/lisp-modules/ql.nix
+@@ -185,7 +185,9 @@ let
+       cl-ana_dot_hdf-cffi = super.cl-ana_dot_hdf-cffi.overrideLispAttrs (o: {
+         nativeBuildInputs = [ pkgs.hdf5 ];
+         nativeLibs = [ pkgs.hdf5 ];
+-        NIX_LDFLAGS = [ "-lhdf5" ];
++        env = o.env or { } // {
++          NIX_LDFLAGS = toString [ "-lhdf5" ];
++        };
+       });
+       # The antik source archive contains a broken documentation.pdf symlink
+       # pointing to documentation/build/latex/Antik.pdf which doesn't exist.
