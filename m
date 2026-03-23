@@ -1,19 +1,27 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: fix build reproducibility
-Date: Mon, 23 Mar 2026 08:20:40 +0000
-Message-ID: <502374.r3990028626@nixpkgs.nixlore.dev>
-In-Reply-To: <502374@nixpkgs.nixlore.dev>
-References: <502374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lovr: init 0.18.0.
+Date: Mon, 23 Mar 2026 08:20:53 +0000
+Message-ID: <502466.rc2973521350@nixpkgs.nixlore.dev>
+In-Reply-To: <502466.patch.c49eca2c55b3@nixpkgs.nixlore.dev>
+References: <502466@nixpkgs.nixlore.dev> <502466.patch.c49eca2c55b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502374#pullrequestreview-3990028626
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502466#discussion_r2973521350
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lo/lovr/package.nix b/pkgs/by-name/lo/lovr/package.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +gcc14Stdenv.mkDerivation rec {
+> +  pname = "lovr";
+> +  version = "0.18.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bjornbytes";
+> +    repo = "lovr";
+> +    rev = "v${version}";
 
-LGTM, can reproduce both the issue and fix. Maybe we should also report this or make a PR upstream?
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+Use finalAttrs
