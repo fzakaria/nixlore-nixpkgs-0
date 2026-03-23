@@ -1,46 +1,49 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] toybox: use structuredAttrs instead of passAsFile
-Date: Mon, 23 Mar 2026 16:33:42 +0000
-Message-ID: <502706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] toybox: use structuredAttrs instead of passAsFile
+Date: Mon, 23 Mar 2026 16:33:43 +0000
+Message-ID: <502706.patch.551dfcc97ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <502706@nixpkgs.nixlore.dev>
+References: <502706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502706/commits/551dfcc97ec5c21c03f7d234bfac71a4e34de066
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502706
-base-commit: 5a19438a173c5472f63b78cc65bc11124510dcca
+ pkgs/by-name/to/toybox/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/toybox/package.nix b/pkgs/by-name/to/toybox/package.nix
+index 710a01b3f7d7..1f8c37ee822e 100644
+--- a/pkgs/by-name/to/toybox/package.nix
++++ b/pkgs/by-name/to/toybox/package.nix
+@@ -43,7 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = "patchShebangs .";
+ 
+   inherit extraConfig;
+-  passAsFile = [ "extraConfig" ];
+ 
+   configurePhase = ''
+     make ${
+@@ -57,7 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+         "defconfig"
+     }
+ 
+-    cat $extraConfigPath .config > .config-
++    printf "%s" "$extraConfig" > .config-
++    cat .config >> .config-
+     mv .config- .config
+ 
+     make oldconfig
+@@ -87,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-error";
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Lightweight implementation of some Unix command line utilities";
+     homepage = "https://landley.net/toybox/";
