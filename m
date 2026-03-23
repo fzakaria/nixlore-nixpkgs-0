@@ -1,37 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-140-unwrapped: 140.8.0esr -> 140.9.0esr
-Date: Mon, 23 Mar 2026 13:01:36 +0000
-Message-ID: <502624.patch.cf48e319523c@nixpkgs.nixlore.dev>
-In-Reply-To: <502624@nixpkgs.nixlore.dev>
-References: <502624@nixpkgs.nixlore.dev>
+Subject: Discourse has moderator privilege escalation via arbitrary post_id in suspend/silence endpoint
+Date: Mon, 23 Mar 2026 13:01:48 +0000
+Message-ID: <502625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502624/commits/cf48e319523c7c5da8f8b3f649614289c7aabbe9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502625
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.9.0/releasenotes/
----
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-30888](https://nvd.nist.gov/vuln/detail/CVE-2026-30888)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0731)
+- affected package maintainers: cc @talyz
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 35accab85d56..c920d47bb04c 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.8.0esr";
-+  version = "140.9.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "3baca73c5c264884afa4b1d76ded4417119640e1161b8fed4ca406f0ec44e7f685258f5085f473dc9eff9057a6548a9b59cec3c696358dd1032503aa75f91d05";
-+    sha512 = "bc03fd2a73d00a88bd0a3c9eeaefe618ffb34226fb7bc2fac4a02246ff29fe038423bf77538273ee6fac25fb1e3e4fa98bb522026ae3427a0ad5f41d2ec6ba98";
-   };
- 
-   meta = {
+## Description
+
+Discourse is an open-source discussion platform. Versions prior to 2026.3.0-latest.1, 2026.2.1, and 2026.1.2 allow a moderator to edit site policy documents (ToS, guidelines, privacy policy) that they are explicitly prohibited from modifying. Versions 2026.3.0-latest.1, 2026.2.1, and 2026.1.2 contain a patch. No known workarounds are available.
+
+**2.2 LOW** | CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+
+Affected packages
+- `discourse` (2025.12.2@nixos-25.11, 2025.12.2@nixos-unstable)
+- `discourseAllPlugins` (2025.12.2@nixos-25.11, 2025.12.2@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/discourse/discourse/security/advisories/GHSA-jj9p-p7m6-jq96
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502625
