@@ -1,27 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmscon: 9.3.1 -> 9.3.2, nixos/kmscon: run agetty under kmscon
-Date: Mon, 23 Mar 2026 18:33:31 +0000
-Message-ID: <489469.rc2976846005@nixpkgs.nixlore.dev>
-In-Reply-To: <489469.patch.be703cf473ba@nixpkgs.nixlore.dev>
-References: <489469@nixpkgs.nixlore.dev> <489469.patch.be703cf473ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] libsForQt5.qtstyleplugin-kvantum: 1.1.5 -> 1.1.6
+Date: Mon, 23 Mar 2026 22:48:48 +0000
+Message-ID: <489198.r3995225378@nixpkgs.nixlore.dev>
+In-Reply-To: <489198@nixpkgs.nixlore.dev>
+References: <489198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489469#discussion_r2976846005
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489198#pullrequestreview-3995225378
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-> @@ -132,6 +132,12 @@ in
->    ###### implementation
->  
->    config = mkIf config.console.enable {
-> +    assertions = [
-> +      {
-> +        assertion = cfg.loginOptions != null -> cfg.autologinUser == null;
-> +        message = "services.getty.autoLoginUser has no effect when services.getty.loginOptions is set.";
+Approved.
 
-This assertion has broken my config, and as far as I can tell, it's just not true, is it?
+LGTM
 
-https://github.com/NixOS/nixpkgs/blob/be703cf473ba101b1c1e7548502245b1bc3cfa93/nixos/modules/services/ttys/getty.nix#L17-L24
+Reviewed-by: romildo <romildo@users.noreply.github.com>
