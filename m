@@ -1,15 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.32 -> 0.1.33
-Date: Mon, 23 Mar 2026 21:33:02 +0000
-Message-ID: <502794.c4113835480@nixpkgs.nixlore.dev>
-In-Reply-To: <502794@nixpkgs.nixlore.dev>
-References: <502794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.firebase-admin: 7.2.0 -> 7.3.0
+Date: Mon, 23 Mar 2026 21:33:10 +0000
+Message-ID: <502699.merged.1774301590@nixpkgs.nixlore.dev>
+In-Reply-To: <502699@nixpkgs.nixlore.dev>
+References: <502699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502794#issuecomment-4113835480
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502699
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ec79085f7878b9bdc8b3aa5ee4df78268f307d13.
