@@ -1,25 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bork: fix build
-Date: Mon, 23 Mar 2026 20:22:52 +0000
-Message-ID: <502425.rc2977391916@nixpkgs.nixlore.dev>
-In-Reply-To: <502425.rc2976973299@nixpkgs.nixlore.dev>
-References: <502425@nixpkgs.nixlore.dev> <502425.rc2976973299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libskk: 1.1.0 -> 1.1.1
+Date: Mon, 23 Mar 2026 20:23:35 +0000
+Message-ID: <502129.r3994464557@nixpkgs.nixlore.dev>
+In-Reply-To: <502129@nixpkgs.nixlore.dev>
+References: <502129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502425#discussion_r2977391916
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502129#pullrequestreview-3994464557
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bork/default.nix b/pkgs/development/python-modules/bork/default.nix
-> @@ -49,13 +54,19 @@ buildPythonPackage rec {
->      "bork.cli"
->    ];
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    writableTmpDirAsHomeHook
-
-woah awesome catch :o
+`Requires.private: gee-0.8`
+gee should no longer be propagated.
