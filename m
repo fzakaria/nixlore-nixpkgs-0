@@ -1,29 +1,29 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.asyncarve: remove me from maintainers
-Date: Mon, 23 Mar 2026 23:45:33 +0000
-Message-ID: <502861.patch.558d576d07b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.aws-request-signer: remove me from maintainers
+Date: Mon, 23 Mar 2026 23:45:34 +0000
+Message-ID: <502861.patch.ee3432dcfe2c@nixpkgs.nixlore.dev>
 In-Reply-To: <502861@nixpkgs.nixlore.dev>
 References: <502861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502861/commits/558d576d07b7f0fa8442713b47c6590e5b604876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502861/commits/ee3432dcfe2c22001203ef1bc5595a28b6f2133e
 X-GitHub-Login: noahgitsham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asyncarve/default.nix | 2 +-
+ pkgs/development/python-modules/aws-request-signer/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/asyncarve/default.nix b/pkgs/development/python-modules/asyncarve/default.nix
-index 124aa3ba440f..fa8873170f1a 100644
---- a/pkgs/development/python-modules/asyncarve/default.nix
-+++ b/pkgs/development/python-modules/asyncarve/default.nix
-@@ -37,6 +37,6 @@ buildPythonPackage rec {
-     description = "Simple Arve library";
-     homepage = "https://github.com/arvetech/asyncarve";
-     license = with lib.licenses; [ mit ];
+diff --git a/pkgs/development/python-modules/aws-request-signer/default.nix b/pkgs/development/python-modules/aws-request-signer/default.nix
+index f2958b42a71c..249d719c7822 100644
+--- a/pkgs/development/python-modules/aws-request-signer/default.nix
++++ b/pkgs/development/python-modules/aws-request-signer/default.nix
+@@ -38,6 +38,6 @@ buildPythonPackage rec {
+     description = "Python library to sign AWS requests using AWS Signature V4";
+     homepage = "https://github.com/iksteen/aws-request-signer";
+     license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
    };
