@@ -1,48 +1,63 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dazl: fix build
-Date: Mon, 23 Mar 2026 06:01:59 +0000
-Message-ID: <502422.patch.72f2f67890e8@nixpkgs.nixlore.dev>
-In-Reply-To: <502422@nixpkgs.nixlore.dev>
-References: <502422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kalshi-python: fix build
+Date: Mon, 23 Mar 2026 06:04:04 +0000
+Message-ID: <502416.c4108222409@nixpkgs.nixlore.dev>
+In-Reply-To: <502416@nixpkgs.nixlore.dev>
+References: <502416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502422/commits/72f2f67890e80da9f048dea2ec3d9e5446bed9f9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502416#issuecomment-4108222409
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dazl/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dazl/default.nix b/pkgs/development/python-modules/dazl/default.nix
-index b27fabd3b3f7..cc980dc937a7 100644
---- a/pkgs/development/python-modules/dazl/default.nix
-+++ b/pkgs/development/python-modules/dazl/default.nix
-@@ -3,6 +3,9 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
-+  attrs,
-+  httpx,
-+  python-dateutil,
-   googleapis-common-protos,
-   grpcio,
-   protobuf,
-@@ -28,11 +31,15 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "grpcio"
-+    "httpx"
-   ];
- 
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-+    attrs
-+    httpx
-+    python-dateutil
-     googleapis-common-protos
-     grpcio
-     protobuf
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502416`
+Commit: [`a35d280da9bb3e7837a9f33d5ae8d8606e18c29d`](https://github.com/NixOS/nixpkgs/commit/a35d280da9bb3e7837a9f33d5ae8d8606e18c29d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a35d280da9bb3e7837a9f33d5ae8d8606e18c29d..pull/502416/head))
+Merge: [`dec7b29204883c0bbeaa79c94be6f186d9e6abfc`](https://github.com/NixOS/nixpkgs/commit/dec7b29204883c0bbeaa79c94be6f186d9e6abfc)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23423638521
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.kalshi-python
+- python313Packages.kalshi-python.dist
+- python314Packages.kalshi-python
+- python314Packages.kalshi-python.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.kalshi-python
+- python313Packages.kalshi-python.dist
+- python314Packages.kalshi-python
+- python314Packages.kalshi-python.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.kalshi-python
+- python313Packages.kalshi-python.dist
+- python314Packages.kalshi-python
+- python314Packages.kalshi-python.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.kalshi-python
+- python313Packages.kalshi-python.dist
+- python314Packages.kalshi-python
+- python314Packages.kalshi-python.dist
