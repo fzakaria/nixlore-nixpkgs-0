@@ -1,49 +1,34 @@
-From: "Anninzy" <Anninzy@users.noreply.github.com>
+From: "Anninzy" <143312793+Anninzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luau-lsp: remove myself as maintainer
-Date: Mon, 23 Mar 2026 18:54:15 +0000
-Message-ID: <502767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luau-lsp: remove myself as maintainer
+Date: Mon, 23 Mar 2026 18:54:16 +0000
+Message-ID: <502767.patch.373f7038c62d@nixpkgs.nixlore.dev>
+In-Reply-To: <502767@nixpkgs.nixlore.dev>
+References: <502767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502767/commits/373f7038c62d4d7a9f31bc00281c4dc6cde49b9c
 X-GitHub-Login: Anninzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing myself as maintainer as I am no longer actively using luau-lsp
-Thanks for everyone who helped with packaging this
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502767
-base-commit: 3cb7bb6c78997909115277a80b0b8c70e1b16dd3
+ pkgs/by-name/lu/luau-lsp/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
+index 2d469291cfd7..ed127baf3744 100644
+--- a/pkgs/by-name/lu/luau-lsp/package.nix
++++ b/pkgs/by-name/lu/luau-lsp/package.nix
+@@ -54,10 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     downloadPage = "https://github.com/JohnnyMorganz/luau-lsp/releases/tag/${finalAttrs.version}";
+     changelog = "https://github.com/JohnnyMorganz/luau-lsp/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      anninzy
+-      HeitorAugustoLN
+-    ];
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
+     mainProgram = "luau-lsp";
+     platforms = lib.platforms.all;
+     badPlatforms = [
