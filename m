@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.155.3 -> 0.158.0
-Date: Mon, 23 Mar 2026 12:16:49 +0000
-Message-ID: <502512.r3991316191@nixpkgs.nixlore.dev>
-In-Reply-To: <502512@nixpkgs.nixlore.dev>
-References: <502512@nixpkgs.nixlore.dev>
+Subject: Re: gnome-network-displays: Missing glib-networking dependency?
+Date: Mon, 23 Mar 2026 12:19:13 +0000
+Message-ID: <502092.c4110205264@nixpkgs.nixlore.dev>
+In-Reply-To: <502092@nixpkgs.nixlore.dev>
+References: <502092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502512#pullrequestreview-3991316191
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502092#issuecomment-4110205264
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please see:
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/pull/502572
