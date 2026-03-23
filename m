@@ -1,43 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steelix: 25.07-unstable-2026-03-01 -> 0-unstable-2026-03-19
-Date: Mon, 23 Mar 2026 07:18:43 +0000
-Message-ID: <502452.patch.1e2a6790ba32@nixpkgs.nixlore.dev>
-In-Reply-To: <502452@nixpkgs.nixlore.dev>
-References: <502452@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_easycrypt:_2026.02_?= =?utf-8?q?=E2=86=92_2026.03?=
+Date: Mon, 23 Mar 2026 07:19:07 +0000
+Message-ID: <502453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502452/commits/1e2a6790ba32e20ec8a7a5ad26327c195f27a11c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steelix/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #501735.
 
-diff --git a/pkgs/by-name/st/steelix/package.nix b/pkgs/by-name/st/steelix/package.nix
-index 644e4c2da6fb..5ffda38f0e79 100644
---- a/pkgs/by-name/st/steelix/package.nix
-+++ b/pkgs/by-name/st/steelix/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "steelix";
--  version = "25.07-unstable-2026-03-01";
-+  version = "0-unstable-2026-03-19";
- 
-   src = fetchFromGitHub {
-     owner = "mattwparas";
-     repo = "helix";
--    rev = "69d8222d17d42be19d4610f74c756d9e172cef68";
--    hash = "sha256-QQuflhLeN+1tH2g7ob1N+DSnQaWDsRk0YzyX69QIX1k=";
-+    rev = "03ad8a1b026c28f9ecec80c4d67151731ec9d5fc";
-+    hash = "sha256-ifMz83gWOfZTxahD+kafCij2Z6SBDgntM/nCdN7OZEs=";
-   };
- 
--  cargoHash = "sha256-Dx+82EutywNJohvfTgoIQ3B6f2wQS9MkFyOBzXqngXM=";
-+  cargoHash = "sha256-iKurrnsJw3x4QHNQYALinO39bw/XVAFJSdN/t8Nzq68=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502453
+base-commit: 4590696c8693fea477850fe379a01544293ca4e2
