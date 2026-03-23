@@ -1,66 +1,31 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bork: fix build
-Date: Mon, 23 Mar 2026 06:10:15 +0000
-Message-ID: <502425.patch.db43a0a47823@nixpkgs.nixlore.dev>
-In-Reply-To: <502425@nixpkgs.nixlore.dev>
-References: <502425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprgrass: 0.8.2-unstable-2025-10-08 -> 0.54.2
+Date: Mon, 23 Mar 2026 06:12:02 +0000
+Message-ID: <502329.rc2973080650@nixpkgs.nixlore.dev>
+In-Reply-To: <502329.patch.882dc7ce6757@nixpkgs.nixlore.dev>
+References: <502329@nixpkgs.nixlore.dev> <502329.patch.882dc7ce6757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502425/commits/db43a0a478231bf8bc72f232346c6b0b5ae2282d
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502329#discussion_r2973080650
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bork/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprgrass.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprgrass.nix
+> @@ -12,13 +12,13 @@
+> [...]
+> +  version = "0.54.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "horriblename";
+>      repo = "hyprgrass";
+> -    rev = "fdfa60d464a18ae20b7a7bc63c0d2336f37c164b";
+> -    hash = "sha256-2Y2D2wuNqSldprawq8BSca90gSYSR5ZKL5ZW2YAV2F8=";
+> +    rev = "hl-0.54.2";
 
-diff --git a/pkgs/development/python-modules/bork/default.nix b/pkgs/development/python-modules/bork/default.nix
-index 6c4e3c3bc4a4..1a7e437eae07 100644
---- a/pkgs/development/python-modules/bork/default.nix
-+++ b/pkgs/development/python-modules/bork/default.nix
-@@ -8,9 +8,12 @@
-   setuptools,
-   build,
-   coloredlogs,
-+  homf,
-   packaging,
-   pip,
-+  pydantic,
-   urllib3,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-@@ -38,8 +41,10 @@ buildPythonPackage rec {
-   dependencies = [
-     build
-     coloredlogs
-+    homf
-     packaging
-     pip
-+    pydantic
-     urllib3
-   ];
- 
-@@ -49,13 +54,18 @@ buildPythonPackage rec {
-     "bork.cli"
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   disabledTestMarks = [ "network" ];
- 
-   disabledTests = [
-     # tries to call python -m bork
-     "test_repo"
-+    # Attempt to install packages via pip
-+    "test_builder_cwd"
-+    "test_builder_order"
-   ];
- 
-   passthru.tests = callPackage ./tests.nix { };
+```suggestion
+    tag = "hl-0.54.2";
+```
+
+When pinning tags, `tag` should be used instead.
