@@ -1,31 +1,33 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbalpha2012: fix build
-Date: Mon, 23 Mar 2026 17:41:15 +0000
-Message-ID: <502738.patch.e88743712755@nixpkgs.nixlore.dev>
-In-Reply-To: <502738@nixpkgs.nixlore.dev>
-References: <502738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] retroarch-bare: use structuredAttrs instead of passAsFile
+Date: Mon, 23 Mar 2026 17:41:24 +0000
+Message-ID: <502702.c4112517143@nixpkgs.nixlore.dev>
+In-Reply-To: <502702@nixpkgs.nixlore.dev>
+References: <502702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502738/commits/e88743712755c24a7336db45e7be356321d275c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502702#issuecomment-4112517143
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fbalpha2012.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix b/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix
-index fd80db661746..ad971694f375 100644
---- a/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix
-@@ -24,7 +24,7 @@ mkLibretroCore rec {
-       minizip-src = runCommand "minizip-src" { } ''
-         mkdir $out
-         unpackFile ${zlib.src}
--        cp */contrib/minizip/{unzip.*,ioapi.*,crypt.h} $out/
-+        cp */contrib/minizip/{unzip.*,ioapi.*,ints.h,crypt.h} $out/
-       '';
-     in
-     ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502702`
+Commit: `321ebc05c087f70bb8d40b1088fe117abea01a44`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- retroarch-full
+
+  :white_check_mark: 3 packages built:
+
+- parallel-launcher
+- retroarch
+- retroarch-free
