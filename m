@@ -1,68 +1,37 @@
-From: "Ada" <ada@6bit.com>
+From: "Knuspii" <Knuspii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/locale: emit dbus signal on declarative timezone change
-Date: Mon, 23 Mar 2026 19:15:14 +0000
-Message-ID: <502775.patch.3784ecee09b2@nixpkgs.nixlore.dev>
-In-Reply-To: <502775@nixpkgs.nixlore.dev>
-References: <502775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buffer: 0.10.2 -> 2026.1
+Date: Mon, 23 Mar 2026 19:16:00 +0000
+Message-ID: <502734.c4113094294@nixpkgs.nixlore.dev>
+In-Reply-To: <502734@nixpkgs.nixlore.dev>
+References: <502734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502775/commits/3784ecee09b230c3c75fa52d73afb3f21dd7c353
-X-GitHub-Login: nuketownada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502734#issuecomment-4113094294
+X-GitHub-Login: Knuspii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When time.timeZone is set declaratively, NixOS patches systemd-timedated
-to reject timedatectl set-timezone (via NIXOS_STATIC_TIMEZONE). A side
-effect is that the PropertiesChanged dbus signal for the Timezone
-property is never emitted during activation. Running GUI applications
-such as Thunderbird, Chromium, and Electron apps don't notice the
-timezone has changed until they are restarted.
+## `nixpkgs-review` result
 
-Emit the PropertiesChanged signal via busctl after the etc activation
-script updates the /etc/localtime symlink. This mirrors the signal that
-upstream systemd-timedated would emit in method_set_timezone().
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The signal is only emitted when time.timeZone is non-null (static mode).
-When time.timeZone is null (imperative mode), timedatectl works normally
-and emits the signal itself.
+Command: `nixpkgs-review pr 502734`
+Commit: [`9773595e0bc0165b4353c1829196129b4961d078`](https://github.com/NixOS/nixpkgs/commit/9773595e0bc0165b4353c1829196129b4961d078) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9773595e0bc0165b4353c1829196129b4961d078..pull/502734/head))
+Merge: [`32f9249feb9dd08e82ba2d99e153a99717ab9eac`](https://github.com/NixOS/nixpkgs/commit/32f9249feb9dd08e82ba2d99e153a99717ab9eac)
 
-Tested: after switching with a new time.timeZone value, Thunderbird and
-Chromium pick up the change without restart. i3status picks it up on
-its next refresh tick via glibc re-reading /etc/localtime.
+Logs: https://github.com/Knuspii/nixpkgs-review-gha/actions/runs/23455429980
 
-Co-Authored-By: Joshua Perry <josh@6bit.com>
 ---
- nixos/modules/config/locale.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/config/locale.nix b/nixos/modules/config/locale.nix
-index 8fe61ca6cb22..ab1ec382af79 100644
---- a/nixos/modules/config/locale.nix
-+++ b/nixos/modules/config/locale.nix
-@@ -90,6 +90,25 @@ in
-       NIXOS_STATIC_TIMEZONE = "1";
-     };
- 
-+    # When time.timeZone is set declaratively, NixOS patches systemd-timedated
-+    # to reject timedatectl set-timezone (via NIXOS_STATIC_TIMEZONE). This means
-+    # the PropertiesChanged dbus signal for the Timezone property is never emitted
-+    # on activation, so running GUI applications (Thunderbird, Chromium, etc.)
-+    # don't pick up timezone changes until restarted. Emit the signal manually
-+    # after the etc activation updates the /etc/localtime symlink.
-+    system.activationScripts.timezone-notify = lib.mkIf (config.time.timeZone != null) (lib.stringAfter [ "etc" ] ''
-+      ${pkgs.systemd}/bin/busctl emit \
-+        /org/freedesktop/timedate1 \
-+        org.freedesktop.DBus.Properties \
-+        PropertiesChanged \
-+        "sa{sv}as" \
-+        org.freedesktop.timedate1 \
-+        1 \
-+          Timezone s ${lib.escapeShellArg config.time.timeZone} \
-+        0 \
-+        2>/dev/null || true
-+    '');
-+
-     environment.etc = {
-       zoneinfo.source = tzdir;
-     }
+  :white_check_mark: 1 package built:
+
+- buffer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- buffer
