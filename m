@@ -1,57 +1,48 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dazl: fix build
-Date: Mon, 23 Mar 2026 06:01:58 +0000
-Message-ID: <502422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dazl: fix build
+Date: Mon, 23 Mar 2026 06:01:59 +0000
+Message-ID: <502422.patch.72f2f67890e8@nixpkgs.nixlore.dev>
+In-Reply-To: <502422@nixpkgs.nixlore.dev>
+References: <502422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502422/commits/72f2f67890e80da9f048dea2ec3d9e5446bed9f9
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python313Packages.dazl:
-  - https://hydra.nixos.org/build/322408168
-  - https://hydra.nixos.org/build/322408167
-  - https://hydra.nixos.org/build/322408170
-  - https://hydra.nixos.org/build/322408165
-- python314Packages.dazl
-  - https://hydra.nixos.org/build/322447795
-  - https://hydra.nixos.org/build/322447792
-  - https://hydra.nixos.org/build/322447793
-  - https://hydra.nixos.org/build/322447791
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502422
-base-commit: e23feebdb9554980c4aac19d89c7a6b8d61ec90a
+ pkgs/development/python-modules/dazl/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/dazl/default.nix b/pkgs/development/python-modules/dazl/default.nix
+index b27fabd3b3f7..cc980dc937a7 100644
+--- a/pkgs/development/python-modules/dazl/default.nix
++++ b/pkgs/development/python-modules/dazl/default.nix
+@@ -3,6 +3,9 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   poetry-core,
++  attrs,
++  httpx,
++  python-dateutil,
+   googleapis-common-protos,
+   grpcio,
+   protobuf,
+@@ -28,11 +31,15 @@ buildPythonPackage rec {
+ 
+   pythonRelaxDeps = [
+     "grpcio"
++    "httpx"
+   ];
+ 
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
++    attrs
++    httpx
++    python-dateutil
+     googleapis-common-protos
+     grpcio
+     protobuf
