@@ -1,32 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.tmon: move env variables into env for structuredAttrs
-Date: Mon, 23 Mar 2026 11:58:27 +0000
-Message-ID: <502562.patch.70f102930a16@nixpkgs.nixlore.dev>
-In-Reply-To: <502562@nixpkgs.nixlore.dev>
-References: <502562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-verge-rev: 2.4.6 -> 2.4.7
+Date: Mon, 23 Mar 2026 11:59:49 +0000
+Message-ID: <502563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502562/commits/70f102930a165736e046e705b05fec02049a6fc8
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502563
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tmon/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changelog: https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.4.7
+Also fixes build failure caused by duplicated cargo dependencies in v2.4.6.
 
-diff --git a/pkgs/os-specific/linux/tmon/default.nix b/pkgs/os-specific/linux/tmon/default.nix
-index 3b306b193f80..1a299ad50669 100644
---- a/pkgs/os-specific/linux/tmon/default.nix
-+++ b/pkgs/os-specific/linux/tmon/default.nix
-@@ -23,7 +23,8 @@ stdenv.mkDerivation {
-     "INSTALL_ROOT=\"$(out)\""
-     "BINDIR=bin"
-   ];
--  NIX_CFLAGS_LINK = "-lgcc_s";
-+
-+  env.NIX_CFLAGS_LINK = "-lgcc_s";
- 
-   enableParallelBuilding = true;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502563
+base-commit: 1fc806d23f7b0643d057377704ccee12a4a21454
