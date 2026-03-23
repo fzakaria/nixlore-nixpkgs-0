@@ -1,54 +1,61 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "Jakob Guldberg Aaes" <jakob1379@gmali.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/53] claude-code: add procps to prevent process crashes when call tree-kill
-Date: Mon, 23 Mar 2026 07:09:09 +0000
-Message-ID: <502444.patch.615bb47988c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/53] claude-code: add socat and bubblewrap to enable sandboxing
+Date: Mon, 23 Mar 2026 07:09:10 +0000
+Message-ID: <502444.patch.528363e7f76a@nixpkgs.nixlore.dev>
 In-Reply-To: <502444@nixpkgs.nixlore.dev>
 References: <502444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502444/commits/615bb47988c74002b389ab4d0fe9a08617130d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502444/commits/528363e7f76a983c81fae2b1f22d4d6dae63dc5c
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2bd3218adc885b203f7d6c7a67134c86ad9c1c9e)
+(cherry picked from commit 972e6ce7adf32ae793f39bccd779e1ccb1d0dcd7)
 ---
- pkgs/by-name/cl/claude-code/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/cl/claude-code/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 6a4966cdeb59..a429ea0ef485 100644
+index a429ea0ef485..2e97fc191b90 100644
 --- a/pkgs/by-name/cl/claude-code/package.nix
 +++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -6,6 +6,7 @@
+@@ -4,11 +4,14 @@
+ # ```
+ {
    lib,
++  stdenv,
    buildNpmPackage,
    fetchzip,
-+  procps,
-   writableTmpDirAsHomeHook,
+-  procps,
+-  writableTmpDirAsHomeHook,
    versionCheckHook,
++  writableTmpDirAsHomeHook,
++  bubblewrap,
++  procps,
++  socat,
  }:
-@@ -22,6 +23,8 @@ buildNpmPackage (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  strictDeps = true;
-+
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
- 
-@@ -41,7 +44,12 @@ buildNpmPackage (finalAttrs: {
-   postInstall = ''
-     wrapProgram $out/bin/claude \
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-code";
+@@ -46,9 +49,17 @@ buildNpmPackage (finalAttrs: {
        --set DISABLE_AUTOUPDATER 1 \
--      --unset DEV
-+      --unset DEV \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          procps # claude-code uses [node-tree-kill](https://github.com/pkrumins/node-tree-kill) which requires procps's pgrep(darwin) or ps(linux)
-+        ]
-+      }
+       --unset DEV \
+       --prefix PATH : ${
+-        lib.makeBinPath [
+-          procps # claude-code uses [node-tree-kill](https://github.com/pkrumins/node-tree-kill) which requires procps's pgrep(darwin) or ps(linux)
+-        ]
++        lib.makeBinPath (
++          [
++            # claude-code uses [node-tree-kill](https://github.com/pkrumins/node-tree-kill) which requires procps's pgrep(darwin) or ps(linux)
++            procps
++          ]
++          # the following packages are required for the sandbox to work (Linux only)
++          ++ lib.optionals stdenv.hostPlatform.isLinux [
++            bubblewrap
++            socat
++          ]
++        )
+       }
    '';
  
-   doInstallCheck = true;
