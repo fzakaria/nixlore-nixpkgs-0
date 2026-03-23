@@ -1,60 +1,171 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpg-tui: migrate to by-name, refactor
-Date: Mon, 23 Mar 2026 13:37:05 +0000
-Message-ID: <502645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpg-tui: migrate to by-name
+Date: Mon, 23 Mar 2026 13:37:06 +0000
+Message-ID: <502645.patch.b1e33c00b6a0@nixpkgs.nixlore.dev>
+In-Reply-To: <502645@nixpkgs.nixlore.dev>
+References: <502645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502645/commits/b1e33c00b6a0c3bc813b3bc7f985e7c061b972ae
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of `gpg-tui` by moving its Nix expression to the by-name package set and updating its build configuration for improved maintainability and Darwin compatibility. The changes also update how dependencies are handled and remove the old package reference from the top-level package list.
-
-**Package relocation and refactoring:**
-
-* Renamed and moved the `gpg-tui` package definition from `pkgs/tools/security/gpg-tui/default.nix` to `pkgs/by-name/gp/gpg-tui/package.nix`, adopting the by-name package convention and updating the build expression to use the more modern `finalAttrs` style.
-
-**Dependency and platform handling improvements:**
-
-* Replaced direct references to `libiconv` and `libresolv` with `darwin.libiconv` and `darwin.libresolv` for better platform-specific dependency management, and updated the `src` and `changelog` fields to use the correct attributes.
-
-**Top-level package set cleanup:**
-
-* Removed the old `gpg-tui` package entry from `pkgs/top-level/all-packages.nix`, as it is now managed in the by-name package set.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502645
-base-commit: 22493e6033d6325ce5dbf26424de2b86ca826c64
+ pkgs/by-name/gp/gpg-tui/package.nix     | 61 +++++++++++++++++++++++++
+ pkgs/tools/security/gpg-tui/default.nix | 61 -------------------------
+ pkgs/top-level/all-packages.nix         |  4 --
+ 3 files changed, 61 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/by-name/gp/gpg-tui/package.nix
+ delete mode 100644 pkgs/tools/security/gpg-tui/default.nix
+
+diff --git a/pkgs/by-name/gp/gpg-tui/package.nix b/pkgs/by-name/gp/gpg-tui/package.nix
+new file mode 100644
+index 000000000000..d222798cc1f4
+--- /dev/null
++++ b/pkgs/by-name/gp/gpg-tui/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  gpgme,
++  libgpg-error,
++  pkg-config,
++  python3,
++  libiconv,
++  darwin,
++  x11Support ? true,
++  libxcb,
++  libxkbcommon,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "gpg-tui";
++  version = "0.11.1";
++
++  src = fetchFromGitHub {
++    owner = "orhun";
++    repo = "gpg-tui";
++    rev = "v${version}";
++    hash = "sha256-qGm0eHpVFGn8tNdEnmQ4oIfjCxyixMFYdxih7pHvGH0=";
++  };
++
++  cargoHash = "sha256-XdT/6N7CJJ8LY0KmkO6PuRdnq1FZvbZrGhky1hmyr2Y=";
++
++  nativeBuildInputs = [
++    gpgme # for gpgme-config
++    libgpg-error # for gpg-error-config
++    pkg-config
++    python3
++  ];
++
++  buildInputs = [
++    gpgme
++    libgpg-error
++  ]
++  ++ lib.optionals x11Support [
++    libxcb
++    libxkbcommon
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    libiconv
++    darwin.libresolv
++  ];
++
++  meta = {
++    description = "Terminal user interface for GnuPG";
++    homepage = "https://github.com/orhun/gpg-tui";
++    changelog = "https://github.com/orhun/gpg-tui/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      dotlambda
++      matthiasbeyer
++    ];
++    mainProgram = "gpg-tui";
++  };
++}
+diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
+deleted file mode 100644
+index 0d974a230347..000000000000
+--- a/pkgs/tools/security/gpg-tui/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  gpgme,
+-  libgpg-error,
+-  pkg-config,
+-  python3,
+-  libiconv,
+-  libresolv,
+-  x11Support ? true,
+-  libxcb,
+-  libxkbcommon,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "gpg-tui";
+-  version = "0.11.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "orhun";
+-    repo = "gpg-tui";
+-    rev = "v${version}";
+-    hash = "sha256-qGm0eHpVFGn8tNdEnmQ4oIfjCxyixMFYdxih7pHvGH0=";
+-  };
+-
+-  cargoHash = "sha256-XdT/6N7CJJ8LY0KmkO6PuRdnq1FZvbZrGhky1hmyr2Y=";
+-
+-  nativeBuildInputs = [
+-    gpgme # for gpgme-config
+-    libgpg-error # for gpg-error-config
+-    pkg-config
+-    python3
+-  ];
+-
+-  buildInputs = [
+-    gpgme
+-    libgpg-error
+-  ]
+-  ++ lib.optionals x11Support [
+-    libxcb
+-    libxkbcommon
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    libiconv
+-    libresolv
+-  ];
+-
+-  meta = {
+-    description = "Terminal user interface for GnuPG";
+-    homepage = "https://github.com/orhun/gpg-tui";
+-    changelog = "https://github.com/orhun/gpg-tui/blob/${src.rev}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      dotlambda
+-      matthiasbeyer
+-    ];
+-    mainProgram = "gpg-tui";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ca745747ca7..05a0c0cb9642 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1788,10 +1788,6 @@ with pkgs;
+ 
+   ghidra-bin = callPackage ../tools/security/ghidra { };
+ 
+-  gpg-tui = callPackage ../tools/security/gpg-tui {
+-    inherit (darwin) libresolv;
+-  };
+-
+   hocr-tools = with python3Packages; toPythonApplication hocr-tools;
+ 
+   hopper = qt5.callPackage ../development/tools/analysis/hopper { };
