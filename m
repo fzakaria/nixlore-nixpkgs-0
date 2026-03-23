@@ -1,29 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.qtile: enable (most) tests
-Date: Mon, 23 Mar 2026 16:47:08 +0000
-Message-ID: <502350.rc2976264520@nixpkgs.nixlore.dev>
-In-Reply-To: <502350.rc2975697320@nixpkgs.nixlore.dev>
-References: <502350@nixpkgs.nixlore.dev> <502350.rc2975697320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpegli: 0-unstable-2025-02-11 -> 0-unstable-2026-03-20
+Date: Mon, 23 Mar 2026 16:51:04 +0000
+Message-ID: <502446.c4112122181@nixpkgs.nixlore.dev>
+In-Reply-To: <502446@nixpkgs.nixlore.dev>
+References: <502446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502350#discussion_r2976264520
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502446#issuecomment-4112122181
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-> @@ -105,7 +119,71 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +
-> +    # xcffib.ConnectionException
-> +    "test_urgent_hook_fire"
-> +
-> +    # require svg support for gdk-pixbuf
-> +    "test_get_cairo_surface"
-> +    "TestImg"
-> +    "test_images_good"
-
-> Me too! :o
-
-The comment should strive to give a little bit more info. I don't have time now to run these tests and look at the errors myself to give a suggestion.
+@NixOS/nixpkgs-merge-bot merge
