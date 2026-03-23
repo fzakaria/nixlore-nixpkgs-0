@@ -1,15 +1,18 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "f0x52" <f0x52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 2.0.6 -> 2.0.8
-Date: Mon, 23 Mar 2026 15:26:18 +0000
-Message-ID: <502647.c4111494897@nixpkgs.nixlore.dev>
-In-Reply-To: <502647@nixpkgs.nixlore.dev>
-References: <502647@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emscriptenPackages.libxml2
+Date: Mon, 23 Mar 2026 15:27:37 +0000
+Message-ID: <502641.c4111504665@nixpkgs.nixlore.dev>
+In-Reply-To: <502641@nixpkgs.nixlore.dev>
+References: <502641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502647#issuecomment-4111494897
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502641#issuecomment-4111504665
+X-GitHub-Login: f0x52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing builds seem to fail due to celery being broken on master, not related to crondescriptor
+The `checkPhase` test also needs to be fixed, `xmllint.o` now seems to be called `xmllint-xmllint.o`, and `.libs/libxml2.a` is only built when `./configure` is ran with `--enable-static`
+Changing those makes the building of `xmllint.test.js` succeed, but running it gives no output at all (and exitcode 0) so the test still fails
+
+And I had to mess with outputs / outputMan to get the derivation to finish building
