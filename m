@@ -1,23 +1,39 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readeck: 0.21.5 -> 0.22.2
-Date: Sun, 22 Mar 2026 18:29:54 +0000
-Message-ID: <496524.rc2971886300@nixpkgs.nixlore.dev>
-In-Reply-To: <496524.rc2971872091@nixpkgs.nixlore.dev>
-References: <496524@nixpkgs.nixlore.dev> <496524.rc2971872091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfding: 1.5.1 -> 1.7.1
+Date: Mon, 23 Mar 2026 14:14:40 +0000
+Message-ID: <496164.c4110943759@nixpkgs.nixlore.dev>
+In-Reply-To: <496164@nixpkgs.nixlore.dev>
+References: <496164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496524#discussion_r2971886300
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496164#issuecomment-4110943759
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readeck/package.nix b/pkgs/by-name/re/readeck/package.nix
-> @@ -2,21 +2,22 @@
->    lib,
->    fetchFromCodeberg,
->    fetchNpmDeps,
-> -  buildGoModule,
-> +  buildGoLatestModule,
+## `nixpkgs-review` result
 
-Readeck always bump the go version requirement when there is a new go version so I thought it's easier to just use buildGoLatestModule.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496164`
+Commit: [`a0788692dde2d58295c522b656b1bae97a0ca621`](https://github.com/NixOS/nixpkgs/commit/a0788692dde2d58295c522b656b1bae97a0ca621) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0788692dde2d58295c522b656b1bae97a0ca621..pull/496164/head))
+Merge: [`c72434c2ad1dab799af2be5a30fc3b80f3bf6202`](https://github.com/NixOS/nixpkgs/commit/c72434c2ad1dab799af2be5a30fc3b80f3bf6202)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23441460704
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pdfding
+- pdfding.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pdfding
+- pdfding.dist
