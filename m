@@ -1,15 +1,18 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pulumi-aws: 7.16.0 -> 7.23.0
-Date: Sat, 21 Mar 2026 14:49:34 +0000
-Message-ID: <478496.merged.1774104574@nixpkgs.nixlore.dev>
-In-Reply-To: <478496@nixpkgs.nixlore.dev>
-References: <478496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
+Date: Mon, 23 Mar 2026 07:30:18 +0000
+Message-ID: <478109.c4108560093@nixpkgs.nixlore.dev>
+In-Reply-To: <478109@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478496
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#issuecomment-4108560093
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8085605609cfd46b606a95c04a9b3eef437a4e60.
+Probably more test regressions can be found inside
+https://hydra.nixos.org/eval/1823783?filter=nixos.tests.allDrivers&compare=1823690#tabs-now-fail
+e.g. https://hydra.nixos.org/build/324720946/nixlog/14/tail
+but it's always a question _who_ is supposed to be taking care of this kind of regressions.
