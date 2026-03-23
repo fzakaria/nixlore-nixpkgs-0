@@ -1,32 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.32 -> 0.1.33
-Date: Mon, 23 Mar 2026 21:50:45 +0000
-Message-ID: <502794.c4113941116@nixpkgs.nixlore.dev>
-In-Reply-To: <502794@nixpkgs.nixlore.dev>
-References: <502794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: 2.10.0 -> 2.11.0
+Date: Mon, 23 Mar 2026 21:50:48 +0000
+Message-ID: <502810.rc2977793694@nixpkgs.nixlore.dev>
+In-Reply-To: <502810.patch.177911f865d8@nixpkgs.nixlore.dev>
+References: <502810@nixpkgs.nixlore.dev> <502810.patch.177911f865d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502794#issuecomment-4113941116
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502810#discussion_r2977793694
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EpicEric wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/torch/source/src.nix b/pkgs/development/python-modules/torch/source/src.nix
+> @@ -4,13 +4,13 @@
+>    fetchFromGitHub,
+>    runCommand,
+>  }:
+> -assert version == "2.10.0";
+> +assert version == "2.11.0";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: EpicEric is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+`error: string '"2.10.0"' is not equal to string '"2.11.0"'`
