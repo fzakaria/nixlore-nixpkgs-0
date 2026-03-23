@@ -1,22 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mkdocs-simple-blog: fix build
-Date: Mon, 23 Mar 2026 09:14:18 +0000
-Message-ID: <501425.rc2973766997@nixpkgs.nixlore.dev>
-In-Reply-To: <501425.rc2973685268@nixpkgs.nixlore.dev>
-References: <501425@nixpkgs.nixlore.dev> <501425.rc2973685268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-shell: 4.6.7 -> 4.7.1
+Date: Mon, 23 Mar 2026 09:19:43 +0000
+Message-ID: <501377.c4109129136@nixpkgs.nixlore.dev>
+In-Reply-To: <501377@nixpkgs.nixlore.dev>
+References: <501377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501425#discussion_r2973766997
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501377#issuecomment-4109129136
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-> @@ -17,14 +19,16 @@ buildPythonPackage rec {
->      hash = "sha256-1RzorEsGXA8mRzMSS9S5vbPqJXK0vPMlRixo+Yrq27U=";
->    };
-
-Has `poetry-core` recently become the superset of `setuptools`? 
-If so -> Why do we use `Setuptools`, if it can be replaced with `poetry-core`? 
-I'm heavily confused.
+It is probably a good idea to bump it to a [4.7.1](https://github.com/noctalia-dev/noctalia-shell/releases/tag/v4.7.1) in the PR, as it resolves some [critical bugs with direct scanouts](https://github.com/noctalia-dev/noctalia-shell/issues/2216).
