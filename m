@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Merge staging-next-25.11 into staging-25.11
-Date: Mon, 23 Mar 2026 08:09:44 +0000
-Message-ID: <502472.patch.02a52572be56@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] imagemagick: 7.1.2-15 -> 7.1.2-16
+Date: Mon, 23 Mar 2026 08:09:45 +0000
+Message-ID: <502472.patch.347a244a2199@nixpkgs.nixlore.dev>
 In-Reply-To: <502472@nixpkgs.nixlore.dev>
 References: <502472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/02a52572be56a0b412cd76b542d566440a526399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/347a244a2199d4f8a1299c1446a4e6394f6d5edb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 02a52572be56a0b412cd76b542d566440a526399 is a merge and has no patch of its own.]
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-15...7.1.2-16
+
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+(cherry picked from commit f20a5011e3659f52dcdcab832aaa06e47efb2980)
+---
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index bb2ccf78ef38..b447732cc038 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -85,13 +85,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.2-15";
++  version = "7.1.2-16";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     tag = finalAttrs.version;
+-    hash = "sha256-qL7CYq+aGCB3ZLgIcSBy2Dw69g0F68xGXxrE7xJhdNc=";
++    hash = "sha256-tuCJgns/ecbRbN0OwAZt3E65usA0ZyNLkIey4eQfzOg=";
+   };
+ 
+   outputs = [
