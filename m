@@ -1,17 +1,29 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.80 -> 2.1.81
-Date: Mon, 23 Mar 2026 07:24:06 +0000
-Message-ID: <502438.r3989798815@nixpkgs.nixlore.dev>
-In-Reply-To: <502438@nixpkgs.nixlore.dev>
-References: <502438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stirling-pdf.services.default: init modular service
+Date: Mon, 23 Mar 2026 07:25:04 +0000
+Message-ID: <502210.rc2973307857@nixpkgs.nixlore.dev>
+In-Reply-To: <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
+References: <502210@nixpkgs.nixlore.dev> <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502438#pullrequestreview-3989798815
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502210#discussion_r2973307857
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/stirling-pdf/service.nix b/pkgs/by-name/st/stirling-pdf/service.nix
+> @@ -0,0 +1,213 @@
+> [...]
+> +              ]}
+> +          '';
+> +      process.argv = [
+> +        (lib.getExe cfg.finalPackage)
+> +      ];
+> +    }
+> +    # TODO
+> +    # deplyoment targets
 
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+This service need not care about all possible deployment targets, only that nixos works.
+
+I am just checking how many ways I can deploy this as of now.
