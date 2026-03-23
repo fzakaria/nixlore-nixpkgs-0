@@ -1,22 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stirling-pdf.services.default: init modular service
-Date: Mon, 23 Mar 2026 07:34:22 +0000
-Message-ID: <502210.rc2973342002@nixpkgs.nixlore.dev>
-In-Reply-To: <502210.patch.5b65ec4c62d8@nixpkgs.nixlore.dev>
-References: <502210@nixpkgs.nixlore.dev> <502210.patch.5b65ec4c62d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cx-freeze: fix build
+Date: Mon, 23 Mar 2026 07:34:49 +0000
+Message-ID: <502380.rc2973343707@nixpkgs.nixlore.dev>
+In-Reply-To: <502380.patch.a793a02f5bd0@nixpkgs.nixlore.dev>
+References: <502380@nixpkgs.nixlore.dev> <502380.patch.a793a02f5bd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502210#discussion_r2973342002
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502380#discussion_r2973343707
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
-> @@ -21,6 +21,8 @@ let
->      options = {
->        "<imports = [ pkgs.ghostunnel.services.default ]>" = fakeSubmodule pkgs.ghostunnel.services.default;
->        "<imports = [ pkgs.php.services.default ]>" = fakeSubmodule pkgs.php.services.default;
-> +      "<imports = [ pkgs.stirling-pdf.services.default ]>" =
+> diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
+> @@ -84,10 +83,16 @@ buildPythonPackage rec {
+>      writableTmpDirAsHomeHook
+>      versionCheckHook
+>    ];
+> +
+>    versionCheckProgram = "${placeholder "out"}/bin/cxfreeze";
 
-will conflict with every new pr adding a modular service.
+I don't think this is needed any longer
