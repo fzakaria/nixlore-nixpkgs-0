@@ -1,52 +1,41 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.harlequin-postgres: fix build
-Date: Mon, 23 Mar 2026 05:53:44 +0000
-Message-ID: <502418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.harlequin-postgres: fix build
+Date: Mon, 23 Mar 2026 05:53:45 +0000
+Message-ID: <502418.patch.9d497d7c855d@nixpkgs.nixlore.dev>
+In-Reply-To: <502418@nixpkgs.nixlore.dev>
+References: <502418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502418/commits/9d497d7c855d2e2253dfb3a19746d4671695003e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python314Packages.harlequin-postgres:
-  - https://hydra.nixos.org/build/323106676
-  - https://hydra.nixos.org/build/323106673
-  - https://hydra.nixos.org/build/323106675
-  - https://hydra.nixos.org/build/323106670
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502418
-base-commit: 6dee6eac86a5b3a4d97b12013ee2191a3086a6a9
+ .../python-modules/harlequin-postgres/default.nix            | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/harlequin-postgres/default.nix b/pkgs/development/python-modules/harlequin-postgres/default.nix
+index bcc9f7c9a811..df86761b13a2 100644
+--- a/pkgs/development/python-modules/harlequin-postgres/default.nix
++++ b/pkgs/development/python-modules/harlequin-postgres/default.nix
+@@ -4,6 +4,8 @@
+   fetchPypi,
+   hatchling,
+   psycopg,
++  duckdb,
++  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -24,7 +26,8 @@ buildPythonPackage rec {
+   dependencies = [
+     psycopg
+     psycopg.pool
+-  ];
++  ]
++  ++ lib.optional (pythonAtLeast "3.14") duckdb;
+ 
+   # To prevent circular dependency
+   # as harlequin-postgres requires harlequin which requires harlequin-postgres
