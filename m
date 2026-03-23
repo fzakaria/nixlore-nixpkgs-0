@@ -1,31 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] katana-usb-audio: init at unstable-2026-03-20; nixos/katana-usb-audio: init
-Date: Mon, 23 Mar 2026 20:04:45 +0000
-Message-ID: <501771.rc2977299368@nixpkgs.nixlore.dev>
-In-Reply-To: <501771.patch.c4586962a456@nixpkgs.nixlore.dev>
-References: <501771@nixpkgs.nixlore.dev> <501771.patch.c4586962a456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdnsgrep: 1.1.2 -> 1.2.0
+Date: Mon, 23 Mar 2026 20:05:17 +0000
+Message-ID: <501965.merged.1774296317@nixpkgs.nixlore.dev>
+In-Reply-To: <501965@nixpkgs.nixlore.dev>
+References: <501965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501771#discussion_r2977299368
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501965
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/katana-usb-audio/default.nix b/pkgs/os-specific/linux/katana-usb-audio/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  kernel,
-> +  udevCheckHook,
-> +  bash,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-It is no longer recommended to use `rec`. If you actually need to access attributes of the derivation itself you can use a `finalAttrs` pattern.
-
-```suggestion
-stdenv.mkDerivation {
-```
+Merged into master as e42a843480f45142e994558b9976ed1c82f9aadc.
