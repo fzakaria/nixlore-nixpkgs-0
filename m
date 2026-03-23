@@ -1,19 +1,29 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.65.3 -> 0.67.0
-Date: Mon, 23 Mar 2026 19:18:35 +0000
-Message-ID: <502766.r3994079736@nixpkgs.nixlore.dev>
-In-Reply-To: <502766@nixpkgs.nixlore.dev>
-References: <502766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: no external linkmode
+Date: Mon, 23 Mar 2026 19:19:25 +0000
+Message-ID: <502769.c4113116811@nixpkgs.nixlore.dev>
+In-Reply-To: <502769@nixpkgs.nixlore.dev>
+References: <502769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502766#pullrequestreview-3994079736
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502769#issuecomment-4113116811
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-well... I have a similar change in my repo with the same result, so let's merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: nazarewk <nazarewk@users.noreply.github.com>
+Command: `nixpkgs-review pr 502769`
+Commit: `a4fb16db2751d9c9e5f3512c697d2ac49d406789`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- direnv
+- mise
+- vscode-extensions.mkhl.direnv
