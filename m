@@ -1,81 +1,52 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mpmath: 1.3.0 -> 1.4.1
-Date: Mon, 23 Mar 2026 07:52:06 +0000
-Message-ID: <502465.patch.e9852acde4b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.diofant: fix build
+Date: Mon, 23 Mar 2026 07:52:07 +0000
+Message-ID: <502465.patch.21ab0d33fd53@nixpkgs.nixlore.dev>
 In-Reply-To: <502465@nixpkgs.nixlore.dev>
 References: <502465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502465/commits/e9852acde4b4e1be3840a357ebc95535d41993d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502465/commits/21ab0d33fd53a2ef42504c3513a3c1afa93fe20f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mpmath/default.nix         | 29 +++++++++++++------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/diofant/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mpmath/default.nix b/pkgs/development/python-modules/mpmath/default.nix
-index a78d24afe9d2..01c2299b1d8c 100644
---- a/pkgs/development/python-modules/mpmath/default.nix
-+++ b/pkgs/development/python-modules/mpmath/default.nix
-@@ -5,25 +5,31 @@
+diff --git a/pkgs/development/python-modules/diofant/default.nix b/pkgs/development/python-modules/diofant/default.nix
+index fe21de1b240a..41d176a7b929 100644
+--- a/pkgs/development/python-modules/diofant/default.nix
++++ b/pkgs/development/python-modules/diofant/default.nix
+@@ -3,14 +3,12 @@
+   buildPythonPackage,
+   cython,
+   fetchFromGitHub,
+-  fetchpatch,
    gmpy2,
-   isPyPy,
-   setuptools,
-+  setuptools-scm,
+   hypothesis,
+   mpmath,
+   numpy,
+   pexpect,
+   pytest-cov-stub,
+-  pytest-timeout,
+   pytest-xdist,
    pytestCheckHook,
+   scipy,
+@@ -29,14 +27,6 @@ buildPythonPackage rec {
+     hash = "sha256-uQvAYSURDhuAKcX0WVMk4y2ZXiiq0lPZct/7A5n5t34=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-pip-from-build-dependencies.patch";
+-      url = "https://github.com/diofant/diofant/commit/117e441808faa7c785ccb81bf211772d60ebdec3.patch";
+-      hash = "sha256-MYk1Ku4F3hAv7+jJQLWhXd8qyKRX+QYuBzPfYWT0VbU=";
+-    })
+-  ];
 -
-+  pytest-xdist,
-+  hypothesis,
-+  pexpect,
-   # Reverse dependency
-   sage,
- }:
+   build-system = [ setuptools-scm ];
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mpmath";
--  version = "1.3.0";
--  format = "setuptools";
-+  version = "1.4.1";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mpmath";
-     repo = "mpmath";
--    tag = version;
--    hash = "sha256-9BGcaC3TyolGeO65/H42T/WQY6z5vc1h+MA+8MGFChU=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ykfKrpDri+4n9Y26S7nFl6nF0CV6V0A11ijmt8/apvg=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   optional-dependencies = {
-     gmpy = lib.optionals (!isPyPy) [ gmpy2 ];
-@@ -33,7 +39,12 @@ buildPythonPackage rec {
-     inherit sage;
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-xdist
-+    hypothesis
-+    pexpect
-+  ];
- 
-   meta = {
-     homepage = "https://mpmath.org/";
-@@ -42,4 +53,4 @@ buildPythonPackage rec {
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+   dependencies = [ mpmath ];
