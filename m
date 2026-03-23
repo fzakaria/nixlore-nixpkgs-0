@@ -1,64 +1,61 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.torchvision: 0.25.0 -> 0.26.0
-Date: Mon, 23 Mar 2026 20:42:26 +0000
-Message-ID: <502810.patch.d001cf04cb32@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.torchcodec: 0.10.0 -> 0.11.0
+Date: Mon, 23 Mar 2026 20:42:27 +0000
+Message-ID: <502810.patch.94198e64e1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <502810@nixpkgs.nixlore.dev>
 References: <502810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502810/commits/d001cf04cb32cb4cd3e325368b9c6afa445a97c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502810/commits/94198e64e1f230ee12611fd76a20b4bb7aa717ec
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/vision/compare/v0.25.0...v0.26.0
+Diff: https://github.com/meta-pytorch/torchcodec/compare/v0.10.0...v0.11.0
 
-Changelog: https://github.com/pytorch/vision/releases/tag/v0.26.0
+Changelog: https://github.com/meta-pytorch/torchcodec/releases/tag/v0.11.0
 ---
- .../python-modules/torchvision/default.nix     | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../python-modules/torchcodec/default.nix           | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index c3a3d2cb9346..e57eadd789ec 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -26,16 +26,16 @@ let
-   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
+index ded5353fbb36..c790ef01ef53 100644
+--- a/pkgs/development/python-modules/torchcodec/default.nix
++++ b/pkgs/development/python-modules/torchcodec/default.nix
+@@ -21,18 +21,19 @@
  
- in
--buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+   cudaSupport ? torch.cudaSupport,
+   cudaPackages,
++  rocmSupport ? torch.rocmSupport,
+ }:
+ 
+-buildPythonPackage (finalAttrs: {
 +buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "torchvision";
--  version = "0.25.0";
-+  version = "0.26.0";
+   pname = "torchcodec";
+-  version = "0.10.0";
++  version = "0.11.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "vision";
+     owner = "meta-pytorch";
+     repo = "torchcodec";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-oktJHcT6T4f58pUO+HSBpbyS1ISH3zDlTsXQh6PcMy4=";
-+    hash = "sha256-FOdDGY3v8yWBhtNo9tZP79/xwrc7AoIY5Y1ZABzWe6g=";
+-    hash = "sha256-2uo2HtA5hh8s7F1Z8SS78bMwyOvw2H2j4p0Znan552I=";
++    hash = "sha256-VKpwKV+B2e5z1V1XAdvk6K4/4C3ISPsSiwZ05w5XTBU=";
    };
  
-   nativeBuildInputs = [
-@@ -63,6 +63,18 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-     TORCHVISION_LIBRARY = "${libjpeg_turbo}/lib/";
-   }
-   // lib.optionalAttrs cudaSupport {
-+    # At of 2026-03-27, the default `cudaPackages` version is 12.9.1
-+    # According to Nvidia, it should support GCC versions up to 14.x:
-+    # -> https://docs.nvidia.com/cuda/archive/12.9.1/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    # However, PyTorch's *strict* upper bound is 14.0:
-+    # -> https://github.com/pytorch/pytorch/blob/v2.11.0/torch/utils/cpp_extension.py#L75
-+    # Hence, the build fails with:
-+    #   RuntimeError: The current installed version of g++ (14.3.0) is greater than the maximum
-+    #   required version by CUDA 12.9. Please make sure to use an adequate version of g++
-+    #   (>=6.0.0, <14.0).
-+    # Hence, we disable the version check to silence the error:
-+    TORCH_DONT_CHECK_COMPILER_ABI = 1;
-+
-     TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" cudaCapabilities}";
-     FORCE_CUDA = 1;
+   postPatch = ''
+@@ -93,6 +94,12 @@ buildPythonPackage (finalAttrs: {
+     I_CONFIRM_THIS_IS_NOT_A_LICENSE_VIOLATION = true;
+ 
+     ENABLE_CUDA = cudaSupport;
++  }
++  // lib.optionalAttrs rocmSupport {
++    ROCM_PATH = torch.rocmtoolkit_joined;
++    ROCM_SOURCE_DIR = torch.rocmtoolkit_joined;
++    PYTORCH_ROCM_ARCH = torch.gpuTargetString;
++    CMAKE_CXX_FLAGS = "-I${torch.rocmtoolkit_joined}/include";
    };
+ 
+   pythonImportsCheck = [ "torchcodec" ];
