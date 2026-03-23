@@ -1,23 +1,17 @@
 From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qbittorrent: add password file option to webui
-Date: Mon, 23 Mar 2026 15:51:37 +0000
-Message-ID: <501463.rc2975935566@nixpkgs.nixlore.dev>
-In-Reply-To: <501463.patch.be20a428b830@nixpkgs.nixlore.dev>
-References: <501463@nixpkgs.nixlore.dev> <501463.patch.be20a428b830@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2026 15:54:26 +0000
+Message-ID: <501463.r3991918415@nixpkgs.nixlore.dev>
+In-Reply-To: <501463@nixpkgs.nixlore.dev>
+References: <501463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501463#discussion_r2975935566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501463#pullrequestreview-3991918415
 X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
-> @@ -54,6 +54,34 @@ let
->          mkKeyValueDefault { } sep k v;
->    };
->    configFile = pkgs.writeText "qBittorrent.conf" (gendeepINI cfg.serverConfig);
-> +
-> +  pbkdf2Script = pkgs.writeScript "qbittorrent-pbkdf2" ''
+Thanks a lot for the PR! This is one of the features that was wanted in the initial PR. Some comments here and there, but I think the overall structure is good. 
 
-Can the script handle empty password files and/or empty configs?
+The only thing I'm not certain about is if the reading and writing of the config file might break some formatting/escaping. The test configs are small enough for it not to be an issue. Did you test it yourself with a larger configuration set?
