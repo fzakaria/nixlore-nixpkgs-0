@@ -1,27 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] treewide: make LOVE games support darwin or fixed on darwin
-Date: Mon, 23 Mar 2026 05:44:03 +0000
-Message-ID: <501873.rc2972988139@nixpkgs.nixlore.dev>
-In-Reply-To: <501873.rc2971121481@nixpkgs.nixlore.dev>
-References: <501873@nixpkgs.nixlore.dev> <501873.rc2971121481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovito: 3.14.1 -> 3.15.0; move icon to spec-compliant location
+Date: Mon, 23 Mar 2026 06:00:24 +0000
+Message-ID: <501830.r3989512266@nixpkgs.nixlore.dev>
+In-Reply-To: <501830@nixpkgs.nixlore.dev>
+References: <501830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873#discussion_r2972988139
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501830#pullrequestreview-3989512266
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_9/_90secondportraits/package.nix b/pkgs/by-name/_9/_90secondportraits/package.nix
-> @@ -70,15 +70,15 @@ stdenv.mkDerivation rec {
-> [...]
->      runHook postInstall
->    '';
->  
->    meta = {
->      description = "Silly speed painting game";
->      mainProgram = "90secondportraits";
-> -    platforms = lib.platforms.linux;
-> +    platforms = lib.platforms.all;
+Approved.
 
-It is better https://search.nixos.org/packages?channel=25.11&query=honey-home&show=honey-home shows the platforms to the end users
+LGTM
+
+Reviewed-by: CHN-beta <CHN-beta@users.noreply.github.com>
