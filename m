@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyssh: 20250501 -> 20260301
-Date: Mon, 23 Mar 2026 21:31:59 +0000
-Message-ID: <502825.patch.aaced0b186b5@nixpkgs.nixlore.dev>
-In-Reply-To: <502825@nixpkgs.nixlore.dev>
-References: <502825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 22.38.0 -> 22.39.0
+Date: Mon, 23 Mar 2026 21:32:19 +0000
+Message-ID: <502724.merged.1774301539@nixpkgs.nixlore.dev>
+In-Reply-To: <502724@nixpkgs.nixlore.dev>
+References: <502724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502825/commits/aaced0b186b57b4d62a24432c19d12dba20f636b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502724
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79333a86a6d36263d4965e72d00703b9cb447106)
----
- pkgs/by-name/ti/tinyssh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ti/tinyssh/package.nix b/pkgs/by-name/ti/tinyssh/package.nix
-index 254afaa63513..f7715c5f2e5c 100644
---- a/pkgs/by-name/ti/tinyssh/package.nix
-+++ b/pkgs/by-name/ti/tinyssh/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tinyssh";
--  version = "20250501";
-+  version = "20260301";
- 
-   src = fetchFromGitHub {
-     owner = "janmojzis";
-     repo = "tinyssh";
-     tag = finalAttrs.version;
--    hash = "sha256-72UHCJ8XaJ2lwXAOnLlhDUQOEElFkyCVswgFtYEuxPA=";
-+    hash = "sha256-tg4Qi+0yQ0aObqDb1e/hFyJdvtsnW9pC3CYJ9vzZ8aY=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
+Merged into master as b3dc3b1d0cd58e05ef8c6a63c075bb0f6d7c555d.
