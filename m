@@ -1,15 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "jpteb" <jpteb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dms-shell: 1.4.3 -> 1.4.4
-Date: Mon, 23 Mar 2026 19:26:57 +0000
-Message-ID: <502768.merged.1774294017@nixpkgs.nixlore.dev>
-In-Reply-To: <502768@nixpkgs.nixlore.dev>
-References: <502768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rpxy: 0.11.2 -> 0.11.3
+Date: Mon, 23 Mar 2026 19:29:53 +0000
+Message-ID: <502776.c4113174312@nixpkgs.nixlore.dev>
+In-Reply-To: <502776@nixpkgs.nixlore.dev>
+References: <502776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502768
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502776#issuecomment-4113174312
+X-GitHub-Login: jpteb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ea98378ec0cfebcecb3eff00dd4c9635ccc695f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502776`
+Commit: `50a829e907bfce90fcf63cac7a50d53335f2b24d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rust-rpxy
