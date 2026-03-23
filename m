@@ -1,29 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deprecate neovimUtils.makeNeovimConfig
-Date: Mon, 23 Mar 2026 15:59:24 +0000
-Message-ID: <499573.rc2975983246@nixpkgs.nixlore.dev>
-In-Reply-To: <499573.rc2948564980@nixpkgs.nixlore.dev>
-References: <499573@nixpkgs.nixlore.dev> <499573.rc2948564980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zeroclaw: add nixos module
+Date: Mon, 23 Mar 2026 16:54:20 +0000
+Message-ID: <500045.rc2976303796@nixpkgs.nixlore.dev>
+In-Reply-To: <500045.rc2969779967@nixpkgs.nixlore.dev>
+References: <500045@nixpkgs.nixlore.dev> <500045.rc2969779967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499573#discussion_r2975983246
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2976303796
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -145,45 +144,36 @@ let
+> diff --git a/nixos/modules/services/misc/zeroclaw.nix b/nixos/modules/services/misc/zeroclaw.nix
+> @@ -0,0 +1,359 @@
 > [...]
-> +          "LUA_PATH"
-> +          ";"
-> +          (neovim-unwrapped.lua.pkgs.luaLib.genLuaPathAbsStr luaEnv)
-> +          "--prefix"
-> +          "LUA_CPATH"
-> +          ";"
-> +          (neovim-unwrapped.lua.pkgs.luaLib.genLuaCPathAbsStr luaEnv)
-> +        ];
+> +      '';
+> +    };
+> +
+> +    agents = mkOption {
+> +      type = types.attrsOf (
+> +        types.submodule {
+> +          options.apiKeyFile = mkOption {
+> +            type = types.nullOr types.path;
 
-I hesitated keeping the old behavior (aka no breaking change) but:
-1. the problem should appear only if you set `wrapRc` to false, aka you run an already peculiar config
-2. if we want to replace old wrapper with new one, it might be better to introduce little breaking changes gradually rather than all at once. I've documented instead the behavioral change in the release notes. Also it makes one single code path which is easier to reason about. If this raises complaints, it's easy enough to restore old behavior.
+The reason we use path here is that one is supposed to use agenix/ sops-nix to handle proper secrets management. These tools only put encrypted secrets into the store and unencrypt them at runtime and put these secrets into a runtime directory with respective permissions. that is why i use path here, instead of string, as then you would literally commit the secret with the configuration
