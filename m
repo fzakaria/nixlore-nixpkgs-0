@@ -1,17 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delve: add shell completion files
-Date: Mon, 23 Mar 2026 10:00:52 +0000
-Message-ID: <501421.r3990587262@nixpkgs.nixlore.dev>
-In-Reply-To: <501421@nixpkgs.nixlore.dev>
-References: <501421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mkdocs-simple-blog: fix build
+Date: Mon, 23 Mar 2026 11:25:41 +0000
+Message-ID: <501425.r3991073674@nixpkgs.nixlore.dev>
+In-Reply-To: <501425@nixpkgs.nixlore.dev>
+References: <501425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501421#pullrequestreview-3990587262
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501425#pullrequestreview-3991073674
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
