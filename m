@@ -1,31 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] katana-usb-audio: init at unstable-2026-03-20; nixos/katana-usb-audio: init
-Date: Mon, 23 Mar 2026 20:06:22 +0000
-Message-ID: <501771.rc2977307911@nixpkgs.nixlore.dev>
-In-Reply-To: <501771.patch.c4586962a456@nixpkgs.nixlore.dev>
-References: <501771@nixpkgs.nixlore.dev> <501771.patch.c4586962a456@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-settings-daemon: can't build due to duplicate git source
+Date: Mon, 23 Mar 2026 20:07:02 +0000
+Message-ID: <501981.c4113373904@nixpkgs.nixlore.dev>
+In-Reply-To: <501981@nixpkgs.nixlore.dev>
+References: <501981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501771#discussion_r2977307911
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501981#issuecomment-4113373904
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/katana-usb-audio/default.nix b/pkgs/os-specific/linux/katana-usb-audio/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "katana-usb-audio";
-> +  version = "unstable-2026-03-20";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mrworf";
-> +    repo = pname;
+> I think this is due to multiple dependencies having source = "git+https://github.com/pop-os/dbus-settings-bindings#<commit>" at different commit hashes. This builds fine if they all have the same commit. It seems like this is something that cargoBuildHook should support.
 
-The canonical style nowadays is to use literals in places like these, as there isn’t actually a dependency to the package name and it doesn’t break if that is overridden.
+I hit the same thing at one point when trying to package a different program. I don't think this is something `cargoBuildHook` should support, as cargo itself will complain about it when trying to ~~build~~ perform almost any operation.
 
-```suggestion
-    repo = "katana-usb-audio";
-```
+https://github.com/StardustXR/non-spatial-input/issues/6
