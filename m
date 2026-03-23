@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: 0.84.0 -> 0.84.1
-Date: Mon, 23 Mar 2026 21:42:00 +0000
-Message-ID: <502815.merged.1774302120@nixpkgs.nixlore.dev>
-In-Reply-To: <502815@nixpkgs.nixlore.dev>
-References: <502815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libldac-dec: fix decoder initialization failure
+Date: Mon, 23 Mar 2026 21:43:04 +0000
+Message-ID: <502690.c4113877434@nixpkgs.nixlore.dev>
+In-Reply-To: <502690@nixpkgs.nixlore.dev>
+References: <502690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502815
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502690#issuecomment-4113877434
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 333c2ecc0d22f001fd0334c7f64e739e941d0987.
+Are you planning to submit this upstream to https://github.com/O2C14/libldac-dec?
