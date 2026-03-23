@@ -1,83 +1,48 @@
-From: "f0x52" <f0x52@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: emscriptenPackages.libxml2
-Date: Mon, 23 Mar 2026 13:20:06 +0000
-Message-ID: <502641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.biopython: fix numpy >= 2.4 compatibility
+Date: Mon, 23 Mar 2026 13:20:32 +0000
+Message-ID: <502642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502641
-X-GitHub-Login: f0x52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502642
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fix biopython compatibility with numpy >= 2.4 as fixed in https://github.com/biopython/biopython/issues/5135
 
-- Stable (25.11)
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-depends on `emscriptenPackages.zlib` which is also broken, but with patch from https://github.com/NixOS/nixpkgs/issues/339349#issuecomment-4105008539 build still fails.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-the override [disables autoreconfHook](https://github.com/NixOS/nixpkgs/blob/6c9a78c09ff4d6c21d0319114873508a6ec01655/pkgs/top-level/emscripten-packages.nix#L61) and then tries to call the `./configure` script through `emconfigure`.
-Old versions (releases) of the libxml2 source were downloaded from the gnome mirror, which (still) include a generated configure script.
-However, since https://github.com/NixOS/nixpkgs/commit/2c5c02846e7591d1ceae61e4019237a919b1fca0 the `libxml2` package has started pulling the source from Gitlab's tagged releases, that don't include a configure script (it's gitignored, and needs autoreconf to generate it).
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-patching file test/relaxng/include/include-limit_3.rng
-Running phase: autoreconfPhase
-autoreconfPhase not used...
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-configure: ./configure --prefix=/nix/store/y7mh7jkkxbqjkrdphr6fkslp5s01vcpj-emscripten-libxml2-2.15.1 --without-python
-emconfigure: error: './configure --prefix=/nix/store/y7mh7jkkxbqjkrdphr6fkslp5s01vcpj-emscripten-libxml2-2.15.1 --without-python' failed: [Errno 2] No such file or directory: './configure'
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.17, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `""`
- - channels(f0x): `"nixos-23.05"`
- - nixpkgs: `/nix/store/av2r1cgvq5gc48640qbnkzb0msy7id0a-yv7rv5vxqnl8azzkalpwckr1rkrpfdbk-25.11-48652e`
-
-### Notify maintainers
-
-@qknight I think?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/502641
+GitHub: https://github.com/NixOS/nixpkgs/pull/502642
+base-commit: c5a11ba80e0ed4c14205b9fceb5a95f357facba0
