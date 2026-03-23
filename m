@@ -1,92 +1,57 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/matter-server: bluetooth commissioning not working due to dbus access issues
-Date: Mon, 23 Mar 2026 16:28:58 +0000
-Message-ID: <502703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustCrate: make --cap-lints configurable
+Date: Mon, 23 Mar 2026 16:32:05 +0000
+Message-ID: <502704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502703
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502704
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+lib.sh previously hardcoded `--cap-lints allow` in both build_lib and
+build_bin. Since rustc only honours the first `--cap-lints` it sees,
+appending a different level via `extraRustcOpts` had no effect, making
+it impossible to run clippy (or any lint-based tooling) through
+buildRustCrate without wrapper scripts that strip the argument.
 
-- Stable (25.11)
+This adds a `capLints` parameter (default `"allow"`, preserving current
+behaviour) that can be set per-crate or via `.override`:
 
-### Describe the bug
+    (myCrate { }).override { capLints = "warn"; }
 
-Direct bluetooth device commissioning doesn't work because of dbus access problems with dynamic systemd user.
-Possible because dynamic user doesn't match default dbus access rules.
+## Things done
 
-Also see https://github.com/systemd/systemd/issues/9503
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Set
-```nix
-services.matter-server.extraArgs = [ "--bluetooth-adapter=0" ];
-```
-Try to "Commission new Thread Device" on `:5580` webui.
-Thread dataset id can be taken from `ot-ctl dataset active -x` if you're running otbr
-
-
-### Expected behaviour
-
-Node is commissioned
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-(Dummy-6) CHIP_ERROR [chip.native.DL] FAIL: Get D-Bus system bus: The connection is closed
-```
-
-### Additional context
-
-With
-```nix
-systemd.services.matter-server.serviceConfig.DynamicUser = lib.mkForce false;
-```
-it works, but maybe that's not the best fix
-- should an explicit user be created
-- should it only be opt-in for when you enable bluetooth?
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.12.47, NixOS, 25.11 (Xantusia), 25.11.7647.9fe1300f4360`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos-25.05, unstable"`
- - nixpkgs: `/nix/store/4jnnysmn3mpb7ndi3i71zlc0qj73srkc-nixos-25.05/nixos`
-
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/502703
+GitHub: https://github.com/NixOS/nixpkgs/pull/502704
+base-commit: 27298c9e6596851fe781e04e54704d705d91f38b
