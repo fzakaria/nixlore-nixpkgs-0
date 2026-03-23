@@ -1,54 +1,50 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "aionescu" <aionescu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] construo: fix darwin build
-Date: Mon, 23 Mar 2026 22:51:05 +0000
-Message-ID: <502848.patch.ab5549d0d280@nixpkgs.nixlore.dev>
-In-Reply-To: <502848@nixpkgs.nixlore.dev>
-References: <502848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dropbox: drop support for i686; 217.4.4417 -> 246.4.3513
+Date: Mon, 23 Mar 2026 22:52:12 +0000
+Message-ID: <502849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502848/commits/ab5549d0d280f8252b321a9252e74e7515abb472
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502849
+X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/construo/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Updates the `dropbox` package to the latest version (according to [Repology](https://repology.org/project/dropbox/versions)).
 
-diff --git a/pkgs/by-name/co/construo/package.nix b/pkgs/by-name/co/construo/package.nix
-index 370a8ab441b0..fdfe5ec1e49c 100644
---- a/pkgs/by-name/co/construo/package.nix
-+++ b/pkgs/by-name/co/construo/package.nix
-@@ -11,6 +11,7 @@
-   libGLU,
-   withLibglut ? !stdenv.hostPlatform.isDarwin,
-   libglut,
-+  apple-sdk,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,13 +30,22 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withLibGL libGL
-   ++ lib.optional withLibGLU libGLU
--  ++ lib.optional withLibglut libglut;
-+  ++ lib.optional withLibglut libglut
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk ];
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace configure --replace-fail \
-+      '-I/System/Library/Frameworks/GLUT.framework/Headers/' \
-+      '-I${apple-sdk}/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/GLUT.framework/Headers/'
-+  '';
- 
-   preConfigure = ''
-     substituteInPlace src/Makefile.in \
-       --replace games bin
-   '';
- 
-+  env.CXXFLAGS = "-std=c++98";
-+
-   meta = {
-     description = "Masses and springs simulation game";
-     mainProgram = "construo.x11";
+Also drops support for the `i686` architecture, as that variant of Dropbox has been discontinued.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502849
+base-commit: 5c226f3790a3645211cbd69face32e573d91c725
