@@ -1,38 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oca-port: fix build
-Date: Mon, 23 Mar 2026 05:41:52 +0000
-Message-ID: <502413.patch.4236757d494c@nixpkgs.nixlore.dev>
-In-Reply-To: <502413@nixpkgs.nixlore.dev>
-References: <502413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsCross.ghcjs.ghc: fix rts/Types.h missing for GHC >= 9.12.3
+Date: Mon, 23 Mar 2026 05:44:08 +0000
+Message-ID: <502348.r3989467337@nixpkgs.nixlore.dev>
+In-Reply-To: <502348@nixpkgs.nixlore.dev>
+References: <502348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502413/commits/4236757d494cefa11c44c392401508f43620cf8f
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502348#pullrequestreview-3989467337
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oca-port/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/oca-port/default.nix b/pkgs/development/python-modules/oca-port/default.nix
-index ba74b024b644..fef883bb91d2 100644
---- a/pkgs/development/python-modules/oca-port/default.nix
-+++ b/pkgs/development/python-modules/oca-port/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   gitpython,
-   giturlparse,
-+  git-filter-repo,
-   lib,
-   nix-update-script,
-   requests,
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-     giturlparse
-     gitpython
-     requests
-+    git-filter-repo
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+LGTM - fixes both primitive and text-short.
+How did you test this though? I needed to cherry-pick https://github.com/NixOS/nixpkgs/pull/490294 because ghcjs network build was failing with a hsc2hs error.
+
+```
+Running phase: buildPhase
+Preprocessing library for network-3.2.8.0...
+Error: [Cabal-1008]
+The program 'hsc2hs' is required but the version of /nix/store/xk39w62vir8c7fflch90xwk0a1yzzdds-javascript-unknown-ghcjs-ghc-native-bignum-9.10.3/bin/hsc2hs-ghc-9.10.3 could not be determined.
+```
+
+Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
