@@ -1,48 +1,56 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbird: 0.65.3 -> 0.67.0
-Date: Mon, 23 Mar 2026 18:52:42 +0000
-Message-ID: <502766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: 0.65.3 -> 0.67.0
+Date: Mon, 23 Mar 2026 18:52:43 +0000
+Message-ID: <502766.patch.51ab88e641f4@nixpkgs.nixlore.dev>
+In-Reply-To: <502766@nixpkgs.nixlore.dev>
+References: <502766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502766/commits/51ab88e641f47143bee8a86cc1af39e2c9f23344
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests seem to pass, at least.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502766
-base-commit: 4a6df732e7592319274ca3df4a0eaa37a503d7b1
+ pkgs/by-name/ne/netbird/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index 1221a3f558f0..d3824f6c659e 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -3,7 +3,7 @@
+   lib,
+   nixosTests,
+   nix-update-script,
+-  buildGo125Module,
++  buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+   pkg-config,
+@@ -65,20 +65,18 @@ let
+   };
+   component = availableComponents.${componentName};
+ in
+-# Vendored gvisor has a build-tag conflict with Go 1.26 (netbirdio/netbird#5290).
+-# TODO: revert to 'buildGoModule' when a release includes netbirdio/netbird#5447.
+-buildGo125Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "netbird-${componentName}";
+-  version = "0.65.3";
++  version = "0.67.0";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "netbird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7OLCrmgkRViFhzxhyuRZGua6Bu8ntWdYNNlEpC0tB+o=";
++    hash = "sha256-5Q90bEAXTnvkEHcsheohu9wdwZRFIoLnqBNzjotFz54=";
+   };
+ 
+-  vendorHash = "sha256-zMjbciItpzzCmUoLZy+gEF9etQy2dRmZrRVg4iSC0+o=";
++  vendorHash = "sha256-6qYS2jXjfPczAfv+g79JsTcEJR9FniAVjW52Yi/g42M=";
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (componentName == "ui") pkg-config;
+ 
