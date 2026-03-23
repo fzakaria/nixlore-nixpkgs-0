@@ -1,29 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vapoursynth-bestsource:_13_=E2=86=92_16?=
-Date: Mon, 23 Mar 2026 21:52:01 +0000
-Message-ID: <502424.c4113952414@nixpkgs.nixlore.dev>
-In-Reply-To: <502424@nixpkgs.nixlore.dev>
-References: <502424@nixpkgs.nixlore.dev>
+Subject: Re: direnv: fails to build
+Date: Mon, 23 Mar 2026 21:52:39 +0000
+Message-ID: <502464.closed.1774302759@nixpkgs.nixlore.dev>
+In-Reply-To: <502464@nixpkgs.nixlore.dev>
+References: <502464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502424#issuecomment-4113952414
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502464
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502424`
-Commit: `213a284af1c5ae99b3b96aa76f93e0dfc934c759`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- vapoursynth-bestsource
-- vapoursynth-bestsource.dev
+Closed.
