@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga: 1.12.0 -> 1.12.1
-Date: Mon, 23 Mar 2026 20:47:17 +0000
-Message-ID: <502167.merged.1774298837@nixpkgs.nixlore.dev>
-In-Reply-To: <502167@nixpkgs.nixlore.dev>
-References: <502167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: 3.10.1 -> 3.10.2
+Date: Mon, 23 Mar 2026 20:49:34 +0000
+Message-ID: <502086.merged.1774298974@nixpkgs.nixlore.dev>
+In-Reply-To: <502086@nixpkgs.nixlore.dev>
+References: <502086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502086
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d65c2573e675942bf408a6d094486c0df0abeab7.
+Merged into master as 2ada9181566b9801772f3a9aff955c8c9be9799d.
