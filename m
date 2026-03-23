@@ -1,31 +1,30 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/64] remod: remove me from maintainers
-Date: Mon, 23 Mar 2026 19:33:37 +0000
-Message-ID: <502781.patch.98817efce4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/64] sql-formatter: remove me from maintainers
+Date: Mon, 23 Mar 2026 19:33:38 +0000
+Message-ID: <502781.patch.1c55d1a30801@nixpkgs.nixlore.dev>
 In-Reply-To: <502781@nixpkgs.nixlore.dev>
 References: <502781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/98817efce4b99e445a356c5d3d97a4abe8c47502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/1c55d1a30801d5233214cad7bec2a6928bf47e65
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/remod/package.nix | 2 +-
+ pkgs/by-name/sq/sql-formatter/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/remod/package.nix b/pkgs/by-name/re/remod/package.nix
-index 3a51f585a1e3..7c1d377c189a 100644
---- a/pkgs/by-name/re/remod/package.nix
-+++ b/pkgs/by-name/re/remod/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "chmod for human beings";
-     homepage = "https://github.com/samuela/remod";
+diff --git a/pkgs/by-name/sq/sql-formatter/package.nix b/pkgs/by-name/sq/sql-formatter/package.nix
+index 56514cdba7fb..74bc39578d64 100644
+--- a/pkgs/by-name/sq/sql-formatter/package.nix
++++ b/pkgs/by-name/sq/sql-formatter/package.nix
+@@ -39,6 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://sql-formatter-org.github.io/sql-formatter";
      license = lib.licenses.mit;
+     mainProgram = "sql-formatter";
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
-     mainProgram = "remod";
    };
  })
