@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lmstudio: 1.5.0 -> 1.6.0b1
-Date: Mon, 23 Mar 2026 07:28:18 +0000
-Message-ID: <502456.patch.f1b7b10d2908@nixpkgs.nixlore.dev>
-In-Reply-To: <502456@nixpkgs.nixlore.dev>
-References: <502456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stirling-pdf.services.default: init modular service
+Date: Mon, 23 Mar 2026 07:29:45 +0000
+Message-ID: <502210.rc2973324073@nixpkgs.nixlore.dev>
+In-Reply-To: <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
+References: <502210@nixpkgs.nixlore.dev> <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502456/commits/f1b7b10d29087036f27b530011cccbfa8914bd75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502210#discussion_r2973324073
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lmstudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stirling-pdf/service.nix b/pkgs/by-name/st/stirling-pdf/service.nix
+> @@ -0,0 +1,213 @@
+> [...]
+> +              --prefix PATH : ${path} \
+> +              ${
+> +                lib.concatMapAttrsStringSep " " (name: value: "--set ${name} ${toString value}") cfg.environment
+> +              } \
+> +              ${lib.pipe cfg.environmentFiles [
+> +                (builtins.map (name: "--run '. ${name}'"))
+> +                (lib.concatStringsSep "\n")
+> +              ]}
 
-diff --git a/pkgs/development/python-modules/lmstudio/default.nix b/pkgs/development/python-modules/lmstudio/default.nix
-index 10fce8805d42..cdf9593bf631 100644
---- a/pkgs/development/python-modules/lmstudio/default.nix
-+++ b/pkgs/development/python-modules/lmstudio/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lmstudio";
--  version = "1.5.0";
-+  version = "1.6.0b1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lmstudio-ai";
-     repo = "lmstudio-python";
-     tag = finalAttrs.version;
--    hash = "sha256-3LOoCWoQ7eXRPXHRio9Rtle07HcV3ZrWkrtVVY6mvfI=";
-+    hash = "sha256-QJNVlkSmwinoJ/cMCDpYzYDmd6Q8AGiLHHdk36Fqtk8=";
-   };
- 
-   build-system = [
+@ju1m I'd like your review on this wrapper, especially the security of the `--run` part.
+
+- fyi this project is not part of nlnet or ngi
+- this project is most likey unfree, https://github.com/NixOS/nixpkgs/pull/499612#discussion_r2971314014
+- I am wrapping it like this as the enviornment files should ideally work even when systemd is not available.
+  - This is a workaround until a real solution as planned in modular services tracking issue for environment vars is implemented. But is this the best workaround possible?
