@@ -1,56 +1,77 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.cx-freeze: fix build
-Date: Mon, 23 Mar 2026 02:20:05 +0000
-Message-ID: <502380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Package.cx-logging: init at 3.2.1
+Date: Mon, 23 Mar 2026 02:20:06 +0000
+Message-ID: <502380.patch.2b5995c9c0af@nixpkgs.nixlore.dev>
+In-Reply-To: <502380@nixpkgs.nixlore.dev>
+References: <502380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502380/commits/2b5995c9c0af4a28edc8746f7292a082149335d8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one was particularly awful due to the slow tests, and the weird dependency change.
-I know that [8.6.2](https://github.com/marcelotduarte/cx_Freeze/releases/tag/8.6.2) is out, but i'd like to keep it to another pr
-
-- python313Packages.cx-freeze
-  - https://hydra.nixos.org/build/322407808
-  - https://hydra.nixos.org/build/322407809
-- python314Packages.cx-freeze
-  - https://hydra.nixos.org/build/322447443
-  - https://hydra.nixos.org/build/322447439
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502380
-base-commit: 609808cb49c288b0006dbefa69f788f09284799b
+ .../python-modules/cx-logging/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cx-logging/default.nix
+
+diff --git a/pkgs/development/python-modules/cx-logging/default.nix b/pkgs/development/python-modules/cx-logging/default.nix
+new file mode 100644
+index 000000000000..17a358200068
+--- /dev/null
++++ b/pkgs/development/python-modules/cx-logging/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  filelock,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "cx-logging";
++  version = "3.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "anthony-tuininga";
++    repo = "cx_Logging";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-aBLIzjkB0X8jboEQ3CNHLBPX5Mx1IJjmPKvJRqcfozI=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=70.1,<75" "setuptools"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [ filelock ];
++
++  pythonImportsCheck = [ "cx_Logging" ];
++
++  meta = {
++    description = "Python and C interfaces for logging";
++    changelog = "https://github.com/anthony-tuininga/cx_Logging/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7f2950f18423..39aca9b707fb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3452,6 +3452,8 @@ self: super: with self; {
+ 
+   cx-freeze = callPackage ../development/python-modules/cx-freeze { };
+ 
++  cx-logging = callPackage ../development/python-modules/cx-logging { };
++
+   cx-oracle = callPackage ../development/python-modules/cx-oracle { };
+ 
+   cxxfilt = callPackage ../development/python-modules/cxxfilt { };
