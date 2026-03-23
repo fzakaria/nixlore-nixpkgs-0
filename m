@@ -1,29 +1,29 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.apsystem-ez1: remove me from maintainers
-Date: Mon, 23 Mar 2026 23:45:32 +0000
-Message-ID: <502861.patch.70db2892359f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.asyncarve: remove me from maintainers
+Date: Mon, 23 Mar 2026 23:45:33 +0000
+Message-ID: <502861.patch.558d576d07b7@nixpkgs.nixlore.dev>
 In-Reply-To: <502861@nixpkgs.nixlore.dev>
 References: <502861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502861/commits/70db2892359f83a92c4881c30d03e6adbe20e497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502861/commits/558d576d07b7f0fa8442713b47c6590e5b604876
 X-GitHub-Login: noahgitsham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apsystems-ez1/default.nix | 2 +-
+ pkgs/development/python-modules/asyncarve/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/apsystems-ez1/default.nix b/pkgs/development/python-modules/apsystems-ez1/default.nix
-index e9d592df461c..91f3825a98d6 100644
---- a/pkgs/development/python-modules/apsystems-ez1/default.nix
-+++ b/pkgs/development/python-modules/apsystems-ez1/default.nix
-@@ -36,6 +36,6 @@ buildPythonPackage rec {
-     description = "Streamlined interface for interacting with the local API of APsystems EZ1 Microinverters";
-     homepage = "https://github.com/SonnenladenGmbH/APsystems-EZ1-API";
-     license = lib.licenses.mit;
+diff --git a/pkgs/development/python-modules/asyncarve/default.nix b/pkgs/development/python-modules/asyncarve/default.nix
+index 124aa3ba440f..fa8873170f1a 100644
+--- a/pkgs/development/python-modules/asyncarve/default.nix
++++ b/pkgs/development/python-modules/asyncarve/default.nix
+@@ -37,6 +37,6 @@ buildPythonPackage rec {
+     description = "Simple Arve library";
+     homepage = "https://github.com/arvetech/asyncarve";
+     license = with lib.licenses; [ mit ];
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
    };
