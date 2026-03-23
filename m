@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.yandex-cloud_yandex: 0.191.0 -> 0.193.0
-Date: Mon, 23 Mar 2026 21:30:04 +0000
-Message-ID: <502741.merged.1774301404@nixpkgs.nixlore.dev>
-In-Reply-To: <502741@nixpkgs.nixlore.dev>
-References: <502741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tinyssh: 20250501 -> 20260301
+Date: Mon, 23 Mar 2026 21:31:58 +0000
+Message-ID: <502825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502741
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502825
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fabea296ca7ba71f0e37da6bb4ebc1a3fbf5fa5.
+Bot-based backport to `release-25.11`, triggered by a label in #495658.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502825
+base-commit: 611cc44c8f88c69a28c853b5e7b7f17d4941c988
