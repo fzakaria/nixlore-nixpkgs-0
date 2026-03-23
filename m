@@ -1,32 +1,57 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovr: Add intial at 0.18.0
-Date: Mon, 23 Mar 2026 06:58:07 +0000
-Message-ID: <502439.c4108431446@nixpkgs.nixlore.dev>
-In-Reply-To: <502439@nixpkgs.nixlore.dev>
-References: <502439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.epitran: fix build
+Date: Mon, 23 Mar 2026 07:01:36 +0000
+Message-ID: <502442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502439#issuecomment-4108431446
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502442
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- python313Packages.epitran
+  - https://hydra.nixos.org/build/322410715
+  - https://hydra.nixos.org/build/322410710
+  - https://hydra.nixos.org/build/324052306
+  - https://hydra.nixos.org/build/324052291
+- python314Packages.epitran
+  - https://hydra.nixos.org/build/322450223
+  - https://hydra.nixos.org/build/322450222
+  - https://hydra.nixos.org/build/324052633
+  - https://hydra.nixos.org/build/324052642
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 502439`
-Commit: `97d2cf3ae2d6f23ba8b941bd725c48e63a27534a`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- lovr
-- nixpkgs-manual
+GitHub: https://github.com/NixOS/nixpkgs/pull/502442
+base-commit: 450ad55da7b0baadf1932823ed76f4ddb4fd4da3
