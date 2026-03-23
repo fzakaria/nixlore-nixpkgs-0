@@ -1,19 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "eh8" <eh8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hakuin: fix build
-Date: Mon, 23 Mar 2026 15:28:21 +0000
-Message-ID: <502420.r3992617339@nixpkgs.nixlore.dev>
-In-Reply-To: <502420@nixpkgs.nixlore.dev>
-References: <502420@nixpkgs.nixlore.dev>
+Subject: Re: azure-cli-extensions.k8s-extension: fails to build on amd64
+Date: Mon, 23 Mar 2026 15:28:48 +0000
+Message-ID: <502503.c4111513252@nixpkgs.nixlore.dev>
+In-Reply-To: <502503@nixpkgs.nixlore.dev>
+References: <502503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502420#pullrequestreview-3992617339
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502503#issuecomment-4111513252
+X-GitHub-Login: eh8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Came across this in another nixpkgs-review, its error message and the fix line up
-
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+This issue is due to upstream package pinning outdated dependencies. Will close and address with Azure team
