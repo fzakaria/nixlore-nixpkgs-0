@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qtmultimedia: move NIX_LDFLAGS into env for structuredAttrs
-Date: Mon, 23 Mar 2026 17:22:35 +0000
-Message-ID: <502552.merged.1774286555@nixpkgs.nixlore.dev>
-In-Reply-To: <502552@nixpkgs.nixlore.dev>
-References: <502552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: 183 -> 199
+Date: Mon, 23 Mar 2026 17:24:09 +0000
+Message-ID: <502283.c4112347139@nixpkgs.nixlore.dev>
+In-Reply-To: <502283@nixpkgs.nixlore.dev>
+References: <502283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502283#issuecomment-4112347139
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 719acd5ae9c29ac269b7573ba197be0287aa282b.
+Builds are failing with the sandbox enabled on macOS (in GHA, at least) due to:
+
+```
+Error: getaddrinfo ENOTFOUND localhost
+    at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:internal/dns/promises:88:17) {
+  errno: -3008,
+  code: 'ENOTFOUND',
+  syscall: 'getaddrinfo',
+  hostname: 'localhost'
+```
+
+Probably need to punch a hole in the sandbox, but I'm not sure what.
