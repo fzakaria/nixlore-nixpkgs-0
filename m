@@ -1,31 +1,30 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/64] wast-reformat: remove me from maintainers
-Date: Mon, 23 Mar 2026 19:33:45 +0000
-Message-ID: <502781.patch.f9280eed61a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/64] webassemblyjs-cli: remove me from maintainers
+Date: Mon, 23 Mar 2026 19:33:46 +0000
+Message-ID: <502781.patch.44cf0e029026@nixpkgs.nixlore.dev>
 In-Reply-To: <502781@nixpkgs.nixlore.dev>
 References: <502781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/f9280eed61a5161ab0d28a90eaef70a837a5f836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/44cf0e0290268df4250cf5ce0b34ae59c6949b97
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wast-refmt/package.nix | 2 +-
+ pkgs/by-name/we/webassemblyjs-cli/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/wa/wast-refmt/package.nix b/pkgs/by-name/wa/wast-refmt/package.nix
-index c72b6d8909db..cd1e13223255 100644
---- a/pkgs/by-name/wa/wast-refmt/package.nix
-+++ b/pkgs/by-name/wa/wast-refmt/package.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "WAST Reformatter";
+diff --git a/pkgs/by-name/we/webassemblyjs-cli/package.nix b/pkgs/by-name/we/webassemblyjs-cli/package.nix
+index 36ff6d4864d2..a9d396c7ae59 100644
+--- a/pkgs/by-name/we/webassemblyjs-cli/package.nix
++++ b/pkgs/by-name/we/webassemblyjs-cli/package.nix
+@@ -72,6 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Toolbox for WebAssembly";
      homepage = "https://webassembly.js.org";
      license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
-     mainProgram = "wast-refmt";
    };
  })
