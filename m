@@ -1,53 +1,42 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "Ivy Fan-Chiang" <dev@ivyfanchiang.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] halloy: 2026.4 -> 2026.5
-Date: Mon, 23 Mar 2026 18:48:30 +0000
-Message-ID: <502763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] halloy: 2026.4 -> 2026.5
+Date: Mon, 23 Mar 2026 18:48:31 +0000
+Message-ID: <502763.patch.8657ea0e7794@nixpkgs.nixlore.dev>
+In-Reply-To: <502763@nixpkgs.nixlore.dev>
+References: <502763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502763/commits/8657ea0e7794535067593909aaed5fd2db7de72c
 X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/squidowl/halloy/blob/main/CHANGELOG.md#20265-2026-03-21
-
-Changes include new IRCv3 features, display options, commands, and misc bug fixes
-
-Resolves #502608 ([CVE-2026-32733](https://nvd.nist.gov/vuln/detail/CVE-2026-32733) File transfer path traveral vulnerability)
-Resolves #502532 ([CVE-2026-32810](https://nvd.nist.gov/vuln/detail/CVE-2026-32810) Insecure file permissions on credential files)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502763
-base-commit: 4a6df732e7592319274ca3df4a0eaa37a503d7b1
+ pkgs/by-name/ha/halloy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
+index cbabbe87099a..55305f07c8e3 100644
+--- a/pkgs/by-name/ha/halloy/package.nix
++++ b/pkgs/by-name/ha/halloy/package.nix
+@@ -21,16 +21,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "halloy";
+-  version = "2026.4";
++  version = "2026.5";
+ 
+   src = fetchFromGitHub {
+     owner = "squidowl";
+     repo = "halloy";
+     tag = finalAttrs.version;
+-    hash = "sha256-gWN+KcAoMTRySZObRleDCNfUukprGkNGFELD7xT/x/Q=";
++    hash = "sha256-K+kNn7GPNZWXkXS+hfOjdmaWEjina6Vy4FfAJGZ5cPE=";
+   };
+ 
+-  cargoHash = "sha256-g9Q2YCjgC5MBX/Tv/dvRuHIxo7qq5J7hjsw3YeTn0jI=";
++  cargoHash = "sha256-ij08oI0IIihVoHY4RS1FGpkvsWLcjCv2fp8voAae+DI=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
