@@ -1,17 +1,15 @@
-From: "Knuspii" <Knuspii@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elastic: 1.0.1 -> 1.0.2
-Date: Mon, 23 Mar 2026 19:23:06 +0000
-Message-ID: <502725.r3994106595@nixpkgs.nixlore.dev>
-In-Reply-To: <502725@nixpkgs.nixlore.dev>
-References: <502725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: no external linkmode
+Date: Mon, 23 Mar 2026 19:24:39 +0000
+Message-ID: <502769.c4113145188@nixpkgs.nixlore.dev>
+In-Reply-To: <502769@nixpkgs.nixlore.dev>
+References: <502769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502725#pullrequestreview-3994106595
-X-GitHub-Login: Knuspii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502769#issuecomment-4113145188
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-You didn’t update the `hash =`.
+Gotta backport so that 25.11 is unborked too.
