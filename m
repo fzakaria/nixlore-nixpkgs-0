@@ -1,32 +1,29 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nltk: patch CVE-2025-33231 and CVE-2026-33236
-Date: Mon, 23 Mar 2026 16:55:01 +0000
-Message-ID: <502569.c4112148914@nixpkgs.nixlore.dev>
-In-Reply-To: <502569@nixpkgs.nixlore.dev>
-References: <502569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.21.1 -> 0.21.2
+Date: Mon, 23 Mar 2026 17:04:01 +0000
+Message-ID: <502677.c4112208805@nixpkgs.nixlore.dev>
+In-Reply-To: <502677@nixpkgs.nixlore.dev>
+References: <502677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502569#issuecomment-4112148914
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502677#issuecomment-4112208805
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@blakesmith wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: blakesmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: blakesmith is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 502569 --package python313Packages.nltk --package paperless-ngx --package python314Packages.nltk`
-Commit: `74e0286032b42709e2a9df2fb86f199144fb5065`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist (paperless-ngx.dist.dist)
-- python313Packages.nltk
-- python313Packages.nltk.dist (python313Packages.nltk.dist.dist)
-- python314Packages.nltk
-- python314Packages.nltk.dist (python314Packages.nltk.dist.dist)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
