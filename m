@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webdav: 5.11.2 -> 5.11.3
-Date: Mon, 23 Mar 2026 20:41:39 +0000
-Message-ID: <502296.r3994571194@nixpkgs.nixlore.dev>
-In-Reply-To: <502296@nixpkgs.nixlore.dev>
-References: <502296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adb-enhanced: fix build
+Date: Mon, 23 Mar 2026 20:41:55 +0000
+Message-ID: <502398.c4113581842@nixpkgs.nixlore.dev>
+In-Reply-To: <502398@nixpkgs.nixlore.dev>
+References: <502398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502296#pullrequestreview-3994571194
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502398#issuecomment-4113581842
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+caught a typo!
