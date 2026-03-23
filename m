@@ -1,15 +1,15 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lycheeslicer: 7.6.2 -> 7.6.3
-Date: Mon, 23 Mar 2026 18:59:03 +0000
-Message-ID: <502584.c4112993097@nixpkgs.nixlore.dev>
-In-Reply-To: <502584@nixpkgs.nixlore.dev>
-References: <502584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dprint: skip non-release tags in updateScript, 0.52.1 -> 0.53.0
+Date: Mon, 23 Mar 2026 19:12:16 +0000
+Message-ID: <502638.c4113071114@nixpkgs.nixlore.dev>
+In-Reply-To: <502638@nixpkgs.nixlore.dev>
+References: <502638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502584#issuecomment-4112993097
-X-GitHub-Login: ZachDavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502638#issuecomment-4113071114
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I'm not suggesting removing from nixpkgs entirely but if that's the case here, let's do that.
