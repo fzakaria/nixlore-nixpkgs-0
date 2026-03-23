@@ -1,38 +1,57 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stirling-pdf.services.default: init modular service
-Date: Mon, 23 Mar 2026 07:11:10 +0000
-Message-ID: <502210.rc2973260959@nixpkgs.nixlore.dev>
-In-Reply-To: <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
-References: <502210@nixpkgs.nixlore.dev> <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-idzip: fix build
+Date: Mon, 23 Mar 2026 07:12:19 +0000
+Message-ID: <502447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502210#discussion_r2973260959
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502447
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stirling-pdf/service.nix b/pkgs/by-name/st/stirling-pdf/service.nix
-> @@ -0,0 +1,213 @@
-> [...]
-> +              ocrmypdf
-> +              poppler-utils
-> +              unoserver
-> +              pngquant
-> +              tesseract
-> +              (python3.withPackages (
-> +                p: with p; [
-> +                  weasyprint
+- python313Packages.python-idzip
+  - https://hydra.nixos.org/build/322429521
+  - https://hydra.nixos.org/build/322429522
+  - https://hydra.nixos.org/build/322429526
+  - https://hydra.nixos.org/build/322429523
+- python314Packages.python-idzip
+  - https://hydra.nixos.org/build/322468437
+  - https://hydra.nixos.org/build/322468438
+  - https://hydra.nixos.org/build/322468439
+  - https://hydra.nixos.org/build/322468436
 
-I see several warnings in the logs
+## Things done
 
-```
-WeasyPrint version could not be determined (weasyprint --version)
-...
-Missing dependency rar
-Missing dependency ffmpeg
-Missing dependency ebook-convert
-...
-Python command '/opt/venv/bin/python3' not found; Python CFF conversion disabled
-FontForge command 'fontforge' not found; FontForge CFF conversion disabled
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502447
+base-commit: 9a50eb242f5449d99c3b44dfb5b0eac6fc38807f
