@@ -1,15 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.20.8 -> 0.21.1
-Date: Mon, 23 Mar 2026 11:07:44 +0000
-Message-ID: <499348.c4109792781@nixpkgs.nixlore.dev>
-In-Reply-To: <499348@nixpkgs.nixlore.dev>
-References: <499348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: use a file again, just be smarter about it
+Date: Mon, 23 Mar 2026 15:45:42 +0000
+Message-ID: <499206.c4111636139@nixpkgs.nixlore.dev>
+In-Reply-To: <499206@nixpkgs.nixlore.dev>
+References: <499206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499348#issuecomment-4109792781
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499206#issuecomment-4111636139
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthonyroussel, can you, please, update your PR?
+@K900, do you have an example of the escape sequences that generate errors? Trying to recreate it in the VM tests.
