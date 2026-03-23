@@ -1,38 +1,15 @@
-From: "DeimElias" <DeimElias@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
-Date: Mon, 23 Mar 2026 06:56:15 +0000
-Message-ID: <498106.rc2973212702@nixpkgs.nixlore.dev>
-In-Reply-To: <498106.patch.74247edddfff@nixpkgs.nixlore.dev>
-References: <498106@nixpkgs.nixlore.dev> <498106.patch.74247edddfff@nixpkgs.nixlore.dev>
+Subject: Re: libssh SFTP Extension Name sftp.c sftp_extensions_get_data out-of-bounds
+Date: Mon, 23 Mar 2026 12:10:44 +0000
+Message-ID: <498202.c4110157875@nixpkgs.nixlore.dev>
+In-Reply-To: <498202@nixpkgs.nixlore.dev>
+References: <498202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#discussion_r2973212702
-X-GitHub-Login: DeimElias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498202#issuecomment-4110157875
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    wrapProgram $out/bin/qbz \
-> +      --prefix LD_LIBRARY_PATH : ${
-> +        lib.makeLibraryPath [
-> +          libappindicator
-> +          libayatana-appindicator
-> +        ]
-> +      }
-> +  '';
-
-```suggestion
-  preFixup = ''
-    gappsWrapperArgs+=(
-        --prefix LD_LIBRARY_PATH : ${
-          lib.makeLibraryPath [
-            libappindicator
-            libayatana-appindicator
-          ]
-        }
-    )
-  '';
-```
+25.11 solved in https://github.com/NixOS/nixpkgs/commit/6139797dfb63c0ae6ea4b5272eb192c00a5df57f
