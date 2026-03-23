@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "DenzoNL" <DenzoNL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.22.1 -> 0.22.2
-Date: Mon, 23 Mar 2026 12:48:15 +0000
-Message-ID: <502415.merged.1774270095@nixpkgs.nixlore.dev>
-In-Reply-To: <502415@nixpkgs.nixlore.dev>
-References: <502415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azahar: Fix packaging issues on MacOS
+Date: Mon, 23 Mar 2026 12:48:42 +0000
+Message-ID: <502181.c4110371737@nixpkgs.nixlore.dev>
+In-Reply-To: <502181@nixpkgs.nixlore.dev>
+References: <502181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502415
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502181#issuecomment-4110371737
+X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79063585c0bc9f5b0305bab332899416feaca1e3.
+Funnily enough I was working on the same thing last night as the MDM policy on my MacBook doesn't allow the upstream Azahar binary but I can install and run stuff from nixpkgs without issues. 
+
+Just tested this derivation and it now starts up correctly. But like the PR author says, ROMs don't boot up yet due to upstream issues with MoltenVK
