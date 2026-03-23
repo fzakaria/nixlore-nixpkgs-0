@@ -1,24 +1,29 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "arthuraa" <arthuraa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Mon, 23 Mar 2026 13:21:38 +0000
-Message-ID: <494583.rc2974999889@nixpkgs.nixlore.dev>
-In-Reply-To: <494583.rc2972440161@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev> <494583.rc2972440161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: 2.15 -> 2.16
+Date: Mon, 23 Mar 2026 14:52:22 +0000
+Message-ID: <495033.rc2975570063@nixpkgs.nixlore.dev>
+In-Reply-To: <495033.rc2973267090@nixpkgs.nixlore.dev>
+References: <495033@nixpkgs.nixlore.dev> <495033.rc2973267090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#discussion_r2974999889
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495033#discussion_r2975570063
+X-GitHub-Login: arthuraa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/scope.nix b/pkgs/by-name/ce/ceph/scope.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, pkgs }:
-> +
-> +lib.makeScope pkgs.newScope (self: {
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -247,6 +247,10 @@ let
+>              version =
+>                with lib.versions;
+>                lib.switch self.coq.version [
+> +                {
+> +                  case = range "9.0" "9.1";
+> +                  out = "3.16";
+> +                }
 
-So, as you know, `makeScope` allows you to define a scope, which means you can create packages that depend on other packages within that scope. The problem is that `makeScope` is not splicing-aware, which means that if you put `ceph-boost` in the `nativeBuildInputs`, `buildInputs`, or `depsHostTarget`(for instance) of `ceph`, it will use the same stdenv for `ceph-boost` in every situation, with `buildPlatform` and `hostPlatform` always being the same. At least this is my understanding of it 😅
-The `makeScopeWithSplicing'` function fixes this, but it's harder to use because you need to provide it with the spliced versions of the scope. This is always done in nixpkgs by using `generateSplicesForMkScope`, but for it to work, the scope must be accessible at the top-level (like `perlPackages` as you mentioned). Here, that is not possible, because the scope is not returned, only the `ceph` package (which is correct). I have a few guesses as to how to make it work, but nothing proven to work.
-And, yes, `makeScopeWithSplicing'` really needs better documentation hahaha
-In this situation, since cross-compilation for the main package is already broken, there's no problem with using `makeScope` while we try to figure out how and if we should use `makeScopeWithSplicing'`!
+(You mean that 3.16 is not picked up by default, right?)
+
+Indeed, VST 2.16 was not originally marked as compatible with CompCert 3.17, but Andrew Appel just updated the OPAM file to allow this version (https://github.com/rocq-prover/opam/pull/3650).
+
+We should improve the way we handle the dependency on Rocq and CompCert. Patching the Makefile is confusing and hard to maintain. What about always setting the flags `IGNORECOQVERSION` and `IGNORECOMPCERTVERSION`? If there is a specific conflict we would like to prevent, maybe we could add version checks to this file. We could use the OPAM archive as a reference.
