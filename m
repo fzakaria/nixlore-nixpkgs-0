@@ -1,81 +1,36 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: add tuya-device-handlers, disable flaky tests
-Date: Mon, 23 Mar 2026 20:25:49 +0000
-Message-ID: <502801.patch.39cf448b9cf2@nixpkgs.nixlore.dev>
-In-Reply-To: <502801@nixpkgs.nixlore.dev>
-References: <502801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapid-photo-downloader: 0.9.36 -> 0.9.37
+Date: Mon, 23 Mar 2026 20:25:54 +0000
+Message-ID: <502798.c4113488704@nixpkgs.nixlore.dev>
+In-Reply-To: <502798@nixpkgs.nixlore.dev>
+References: <502798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502801/commits/39cf448b9cf200bc9da9f859082a92e318199314
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502798#issuecomment-4113488704
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update component-packages.nix to include tuya-device-handlers as a
-dependency of the tuya integration and add tuya to
-supportedComponentsWithTests.
+## `nixpkgs-review` result
 
-Disable snapshot tests that fail due to nixpkgs-specific issues:
-- test_diagnostics.py: entity ordering differs because Python 3.14
-  schedules async platform setup differently than 3.13.
-- test_device_diagnostics[tdq_9htyiowaf5rtdhrv] and
-  test_platform_setup_and_discovery: PyPI sdist translations differ
-  from source strings.json ("Power-on behavior" vs "Power on behavior").
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `22c88a0cba8504ab01b737e3b49f0b34382682b0`
+
 ---
- pkgs/servers/home-assistant/component-packages.nix |  4 +++-
- pkgs/servers/home-assistant/tests.nix              | 11 +++++++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index f344e5595ed2..48c4dff66996 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -6527,8 +6527,9 @@
-     "tuya" =
-       ps: with ps; [
-         ha-ffmpeg
-+        tuya-device-handlers
-         tuya-device-sharing-sdk
--      ]; # missing inputs: tuya-device-handlers
-+      ];
-     "twentemilieu" =
-       ps: with ps; [
-         twentemilieu
-@@ -8196,6 +8197,7 @@
-     "trend"
-     "triggercmd"
-     "tts"
-+    "tuya"
-     "twentemilieu"
-     "twilio"
-     "twinkly"
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index b0c7c39646ea..b579d174b505 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -204,6 +204,11 @@ let
-       # TraneConfigFlow doesn't support step reauth
-       "tests/components/trane/test_init.py::test_setup_auth_error"
-     ];
-+    tuya = [
-+      # entity ordering in diagnostics is non-deterministic; fixed upstream in
-+      # https://github.com/home-assistant/core/pull/164819 (landing in HA 2026.4)
-+      "tests/components/tuya/test_diagnostics.py"
-+    ];
-     youtube = [
-       # outdated snapshot
-       "tests/components/youtube/test_sensor.py::test_sensor"
-@@ -237,6 +242,12 @@ let
-       # tries to retrieve file from github
-       "test_non_text_stdout_capture"
-     ];
-+    tuya = [
-+      # snapshot mismatches: PyPI sdist translations differ from strings.json
-+      # ("Power-on behavior" vs "Power on behavior"); expected to resolve in HA 2026.4
-+      "test_device_diagnostics[tdq_9htyiowaf5rtdhrv]"
-+      "test_platform_setup_and_discovery"
-+    ];
-     zeroconf = [
-       # multicast socket bind, not possible in the sandbox
-       "test_subscribe_discovery"
+  :white_check_mark: 10 packages built:
+
+- python313Packages.hatch-argparse-manpage
+- python313Packages.hatch-argparse-manpage.dist
+- python313Packages.hatch-gettext
+- python313Packages.hatch-gettext.dist
+- python314Packages.hatch-argparse-manpage
+- python314Packages.hatch-argparse-manpage.dist
+- python314Packages.hatch-gettext
+- python314Packages.hatch-gettext.dist
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
