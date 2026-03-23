@@ -1,52 +1,38 @@
-From: "ajs124" <git@ajs124.de>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] tzdata: 2025c -> 2026a
-Date: Mon, 23 Mar 2026 08:09:24 +0000
-Message-ID: <502472.patch.c378b4dab5fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] go_1_25: 1.25.7 -> 1.25.8
+Date: Mon, 23 Mar 2026 08:09:25 +0000
+Message-ID: <502472.patch.cf14c5d71520@nixpkgs.nixlore.dev>
 In-Reply-To: <502472@nixpkgs.nixlore.dev>
 References: <502472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/c378b4dab5fcff3bf807b6c2289204040ee210d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/cf14c5d715205b9c849d6d76424a152fbe6a69bf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/message/ASPLBE3A4BAEXIOQ3KZ6EJSJWBU6L53G/
-(cherry picked from commit 23445724788ee97a4b5465aa726aadd2735d5744)
+Changelog: https://go.dev/doc/devel/release#go1.25.minor
+(cherry picked from commit f043b3a754002757ee81167fa580ddcc3b434a31)
 ---
- pkgs/by-name/tz/tzdata/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/go/1.25.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index a92873e965c4..7c03fb60b296 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -8,16 +8,16 @@
- 
+diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
+index 15924f0934bd..3fdeb9003593 100644
+--- a/pkgs/development/compilers/go/1.25.nix
++++ b/pkgs/development/compilers/go/1.25.nix
+@@ -25,11 +25,11 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2025c";
-+  version = "2026a";
+   pname = "go";
+-  version = "1.25.7";
++  version = "1.25.8";
  
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-SqeeTv/uU/xAKf/l9uvpeTcoLrzfOG1dLakc6EFC+Vc=";
-+      hash = "sha256-d7VBclk3u1O9kr1ITAtDvshUXi00Me4B8E748iA7orc=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-aX6+ZiVESu9QgPWOSdA0JLu1Lgi/SD0921rPEMvRV0A=";
-+      hash = "sha256-+AoXou3dK1QEH5yY11sKqAOLAW18XecokqFG2ZOHQOE=";
-     })
-   ];
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-F48oMoICdLQ+F30y8Go+uwEp5CfdIKXkyI3ywXY88Qo=";
++    hash = "sha256-6YjUokRqx/4/baoImljpk2pSo4E1Wt7ByJgyMKjWxZ4=";
+   };
  
-@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "CFLAGS+=-DZIC_BLOAT_DEFAULT=\\\"fat\\\""
-     "cc=${stdenv.cc.targetPrefix}cc"
-     "AR=${stdenv.cc.targetPrefix}ar"
-+    "REDO=posix_right"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isWindows [
-     "CFLAGS+=-DHAVE_DIRECT_H"
+   strictDeps = true;
