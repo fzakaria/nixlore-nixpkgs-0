@@ -1,78 +1,17 @@
-From: "Omar Jatoi" <ojatoi@nvidia.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: compile pyc at build time
-Date: Mon, 23 Mar 2026 14:29:39 +0000
-Message-ID: <502666.patch.207cdb9ef119@nixpkgs.nixlore.dev>
-In-Reply-To: <502666@nixpkgs.nixlore.dev>
-References: <502666@nixpkgs.nixlore.dev>
+Subject: Re: DeepDiff has Memory Exhaustion DoS through SAFE_TO_IMPORT
+Date: Mon, 23 Mar 2026 14:29:43 +0000
+Message-ID: <502618.c4111056713@nixpkgs.nixlore.dev>
+In-Reply-To: <502618@nixpkgs.nixlore.dev>
+References: <502618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502666/commits/207cdb9ef119dc60a7431e03d48b210c9bf24fbc
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502618#issuecomment-4111056713
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-cloud-sdk/package.nix | 35 +++++++++++++++++---
- 1 file changed, 31 insertions(+), 4 deletions(-)
+Will update as soon as upstream tags this GitHub release, see:
 
-diff --git a/pkgs/by-name/go/google-cloud-sdk/package.nix b/pkgs/by-name/go/google-cloud-sdk/package.nix
-index 4700d958d68d..405206d24cb4 100644
---- a/pkgs/by-name/go/google-cloud-sdk/package.nix
-+++ b/pkgs/by-name/go/google-cloud-sdk/package.nix
-@@ -88,9 +88,6 @@ stdenv.mkDerivation rec {
-     ./gsutil-disable-updates.patch
-   ];
- 
--  # Prevent Python from writing bytecode to ensure build determinism
--  env.PYTHONDONTWRITEBYTECODE = "1";
--
-   installPhase = ''
-     runHook preInstall
- 
-@@ -117,7 +114,7 @@ stdenv.mkDerivation rec {
-         binaryPath="$out/bin/$program"
-         wrapProgram "$programPath" \
-             --set CLOUDSDK_PYTHON "${pythonEnv}/bin/python" \
--            --set CLOUDSDK_PYTHON_ARGS "-S -W ignore" \
-+            --set CLOUDSDK_PYTHON_ARGS "-S -B -W ignore" \
-             --prefix PYTHONPATH : "${pythonEnv}/${python3.sitePackages}" \
-             --prefix PATH : "${openssl.bin}/bin"
- 
-@@ -168,6 +165,36 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  postInstall = ''
-+    # create cached byte-code at build time, see https://docs.python.org/3/library/compileall.html
-+    # the excluded files contain python 2 syntax that fails to compile with python 3
-+    find $out/google-cloud-sdk -name "*.py" \
-+      -not -path "*/lib/third_party/yaml/scanner.py" \
-+      -not -path "*/lib/third_party/yaml/error.py" \
-+      -not -path "*/lib/third_party/yaml/constructor.py" \
-+      -not -path "*/lib/third_party/yaml/parser.py" \
-+      -not -path "*/lib/third_party/yaml/reader.py" \
-+      -not -path "*/lib/third_party/yaml/loader.py" \
-+      -not -path "*/lib/third_party/yaml/resolver.py" \
-+      -not -path "*/yaml/lib2/scanner.py" \
-+      -not -path "*/yaml/lib2/constructor.py" \
-+      -not -path "*/yaml/lib2/reader.py" \
-+      -not -path "*/yaml/lib2/resolver.py" \
-+      -not -path "*/gcloud_crcmod/python2/crcmod.py" \
-+      -not -path "*/gcloud_crcmod/python2/_crcfunpy.py" \
-+      -not -path "*/concurrent/python2/concurrent/futures/_base.py" \
-+      -not -path "*/third_party/gflags/__init__.py" \
-+      -not -path "*/third_party/gflags/setup.py" \
-+      -not -path "*/third_party/gflags/gflags2man.py" \
-+      -not -path "*/third_party/apitools/setup.py" \
-+      -not -path "*/third_party/apitools/ez_setup.py" \
-+      -not -path "*/lib/third_party/pytz/lazy.py" \
-+      -not -path "*/lib/third_party/fancy_urllib/__init__.py" \
-+      -not -path "*/oauth2client/_pkce.py" \
-+      -not -path "*/ext-runtime/nodejs/test/runtime_test.py" \
-+      -exec ${pythonEnv}/bin/python -OO -m compileall {} +
-+  '';
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     # Avoid trying to write logs to homeless-shelter
+- https://github.com/qlustered/deepdiff/issues/587
