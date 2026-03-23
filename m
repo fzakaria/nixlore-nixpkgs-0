@@ -1,31 +1,30 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/64] nrm: remove me from maintainers
-Date: Mon, 23 Mar 2026 19:33:33 +0000
-Message-ID: <502781.patch.d60946105fda@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/64] patch-package: remove me from maintainers
+Date: Mon, 23 Mar 2026 19:33:34 +0000
+Message-ID: <502781.patch.e1c37df39a4c@nixpkgs.nixlore.dev>
 In-Reply-To: <502781@nixpkgs.nixlore.dev>
 References: <502781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/d60946105fda3554f33bed69fa4730f3807a8cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/e1c37df39a4c707d890216c25dc2866a03748916
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nr/nrm/package.nix | 2 +-
+ pkgs/by-name/pa/patch-package/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/nr/nrm/package.nix b/pkgs/by-name/nr/nrm/package.nix
-index dd379fe186e7..3c300672becc 100644
---- a/pkgs/by-name/nr/nrm/package.nix
-+++ b/pkgs/by-name/nr/nrm/package.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Helps you switch between npm registries easily";
-     homepage = "https://github.com/Pana/nrm";
+diff --git a/pkgs/by-name/pa/patch-package/package.nix b/pkgs/by-name/pa/patch-package/package.nix
+index 7260ca50f888..557458ef98a3 100644
+--- a/pkgs/by-name/pa/patch-package/package.nix
++++ b/pkgs/by-name/pa/patch-package/package.nix
+@@ -40,6 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "patch-package";
+     homepage = "https://github.com/ds300/patch-package";
      license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
-     mainProgram = "nrm";
    };
  })
