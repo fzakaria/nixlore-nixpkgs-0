@@ -1,75 +1,48 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 1.13.0 -> 1.14.1
-Date: Mon, 23 Mar 2026 14:12:40 +0000
-Message-ID: <502650.c4110929132@nixpkgs.nixlore.dev>
-In-Reply-To: <502650@nixpkgs.nixlore.dev>
-References: <502650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limine: 10.8.5 -> 11.0.0
+Date: Mon, 23 Mar 2026 14:12:54 +0000
+Message-ID: <502661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502650#issuecomment-4110929132
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502661
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Versions starting from 11.0.0 will not be backported to 25.11.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 502650`
-Commit: [`3db6168a1fae6713caa635d1071641191c7487b7`](https://github.com/NixOS/nixpkgs/commit/3db6168a1fae6713caa635d1071641191c7487b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3db6168a1fae6713caa635d1071641191c7487b7..pull/502650/head))
-Merge: [`9da893871300342a0eb5fc14be5689506bbab1f3`](https://github.com/NixOS/nixpkgs/commit/9da893871300342a0eb5fc14be5689506bbab1f3)
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23441305432
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fmd-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fmd-server
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- fmd-server
-
----
-
-Error logs: `x86_64-darwin`
-
-fmd-server
-<pre>Using versionCheckHook
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/9gidzzx9ppmr4d4lqhhcn2i9yzbw0y00-source
-source root is source
-cp: cannot create directory &#x27;/build/source/web/&#x27;: No such file or directory</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- fmd-server
-
----
-
-Error logs: `aarch64-darwin`
-
-fmd-server
-<pre>Using versionCheckHook
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/9gidzzx9ppmr4d4lqhhcn2i9yzbw0y00-source
-source root is source
-cp: cannot create directory &#x27;/build/source/web/&#x27;: No such file or directory</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/502661
+base-commit: fdc7b8f7b30fdbedec91b71ed82f36e1637483ed
