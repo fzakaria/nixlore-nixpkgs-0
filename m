@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.74 -> 1.82.77
-Date: Mon, 23 Mar 2026 20:54:01 +0000
-Message-ID: <502670.r3994642943@nixpkgs.nixlore.dev>
-In-Reply-To: <502670@nixpkgs.nixlore.dev>
-References: <502670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hyperv-guest: add GPU-PV (dxgkrnl) support
+Date: Mon, 23 Mar 2026 20:54:05 +0000
+Message-ID: <502687.c4113643861@nixpkgs.nixlore.dev>
+In-Reply-To: <502687@nixpkgs.nixlore.dev>
+References: <502687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502670#pullrequestreview-3994642943
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502687#issuecomment-4113643861
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+The upstream is Microsoft here, not some guy ripping apart their drivers.
