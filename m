@@ -1,38 +1,24 @@
-From: "frozolotl" <frozolotl@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openexr: 3.3.5 -> 3.4.7
-Date: Mon, 23 Mar 2026 22:06:52 +0000
-Message-ID: <502834.patch.f4379328aa52@nixpkgs.nixlore.dev>
-In-Reply-To: <502834@nixpkgs.nixlore.dev>
-References: <502834@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-25.11]_openafs:_1.8.14_=E2=86=92_?= =?utf-8?q?1.8.15?=
+Date: Mon, 23 Mar 2026 22:07:14 +0000
+Message-ID: <502835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502834/commits/f4379328aa526b78350b39bf493edb060f4d4073
-X-GitHub-Login: frozolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openexr/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #495924.
 
-diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
-index 70353953b642..207c2b57989a 100644
---- a/pkgs/development/libraries/openexr/3.nix
-+++ b/pkgs/development/libraries/openexr/3.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openexr";
--  version = "3.3.8";
-+  version = "3.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     rev = "v${version}";
--    hash = "sha256-bJJdfr+OybCl8L27m1uRynGaU1V8D70bSzQjkDuqMDU=";
-+    hash = "sha256-cmFqvdIvD/kgKgaXLlJb17cijnBOZLZ+5qrc/mIHEaM=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502835
+base-commit: 5ee0584f331846494945b3087a8ecb659d17fae0
