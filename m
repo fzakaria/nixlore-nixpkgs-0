@@ -1,23 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dask-mpi: fix build
-Date: Mon, 23 Mar 2026 15:29:21 +0000
-Message-ID: <502467.r3992623600@nixpkgs.nixlore.dev>
-In-Reply-To: <502467@nixpkgs.nixlore.dev>
-References: <502467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: use buildGo125Module
+Date: Mon, 23 Mar 2026 15:30:21 +0000
+Message-ID: <502502.merged.1774279821@nixpkgs.nixlore.dev>
+In-Reply-To: <502502@nixpkgs.nixlore.dev>
+References: <502502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502467#pullrequestreview-3992623600
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502502
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- Verified that all of `python3{12,13,14}Packages.dask-mpi` build on `x86_64-linux`
-- See the nixpkgs-review result for build results on other platforms
-
-Thank you!
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as 3cd78edcd94bdce398959b6df61c45c56ea44d17.
