@@ -1,29 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "frankitox" <frankitox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cljfmt: 0.16.1 -> 0.16.3
-Date: Mon, 23 Mar 2026 23:40:54 +0000
-Message-ID: <502728.c4114415898@nixpkgs.nixlore.dev>
-In-Reply-To: <502728@nixpkgs.nixlore.dev>
-References: <502728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: 12.0.2 -> 12.0.4
+Date: Mon, 23 Mar 2026 23:41:52 +0000
+Message-ID: <502853.c4114418726@nixpkgs.nixlore.dev>
+In-Reply-To: <502853@nixpkgs.nixlore.dev>
+References: <502853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502728#issuecomment-4114415898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502853#issuecomment-4114418726
+X-GitHub-Login: frankitox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sg-qwt wants to merge this PR.
+I just ran nixpkgs-review and I'm getting an error
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: sg-qwt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sg-qwt is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+1 package failed to build:
+ghidra-extensions.gnudisassembler
+```
