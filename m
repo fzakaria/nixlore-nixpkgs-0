@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyexploitdb: 0.3.18 -> 0.3.19
-Date: Mon, 23 Mar 2026 13:09:23 +0000
-Message-ID: <502635.patch.094614f082a2@nixpkgs.nixlore.dev>
-In-Reply-To: <502635@nixpkgs.nixlore.dev>
-References: <502635@nixpkgs.nixlore.dev>
+Subject: Allow setting locale via localectl
+Date: Mon, 23 Mar 2026 13:10:25 +0000
+Message-ID: <502636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502635/commits/094614f082a22b9f570cb654bde68390ec057820
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502636
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Basically same as #26469 but for locale via `localectl`
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index 6ac6d30523ca..6010f38fb497 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyexploitdb";
--  version = "0.3.18";
-+  version = "0.3.19";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-EGZN2KR5H6oVrjrJ7VNONE1Pk61G9hZWnJabaOWlIxo=";
-+    hash = "sha256-6lLacEjLsq7d39Ih5aQbXnoiSsHm4O4LV8e22VnMw90=";
-   };
- 
-   build-system = [ setuptools ];
+I think it would be nice if the user could freely set their preferred language and/or formatting at runtime.
+
+For example, a new option could be added to the `nixos/modules/config/i18n.nix` module:
+```nix
+i18n.imperativeLocale = lib.mkEnableOption "imperative locale management via localectl";
+...
+# config
+systemd.services.systemd-localed.environment = lib.optionalAttrs (!config.i18n.imperativeLocale) {
+  NIXOS_STATIC_LOCALE = "1";
+};
+```
+The patch at `pkgs/os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch` would then be adjusted to disable locale management conditionally, similar to how `NIXOS_STATIC_TIMEZONE` is used there.
+
+COSMIC DE, for example, includes tools such as [cosmic-initial-setup](https://github.com/pop-os/cosmic-initial-setup) and [cosmic-settings](https://github.com/pop-os/cosmic-settings), which provide a GUI to freely adjust timezone and language.
+
+IMO, the NixOS COSMIC module could simply set these defaults (provided imperative locale support is added):
+```nix
+time.timeZone = null;
+i18n.imperativeLocale = true;
+```
+
+Which would then remove the need for NixOS-specific compilation flags such as https://github.com/pop-os/cosmic-initial-setup/pull/64/changes#diff-294fa088fb0ea271c487889f06cf466f0fa6670fc861e8a45ad1f22881b0309e
+
+
+As #26469 is already present, I think it's logical to allow similar functionality for locale.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502636
