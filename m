@@ -1,47 +1,64 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.bson: move python 3.11 compat patch to `patches`
-Date: Mon, 23 Mar 2026 14:03:35 +0000
-Message-ID: <502657.patch.3670638339c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.bson: modernize
+Date: Mon, 23 Mar 2026 14:03:36 +0000
+Message-ID: <502657.patch.c389f00084a3@nixpkgs.nixlore.dev>
 In-Reply-To: <502657@nixpkgs.nixlore.dev>
 References: <502657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502657/commits/3670638339c627747cc1825bb454f6057a3cf300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502657/commits/c389f00084a39ab0fac945721a487e17918a1bbc
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR: https://github.com/py-bson/bson/pull/113
 ---
- pkgs/development/python-modules/bson/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/bson/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bson/default.nix b/pkgs/development/python-modules/bson/default.nix
-index 7e18eb6bcb96..4dd295d20f04 100644
+index 4dd295d20f04..fa0199c38f4c 100644
 --- a/pkgs/development/python-modules/bson/default.nix
 +++ b/pkgs/development/python-modules/bson/default.nix
-@@ -21,6 +21,12 @@ buildPythonPackage rec {
+@@ -3,20 +3,21 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchpatch,
++  setuptools,
+   python-dateutil,
+   six,
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "bson";
+   version = "0.5.10";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "py-bson";
+     repo = "bson";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-mirRpo27RoOBlwxVOKnHaDIzJOErp7c2VxCOunUm/u4=";
    };
  
-   patches = [
-+    # Upstream PR: https://github.com/py-bson/bson/pull/113
-+    (fetchpatch {
-+      name = "python-3.11.patch";
-+      url = "https://github.com/py-bson/bson/commit/5346e73124de8a1f9e2a1960501416529e4cee02.patch";
-+      hash = "sha256-kNs00j/FDjb2av+0WMORrCo75NcuaJXUl4SbYlksnfo=";
-+    })
-     # Upstream PR: https://github.com/py-bson/bson/pull/140
-     (fetchpatch {
-       name = "python-3.14.patch";
-@@ -30,10 +36,6 @@ buildPythonPackage rec {
+@@ -36,7 +37,9 @@ buildPythonPackage rec {
      })
    ];
  
--  postPatch = ''
--    find . -type f -name '*.py' -exec sed -i 's|assertEquals|assertEqual|g' {} +
--  '';
--
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
      python-dateutil
      six
+   ];
+@@ -51,4 +54,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
