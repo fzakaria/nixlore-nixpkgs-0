@@ -1,74 +1,90 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "Trashdepartment" <Trashdepartment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.varlink: init at 32.1.0
-Date: Mon, 23 Mar 2026 16:42:42 +0000
-Message-ID: <502712.patch.4cce35e29c16@nixpkgs.nixlore.dev>
-In-Reply-To: <502712@nixpkgs.nixlore.dev>
-References: <502712@nixpkgs.nixlore.dev>
+Subject: Build failure: openimagedenoise
+Date: Mon, 23 Mar 2026 16:43:39 +0000
+Message-ID: <502713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502712/commits/4cce35e29c1633241bedb2ee91a4a6e8a805b44e
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502713
+X-GitHub-Login: Trashdepartment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/varlink/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/varlink/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/varlink/default.nix b/pkgs/development/python-modules/varlink/default.nix
-new file mode 100644
-index 000000000000..47604cfd2f0f
---- /dev/null
-+++ b/pkgs/development/python-modules/varlink/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  lib,
-+  setuptools,
-+  setuptools-scm,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "varlink";
-+  version = "32.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "varlink";
-+    repo = "python";
-+    tag = finalAttrs.version;
-+    hash = "sha256-cdTQ5OIhyPts3wuiyWZjEv9ItbHRlKbHd0nW0eAnj6s=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    description = "Python implementation of the Varlink protocol";
-+    homepage = "https://varlink.org/python";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.jmbaur ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34deebf50cdc..1be56f9ce1a8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20635,6 +20635,8 @@ self: super: with self; {
- 
-   varint = callPackage ../development/python-modules/varint { };
- 
-+  varlink = callPackage ../development/python-modules/varlink { };
-+
-   vat-moss = callPackage ../development/python-modules/vat-moss { };
- 
-   vbuild = callPackage ../development/python-modules/vbuild { };
+- Unstable (26.05)
+
+### Steps to reproduce
+
+- Build openimagedenoise with cuda support on linux x86_64
+- Build fails when applying cuda.patch, specifically "Hunk number 1 FAILED at 53" (Hunk number 2 succeeds)
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+Last 15 log lines:
+       > Sourcing setup-cuda-hook
+       > source: sourcing removeStubsFromRunpathHook.bash (hostOffset=0) (targetOffset=1)
+       > source: added removeStubsFromRunpathHookRegistration to prePhases
+       > Sourcing fix-elf-files.sh
+       > Running phase: removeStubsFromRunpathHookRegistration
+       > removeStubsFromRunpathHookRegistration: added removeStubsFromRunpath to postFixupHooks
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/5vw2d0q7msfx2bvsakxdwf389i29d98n-source
+       > source root is source
+       > Running phase: patchPhase
+       > applying patch /nix/store/922qaxfmdgjhk64sx6gqx2iqdxkn3401-cuda.patch
+       > patching file devices/CMakeLists.txt
+       > Hunk #1 FAILED at 53.
+       > Hunk #2 succeeded at 78 (offset 9 lines).
+       > 1 out of 2 hunks FAILED -- saving rejects to file devices/CMakeLists.txt.rej
+       For full logs, run:
+         nix log /nix/store/rzbby6z1kskqw1wbpkva4rfn7z7ysm5l-openimagedenoise-2.4.1.drv
+```
+
+### Additional context
+
+I'm running a custom kernel (cachyos lto zen4 from a flake), but my assumption is that this build failure is due to the failure to patch and wouldnt be a kernel problem. Im not familiar with hydra but im going to assume that hydra could not reproduce the build failure since it does not build with cuda support enabled. Also I'm using flakes instead of channels for my packages.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.19.9-cachyos-lto, NixOS, 26.05 (Yarara), 26.05.20260318.b40629e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"nixos, nixosSmall"`
+ - nixpkgs: `/nix/store/7zfii5hhdj5lhrv02bbsqj70vcgq3c0r-source`
+
+### Notify maintainers
+
+
+@LeshaInc
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502713
