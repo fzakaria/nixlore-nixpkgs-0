@@ -1,27 +1,37 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newflasher: init at 59
-Date: Mon, 23 Mar 2026 06:48:19 +0000
-Message-ID: <499564.rc2973186990@nixpkgs.nixlore.dev>
-In-Reply-To: <499564.rc2970047051@nixpkgs.nixlore.dev>
-References: <499564@nixpkgs.nixlore.dev> <499564.rc2970047051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stirling-pdf: 2.6.0 -> 2.8.0; nixos/stirling-pdf: add integration tests
+Date: Mon, 23 Mar 2026 06:50:28 +0000
+Message-ID: <499612.rc2973193751@nixpkgs.nixlore.dev>
+In-Reply-To: <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
+References: <499612@nixpkgs.nixlore.dev> <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499564#discussion_r2973186990
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499612#discussion_r2973193751
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/newflasher/package.nix b/pkgs/by-name/ne/newflasher/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/nixos/tests/stirling-pdf-desktop.nix b/nixos/tests/stirling-pdf-desktop.nix
+> @@ -0,0 +1,121 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "newflasher";
-> +  version = "59";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "munjeni";
-> +    repo = "newflasher";
-> +    rev = "${finalAttrs.version}";
+> +          };
+> +        };
+> +        networking.firewall.allowedTCPPorts = [ port ];
+> +      };
+> +    client =
+> +      { config, pkgs, ... }:
+> +      {
+> +        virtualisation.memorySize = 4096;
 
-ah, good catch
+```suggestion
+        virtualisation.memorySize = 4096;
+        virtualisation.cores = 4;
+        virtualisation.qemu.options = [
+          # Force qemu at 640x480 resolution
+          "-vga none -device virtio-gpu-pci,xres=640,yres=480"
+        ];
+
+```
+
+And this should fix the test on your system.
