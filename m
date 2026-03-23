@@ -1,46 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: 3.24.51 -> 3.24.52
-Date: Mon, 23 Mar 2026 10:35:11 +0000
-Message-ID: <502508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: 3.24.51 -> 3.24.52
+Date: Mon, 23 Mar 2026 10:35:12 +0000
+Message-ID: <502508.patch.dba312e0767f@nixpkgs.nixlore.dev>
+In-Reply-To: <502508@nixpkgs.nixlore.dev>
+References: <502508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502508/commits/dba312e0767f2a1458297c404777b8ad9bcf7371
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502508
-base-commit: ef5eea8308f4b33392afe247fabd2fd74c794b70
+ pkgs/by-name/gt/gtk3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk3/package.nix b/pkgs/by-name/gt/gtk3/package.nix
+index 98e575145d7d..3c3ffc066dbb 100644
+--- a/pkgs/by-name/gt/gtk3/package.nix
++++ b/pkgs/by-name/gt/gtk3/package.nix
+@@ -71,7 +71,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk+3";
+-  version = "3.24.51";
++  version = "3.24.52";
+ 
+   outputs = [
+     "out"
+@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+     in
+     fetchurl {
+       url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+-      hash = "sha256-ABOHfGvSPC2+Qq18cKBT0ORJvmZzZXTjeGfEnF+QWk8=";
++      hash = "sha256-gJMfpHKne5oWT2dA48C0RPrGdwBUYy01p/+dZ55ee58=";
+     };
+ 
+   patches = [
