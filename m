@@ -1,17 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kserve: skip failing tests
-Date: Mon, 23 Mar 2026 15:09:51 +0000
-Message-ID: <502341.r3992485156@nixpkgs.nixlore.dev>
-In-Reply-To: <502341@nixpkgs.nixlore.dev>
-References: <502341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qtile: enable (most) tests
+Date: Mon, 23 Mar 2026 15:11:27 +0000
+Message-ID: <502350.rc2975690248@nixpkgs.nixlore.dev>
+In-Reply-To: <502350.patch.8a98cf6627f1@nixpkgs.nixlore.dev>
+References: <502350@nixpkgs.nixlore.dev> <502350.patch.8a98cf6627f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502341#pullrequestreview-3992485156
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502350#discussion_r2975690248
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+> @@ -105,7 +119,71 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    "TestImg"
+> +    "test_images_good"
+> +
+> +    # net value mismatch
+> +    "test_net_list_interface"
+> +    "test_net_use_bits"
+> +    "test_net_use_prefix"
+> +    "test_net_single_interface"
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+This comment is not clear to me. Could you maybe quote and justify this a little bit more?
