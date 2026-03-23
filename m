@@ -1,24 +1,55 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.harlequin-postgres: fix build
-Date: Mon, 23 Mar 2026 22:01:33 +0000
-Message-ID: <502418.r3994958266@nixpkgs.nixlore.dev>
-In-Reply-To: <502418@nixpkgs.nixlore.dev>
-References: <502418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caffe: fix build
+Date: Mon, 23 Mar 2026 22:16:16 +0000
+Message-ID: <502545.c4114067719@nixpkgs.nixlore.dev>
+In-Reply-To: <502545@nixpkgs.nixlore.dev>
+References: <502545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502418#pullrequestreview-3994958266
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502545#issuecomment-4114067719
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-- Diff LGTM
-- Relaxing tomlkit for harlequin should be fine, the [0.14.0 changelog](https://github.com/python-poetry/tomlkit/blob/0.14.0/CHANGELOG.md#0140---2026-01-13) doesn't state any obvious breaking changes that would be relevant here
-- Verified that all of `python3{12,13,14}Packages.harlequin-postgres` and `harlequin` build on `x86_64-linux`
-  - See the nixpkgs-review result for build results on other platforms
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Thank you!
+Command: `nixpkgs-review pr 502545`
+Commit: [`953727ad6747dd1476c35dc3564f5c9221142384`](https://github.com/NixOS/nixpkgs/commit/953727ad6747dd1476c35dc3564f5c9221142384) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/953727ad6747dd1476c35dc3564f5c9221142384..pull/502545/head))
+Merge: [`b73ff06886cc4f9836046c2cbe66befec08d7d20`](https://github.com/NixOS/nixpkgs/commit/b73ff06886cc4f9836046c2cbe66befec08d7d20)
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/23462484366
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- caffe
+- caffe.bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- caffe
+- caffe.bin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- caffe
+- caffe.bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- caffe
+- caffe.bin
