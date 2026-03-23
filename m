@@ -1,24 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fmd-server: 1.13.0 -> 1.14.1
-Date: Mon, 23 Mar 2026 17:44:12 +0000
-Message-ID: <502650.rc2976587103@nixpkgs.nixlore.dev>
-In-Reply-To: <502650@nixpkgs.nixlore.dev>
-References: <502650@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2026 17:45:03 +0000
+Message-ID: <502650.rc2976591249@nixpkgs.nixlore.dev>
+In-Reply-To: <502650.patch.6c0eb16a329a@nixpkgs.nixlore.dev>
+References: <502650@nixpkgs.nixlore.dev> <502650.patch.6c0eb16a329a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502650#discussion_r2976587103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502650#discussion_r2976591249
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fm/fmd-server/web-ui.nix b/pkgs/by-name/fm/fmd-server/web-ui.nix
-> @@ -0,0 +1,47 @@
-> +{
-> +  fetchPnpmDeps,
-> +  fetchFromGitLab,
+> diff --git a/pkgs/by-name/fm/fmd-server/package.nix b/pkgs/by-name/fm/fmd-server/package.nix
+> @@ -1,31 +1,33 @@
+> [...]
+>    nativeInstallCheckInputs = [ versionCheckHook ];
+>    versionCheckProgramArg = "version";
+>  
+>    doInstallCheck = true;
+>    passthru.updateScript = nix-update-script { };
+>  
+> +  postUnpack = ''
+> +    cp -r ${callPackage ./web-ui.nix { }}/dist /build/source/web/
 
-```suggestion
-  src,
-  pnpmDeps,
-```
+I'd define a `passthru.ui` attribute that will make it easier to access this `web-ui` attribute.
