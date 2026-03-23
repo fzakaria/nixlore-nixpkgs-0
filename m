@@ -1,46 +1,48 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcpkg-tool: use structuredAttrs instead of passAsFile
-Date: Mon, 23 Mar 2026 16:45:40 +0000
-Message-ID: <502715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcpkg-tool: use structuredAttrs instead of passAsFile
+Date: Mon, 23 Mar 2026 16:45:41 +0000
+Message-ID: <502715.patch.0df5dd775500@nixpkgs.nixlore.dev>
+In-Reply-To: <502715@nixpkgs.nixlore.dev>
+References: <502715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502715/commits/0df5dd77550002c815001c25688593ebe2792bf0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502715
-base-commit: e2f3041eef8bc27fb964509d44cc8123ac249b52
+ pkgs/by-name/vc/vcpkg-tool/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vc/vcpkg-tool/package.nix b/pkgs/by-name/vc/vcpkg-tool/package.nix
+index 21ae69da0b79..f2ef5687159f 100644
+--- a/pkgs/by-name/vc/vcpkg-tool/package.nix
++++ b/pkgs/by-name/vc/vcpkg-tool/package.nix
+@@ -53,7 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DVCPKG_DEPENDENCY_CMAKERC=ON"
+   ];
+ 
+-  passAsFile = [ "vcpkgWrapper" ];
+   vcpkgWrapper =
+     let
+       # These are the most common binaries used by vcpkg
+@@ -173,7 +172,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postFixup = lib.optionalString doWrap ''
+     mv "$out/bin/vcpkg" "$out/bin/.vcpkg-wrapped"
+-    install -Dm555 "$vcpkgWrapperPath" "$out/bin/vcpkg"
++    printf "%s" "$vcpkgWrapper" | install -Dm555 /dev/stdin "$out/bin/vcpkg"
+   '';
+ 
+   passthru.tests = lib.optionalAttrs doWrap {
+@@ -191,6 +190,8 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Components of microsoft/vcpkg's binary";
+     mainProgram = "vcpkg";
