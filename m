@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cron-descriptor: 2.0.6 -> 2.0.8
-Date: Mon, 23 Mar 2026 13:40:12 +0000
-Message-ID: <502647.patch.9a93f59d89f9@nixpkgs.nixlore.dev>
-In-Reply-To: <502647@nixpkgs.nixlore.dev>
-References: <502647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.8.4 -> 5.9.0
+Date: Mon, 23 Mar 2026 13:42:30 +0000
+Message-ID: <502646.r3991822779@nixpkgs.nixlore.dev>
+In-Reply-To: <502646@nixpkgs.nixlore.dev>
+References: <502646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502647/commits/9a93f59d89f9efe2b352fc54a8960fb9fc398ef3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502646#pullrequestreview-3991822779
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cron-descriptor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
-index 5e230ca87932..2e9bbbbc42e0 100644
---- a/pkgs/development/python-modules/cron-descriptor/default.nix
-+++ b/pkgs/development/python-modules/cron-descriptor/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "cron-descriptor";
--  version = "2.0.6";
-+  version = "2.0.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Salamek";
-     repo = "cron-descriptor";
-     tag = version;
--    hash = "sha256-f7TQ3wvcHrzefZowUvxl1T0LCGeCnvpPI/IZn4XcDa4=";
-+    hash = "sha256-apU+5RMyO6QQ5+i+wgLJtIni6dJoq4oxCqkCo5w9uLo=";
-   };
- 
-   build-system = [ setuptools ];
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
