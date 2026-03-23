@@ -1,40 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] mimir: 3.0.3 -> 3.0.4
-Date: Mon, 23 Mar 2026 08:09:47 +0000
-Message-ID: <502472.patch.96f4b186d2a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [Backport staging-25.11] mimir: 3.0.3 -> 3.0.4 (#499266)
+Date: Mon, 23 Mar 2026 08:09:48 +0000
+Message-ID: <502472.patch.f5f712e8e1cd@nixpkgs.nixlore.dev>
 In-Reply-To: <502472@nixpkgs.nixlore.dev>
 References: <502472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/96f4b186d2a0b18ccd82236905434ec9b1fcc256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/f5f712e8e1cd2df25f251b171783eeeffc47eb1e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/grafana/mimir/releases/tag/mimir-3.0.4
-(cherry picked from commit 0ba0cecafb92a1723864566d148fcc4137a659da)
----
- pkgs/by-name/mi/mimir/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
-index 739d2c1a9a6a..55267f83054f 100644
---- a/pkgs/by-name/mi/mimir/package.nix
-+++ b/pkgs/by-name/mi/mimir/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "mimir";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     rev = "mimir-${finalAttrs.version}";
-     owner = "grafana";
-     repo = "mimir";
--    hash = "sha256-OUFmtHGGDU1+7EwfGVzrjPS2hqba0FfIuQl0V7up9Yk=";
-+    hash = "sha256-AVH2hY9BhQ6R8WCw6DcdkUSBzm5cTWyBL1pbqnRMVdE=";
-   };
- 
-   vendorHash = null;
+[nixlore: commit f5f712e8e1cd2df25f251b171783eeeffc47eb1e is a merge and has no patch of its own.]
