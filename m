@@ -1,19 +1,24 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cljfmt: 0.16.1 -> 0.16.3
-Date: Mon, 23 Mar 2026 23:31:47 +0000
-Message-ID: <502728.r3995386144@nixpkgs.nixlore.dev>
-In-Reply-To: <502728@nixpkgs.nixlore.dev>
-References: <502728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] Firefox: 148.2.0 -> 149.0; 140.8.0esr -> 140.9.0esr
+Date: Mon, 23 Mar 2026 23:33:23 +0000
+Message-ID: <502858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502728#pullrequestreview-3995386144
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #502624.
 
-@NixOS/nixpkgs-merge-bot merge
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: sg-qwt <sg-qwt@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502858
+base-commit: ab6003c86610dc9a0a25496ea7b74df769a5e549
