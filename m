@@ -1,31 +1,15 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Discourse has Unauthorized Post Data Exposure in discourse-user-notes
-Date: Mon, 23 Mar 2026 13:02:12 +0000
-Message-ID: <502632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.toml-edit: move NIX_LDFLAGS into env for structuredAttrs
+Date: Mon, 23 Mar 2026 13:02:25 +0000
+Message-ID: <502567.c4110448110@nixpkgs.nixlore.dev>
+In-Reply-To: <502567@nixpkgs.nixlore.dev>
+References: <502567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502632
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502567#issuecomment-4110448110
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-30889](https://nvd.nist.gov/vuln/detail/CVE-2026-30889)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0737)
-- affected package maintainers: cc @talyz
-
-## Description
-
-Discourse is an open-source discussion platform. Prior to versions 2026.3.0-latest.1, 2026.2.1, and 2026.1.2, a moderator could exploit insufficient authorization checks to access metadata of posts they should not have permission to view. Versions 2026.3.0-latest.1, 2026.2.1, and 2026.1.2 contain a patch.
-
-Affected packages
-- `discourse` (2025.12.2@nixos-25.11, 2025.12.2@nixos-unstable)
-- `discourseAllPlugins` (2025.12.2@nixos-25.11, 2025.12.2@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/discourse/discourse/security/advisories/GHSA-5qm9-r98f-g4mq
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/502632
+This is confusing me a bit, `toml-edit` has `__structuredAttrs` enabled, so we do trigger some rebuilds, but that also means that `NIX_LDFLAGS` would not have been exported in the first place and I dont' see any Darwin failures on Hydra, so is the variable actually needed?
