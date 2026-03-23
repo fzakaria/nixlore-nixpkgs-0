@@ -1,18 +1,17 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "BenZuckier" <BenZuckier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beads: 0.42.0 -> 1.0.0
-Date: Mon, 23 Mar 2026 14:52:09 +0000
-Message-ID: <498876.c4111232340@nixpkgs.nixlore.dev>
-In-Reply-To: <498876@nixpkgs.nixlore.dev>
-References: <498876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] static-web-server: handle files from nix store epoch+1
+Date: Mon, 23 Mar 2026 14:59:56 +0000
+Message-ID: <498890.rc2975617102@nixpkgs.nixlore.dev>
+In-Reply-To: <498890.rc2972330135@nixpkgs.nixlore.dev>
+References: <498890@nixpkgs.nixlore.dev> <498890.rc2972330135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498876#issuecomment-4111232340
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498890#discussion_r2975617102
+X-GitHub-Login: BenZuckier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin doesn't allow local networking by default
-It must be enabled with `__darwinAllowLocalNetworking = true;`
+> diff --git a/pkgs/by-name/st/static-web-server/package.nix b/pkgs/by-name/st/static-web-server/package.nix
 
-Here's an exemple I found: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pr/prow/package.nix#L68-L70
+i do think the patch is more fragile than the sed i had before, at the cost of legibility.
