@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "sheevy" <sheevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibtool: init at 1.1.3
-Date: Mon, 23 Mar 2026 09:56:17 +0000
-Message-ID: <500597.merged.1774259777@nixpkgs.nixlore.dev>
-In-Reply-To: <500597@nixpkgs.nixlore.dev>
-References: <500597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] siomon: init at 0.2.2
+Date: Mon, 23 Mar 2026 10:07:48 +0000
+Message-ID: <501034.c4109426035@nixpkgs.nixlore.dev>
+In-Reply-To: <501034@nixpkgs.nixlore.dev>
+References: <501034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500597
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501034#issuecomment-4109426035
+X-GitHub-Login: sheevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4b84da8a614fa10181447114b49bc290f02e32e.
+@hekazu do you know what needs to happen now for this to be merged?
