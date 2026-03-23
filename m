@@ -1,39 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store-frontend: 2.16.21 -> 2.16.22
-Date: Mon, 23 Mar 2026 23:23:42 +0000
-Message-ID: <502855.patch.3e719afe95e0@nixpkgs.nixlore.dev>
-In-Reply-To: <502855@nixpkgs.nixlore.dev>
-References: <502855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zinvolt: init at 0.3.0
+Date: Mon, 23 Mar 2026 23:29:33 +0000
+Message-ID: <502854.c4114378778@nixpkgs.nixlore.dev>
+In-Reply-To: <502854@nixpkgs.nixlore.dev>
+References: <502854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502855/commits/3e719afe95e0b4ebf89b2795a909adc7327734f5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502854#issuecomment-4114378778
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca261c88759b75683d64b6cf663d25e7493b137d)
----
- pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
-index acd93bc083d5..634d010190c4 100644
---- a/pkgs/by-name/su/sub-store-frontend/package.nix
-+++ b/pkgs/by-name/su/sub-store-frontend/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store-frontend";
--  version = "2.16.21";
-+  version = "2.16.22";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store-Front-End";
-     tag = finalAttrs.version;
--    hash = "sha256-3Ep7V6+vvhwuD4WYP6X8ga3PmPr+ItojCRYwqmVpuKs=";
-+    hash = "sha256-uAELNNa2hmN7khVi8qzfpXqp3X849j13+Xta2UZ8ouw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502854`
+Commit: [`6f79edc0420ffa80f73c731cfc4d76061a97c786`](https://github.com/NixOS/nixpkgs/commit/6f79edc0420ffa80f73c731cfc4d76061a97c786) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f79edc0420ffa80f73c731cfc4d76061a97c786..pull/502854/head))
+Merge: [`66a5f14c6d4b0d5cfafabb8a3fe41d4baeae8d0d`](https://github.com/NixOS/nixpkgs/commit/66a5f14c6d4b0d5cfafabb8a3fe41d4baeae8d0d)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23465053610
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.zinvolt
+- python313Packages.zinvolt.dist
+- python314Packages.zinvolt
+- python314Packages.zinvolt.dist
+- tests.home-assistant-component-tests.zinvolt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.zinvolt
+- python313Packages.zinvolt.dist
+- python314Packages.zinvolt
+- python314Packages.zinvolt.dist
+- tests.home-assistant-component-tests.zinvolt
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.zinvolt
+- python313Packages.zinvolt.dist
+- python314Packages.zinvolt
+- python314Packages.zinvolt.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.zinvolt
+- python313Packages.zinvolt.dist
+- python314Packages.zinvolt
+- python314Packages.zinvolt.dist
