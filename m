@@ -1,37 +1,46 @@
-From: "Knuspii" <Knuspii@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blazesym-c: init at 0.1.7
-Date: Mon, 23 Mar 2026 11:29:29 +0000
-Message-ID: <502387.c4109926524@nixpkgs.nixlore.dev>
-In-Reply-To: <502387@nixpkgs.nixlore.dev>
-References: <502387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPgrxExtension: move env variables into env for structuredAttrs
+Date: Mon, 23 Mar 2026 11:29:53 +0000
+Message-ID: <502543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502387#issuecomment-4109926524
-X-GitHub-Login: Knuspii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502543
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 502387`
-Commit: [`bd794a22dddb7187a788f5a3c6d322c24a8326c0`](https://github.com/NixOS/nixpkgs/commit/bd794a22dddb7187a788f5a3c6d322c24a8326c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd794a22dddb7187a788f5a3c6d322c24a8326c0..pull/502387/head))
-Merge: [`7f25f969d48ef240214bbeecf39644f01cbb7dfd`](https://github.com/NixOS/nixpkgs/commit/7f25f969d48ef240214bbeecf39644f01cbb7dfd)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Knuspii/nixpkgs-review-gha/actions/runs/23434644526
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blazesym-c
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blazesym-c
+GitHub: https://github.com/NixOS/nixpkgs/pull/502543
+base-commit: 351c8037258001ca527af7fe321f02851e49b091
