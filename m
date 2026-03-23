@@ -1,15 +1,15 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.12.4 -> 1.12.5
-Date: Mon, 23 Mar 2026 13:28:58 +0000
-Message-ID: <502542.c4110609943@nixpkgs.nixlore.dev>
-In-Reply-To: <502542@nixpkgs.nixlore.dev>
-References: <502542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel: apply patch for IOMMU issues in Linux 6.19
+Date: Mon, 23 Mar 2026 13:34:57 +0000
+Message-ID: <502245.c4110649983@nixpkgs.nixlore.dev>
+In-Reply-To: <502245@nixpkgs.nixlore.dev>
+References: <502245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502542#issuecomment-4110609943
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502245#issuecomment-4110649983
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I would have preferred from Linus's tree, but it's splitting hairs.
