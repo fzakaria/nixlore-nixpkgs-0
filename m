@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.76 -> 0.16.77
-Date: Sun, 22 Mar 2026 22:53:05 +0000
-Message-ID: <501687.merged.1774219985@nixpkgs.nixlore.dev>
-In-Reply-To: <501687@nixpkgs.nixlore.dev>
-References: <501687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 2.7.0 -> 2.8.2
+Date: Mon, 23 Mar 2026 01:01:41 +0000
+Message-ID: <501688.r3988869520@nixpkgs.nixlore.dev>
+In-Reply-To: <501688@nixpkgs.nixlore.dev>
+References: <501688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501688#pullrequestreview-3988869520
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb81871af2198107b415ee3057ec0ead91c9a4f8.
+Approved.
+
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
