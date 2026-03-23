@@ -1,27 +1,49 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.malfunction: init at 0.7.1
-Date: Mon, 23 Mar 2026 10:35:29 +0000
-Message-ID: <501182.rc2974192865@nixpkgs.nixlore.dev>
-In-Reply-To: <501182.patch.e9d4ea743611@nixpkgs.nixlore.dev>
-References: <501182@nixpkgs.nixlore.dev> <501182.patch.e9d4ea743611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: fix meta hooks on non-NixOS Nix installs
+Date: Mon, 23 Mar 2026 11:26:55 +0000
+Message-ID: <501148.c4109913598@nixpkgs.nixlore.dev>
+In-Reply-To: <501148@nixpkgs.nixlore.dev>
+References: <501148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501182#discussion_r2974192865
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501148#issuecomment-4109913598
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/malfunction/default.nix b/pkgs/development/ocaml-modules/malfunction/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    findlib
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "http://github.com/stedolan/malfunction";
-> +    description = "Malfunction is a high-performance, low-level untyped program representation, designed as a target for compilers of functional programming languages.";
-> +    license = lib.licenses.lgpl21;
-> +    maintainers = with lib.maintainers; [ _4ever2 ];
+## `nixpkgs-review` result
 
-Is the `_` intended ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501148`
+Commit: `e6ec88af286768a93c327d345696ac0a9b3af680`
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- jj-pre-push
+- jj-pre-push.dist
+- tt-smi
+- tt-smi.dist
+
+  :white_check_mark: 16 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- pre-commit
+- pre-commit.dist
+- python313Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python314Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
