@@ -1,27 +1,21 @@
 From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opensearch-dashboards: init at 3.8.0
-Date: Mon, 23 Mar 2026 16:18:17 +0000
-Message-ID: <496303.rc2976096456@nixpkgs.nixlore.dev>
-In-Reply-To: <496303.rc2886287189@nixpkgs.nixlore.dev>
-References: <496303@nixpkgs.nixlore.dev> <496303.rc2886287189@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2026 16:18:47 +0000
+Message-ID: <496303.c4111878438@nixpkgs.nixlore.dev>
+In-Reply-To: <496303@nixpkgs.nixlore.dev>
+References: <496303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496303#discussion_r2976096456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496303#issuecomment-4111878438
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/opensearch-dashboards.nix b/nixos/modules/services/search/opensearch-dashboards.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +        let
-> +          configPath = stateDir + "/opensearch_dashboards.yml";
-> +        in
-> +        {
-> +          ExecStartPre = pkgs.writeShellScript "dashboards-exec-pre" ''
-> +            set -euo pipefail
-> +            umask u=r,g=,o=
-> +            ${utils.genJqSecretsReplacementSnippet cfg.settings configPath}
+> Note: On restart the service fails with `line 12: /var/lib/opensearch-dashboards/opensearch_dashboards.yml: Permission denied`
+> 
+> requiring a `sudo rm /var/lib/opensearch-dashboards/opensearch_dashboards.yml` every time the service restarts as it tries to create the file every time.
+> 
+> This is likely due to the `DynamicUser` setting in the service file? https://github.com/NixOS/nixpkgs/pull/496303/changes#diff-ca0cf9e8d21b4f7e0038291c6de27112d6654d893fd6829e4574f7275d51fee6R94
 
-Yes, I've added `cfg.user` as a configuration option, and adjusted the pre-start script.
+It should be fixed now, can you test again, @IdrisTheDragon?
