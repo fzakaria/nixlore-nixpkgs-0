@@ -1,20 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.disnake: fix build
-Date: Mon, 23 Mar 2026 19:33:26 +0000
-Message-ID: <502421.r3994162453@nixpkgs.nixlore.dev>
-In-Reply-To: <502421@nixpkgs.nixlore.dev>
-References: <502421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-settings-daemon, cosmic-applets: deduplicate internal dependencies
+Date: Mon, 23 Mar 2026 19:37:50 +0000
+Message-ID: <502494.c4113220012@nixpkgs.nixlore.dev>
+In-Reply-To: <502494@nixpkgs.nixlore.dev>
+References: <502494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502421#pullrequestreview-3994162453
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502494#issuecomment-4113220012
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- Verified that all of `python3{12,13,14}Packages.disnake` build on `x86_64-linux`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Given that these will be removed next update anyway, I'm not convinced that this is worth merging just so that some dependencies can be removed a week early.
