@@ -1,148 +1,51 @@
-From: "jthulhu" <jthulhu@posteo.net>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fmd-server: 1.13.0 -> 1.14.1
-Date: Mon, 23 Mar 2026 13:50:42 +0000
-Message-ID: <502650.patch.6c0eb16a329a@nixpkgs.nixlore.dev>
-In-Reply-To: <502650@nixpkgs.nixlore.dev>
-References: <502650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rauthy: build against rust-jemalloc-sys-unprefixed
+Date: Mon, 23 Mar 2026 13:54:20 +0000
+Message-ID: <502651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502650/commits/6c0eb16a329a5179c21faf831ac2b13e3ca8c559
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502651
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added jthulhu as a maintainer.
----
- pkgs/by-name/fm/fmd-server/package.nix | 118 ++++++++++++++++++-------
- 1 file changed, 87 insertions(+), 31 deletions(-)
+Required to fix rauthy on ARM systems with a 16 KiB page size.
 
-diff --git a/pkgs/by-name/fm/fmd-server/package.nix b/pkgs/by-name/fm/fmd-server/package.nix
-index 824e4bf40cda..5ffd26968563 100644
---- a/pkgs/by-name/fm/fmd-server/package.nix
-+++ b/pkgs/by-name/fm/fmd-server/package.nix
-@@ -2,37 +2,93 @@
-   lib,
-   buildGoModule,
-   fetchFromGitLab,
-+  fetchPnpmDeps,
-   nix-update-script,
-+  nodejs,
-+  pnpm,
-+  pnpmConfigHook,
-+  stdenv,
-   versionCheckHook,
- }:
--let
--  version = "0.13.0";
--in
--buildGoModule {
--  pname = "fmd-server";
--  inherit version;
--  src = fetchFromGitLab {
--    owner = "fmd-foss";
--    repo = "fmd-server";
--    tag = "v${version}";
--    hash = "sha256-pIVsdoen45YWG/V8qW/DE/yet4o+8MqpVHgHh70Fty8=";
--  };
--
--  vendorHash = "sha256-d8QP6k7vEX0jBcpIMZymgOFYyKqGhND4Xa+mANg172s=";
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--  versionCheckProgramArg = "version";
--
--  doInstallCheck = true;
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "Server to communicate with the FindMyDevice app and save the latest (encrypted) location";
--    homepage = "https://fmd-foss.org/";
--    downloadPage = "https://gitlab.com/fmd-foss/fmd-server";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ j0hax ];
--    teams = [ lib.teams.ngi ];
--    mainProgram = "fmd-server";
--  };
--}
-+buildGoModule (
-+  finalAttrs:
-+  let
-+    inherit (finalAttrs.finalPackage.passthru) ui;
-+  in
-+  {
-+    pname = "fmd-server";
-+    version = "0.14.1";
-+    src = fetchFromGitLab {
-+      owner = "fmd-foss";
-+      repo = "fmd-server";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-UmiYtriLC9qztv7nW+1tFpYv9I0NAOsApAJWP72OINg=";
-+    };
-+
-+    pnpmDeps = fetchPnpmDeps {
-+      inherit (ui) pname;
-+      inherit pnpm;
-+      sourceRoot = "${finalAttrs.src.name}/${ui.pnpmRoot}";
-+      fetcherVersion = 3;
-+      hash = "sha256-fgqNaFQ4+uJxXzDJJq+D0+EFaLaYR+WUzi5kGq5ezjs=";
-+    };
-+
-+    vendorHash = "sha256-cFIg9mOSQbrYHW4kg4aTeTaF+gy1jNpAlg8qepb81Jc=";
-+
-+    nativeInstallCheckInputs = [ versionCheckHook ];
-+    versionCheckProgramArg = "version";
-+
-+    doInstallCheck = true;
-+    passthru.updateScript = nix-update-script { };
-+
-+    passthru.ui = stdenv.mkDerivation {
-+      inherit (finalAttrs) version src pnpmDeps;
-+      pname = "${finalAttrs.pname}-web-ui";
-+
-+      pnpmRoot = "web";
-+      distRoot = "dist";
-+
-+      nativeBuildInputs = [
-+        nodejs
-+        pnpmConfigHook
-+        pnpm
-+      ];
-+
-+      buildPhase = ''
-+        runHook preBuild
-+
-+        pushd web
-+        pnpm build
-+        popd
-+
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p "$out"
-+        cp -r '${ui.pnpmRoot}/${ui.distRoot}' "$out"
-+
-+        runHook postInstall
-+      '';
-+    };
-+
-+    postUnpack = ''
-+      cp -r ${ui}/${ui.distRoot} /build/source/web/
-+    '';
-+
-+    meta = {
-+      description = "Server to communicate with the FindMyDevice app and save the latest (encrypted) location";
-+      homepage = "https://fmd-foss.org/";
-+      downloadPage = "https://gitlab.com/fmd-foss/fmd-server";
-+      license = lib.licenses.gpl3Plus;
-+      maintainers = with lib.maintainers; [
-+        j0hax
-+        jthulhu
-+      ];
-+      teams = [ lib.teams.ngi ];
-+      mainProgram = "fmd-server";
-+    };
-+  }
-+)
+rauthy uses unprefixed jemalloc:
+https://github.com/sebadob/rauthy/blob/v0.34.3/Cargo.toml#L132
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502651
+base-commit: fdc7b8f7b30fdbedec91b71ed82f36e1637483ed
