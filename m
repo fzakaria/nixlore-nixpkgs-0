@@ -1,15 +1,29 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice-cn(linux): 12.1.2.24730 -> 12.1.2.25838
-Date: Mon, 23 Mar 2026 13:37:06 +0000
-Message-ID: <502379.merged.1774273026@nixpkgs.nixlore.dev>
-In-Reply-To: <502379@nixpkgs.nixlore.dev>
-References: <502379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steelix: 25.07-unstable-2026-03-01 -> 0-unstable-2026-03-19
+Date: Mon, 23 Mar 2026 13:43:02 +0000
+Message-ID: <502452.c4110708252@nixpkgs.nixlore.dev>
+In-Reply-To: <502452@nixpkgs.nixlore.dev>
+References: <502452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502379
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502452#issuecomment-4110708252
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c07560b3776db35bcdddc4639ba1cbdfb8a033b.
+@Ra77a3l3-jar wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: Ra77a3l3-jar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Ra77a3l3-jar is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
