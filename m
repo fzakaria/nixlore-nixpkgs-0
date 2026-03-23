@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faas-cli: 0.18.3 -> 0.18.4
-Date: Mon, 23 Mar 2026 20:45:40 +0000
-Message-ID: <502813.patch.220c46d98ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <502813@nixpkgs.nixlore.dev>
-References: <502813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] build-support/rust/build-rust-crate/configure-crate: fix using features that aren't valid Bash variable names
+Date: Mon, 23 Mar 2026 20:46:34 +0000
+Message-ID: <502814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502813/commits/220c46d98ca8f1a7a57333a34b32f1209d92893e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502814
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faas-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`cxx` has feature names like `c++20` [0], which are valid Cargo feature names, but not valid Bash variable names.
 
-diff --git a/pkgs/by-name/fa/faas-cli/package.nix b/pkgs/by-name/fa/faas-cli/package.nix
-index adabccfc61b2..cb4893a14a42 100644
---- a/pkgs/by-name/fa/faas-cli/package.nix
-+++ b/pkgs/by-name/fa/faas-cli/package.nix
-@@ -24,13 +24,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "faas-cli";
--  version = "0.18.3";
-+  version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "openfaas";
-     repo = "faas-cli";
-     rev = finalAttrs.version;
--    sha256 = "sha256-zPgSmkegq7LsdOk5MQBmv2jAMI4FIwu5jBMWiQSZxL8=";
-+    sha256 = "sha256-ko0Bvaqo1BQvuKdUAcr6vlGnlGXWvRD82y0CAdkl7eY=";
-   };
- 
-   vendorHash = null;
+[0]: https://docs.rs/crate/cxx/latest/features
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502814
+base-commit: d65c2573e675942bf408a6d094486c0df0abeab7
