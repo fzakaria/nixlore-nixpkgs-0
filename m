@@ -1,17 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwdsafety: 0.4.1 -> 0.4.2
-Date: Mon, 23 Mar 2026 20:04:11 +0000
-Message-ID: <501882.r3994342550@nixpkgs.nixlore.dev>
-In-Reply-To: <501882@nixpkgs.nixlore.dev>
-References: <501882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] katana-usb-audio: init at unstable-2026-03-20; nixos/katana-usb-audio: init
+Date: Mon, 23 Mar 2026 20:04:45 +0000
+Message-ID: <501771.rc2977299368@nixpkgs.nixlore.dev>
+In-Reply-To: <501771.patch.c4586962a456@nixpkgs.nixlore.dev>
+References: <501771@nixpkgs.nixlore.dev> <501771.patch.c4586962a456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501882#pullrequestreview-3994342550
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501771#discussion_r2977299368
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/katana-usb-audio/default.nix b/pkgs/os-specific/linux/katana-usb-audio/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  kernel,
+> +  udevCheckHook,
+> +  bash,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+It is no longer recommended to use `rec`. If you actually need to access attributes of the derivation itself you can use a `finalAttrs` pattern.
+
+```suggestion
+stdenv.mkDerivation {
+```
