@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: 0.49.1 -> 0.49.2
-Date: Mon, 23 Mar 2026 15:19:28 +0000
-Message-ID: <501796.merged.1774279168@nixpkgs.nixlore.dev>
-In-Reply-To: <501796@nixpkgs.nixlore.dev>
-References: <501796@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.50.6_=E2=86=92_2.52.0?=
+Date: Mon, 23 Mar 2026 15:52:04 +0000
+Message-ID: <501831.merged.1774281124@nixpkgs.nixlore.dev>
+In-Reply-To: <501831@nixpkgs.nixlore.dev>
+References: <501831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501796
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501831
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3061d91f8cdc4fca047a74a47744e068c212d78b.
+Merged into master as d563dac0797fa207c3b5478d055ebaf75985e5e6.
