@@ -1,76 +1,30 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.qcengine: 0.34.0 -> 0.50.0rc2
-Date: Mon, 23 Mar 2026 15:52:47 +0000
-Message-ID: <502691.patch.f9508595ec42@nixpkgs.nixlore.dev>
-In-Reply-To: <502691@nixpkgs.nixlore.dev>
-References: <502691@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/6]_[Backport_release-25.11]_webkitgtk=5F6=5F0:_2.50.6_?= =?utf-8?q?=E2=86=92_2.52.1?=
+Date: Mon, 23 Mar 2026 15:53:00 +0000
+Message-ID: <502692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502691/commits/f9508595ec4205780490bdb72afafa7e5c5ee912
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502692
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qcengine/default.nix        | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #501831.
 
-diff --git a/pkgs/development/python-modules/qcengine/default.nix b/pkgs/development/python-modules/qcengine/default.nix
-index e8fe59a5878a..87496c5f6476 100644
---- a/pkgs/development/python-modules/qcengine/default.nix
-+++ b/pkgs/development/python-modules/qcengine/default.nix
-@@ -16,19 +16,24 @@
-   qcelemental,
-   scipy,
-   setuptools,
-+  setuptools-scm,
-+  pydantic-settings,
- }:
- 
- buildPythonPackage rec {
-   pname = "qcengine";
--  version = "0.34.0";
-+  version = "0.50.0rc2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VKULy45bYn5TmxU7TbOVK98r0pRMWAwissmgx0Ee/8w=";
-+    hash = "sha256-XIxHFemTXXsqCLAHizzrEt0tVdfp6vY0Pl4CHv+EzDM=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-     msgpack
-@@ -38,6 +43,7 @@ buildPythonPackage rec {
-     pydantic
-     pyyaml
-     qcelemental
-+    pydantic-settings
-   ];
- 
-   optional-dependencies = {
-@@ -55,12 +61,16 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "qcengine" ];
- 
-+  # These tests require network access
-+  disabledTestPaths = [
-+    "qcengine/tests/test_harness_canonical.py"
-+  ];
-+
-   meta = {
-     description = "Quantum chemistry program executor and IO standardizer (QCSchema) for quantum chemistry";
-     homepage = "https://molssi.github.io/QCElemental/";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ sheepforce ];
-     mainProgram = "qcengine";
--    broken = pythonAtLeast "3.14"; # https://github.com/MolSSI/QCEngine/issues/481
-   };
- }
+Backports:
+
+- #501831
+- #504373
+- #504508
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502692
+base-commit: b0399c225afe97c40c9c15dc23258ec4902f0ae2
