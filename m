@@ -1,54 +1,54 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpg-tui: refactor
-Date: Mon, 23 Mar 2026 13:37:07 +0000
-Message-ID: <502645.patch.a54161acd31b@nixpkgs.nixlore.dev>
-In-Reply-To: <502645@nixpkgs.nixlore.dev>
-References: <502645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfssl: 5.8.4 -> 5.9.0
+Date: Mon, 23 Mar 2026 13:37:20 +0000
+Message-ID: <502646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502645/commits/a54161acd31be8d33a465b632b9b9208f99bd38b
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502646
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpg-tui/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.0-stable
 
-diff --git a/pkgs/by-name/gp/gpg-tui/package.nix b/pkgs/by-name/gp/gpg-tui/package.nix
-index d222798cc1f4..e9873c763f32 100644
---- a/pkgs/by-name/gp/gpg-tui/package.nix
-+++ b/pkgs/by-name/gp/gpg-tui/package.nix
-@@ -14,14 +14,14 @@
-   libxkbcommon,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gpg-tui";
-   version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "gpg-tui";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-qGm0eHpVFGn8tNdEnmQ4oIfjCxyixMFYdxih7pHvGH0=";
-   };
- 
-@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Terminal user interface for GnuPG";
-     homepage = "https://github.com/orhun/gpg-tui";
--    changelog = "https://github.com/orhun/gpg-tui/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/orhun/gpg-tui/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       dotlambda
-@@ -58,4 +58,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     mainProgram = "gpg-tui";
-   };
--}
-+})
+Fixes #502587
+Fixes #502588
+Fixes #502591
+Fixes #502593
+
+And many more CVEs..
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502646
+base-commit: 777c2309d6f5437cb2acf404a200ec22045bfc64
