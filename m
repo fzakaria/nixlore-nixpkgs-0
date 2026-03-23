@@ -1,29 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stirling-pdf.services.default: init modular service
-Date: Mon, 23 Mar 2026 07:25:04 +0000
-Message-ID: <502210.rc2973307857@nixpkgs.nixlore.dev>
-In-Reply-To: <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
-References: <502210@nixpkgs.nixlore.dev> <502210.patch.602b7e820e3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-token: 2.0.8 -> 2.0.9
+Date: Mon, 23 Mar 2026 07:26:04 +0000
+Message-ID: <502370.c4108541934@nixpkgs.nixlore.dev>
+In-Reply-To: <502370@nixpkgs.nixlore.dev>
+References: <502370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502210#discussion_r2973307857
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502370#issuecomment-4108541934
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stirling-pdf/service.nix b/pkgs/by-name/st/stirling-pdf/service.nix
-> @@ -0,0 +1,213 @@
-> [...]
-> +              ]}
-> +          '';
-> +      process.argv = [
-> +        (lib.getExe cfg.finalPackage)
-> +      ];
-> +    }
-> +    # TODO
-> +    # deplyoment targets
+@norbertwnuk wants to merge this PR.
 
-This service need not care about all possible deployment targets, only that nixos works.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: norbertwnuk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: norbertwnuk is a maintainer of all touched packages.
 
-I am just checking how many ways I can deploy this as of now.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
