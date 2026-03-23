@@ -1,147 +1,181 @@
 From: "Victor Nova" <lostfreeman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dxgkrnl: init at 6.6.123.2
-Date: Mon, 23 Mar 2026 15:46:10 +0000
-Message-ID: <502687.patch.f75b6024c3ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/hyperv-guest: add GPU-PV (dxgkrnl) support
+Date: Mon, 23 Mar 2026 15:46:11 +0000
+Message-ID: <502687.patch.c413d8a44d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <502687@nixpkgs.nixlore.dev>
 References: <502687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502687/commits/f75b6024c3ab6bd6700fc16d420406ce67c81de0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502687/commits/c413d8a44d2dba91060e3688e9fee84ae60ee20d
 X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out-of-tree kernel module for Hyper-V GPU paravirtualization (GPU-PV).
-Built from Microsoft's WSL2-Linux-Kernel source with compatibility
-patches from staralt/dxgkrnl-dkms that add GPU-PV VMBus channel GUIDs
-and fix API changes for kernels >= 6.6.
+New option virtualisation.hypervGuest.gpuPartition.enable that builds
+and loads the dxgkrnl kernel module for Hyper-V GPU paravirtualization.
 
-The module exposes /dev/dxg, which is the userspace interface to the
-host GPU via VMBus, enabling GPU compute (e.g., CUDA) in Hyper-V guests.
+Sets /dev/dxg to root:video 0660 via udev. Requires
+virtualisation.hypervGuest.enable = true.
 
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 ---
- pkgs/os-specific/linux/dxgkrnl/default.nix | 99 ++++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix           |  2 +
- 2 files changed, 101 insertions(+)
- create mode 100644 pkgs/os-specific/linux/dxgkrnl/default.nix
+ .../manual/release-notes/rl-2511.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../virtualisation/hyperv-guest-gpu.nix       | 61 +++++++++++++++++++
+ pkgs/os-specific/linux/dxgkrnl/gpu-lib.nix    | 53 ++++++++++++++++
+ 4 files changed, 117 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/hyperv-guest-gpu.nix
+ create mode 100644 pkgs/os-specific/linux/dxgkrnl/gpu-lib.nix
 
-diff --git a/pkgs/os-specific/linux/dxgkrnl/default.nix b/pkgs/os-specific/linux/dxgkrnl/default.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 862b3e88ae86..fe83127acd69 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -63,6 +63,8 @@
+ 
+ - [Corteza](https://cortezaproject.org/), a low-code platform. Available as [services.corteza](#opt-services.corteza.enable).
+ 
++- [dxgkrnl](https://github.com/microsoft/WSL2-Linux-Kernel/tree/linux-msft-wsl-6.6.y/drivers/hv/dxgkrnl), Microsoft's Hyper-V GPU paravirtualization (GPU-PV) kernel module, enabling GPU compute (e.g., CUDA) in Hyper-V guests. Available as [virtualisation.hypervGuest.dxgkrnl](#opt-virtualisation.hypervGuest.dxgkrnl.enable).
++
+ - [crowdsec](https://www.crowdsec.net/), a free, open-source and collaborative IPS. Available as [services.crowdsec](#opt-services.crowdsec.enable).
+ 
+ - [crowdsec-firewall-bouncer](https://www.crowdsec.net/), the CrowdSec Remediation Component for fetching new and old decisions from a CrowdSec API and adding them to a blocklist used by supported firewalls. Available as [services.crowdsec-firewall-bouncer](#opt-services.crowdsec-firewall-bouncer.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7ed613ef87f0..c73a80b0b7b2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1988,6 +1988,7 @@
+   ./virtualisation/docker.nix
+   ./virtualisation/ecs-agent.nix
+   ./virtualisation/hyperv-guest.nix
++  ./virtualisation/hyperv-guest-gpu.nix
+   ./virtualisation/incus-agent.nix
+   ./virtualisation/incus.nix
+   ./virtualisation/kvmgt.nix
+diff --git a/nixos/modules/virtualisation/hyperv-guest-gpu.nix b/nixos/modules/virtualisation/hyperv-guest-gpu.nix
 new file mode 100644
-index 000000000000..433e30fee6a8
+index 000000000000..0afac9c10cef
 --- /dev/null
-+++ b/pkgs/os-specific/linux/dxgkrnl/default.nix
-@@ -0,0 +1,99 @@
++++ b/nixos/modules/virtualisation/hyperv-guest-gpu.nix
+@@ -0,0 +1,61 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kernel,
-+  kernelModuleMakeFlags,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  # WSL2 kernel source — contains the dxgkrnl driver under drivers/hv/dxgkrnl/
-+  # Sparse checkout to avoid cloning the full ~1GB kernel repo.
-+  wsl2KernelSrc = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "WSL2-Linux-Kernel";
-+    rev = "a07f9ea8a99139913acbcc1c160b132cb2a49c81"; # linux-msft-wsl-6.6.y @ 6.6.123.2
-+    sparseCheckout = [
-+      "drivers/hv/dxgkrnl"
-+      "include/uapi/misc/d3dkmthk.h"
-+    ];
-+    nonConeMode = true;
-+    hash = "sha256-Km0MvRJ3RdoYlsL0XJSaRdBp/bRx/hE7Pbjr7uf+xxI=";
-+  };
-+
-+  # Compatibility patches: adds GPU-PV VMBus channel GUIDs and fixes for
-+  # host kernels >= 6.6 (eventfd_signal, get_task_comm, timer API changes).
-+  patchSrc = fetchFromGitHub {
-+    owner = "staralt";
-+    repo = "dxgkrnl-dkms";
-+    rev = "a7ce5afa85954e5fa308a17c9aa54d565f9ef453"; # v1.0
-+    hash = "sha256-QUiU8BJMrEpT5z/xb1i189mV7ZI/7f4z/fnctSkl/yk=";
-+  };
-+
-+  ksrc = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build/source";
++  cfg = config.virtualisation.hypervGuest.dxgkrnl;
++  wslGpuLib = pkgs.callPackage ../../../pkgs/os-specific/linux/dxgkrnl/gpu-lib.nix { };
 +in
-+stdenv.mkDerivation {
-+  pname = "dxgkrnl";
-+  version = "6.6.123.2-${kernel.version}";
++{
++  options = {
++    virtualisation.hypervGuest.dxgkrnl = {
++      enable = lib.mkEnableOption ''
++        Hyper-V GPU paravirtualization (GPU-PV).
 +
-+  src = wsl2KernelSrc;
++        This builds and loads the dxgkrnl kernel module, which exposes
++        {file}`/dev/dxg` for GPU access from a Hyper-V guest via the VMBus.
++        It also installs the WSL GPU libraries (`libdxcore.so`,
++        `libd3d12.so`, `libd3d12core.so`) and adds them to the dynamic
++        linker search path.
 +
-+  hardeningDisable = [ "pic" ];
++        The host VM must have a GPU partition adapter attached
++        (`Add-VMGpuPartitionAdapter` in PowerShell). Vendor-specific
++        driver files (e.g., NVIDIA `.so`/`.bin`) must be copied from
++        the host into {file}`/usr/lib/wsl/lib/` and
++        {file}`/usr/lib/wsl/drivers/<driver-store-name>/`.
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
++        The {file}`/dev/dxg` device is owned by the `video` group.
++        Add users to the `video` group for access:
++        `users.users.<name>.extraGroups = [ "video" ];`
++      '';
++    };
++  };
 +
-+  patches = [
-+    "${patchSrc}/linux-msft-wsl-5.15.y/0001-Add-a-gpu-pv-support.patch"
-+    "${patchSrc}/linux-msft-wsl-6.6.y/0002-Fix-eventfd_signal.patch"
-+    "${patchSrc}/linux-msft-wsl-6.6.y/0003-Update-get_task_comm-function.patch"
-+    "${patchSrc}/linux-msft-wsl-6.6.y/0004-Fix-timer-related-error.patch"
-+    "${patchSrc}/linux-msft-wsl-6.6.y/0005-Fix-pointer-casting-error-in-dxgsyncfile.c.patch"
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = config.virtualisation.hypervGuest.enable;
++        message = "virtualisation.hypervGuest.dxgkrnl requires virtualisation.hypervGuest.enable = true";
++      }
++    ];
++
++    boot = {
++      extraModulePackages = [ config.boot.kernelPackages.dxgkrnl ];
++      kernelModules = [ "dxgkrnl" ];
++    };
++
++    services.udev.extraRules = ''
++      KERNEL=="dxg", MODE="0660", GROUP="video"
++    '';
++
++    # WSL GPU libraries (libdxcore.so, libd3d12.so, libd3d12core.so)
++    environment.sessionVariables.LD_LIBRARY_PATH = [ "${wslGpuLib}/lib" ];
++  };
++
++  meta.maintainers = with lib.maintainers; [
++    lostmsu
++  ];
++}
+diff --git a/pkgs/os-specific/linux/dxgkrnl/gpu-lib.nix b/pkgs/os-specific/linux/dxgkrnl/gpu-lib.nix
+new file mode 100644
+index 000000000000..20dfe72a2eea
+--- /dev/null
++++ b/pkgs/os-specific/linux/dxgkrnl/gpu-lib.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  unzip,
++  msitools,
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "wsl-gpu-lib";
++  version = "2.6.3";
++
++  src = fetchurl {
++    url = "https://github.com/microsoft/WSL/releases/download/${version}/Microsoft.WSL_${version}.0_x64_ARM64.msixbundle";
++    hash = "sha256-e+etYLgk6bbdiqxhw2woBDaSgc8m+P133ojUPJNoY10=";
++  };
++
++  nativeBuildInputs = [
++    unzip
++    msitools
 +  ];
 +
-+  postPatch = ''
-+    # Flatten sources into a standalone build directory
-+    mkdir -p $TMPDIR/build/include/uapi/misc
-+    cp drivers/hv/dxgkrnl/*.c drivers/hv/dxgkrnl/*.h $TMPDIR/build/
-+    cp include/uapi/misc/d3dkmthk.h $TMPDIR/build/include/uapi/misc/
-+    cat > $TMPDIR/build/Makefile << 'MAKEFILE'
-+    obj-m := dxgkrnl.o
-+    dxgkrnl-y := dxgmodule.o hmgr.o misc.o dxgadapter.o ioctl.o dxgvmbus.o dxgprocess.o dxgsyncfile.o
-+    EXTRA_CFLAGS += -I$(PWD)/include -D_MAIN_KERNEL_
-+    EXTRA_CFLAGS += -I${ksrc}/include/linux
-+    EXTRA_CFLAGS += -include ${ksrc}/include/linux/vmalloc.h
-+    ccflags-y += $(EXTRA_CFLAGS)
-+    MAKEFILE
-+  '';
-+
-+  makeFlags = kernelModuleMakeFlags;
-+
-+  preBuild = ''
-+    cd $TMPDIR/build
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
-+      M=$(pwd) \
-+      $makeFlags \
-+      modules
-+    runHook postBuild
-+  '';
++  dontUnpack = true;
 +
 +  installPhase = ''
 +    runHook preInstall
-+    install -D $TMPDIR/build/dxgkrnl.ko \
-+      $out/lib/modules/${kernel.modDirVersion}/extra/dxgkrnl.ko
++
++    # MSIX bundle → x64 MSIX → MSI → .so files
++    unzip -o $src "Microsoft.WSL_${version}.0_x64.msix" -d $TMPDIR
++    unzip -o $TMPDIR/Microsoft.WSL_${version}.0_x64.msix wsl.msi -d $TMPDIR
++    mkdir -p $TMPDIR/msi-out
++    msiextract -C $TMPDIR/msi-out $TMPDIR/wsl.msi
++
++    mkdir -p $out/lib
++    cp $TMPDIR/msi-out/PFiles64/WSL/lib/libdxcore.so $out/lib/
++    cp $TMPDIR/msi-out/PFiles64/WSL/lib/libd3d12.so $out/lib/
++    cp $TMPDIR/msi-out/PFiles64/WSL/lib/libd3d12core.so $out/lib/
++
++    # Case-insensitive symlink needed by some applications
++    ln -s libd3d12core.so $out/lib/libD3D12Core.so
++
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Microsoft dxgkrnl - Hyper-V GPU paravirtualization (GPU-PV) kernel module";
-+    homepage = "https://github.com/microsoft/WSL2-Linux-Kernel";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [
-+      lostmsu
-+    ];
++    description = "DirectX GPU libraries for WSL/Hyper-V GPU paravirtualization";
++    homepage = "https://github.com/microsoft/WSL";
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ lostmsu ];
 +    platforms = [ "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 68824bbc5eb8..f68e75765370 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -387,6 +387,8 @@ in
- 
-         dpdk-kmods = callPackage ../os-specific/linux/dpdk-kmods { };
- 
-+        dxgkrnl = callPackage ../os-specific/linux/dxgkrnl { };
-+
-         ecapture = callPackage ../by-name/ec/ecapture/package.nix {
-           withNonBTF = true;
-           inherit kernel;
