@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convoyeur: init at 0.1.1
-Date: Mon, 23 Mar 2026 21:27:50 +0000
-Message-ID: <499017.c4113813441@nixpkgs.nixlore.dev>
-In-Reply-To: <499017@nixpkgs.nixlore.dev>
-References: <499017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages[_12]: 12.8 -> 12.9
+Date: Mon, 23 Mar 2026 21:30:33 +0000
+Message-ID: <498861.r3994835692@nixpkgs.nixlore.dev>
+In-Reply-To: <498861@nixpkgs.nixlore.dev>
+References: <498861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499017#issuecomment-4113813441
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498861#pullrequestreview-3994835692
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6613
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
