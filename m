@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hepuints: fix build
-Date: Mon, 23 Mar 2026 15:07:11 +0000
-Message-ID: <502435.c4111342955@nixpkgs.nixlore.dev>
-In-Reply-To: <502435@nixpkgs.nixlore.dev>
-References: <502435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencode: 1.2.27 -> 1.3.0
+Date: Mon, 23 Mar 2026 15:09:14 +0000
+Message-ID: <502491.c4111359544@nixpkgs.nixlore.dev>
+In-Reply-To: <502491@nixpkgs.nixlore.dev>
+References: <502491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502435#issuecomment-4111342955
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502491#issuecomment-4111359544
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey and thanks for the patch. The build error clearly states that the error comes from a `pint` missing during tests! Hence `pint` should be added to `nativeCheckInputs` (fixed that already). See also the commit message - how it was modified to reference the version bump PR that triggered this failure.
+@superherointj we had that issue before and just marked the package as broken for `x86_64-darwin`. Updating bun fixed the issue - maybe #501259 will help resolve that.
