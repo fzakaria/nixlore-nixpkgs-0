@@ -1,29 +1,19 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: no external linkmode
-Date: Mon, 23 Mar 2026 19:11:30 +0000
-Message-ID: <502769.c4113067293@nixpkgs.nixlore.dev>
-In-Reply-To: <502769@nixpkgs.nixlore.dev>
-References: <502769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.65.3 -> 0.67.0
+Date: Mon, 23 Mar 2026 19:12:04 +0000
+Message-ID: <502766.r3994038334@nixpkgs.nixlore.dev>
+In-Reply-To: <502766@nixpkgs.nixlore.dev>
+References: <502766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502769#issuecomment-4113067293
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502766#pullrequestreview-3994038334
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+his has rolled back the `buildGo125Module`, is it intended?
 
-Command: `nixpkgs-review pr 502769`
-Commit: `a4fb16db2751d9c9e5f3512c697d2ac49d406789`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- direnv
-- mise
-- vscode-extensions.mkhl.direnv
+https://github.com/NixOS/nixpkgs/pull/502502
