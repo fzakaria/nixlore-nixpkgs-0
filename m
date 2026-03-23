@@ -1,38 +1,20 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.8.4 -> 5.9.0
-Date: Mon, 23 Mar 2026 13:37:21 +0000
-Message-ID: <502646.patch.ed182b540c16@nixpkgs.nixlore.dev>
-In-Reply-To: <502646@nixpkgs.nixlore.dev>
-References: <502646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tzlocal: fix license
+Date: Mon, 23 Mar 2026 13:38:55 +0000
+Message-ID: <502643.c4110679076@nixpkgs.nixlore.dev>
+In-Reply-To: <502643@nixpkgs.nixlore.dev>
+References: <502643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502646/commits/ed182b540c16582c6d094f9a92fd8c09ac96d129
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502643#issuecomment-4110679076
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
-index e904c4dfefcc..52c0d752dc0a 100644
---- a/pkgs/by-name/wo/wolfssl/package.nix
-+++ b/pkgs/by-name/wo/wolfssl/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.8.4";
-+  version = "5.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     tag = "v${finalAttrs.version}-stable";
--    hash = "sha256-vfJKmDdM0r591t5GnuSS7NyiUYXCQOTKbWLVydB3N9s=";
-+    hash = "sha256-Ov59Zt0UskADQThdzr9wni2junSpy3jiABWpiGr8xtg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502643`
+Commit: `de1843a28f73b99c65d95d51ec8a546e0526bc97`
