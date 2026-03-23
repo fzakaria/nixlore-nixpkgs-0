@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] Firefox: 148.2.0 -> 149.0; 140.8.0esr -> 140.9.0esr
-Date: Mon, 23 Mar 2026 23:33:23 +0000
-Message-ID: <502858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox-unwrapped: 148.0.2 -> 149.0
+Date: Mon, 23 Mar 2026 23:33:24 +0000
+Message-ID: <502858.patch.a3d4aadfbd8e@nixpkgs.nixlore.dev>
+In-Reply-To: <502858@nixpkgs.nixlore.dev>
+References: <502858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502858/commits/a3d4aadfbd8e1b17343176b00aeba80bb151f27d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502624.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://www.mozilla.org/en-US/firefox/149.0/releasenotes/
+(cherry picked from commit 5a2aec39ff00e72fe54c9e81eca73ba7a18ff11d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502858
-base-commit: ab6003c86610dc9a0a25496ea7b74df769a5e549
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index e3c185382895..3fd45023ffa3 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "148.0.2";
++  version = "149.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "56a93ae5235f38704f2f56b6246daddadd3bcef1db797cca10202fb919ba2f0e1459defaaa41cf188f269108efaef1b76ccbfae33d50ecbd52765176b4320bef";
++    sha512 = "cdd871a7738fb70d85a703e89c4874d1bf44184b4c9b28901902adcbfa25c199675e746306bb59d66821e6ecd17e07c99b66a48d827f39acca6c3b012b95371a";
+   };
+ 
+   meta = {
