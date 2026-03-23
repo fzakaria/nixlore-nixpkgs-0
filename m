@@ -1,19 +1,37 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kalshi-python: fix build
-Date: Mon, 23 Mar 2026 06:04:06 +0000
-Message-ID: <502416.r3989525347@nixpkgs.nixlore.dev>
-In-Reply-To: <502416@nixpkgs.nixlore.dev>
-References: <502416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] souffle-lsp-plugin: init at 0.3.8
+Date: Mon, 23 Mar 2026 06:04:13 +0000
+Message-ID: <502397.rc2973047103@nixpkgs.nixlore.dev>
+In-Reply-To: <502397.patch.a51b7a398aed@nixpkgs.nixlore.dev>
+References: <502397@nixpkgs.nixlore.dev> <502397.patch.a51b7a398aed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502416#pullrequestreview-3989525347
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502397#discussion_r2973047103
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/so/souffle-lsp-plugin/package.nix b/pkgs/by-name/so/souffle-lsp-plugin/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  gradle,
+> +  makeWrapper,
+> +  jdk,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
 
-Approved automatically following the successful run of `nixpkgs-review`.
+```suggestion
+  fetchFromGitHub,
+  gradle,
+  jdk,
+  lib,
+  makeBinaryWrapper,
+  stdenvNoCC,
+}:
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
