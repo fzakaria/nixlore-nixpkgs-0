@@ -1,98 +1,24 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.1.42 -> 0.1.58
-Date: Mon, 23 Mar 2026 13:57:17 +0000
-Message-ID: <502565.r3991929966@nixpkgs.nixlore.dev>
-In-Reply-To: <502565@nixpkgs.nixlore.dev>
-References: <502565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pyxattr: render available on Darwin
+Date: Mon, 23 Mar 2026 13:58:08 +0000
+Message-ID: <502653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502565#pullrequestreview-3991929966
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-25.11`, triggered by a label in #476848.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 502565`
-Commit: `103e0fb060745eebeba8d23452f8e2f93ea579d0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- rumdl
-
----
-
-Error logs: `x86_64-darwin`
-
-rumdl
-<pre>  stdout ---
-
-    running 1 test
-    test workspace_index::tests::test_vulnerable_anchors_multiple_files_same_anchor ... ok
-
-    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4912 filtered out; finished in 0.00s
-
-        PASS [   0.025s] rumdl workspace_index::tests::test_workspace_index_basic
-  stdout ---
-
-    running 1 test
-    test workspace_index::tests::test_workspace_index_basic ... ok
-
-    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4912 filtered out; finished in 0.00s
-
-  TRY 3 FAIL [   0.026s] rumdl lsp::tests::test_multiple_tcp_connections
-  TRY 3 FAIL [   0.025s] rumdl lsp::tests::test_tcp_server_bind
-error: test run failed</pre>
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- rumdl
-
----
-
-Error logs: `aarch64-darwin`
-
-rumdl
-<pre>  stdout ---
-
-    running 1 test
-    test workspace_index::tests::test_vulnerable_anchors_multiple_files_same_anchor ... ok
-
-    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4912 filtered out; finished in 0.00s
-
-        PASS [   0.010s] rumdl workspace_index::tests::test_workspace_index_basic
-  stdout ---
-
-    running 1 test
-    test workspace_index::tests::test_workspace_index_basic ... ok
-
-    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4912 filtered out; finished in 0.00s
-
-  TRY 3 FAIL [   0.011s] rumdl lsp::tests::test_multiple_tcp_connections
-  TRY 3 FAIL [   0.012s] rumdl lsp::tests::test_tcp_server_bind
-error: test run failed</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/502653
+base-commit: 93fc8666f44aadf0d673346350a553a2c4857de9
