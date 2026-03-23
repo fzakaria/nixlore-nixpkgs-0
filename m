@@ -1,16 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libskk: 1.1.0 -> 1.1.1
-Date: Mon, 23 Mar 2026 20:23:35 +0000
-Message-ID: <502129.r3994464557@nixpkgs.nixlore.dev>
-In-Reply-To: <502129@nixpkgs.nixlore.dev>
-References: <502129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.disnake: fix build
+Date: Mon, 23 Mar 2026 20:23:40 +0000
+Message-ID: <502421.c4113470403@nixpkgs.nixlore.dev>
+In-Reply-To: <502421@nixpkgs.nixlore.dev>
+References: <502421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502129#pullrequestreview-3994464557
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502421#issuecomment-4113470403
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Requires.private: gee-0.8`
-gee should no longer be propagated.
+@thunze i added the deprecation warning ignore flag :)
