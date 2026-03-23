@@ -1,13 +1,13 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rpi-imager: support aarch64-darwin
-Date: Mon, 23 Mar 2026 17:59:26 +0000
-Message-ID: <499700.c4112632772@nixpkgs.nixlore.dev>
-In-Reply-To: <499700@nixpkgs.nixlore.dev>
-References: <499700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vcs2l: init at 1.1.7. vcstool: drop
+Date: Mon, 23 Mar 2026 18:05:35 +0000
+Message-ID: <499630.c4112681012@nixpkgs.nixlore.dev>
+In-Reply-To: <499630@nixpkgs.nixlore.dev>
+References: <499630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499700#issuecomment-4112632772
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499630#issuecomment-4112681012
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 499700`
-Commit: `49ed40ab0ed6f133909aebf238600d211fb5c88c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rpi-imager
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rpi-imager
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rpi-imager
+Command: `nixpkgs-review pr 499630`
+Commit: `6dfd0c8d4b8a1a88bfd1a06dd7f3ed600ce2aa42`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- rpi-imager
+- vcs2l
+- vcs2l.dist
