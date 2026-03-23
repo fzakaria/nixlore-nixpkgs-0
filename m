@@ -1,30 +1,30 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/64] cspell: remove me from maintainers
-Date: Mon, 23 Mar 2026 19:33:06 +0000
-Message-ID: <502781.patch.0a10ab034a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/64] diagnostic-languageserver: remove me from maintainers
+Date: Mon, 23 Mar 2026 19:33:07 +0000
+Message-ID: <502781.patch.3ca148cdbecc@nixpkgs.nixlore.dev>
 In-Reply-To: <502781@nixpkgs.nixlore.dev>
 References: <502781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/0a10ab034a91cfdeb5b8b0eccea30e5f0ff94ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/3ca148cdbecc176fb72c0dd555d5b36fc6d8bf79
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cs/cspell/package.nix | 2 +-
+ pkgs/by-name/di/diagnostic-languageserver/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cs/cspell/package.nix b/pkgs/by-name/cs/cspell/package.nix
-index a3d3372787f6..0b95ce09471e 100644
---- a/pkgs/by-name/cs/cspell/package.nix
-+++ b/pkgs/by-name/cs/cspell/package.nix
-@@ -93,6 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/streetsidesoftware/cspell/releases/tag/v${finalAttrs.version}";
+diff --git a/pkgs/by-name/di/diagnostic-languageserver/package.nix b/pkgs/by-name/di/diagnostic-languageserver/package.nix
+index 85f35db24ec9..fedaa30fb3be 100644
+--- a/pkgs/by-name/di/diagnostic-languageserver/package.nix
++++ b/pkgs/by-name/di/diagnostic-languageserver/package.nix
+@@ -40,6 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/iamcco/diagnostic-languageserver/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.mit;
-     mainProgram = "cspell";
--    maintainers = [ lib.maintainers.pyrox0 ];
+     mainProgram = "diagnostic-languageserver";
+-    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
    };
  })
