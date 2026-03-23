@@ -1,30 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan has Stored XSS to RCE via Unsanitized Bazaar Package Metadata
-Date: Mon, 23 Mar 2026 11:23:23 +0000
-Message-ID: <502530@nixpkgs.nixlore.dev>
+Subject: NULL Pointer Dereference in libde265
+Date: Mon, 23 Mar 2026 11:23:24 +0000
+Message-ID: <502531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502531
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33067](https://nvd.nist.gov/vuln/detail/CVE-2026-33067)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0683)
-- affected package maintainers: cc @TomaSajt, @L-Trump
+- [CVE-2026-33164](https://nvd.nist.gov/vuln/detail/CVE-2026-33164)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0684)
 
 ## Description
 
-SiYuan is a personal knowledge management system. Versions 3.6.0 and below render package metadata fields (displayName, description) using template literals without HTML escaping. A malicious package author can inject arbitrary HTML/JavaScript into these fields, which executes automatically when any user browses the Bazaar page. Because SiYuan's Electron configuration enables nodeIntegration: true with contextIsolation: false, this XSS escalates directly to full Remote Code Execution on the victim's operating system — with zero user interaction beyond opening the marketplace tab. This issue has been fixed in version 3.6.1.
+libde265 is an open source implementation of the h.265 video codec. Prior to version 1.0.17, a malformed H.265 PPS NAL unit causes a segmentation fault in pic_parameter_set::set_derived_values(). This issue has been patched in version 1.0.17.
 
 Affected packages
-- `siyuan` (3.5.4@nixos-25.11, 3.5.10@nixos-unstable)
+- `libde265` (1.0.16@nixos-25.11, 1.0.16@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-mvpm-v6q4-m2pf
+Upstream advisory: https://github.com/strukturag/libde265/security/advisories/GHSA-wqrf-6rf5-v78r
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/502530
+GitHub: https://github.com/NixOS/nixpkgs/issues/502531
