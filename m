@@ -1,15 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pingme: 0.2.6 -> 0.2.7
-Date: Mon, 23 Mar 2026 07:56:07 +0000
-Message-ID: <502443.merged.1774252567@nixpkgs.nixlore.dev>
-In-Reply-To: <502443@nixpkgs.nixlore.dev>
-References: <502443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goupile: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Mon, 23 Mar 2026 07:56:25 +0000
+Message-ID: <502062.r3989925114@nixpkgs.nixlore.dev>
+In-Reply-To: <502062@nixpkgs.nixlore.dev>
+References: <502062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502443
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502062#pullrequestreview-3989925114
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7307b9db6364544ecd2a695a714e9b31b7cf8be5.
+Approved.
+
+Looks good. Thanks Phani.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
