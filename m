@@ -1,17 +1,19 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coolercontrol: 3.1.1 -> 4.1.0
-Date: Mon, 23 Mar 2026 08:02:49 +0000
-Message-ID: <500680.r3989949668@nixpkgs.nixlore.dev>
-In-Reply-To: <500680@nixpkgs.nixlore.dev>
-References: <500680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dovecot: init at 2.4.2
+Date: Mon, 23 Mar 2026 08:33:56 +0000
+Message-ID: <500892.r3990101225@nixpkgs.nixlore.dev>
+In-Reply-To: <500892@nixpkgs.nixlore.dev>
+References: <500892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500680#pullrequestreview-3989949668
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500892#pullrequestreview-3990101225
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: codifryed <codifryed@users.noreply.github.com>
+thanks!
+
+Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
