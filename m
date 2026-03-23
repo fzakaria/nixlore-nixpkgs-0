@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oca-port: fix build
-Date: Mon, 23 Mar 2026 20:02:09 +0000
-Message-ID: <502413.merged.1774296129@nixpkgs.nixlore.dev>
-In-Reply-To: <502413@nixpkgs.nixlore.dev>
-References: <502413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-settings-daemon, cosmic-applets: deduplicate internal dependencies
+Date: Mon, 23 Mar 2026 20:02:14 +0000
+Message-ID: <502494.c4113349620@nixpkgs.nixlore.dev>
+In-Reply-To: <502494@nixpkgs.nixlore.dev>
+References: <502494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502413
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502494#issuecomment-4113349620
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14a42a77157f9efa205e6f4c6a38b86bb6c0118c.
+Given that the package is broken right now and this fixes it in the most minimal way possible, I'm inclined to just merge it now. I'm a bit surprised the breakage ever got past review in the first place; I'd have thought that `nixpkgs-review` would have caught it. I'm also surprised *upstream*'s checks didn't catch it either.
+
+@NixOS/nixpkgs-merge-bot merge
