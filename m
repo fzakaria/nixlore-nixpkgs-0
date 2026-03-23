@@ -1,40 +1,54 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox: set `winbox4` as default
-Date: Mon, 23 Mar 2026 10:35:35 +0000
-Message-ID: <502504.c4109606820@nixpkgs.nixlore.dev>
-In-Reply-To: <502504@nixpkgs.nixlore.dev>
-References: <502504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cocotb: disable for python 3.14+
+Date: Mon, 23 Mar 2026 10:36:21 +0000
+Message-ID: <502509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502504#issuecomment-4109606820
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502509
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+RuntimeError: cocotb 2.0.1 only supports a maximum Python version of 3.13.
+You can suppress this error by defining the environment variable COCOTB_IGNORE_PYTHON_REQUIRES
+There is no guarantee this will work and no support will be provided.
+```
+Hydra: https://hydra.nixos.org/build/324370234/nixlog/1
+Tracking: #475732
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 502504`
-Commit: [`76d819578212c0f65b5f254a518fe16873fb9589`](https://github.com/NixOS/nixpkgs/commit/76d819578212c0f65b5f254a518fe16873fb9589) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76d819578212c0f65b5f254a518fe16873fb9589..pull/502504/head))
-Merge: [`b68d7ab5ea2091f9265c648e607a81799167e38a`](https://github.com/NixOS/nixpkgs/commit/b68d7ab5ea2091f9265c648e607a81799167e38a)
+- Built on platform:
+  - [x] x86_64-linux — `python3{12,13}Packages.cocotb`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23432807787
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/502509
+base-commit: 6c2abbfbcf0d120f4c0a7eaeb5afe5886d1176d2
