@@ -1,18 +1,49 @@
-From: "f0x52" <f0x52@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: emscriptenPackages.libxml2
-Date: Mon, 23 Mar 2026 15:27:37 +0000
-Message-ID: <502641.c4111504665@nixpkgs.nixlore.dev>
-In-Reply-To: <502641@nixpkgs.nixlore.dev>
-References: <502641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ultralytics: 8.4.21 -> 8.4.26
+Date: Mon, 23 Mar 2026 15:27:41 +0000
+Message-ID: <502681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502641#issuecomment-4111504665
-X-GitHub-Login: f0x52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502681
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `checkPhase` test also needs to be fixed, `xmllint.o` now seems to be called `xmllint-xmllint.o`, and `.libs/libxml2.a` is only built when `./configure` is ran with `--enable-static`
-Changing those makes the building of `xmllint.test.js` succeed, but running it gives no output at all (and exitcode 0) so the test still fails
+## Things done
+diff: https://github.com/ultralytics/ultralytics/compare/v8.4.21...v8.4.26
+changes : https://github.com/ultralytics/ultralytics/releases/tag/v8.4.26
+Follow up to : https://github.com/NixOS/nixpkgs/pull/501617
 
-And I had to mess with outputs / outputMan to get the derivation to finish building
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502681
+base-commit: 4aeb515716813d3b84f6870de0a0eeeb9bd67cd2
