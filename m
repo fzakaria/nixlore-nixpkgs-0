@@ -1,19 +1,32 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Knuspii" <Knuspii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: always use c++20
-Date: Mon, 23 Mar 2026 15:38:59 +0000
-Message-ID: <500088.c4111589788@nixpkgs.nixlore.dev>
-In-Reply-To: <500088@nixpkgs.nixlore.dev>
-References: <500088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.20.2 -> 1.21.2
+Date: Mon, 23 Mar 2026 17:06:55 +0000
+Message-ID: <500443.c4112227631@nixpkgs.nixlore.dev>
+In-Reply-To: <500443@nixpkgs.nixlore.dev>
+References: <500443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500088#issuecomment-4111589788
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500443#issuecomment-4112227631
+X-GitHub-Login: Knuspii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have doubts about this change. For example it breaks pkgs that override `cxxStandard`, changes the ABI and require all downstream pkgs to use C++20. I looked at some other distros and they do not seem to do this.
+## `nixpkgs-review` result
 
-google-cloud-app seems to use `opentelemetry::nostd` namespace to correctly use OTEL-cpp types, so it seems to me that it is supposed to be compatible with non-C++20 types. But maybe I am missing something.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-If google-cloud-cpp requires C++20, maybe use `opentelemetry-cpp.override { cxxStandard = "20"; }` in google-cloud-cpp?
+Command: `nixpkgs-review pr 500443`
+Commit: [`d93d078ce161de169a221dd5ae5645a34d6b2c1a`](https://github.com/NixOS/nixpkgs/commit/d93d078ce161de169a221dd5ae5645a34d6b2c1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d93d078ce161de169a221dd5ae5645a34d6b2c1a..pull/500443/head))
+Merge: [`b87d345aee0811116d6b4ceeae45e62710ec9815`](https://github.com/NixOS/nixpkgs/commit/b87d345aee0811116d6b4ceeae45e62710ec9815)
+
+Logs: https://github.com/Knuspii/nixpkgs-review-gha/actions/runs/23449925542
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
