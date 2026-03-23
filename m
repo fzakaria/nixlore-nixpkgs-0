@@ -1,20 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mkdocs-simple-blog: fix build
-Date: Mon, 23 Mar 2026 09:27:23 +0000
-Message-ID: <501425.rc2973834001@nixpkgs.nixlore.dev>
-In-Reply-To: <501425.rc2973685268@nixpkgs.nixlore.dev>
-References: <501425@nixpkgs.nixlore.dev> <501425.rc2973685268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1773230699-gca2c06 -> 0.0.1773907698-g6757dd
+Date: Mon, 23 Mar 2026 09:40:47 +0000
+Message-ID: <501289.c4109264971@nixpkgs.nixlore.dev>
+In-Reply-To: <501289@nixpkgs.nixlore.dev>
+References: <501289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501425#discussion_r2973834001
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501289#issuecomment-4109264971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-> @@ -17,14 +19,16 @@ buildPythonPackage rec {
->      hash = "sha256-1RzorEsGXA8mRzMSS9S5vbPqJXK0vPMlRixo+Yrq27U=";
->    };
+@keegancsmith wants to merge this PR.
 
-The version got bumped to 0.3.0 in the last python-updates iteration without accounting for the upstream switch to Poetry, see https://github.com/NixOS/nixpkgs/commit/c543d0e73a9cd5636b5a1835d6f998eb3e48fb56.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
