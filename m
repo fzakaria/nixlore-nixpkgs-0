@@ -1,36 +1,17 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 23.0.0-unstable-2026-03-15 -> 23.0.0-unstable-2026-03-22
-Date: Mon, 23 Mar 2026 13:54:24 +0000
-Message-ID: <502652.patch.f0bc7c97c3a4@nixpkgs.nixlore.dev>
-In-Reply-To: <502652@nixpkgs.nixlore.dev>
-References: <502652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-autodoc-typehints: 3.9.2 -> 3.9.9
+Date: Mon, 23 Mar 2026 13:55:29 +0000
+Message-ID: <502648.r3991920776@nixpkgs.nixlore.dev>
+In-Reply-To: <502648@nixpkgs.nixlore.dev>
+References: <502648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502652/commits/f0bc7c97c3a4118b3d95205033605162cdca7387
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502648#pullrequestreview-3991920776
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d72d0828887b836b41d9c6d186d4edaf25d797a)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index c097be6213f6..2e9cedef07ff 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -27,9 +27,9 @@ let
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.7".officialRelease.sha256 = "sha256-SaRJ7+iZMhhBdcUDuJpMAY4REQVhrvYMqI2aq3Kz08o=";
-     "23.0.0-git".gitRelease = {
--      rev = "696e82db339ce6dc907378bd977ec7857cc892e9";
--      rev-version = "23.0.0-unstable-2026-03-15";
--      sha256 = "sha256-rX5GMsPJcKLkePHryT+Ru3X0S6BzM71uRoKT1ftmnO4=";
-+      rev = "c911b8492374942bf4cfe35411e90a35d3837f6a";
-+      rev-version = "23.0.0-unstable-2026-03-22";
-+      sha256 = "sha256-LrA705BjLHt8U2qazT6+tOLglxNxTbwiCdTkYYIzIfU=";
-     };
-   }
-   // llvmVersions;
+The PR's base branch is set to `master`, but this PR causes 13822 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
