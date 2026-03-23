@@ -1,58 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mistralai: 2.0.4 -> 2.1.3
-Date: Mon, 23 Mar 2026 21:10:42 +0000
-Message-ID: <502821.patch.d419e9072bdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.agent-client-protocol: 0.8.1 -> 0.9.0
+Date: Mon, 23 Mar 2026 21:10:43 +0000
+Message-ID: <502821.patch.8d4e0998badc@nixpkgs.nixlore.dev>
 In-Reply-To: <502821@nixpkgs.nixlore.dev>
 References: <502821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502821/commits/d419e9072bdb913c139d0ab7a24ada21e969effa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502821/commits/8d4e0998badcb3357040061e1d721b3f4b854e82
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mistralai/client-python/compare/v2.0.4...v2.1.3
-
-Changelog: https://github.com/mistralai/client-python/blob/v2.1.3/RELEASES.md
 ---
- pkgs/development/python-modules/mistralai/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/agent-client-protocol/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
-index 7c7e0e75e04e..72b4cec190eb 100644
---- a/pkgs/development/python-modules/mistralai/default.nix
-+++ b/pkgs/development/python-modules/mistralai/default.nix
-@@ -9,6 +9,7 @@
-   # dependencies
-   eval-type-backport,
-   httpx,
-+  jsonpath-python,
-   opentelemetry-api,
-   opentelemetry-semantic-conventions,
-   pydantic,
-@@ -29,14 +30,14 @@
+diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+index e42e73d9ff6d..edd1c8bb5704 100644
+--- a/pkgs/development/python-modules/agent-client-protocol/default.nix
++++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "mistralai";
--  version = "2.0.4";
-+  version = "2.1.3";
+   pname = "agent-client-protocol";
+-  version = "0.8.1";
++  version = "0.9.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mistralai";
-     repo = "client-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SLPLj9rp8TTOSE3ldobBFU1+MpffzH1Bpshw+7LLUvU=";
-+    hash = "sha256-d6z8l7h8PVPV72Phbb7zPg4pyhxcXA/V5q1Ao+Jtgms=";
+     owner = "agentclientprotocol";
+     repo = "python-sdk";
+     tag = finalAttrs.version;
+-    hash = "sha256-pP2exnCiXPw4mPKBQVUWaCE7N132WIGU//whsJGTwgY=";
++    hash = "sha256-8Xf2S85yNsP/HhpCw9UqdoDdeDHdggvYcnvJbilAVuU=";
    };
  
-   preBuild = ''
-@@ -53,6 +54,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     eval-type-backport
-     httpx
-+    jsonpath-python
-     opentelemetry-api
-     opentelemetry-semantic-conventions
-     pydantic
+   build-system = [
