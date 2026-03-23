@@ -1,46 +1,52 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agdaPackages.mkDerivation: move LC_ALL into env for structuredAttrs
-Date: Mon, 23 Mar 2026 11:02:18 +0000
-Message-ID: <502516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agdaPackages.mkDerivation: move LC_ALL into env for structuredAttrs
+Date: Mon, 23 Mar 2026 11:02:19 +0000
+Message-ID: <502516.patch.59b5633f8183@nixpkgs.nixlore.dev>
+In-Reply-To: <502516@nixpkgs.nixlore.dev>
+References: <502516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502516/commits/59b5633f8183deed67b314ab51b8fd785fcb7d6c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502516
-base-commit: 6e77086c7eeb7581b53bd2dcde41457aa11ccd58
+ pkgs/build-support/agda/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+index fa7c7ff9fea6..a6c8982791f2 100644
+--- a/pkgs/build-support/agda/default.nix
++++ b/pkgs/build-support/agda/default.nix
+@@ -102,7 +102,7 @@ let
+       installPhase ? null,
+       extraExtensions ? [ ],
+       ...
+-    }:
++    }@args:
+     let
+       agdaWithPkgs = withPackages (filter (p: p ? isAgdaDerivation) buildInputs);
+     in
+@@ -136,12 +136,14 @@ let
+             runHook postInstall
+           '';
+ 
+-      # As documented at https://github.com/NixOS/nixpkgs/issues/172752,
+-      # we need to set LC_ALL to an UTF-8-supporting locale. However, on
+-      # darwin, it seems that there is no standard such locale; luckily,
+-      # the referenced issue doesn't seem to surface on darwin. Hence let's
+-      # set this only on non-darwin.
+-      LC_ALL = optionalString (!stdenv.hostPlatform.isDarwin) "C.UTF-8";
++      env = args.env or { } // {
++        # As documented at https://github.com/NixOS/nixpkgs/issues/172752,
++        # we need to set LC_ALL to an UTF-8-supporting locale. However, on
++        # darwin, it seems that there is no standard such locale; luckily,
++        # the referenced issue doesn't seem to surface on darwin. Hence let's
++        # set this only on non-darwin.
++        LC_ALL = optionalString (!stdenv.hostPlatform.isDarwin) "C.UTF-8";
++      };
+ 
+       meta = if meta.broken or false then meta // { hydraPlatforms = platforms.none; } else meta;
+ 
