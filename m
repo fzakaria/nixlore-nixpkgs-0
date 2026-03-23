@@ -1,15 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pint-xarray: fix build
-Date: Mon, 23 Mar 2026 15:13:40 +0000
-Message-ID: <502428.merged.1774278820@nixpkgs.nixlore.dev>
-In-Reply-To: <502428@nixpkgs.nixlore.dev>
-References: <502428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qtile: enable (most) tests
+Date: Mon, 23 Mar 2026 15:14:18 +0000
+Message-ID: <502350.rc2975706803@nixpkgs.nixlore.dev>
+In-Reply-To: <502350.patch.8a98cf6627f1@nixpkgs.nixlore.dev>
+References: <502350@nixpkgs.nixlore.dev> <502350.patch.8a98cf6627f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502350#discussion_r2975706803
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c219e111554d407c81eabd99f4857ed27e25fc2.
+> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+> @@ -105,7 +119,71 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +
+> +    # net value mismatch
+> +    "test_net_list_interface"
+> +    "test_net_use_bits"
+> +    "test_net_use_prefix"
+> +    "test_net_single_interface"
+> +
+> +    # formatting issue afer migration
+
+Is upstream aware of this issue?
