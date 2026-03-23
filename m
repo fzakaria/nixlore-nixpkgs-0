@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-clipboard: 2.2.1 -> 2.3.0
-Date: Mon, 23 Mar 2026 00:49:57 +0000
-Message-ID: <502362.patch.67ee2c420624@nixpkgs.nixlore.dev>
-In-Reply-To: <502362@nixpkgs.nixlore.dev>
-References: <502362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.indevolt-api: init at 1.2.2
+Date: Mon, 23 Mar 2026 00:50:54 +0000
+Message-ID: <502330.rc2972379578@nixpkgs.nixlore.dev>
+In-Reply-To: <502330.patch.7505e6cd4a49@nixpkgs.nixlore.dev>
+References: <502330@nixpkgs.nixlore.dev> <502330.patch.7505e6cd4a49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502362/commits/67ee2c420624d77172c8341c64117937bb0fc442
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502330#discussion_r2972379578
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-clipboard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/indevolt-api/default.nix b/pkgs/development/python-modules/indevolt-api/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-IDX7GgEDLryKTVIQM52hApI5Il+V7ay9usmL5FPc6vc=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +    wheel
+> +  ];
 
-diff --git a/pkgs/by-name/wl/wl-clipboard/package.nix b/pkgs/by-name/wl/wl-clipboard/package.nix
-index e7ee417b46cb..e74a3dec4505 100644
---- a/pkgs/by-name/wl/wl-clipboard/package.nix
-+++ b/pkgs/by-name/wl/wl-clipboard/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wl-clipboard";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "bugaevc";
-     repo = "wl-clipboard";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-BYRXqVpGt9FrEBYQpi2kHPSZyeMk9o1SXkxjjcduhiY=";
-+    hash = "sha256-c/EfjrA4H/MiedSVWLN6ZUipxwcsmBueeYJu5b09MGc=";
-   };
- 
-   strictDeps = true;
+```suggestion
+  build-system = [ setuptools ];
+```
+
+setuptools **+ wheel** is some  cargo culting relict from the setuptools docs from years ago. it is almost never required like that.
