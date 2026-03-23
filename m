@@ -1,61 +1,46 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] siyuan: 3.6.0 -> 3.6.1
-Date: Mon, 23 Mar 2026 18:19:00 +0000
-Message-ID: <502753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] siyuan: 3.6.0 -> 3.6.1
+Date: Mon, 23 Mar 2026 18:19:01 +0000
+Message-ID: <502753.patch.68c6bc9644c0@nixpkgs.nixlore.dev>
+In-Reply-To: <502753@nixpkgs.nixlore.dev>
+References: <502753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502753/commits/68c6bc9644c05251c8ea138bdced7baa27c2a050
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #502626
-Resolves #502615
-Resolves #502612
-Resolves #502605
-Resolves #502592
-Resolves #502590
-Resolves #502589
-Resolves #502586
-Resolves #502530
-Resolves #500149
-
-3.6.2 does not have a release yet, so this does not close all security issues.
-
-Backport relies on #502223 being merged first since that does a lot of the work needed as prerequisites for this PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502753
-base-commit: ecca25535da10e6ca4c79441d1fe7b3f8cddca82
+ pkgs/by-name/si/siyuan/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
+index 6513cfe4d2c1..33cf6716b6b8 100644
+--- a/pkgs/by-name/si/siyuan/package.nix
++++ b/pkgs/by-name/si/siyuan/package.nix
+@@ -36,20 +36,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "siyuan";
+-  version = "3.6.0";
++  version = "3.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "siyuan-note";
+     repo = "siyuan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0CP9ypx1w2s949oDYYvv96p8xvhPZs5y1FLWoUBN5r4=";
++    hash = "sha256-Qsqg6WKfpPOZwvH6aFcDVjIAJcBckClqE/1g92JvR2M=";
+   };
+ 
+   kernel = buildGoModule {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/kernel";
+-    vendorHash = "sha256-IAkohYOF8s8NFsy/fagVXddtym6URop6tvEIB6H8gI0=";
++    vendorHash = "sha256-R+/njKBraRPgWLnhBXy969ILA/fn0wyq6OkYgJnS1WM=";
+ 
+     patches = [
+       (replaceVars ./set-pandoc-path.patch {
