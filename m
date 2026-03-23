@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 2.26.1 -> 2.26.2
-Date: Mon, 23 Mar 2026 20:20:48 +0000
-Message-ID: <501836.merged.1774297248@nixpkgs.nixlore.dev>
-In-Reply-To: <501836@nixpkgs.nixlore.dev>
-References: <501836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebuff: 1.0.630 -> 1.0.633
+Date: Mon, 23 Mar 2026 20:21:16 +0000
+Message-ID: <501881.c4113456077@nixpkgs.nixlore.dev>
+In-Reply-To: <501881@nixpkgs.nixlore.dev>
+References: <501881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501836
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501881#issuecomment-4113456077
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7e44f7e67ac7ed5e9e3fa89632783825781c381.
+@NixOS/nixpkgs-merge-bot merge
