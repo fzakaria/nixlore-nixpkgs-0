@@ -1,272 +1,138 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.mkDerivation: consistently use optionals
-Date: Mon, 23 Mar 2026 12:35:10 +0000
-Message-ID: <502579.patch.0fc5b09535df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.mkDerivation: prepare for structuredAttrs
+Date: Mon, 23 Mar 2026 12:35:11 +0000
+Message-ID: <502579.patch.91cc0e65e28e@nixpkgs.nixlore.dev>
 In-Reply-To: <502579@nixpkgs.nixlore.dev>
 References: <502579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502579/commits/0fc5b09535df503d80e17f1009d91cf27edca232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502579/commits/91cc0e65e28e40f0962b8572353c6f830fe8b4d8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Empty strings need to be avoided to allow quoting of all elements of the lists,
-  which will be needed for a later commit, so `optionalString` is mostly removed.
-* `optionals` is inherited from lib at the top of the file, so we can drop `lib.`
-  in other places.
-* Tweak makeGhcOptions to avoid stringifying parts of a list prematurely.
-* Mixing `optional` and `optionals` is dangerous in my experience, since it's easy
-  to introduce a bug where a list instead of a single string is appended via optional,
-  which turns into an error/bug when __structuredAttrs is enabled.
+Consistently make bash arrays from all nix flag arrays, and expand
+them at the use site.
 ---
- .../haskell-modules/generic-builder.nix       | 146 +++++++++++-------
- 1 file changed, 92 insertions(+), 54 deletions(-)
+ .../haskell-modules/generic-builder.nix       | 41 +++++++++++--------
+ 1 file changed, 24 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index e8d85a3e120b..6d75a2cf4057 100644
+index 6d75a2cf4057..da38778a8942 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -343,6 +343,8 @@ let
-     END { print "" }
-   '';
+@@ -121,6 +121,7 @@ in
+   haddockFlags ? [ ],
+   description ? null,
+   doCheck ? !isCross,
++  checkFlags ? [ ],
+   doBenchmark ? false,
+   doHoogle ? true,
+   doHaddockQuickjump ? doHoogle,
+@@ -663,6 +664,10 @@ let
+       + lib.optionalString (env ? NIX_CFLAGS_COMPILE) (" " + env.NIX_CFLAGS_COMPILE);
+   };
  
-+  makeGhcOptions = opts: map (opt: "--ghc-option=${opt}") opts;
++  # Do not use escapeShellArgs because flags can contain $var
++  # that actually need to be expanded in the bash code
++  toBashArray = flags: "(${concatStringsSep " " (map (f: ''"${f}"'') flags)})";
 +
-   crossCabalFlags = [
-     "--with-ghc=${ghcCommand}"
-     "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
-@@ -355,66 +357,79 @@ let
-     "--with-hsc2hs=${ghc.targetPrefix}hsc2hs"
-     "--with-strip=${stdenv.cc.bintools.targetPrefix}strip"
-   ]
--  ++ optionals (!isHaLVM) [
--    "--hsc2hs-option=--cross-compile"
--    (optionalString enableHsc2hsViaAsm "--hsc2hs-option=--via-asm")
-+  ++ optionals (!isHaLVM) (
-+    [
-+      "--hsc2hs-option=--cross-compile"
-+    ]
-+    ++ optionals enableHsc2hsViaAsm [
-+      "--hsc2hs-option=--via-asm"
-+    ]
-+  )
-+  ++ optionals (allPkgconfigDepends != [ ]) [
-+    "--with-pkg-config=${pkg-config.targetPrefix}pkg-config"
-   ]
--  ++ optional (allPkgconfigDepends != [ ]) "--with-pkg-config=${pkg-config.targetPrefix}pkg-config"
--
-   ++ optionals enableExternalInterpreter (
--    map (opt: "--ghc-option=${opt}") (
-+    makeGhcOptions (
-       [
-         "-fexternal-interpreter"
-         "-pgmi"
-         crossSupport.iservWrapper
-       ]
--      ++ lib.optionals stdenv.hostPlatform.isWindows [
-+      ++ optionals stdenv.hostPlatform.isWindows [
-         "-L${windows.pthreads}/bin"
-         "-L${windows.pthreads}/lib"
-       ]
-     )
-   );
+ in
+ lib.fix (
+   drv:
+@@ -745,8 +750,11 @@ lib.fix (
+         packageConfDir="$builddir/package.conf.d"
+         mkdir -p $packageConfDir
  
--  makeGhcOptions = opts: lib.concatStringsSep " " (map (opt: "--ghc-option=${opt}") opts);
--
-   defaultConfigureFlags = [
-     "--verbose"
-     "--prefix=$out"
-     # Note: This must be kept in sync manually with mkGhcLibdir
-     ("--libdir=\\$prefix/lib/\\$compiler" + lib.optionalString (ghc ? hadrian) "/lib")
-     "--libsubdir=\\$abi/\\$libname"
--    (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghcNameWithPrefix}")
--    (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
-+  ]
-+  ++ optionals enableSeparateDataOutput [
-+    "--datadir=$data/share/${ghcNameWithPrefix}"
-+  ]
-+  ++ optionals enableSeparateDocOutput [
-+    "--docdir=${docdir "$doc"}"
-   ]
-   ++ optionals stdenv.hasCC [
-     "--with-gcc=$CC" # Clang won't work without that extra information.
-   ]
-   ++ [
-     "--package-db=$packageConfDir"
--    (optionalString (
--      enableSharedExecutables && stdenv.hostPlatform.isLinux
--    ) "--ghc-option=-optl=-Wl,-rpath=$out/${ghcLibdir}/${pname}-${version}")
--    (optionalString (
--      enableSharedExecutables && stdenv.hostPlatform.isDarwin
--    ) "--ghc-option=-optl=-Wl,-headerpad_max_install_names")
--    (optionalString enableParallelBuilding (makeGhcOptions [
--      "-j$NIX_BUILD_CORES"
--      "+RTS"
--      "-A64M"
--      "-RTS"
--    ]))
--    (optionalString useCpphs (
--      "--with-cpphs=${cpphs}/bin/cpphs "
--      + (makeGhcOptions [
--        "-cpp"
--        "-pgmP${cpphs}/bin/cpphs"
--        "-optP--cpp"
--      ])
--    ))
-+  ]
-+  ++ optionals (enableSharedExecutables && stdenv.hostPlatform.isLinux) [
-+    "--ghc-option=-optl=-Wl,-rpath=$out/${ghcLibdir}/${pname}-${version}"
-+  ]
-+  ++ optionals (enableSharedExecutables && stdenv.hostPlatform.isDarwin) [
-+    "--ghc-option=-optl=-Wl,-headerpad_max_install_names"
-+  ]
-+  ++ optionals enableParallelBuilding (makeGhcOptions [
-+    "-j$NIX_BUILD_CORES"
-+    "+RTS"
-+    "-A64M"
-+    "-RTS"
-+  ])
-+  ++ optionals useCpphs (
-+    [
-+      "--with-cpphs=${cpphs}/bin/cpphs"
-+    ]
-+    ++ (makeGhcOptions [
-+      "-cpp"
-+      "-pgmP${cpphs}/bin/cpphs"
-+      "-optP--cpp"
-+    ])
-+  )
-+  ++ [
-     (enableFeature enableLibraryProfiling "library-profiling")
--    (optionalString (
--      enableExecutableProfiling || enableLibraryProfiling
--    ) "--profiling-detail=${profilingDetail}")
-+  ]
-+  ++ optionals (enableExecutableProfiling || enableLibraryProfiling) [
-+    "--profiling-detail=${profilingDetail}"
-+  ]
-+  ++ [
-     (enableFeature enableExecutableProfiling "profiling")
-     (enableFeature enableSharedLibraries "shared")
-     (enableFeature doCoverage "coverage")
-@@ -444,13 +459,18 @@ let
-     "--ghc-option=-haddock"
-   ];
+-        setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
+-        configureFlags="${concatStringsSep " " defaultConfigureFlags} $configureFlags"
++        setupCompileFlags=${toBashArray setupCompileFlags}
++        configureFlags=${toBashArray (defaultConfigureFlags ++ configureFlags)}
++        buildFlags=${toBashArray buildFlags}
++        checkFlags=${toBashArray checkFlags}
++        haddockFlags=${toBashArray haddockFlags}
+       ''
+       # We build the Setup.hs on the *build* machine, and as such should only add
+       # dependencies for the build machine.
+@@ -836,15 +844,14 @@ lib.fix (
+           test -f $i && break
+         done
  
--  postPhases = optional doInstallIntermediates "installIntermediatesPhase";
--
--  setupCompileFlags = [
--    (optionalString (!coreSetup) "-package-db=$setupPackageConfDir")
--    "-threaded" # https://github.com/haskell/cabal/issues/2398
-+  postPhases = optionals doInstallIntermediates [
-+    "installIntermediatesPhase"
-   ];
+-        echo setupCompileFlags: $setupCompileFlags
+-        ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $builddir -hidir $builddir $i
++        echo setupCompileFlags: "''${setupCompileFlags[@]}"
++        ${nativeGhcCommand} "''${setupCompileFlags[@]}" --make -o Setup -odir $builddir -hidir $builddir $i
  
-+  setupCompileFlags =
-+    optionals (!coreSetup) [
-+      "-package-db=$setupPackageConfDir"
-+    ]
-+    ++ [
-+      "-threaded" # https://github.com/haskell/cabal/issues/2398
-+    ];
-+
-   isHaskellPkg = x: x ? isHaskellLibrary;
+         runHook postCompileBuildDriver
+       '';
  
-   # Work around a Cabal bug requiring pkg-config --static --libs to work even
-@@ -513,7 +533,7 @@ let
-   ]
-   # CC_FOR_BUILD may be necessary if we have no C preprocessor for the host
-   # platform. See crossCabalFlags above for more details.
--  ++ lib.optionals (!stdenv.hasCC) [ buildPackages.stdenv.cc ];
-+  ++ optionals (!stdenv.hasCC) [ buildPackages.stdenv.cc ];
-   collectedToolDepends =
-     buildTools
-     ++ libraryToolDepends
-@@ -524,13 +544,17 @@ let
-     ghc
-     removeReferencesTo
-   ]
--  ++ optional (allPkgconfigDepends != [ ]) (
--    assert pkg-config != null;
--    pkg-config
--  )
-+  ++ optionals (allPkgconfigDepends != [ ]) [
-+    (
-+      assert pkg-config != null;
-+      pkg-config
-+    )
-+  ]
-   ++ setupHaskellDepends
-   ++ collectedToolDepends
--  ++ optional stdenv.hostPlatform.isGhcjs nodejs;
-+  ++ optionals (stdenv.hostPlatform.isGhcjs) [
-+    nodejs
-+  ];
-   propagatedBuildInputs =
-     buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends ++ libraryFrameworkDepends;
-   otherBuildInputsHaskell =
-@@ -650,10 +674,18 @@ lib.fix (
-       outputs = [
-         "out"
-       ]
--      ++ (optional enableSeparateDataOutput "data")
--      ++ (optional enableSeparateDocOutput "doc")
--      ++ (optional enableSeparateBinOutput "bin")
--      ++ (optional enableSeparateIntermediatesOutput "intermediates");
-+      ++ optionals enableSeparateDataOutput [
-+        "data"
-+      ]
-+      ++ optionals enableSeparateDocOutput [
-+        "doc"
-+      ]
-+      ++ optionals enableSeparateBinOutput [
-+        "bin"
-+      ]
-+      ++ optionals enableSeparateIntermediatesOutput [
-+        "intermediates"
-+      ];
+       # Cabal takes flags like `--configure-option=--host=...` instead
+       configurePlatforms = [ ];
+-      inherit configureFlags buildFlags;
  
-       setOutputFlags = false;
- 
-@@ -817,8 +849,10 @@ lib.fix (
        # Note: the options here must be always added, regardless of whether the
        # package specifies `hardeningDisable`.
-       hardeningDisable =
--        lib.optionals (args ? hardeningDisable) hardeningDisable
--        ++ lib.optional (ghc.isHaLVM or false) "all";
-+        optionals (args ? hardeningDisable) hardeningDisable
-+        ++ optionals (ghc.isHaLVM or false) [
-+          "all"
-+        ];
- 
+@@ -857,8 +864,8 @@ lib.fix (
        configurePhase = ''
          runHook preConfigure
-@@ -1063,7 +1097,7 @@ lib.fix (
-               buildHaskellPackages.ghcWithPackages (_: setupHaskellDepends);
  
-             ghcEnv = withPackages (
--              _: otherBuildInputsHaskell ++ propagatedBuildInputs ++ lib.optionals (!isCross) setupHaskellDepends
-+              _: otherBuildInputsHaskell ++ propagatedBuildInputs ++ optionals (!isCross) setupHaskellDepends
-             );
+-        echo configureFlags: $configureFlags
+-        ${setupCommand} configure $configureFlags 2>&1 | ${coreutils}/bin/tee "$NIX_BUILD_TOP/cabal-configure.log"
++        echo configureFlags: "''${configureFlags[@]}"
++        ${setupCommand} configure "''${configureFlags[@]}" 2>&1 | ${coreutils}/bin/tee "$NIX_BUILD_TOP/cabal-configure.log"
+         ${lib.optionalString (!allowInconsistentDependencies) ''
+           if grep -E -q -z 'Warning:.*depends on multiple versions' "$NIX_BUILD_TOP/cabal-configure.log"; then
+             echo >&2 "*** abort because of serious configure-time warning from Cabal"
+@@ -880,14 +887,15 @@ lib.fix (
+         find dist/build -exec touch -d '1970-01-01T00:00:00Z' {} +
+       ''
+       + ''
+-        ${setupCommand} build ${buildTarget} $buildFlags
++        echo buildFlags: "''${buildFlags[@]}"
++        ${setupCommand} build ${buildTarget} "''${buildFlags[@]}"
+         runHook postBuild
+       '';
  
-             ghcCommandCaps = lib.toUpper ghcCommand';
-@@ -1071,11 +1105,15 @@ lib.fix (
-           runCommandCC name {
-             inherit shellHook;
+       inherit doCheck;
  
--            depsBuildBuild = lib.optional isCross ghcEnvForBuild;
-+            depsBuildBuild = optionals isCross [
-+              ghcEnvForBuild
-+            ];
-             nativeBuildInputs = [
-               ghcEnv
-             ]
--            ++ optional (allPkgconfigDepends != [ ]) pkg-config
-+            ++ optionals (allPkgconfigDepends != [ ]) [
-+              pkg-config
-+            ]
-             ++ collectedToolDepends;
-             buildInputs = otherBuildInputsSystem;
+-      # Run test suite(s) and pass `checkFlags` as well as `checkFlagsArray`.
+-      # `testFlags` are added to `checkFlagsArray` each prefixed with
++      # Run test suite(s) and pass `checkFlags`.
++      # `testFlags` are added to `checkFlags` each prefixed with
+       # `--test-option`, so Cabal passes it to the underlying test suite binary.
+       #
+       # We also take care of setting GHC_PACKAGE_PATH during test suite execution,
+@@ -899,26 +907,25 @@ lib.fix (
+       #   plus GHC's core packages.
+       checkPhase = ''
+         runHook preCheck
+-        checkFlagsArray+=(
+-          "--show-details=streaming"
+-          "--test-wrapper=${testWrapperScript}"
+-          ${lib.escapeShellArgs (map (opt: "--test-option=${opt}") testFlags)}
+-        )
++        appendToVar checkFlags "--show-details=streaming" "--test-wrapper=${testWrapperScript}"
++        appendToVar checkFlags ${lib.escapeShellArgs (map (opt: "--test-option=${opt}") testFlags)}
+         export NIX_GHC_PACKAGE_PATH_FOR_TEST="''${NIX_GHC_PACKAGE_PATH_FOR_TEST:-$packageConfDir:}"
+-        ${setupCommand} test ${testTargetsString} $checkFlags ''${checkFlagsArray:+"''${checkFlagsArray[@]}"}
++        echo checkFlags: "''${checkFlags[@]}"
++        ${setupCommand} test ${testTargetsString} "''${checkFlags[@]}"
+         runHook postCheck
+       '';
  
+       haddockPhase = ''
+         runHook preHaddock
+         ${optionalString (doHaddock && isLibrary) ''
++          echo haddockFlags: "''${haddockFlags[@]}"
+           ${setupCommand} haddock --html \
+             ${optionalString doHoogle "--hoogle"} \
+             ${optionalString doHaddockQuickjump "--quickjump"} \
+             ${optionalString (isLibrary && hyperlinkSource) "--hyperlink-source"} \
+             ${optionalString enableParallelBuilding "--haddock-option=-j$NIX_BUILD_CORES"} \
+             --haddock-option=--no-tmp-comp-dir \
+-            ${lib.concatStringsSep " " haddockFlags}
++            "''${haddockFlags[@]}"
+         ''}
+         runHook postHaddock
+       '';
