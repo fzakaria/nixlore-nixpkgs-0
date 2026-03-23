@@ -1,41 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wolfSSL: out-of-bounds read (DoS) in ALPN parsing due to incomplete validation
-Date: Mon, 23 Mar 2026 12:53:31 +0000
-Message-ID: <502593@nixpkgs.nixlore.dev>
+Subject: SiYuan has an Unauthenticated Arbitrary File Read via Path Traversal
+Date: Mon, 23 Mar 2026 12:53:33 +0000
+Message-ID: <502594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502594
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-3547](https://nvd.nist.gov/vuln/detail/CVE-2026-3547)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0702)
-- affected package maintainers: cc @vifino, @fabaff
+- [CVE-2026-33476](https://nvd.nist.gov/vuln/detail/CVE-2026-33476)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0703)
+- affected package maintainers: cc @TomaSajt, @L-Trump
 
 ## Description
 
-Out-of-bounds read in ALPN parsing due to incomplete validation. wolfSSL 5.8.4 and earlier contained an out-of-bounds read in ALPN handling when built with ALPN enabled (HAVE_ALPN / --enable-alpn). A crafted ALPN protocol list could trigger an out-of-bounds read, leading to a potential process crash (denial of service). Note that ALPN is disabled by default, but is enabled for these 3rd party compatibility features: enable-apachehttpd, enable-bind, enable-curl, enable-haproxy, enable-hitch, enable-lighty, enable-jni, enable-nginx, enable-quic.
+SiYuan is a personal knowledge management system. Prior to version 3.6.2, the Siyuan kernel exposes an unauthenticated file-serving endpoint under `/appearance/*filepath.` Due to improper path sanitization, attackers can perform directory traversal and read arbitrary files accessible to the server process. Authentication checks explicitly exclude this endpoint, allowing exploitation without valid credentials. Version 3.6.2 fixes this issue.
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
+- Confidentiality (C): High (H)
 - Integrity (I): None (N)
-- Availability (A): High (H)
+- Availability (A): None (N)
 
 Affected packages
-- `wolfssl` (5.8.4@nixos-25.11, 5.8.4@nixos-unstable)
+- `siyuan` (3.5.4@nixos-25.11, 3.5.10@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream patch: https://github.com/wolfSSL/wolfssl/commit/9d3cc6e30c778b124002cc45b7974d718b6649fd
+Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-hhgj-gg9h-rjp7
+Upstream patch: https://github.com/siyuan-note/siyuan/commit/009bb598b3beccc972aa5f1ed88b3b224326bf2a
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/502593
+GitHub: https://github.com/NixOS/nixpkgs/issues/502594
