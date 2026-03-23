@@ -1,15 +1,29 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: 1.35.2 -> 1.35.3
-Date: Mon, 23 Mar 2026 07:23:14 +0000
-Message-ID: <502127.merged.1774250594@nixpkgs.nixlore.dev>
-In-Reply-To: <502127@nixpkgs.nixlore.dev>
-References: <502127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calcli: init at 0.1.2
+Date: Mon, 23 Mar 2026 07:23:40 +0000
+Message-ID: <502158.rc2973303190@nixpkgs.nixlore.dev>
+In-Reply-To: <502158.patch.dbfc3aab38ac@nixpkgs.nixlore.dev>
+References: <502158@nixpkgs.nixlore.dev> <502158.patch.dbfc3aab38ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502127
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502158#discussion_r2973303190
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17bdc6469ff893b5a365b936b10ca6309d26d5cd.
+> diff --git a/pkgs/by-name/ca/calcli/package.nix b/pkgs/by-name/ca/calcli/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Lightweight TUI scientific calculator with Vi-style keybindings";
+> +    homepage = "https://github.com/Siphcy/calcli";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ siphcy ];
+
+```suggestion
+    maintainers = with lib.maintainers; [ siphcy ];
+```
