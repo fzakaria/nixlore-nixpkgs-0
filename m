@@ -1,26 +1,30 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.python-etcd: fix build
-Date: Mon, 23 Mar 2026 17:27:46 +0000
-Message-ID: <502240.rc2976491010@nixpkgs.nixlore.dev>
-In-Reply-To: <502240.rc2972613516@nixpkgs.nixlore.dev>
-References: <502240@nixpkgs.nixlore.dev> <502240.rc2972613516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] motioneye: init at 0.43.1
+Date: Mon, 23 Mar 2026 17:28:44 +0000
+Message-ID: <502230.rc2976499008@nixpkgs.nixlore.dev>
+In-Reply-To: <502230.patch.0283946b3678@nixpkgs.nixlore.dev>
+References: <502230@nixpkgs.nixlore.dev> <502230.patch.0283946b3678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502240#discussion_r2976491010
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502230#discussion_r2976499008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-etcd/default.nix b/pkgs/development/python-modules/python-etcd/default.nix
-> @@ -25,7 +26,12 @@ buildPythonPackage {
->      hash = "sha256-osiSeBdZBT3w9pJUBxD7cI9/2T7eiyj6M6+87T8bTj0=";
->    };
->  
-> -  patches = [ ./remove-getheader-usage.patch ];
-> +  patches = [
-> +    ./remove-getheader-usage.patch
-> +  ]
-> +  ++ lib.optionals (python.pythonAtLeast "3.14") [
+> diff --git a/nixos/modules/services/video/motioneye.nix b/nixos/modules/services/video/motioneye.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +        "${cfg.settings.conf_path}" = config;
+> +        "${cfg.settings.run_path}" = config;
+> +        "${cfg.settings.log_path}" = config;
+> +        "${cfg.settings.media_path}" = config;
+> +      };
+> +
+> +    environment.etc."motioneye/motioneye.conf".text = lib.concatMapAttrsStringSep "\n" (
+> +      key: value: "${key} ${lib.escapeShellArg (toString value)}"
 
-No idea. I just looked thru `python314.passthru` and found `pythonAtLeast` (hooray repl). Never used it, seems to do the job... I don't mind changing you if you don't like this of course.
+```suggestion
+      key: value: "${key} ${lib.escapeShellArg value}"
+```
+https://github.com/user-attachments/assets/addc9c31-5780-497f-99a2-2e6f3c298605
