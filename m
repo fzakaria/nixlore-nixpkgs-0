@@ -1,15 +1,15 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-lts: 25.8.18.1-lts -> 25.8.20.4-lts
-Date: Mon, 23 Mar 2026 15:20:00 +0000
-Message-ID: <502144.c4111446022@nixpkgs.nixlore.dev>
-In-Reply-To: <502144@nixpkgs.nixlore.dev>
-References: <502144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lepton-jpeg-util: 0.5.3 -> 0.5.8
+Date: Mon, 23 Mar 2026 15:20:15 +0000
+Message-ID: <502451.merged.1774279215@nixpkgs.nixlore.dev>
+In-Reply-To: <502451@nixpkgs.nixlore.dev>
+References: <502451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502144#issuecomment-4111446022
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502451
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a02ac98e4068719b0be515e374b1fe2b252b8a33.
