@@ -1,29 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tink-tinkey: init at 1.14.1
-Date: Mon, 23 Mar 2026 19:16:16 +0000
-Message-ID: <502320.rc2977065787@nixpkgs.nixlore.dev>
-In-Reply-To: <502320.patch.09ed0ff73ac6@nixpkgs.nixlore.dev>
-References: <502320@nixpkgs.nixlore.dev> <502320.patch.09ed0ff73ac6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azahar: Fix packaging issues on MacOS
+Date: Mon, 23 Mar 2026 19:18:15 +0000
+Message-ID: <502181.r3994077406@nixpkgs.nixlore.dev>
+In-Reply-To: <502181@nixpkgs.nixlore.dev>
+References: <502181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#discussion_r2977065787
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502181#pullrequestreview-3994077406
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tink-tinkey/package.nix b/pkgs/by-name/ti/tink-tinkey/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  };
-> +  bazelDeps = import ./bazel-deps.nix {
-> +    fetchurl =
-> +      args:
-> +      stdenvNoCC.mkDerivation {
-> +        name = "bazel-dep-unpacked";
-> +        src = fetchurl args;
-> +        phases = [ "installPhase" ];
+Approved.
 
-https://github.com/NixOS/nixpkgs/issues/28910
+Thanks
 
-`phases = [...]` is deprecated.
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
