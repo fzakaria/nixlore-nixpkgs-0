@@ -1,47 +1,46 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.epitran: fix build
-Date: Mon, 23 Mar 2026 07:01:37 +0000
-Message-ID: <502442.patch.2d4d12c572be@nixpkgs.nixlore.dev>
-In-Reply-To: <502442@nixpkgs.nixlore.dev>
-References: <502442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pingme: 0.2.6 -> 0.2.7
+Date: Mon, 23 Mar 2026 07:02:20 +0000
+Message-ID: <502443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502442/commits/2d4d12c572be233cfed6c9b4b21b7d7d3bfc2d1c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502443
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/epitran/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/epitran/default.nix b/pkgs/development/python-modules/epitran/default.nix
-index 6261be420cea..de3f2afa1c2b 100644
---- a/pkgs/development/python-modules/epitran/default.nix
-+++ b/pkgs/development/python-modules/epitran/default.nix
-@@ -6,7 +6,9 @@
-   unittestCheckHook,
- 
-   setuptools,
-+  setuptools-scm,
- 
-+  jamo,
-   regex,
-   panphon,
-   marisa-trie,
-@@ -25,9 +27,13 @@ buildPythonPackage rec {
-     hash = "sha256-LKESBSLn2gpXx8kEXmykEkTboIMiS5gZ2Kb9rj1lDTk=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-+    jamo
-     regex
-     panphon
-     marisa-trie
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502443
+base-commit: 450ad55da7b0baadf1932823ed76f4ddb4fd4da3
