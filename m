@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPgrxExtension: move env variables into env for structuredAttrs
-Date: Mon, 23 Mar 2026 12:47:53 +0000
-Message-ID: <502543.merged.1774270073@nixpkgs.nixlore.dev>
-In-Reply-To: <502543@nixpkgs.nixlore.dev>
-References: <502543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rs-tftpd: 0.5.1 -> 0.5.2
+Date: Mon, 23 Mar 2026 12:47:56 +0000
+Message-ID: <502382.merged.1774270076@nixpkgs.nixlore.dev>
+In-Reply-To: <502382@nixpkgs.nixlore.dev>
+References: <502382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502543
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502382
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 618de34e207ddaea806838e9e7d61dc86e39915b.
+Merged into master as 0c5e4028cd6db1d7d0ee6eee67e614496a3b947f.
