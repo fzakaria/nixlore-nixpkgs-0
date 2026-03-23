@@ -1,27 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovr: init 0.18.0.
-Date: Mon, 23 Mar 2026 08:18:41 +0000
-Message-ID: <502466.rc2973512706@nixpkgs.nixlore.dev>
-In-Reply-To: <502466.patch.c49eca2c55b3@nixpkgs.nixlore.dev>
-References: <502466@nixpkgs.nixlore.dev> <502466.patch.c49eca2c55b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.3.8 -> 2026.3.10
+Date: Mon, 23 Mar 2026 08:20:15 +0000
+Message-ID: <502109.merged.1774254015@nixpkgs.nixlore.dev>
+In-Reply-To: <502109@nixpkgs.nixlore.dev>
+References: <502109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502466#discussion_r2973512706
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lovr/package.nix b/pkgs/by-name/lo/lovr/package.nix
-> @@ -0,0 +1,148 @@
-> [...]
-> +    "-DLOVR_USE_STEAM_AUDIO=OFF"
-> +    "-DLOVR_USE_OCULUS_AUDIO=OFF"
-> +    "-DFETCHCONTENT_SOURCE_DIR_JOLTPHYSICS=${joltphysics-src}"
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  checkPhase = ''
-
-Seems like it would work more as an installCheckPhase on the post installed bins
+Merged into master as 16b430b0e3a5233df0444f14928af915555308ac.
