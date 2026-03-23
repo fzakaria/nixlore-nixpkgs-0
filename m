@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "noahgitsham" <noahgitsham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqruff: 0.35.4 -> 0.37.3
-Date: Mon, 23 Mar 2026 23:42:12 +0000
-Message-ID: <502860.patch.5f9f5b126683@nixpkgs.nixlore.dev>
-In-Reply-To: <502860@nixpkgs.nixlore.dev>
-References: <502860@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] tinyxxd: 1.3.11 -> 1.3.12
+Date: Mon, 23 Mar 2026 23:44:01 +0000
+Message-ID: <502861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502860/commits/5f9f5b126683402ff57a8421a6a9ae9d957c4206
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502861
+X-GitHub-Login: noahgitsham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [tinyxxd 1.3.12 changelog](https://github.com/xyproto/tinyxxd/releases/tag/v1.3.12)
+- [diff](https://github.com/xyproto/tinyxxd/compare/v1.3.11...v1.3.12) (1.3.11 -> 1.3.12)
 
-diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
-index 5b0d95811dbc..25bd1817ee4f 100644
---- a/pkgs/by-name/sq/sqruff/package.nix
-+++ b/pkgs/by-name/sq/sqruff/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sqruff";
--  version = "0.35.4";
-+  version = "0.37.3";
- 
-   src = fetchFromGitHub {
-     owner = "quarylabs";
-     repo = "sqruff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ksd/nt5zUyfRXDeBU8N56UvIriG2biE2tGlIF2Wy1iI=";
-+    hash = "sha256-cqPbDMZICXMO4qZ6FEy07uy92mUD53VR6yKG+oitzcg=";
-   };
- 
--  cargoHash = "sha256-bIU1a7GcmzjGl8Plik0MOLFe5ToReuowLzVwRAen1h4=";
-+  cargoHash = "sha256-L7u544Sapu0W2UnQhER820EY2LfJvOHzy7bIMZUOQiQ=";
- 
-   # Disable the `python` feature which doesn't work on Nix yet
-   buildNoDefaultFeatures = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502861
+base-commit: 66ba7823168198f0831bdfb4d0df37a8c6c7075a
