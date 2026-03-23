@@ -1,48 +1,48 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "azban" <me@azban.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] akkoma: 3.17.0 -> 3.18.1
-Date: Mon, 23 Mar 2026 05:17:39 +0000
-Message-ID: <502406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] akkoma: 3.17.0 -> 3.18.1
+Date: Mon, 23 Mar 2026 05:17:40 +0000
+Message-ID: <502406.patch.878c9db14d65@nixpkgs.nixlore.dev>
+In-Reply-To: <502406@nixpkgs.nixlore.dev>
+References: <502406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502406/commits/878c9db14d65255f9282cea477a2ffda146bddb7
 X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #502185
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502406
-base-commit: b017cb51bf0781cc0c32c3c9831768e7c66bdbc6
+ pkgs/by-name/ak/akkoma/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
+index 42622e228edb..1eba2698ff6f 100644
+--- a/pkgs/by-name/ak/akkoma/package.nix
++++ b/pkgs/by-name/ak/akkoma/package.nix
+@@ -20,14 +20,14 @@ let
+ in
+ beamPackages.mixRelease rec {
+   pname = "akkoma";
+-  version = "3.17.0";
++  version = "3.18.1";
+ 
+   src = fetchFromGitea {
+     domain = "akkoma.dev";
+     owner = "AkkomaGang";
+     repo = "akkoma";
+     tag = "v${version}";
+-    hash = "sha256-RXKqeaS+cvOGQNMU/g2lbAk/V1JbkU2XXqITqv1U/wU=";
++    hash = "sha256-4HIIgTNcNAMCpHyT6zBcmxXeFbMrt38Z7PtT9Onvz+U=";
+ 
+     # upstream repository archive fetching is broken
+     forceFetchGit = true;
+@@ -49,7 +49,7 @@ beamPackages.mixRelease rec {
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-akkoma";
+     inherit src version;
+-    hash = "sha256-DqSeMjom9UjgGjjfJomWCr7jQhXEkqVrDCvW3+pDtcQ=";
++    hash = "sha256-igXEX6I+7G7tNCLjEf0VBOaii0r7jXCdF6x78LMcUv0=";
+ 
+     postInstall = ''
+       substituteInPlace "$out/http_signatures/mix.exs" \
