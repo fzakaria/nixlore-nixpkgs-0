@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-cov: 7.0.0 -> 7.1.0
-Date: Mon, 23 Mar 2026 02:45:42 +0000
-Message-ID: <502385.patch.5b8f8484daa5@nixpkgs.nixlore.dev>
-In-Reply-To: <502385@nixpkgs.nixlore.dev>
-References: <502385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.55.0 -> 0.57.1
+Date: Mon, 23 Mar 2026 02:49:07 +0000
+Message-ID: <502328.c4107639560@nixpkgs.nixlore.dev>
+In-Reply-To: <502328@nixpkgs.nixlore.dev>
+References: <502328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502385/commits/5b8f8484daa5a54cc5f9b9a1be48f3d780e400d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502328#issuecomment-4107639560
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-cov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
-index 2d6a6ea0641d..93136177d54b 100644
---- a/pkgs/development/python-modules/pytest-cov/default.nix
-+++ b/pkgs/development/python-modules/pytest-cov/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-cov";
--  version = "7.0.0";
-+  version = "7.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "pytest_cov";
-     inherit version;
--    hash = "sha256-M8l+2i4EmgxSmOkfUZMCoTNMJqxlwaSD1iBv1Fg2GvE=";
-+    hash = "sha256-MGdPK19jUaoJcCqcjDZPagHCeq4ME2augBYWDR78VrI=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502328`
+Commit: [`4b93004f119aecb27723ce4310ccfee2b5ad8584`](https://github.com/NixOS/nixpkgs/commit/4b93004f119aecb27723ce4310ccfee2b5ad8584) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b93004f119aecb27723ce4310ccfee2b5ad8584..pull/502328/head))
+Merge: [`3302b569269e35ccd279fa3cf6e3c6b6d64575b9`](https://github.com/NixOS/nixpkgs/commit/3302b569269e35ccd279fa3cf6e3c6b6d64575b9)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/23418268746
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
