@@ -1,28 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vcs2l: init at 1.1.7. vcstool: drop
-Date: Mon, 23 Mar 2026 18:05:35 +0000
-Message-ID: <499630.c4112681012@nixpkgs.nixlore.dev>
-In-Reply-To: <499630@nixpkgs.nixlore.dev>
-References: <499630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipeline: 3.2.4 -> 3.3.1
+Date: Mon, 23 Mar 2026 18:13:31 +0000
+Message-ID: <499826.r3993673661@nixpkgs.nixlore.dev>
+In-Reply-To: <499826@nixpkgs.nixlore.dev>
+References: <499826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499630#issuecomment-4112681012
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499826#pullrequestreview-3993673661
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on x86_64-linux
 
-Command: `nixpkgs-review pr 499630`
-Commit: `6dfd0c8d4b8a1a88bfd1a06dd7f3ed600ce2aa42`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vcs2l
-- vcs2l.dist
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
