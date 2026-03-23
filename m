@@ -1,42 +1,29 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.conda-libmamba-solver: fix build
-Date: Mon, 23 Mar 2026 06:04:33 +0000
-Message-ID: <502423.patch.270c8ea3af6e@nixpkgs.nixlore.dev>
-In-Reply-To: <502423@nixpkgs.nixlore.dev>
-References: <502423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] souffle-lsp-plugin: init at 0.3.8
+Date: Mon, 23 Mar 2026 06:05:22 +0000
+Message-ID: <502397.rc2973051504@nixpkgs.nixlore.dev>
+In-Reply-To: <502397.patch.a51b7a398aed@nixpkgs.nixlore.dev>
+References: <502397@nixpkgs.nixlore.dev> <502397.patch.a51b7a398aed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502423/commits/270c8ea3af6e540ea94d3dfea2d68086f53d809a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502397#discussion_r2973051504
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/conda-libmamba-solver/default.nix        | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/so/souffle-lsp-plugin/package.nix b/pkgs/by-name/so/souffle-lsp-plugin/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    repo = "souffle-lsp-plugin";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-tMdSGPr1IBXHT4U8HRE6WeZz8y3tPYyg26RAtrL/Nuo=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    gradle
+> +    makeWrapper
 
-diff --git a/pkgs/development/python-modules/conda-libmamba-solver/default.nix b/pkgs/development/python-modules/conda-libmamba-solver/default.nix
-index 636b5d08bffb..7220bb94f1aa 100644
---- a/pkgs/development/python-modules/conda-libmamba-solver/default.nix
-+++ b/pkgs/development/python-modules/conda-libmamba-solver/default.nix
-@@ -6,6 +6,9 @@
-   hatch-vcs,
-   boltons,
-   libmambapy,
-+  msgpack,
-+  requests,
-+  zstandard,
- }:
- buildPythonPackage rec {
-   pname = "conda-libmamba-solver";
-@@ -28,6 +31,9 @@ buildPythonPackage rec {
-   dependencies = [
-     boltons
-     libmambapy
-+    msgpack
-+    requests
-+    zstandard
-   ];
- 
-   # this package depends on conda for the import to run successfully, but conda depends on this package to execute.
+```suggestion
+    makeBinaryWrapper
+```
