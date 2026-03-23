@@ -1,46 +1,30 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] msedgedriver: 130.0.2849.1 -> 146.0.3856.84
-Date: Mon, 23 Mar 2026 17:22:47 +0000
-Message-ID: <502731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] microsoft-edge: change update-script to also bump the edgedriver
+Date: Mon, 23 Mar 2026 17:22:48 +0000
+Message-ID: <502731.patch.00e68a9d9e71@nixpkgs.nixlore.dev>
+In-Reply-To: <502731@nixpkgs.nixlore.dev>
+References: <502731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502731/commits/00e68a9d9e71988d344113a5ce44244515e9409e
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502731
-base-commit: af7af7b96de981e777ba14a11478e96da110a7d3
+ pkgs/by-name/mi/microsoft-edge/update.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/mi/microsoft-edge/update.py b/pkgs/by-name/mi/microsoft-edge/update.py
+index e6c8b344d37b..d2298c382e6f 100755
+--- a/pkgs/by-name/mi/microsoft-edge/update.py
++++ b/pkgs/by-name/mi/microsoft-edge/update.py
+@@ -40,6 +40,7 @@ def write_expression():
+         "upstream_version"
+     )
+     os.system(f'update-source-version microsoft-edge "{version}"')
++    os.system(f'update-source-version msedgedriver "{version}"')
+ 
+ 
+ write_expression()
