@@ -1,31 +1,53 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "sabisho" <sabisho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-notes: mention openthread-border-router
-Date: Mon, 23 Mar 2026 03:10:08 +0000
-Message-ID: <502388.patch.fb7a09fb81db@nixpkgs.nixlore.dev>
-In-Reply-To: <502388@nixpkgs.nixlore.dev>
-References: <502388@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_swayimg_4.7_=E2=86=92_5.0?=
+Date: Mon, 23 Mar 2026 03:10:10 +0000
+Message-ID: <502389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502388/commits/fb7a09fb81db395e719a06bb773a2e553424004e
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502389
+X-GitHub-Login: sabisho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index e7c7d13e1c0a..0f90f682d574 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -46,6 +46,8 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- [OpenThread Border Router](https://openthread.io/), a Thread border router for POSIX-based platforms that bridges Thread mesh networks to IP networks. Available as [services.openthread-border-router](#opt-services.openthread-border-router.enable).
-+
- - [Meshtastic](https://meshtastic.org), an open-source, off-grid, decentralised mesh network
-   designed to run on affordable, low-power devices. Available as [services.meshtasticd]
-   (#opt-services.meshtasticd.enable).
+- Unstable (26.05)
+
+### Package name
+
+swayimg
+
+### Upstream version
+
+5.0
+
+### Nixpkgs version
+
+4.7
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+_No response_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502389
