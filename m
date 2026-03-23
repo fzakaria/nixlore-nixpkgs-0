@@ -1,41 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan has an Incomplete Fix for IsSensitivePath Denylist Allows File Read from /opt, /usr, /home
-Date: Mon, 23 Mar 2026 12:54:24 +0000
-Message-ID: <502601@nixpkgs.nixlore.dev>
+Subject: dynaconf Affected by Remote Code Execution (RCE) via Insecure Template Evaluation in @jinja Resolver
+Date: Mon, 23 Mar 2026 12:54:25 +0000
+Message-ID: <502602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502602
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33194](https://nvd.nist.gov/vuln/detail/CVE-2026-33194)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0710)
-- affected package maintainers: cc @TomaSajt, @L-Trump
+- [CVE-2026-33154](https://nvd.nist.gov/vuln/detail/CVE-2026-33154)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0711)
 
 ## Description
 
-SiYuan is a personal knowledge management system. Prior to version 3.6.2, the `IsSensitivePath()` function in `kernel/util/path.go` uses a denylist approach that was recently expanded (GHSA-h5vh-m7fg-w5h6, commit 9914fd1) but remains incomplete. Multiple security-relevant Linux directories are not blocked, including `/opt` (application data), `/usr` (local configs/binaries), `/home` (other users), `/mnt` and `/media` (mounted volumes). The `globalCopyFiles` and `importStdMd` endpoints rely on `IsSensitivePath` as their primary defense against reading files outside the workspace. Version 3.6.2 contains an updated fix.
+dynaconf is a configuration management tool for Python. Prior to version 3.2.13, Dynaconf is vulnerable to Server-Side Template Injection (SSTI) due to unsafe template evaluation in the @Jinja resolver. When the jinja2 package is installed, Dynaconf evaluates template expressions embedded in configuration values without a sandboxed environment. This issue has been patched in version 3.2.13.
 
-**6.8 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:N
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): High (H)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
+- Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `siyuan` (3.5.4@nixos-25.11, 3.5.10@nixos-unstable)
+- `python312Packages.dynaconf` (3.2.12@nixos-25.11)
+- `python313Packages.dynaconf` (3.2.12@nixos-25.11, 3.2.12@nixos-unstable)
+- `python314Packages.dynaconf` (3.2.12@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-vm69-h85x-8p85
+Upstream advisory: https://github.com/dynaconf/dynaconf/security/advisories/GHSA-pxrr-hq57-q35p
+Upstream patch: https://github.com/dynaconf/dynaconf/commit/2fbb45ee36b8c0caa5b924fe19f3c1a5e8603fa7
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/502601
+GitHub: https://github.com/NixOS/nixpkgs/issues/502602
