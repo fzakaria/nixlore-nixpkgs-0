@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 3.5.0-unstable-2026-03-08 -> 3.5.0-unstable-2026-03-18
-Date: Mon, 23 Mar 2026 20:38:43 +0000
-Message-ID: <501537.merged.1774298323@nixpkgs.nixlore.dev>
-In-Reply-To: <501537@nixpkgs.nixlore.dev>
-References: <501537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: init at 0.3.9
+Date: Mon, 23 Mar 2026 21:51:52 +0000
+Message-ID: <501343.c4113951507@nixpkgs.nixlore.dev>
+In-Reply-To: <501343@nixpkgs.nixlore.dev>
+References: <501343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501537
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501343#issuecomment-4113951507
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 376d9ceb4088810f29c84c6de79c4553840dc55d.
+> Use `platforms = lib.platforms.unix;` instead of `platforms = with lib.platforms; linux ++ darwin;`, as unix is the idiomatic alias for both in nixpkgs.
+
+Changed it to `unix` now!
