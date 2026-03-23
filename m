@@ -1,22 +1,61 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.diofant fix build; python3Packages.mpmath: 1.3.0 -> 1.4.1
-Date: Mon, 23 Mar 2026 07:58:14 +0000
-Message-ID: <502465.r3989931953@nixpkgs.nixlore.dev>
-In-Reply-To: <502465@nixpkgs.nixlore.dev>
-References: <502465@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/ugreen-leds-cli
+Date: Mon, 23 Mar 2026 07:59:34 +0000
+Message-ID: <502468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502465#pullrequestreview-3989931953
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502468
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 4 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto e23feebdb9554980c4aac19d89c7a6b8d61ec90a 450ad55da7b0baadf1932823ed76f4ddb4fd4da3
-  git push --force-with-lease
-  ```
+### Nixpkgs version
+
+- Stable (25.11)
+
+### Describe the proposed module
+
+I'd propose a `hardware.ugreen-led-cli.enable` option which basically just does this:
+```nix
+{ pkgs, ... }:
+{
+  services.udev.packages = with pkgs; [ rwedid ];
+  environment.systemPackages = with pkgs; [ ugreen-leds-cli ];
+  boot.kernelModules = [ "i2c-dev" ];
+  # maybe with an `.loadKernelModules = boolean` to automatically load `i2c-dev`.
+}
+```
+
+What do you think?
+
+### Additional context
+
+This should simplify the setup/process for ugreen-nas users.
+
+I can also create the PR if you want.
+
+### Notify maintainers
+
+@michaelvanstraten 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502468
