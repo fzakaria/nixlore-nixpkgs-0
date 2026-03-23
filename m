@@ -1,56 +1,65 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant/component-packages.nix: update
-Date: Mon, 23 Mar 2026 19:00:53 +0000
-Message-ID: <502771.patch.05c3ca9ce9a2@nixpkgs.nixlore.dev>
-In-Reply-To: <502771@nixpkgs.nixlore.dev>
-References: <502771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfronius: 0.8.1 -> 0.8.2
+Date: Mon, 23 Mar 2026 19:01:16 +0000
+Message-ID: <502744.c4113006612@nixpkgs.nixlore.dev>
+In-Reply-To: <502744@nixpkgs.nixlore.dev>
+References: <502744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502771/commits/05c3ca9ce9a2b9e50ed1db1e838fc12568a57566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502744#issuecomment-4113006612
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- pkgs/servers/home-assistant/tests.nix              | 4 ++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 34e3b668e27d..80525b4e6d09 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -6490,7 +6490,8 @@
-       ];
-     "trane" =
-       ps: with ps; [
--      ]; # missing inputs: steamloop
-+        steamloop
-+      ];
-     "transmission" =
-       ps: with ps; [
-         transmission-rpc
-@@ -8174,6 +8175,7 @@
-     "trafikverket_ferry"
-     "trafikverket_train"
-     "trafikverket_weatherstation"
-+    "trane"
-     "transmission"
-     "transport_nsw"
-     "trend"
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index 381696a9b443..1147744310a7 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -199,6 +199,10 @@ let
-       # sandbox doesn't grant access to /sys/class/power_supply
-       "tests/components/systemmonitor/test_config_flow.py::test_add_and_remove_processes"
-     ];
-+    trane = [
-+      # TraneConfigFlow doesn't support step reauth
-+      "tests/components/trane/test_init.py::test_setup_auth_error"
-+    ];
-     youtube = [
-       # outdated snapshot
-       "tests/components/youtube/test_sensor.py::test_sensor"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502744`
+Commit: [`5dffe239a7fc4df14457b8fda277e1ddc161653d`](https://github.com/NixOS/nixpkgs/commit/5dffe239a7fc4df14457b8fda277e1ddc161653d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5dffe239a7fc4df14457b8fda277e1ddc161653d..pull/502744/head))
+Merge: [`c2d4679ed4ce2a6e93a36fe6d9cdb10f305a41af`](https://github.com/NixOS/nixpkgs/commit/c2d4679ed4ce2a6e93a36fe6d9cdb10f305a41af)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23454692887
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pyfronius
+- python313Packages.pyfronius.dist
+- python314Packages.pyfronius
+- python314Packages.pyfronius.dist
+- tests.home-assistant-component-tests.fronius
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pyfronius
+- python313Packages.pyfronius.dist
+- python314Packages.pyfronius
+- python314Packages.pyfronius.dist
+- tests.home-assistant-component-tests.fronius
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyfronius
+- python313Packages.pyfronius.dist
+- python314Packages.pyfronius
+- python314Packages.pyfronius.dist
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyfronius
+- python313Packages.pyfronius.dist
+- python314Packages.pyfronius
+- python314Packages.pyfronius.dist
