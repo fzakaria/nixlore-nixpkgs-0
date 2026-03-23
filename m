@@ -1,17 +1,18 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_openafs:_1.8.14_?= =?utf-8?q?=E2=86=92_1.8.15?=
-Date: Mon, 23 Mar 2026 22:08:26 +0000
-Message-ID: <502835.r3994989111@nixpkgs.nixlore.dev>
-In-Reply-To: <502835@nixpkgs.nixlore.dev>
-References: <502835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: 2.10.0 -> 2.11.0
+Date: Mon, 23 Mar 2026 22:09:12 +0000
+Message-ID: <502810.r3994993063@nixpkgs.nixlore.dev>
+In-Reply-To: <502810@nixpkgs.nixlore.dev>
+References: <502810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502835#pullrequestreview-3994989111
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502810#pullrequestreview-3994993063
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andersk <andersk@users.noreply.github.com>
+The PR's base branch is set to `master`, and this PR causes 574 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
