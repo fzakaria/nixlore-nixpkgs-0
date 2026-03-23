@@ -1,72 +1,31 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cinemagoer: 2023.5.1 -> 2025.12.31
-Date: Mon, 23 Mar 2026 13:02:10 +0000
-Message-ID: <502631.patch.f32c64ed54aa@nixpkgs.nixlore.dev>
-In-Reply-To: <502631@nixpkgs.nixlore.dev>
-References: <502631@nixpkgs.nixlore.dev>
+Subject: Discourse has Unauthorized Post Data Exposure in discourse-user-notes
+Date: Mon, 23 Mar 2026 13:02:12 +0000
+Message-ID: <502632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502631/commits/f32c64ed54aa39ef7bf5839c3b0595da022658a6
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502632
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cinemagoer/cinemagoer/compare/2023.05.01...aca62692b6f0ca7ed9c70871bafd8b558c6ba6ec
----
- .../python-modules/cinemagoer/default.nix     | 30 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 8 deletions(-)
+- [CVE-2026-30889](https://nvd.nist.gov/vuln/detail/CVE-2026-30889)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0737)
+- affected package maintainers: cc @talyz
 
-diff --git a/pkgs/development/python-modules/cinemagoer/default.nix b/pkgs/development/python-modules/cinemagoer/default.nix
-index 6670c780516f..c396fae1272d 100644
---- a/pkgs/development/python-modules/cinemagoer/default.nix
-+++ b/pkgs/development/python-modules/cinemagoer/default.nix
-@@ -1,26 +1,40 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  setuptools,
-   lxml,
-   sqlalchemy,
-+  python,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "cinemagoer";
--  version = "2023.5.1";
--  format = "setuptools";
-+  version = "2025.12.31";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-XOHXeuZUZwFhjxHlsVVqGdGO3srRttfZaXPsNJQbGPI=";
-+  src = fetchFromGitHub {
-+    owner = "cinemagoer";
-+    repo = "cinemagoer";
-+    rev = "aca62692b6f0ca7ed9c70871bafd8b558c6ba6ec"; # No tag
-+    hash = "sha256-Aelgi+Wz2rxLBkJ3YoHJMfno0QoEKESIpwwrJUzAAF0=";
-   };
- 
--  propagatedBuildInputs = [
-+  pythonRelaxDeps = [
-+    "lxml"
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     lxml
-     sqlalchemy
-   ];
- 
-+  preBuild = ''
-+    ${python.interpreter} rebuildmo.py
-+  '';
-+
-   # Tests require networking, and https://github.com/cinemagoer/cinemagoer/issues/240
-   doCheck = false;
- 
+## Description
+
+Discourse is an open-source discussion platform. Prior to versions 2026.3.0-latest.1, 2026.2.1, and 2026.1.2, a moderator could exploit insufficient authorization checks to access metadata of posts they should not have permission to view. Versions 2026.3.0-latest.1, 2026.2.1, and 2026.1.2 contain a patch.
+
+Affected packages
+- `discourse` (2025.12.2@nixos-25.11, 2025.12.2@nixos-unstable)
+- `discourseAllPlugins` (2025.12.2@nixos-25.11, 2025.12.2@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/discourse/discourse/security/advisories/GHSA-5qm9-r98f-g4mq
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502632
