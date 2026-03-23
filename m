@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan has an Unauthenticated Arbitrary File Read via Path Traversal
-Date: Mon, 23 Mar 2026 12:53:33 +0000
-Message-ID: <502594@nixpkgs.nixlore.dev>
+Subject: Cryptomator: Tampered vault configuration allows MITM attack on Hub API
+Date: Mon, 23 Mar 2026 12:53:35 +0000
+Message-ID: <502595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502595
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33476](https://nvd.nist.gov/vuln/detail/CVE-2026-33476)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0703)
-- affected package maintainers: cc @TomaSajt, @L-Trump
+- [CVE-2026-32303](https://nvd.nist.gov/vuln/detail/CVE-2026-32303)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0704)
+- affected package maintainers: cc @bachp, @gepbird
 
 ## Description
 
-SiYuan is a personal knowledge management system. Prior to version 3.6.2, the Siyuan kernel exposes an unauthenticated file-serving endpoint under `/appearance/*filepath.` Due to improper path sanitization, attackers can perform directory traversal and read arbitrary files accessible to the server process. Authentication checks explicitly exclude this endpoint, allowing exploitation without valid credentials. Version 3.6.2 fixes this issue.
+Cryptomator encrypts data being stored on cloud infrastructure. Prior to version 1.19.1, an integrity check vulnerability allows an attacker to tamper with the vault configuration file leading to a man-in-the-middle vulnerability in Hub key loading mechanism. Before this fix, the client trusted endpoints from the vault config without host authenticity checks, which could allow token exfiltration by mixing a legitimate auth endpoint with a malicious API endpoint. Impacted are users unlocking Hub-backed vaults with affected client versions in environments where an attacker can alter the vault.cryptomator file. This issue has been patched in version 1.19.1.
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+**7.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
 - Confidentiality (C): High (H)
-- Integrity (I): None (N)
+- Integrity (I): Low (L)
 - Availability (A): None (N)
 
 Affected packages
-- `siyuan` (3.5.4@nixos-25.11, 3.5.10@nixos-unstable)
+- `cryptomator` (1.18.0@nixos-25.11, 1.18.1@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-hhgj-gg9h-rjp7
-Upstream patch: https://github.com/siyuan-note/siyuan/commit/009bb598b3beccc972aa5f1ed88b3b224326bf2a
+Upstream advisory: https://github.com/cryptomator/cryptomator/security/advisories/GHSA-34rf-rwr3-7g43
+Upstream patch: https://github.com/cryptomator/cryptomator/commit/6b82abcd80449a30b561d823193f9ecea542a625
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/502594
+GitHub: https://github.com/NixOS/nixpkgs/issues/502595
