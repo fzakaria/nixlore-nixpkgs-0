@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: remove supinie from maintainers
-Date: Mon, 23 Mar 2026 15:30:37 +0000
-Message-ID: <500469.merged.1774279837@nixpkgs.nixlore.dev>
-In-Reply-To: <500469@nixpkgs.nixlore.dev>
-References: <500469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: always use c++20
+Date: Mon, 23 Mar 2026 15:38:59 +0000
+Message-ID: <500088.c4111589788@nixpkgs.nixlore.dev>
+In-Reply-To: <500088@nixpkgs.nixlore.dev>
+References: <500088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500469
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500088#issuecomment-4111589788
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5912db1d8733e23db1aef8179ed82633ed8a996a.
+I have doubts about this change. For example it breaks pkgs that override `cxxStandard`, changes the ABI and require all downstream pkgs to use C++20. I looked at some other distros and they do not seem to do this.
+
+google-cloud-app seems to use `opentelemetry::nostd` namespace to correctly use OTEL-cpp types, so it seems to me that it is supposed to be compatible with non-C++20 types. But maybe I am missing something.
+
+If google-cloud-cpp requires C++20, maybe use `opentelemetry-cpp.override { cxxStandard = "20"; }` in google-cloud-cpp?
