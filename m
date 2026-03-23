@@ -1,27 +1,31 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zeroclaw: add nixos module
-Date: Mon, 23 Mar 2026 16:54:20 +0000
-Message-ID: <500045.rc2976303796@nixpkgs.nixlore.dev>
-In-Reply-To: <500045.rc2969779967@nixpkgs.nixlore.dev>
-References: <500045@nixpkgs.nixlore.dev> <500045.rc2969779967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stirling-pdf: 2.6.0 -> 2.8.0; nixos/stirling-pdf: add integration tests
+Date: Mon, 23 Mar 2026 17:25:50 +0000
+Message-ID: <499612.rc2976477590@nixpkgs.nixlore.dev>
+In-Reply-To: <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
+References: <499612@nixpkgs.nixlore.dev> <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500045#discussion_r2976303796
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499612#discussion_r2976477590
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/zeroclaw.nix b/nixos/modules/services/misc/zeroclaw.nix
-> @@ -0,0 +1,359 @@
+> diff --git a/nixos/tests/stirling-pdf-desktop.nix b/nixos/tests/stirling-pdf-desktop.nix
+> @@ -0,0 +1,131 @@
 > [...]
-> +      '';
-> +    };
-> +
-> +    agents = mkOption {
-> +      type = types.attrsOf (
-> +        types.submodule {
-> +          options.apiKeyFile = mkOption {
-> +            type = types.nullOr types.path;
+> +      {
+> +        services.stirling-pdf = {
+> +          enable = true;
+> +          package = pkgs.stirling-pdf;
+> +          environment = {
+> +            SERVER_PORT = port;
+> +            DISABLE_ADDITIONAL_FEATURES = "false";
+> +            SECURITY_ENABLELOGIN = "true";
 
-The reason we use path here is that one is supposed to use agenix/ sops-nix to handle proper secrets management. These tools only put encrypted secrets into the store and unencrypt them at runtime and put these secrets into a runtime directory with respective permissions. that is why i use path here, instead of string, as then you would literally commit the secret with the configuration
+```suggestion
+            DISABLE_ADDITIONAL_FEATURES = false;
+            SECURITY_ENABLELOGIN = true;
+```
+Would be nice to support this as well
