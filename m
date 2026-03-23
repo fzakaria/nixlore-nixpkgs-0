@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fceux{,-qt5}
-Date: Mon, 23 Mar 2026 14:29:19 +0000
-Message-ID: <500611.c4111053552@nixpkgs.nixlore.dev>
-In-Reply-To: <500611@nixpkgs.nixlore.dev>
-References: <500611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.gdrcopy: 2.5.1 -> 2.5.2
+Date: Mon, 23 Mar 2026 14:29:28 +0000
+Message-ID: <500610.merged.1774276168@nixpkgs.nixlore.dev>
+In-Reply-To: <500610@nixpkgs.nixlore.dev>
+References: <500610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500611#issuecomment-4111053552
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500610
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is now reproducible on unstable and master. https://hydra.nixos.org/build/324217960
+Merged into master as 35e9cb5e371a150f97f148f5ccf13ffad77ae56a.
