@@ -1,17 +1,42 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport staging-25.11] Various: Move to Qt6
-Date: Mon, 23 Mar 2026 05:02:06 +0000
-Message-ID: <500663.c4108019744@nixpkgs.nixlore.dev>
-In-Reply-To: <500663@nixpkgs.nixlore.dev>
-References: <500663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.9.5 -> 0.9.6
+Date: Mon, 23 Mar 2026 05:10:45 +0000
+Message-ID: <500582.c4108053369@nixpkgs.nixlore.dev>
+In-Reply-To: <500582@nixpkgs.nixlore.dev>
+References: <500582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500663#issuecomment-4108019744
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500582#issuecomment-4108053369
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all packages, except spyder and magicui build on 25.11 ( this PR doesnt fix magicui )
 
-if someone familiar with all other packages in this PR can test them on 25.11 ( with this PR ) then we can backport PR as is, otherwise we can backport just spyder change
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500582`
+Commit: `4919484fe1b187f00d1ff10c1215c0a6ea48a2f4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- clash-rs
