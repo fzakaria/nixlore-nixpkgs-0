@@ -1,40 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.22.1 -> 0.22.2
-Date: Mon, 23 Mar 2026 11:49:54 +0000
-Message-ID: <502415.c4110036459@nixpkgs.nixlore.dev>
-In-Reply-To: <502415@nixpkgs.nixlore.dev>
-References: <502415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.33.1 -> 0.34.0
+Date: Mon, 23 Mar 2026 11:53:20 +0000
+Message-ID: <502399.c4110054491@nixpkgs.nixlore.dev>
+In-Reply-To: <502399@nixpkgs.nixlore.dev>
+References: <502399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502415#issuecomment-4110036459
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502399#issuecomment-4110054491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ljxfstorm wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ljxfstorm is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 502415`
-Commit: `3ee412e2678697563cff16e41bac683b080a8697`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- postgresql15Packages.pg_search
-- postgresql16Packages.pg_search
-- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
-- postgresql18Packages.pg_search
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- postgresql15Packages.pg_search
-- postgresql16Packages.pg_search
-- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
-- postgresql18Packages.pg_search
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
