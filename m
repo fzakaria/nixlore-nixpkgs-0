@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.43.1 -> 0.44.0
-Date: Mon, 23 Mar 2026 13:44:23 +0000
-Message-ID: <502637.closed.1774273463@nixpkgs.nixlore.dev>
-In-Reply-To: <502637@nixpkgs.nixlore.dev>
-References: <502637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canaille: 0.2.1 -> 0.2.2
+Date: Mon, 23 Mar 2026 13:44:34 +0000
+Message-ID: <502585.merged.1774273474@nixpkgs.nixlore.dev>
+In-Reply-To: <502585@nixpkgs.nixlore.dev>
+References: <502585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502637
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502585
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4de5091c9dcb4115c0a7d1488264373319114721.
