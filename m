@@ -1,54 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kalshi-python: fix build
-Date: Mon, 23 Mar 2026 05:51:22 +0000
-Message-ID: <502416.patch.a35d280da9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <502416@nixpkgs.nixlore.dev>
-References: <502416@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_llvmPackages=5Fgit:_23.0.0-unstable-2026-03-15_->_2?= =?utf-8?q?3.0.0-unstable-2026-=E2=80=A6?=
+Date: Mon, 23 Mar 2026 05:52:34 +0000
+Message-ID: <502417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502416/commits/a35d280da9bb3e7837a9f33d5ae8d8606e18c29d
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502417
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/kalshi-python/default.nix         | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+…03-22
 
-diff --git a/pkgs/development/python-modules/kalshi-python/default.nix b/pkgs/development/python-modules/kalshi-python/default.nix
-index e7317c3e616e..319767309e90 100644
---- a/pkgs/development/python-modules/kalshi-python/default.nix
-+++ b/pkgs/development/python-modules/kalshi-python/default.nix
-@@ -4,10 +4,14 @@
-   fetchPypi,
-   setuptools,
-   pytestCheckHook,
--  urllib3,
-   certifi,
-+  cryptography,
-+  lazy-imports,
-+  pydantic,
-   python-dateutil,
-   six,
-+  typing-extensions,
-+  urllib3,
- }:
- 
- buildPythonPackage rec {
-@@ -22,10 +26,14 @@ buildPythonPackage rec {
-   };
- 
-   dependencies = [
--    urllib3
-     certifi
-+    cryptography
-+    lazy-imports
-+    pydantic
-     python-dateutil
-     six
-+    typing-extensions
-+    urllib3
-   ];
- 
-   build-system = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502417
+base-commit: 50775c57564678d6f5cdb829e49b07d6f8d6096d
