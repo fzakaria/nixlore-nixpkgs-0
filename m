@@ -1,27 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.23.2 -> 1.24.4
-Date: Mon, 23 Mar 2026 06:24:16 +0000
-Message-ID: <501901.rc2973115063@nixpkgs.nixlore.dev>
-In-Reply-To: <501901.patch.3725a34e67b1@nixpkgs.nixlore.dev>
-References: <501901@nixpkgs.nixlore.dev> <501901.patch.3725a34e67b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: make LOVE games support darwin or fixed on darwin
+Date: Mon, 23 Mar 2026 06:27:27 +0000
+Message-ID: <501873.rc2973124204@nixpkgs.nixlore.dev>
+In-Reply-To: <501873.rc2971121481@nixpkgs.nixlore.dev>
+References: <501873@nixpkgs.nixlore.dev> <501873.rc2971121481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501901#discussion_r2973115063
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501873#discussion_r2973124204
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-> @@ -139,16 +104,36 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/_9/_90secondportraits/package.nix b/pkgs/by-name/_9/_90secondportraits/package.nix
+> @@ -70,15 +70,15 @@ stdenv.mkDerivation rec {
 > [...]
-> +    substituteInPlace cmake/libonnxruntime.pc.cmake.in \
-> +      --replace-fail '$'{prefix}/@CMAKE_INSTALL_ @CMAKE_INSTALL_
-> +    echo "find_package(cudnn_frontend REQUIRED)" > cmake/external/cudnn_frontend.cmake
-> +  ''
-> +  + ''
-> +    substituteInPlace onnxruntime/core/platform/posix/env.cc --replace-fail \
-> +      'return PathString{};' \
-> +      'return PathString("$out/lib/");'
+>      runHook postInstall
+>    '';
+>  
+>    meta = {
+>      description = "Silly speed painting game";
+>      mainProgram = "90secondportraits";
+> -    platforms = lib.platforms.linux;
+> +    platforms = lib.platforms.all;
 
-As I understand it, this differs from the earlier version in that "$out" won't be expanded by the shell -- is that intentional? The one prior would have been, which leads me to believe this is a mistake.
+As a person reviewing PRs and sometimes fixing things for ZHF at release time: the clear labelling matters. If something's marked as `all` or `unix` and doesn't build for darwin - it may make me dig into what's going wrong here. Now that these projects build for Darwin, it may cause a similar question for people on BSDs. Your job when labelling a platform is to make it both correct and not confusing to others. In that way, inheriting love's platform is better, because it improves maintainers' lives and saves them time. (Also potentially useful to users who search for the package to see if it will work on their system - explicitly saying "all" here will confuse them if they're on non-love platform)
