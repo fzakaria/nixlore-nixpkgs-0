@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DeimElias" <DeimElias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendspin-cli: init at 5.3.0
-Date: Sun, 22 Mar 2026 21:53:34 +0000
-Message-ID: <498236.rc2972148035@nixpkgs.nixlore.dev>
-In-Reply-To: <498236.patch.ea64d6ff3d6c@nixpkgs.nixlore.dev>
-References: <498236@nixpkgs.nixlore.dev> <498236.patch.ea64d6ff3d6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
+Date: Mon, 23 Mar 2026 05:37:09 +0000
+Message-ID: <498106.c4108134764@nixpkgs.nixlore.dev>
+In-Reply-To: <498106@nixpkgs.nixlore.dev>
+References: <498106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498236#discussion_r2972148035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#issuecomment-4108134764
+X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sendspin-cli/package.nix b/pkgs/by-name/se/sendspin-cli/package.nix
-> @@ -0,0 +1,48 @@
-> +{
-> +  lib,
-> +  python3Packages,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  ...
+This is great. I also tried to package this, but it wasn't successful. So I'm glad someone made it this far. I tried your package, and just want to share that it crashes when you try to load your local music. Here is the log:
 
-```suggestion
+```
+(qbz:1660479): GLib-GIO-ERROR **: 23:31:24.248: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+Error: nu::shell::core_dumped
+
+  × External command core dumped
+   ╭─[repl_entry #15:1:1]
+ 1 │ nix run "github:NixOS/nixpkgs/pull/498106/head#qbz"
+   · ─┬─
+   ·  ╰── core dumped with SIGTRAP (5)
+   ╰────
 ```
