@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.octopus_energy: 18.1.1 -> 18.1.2
-Date: Mon, 23 Mar 2026 21:09:37 +0000
-Message-ID: <502820.patch.863812937042@nixpkgs.nixlore.dev>
-In-Reply-To: <502820@nixpkgs.nixlore.dev>
-References: <502820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswanTNC: 6.0.4 -> 6.0.5
+Date: Mon, 23 Mar 2026 21:09:39 +0000
+Message-ID: <502780.c4113724733@nixpkgs.nixlore.dev>
+In-Reply-To: <502780@nixpkgs.nixlore.dev>
+References: <502780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502820/commits/863812937042723db4e26eb994f1803120742fed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502780#issuecomment-4113724733
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/octopus_energy/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-index 06d5e34b90de..95c960f07d5d 100644
---- a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "BottlecapDave";
-   domain = "octopus_energy";
--  version = "18.1.1";
-+  version = "18.1.2";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "HomeAssistant-OctopusEnergy";
-     tag = "v${version}";
--    hash = "sha256-wqhll0K5WKZDGWftaYLVd6uDS4w8mKU4yO4a4FLqseA=";
-+    hash = "sha256-+aMMloqNsDMHt5zSfv9EA9QoGG8VCJv5Aw0ctoWcs5Q=";
-   };
- 
-   dependencies = [ pydantic ];
+https://github.com/NixOS/nixpkgs/pull/502782
