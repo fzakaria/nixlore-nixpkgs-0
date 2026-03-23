@@ -1,65 +1,57 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aionanoleaf2: init at 1.0.2
-Date: Mon, 23 Mar 2026 06:01:01 +0000
-Message-ID: <502419.c4108212365@nixpkgs.nixlore.dev>
-In-Reply-To: <502419@nixpkgs.nixlore.dev>
-References: <502419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dazl: fix build
+Date: Mon, 23 Mar 2026 06:01:58 +0000
+Message-ID: <502422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502419#issuecomment-4108212365
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502422
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- python313Packages.dazl:
+  - https://hydra.nixos.org/build/322408168
+  - https://hydra.nixos.org/build/322408167
+  - https://hydra.nixos.org/build/322408170
+  - https://hydra.nixos.org/build/322408165
+- python314Packages.dazl
+  - https://hydra.nixos.org/build/322447795
+  - https://hydra.nixos.org/build/322447792
+  - https://hydra.nixos.org/build/322447793
+  - https://hydra.nixos.org/build/322447791
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 502419`
-Commit: [`8c0dbcd029767e31c04b3ddccef72b0e247be2a6`](https://github.com/NixOS/nixpkgs/commit/8c0dbcd029767e31c04b3ddccef72b0e247be2a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c0dbcd029767e31c04b3ddccef72b0e247be2a6..pull/502419/head))
-Merge: [`0d4678248ed724ebc05965ad98437a0101b77fcb`](https://github.com/NixOS/nixpkgs/commit/0d4678248ed724ebc05965ad98437a0101b77fcb)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23423545467
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.aionanoleaf2
-- python313Packages.aionanoleaf2.dist
-- python314Packages.aionanoleaf2
-- python314Packages.aionanoleaf2.dist
-- tests.home-assistant-component-tests.nanoleaf
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.aionanoleaf2
-- python313Packages.aionanoleaf2.dist
-- python314Packages.aionanoleaf2
-- python314Packages.aionanoleaf2.dist
-- tests.home-assistant-component-tests.nanoleaf
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.aionanoleaf2
-- python313Packages.aionanoleaf2.dist
-- python314Packages.aionanoleaf2
-- python314Packages.aionanoleaf2.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.aionanoleaf2
-- python313Packages.aionanoleaf2.dist
-- python314Packages.aionanoleaf2
-- python314Packages.aionanoleaf2.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/502422
+base-commit: e23feebdb9554980c4aac19d89c7a6b8d61ec90a
