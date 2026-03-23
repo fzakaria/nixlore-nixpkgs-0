@@ -1,35 +1,44 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "Mirko Lenz" <mirko@mirkolenz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/53] vscode-extensions.anthropic.claude-code: 2.1.37 -> 2.1.39
-Date: Mon, 23 Mar 2026 07:09:23 +0000
-Message-ID: <502444.patch.b6ecef6651c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/53] claude-code: enable plugin updates
+Date: Mon, 23 Mar 2026 07:09:24 +0000
+Message-ID: <502444.patch.122d95d8a231@nixpkgs.nixlore.dev>
 In-Reply-To: <502444@nixpkgs.nixlore.dev>
 References: <502444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502444/commits/b6ecef6651c5dc323ccd1816f347e74279d51bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502444/commits/122d95d8a2318ea598e991b0a73318571a660251
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-(cherry picked from commit a7acea02bcf59353524ea8fe387b1bdc00867355)
+(cherry picked from commit 998d0292a763f77fbec1e50f8913fd02c87c6bed)
 ---
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/claude-code-bin/package.nix | 1 +
+ pkgs/by-name/cl/claude-code/package.nix     | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 49563537311b..860072fae384 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.1.37";
--    hash = "sha256-Lc3TNj74BW/M1sK+bz/xw4L5B6KKBUh2uzXckScwPr8=";
-+    version = "2.1.39";
-+    hash = "sha256-8OaNOwG9lRHca/hjqGpmcuY+2OGkv7rPSt0faO72vIc=";
-   };
+diff --git a/pkgs/by-name/cl/claude-code-bin/package.nix b/pkgs/by-name/cl/claude-code-bin/package.nix
+index d8635c169508..a00308dc633f 100644
+--- a/pkgs/by-name/cl/claude-code-bin/package.nix
++++ b/pkgs/by-name/cl/claude-code-bin/package.nix
+@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   meta = {
+     wrapProgram $out/bin/claude \
+       --set DISABLE_AUTOUPDATER 1 \
++      --set-default FORCE_AUTOUPDATE_PLUGINS 1 \
+       --set USE_BUILTIN_RIPGREP 0 \
+       --prefix PATH : ${
+         lib.makeBinPath (
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index e29c0b8cbb85..63a978b141a8 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -45,6 +45,7 @@ buildNpmPackage (finalAttrs: {
+   postInstall = ''
+     wrapProgram $out/bin/claude \
+       --set DISABLE_AUTOUPDATER 1 \
++      --set-default FORCE_AUTOUPDATE_PLUGINS 1 \
+       --set DISABLE_INSTALLATION_CHECKS 1 \
+       --unset DEV \
+       --prefix PATH : ${
