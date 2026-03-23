@@ -1,15 +1,17 @@
-From: "oenu" <oenu@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.111.0 -> 1.112.0
-Date: Mon, 23 Mar 2026 14:46:43 +0000
-Message-ID: <501843.c4111189501@nixpkgs.nixlore.dev>
-In-Reply-To: <501843@nixpkgs.nixlore.dev>
-References: <501843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 1.23.2 -> 1.24.4
+Date: Mon, 23 Mar 2026 15:04:26 +0000
+Message-ID: <501901.r3992446695@nixpkgs.nixlore.dev>
+In-Reply-To: <501901@nixpkgs.nixlore.dev>
+References: <501901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501843#issuecomment-4111189501
-X-GitHub-Login: oenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501901#pullrequestreview-3992446695
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I wonder if the merge bot is supposed to be that strict about the vscode package if the only reason it failed is due to the package path?
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
