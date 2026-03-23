@@ -1,35 +1,57 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/53] vscode-extensions.anthropic.claude-code: 2.1.78 -> 2.1.79
-Date: Mon, 23 Mar 2026 07:09:56 +0000
-Message-ID: <502444.patch.341847a189b9@nixpkgs.nixlore.dev>
-In-Reply-To: <502444@nixpkgs.nixlore.dev>
-References: <502444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.segyio: fix build
+Date: Mon, 23 Mar 2026 07:10:09 +0000
+Message-ID: <502445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502444/commits/341847a189b9e6366ce550f74ea3b99bd3bd8a99
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502445
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-(cherry picked from commit 1efa526d33998705901c8ab9273acf00ee608bc2)
----
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- python313Packages.segyio
+  - https://hydra.nixos.org/build/322432585
+  - https://hydra.nixos.org/build/322432587
+  - https://hydra.nixos.org/build/322432583
+  - https://hydra.nixos.org/build/322432582
+- python314Packages.segyio
+  - https://hydra.nixos.org/build/322471464
+  - https://hydra.nixos.org/build/322471462
+  - https://hydra.nixos.org/build/322471463
+  - https://hydra.nixos.org/build/322471461
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 3878b36b0aa1..c1e36b4f11ba 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.1.78";
--    hash = "sha256-A8i7yU4W8Fjp1h7EFZKAEdyoqoKBVzJDvEZ+Y06dBXg=";
-+    version = "2.1.79";
-+    hash = "sha256-vQuSSpBcvd7XRTeprk8sMZmdRU6JiwPSmIQyBs94I5M=";
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502445
+base-commit: 9a50eb242f5449d99c3b44dfb5b0eac6fc38807f
