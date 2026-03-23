@@ -1,51 +1,29 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.niaaml: fix build
-Date: Mon, 23 Mar 2026 06:34:44 +0000
-Message-ID: <502430.patch.5c71ccf21f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <502430@nixpkgs.nixlore.dev>
-References: <502430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimdoc-language-server: init at 0.1.2
+Date: Mon, 23 Mar 2026 06:36:14 +0000
+Message-ID: <502264.rc2973150780@nixpkgs.nixlore.dev>
+In-Reply-To: <502264.patch.ef68c92298e7@nixpkgs.nixlore.dev>
+References: <502264@nixpkgs.nixlore.dev> <502264.patch.ef68c92298e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502430/commits/5c71ccf21f9cddaf2e8aeb135f4313e4a3d7c875
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502264#discussion_r2973150780
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/niaaml/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/vi/vimdoc-language-server/package.nix b/pkgs/by-name/vi/vimdoc-language-server/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Language server for vim help files";
+> +    homepage = "https://github.com/barrettruth/vimdoc-language-server";
+> +    changelog = "https://github.com/barrettruth/vimdoc-language-server/releases/tag/v${finalAttrs.version}";
 
-diff --git a/pkgs/development/python-modules/niaaml/default.nix b/pkgs/development/python-modules/niaaml/default.nix
-index edb64800c378..25370ff81e3f 100644
---- a/pkgs/development/python-modules/niaaml/default.nix
-+++ b/pkgs/development/python-modules/niaaml/default.nix
-@@ -11,6 +11,8 @@
-   scikit-learn,
-   toml-adapt,
-   typer,
-+  typing-extensions,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-@@ -43,6 +45,7 @@ buildPythonPackage rec {
-     pandas
-     scikit-learn
-     typer
-+    typing-extensions
-   ];
- 
-   # create scikit-learn and niapy deps version consistent
-@@ -51,7 +54,10 @@ buildPythonPackage rec {
-     toml-adapt -path pyproject.toml -a change -dep niapy -ver X
-   '';
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
- 
-   pythonImportsCheck = [ "niaaml" ];
- 
+```suggestion
+    changelog = "https://github.com/barrettruth/vimdoc-language-server/releases/tag/${finalAttrs.src.tag}";
+```
