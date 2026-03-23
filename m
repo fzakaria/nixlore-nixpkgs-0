@@ -1,15 +1,29 @@
 From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] command-not-found: enable and default to channel release's dbPath
-Date: Mon, 23 Mar 2026 07:51:08 +0000
-Message-ID: <489532.r3989777410@nixpkgs.nixlore.dev>
-In-Reply-To: <489532@nixpkgs.nixlore.dev>
-References: <489532@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2026 07:58:15 +0000
+Message-ID: <489532.rc2973431478@nixpkgs.nixlore.dev>
+In-Reply-To: <489532.patch.93e8c9e165be@nixpkgs.nixlore.dev>
+References: <489532@nixpkgs.nixlore.dev> <489532.patch.93e8c9e165be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489532#pullrequestreview-3989777410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489532#discussion_r2973431478
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reviewed the changes, but didn't test it.
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+> @@ -38,47 +38,57 @@ in
+> [...]
+>      dbPath = lib.mkOption {
+> -      default = "/nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite";
+>        description = ''
+> -        Absolute path to programs.sqlite.
+> +        Absolute path to `programs.sqlite`, which contains mappings from binary names to package names.
+> +
+> +        If you use the channels release (nixexprs.tar.xz from https://releases.nixos.org),
+> +        this file will be provided by your nixpkgs package set by default.
+
+```suggestion
+        If a nixpkgs tarball from https://channels.nixos.org is used as the source of nixpkgs, this file will be provided and this option be set by default.
+```
