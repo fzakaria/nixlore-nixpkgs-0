@@ -1,64 +1,36 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.bson: modernize
-Date: Mon, 23 Mar 2026 14:03:36 +0000
-Message-ID: <502657.patch.c389f00084a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.bson: fix `meta.license`
+Date: Mon, 23 Mar 2026 14:03:37 +0000
+Message-ID: <502657.patch.374c4ec59ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <502657@nixpkgs.nixlore.dev>
 References: <502657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502657/commits/c389f00084a39ab0fac945721a487e17918a1bbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502657/commits/374c4ec59ab050eca357fb134b1deac40aa3c563
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/py-bson/bson/blob/master/LICENSE
+https://github.com/py-bson/bson/blob/master/LICENSE_APACHE
 ---
- pkgs/development/python-modules/bson/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/bson/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/bson/default.nix b/pkgs/development/python-modules/bson/default.nix
-index 4dd295d20f04..fa0199c38f4c 100644
+index fa0199c38f4c..2bb2f11738fd 100644
 --- a/pkgs/development/python-modules/bson/default.nix
 +++ b/pkgs/development/python-modules/bson/default.nix
-@@ -3,20 +3,21 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
-+  setuptools,
-   python-dateutil,
-   six,
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "bson";
-   version = "0.5.10";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "py-bson";
-     repo = "bson";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-mirRpo27RoOBlwxVOKnHaDIzJOErp7c2VxCOunUm/u4=";
-   };
- 
-@@ -36,7 +37,9 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     python-dateutil
-     six
-   ];
-@@ -51,4 +54,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
+@@ -51,7 +51,10 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "BSON codec for Python";
+     homepage = "https://github.com/py-bson/bson";
+-    license = lib.licenses.asl20;
++    license = [
++      lib.licenses.asl20
++      lib.licenses.bsd3
++    ];
      maintainers = with lib.maintainers; [ fab ];
    };
--}
-+})
+ })
