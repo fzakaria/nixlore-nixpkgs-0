@@ -1,19 +1,15 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "oenu" <oenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perplexity-mcp: 0-unstable-2026-02-26 -> 0-unstable-2026-03-20
-Date: Mon, 23 Mar 2026 13:30:52 +0000
-Message-ID: <501990.r3991744100@nixpkgs.nixlore.dev>
-In-Reply-To: <501990@nixpkgs.nixlore.dev>
-References: <501990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.111.0 -> 1.112.0
+Date: Mon, 23 Mar 2026 14:19:21 +0000
+Message-ID: <501843.c4110980468@nixpkgs.nixlore.dev>
+In-Reply-To: <501843@nixpkgs.nixlore.dev>
+References: <501843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501990#pullrequestreview-3991744100
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501843#issuecomment-4110980468
+X-GitHub-Login: oenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
+lgtm, runs on my machine, good bot
