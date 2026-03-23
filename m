@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ttp: 0.10.0 -> 0.10.1
-Date: Mon, 23 Mar 2026 21:23:46 +0000
-Message-ID: <502220.merged.1774301026@nixpkgs.nixlore.dev>
-In-Reply-To: <502220@nixpkgs.nixlore.dev>
-References: <502220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-exploretraces-app: 1.3.3 -> 2.0.0
+Date: Mon, 23 Mar 2026 21:26:25 +0000
+Message-ID: <502237.merged.1774301185@nixpkgs.nixlore.dev>
+In-Reply-To: <502237@nixpkgs.nixlore.dev>
+References: <502237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502237
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70eee0cba6d7a39eee3a2d59e9d93961918f8d7a.
+Merged into master as 2da85ac5328ffd12094eea50078fe8ff5e733299.
