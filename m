@@ -1,29 +1,35 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stirling-pdf.services.default: init modular service
+Subject: [PATCH 53/56] vscode-extensions.anthropic.claude-code: 2.1.78 -> 2.1.79
 Date: Mon, 23 Mar 2026 07:34:07 +0000
-Message-ID: <502210.rc2973341064@nixpkgs.nixlore.dev>
-In-Reply-To: <502210.patch.5b65ec4c62d8@nixpkgs.nixlore.dev>
-References: <502210@nixpkgs.nixlore.dev> <502210.patch.5b65ec4c62d8@nixpkgs.nixlore.dev>
+Message-ID: <502458.patch.341847a189b9@nixpkgs.nixlore.dev>
+In-Reply-To: <502458@nixpkgs.nixlore.dev>
+References: <502458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502210#discussion_r2973341064
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502458/commits/341847a189b9e6366ce550f74ea3b99bd3bd8a99
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/stirling-pdf.nix b/nixos/modules/services/web-apps/stirling-pdf.nix
-> @@ -4,116 +4,51 @@
-> [...]
->    cfg = config.services.stirling-pdf;
->  in
->  {
-> +  imports =
-> +    map
-> +      (
-> +        opt:
-> +        lib.mkAliasOptionModule
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+(cherry picked from commit 1efa526d33998705901c8ab9273acf00ee608bc2)
+---
+ .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-idea copied from redlib modular service pr.
-
-Can be changed to `mkRenamedOptionModule` once we are all happy with modular services becoming the default way to add new modules. (i.e once all missing features mentioned in the tracking issue are covered)
+diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+index 3878b36b0aa1..c1e36b4f11ba 100644
+--- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "claude-code";
+     publisher = "anthropic";
+-    version = "2.1.78";
+-    hash = "sha256-A8i7yU4W8Fjp1h7EFZKAEdyoqoKBVzJDvEZ+Y06dBXg=";
++    version = "2.1.79";
++    hash = "sha256-vQuSSpBcvd7XRTeprk8sMZmdRU6JiwPSmIQyBs94I5M=";
+   };
+ 
+   meta = {
