@@ -1,17 +1,30 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dotnet: march 2026 releases
-Date: Sun, 22 Mar 2026 23:34:00 +0000
-Message-ID: <499865.c4107209246@nixpkgs.nixlore.dev>
-In-Reply-To: <499865@nixpkgs.nixlore.dev>
-References: <499865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stirling-pdf: 2.6.0 -> 2.8.0; nixos/stirling-pdf: add integration tests
+Date: Mon, 23 Mar 2026 00:00:22 +0000
+Message-ID: <499612.rc2972313033@nixpkgs.nixlore.dev>
+In-Reply-To: <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
+References: <499612@nixpkgs.nixlore.dev> <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499865#issuecomment-4107209246
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499612#discussion_r2972313033
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The update bot evals all of the updateScripts so this is blocking it from ingesting new ones.
+> diff --git a/nixos/tests/stirling-pdf-desktop.nix b/nixos/tests/stirling-pdf-desktop.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    client.wait_for_text("analytics")
+> +    client.send_key("shift-tab", 1)
+> +    client.send_key("tab", 1)
+> +    client.send_key("tab", 1)
+> +    client.send_key("kp_enter", 1)
+> +
+> +    # update password
+> +    client.wait_for_text("Password")
 
-Oh, yikes.  Fix PR in #502343
+This should be small p
+```suggestion
+    client.wait_for_text("password")
+```
