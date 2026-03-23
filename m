@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-datasets: fix tests
-Date: Mon, 23 Mar 2026 11:41:14 +0000
-Message-ID: <502523.c4109990126@nixpkgs.nixlore.dev>
-In-Reply-To: <502523@nixpkgs.nixlore.dev>
-References: <502523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.15.3 -> 0.15.4
+Date: Mon, 23 Mar 2026 11:42:25 +0000
+Message-ID: <502483.c4109996193@nixpkgs.nixlore.dev>
+In-Reply-To: <502483@nixpkgs.nixlore.dev>
+References: <502483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502523#issuecomment-4109990126
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502483#issuecomment-4109996193
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 502523`
-Commit: `cc88efc7d54936d8810efdd07271bcc79a27d019`
+Command: `nixpkgs-review pr 502483`
+Commit: `c9c6c3d60d11331231ef3ae56bc2eb34657a85fb`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.clu
-- python313Packages.clu.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
+- television
