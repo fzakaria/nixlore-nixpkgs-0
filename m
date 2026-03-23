@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.50.6_=E2=86=92_2.52.0?=
-Date: Mon, 23 Mar 2026 15:53:04 +0000
-Message-ID: <501831.c4111686882@nixpkgs.nixlore.dev>
-In-Reply-To: <501831@nixpkgs.nixlore.dev>
-References: <501831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.111.0 -> 1.112.0
+Date: Mon, 23 Mar 2026 16:17:31 +0000
+Message-ID: <501843.merged.1774282651@nixpkgs.nixlore.dev>
+In-Reply-To: <501843@nixpkgs.nixlore.dev>
+References: <501843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501831#issuecomment-4111686882
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501843
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #502692
+Merged into master as a1edc335333a01357458172398ca0dc95d1e7bcd.
