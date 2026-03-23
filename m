@@ -1,51 +1,65 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.disnake: enable tests
-Date: Mon, 23 Mar 2026 05:58:20 +0000
-Message-ID: <502421.patch.47cde419adf2@nixpkgs.nixlore.dev>
-In-Reply-To: <502421@nixpkgs.nixlore.dev>
-References: <502421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aionanoleaf2: init at 1.0.2
+Date: Mon, 23 Mar 2026 06:01:01 +0000
+Message-ID: <502419.c4108212365@nixpkgs.nixlore.dev>
+In-Reply-To: <502419@nixpkgs.nixlore.dev>
+References: <502419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502421/commits/47cde419adf22f385ac681c3a69e8a117a0ad93e
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502419#issuecomment-4108212365
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/disnake/default.nix            | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/disnake/default.nix b/pkgs/development/python-modules/disnake/default.nix
-index 8d55945b97c8..21deeddc5e7f 100644
---- a/pkgs/development/python-modules/disnake/default.nix
-+++ b/pkgs/development/python-modules/disnake/default.nix
-@@ -7,6 +7,9 @@
-   typing-extensions,
-   libopus,
-   pynacl,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  looptime,
-   withVoice ? true,
-   ffmpeg,
- }:
-@@ -42,8 +45,16 @@ buildPythonPackage rec {
-       --replace-fail 'executable: str = "ffmpeg"' 'executable: str="${ffmpeg}/bin/ffmpeg"'
-   '';
- 
--  # Only have integration tests with discord
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    looptime
-+  ];
-+
-+  pytestFlags = [
-+    # DeprecationWarning: There is no current event loop
-+    "-Wignore::DeprecationWarning"
-+  ];
- 
-   pythonImportsCheck = [
-     "disnake"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502419`
+Commit: [`8c0dbcd029767e31c04b3ddccef72b0e247be2a6`](https://github.com/NixOS/nixpkgs/commit/8c0dbcd029767e31c04b3ddccef72b0e247be2a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c0dbcd029767e31c04b3ddccef72b0e247be2a6..pull/502419/head))
+Merge: [`0d4678248ed724ebc05965ad98437a0101b77fcb`](https://github.com/NixOS/nixpkgs/commit/0d4678248ed724ebc05965ad98437a0101b77fcb)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23423545467
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.aionanoleaf2
+- python313Packages.aionanoleaf2.dist
+- python314Packages.aionanoleaf2
+- python314Packages.aionanoleaf2.dist
+- tests.home-assistant-component-tests.nanoleaf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.aionanoleaf2
+- python313Packages.aionanoleaf2.dist
+- python314Packages.aionanoleaf2
+- python314Packages.aionanoleaf2.dist
+- tests.home-assistant-component-tests.nanoleaf
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.aionanoleaf2
+- python313Packages.aionanoleaf2.dist
+- python314Packages.aionanoleaf2
+- python314Packages.aionanoleaf2.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.aionanoleaf2
+- python313Packages.aionanoleaf2.dist
+- python314Packages.aionanoleaf2
+- python314Packages.aionanoleaf2.dist
