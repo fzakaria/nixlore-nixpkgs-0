@@ -1,30 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stirling-pdf: 2.6.0 -> 2.8.0; nixos/stirling-pdf: add integration tests
-Date: Mon, 23 Mar 2026 00:00:22 +0000
-Message-ID: <499612.rc2972313033@nixpkgs.nixlore.dev>
-In-Reply-To: <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
-References: <499612@nixpkgs.nixlore.dev> <499612.patch.8a181e033cd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.versatile_thermostat: 9.0.3 -> 9.2.2
+Date: Mon, 23 Mar 2026 00:49:12 +0000
+Message-ID: <499755.merged.1774226952@nixpkgs.nixlore.dev>
+In-Reply-To: <499755@nixpkgs.nixlore.dev>
+References: <499755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499612#discussion_r2972313033
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/stirling-pdf-desktop.nix b/nixos/tests/stirling-pdf-desktop.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    client.wait_for_text("analytics")
-> +    client.send_key("shift-tab", 1)
-> +    client.send_key("tab", 1)
-> +    client.send_key("tab", 1)
-> +    client.send_key("kp_enter", 1)
-> +
-> +    # update password
-> +    client.wait_for_text("Password")
-
-This should be small p
-```suggestion
-    client.wait_for_text("password")
-```
+Merged into master as a217605c7813a829c07ee26e19cf757695ff2c8c.
