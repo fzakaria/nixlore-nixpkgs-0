@@ -1,50 +1,45 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pkgs/by-name/co*: use installFonts hook
-Date: Mon, 23 Mar 2026 18:51:42 +0000
-Message-ID: <502765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] comic-mono: use installFonts hook
+Date: Mon, 23 Mar 2026 18:51:43 +0000
+Message-ID: <502765.patch.a9ced6e8fa3d@nixpkgs.nixlore.dev>
+In-Reply-To: <502765@nixpkgs.nixlore.dev>
+References: <502765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502765/commits/a9ced6e8fa3dfc19c86ec1aa6cfcfb7ea03d2c51
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only one not changed is corefonts, since it had weird issues that I can't be bothered fixing atm. Everything else tested to build properly.
-
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502765
-base-commit: 241d851a93a97fc98de73d98e84bf184464fa13c
+ pkgs/by-name/co/comic-mono/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/comic-mono/package.nix b/pkgs/by-name/co/comic-mono/package.nix
+index 2000b880e405..a1728fa40764 100644
+--- a/pkgs/by-name/co/comic-mono/package.nix
++++ b/pkgs/by-name/co/comic-mono/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+@@ -15,12 +16,11 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-q8NxrluWuH23FfRlntIS0MDdl3TkkGE7umcU2plS6eU=";
+   };
+ 
++  nativeBuildInputs = [ installFonts ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/fonts
+-    cp *.ttf $out/share/fonts
+-
+     mkdir -p $out/etc/fonts/conf.d
+     ln -s ${./comic-mono-weight.conf} $out/etc/fonts/conf.d/30-comic-mono.conf
+ 
