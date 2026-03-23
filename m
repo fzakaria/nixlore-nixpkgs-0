@@ -1,36 +1,57 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tink-tinkey: init at 1.14.1
-Date: Mon, 23 Mar 2026 06:28:49 +0000
-Message-ID: <502320.rc2973128235@nixpkgs.nixlore.dev>
-In-Reply-To: <502320.patch.09ed0ff73ac6@nixpkgs.nixlore.dev>
-References: <502320@nixpkgs.nixlore.dev> <502320.patch.09ed0ff73ac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pint-xarray: fix build
+Date: Mon, 23 Mar 2026 06:29:02 +0000
+Message-ID: <502428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#discussion_r2973128235
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502428
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tink-tinkey/package.nix b/pkgs/by-name/ti/tink-tinkey/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "A command line tool for Tink.";
-> +    homepage = "https://github.com/tink-crypto/tink-tinkey";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ tbutter ];
-> +    mainProgram = "tinkey";
-> +    platforms = platforms.all;
-> +  };
+- python313Packages.pint-xarray
+  - https://hydra.nixos.org/build/322423872
+  - https://hydra.nixos.org/build/322423868
+  - https://hydra.nixos.org/build/322423896
+  - https://hydra.nixos.org/build/322424026
+- python314Packages.pint-xarray
+  - https://hydra.nixos.org/build/322462925
+  - https://hydra.nixos.org/build/322462919
+  - https://hydra.nixos.org/build/322462950
+  - https://hydra.nixos.org/build/322462931
 
-```suggestion
-  meta = {
-    description = "Command line tool for Tink";
-    homepage = "https://github.com/tink-crypto/tink-tinkey";
-    inherit (jre_minimal.meta) platforms;
-    license = lib.licenses.asl20;
-    mainProgram = "tinkey";
-    maintainers = with lib.maintainers; [ tbutter ];
-  };
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502428
+base-commit: 20b663ffa534a487abedd85b618d6c90bd344b9f
