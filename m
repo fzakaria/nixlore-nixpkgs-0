@@ -1,25 +1,26 @@
-From: "Knuspii" <Knuspii@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: init at 0.3.9
-Date: Mon, 23 Mar 2026 13:32:44 +0000
-Message-ID: <501343.r3991756680@nixpkgs.nixlore.dev>
-In-Reply-To: <501343@nixpkgs.nixlore.dev>
-References: <501343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: add password file option to webui
+Date: Mon, 23 Mar 2026 13:55:11 +0000
+Message-ID: <501463.rc2975197570@nixpkgs.nixlore.dev>
+In-Reply-To: <501463.patch.be20a428b830@nixpkgs.nixlore.dev>
+References: <501463@nixpkgs.nixlore.dev> <501463.patch.be20a428b830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501343#pullrequestreview-3991756680
-X-GitHub-Login: Knuspii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501463#discussion_r2975197570
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/qbittorrent.nix b/nixos/tests/qbittorrent.nix
+> @@ -189,5 +201,27 @@
+>        with subtest("changes in serverConfig are applied correctly"):
+>            declarative.succeed("${serverConfigChange}/bin/switch-to-configuration test")
+>            test_webui(declarative, 7171)
+> +
+> +
+> +      # Password file tests
+> +
+> +      passwordFile.start()
 
-I've tested this using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-- [x] **Builds successfully** on `x86_64-linux`.
-- [X] **Basic checks**:
-  - `ctx7 -V` outputs `0.3.6`.
-  - `ctx7 -h` and `ctx7` also works.
-
-Use `platforms = lib.platforms.unix;` instead of `platforms = with lib.platforms; linux ++ darwin;`, as unix is the idiomatic alias for both in nixpkgs.
-
-But looks good to me. 👍
+Is it possible to reuse the "declarative" or "simple" VM for this?
