@@ -1,27 +1,17 @@
-From: "stacksparrow4" <stacksparrow4@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
-Date: Mon, 23 Mar 2026 09:16:41 +0000
-Message-ID: <502043.rc2973778156@nixpkgs.nixlore.dev>
-In-Reply-To: <502043.rc2973215106@nixpkgs.nixlore.dev>
-References: <502043@nixpkgs.nixlore.dev> <502043.rc2973215106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.python-ldap: fix build
+Date: Mon, 23 Mar 2026 09:51:44 +0000
+Message-ID: <501919.c4109333418@nixpkgs.nixlore.dev>
+In-Reply-To: <501919@nixpkgs.nixlore.dev>
+References: <501919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#discussion_r2973778156
-X-GitHub-Login: stacksparrow4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501919#issuecomment-4109333418
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cprint/default.nix b/pkgs/development/python-modules/cprint/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage {
-> +  pname = "cprint";
-> +  version = "1.2.2";
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub {
-
-What should be done in this case? (Sorry if the answer is obvious - I am new to Nixpkgs and am unsure where to find this information)
+- Linux failures are unrelated
+- Cannot reproduce the darwin failures, I'm guessing GHA or sandboxing shenanigans
+  - Plus, Hydra [doesn't seem to have a problem](https://hydra.nixos.org/eval/1823753?filter=python-ldap&compare=1823743) building `python313Packages.python-ldap` on darwin (`master`) and I doubt the vendored patch would change that 🤔
