@@ -1,29 +1,51 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovr: init 0.18.0.
-Date: Mon, 23 Mar 2026 08:13:21 +0000
-Message-ID: <502466.rc2973490951@nixpkgs.nixlore.dev>
-In-Reply-To: <502466.patch.c49eca2c55b3@nixpkgs.nixlore.dev>
-References: <502466@nixpkgs.nixlore.dev> <502466.patch.c49eca2c55b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.3.8 -> 2026.3.10
+Date: Mon, 23 Mar 2026 08:13:27 +0000
+Message-ID: <502109.c4108742050@nixpkgs.nixlore.dev>
+In-Reply-To: <502109@nixpkgs.nixlore.dev>
+References: <502109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502466#discussion_r2973490951
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502109#issuecomment-4108742050
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lovr/package.nix b/pkgs/by-name/lo/lovr/package.nix
-> @@ -0,0 +1,148 @@
-> [...]
-> +    patchelf --set-rpath "${lib.makeLibraryPath runtimeLibs}:$out/lib" $out/bin/lovr-unwrapped
-> +
-> +    # Patch plugin modules so they don't reference /build/
-> +    for f in $out/bin/*.so; do
-> +      patchelf --set-rpath "${lib.makeLibraryPath runtimeLibs}:$out/lib" "$f" 2>/dev/null || true
-> +    done
-> +
-> +    for f in $out/lib/lib*.so*; do
+## `nixpkgs-review` result
 
-Did you try adding all the runtime deps to buildInputs and letting autoPatchelfHook figure it out? I don't think any of these rpath sets are necessary if you do that and add autoPatchelfHook to nativeBuildInputs. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-That being said if it is really using dlopen we need to use rpath because it won't know about the references during the scan.
+Command: `nixpkgs-review pr 502109`
+Commit: [`d164b3bc5e78c5a1f1ff76366a7d9b10ff42d85f`](https://github.com/NixOS/nixpkgs/commit/d164b3bc5e78c5a1f1ff76366a7d9b10ff42d85f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d164b3bc5e78c5a1f1ff76366a7d9b10ff42d85f..pull/502109/head))
+Merge: [`25c348c4d6cfa9bad99ac2e39c7a36f020589340`](https://github.com/NixOS/nixpkgs/commit/25c348c4d6cfa9bad99ac2e39c7a36f020589340)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/23425712217
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
