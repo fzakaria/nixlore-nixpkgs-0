@@ -1,15 +1,17 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.10.4 -> 1.10.5
-Date: Mon, 23 Mar 2026 12:57:58 +0000
-Message-ID: <502366.c4110423607@nixpkgs.nixlore.dev>
-In-Reply-To: <502366@nixpkgs.nixlore.dev>
-References: <502366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.43.1 -> 0.44.0
+Date: Mon, 23 Mar 2026 12:58:01 +0000
+Message-ID: <502498.r3991555011@nixpkgs.nixlore.dev>
+In-Reply-To: <502498@nixpkgs.nixlore.dev>
+References: <502498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502366#issuecomment-4110423607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502498#pullrequestreview-3991555011
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
