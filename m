@@ -1,24 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: explain more accurately passthru.updateScript & r-ryantm
-Date: Mon, 23 Mar 2026 14:27:24 +0000
-Message-ID: <502056.rc2975404457@nixpkgs.nixlore.dev>
-In-Reply-To: <502056.rc2970481156@nixpkgs.nixlore.dev>
-References: <502056@nixpkgs.nixlore.dev> <502056.rc2970481156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steelix: 25.07-unstable-2026-03-01 -> 0-unstable-2026-03-19
+Date: Mon, 23 Mar 2026 14:42:55 +0000
+Message-ID: <502452.c4111161876@nixpkgs.nixlore.dev>
+In-Reply-To: <502452@nixpkgs.nixlore.dev>
+References: <502452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502056#discussion_r2975404457
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502452#issuecomment-4111161876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -919,9 +919,7 @@ Nixpkgs periodically tries to update all packages that have a `passthru.updateSc
->  > }
->  > ```
->  >
-> -> For simple packages, this is often enough, and will ensure that the package is updated automatically by [`nixpkgs-update`](https://github.com/nix-community/nixpkgs-update) when a new version is released.
-> -> The [update bot](https://nix-community.org/update-bot) runs periodically to attempt to automatically update packages, and will run `passthru.updateScript` if set.
-> -> While not strictly necessary if the project is listed on [Repology](https://repology.org), using `nix-update-script` allows the package to update via many more sources (e.g. GitHub releases).
+@Ra77a3l3-jar wants to merge this PR.
 
-I think these sentences might have become redundant since the added sentence above the `[!Note]`. You have a point though about Repology, so I modified that part.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Ra77a3l3-jar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Ra77a3l3-jar is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
