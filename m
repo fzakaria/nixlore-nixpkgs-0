@@ -1,30 +1,30 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/64] get-graphql-schema: remove me from maintainers
-Date: Mon, 23 Mar 2026 19:33:13 +0000
-Message-ID: <502781.patch.56a9b793bd2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/64] git-run: remove me from maintainers
+Date: Mon, 23 Mar 2026 19:33:14 +0000
+Message-ID: <502781.patch.be78199ae829@nixpkgs.nixlore.dev>
 In-Reply-To: <502781@nixpkgs.nixlore.dev>
 References: <502781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/56a9b793bd2f6a81dfa472705f217169ea3057b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/be78199ae8298c394741405c0bf1db5acfc8b551
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/get-graphql-schema/package.nix | 2 +-
+ pkgs/by-name/gi/git-run/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ge/get-graphql-schema/package.nix b/pkgs/by-name/ge/get-graphql-schema/package.nix
-index aa863642f494..97b4a086d284 100644
---- a/pkgs/by-name/ge/get-graphql-schema/package.nix
-+++ b/pkgs/by-name/ge/get-graphql-schema/package.nix
-@@ -39,6 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/prisma-labs/get-graphql-schema";
-     license = lib.licenses.mit;
-     mainProgram = "get-graphql-schema";
+diff --git a/pkgs/by-name/gi/git-run/package.nix b/pkgs/by-name/gi/git-run/package.nix
+index 0c82b1c6dff4..c5b428665545 100644
+--- a/pkgs/by-name/gi/git-run/package.nix
++++ b/pkgs/by-name/gi/git-run/package.nix
+@@ -37,6 +37,6 @@ buildNpmPackage rec {
+     homepage = "https://mixu.net/gr/";
+     license = lib.licenses.bsd3;
+     mainProgram = "gr";
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
    };
- })
+ }
