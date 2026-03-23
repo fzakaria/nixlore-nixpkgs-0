@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lepton-jpeg-util: 0.5.3 -> 0.5.8
-Date: Mon, 23 Mar 2026 15:20:15 +0000
-Message-ID: <502451.merged.1774279215@nixpkgs.nixlore.dev>
-In-Reply-To: <502451@nixpkgs.nixlore.dev>
-References: <502451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.155.3 -> 0.158.0
+Date: Mon, 23 Mar 2026 15:26:37 +0000
+Message-ID: <502512.r3992605647@nixpkgs.nixlore.dev>
+In-Reply-To: <502512@nixpkgs.nixlore.dev>
+References: <502512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502451
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502512#pullrequestreview-3992605647
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a02ac98e4068719b0be515e374b1fe2b252b8a33.
+Approved.
+
+It's not required but it would be nice if you would add `azban` as a co-author on this PR as they created the initial PR in #501531. Other than that the changes look good to me 👍
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
