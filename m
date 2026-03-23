@@ -1,44 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] attyx: init at 0.2.47
-Date: Mon, 23 Mar 2026 10:21:31 +0000
-Message-ID: <495068.rc2974118318@nixpkgs.nixlore.dev>
-In-Reply-To: <495068.patch.9feb2a0ed0eb@nixpkgs.nixlore.dev>
-References: <495068@nixpkgs.nixlore.dev> <495068.patch.9feb2a0ed0eb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_telnetd_in_GNU_inetutils_through_2.7_allows_privilege_escal?= =?utf-8?q?ation_that_=E2=80=A6?=
+Date: Mon, 23 Mar 2026 10:53:30 +0000
+Message-ID: <495296.c4109714654@nixpkgs.nixlore.dev>
+In-Reply-To: <495296@nixpkgs.nixlore.dev>
+References: <495296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495068#discussion_r2974118318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495296#issuecomment-4109714654
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/attyx/package.nix b/pkgs/by-name/at/attyx/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    freetype
-> +    fontconfig
-> +    libGL
-> +    libx11
-> +    libxcursor
-> +    libxrandr
-> +    libxi
-> +  ];
-
-Nit: sort.
-```suggestion
-  nativeBuildInputs = [
-    pkg-config
-    zig
-  ];
-
-  buildInputs = [
-    fontconfig
-    freetype
-    glfw
-    libGL
-    libx11
-    libxcursor
-    libxi
-    libxrandr
-  ];
-```
+Unstable: #500368
+25.11: #501896
