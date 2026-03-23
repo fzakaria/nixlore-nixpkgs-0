@@ -1,15 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rustc-wrapper: use explicit substitution instead of substituteAll
-Date: Mon, 23 Mar 2026 13:54:18 +0000
-Message-ID: <485294.merged.1774274058@nixpkgs.nixlore.dev>
-In-Reply-To: <485294@nixpkgs.nixlore.dev>
-References: <485294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
+Date: Mon, 23 Mar 2026 18:37:15 +0000
+Message-ID: <485407.rc2976865785@nixpkgs.nixlore.dev>
+In-Reply-To: <485407.rc2973094093@nixpkgs.nixlore.dev>
+References: <485407@nixpkgs.nixlore.dev> <485407.rc2973094093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485294
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#discussion_r2976865785
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 588ea6972ef0bcfa5d1fa6560cde64699a9d0b8f.
+> diff --git a/pkgs/by-name/ro/rolldown/package.nix b/pkgs/by-name/ro/rolldown/package.nix
+
+That's what I also asked myself when the build started breaking and I had to [file an issue with openclaw that has gotten zero response](https://github.com/openclaw/openclaw/issues/26871).
+
+They changed how a key part of their build process gets `rolldown` by simply looking in the env PATH and running `pnpm dlx` if they didn't find it. Originally it was in their `package.json`.
+
+Adding it like this felt like the best way to solve the problem.
