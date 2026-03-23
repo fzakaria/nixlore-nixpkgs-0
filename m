@@ -1,15 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: mark as broken; disable failing test
-Date: Mon, 23 Mar 2026 14:14:22 +0000
-Message-ID: <482294.closed.1774275262@nixpkgs.nixlore.dev>
-In-Reply-To: <482294@nixpkgs.nixlore.dev>
-References: <482294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] python3Packages.jax: 0.8.2 -> 0.9.2
+Date: Mon, 23 Mar 2026 17:28:08 +0000
+Message-ID: <482118.rc2976494040@nixpkgs.nixlore.dev>
+In-Reply-To: <482118.patch.48dba940525a@nixpkgs.nixlore.dev>
+References: <482118@nixpkgs.nixlore.dev> <482118.patch.48dba940525a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482294
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118#discussion_r2976494040
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
+> @@ -15,19 +15,20 @@
+> [...]
+>    # checks
+> +  chex,
+>    pytestCheckHook,
+>    pytest-xdist,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage (finalAttrs: {
+
+ooc why the preference for `finalAttrs` instead of `rec`?
