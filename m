@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailutils: 3.19 -> 3.21
-Date: Mon, 23 Mar 2026 22:14:37 +0000
-Message-ID: <502793.c4114059305@nixpkgs.nixlore.dev>
-In-Reply-To: <502793@nixpkgs.nixlore.dev>
-References: <502793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helion: 0.2.10 -> 0.3.2
+Date: Mon, 23 Mar 2026 22:14:41 +0000
+Message-ID: <502831.c4114059648@nixpkgs.nixlore.dev>
+In-Reply-To: <502831@nixpkgs.nixlore.dev>
+References: <502831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502793#issuecomment-4114059305
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502831#issuecomment-4114059648
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,126 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 502793`
-Commit: `fa7d824ccb821c3bef7669f97241ff10329c1669`
+Command: `nixpkgs-review pr 502831 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `5fddb77c67e45d7d8af562f29acdd9b44f0c8449`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 115 packages built:
+  :white_check_mark: 5 packages built:
 
-- aerc
-- afew
-- afew.dist
-- afew.doc
-- afew.man
-- agda (agdaPackages.agda)
-- agdaPackages._1lab
-- agdaPackages.agda-categories
-- agdaPackages.agda-prelude
-- agdaPackages.agda2hs-base
-- agdaPackages.agdarsec
-- agdaPackages.cubical
-- agdaPackages.cubical-mini
-- agdaPackages.functional-linear-algebra
-- agdaPackages.generics
-- agdaPackages.standard-library
-- alot
-- alot.dist
-- astroid
-- auctex
-- auctex.tex
-- automysqlbackup
-- cflow
-- cp2k
-- cp2k.dev
-- cscope
-- dnsdist
-- easycrypt
-- emacs (emacs30)
-- emacs-gtk (emacs30-gtk3)
-- emacs-lsp-booster
-- emacs-nox (emacs30-nox)
-- emacs-pgtk (emacs30-pgtk)
-- emacspeak
-- framac
-- haskellPackages.Agda
-- haskellPackages.Agda.bin
-- haskellPackages.Agda.data
-- haskellPackages.Agda.doc
-- haskellPackages.agda2hs
-- haskellPackages.agda2hs.data
-- haskellPackages.agda2hs.doc
-- haskellPackages.notmuch
-- haskellPackages.notmuch.doc
-- haskellPackages.trexio-hs
-- idutils
-- knot-dns
-- knot-dns.bin
-- knot-dns.dev
-- knot-resolver-manager_6
-- knot-resolver-manager_6.dist
-- knot-resolver_5
-- knot-resolver_5.dev
-- knot-resolver_6
-- knot-resolver_6.config_py
-- knot-resolver_6.dev
-- lbdb
-- lieer
-- lieer.dist
-- mailutils
-- mailutils.debug
-- meli
-- mozart2
-- mu
-- mu.mu4e
-- muchsync
-- mujmap
-- neomutt
-- notifymuch
-- notifymuch.dist
-- notmuch
-- notmuch-addrlookup
-- notmuch-mailmover
-- notmuch.bindingconfig
-- notmuch.emacs
-- notmuch.info
-- notmuch.man
-- notmuch.vim (vimPlugins.notmuch-vim, vimPlugins.notmuch-vim.bindingconfig, vimPlugins.notmuch-vim.emacs, vimPlugins.notmuch-vim.info, vimPlugins.notmuch-vim.man, vimPlugins.notmuch-vim.vim)
-- ocamlPackages.frama-c (ocamlPackages_latest.frama-c)
-- ocamlPackages.frama-c-lannotate (ocamlPackages_latest.frama-c-lannotate)
-- ocamlPackages.frama-c-luncov (ocamlPackages_latest.frama-c-luncov)
-- ocamlPackages.lambdapi (ocamlPackages_latest.lambdapi)
-- ovn
-- ovn.dev
-- ovn.lib
-- ovn.man
-- ovn.tools
-- prometheus-knot-exporter
-- prometheus-knot-exporter.dist
-- pycflow2dot (python313Packages.pycflow2dot)
-- pycflow2dot.dist (python313Packages.pycflow2dot.dist)
-- python313Packages.libknot
-- python313Packages.libknot.dist
-- python313Packages.notmuch
-- python313Packages.notmuch.dist
-- python313Packages.notmuch2
-- python313Packages.notmuch2.dist
-- python314Packages.libknot
-- python314Packages.libknot.dist
-- python314Packages.notmuch
-- python314Packages.notmuch.dist
-- python314Packages.notmuch2
-- python314Packages.notmuch2.dist
-- python314Packages.pycflow2dot
-- python314Packages.pycflow2dot.dist
-- rtags
-- supercollider_scel
-- trexio
-- trexio.dev
-- vpp
-- why3
-- why3.dev
-- why3find
-- xdp-tools
-- xdp-tools.lib
+- nixpkgs-manual
+- python313Packages.helion
+- python313Packages.helion.dist
+- python314Packages.helion
+- python314Packages.helion.dist
