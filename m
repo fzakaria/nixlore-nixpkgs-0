@@ -1,38 +1,51 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] khard: disable man page generation due to upstream issue with sphinx 9
-Date: Mon, 23 Mar 2026 14:08:17 +0000
-Message-ID: <502658.patch.b851c0d7f0d7@nixpkgs.nixlore.dev>
-In-Reply-To: <502658@nixpkgs.nixlore.dev>
-References: <502658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.boiboite-opener-framework: drop
+Date: Mon, 23 Mar 2026 14:09:23 +0000
+Message-ID: <502659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502658/commits/b851c0d7f0d76d0d88b9ae492d9d5815db84677d
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502659
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/lucc/khard/issues/352
----
- pkgs/by-name/kh/khard/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+boiboite-opener-framework has seen [no upstream activity since June 2023](https://github.com/Orange-Cyberdefense/bof) and is [broken with Python 3.14](https://hydra.nixos.org/build/324305809/nixlog/2).
 
-diff --git a/pkgs/by-name/kh/khard/package.nix b/pkgs/by-name/kh/khard/package.nix
-index 029d689f8528..dff54ca96191 100644
---- a/pkgs/by-name/kh/khard/package.nix
-+++ b/pkgs/by-name/kh/khard/package.nix
-@@ -18,14 +18,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   build-system = with python3.pkgs; [
-     setuptools
-     setuptools-scm
--    sphinxHook
--    sphinx-argparse
--    sphinx-autoapi
--    sphinx-autodoc-typehints
-   ];
- 
--  sphinxBuilders = [ "man" ];
--
-   dependencies = with python3.pkgs; [
-     configobj
-     ruamel-yaml
+Hydra: https://hydra.nixos.org/build/324305809/nixlog/2
+Tracking: #475732
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502659
+base-commit: fdc7b8f7b30fdbedec91b71ed82f36e1637483ed
