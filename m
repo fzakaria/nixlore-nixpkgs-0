@@ -1,82 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.wand: 0.6.13 -> 0.7.0
-Date: Mon, 23 Mar 2026 08:09:46 +0000
-Message-ID: <502472.patch.c3e934e8328e@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] mimir: 3.0.3 -> 3.0.4
+Date: Mon, 23 Mar 2026 08:09:47 +0000
+Message-ID: <502472.patch.96f4b186d2a0@nixpkgs.nixlore.dev>
 In-Reply-To: <502472@nixpkgs.nixlore.dev>
 References: <502472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/c3e934e8328edf607e765f4d45e9d40055a7143d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/96f4b186d2a0b18ccd82236905434ec9b1fcc256
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/emcconville/wand/compare/0.6.13...0.7.0
-
-Changelog: https://docs.wand-py.org/en/0.7.0/changes.html
-(cherry picked from commit e311cb5e69e453a7caf57c389bfcd66cdc165ada)
+Changelog: https://github.com/grafana/mimir/releases/tag/mimir-3.0.4
+(cherry picked from commit 0ba0cecafb92a1723864566d148fcc4137a659da)
 ---
- .../python-modules/wand/default.nix           | 31 ++++++++-----------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+ pkgs/by-name/mi/mimir/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wand/default.nix b/pkgs/development/python-modules/wand/default.nix
-index a55258f573b8..8a4f89a2055a 100644
---- a/pkgs/development/python-modules/wand/default.nix
-+++ b/pkgs/development/python-modules/wand/default.nix
-@@ -2,42 +2,37 @@
-   stdenv,
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   imagemagickBig,
--  py,
-   pytestCheckHook,
-+  setuptools,
+diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
+index 739d2c1a9a6a..55267f83054f 100644
+--- a/pkgs/by-name/mi/mimir/package.nix
++++ b/pkgs/by-name/mi/mimir/package.nix
+@@ -7,13 +7,13 @@
  }:
+ buildGoModule (finalAttrs: {
+   pname = "mimir";
+-  version = "3.0.3";
++  version = "3.0.4";
  
- buildPythonPackage rec {
-   pname = "wand";
--  version = "0.6.13";
--  format = "setuptools";
-+  version = "0.7.0";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    pname = "Wand";
--    inherit version;
--    hash = "sha256-9QE0hOr3og6yLRghqu/mC1DMMpciNytfhWXUbUqq/Mo=";
-+  src = fetchFromGitHub {
-+    owner = "emcconville";
-+    repo = "wand";
-+    tag = version;
-+    hash = "sha256-U4qxtOC72YSgo74OZdFmMG8W2s4wFI0ohJ7uJ4caabA=";
+   src = fetchFromGitHub {
+     rev = "mimir-${finalAttrs.version}";
+     owner = "grafana";
+     repo = "mimir";
+-    hash = "sha256-OUFmtHGGDU1+7EwfGVzrjPS2hqba0FfIuQl0V7up9Yk=";
++    hash = "sha256-AVH2hY9BhQ6R8WCw6DcdkUSBzm5cTWyBL1pbqnRMVdE=";
    };
  
-   postPatch = ''
--    substituteInPlace wand/api.py --replace \
-+    substituteInPlace wand/api.py --replace-fail \
-       "magick_home = os.environ.get('MAGICK_HOME')" \
-       "magick_home = '${imagemagickBig}'"
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
--    py
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # https://github.com/emcconville/wand/issues/558
--    "test_forward_fourier_transform"
--    "test_inverse_fourier_transform"
--    # our imagemagick doesn't set MagickReleaseDate
--    "test_configure_options"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # AssertionError: assert wand.color.Color('srgb(255,0,1.41553e-14)') == wand.color.Color('srgb(255,0,0)')
-     "test_sparse_color"
-   ];
+   vendorHash = null;
