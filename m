@@ -1,17 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/matter-server: bluetooth commissioning not working due to dbus access issues
+Subject: Re: [PATCH 0/1] python3Packages.certbot: 5.3.1 -> 5.4.0
 Date: Mon, 23 Mar 2026 17:39:42 +0000
-Message-ID: <502703.c4112498657@nixpkgs.nixlore.dev>
-In-Reply-To: <502703@nixpkgs.nixlore.dev>
-References: <502703@nixpkgs.nixlore.dev>
+Message-ID: <502735.reopened.1774287582@nixpkgs.nixlore.dev>
+In-Reply-To: <502735@nixpkgs.nixlore.dev>
+References: <502735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502703#issuecomment-4112498657
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that module attempts to expose dbus already https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/home-automation/matter-server.nix#L99 but runtime access checks reject it
-
-Extra debug option is entering unit environment with `sudo systemd-analyze unit-shell matter-server` - this will be running as root and you could launch a 2nd instance of matter-server in this environment (on a different port, because you can't enter unit shell of not running unit), and it will have access to dbus and be able to provision (note that this manual setup will be creating `/var/lib/matter-server/*.json` files owned by root)
+Reopened.
