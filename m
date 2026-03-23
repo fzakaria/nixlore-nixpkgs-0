@@ -1,35 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5Packages.ldutils: move env variables into env for structuredAttrs
-Date: Mon, 23 Mar 2026 11:32:03 +0000
-Message-ID: <502544.patch.dc3d76a9463a@nixpkgs.nixlore.dev>
-In-Reply-To: <502544@nixpkgs.nixlore.dev>
-References: <502544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-settings-daemon, cosmic-applets: deduplicate internal dependencies
+Date: Mon, 23 Mar 2026 11:32:25 +0000
+Message-ID: <502494.rc2974471241@nixpkgs.nixlore.dev>
+In-Reply-To: <502494.patch.e16110f94595@nixpkgs.nixlore.dev>
+References: <502494@nixpkgs.nixlore.dev> <502494.patch.e16110f94595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502544/commits/dc3d76a9463a969b2c256434a31bb1d34b0d5864
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502494#discussion_r2974471241
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ldutils/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
+> @@ -30,7 +30,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> -  cargoHash = "sha256-FWpfgqPqjbzzv6yaBKx9eq+PHCCQ/TErx+TGWqmXqXA=";
+> +  cargoPatches = [
+> +    # The lockfile references two different revisions of the same internal repository cosmic-settings,
+> +    # which likely is unintentional and currently causing issues with fetchCargoVendor.
+> +    # Upstream already resolved this because of a general dependency update, so this can be removed on the
+> +    # next update.
+> +    ./dedup-cosmic-settings.patch
 
-diff --git a/pkgs/development/libraries/ldutils/default.nix b/pkgs/development/libraries/ldutils/default.nix
-index c34e77f19294..3a19c4902ecd 100644
---- a/pkgs/development/libraries/ldutils/default.nix
-+++ b/pkgs/development/libraries/ldutils/default.nix
-@@ -28,8 +28,10 @@ mkDerivation {
- 
-   qmakeFlags = [ "ldutils.pro" ];
- 
--  LDUTILS_LIB = placeholder "out";
--  LDUTILS_INCLUDE = placeholder "out";
-+  env = {
-+    LDUTILS_LIB = placeholder "out";
-+    LDUTILS_INCLUDE = placeholder "out";
-+  };
- 
-   meta = {
-     description = "Headers and link library for other ldutils projects";
+Is there a reason why there isn't an upstream PR about this?
