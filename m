@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_fastmail-desktop_broken_on_25.11_=E2=80=94_upstream_removed?= =?utf-8?q?_1.0.7?=
-Date: Mon, 23 Mar 2026 21:03:34 +0000
-Message-ID: <502357.closed.1774299814@nixpkgs.nixlore.dev>
-In-Reply-To: <502357@nixpkgs.nixlore.dev>
-References: <502357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.astro-build.astro-vscode: 2.16.8 -> 2.16.13
+Date: Mon, 23 Mar 2026 21:05:22 +0000
+Message-ID: <502205.merged.1774299922@nixpkgs.nixlore.dev>
+In-Reply-To: <502205@nixpkgs.nixlore.dev>
+References: <502205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502357
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502205
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a573e87b00bbf106c199f7ebf5462d8cfeb2894d.
