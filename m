@@ -1,45 +1,24 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rauthy: build against rust-jemalloc-sys-unprefixed
-Date: Mon, 23 Mar 2026 13:54:21 +0000
-Message-ID: <502651.patch.60fd853b38a6@nixpkgs.nixlore.dev>
-In-Reply-To: <502651@nixpkgs.nixlore.dev>
-References: <502651@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_llvmPackages=5Fgit:_23.0.0?= =?utf-8?q?-unstable-2026-03-15_->_23.0.0-unstable-2026-=E2=80=A6?=
+Date: Mon, 23 Mar 2026 13:54:23 +0000
+Message-ID: <502652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502651/commits/60fd853b38a6d84dbb5c35bf5b9d1dafad25faef
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502652
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required to fix rauthy on ARM systems with a 16 KiB page size.
+Bot-based backport to `release-25.11`, triggered by a label in #502417.
 
-rauthy uses unprefixed jemalloc:
-https://github.com/sebadob/rauthy/blob/v0.34.3/Cargo.toml#L132
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ra/rauthy/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
-index 4277dd469d50..0d154575efe4 100644
---- a/pkgs/by-name/ra/rauthy/package.nix
-+++ b/pkgs/by-name/ra/rauthy/package.nix
-@@ -11,6 +11,7 @@
-   wasm-bindgen-cli_0_2_108,
-   binaryen,
-   lld,
-+  rust-jemalloc-sys-unprefixed,
- }:
- let
-   version = "0.34.3";
-@@ -98,6 +99,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     perl
-   ];
- 
-+  buildInputs = [ rust-jemalloc-sys-unprefixed ];
-+
-   preBuild = ''
-     cp -r ${frontend}/lib/node_modules/frontend/dist/templates/html/ templates/html
-     cp -r ${frontend}/lib/node_modules/frontend/dist/static/ static
+GitHub: https://github.com/NixOS/nixpkgs/pull/502652
+base-commit: 93fc8666f44aadf0d673346350a553a2c4857de9
