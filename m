@@ -1,27 +1,17 @@
-From: "jpteb" <jpteb@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-rpxy: 0.11.2 -> 0.11.3
-Date: Mon, 23 Mar 2026 19:29:53 +0000
-Message-ID: <502776.c4113174312@nixpkgs.nixlore.dev>
-In-Reply-To: <502776@nixpkgs.nixlore.dev>
-References: <502776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.odc-loader: skip failing tests
+Date: Mon, 23 Mar 2026 19:30:03 +0000
+Message-ID: <502750.c4113175106@nixpkgs.nixlore.dev>
+In-Reply-To: <502750@nixpkgs.nixlore.dev>
+References: <502750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502776#issuecomment-4113174312
-X-GitHub-Login: jpteb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502750#issuecomment-4113175106
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Thanks! Can you format the code please?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502776`
-Commit: `50a829e907bfce90fcf63cac7a50d53335f2b24d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rust-rpxy
+Thanks @GaetanLepage ! I have formatted it.
