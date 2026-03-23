@@ -1,52 +1,39 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.radios: relax pycountry version constraint
-Date: Mon, 23 Mar 2026 17:21:22 +0000
-Message-ID: <502729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.radios: relax pycountry version constraint
+Date: Mon, 23 Mar 2026 17:21:23 +0000
+Message-ID: <502729.patch.bd7440b03d77@nixpkgs.nixlore.dev>
+In-Reply-To: <502729@nixpkgs.nixlore.dev>
+References: <502729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502729/commits/bd7440b03d7721bc263aaf5df9550dd5eac96c7e
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-radios 0.3.2 pins `pycountry` to `^24.0.0`, but pycountry is now at 26.2.16 in nixpkgs after #491301. The build fails at `pythonRuntimeDepsCheck`:
-```
-pycountry<25.0.0,>=24.0.0 not satisfied by version 26.2.16
-```
-The only pycountry call in radios is `pycountry.countries.get(alpha_2=...)`, which hasn't changed between v24 and v26. There's an open upstream PR to bump the constraint (https://github.com/frenck/python-radios/pull/1483) but no new release yet.
+pycountry was updated from 24.6.1 to 26.2.16 (#491301), but radios
+pins pycountry to ^24.0.0 (i.e. <25). The only pycountry API radios
+uses is countries.get(alpha_2=...), which is unchanged in v26.
 
-## Things done
+Upstream has an open PR to bump the constraint (frenck/python-radios#1483)
+but no release yet.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use pythonRelaxDepsHook to drop the upper bound until upstream releases.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502729
-base-commit: 11bb3eecbced18db4146a6e18d827348dff1ca65
+ pkgs/development/python-modules/radios/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/radios/default.nix b/pkgs/development/python-modules/radios/default.nix
+index ed4ec2d5cb0e..0ef264185cd6 100644
+--- a/pkgs/development/python-modules/radios/default.nix
++++ b/pkgs/development/python-modules/radios/default.nix
+@@ -35,6 +35,8 @@ buildPythonPackage rec {
+       --replace-fail 'version = "0.0.0"' 'version = "${version}"'
+   '';
+ 
++  pythonRelaxDeps = [ "pycountry" ];
++
+   build-system = [
+     poetry-core
+   ];
