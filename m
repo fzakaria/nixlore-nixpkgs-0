@@ -1,27 +1,57 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsCross.ghcjs.ghc: fix rts/Types.h missing for GHC >= 9.12.3
-Date: Mon, 23 Mar 2026 05:44:08 +0000
-Message-ID: <502348.r3989467337@nixpkgs.nixlore.dev>
-In-Reply-To: <502348@nixpkgs.nixlore.dev>
-References: <502348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.labelbox: fix build
+Date: Mon, 23 Mar 2026 05:44:48 +0000
+Message-ID: <502414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502348#pullrequestreview-3989467337
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502414
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- python313Packages.labelbox
+  - https://hydra.nixos.org/build/322416448
+  - https://hydra.nixos.org/build/322416443
+  - https://hydra.nixos.org/build/322416539
+  - https://hydra.nixos.org/build/322416519
+- python314Packages.labelbox
+  - https://hydra.nixos.org/build/322455759
+  - https://hydra.nixos.org/build/322455756
+  - https://hydra.nixos.org/build/322456619
+  - https://hydra.nixos.org/build/322456672
 
-LGTM - fixes both primitive and text-short.
-How did you test this though? I needed to cherry-pick https://github.com/NixOS/nixpkgs/pull/490294 because ghcjs network build was failing with a hsc2hs error.
+## Things done
 
-```
-Running phase: buildPhase
-Preprocessing library for network-3.2.8.0...
-Error: [Cabal-1008]
-The program 'hsc2hs' is required but the version of /nix/store/xk39w62vir8c7fflch90xwk0a1yzzdds-javascript-unknown-ghcjs-ghc-native-bignum-9.10.3/bin/hsc2hs-ghc-9.10.3 could not be determined.
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502414
+base-commit: 4724d5647207377bede08da3212f809cbd94a648
