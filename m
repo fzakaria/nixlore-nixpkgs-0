@@ -1,15 +1,15 @@
-From: "matthewwardrop" <matthewwardrop@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envfs: 1.1.0 -> 1.2.0
-Date: Mon, 23 Mar 2026 16:23:03 +0000
-Message-ID: <500707.c4111909932@nixpkgs.nixlore.dev>
-In-Reply-To: <500707@nixpkgs.nixlore.dev>
-References: <500707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: add metals-mcp binary for MCP server support
+Date: Mon, 23 Mar 2026 16:32:21 +0000
+Message-ID: <500736.merged.1774283541@nixpkgs.nixlore.dev>
+In-Reply-To: <500736@nixpkgs.nixlore.dev>
+References: <500736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500707#issuecomment-4111909932
-X-GitHub-Login: matthewwardrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500736
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 If you get a chance, it would wonderful if you could approve this; so I can remove my current hacks in my nixos config :).
+Merged into master as 4d704cc18314a513a923bea7c6c929a3c4dcbf3e.
