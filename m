@@ -1,48 +1,55 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages: move env variables into env for structuredAttrs
-Date: Mon, 23 Mar 2026 11:43:30 +0000
-Message-ID: <502553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages: move env variables into env for structuredAttrs
+Date: Mon, 23 Mar 2026 11:43:31 +0000
+Message-ID: <502553.patch.1224274f2480@nixpkgs.nixlore.dev>
+In-Reply-To: <502553@nixpkgs.nixlore.dev>
+References: <502553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502553/commits/1224274f248094cfa3c3310693e4221f4d28145d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems safer to take the original `attrs` into account, but there are multiple instances of `env.NIX_CFLAGS_COMPILE` in the file already, which would clobber any other variables specified in `env` and that seems to work anyway?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502553
-base-commit: 9c21a998447409627a07e98ffa0f5aca0b6b116c
+ pkgs/development/ruby-modules/gem-config/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index b95cca64c699..afd3674a4788 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -262,7 +262,9 @@ in
+   };
+ 
+   dep-selector-libgecode = attrs: {
+-    USE_SYSTEM_GECODE = true;
++    env = attrs.env or { } // {
++      USE_SYSTEM_GECODE = true;
++    };
+     postInstall = ''
+       installPath=$(cat $out/nix-support/gem-meta/install-path)
+       sed -i $installPath/lib/dep-selector-libgecode.rb -e 's@VENDORED_GECODE_DIR =.*@VENDORED_GECODE_DIR = "${gecode_3}"@'
+@@ -326,7 +328,9 @@ in
+   };
+ 
+   mimemagic = attrs: {
+-    FREEDESKTOP_MIME_TYPES_PATH = "${shared-mime-info}/share/mime/packages/freedesktop.org.xml";
++    env = attrs.env or { } // {
++      FREEDESKTOP_MIME_TYPES_PATH = "${shared-mime-info}/share/mime/packages/freedesktop.org.xml";
++    };
+   };
+ 
+   mini_magick = attrs: {
+@@ -1028,7 +1032,9 @@ in
+   sassc = attrs: {
+     nativeBuildInputs = [ rake ];
+     dontBuild = false;
+-    SASS_LIBSASS_PATH = toString libsass;
++    env = attrs.env or { } // {
++      SASS_LIBSASS_PATH = toString libsass;
++    };
+     postPatch = ''
+       substituteInPlace lib/sassc/native.rb \
+         --replace 'gem_root = spec.gem_dir' 'gem_root = File.join(__dir__, "../../")'
