@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.62.2 -> 2.63.1
-Date: Mon, 23 Mar 2026 18:39:23 +0000
-Message-ID: <502760.patch.b60f82f976e9@nixpkgs.nixlore.dev>
-In-Reply-To: <502760@nixpkgs.nixlore.dev>
-References: <502760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] unityhub: 3.15.4 -> 3.16.1
+Date: Mon, 23 Mar 2026 18:40:30 +0000
+Message-ID: <502756.c4112887507@nixpkgs.nixlore.dev>
+In-Reply-To: <502756@nixpkgs.nixlore.dev>
+References: <502756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502760/commits/b60f82f976e9ed7abe49679e7edb48a725476f81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502756#issuecomment-4112887507
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index f48fb10a3768..e148cf3b09ce 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "werf";
--  version = "2.62.2";
-+  version = "2.63.1";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DRztwFKP3G5NyonyHtEMmHLDYgd0GAomEv3Kk1ANDsk=";
-+    hash = "sha256-xK86VoY+TQvUdPEchkuJZ9oxwQOSgIr8dkuFQGsgCqY=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-DLDwZEKFOgzFvPOwJ99h/a7QVRHGgRHmWFue1JvmRh8=";
-+  vendorHash = "sha256-7IJq7xOF2ELJu8n1f2xXOIxOybKaN+FpuU7r4KGsfX0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs =
+This is the next one, easy merge via command as well. I have a build running and it will post automatically when done
