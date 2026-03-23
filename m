@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto: 2.0.2 -> 2.1.0
-Date: Sun, 22 Mar 2026 20:27:34 +0000
-Message-ID: <489182.merged.1774211254@nixpkgs.nixlore.dev>
-In-Reply-To: <489182@nixpkgs.nixlore.dev>
-References: <489182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sgx-psw: 2.25 -> 2.27; sgx-azure-dcap-client: 1.12.3 -> 1.13.0-pre0; nixos/aesmd: unbreak; sgx-sdk: drop
+Date: Mon, 23 Mar 2026 00:32:48 +0000
+Message-ID: <489368.c4107326422@nixpkgs.nixlore.dev>
+In-Reply-To: <489368@nixpkgs.nixlore.dev>
+References: <489368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489182
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489368#issuecomment-4107326422
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 380ef2122c42109bbb1e9902858e9fe7187fc042.
+I made no changes to code, only commit messages.
