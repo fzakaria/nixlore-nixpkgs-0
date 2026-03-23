@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cyclonedx: 0.5.8 -> 0.5.9
-Date: Mon, 23 Mar 2026 20:02:02 +0000
-Message-ID: <501864.r3994331663@nixpkgs.nixlore.dev>
-In-Reply-To: <501864@nixpkgs.nixlore.dev>
-References: <501864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jx: 3.16.56 -> 3.16.58
+Date: Mon, 23 Mar 2026 20:02:22 +0000
+Message-ID: <501868.r3994333219@nixpkgs.nixlore.dev>
+In-Reply-To: <501868@nixpkgs.nixlore.dev>
+References: <501868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501864#pullrequestreview-3994331663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501868#pullrequestreview-3994333219
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
