@@ -1,57 +1,38 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hakuin: fix build
-Date: Mon, 23 Mar 2026 05:56:44 +0000
-Message-ID: <502420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hakuin: fix build
+Date: Mon, 23 Mar 2026 05:56:45 +0000
+Message-ID: <502420.patch.16b80d3b1092@nixpkgs.nixlore.dev>
+In-Reply-To: <502420@nixpkgs.nixlore.dev>
+References: <502420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502420/commits/16b80d3b1092ff145e2a2ca2faf51aab0bb5b545
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python313Packages.hakuin:
-  - https://hydra.nixos.org/build/322413789
-  - https://hydra.nixos.org/build/322413806
-  - https://hydra.nixos.org/build/322413813
-  - https://hydra.nixos.org/build/322413798
-- python314Packages.hakuin:
-  - https://hydra.nixos.org/build/322453200
-  - https://hydra.nixos.org/build/322453204
-  - https://hydra.nixos.org/build/322453157
-  - https://hydra.nixos.org/build/322453154
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502420
-base-commit: 50775c57564678d6f5cdb829e49b07d6f8d6096d
+ pkgs/development/python-modules/hakuin/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/hakuin/default.nix b/pkgs/development/python-modules/hakuin/default.nix
+index 76e32ddec27a..ffe2bd5358d8 100644
+--- a/pkgs/development/python-modules/hakuin/default.nix
++++ b/pkgs/development/python-modules/hakuin/default.nix
+@@ -6,6 +6,7 @@
+   hatchling,
+   jinja2,
+   nltk,
++  sqlglot,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,6 +27,7 @@ buildPythonPackage rec {
+     aiohttp
+     jinja2
+     nltk
++    sqlglot
+   ];
+ 
+   # Module has no test
