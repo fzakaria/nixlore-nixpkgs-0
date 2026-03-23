@@ -1,30 +1,29 @@
-From: "aionescu" <aionescu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dropbox: drop support for i686; 217.4.4417 -> 246.4.3513
-Date: Mon, 23 Mar 2026 23:13:45 +0000
-Message-ID: <502849.c4114314308@nixpkgs.nixlore.dev>
-In-Reply-To: <502849@nixpkgs.nixlore.dev>
-References: <502849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mmdbctl: 1.4.8 -> 1.4.9
+Date: Mon, 23 Mar 2026 23:16:12 +0000
+Message-ID: <502852.c4114328412@nixpkgs.nixlore.dev>
+In-Reply-To: <502852@nixpkgs.nixlore.dev>
+References: <502852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502849#issuecomment-4114314308
-X-GitHub-Login: aionescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502852#issuecomment-4114328412
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 502849`
-Commit: `8cc45faf5f8f7f2678283a6ba9d2047cf443c915`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- caja-dropbox
-- dropbox
-- dropbox-cli
-- dropbox-cli.nautilusExtension
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
