@@ -1,48 +1,30 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/64] treewide: drop maintainership of many packages
-Date: Mon, 23 Mar 2026 19:32:58 +0000
-Message-ID: <502781@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/64] auto-changelog: remove me from maintainers
+Date: Mon, 23 Mar 2026 19:32:59 +0000
+Message-ID: <502781.patch.0efe88074c76@nixpkgs.nixlore.dev>
+In-Reply-To: <502781@nixpkgs.nixlore.dev>
+References: <502781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502781/commits/0efe88074c768eb5f3f040a3f3b005e8f06fc22d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't use any of these packages and they take up my more limited bandwidth these days. Cleaning up this list is good for me.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502781
-base-commit: 4ea98378ec0cfebcecb3eff00dd4c9635ccc695f
+ pkgs/by-name/au/auto-changelog/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/au/auto-changelog/package.nix b/pkgs/by-name/au/auto-changelog/package.nix
+index a7a5d8942b5a..66e7f749a44e 100644
+--- a/pkgs/by-name/au/auto-changelog/package.nix
++++ b/pkgs/by-name/au/auto-changelog/package.nix
+@@ -49,6 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/cookpete/auto-changelog/blob/master/CHANGELOG.md";
+     license = lib.licenses.mit;
+     mainProgram = "auto-changelog";
+-    maintainers = with lib.maintainers; [ pyrox0 ];
++    maintainers = [ ];
+   };
+ })
