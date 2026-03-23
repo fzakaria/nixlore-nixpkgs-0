@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimdoc-language-server: init at 0.1.2
-Date: Mon, 23 Mar 2026 20:25:14 +0000
-Message-ID: <502264.r3994474012@nixpkgs.nixlore.dev>
-In-Reply-To: <502264@nixpkgs.nixlore.dev>
-References: <502264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: 1.12.0 -> 1.12.1
+Date: Mon, 23 Mar 2026 20:25:20 +0000
+Message-ID: <502167.r3994474608@nixpkgs.nixlore.dev>
+In-Reply-To: <502167@nixpkgs.nixlore.dev>
+References: <502167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502264#pullrequestreview-3994474012
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502167#pullrequestreview-3994474608
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
