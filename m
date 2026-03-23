@@ -1,51 +1,50 @@
-From: "Knuspii" <Knuspii@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdtools7: init at 7.58
-Date: Mon, 23 Mar 2026 08:51:12 +0000
-Message-ID: <502217.c4108964320@nixpkgs.nixlore.dev>
-In-Reply-To: <502217@nixpkgs.nixlore.dev>
-References: <502217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hayagriva: add trespaul as maintainer
+Date: Mon, 23 Mar 2026 08:54:27 +0000
+Message-ID: <502482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502217#issuecomment-4108964320
-X-GitHub-Login: Knuspii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502482
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'd like to adopt hayagriva. #458096
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+(My internet connection is currently spotty so I'm making this change in the GitHub UI to avoid cloning; hopefully there aren't issues because of this. In general I prefer to have my commits signed etc.)
 
-Command: `nixpkgs-review pr 502217`
-Commit: [`13d725d987cab25a458db6f7a71eb6b5980d20bf`](https://github.com/NixOS/nixpkgs/commit/13d725d987cab25a458db6f7a71eb6b5980d20bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13d725d987cab25a458db6f7a71eb6b5980d20bf..pull/502217/head))
-Merge: [`62e9cd06667c7710f6cd0b1ed2567fc968ee9117`](https://github.com/NixOS/nixpkgs/commit/62e9cd06667c7710f6cd0b1ed2567fc968ee9117)
+## Things done
 
-Logs: https://github.com/Knuspii/nixpkgs-review-gha/actions/runs/23428160548
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- herdtools7
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- herdtools7
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- herdtools7
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- herdtools7
+GitHub: https://github.com/NixOS/nixpkgs/pull/502482
+base-commit: 2ba00ee5d9a247d97efe645ace915549b70c2f15
