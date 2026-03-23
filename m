@@ -1,151 +1,30 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.qtile: sort & categorise inputs
-Date: Mon, 23 Mar 2026 00:14:11 +0000
-Message-ID: <502350.patch.8a98cf6627f1@nixpkgs.nixlore.dev>
-In-Reply-To: <502350@nixpkgs.nixlore.dev>
-References: <502350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 17.3.0 -> 17.4.0
+Date: Mon, 23 Mar 2026 00:15:23 +0000
+Message-ID: <502074.c4107285139@nixpkgs.nixlore.dev>
+In-Reply-To: <502074@nixpkgs.nixlore.dev>
+References: <502074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502350/commits/8a98cf6627f192a55f43d90f8ef47fa0bbdf4e99
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502074#issuecomment-4107285139
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qtile/default.nix          | 77 +++++++++++--------
- 1 file changed, 47 insertions(+), 30 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index 7d90f5aaf6ab..1ca2185d1dae 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -2,53 +2,70 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # nativeBuildInputs
-+  pkg-config,
-+  wayland-scanner,
-+
-+  # dependencies
-   cairocffi,
-   dbus-fast,
--  aiohttp,
--  cairo,
--  cffi,
--  glib,
-   iwlib,
-   libcst,
--  libdrm,
--  libinput,
--  libxkbcommon,
-   mpd2,
--  pango,
--  pixman,
--  pkg-config,
-   psutil,
-   pulsectl-asyncio,
-   pygobject3,
-   pytz,
-   pyxdg,
--  setuptools,
--  setuptools-scm,
-+  xcffib,
-+  extraPackages ? [ ],
-+
-+  # buildInputs
-+  cairo,
-+  libinput,
-+  libxcb-wm,
-+  libxkbcommon,
-   wayland,
--  wayland-protocols,
--  wayland-scanner,
-   wlroots,
-+  # environment & pypaBuildFlags
-+  libdrm,
-+  pixman,
-+  glib,
-+  pango,
-   libxcb-cursor,
--  libxcb-wm,
--  xcffib,
--  nixosTests,
--  anyio,
--  fontconfig,
--  gdk-pixbuf,
--  gobject-introspection,
-+
-+  # propagatedBuildInputs
-+  aiohttp,
-+  cffi,
-+  wayland-protocols,
-+
-+  # checkInputs
-   gtk3,
--  isort,
-   librsvg,
-+
-+  # nativeCheckInputs
-+  pytestCheckHook,
-   pytest-asyncio,
-   pytest-httpbin,
-   pytest-xdist,
--  pytestCheckHook,
-   writableTmpDirAsHomeHook,
-+  anyio,
-+  fontconfig,
-+  gdk-pixbuf,
-+  gobject-introspection,
-+  isort,
-   wxsvg,
-   xorg-server,
-   xterm,
-   xvfb,
--  extraPackages ? [ ],
-+
-+  # passthru.tests
-+  nixosTests,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -116,10 +133,10 @@ buildPythonPackage (finalAttrs: {
-   buildInputs = [
-     cairo
-     libinput
-+    libxcb-wm
-     libxkbcommon
-     wayland
-     wlroots
--    libxcb-wm
-   ];
- 
-   propagatedBuildInputs = [
-@@ -134,16 +151,16 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-httpbin
-+    pytest-xdist
-+    writableTmpDirAsHomeHook
-     anyio
-     fontconfig
-     gdk-pixbuf
-     gobject-introspection
-     isort
--    pytest-asyncio
--    pytest-httpbin
--    pytest-xdist
--    pytestCheckHook
--    writableTmpDirAsHomeHook
-     wxsvg
-     xorg-server
-     xterm
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502074`
+Commit: `378053cf661c14d44b72384f59be0470d81637fe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
+- python314Packages.ocrmypdf
+- python314Packages.ocrmypdf.dist
