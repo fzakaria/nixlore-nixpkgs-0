@@ -1,19 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebuff: 1.0.630 -> 1.0.633
-Date: Mon, 23 Mar 2026 20:20:04 +0000
-Message-ID: <501881.r3994440002@nixpkgs.nixlore.dev>
-In-Reply-To: <501881@nixpkgs.nixlore.dev>
-References: <501881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: de-duplicate git sources by selector
+Date: Mon, 23 Mar 2026 20:20:39 +0000
+Message-ID: <501979.c4113452339@nixpkgs.nixlore.dev>
+In-Reply-To: <501979@nixpkgs.nixlore.dev>
+References: <501979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501881#pullrequestreview-3994440002
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501979#issuecomment-4113452339
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sure, we can automatically deduplicate, but is that what we really want? Why should we give one of the revisions priority over the other? They are not the same.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: malob <malob@users.noreply.github.com>
+Also: did this work before https://github.com/NixOS/nixpkgs/pull/387337 ? I fail to imagine how it could have been broken because of it.
