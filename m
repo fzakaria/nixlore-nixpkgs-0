@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsCross.ghcjs.ghc: fix rts/Types.h missing for GHC >= 9.12.3
-Date: Mon, 23 Mar 2026 17:59:32 +0000
-Message-ID: <502348.merged.1774288772@nixpkgs.nixlore.dev>
-In-Reply-To: <502348@nixpkgs.nixlore.dev>
-References: <502348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: 183 -> 199
+Date: Mon, 23 Mar 2026 18:02:36 +0000
+Message-ID: <502283.c4112657299@nixpkgs.nixlore.dev>
+In-Reply-To: <502283@nixpkgs.nixlore.dev>
+References: <502283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502348
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502283#issuecomment-4112657299
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0589a5faa63eff242c6b2ccf408c2e195c9c215b.
+Ah, that's just an issue with [GitHub actions](https://github.com/NixOS/nixpkgs/pull/483352#issuecomment-3795108440). It [works](https://github.com/Stebalien/nixpkgs-review-gha/actions/runs/23450208816) without the sandbox (in GitHub actions), modulo https://github.com/NixOS/nixpkgs/pull/483431.
