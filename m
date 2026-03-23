@@ -1,30 +1,31 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] autoprefixer: remove me from maintainers
-Date: Mon, 23 Mar 2026 23:44:40 +0000
-Message-ID: <502861.patch.5045d0e0f9b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] cdk8s-cli: remove me from maintainers
+Date: Mon, 23 Mar 2026 23:44:41 +0000
+Message-ID: <502861.patch.8168f1a27d38@nixpkgs.nixlore.dev>
 In-Reply-To: <502861@nixpkgs.nixlore.dev>
 References: <502861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502861/commits/5045d0e0f9b9e780c82279e2ee22374a719d20ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502861/commits/8168f1a27d38f89cb69d43c1ffae55d4371cbc3a
 X-GitHub-Login: noahgitsham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autoprefixer/package.nix | 2 +-
+ pkgs/by-name/cd/cdk8s-cli/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/au/autoprefixer/package.nix b/pkgs/by-name/au/autoprefixer/package.nix
-index 293d80407b28..25ea91c261c6 100644
---- a/pkgs/by-name/au/autoprefixer/package.nix
-+++ b/pkgs/by-name/au/autoprefixer/package.nix
-@@ -63,6 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/postcss/autoprefixer/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     mainProgram = "autoprefixer";
+diff --git a/pkgs/by-name/cd/cdk8s-cli/package.nix b/pkgs/by-name/cd/cdk8s-cli/package.nix
+index 9cec2ba1663e..b5eab553e9cd 100644
+--- a/pkgs/by-name/cd/cdk8s-cli/package.nix
++++ b/pkgs/by-name/cd/cdk8s-cli/package.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Command-line-interface for CDK for Kubernetes";
+     homepage = "https://github.com/cdk8s-team/cdk8s-cli";
+     license = lib.licenses.asl20;
 -    maintainers = with lib.maintainers; [ pyrox0 ];
 +    maintainers = [ ];
+     mainProgram = "cdk8s";
    };
  })
