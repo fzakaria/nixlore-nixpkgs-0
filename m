@@ -1,20 +1,29 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "stacksparrow4" <stacksparrow4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-settings-daemon: can't build due to duplicate git source
-Date: Mon, 23 Mar 2026 20:08:30 +0000
-Message-ID: <501981.c4113381344@nixpkgs.nixlore.dev>
-In-Reply-To: <501981@nixpkgs.nixlore.dev>
-References: <501981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
+Date: Mon, 23 Mar 2026 20:09:45 +0000
+Message-ID: <502043.rc2977325724@nixpkgs.nixlore.dev>
+In-Reply-To: <502043.rc2973215106@nixpkgs.nixlore.dev>
+References: <502043@nixpkgs.nixlore.dev> <502043.rc2973215106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501981#issuecomment-4113381344
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#discussion_r2977325724
+X-GitHub-Login: stacksparrow4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think this is due to multiple dependencies having source = "git+https://github.com/pop-os/dbus-settings-bindings#" at different commit hashes. This builds fine if they all have the same commit. It seems like this is something that cargoBuildHook should support.
-> 
-> I hit the same thing at one point when trying to package a different program. I don't think this is something `cargoBuildHook` should support, as cargo itself will complain about it when trying to build.
+> diff --git a/pkgs/development/python-modules/cprint/default.nix b/pkgs/development/python-modules/cprint/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "cprint";
+> +  version = "1.2.2";
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
 
-Yeah the fix de-dupes it:
-https://github.com/NixOS/nixpkgs/pull/501979#issuecomment-4103857983
+I see, in this case as it is a dependency of `jwt_tool` should I add it inline within `jwt_tool/package.nix` so that it isn't a package exposed by nixpkgs?
+
+Alternatively, the README mentions "Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity". I don't think `cprint` is any of these (it seems to just be `print()` with colours), so perhaps this is alright?
