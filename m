@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/utils: add regressions tests to genJqSecretsReplacement
-Date: Mon, 23 Mar 2026 20:48:01 +0000
-Message-ID: <495933.c4113611722@nixpkgs.nixlore.dev>
-In-Reply-To: <495933@nixpkgs.nixlore.dev>
-References: <495933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyssh: 20250501 -> 20260301
+Date: Mon, 23 Mar 2026 21:32:01 +0000
+Message-ID: <495658.c4113831091@nixpkgs.nixlore.dev>
+In-Reply-To: <495658@nixpkgs.nixlore.dev>
+References: <495658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495933#issuecomment-4113611722
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495658#issuecomment-4113831091
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2880
+Successfully created backport PR for `release-25.11`:
+- #502825
