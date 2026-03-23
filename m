@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-nim: 0.6.2-unstable-2026-01-11 -> 0.6.2-unstable-2026-03-21
-Date: Mon, 23 Mar 2026 20:26:00 +0000
-Message-ID: <502170.r3994478519@nixpkgs.nixlore.dev>
-In-Reply-To: <502170@nixpkgs.nixlore.dev>
-References: <502170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: 3.10.1 -> 3.10.2
+Date: Mon, 23 Mar 2026 20:27:34 +0000
+Message-ID: <502086.r3994487621@nixpkgs.nixlore.dev>
+In-Reply-To: <502086@nixpkgs.nixlore.dev>
+References: <502086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502170#pullrequestreview-3994478519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502086#pullrequestreview-3994487621
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
