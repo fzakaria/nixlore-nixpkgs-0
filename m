@@ -1,46 +1,46 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "74k1" <git.t@betsumei.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plexRaw: 1.43.0.10492-121068a07 -> 1.43.1.10561-69cc2fd8d
-Date: Mon, 23 Mar 2026 19:49:16 +0000
-Message-ID: <502789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plexRaw: 1.43.0.10492-121068a07 -> 1.43.1.10561-69cc2fd8d
+Date: Mon, 23 Mar 2026 19:49:17 +0000
+Message-ID: <502789.patch.75427677ef2f@nixpkgs.nixlore.dev>
+In-Reply-To: <502789@nixpkgs.nixlore.dev>
+References: <502789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502789/commits/75427677ef2fe001bd83efde73559fe0d539dac4
 X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502789
-base-commit: 3938bb0f58ef9b559987945ef2194705b2aa808c
+ pkgs/by-name/pl/plexRaw/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pl/plexRaw/package.nix b/pkgs/by-name/pl/plexRaw/package.nix
+index d71e5d7e1ea7..d6c958d5b03e 100644
+--- a/pkgs/by-name/pl/plexRaw/package.nix
++++ b/pkgs/by-name/pl/plexRaw/package.nix
+@@ -14,7 +14,7 @@
+ # server, and the FHS userenv and corresponding NixOS module should
+ # automatically pick up the changes.
+ stdenv.mkDerivation rec {
+-  version = "1.43.0.10492-121068a07";
++  version = "1.43.1.10561-69cc2fd8d";
+   pname = "plexmediaserver";
+ 
+   # Fetch the source
+@@ -22,12 +22,12 @@ stdenv.mkDerivation rec {
+     if stdenv.hostPlatform.system == "aarch64-linux" then
+       fetchurl {
+         url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
+-        sha256 = "sha256-YrIH51MyyL6gPWneAaV4sMUDygau5ytZnOBgQ1YCcLo=";
++        hash = "sha256-W4Ow04fdzFfJz+eGOL/CiZigEBnXFeaEJLq7Nyxmg+A=";
+       }
+     else
+       fetchurl {
+         url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
+-        sha256 = "sha256-HA779rkjy8QBlW2+IsRmgu4t5PT2Gy0oaqcJm+9zCYE=";
++        hash = "sha256-o2oZ2pz4opdPd8/gzq8E4oaC0NxqDw3RFcgInJdBGIs=";
+       };
+   outputs = [
+     "out"
