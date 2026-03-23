@@ -1,15 +1,30 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvpn3-25
-Date: Mon, 23 Mar 2026 04:22:53 +0000
-Message-ID: <502073.c4107885058@nixpkgs.nixlore.dev>
-In-Reply-To: <502073@nixpkgs.nixlore.dev>
-References: <502073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtsm: 4.4.2 -> 4.4.3
+Date: Mon, 23 Mar 2026 04:23:16 +0000
+Message-ID: <502386.c4107886025@nixpkgs.nixlore.dev>
+In-Reply-To: <502386@nixpkgs.nixlore.dev>
+References: <502386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502073#issuecomment-4107885058
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502386#issuecomment-4107886025
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless I'm missing something and that this could break functionality in the future, in my opinion, it seems better to allow protobuf to get updated and have to fix a potential issue with a patch, rather than pinning protobuf arbitrarily and knowing this will break in a future version and maybe have to make this patch anyways then.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502386 -p nixosTests.kmscon`
+Commit: [`3fb6eb950bcf763fef6a8830b46f6a170821f290`](https://github.com/NixOS/nixpkgs/commit/3fb6eb950bcf763fef6a8830b46f6a170821f290) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fb6eb950bcf763fef6a8830b46f6a170821f290..pull/502386/head))
+Merge: [`c158902dc0bcccf13fcff519ca44a8c07328ab7d`](https://github.com/NixOS/nixpkgs/commit/c158902dc0bcccf13fcff519ca44a8c07328ab7d)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/23421257756
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.kmscon
