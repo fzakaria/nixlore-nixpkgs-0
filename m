@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onnxruntime: 1.23.2 -> 1.24.3
-Date: Mon, 23 Mar 2026 20:31:02 +0000
-Message-ID: <499389.closed.1774297862@nixpkgs.nixlore.dev>
-In-Reply-To: <499389@nixpkgs.nixlore.dev>
-References: <499389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.20.8 -> 0.21.1
+Date: Mon, 23 Mar 2026 21:15:32 +0000
+Message-ID: <499348.r3994749656@nixpkgs.nixlore.dev>
+In-Reply-To: <499348@nixpkgs.nixlore.dev>
+References: <499348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499389
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499348#pullrequestreview-3994749656
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
