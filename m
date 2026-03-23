@@ -1,48 +1,15 @@
-From: "azban" <me@azban.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] akkoma: 3.17.0 -> 3.18.1
-Date: Mon, 23 Mar 2026 05:17:40 +0000
-Message-ID: <502406.patch.878c9db14d65@nixpkgs.nixlore.dev>
-In-Reply-To: <502406@nixpkgs.nixlore.dev>
-References: <502406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.11.34 -> 0.11.63
+Date: Mon, 23 Mar 2026 05:18:29 +0000
+Message-ID: <502395.merged.1774243109@nixpkgs.nixlore.dev>
+In-Reply-To: <502395@nixpkgs.nixlore.dev>
+References: <502395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502406/commits/878c9db14d65255f9282cea477a2ffda146bddb7
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ak/akkoma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
-index 42622e228edb..1eba2698ff6f 100644
---- a/pkgs/by-name/ak/akkoma/package.nix
-+++ b/pkgs/by-name/ak/akkoma/package.nix
-@@ -20,14 +20,14 @@ let
- in
- beamPackages.mixRelease rec {
-   pname = "akkoma";
--  version = "3.17.0";
-+  version = "3.18.1";
- 
-   src = fetchFromGitea {
-     domain = "akkoma.dev";
-     owner = "AkkomaGang";
-     repo = "akkoma";
-     tag = "v${version}";
--    hash = "sha256-RXKqeaS+cvOGQNMU/g2lbAk/V1JbkU2XXqITqv1U/wU=";
-+    hash = "sha256-4HIIgTNcNAMCpHyT6zBcmxXeFbMrt38Z7PtT9Onvz+U=";
- 
-     # upstream repository archive fetching is broken
-     forceFetchGit = true;
-@@ -49,7 +49,7 @@ beamPackages.mixRelease rec {
-   mixFodDeps = beamPackages.fetchMixDeps {
-     pname = "mix-deps-akkoma";
-     inherit src version;
--    hash = "sha256-DqSeMjom9UjgGjjfJomWCr7jQhXEkqVrDCvW3+pDtcQ=";
-+    hash = "sha256-igXEX6I+7G7tNCLjEf0VBOaii0r7jXCdF6x78LMcUv0=";
- 
-     postInstall = ''
-       substituteInPlace "$out/http_signatures/mix.exs" \
+Merged into master as 9ba9f8042e64b690a6d508e92c624da712b7c8a3.
