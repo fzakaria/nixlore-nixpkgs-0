@@ -1,43 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.multipart: 1.3.0 -> 1.3.1
-Date: Mon, 23 Mar 2026 08:10:05 +0000
-Message-ID: <502472.patch.ac9e21ddbe67@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] imagemagick: 7.1.2-16 -> 7.1.2-17
+Date: Mon, 23 Mar 2026 08:10:06 +0000
+Message-ID: <502472.patch.4378a7588e2e@nixpkgs.nixlore.dev>
 In-Reply-To: <502472@nixpkgs.nixlore.dev>
 References: <502472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/ac9e21ddbe67dc408ffd613c51b29e21926d515b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472/commits/4378a7588e2eb1a08714fcb2c6888afffd6ab82f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/defnull/multipart/compare/v1.3.0...v1.3.1
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-16...7.1.2-17
 
-Changelog: https://github.com/defnull/multipart/releases/tag/v1.3.1
-(cherry picked from commit c8834c10905e49cf28b70d245ccb15284bbc12dd)
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+(cherry picked from commit 273bca2481ffca5973e66dc168ca272de6e0b074)
 ---
- pkgs/development/python-modules/multipart/default.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multipart/default.nix b/pkgs/development/python-modules/multipart/default.nix
-index 4eb143a42c57..1d02c7d6a0c3 100644
---- a/pkgs/development/python-modules/multipart/default.nix
-+++ b/pkgs/development/python-modules/multipart/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index b447732cc038..68d0fb7190b3 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -85,13 +85,13 @@ in
  
- buildPythonPackage rec {
-   pname = "multipart";
--  version = "1.3.0";
-+  version = "1.3.1";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.2-16";
++  version = "7.1.2-17";
  
    src = fetchFromGitHub {
-     owner = "defnull";
-     repo = "multipart";
-     tag = "v${version}";
--    hash = "sha256-6vlyoi4nayZOKyfO4jbKNzUy7G6K7mySYzkqfp+45O4=";
-+    hash = "sha256-kLiOK6ovW3ki1CONXVQZCJw/U3K1AoR6rrmJUstwZOw=";
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     tag = finalAttrs.version;
+-    hash = "sha256-tuCJgns/ecbRbN0OwAZt3E65usA0ZyNLkIey4eQfzOg=";
++    hash = "sha256-niqHdNrFMwIr+9560vceRn0LyJPi6DIp6qCn5GlcVjY=";
    };
  
-   build-system = [ flit-core ];
+   outputs = [
