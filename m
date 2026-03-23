@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.snappy: 3.2 -> 3.3.2, modernise
-Date: Sun, 22 Mar 2026 21:36:59 +0000
-Message-ID: <477313.merged.1774215419@nixpkgs.nixlore.dev>
-In-Reply-To: <477313@nixpkgs.nixlore.dev>
-References: <477313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] bintools-wrapper: fix rpath handling with symlinks in the store
+Date: Mon, 23 Mar 2026 07:08:13 +0000
+Message-ID: <477183.merged.1774249693@nixpkgs.nixlore.dev>
+In-Reply-To: <477183@nixpkgs.nixlore.dev>
+References: <477183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477183
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3398979289e2f5ebe754e280d99faa076e1b1c9c.
+Merged into staging-25.11 as 6b5f418e5a8fe3110e5af50d95ccf2742502e028.
