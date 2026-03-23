@@ -1,42 +1,52 @@
-From: "kajusnau" <kajusnau@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow setting locale via localectl
-Date: Mon, 23 Mar 2026 13:10:25 +0000
-Message-ID: <502636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zellij: 0.43.1 -> 0.44.0
+Date: Mon, 23 Mar 2026 13:11:06 +0000
+Message-ID: <502637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502636
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502637
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically same as #26469 but for locale via `localectl`
 
-I think it would be nice if the user could freely set their preferred language and/or formatting at runtime.
+## Things done
 
-For example, a new option could be added to the `nixos/modules/config/i18n.nix` module:
-```nix
-i18n.imperativeLocale = lib.mkEnableOption "imperative locale management via localectl";
-...
-# config
-systemd.services.systemd-localed.environment = lib.optionalAttrs (!config.i18n.imperativeLocale) {
-  NIXOS_STATIC_LOCALE = "1";
-};
-```
-The patch at `pkgs/os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch` would then be adjusted to disable locale management conditionally, similar to how `NIXOS_STATIC_TIMEZONE` is used there.
+Diff: https://github.com/zellij-org/zellij/compare/v0.43.1...v0.44.0
+Changelog: https://github.com/zellij-org/zellij/blob/v0.44.0/CHANGELOG.md
 
-COSMIC DE, for example, includes tools such as [cosmic-initial-setup](https://github.com/pop-os/cosmic-initial-setup) and [cosmic-settings](https://github.com/pop-os/cosmic-settings), which provide a GUI to freely adjust timezone and language.
+cc @therealansh @0x4A6F @wahjava @matthiasbeyer @ryan4yin
 
-IMO, the NixOS COSMIC module could simply set these defaults (provided imperative locale support is added):
-```nix
-time.timeZone = null;
-i18n.imperativeLocale = true;
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Which would then remove the need for NixOS-specific compilation flags such as https://github.com/pop-os/cosmic-initial-setup/pull/64/changes#diff-294fa088fb0ea271c487889f06cf466f0fa6670fc861e8a45ad1f22881b0309e
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-
-As #26469 is already present, I think it's logical to allow similar functionality for locale.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/502636
+GitHub: https://github.com/NixOS/nixpkgs/pull/502637
+base-commit: f8a9f4e004079cefdf812910b7696f771bf382e8
