@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add content-visibility: auto
-Date: Mon, 23 Mar 2026 13:42:46 +0000
-Message-ID: <500960.c4110706147@nixpkgs.nixlore.dev>
-In-Reply-To: <500960@nixpkgs.nixlore.dev>
-References: <500960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] various: migrate cups drivers
+Date: Mon, 23 Mar 2026 13:43:01 +0000
+Message-ID: <500886.rc2975122761@nixpkgs.nixlore.dev>
+In-Reply-To: <500886.patch.b0e964f016de@nixpkgs.nixlore.dev>
+References: <500886@nixpkgs.nixlore.dev> <500886.patch.b0e964f016de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500960#issuecomment-4110706147
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500886#discussion_r2975122761
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CodeF53 wants to merge this PR.
+> diff --git a/pkgs/by-name/br/brgenml1lpr/package.nix b/pkgs/by-name/br/brgenml1lpr/package.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +
+> +  cupsdeb = fetchurl {
+> +    url = "https://download.brother.com/welcome/dlf102693/hl2260dcupswrapper-${version}.i386.deb";
+> +    hash = "sha256-k6+ulZVoFTpEY6WJ9TO9Rzp2c4dwPqL3NY5/XYJpvOc=";
+> +  };
+> +in
+> +pkgsi686Linux.stdenv.mkDerivation {
+> +  pname = "cups-brother-hl2260d";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: CodeF53 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+issue: this derivation should be that of `brgenml1lpr` as per its filename, not that of `cups-brother-hl2260d`.
 
-:x: Pull Request could not be merged (#305350)
+question: why did we completely replace `brgenml1lpr` by this very specific `cups-brother-hl2260d` printer driver?
+This driver supported most older MFC printers such as the one I currently own (MFC-7860DW)
+
+~~UPDATE: it appears I mixed this package with <https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/br/brgenml1cupswrapper/package.nix#L115>, so above mention about MFC support is wrong. However, the name issue still stands.~~
+
+UPDATE: Looked at code at previous location and indeed, it appears there really was a mixup as those download URL significantly changed from <https://download.brother.com/welcome/dlf101123/brgenml1lpr-${version}.i386.deb> to <https://download.brother.com/welcome/dlf102692/hl2260dlpr-${version}.i386.deb>. See <https://github.com/guylamar2006/nixpkgs/blob/5168bf7074d2a4969f2544fba59aaa9bfb0d3268/pkgs/misc/cups/drivers/brgenml1lpr/default.nix> for reference. `brgenml1lpr` is actually used as an input to `brgenml1cupswrapper`. As such, it should clearly not bring about a specific printer driver.
