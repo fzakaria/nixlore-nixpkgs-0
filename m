@@ -1,23 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webull-desktop: fix un-findable .desktop file
-Date: Tue, 24 Mar 2026 17:56:20 +0000
-Message-ID: <502014.rc2983355677@nixpkgs.nixlore.dev>
-In-Reply-To: <502014.patch.356ee9197f29@nixpkgs.nixlore.dev>
-References: <502014@nixpkgs.nixlore.dev> <502014.patch.356ee9197f29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: fix check of config file
+Date: Tue, 24 Mar 2026 17:58:35 +0000
+Message-ID: <501959.c4120308831@nixpkgs.nixlore.dev>
+In-Reply-To: <501959@nixpkgs.nixlore.dev>
+References: <501959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502014#discussion_r2983355677
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501959#issuecomment-4120308831
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
-> @@ -62,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
->      substituteInPlace $out/usr/share/applications/WebullDesktop.desktop \
->        --replace-fail Categories=Utiltity Categories=Finance
->  
-> +    # Fix un-findable .desktop file (Address nixpkgs issue #484730)
-> +    mv $out/usr/share $out/
+Hi @Luflosi,
 
-You can link it instead, so it doesn't break anything.
+ > Am I getting an error because I'm setting `services.bind.zones."example.org".file = "/var/lib/bind/zones/example.org.zone"`, which `named-checkconf` can't read?
+
+Yes, that is exactly what is happening. `named-checkconf` runs in the nix sandbox. Since you use a systemd unit to generate this configuration at runtime, there is no way `named-checkconf` could read that zone configuration at build time.
+
+> Is this an unusual configuration? Or am I doing something else incorrectly?
+
+You are not doing anything wrong. I would not call that unusual even though most people will probably not generate their zones like you did. [I anticipated that this change could break some people's configuration](https://github.com/NixOS/nixpkgs/pull/501959#issuecomment-4103530511) ([Mindavi also did](https://github.com/NixOS/nixpkgs/pull/501959#issuecomment-4106534679)), sorry that you had to do extra work to identify the problem.
+
+Just use `services.bind.checkConfig = false;` as you did and you will be fine. Just an FYI, this change was merged on the unstable branch/channel so it should not affect people using stable channels.
