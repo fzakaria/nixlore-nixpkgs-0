@@ -1,15 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Subserial" <Subserial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gawk_5.3.2_=E2=86=92_5.4.0?=
-Date: Sun, 22 Mar 2026 23:03:21 +0000
-Message-ID: <493667.closed.1774220601@nixpkgs.nixlore.dev>
-In-Reply-To: <493667@nixpkgs.nixlore.dev>
-References: <493667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayshot: 1.3.1 -> 1.4.5
+Date: Tue, 24 Mar 2026 01:16:39 +0000
+Message-ID: <493595.c4114740720@nixpkgs.nixlore.dev>
+In-Reply-To: <493595@nixpkgs.nixlore.dev>
+References: <493595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493667
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493595#issuecomment-4114740720
+X-GitHub-Login: Subserial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
