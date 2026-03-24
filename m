@@ -1,48 +1,43 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] mdns-scanner: 0.26.1 -> 0.26.3
-Date: Tue, 24 Mar 2026 16:39:15 +0000
-Message-ID: <503098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mdns-scanner: 0.26.1 -> 0.26.2
+Date: Tue, 24 Mar 2026 16:39:16 +0000
+Message-ID: <503098.patch.f3fbf5226399@nixpkgs.nixlore.dev>
+In-Reply-To: <503098@nixpkgs.nixlore.dev>
+References: <503098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503098/commits/f3fbf52263999c78a885bf1e198f60994c2b28f1
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport #497586 and #502773
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit fff7e6e86d64c9a7f6aa1c58398719c131e5d0b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503098
-base-commit: 90baf7e44390396e3ddf7e0ce83bd6b687409ff5
+ pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
+index af4bc17cb6f2..fd98d89647c0 100644
+--- a/pkgs/by-name/md/mdns-scanner/package.nix
++++ b/pkgs/by-name/md/mdns-scanner/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mdns-scanner";
+-  version = "0.26.1";
++  version = "0.26.2";
+ 
+   src = fetchFromGitHub {
+     owner = "CramBL";
+     repo = "mdns-scanner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QMUgPY8BwUL0CGv1mFV+KbdGXh/O4hnngCYYVWsGI64=";
++    hash = "sha256-1le35cexXgebMhmJB/FhyXbuAmNLnxEwZETXl6T7IfA=";
+   };
+ 
+-  cargoHash = "sha256-esC84lY+EGGQK8N4DWuVs7hZoXYag8NSxDrfybamYJQ=";
++  cargoHash = "sha256-oyyQAgd2igtEBVkE4wQ8X7StBVYJ0snKsVs+YvN/jXk=";
+ 
+   meta = {
+     homepage = "https://github.com/CramBL/mdns-scanner";
