@@ -1,64 +1,57 @@
-From: "Defelo" <mail@defelo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] dn42-registry-wizard: init at 0.4.17
-Date: Tue, 24 Mar 2026 20:44:45 +0000
-Message-ID: <503151.patch.a49d3aeb3524@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] shogihome: 1.26.1 -> 1.27.0
+Date: Tue, 24 Mar 2026 20:44:46 +0000
+Message-ID: <503151.patch.df4258f9bf72@nixpkgs.nixlore.dev>
 In-Reply-To: <503151@nixpkgs.nixlore.dev>
 References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/a49d3aeb352473a6c3b07d863d732a38a06f3db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/df4258f9bf72c7c27b5868d477595bb98891be5f
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c4b71ea84d39d8dfb5b6f8dce1ad334d71a179e)
+(cherry picked from commit 4738d72af29bc9962e32dfe926362913b18085d0)
 ---
- .../dn/dn42-registry-wizard/package.nix       | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/dn/dn42-registry-wizard/package.nix
+ pkgs/by-name/sh/shogihome/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/dn/dn42-registry-wizard/package.nix b/pkgs/by-name/dn/dn42-registry-wizard/package.nix
-new file mode 100644
-index 000000000000..df27414acf54
---- /dev/null
-+++ b/pkgs/by-name/dn/dn42-registry-wizard/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "dn42-registry-wizard";
-+  version = "0.4.17";
-+
-+  src = fetchFromGitHub {
-+    owner = "Kioubit";
-+    repo = "dn42_registry_wizard";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wczsDKHcf/izEhJp9THL9yoEfZHTZ0FoVU4CTxmNuAY=";
-+  };
-+
-+  cargoHash = "sha256-Op0xjblw3fB1boRaYoVH9O+c2Zodi/TtJ6sQSiz/rLo=";
-+
-+  postInstall = ''
-+    mv $out/bin/{registry_wizard,dn42-registry-wizard}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Collection of tools to interact with DN42 registry data";
-+    homepage = "https://github.com/Kioubit/dn42_registry_wizard";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ defelo ];
-+    mainProgram = "dn42-registry-wizard";
-+  };
-+})
+diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+index 0f22f53f3eb8..1e5cb1add837 100644
+--- a/pkgs/by-name/sh/shogihome/package.nix
++++ b/pkgs/by-name/sh/shogihome/package.nix
+@@ -4,7 +4,7 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   makeWrapper,
+-  electron_39,
++  electron_40,
+   vulkan-loader,
+   makeDesktopItem,
+   copyDesktopItems,
+@@ -18,20 +18,20 @@
+ }:
+ 
+ let
+-  electron = electron_39;
++  electron = electron_40;
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "shogihome";
+-  version = "1.26.1";
++  version = "1.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sunfish-shogi";
+     repo = "shogihome";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7kDk85tN4uP0WJnof8yyn0M85Qairls5ZqhKwwhRQxc=";
++    hash = "sha256-T1MgcqCi9rwN86vgCAshokznMXh+masFLcO43sz2bo0=";
+   };
+ 
+-  npmDepsHash = "sha256-Sft5fEf86o1uUJ+yszx9XgQBGNRc+9aKRyR5rOelgQw=";
++  npmDepsHash = "sha256-5tZQCxql6jZAEU+e/hkQYnaHy1l5dWaH/p2rbGDAX14=";
+ 
+   postPatch = ''
+     substituteInPlace package.json \
