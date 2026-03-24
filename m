@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] astro-language-server: include ts-plugin in package output
-Date: Tue, 24 Mar 2026 13:13:03 +0000
-Message-ID: <501652.c4118175385@nixpkgs.nixlore.dev>
-In-Reply-To: <501652@nixpkgs.nixlore.dev>
-References: <501652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qogir-icon-theme: 2025-02-15 -> 0-unstable-2025-11-04
+Date: Tue, 24 Mar 2026 18:59:21 +0000
+Message-ID: <501634.merged.1774378761@nixpkgs.nixlore.dev>
+In-Reply-To: <501634@nixpkgs.nixlore.dev>
+References: <501634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501652#issuecomment-4118175385
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501634
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM. @god464 Do you want to adopt the package?
+Merged into master as e39a7aa965a73fbc0c578f28416e33182ab3db3b.
