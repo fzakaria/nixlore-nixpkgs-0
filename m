@@ -1,17 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos{,/tests}/radicle: adopt; radicle-node: link radicle-ci-broker test
-Date: Tue, 24 Mar 2026 10:49:17 +0000
-Message-ID: <502983.r3998127585@nixpkgs.nixlore.dev>
-In-Reply-To: <502983@nixpkgs.nixlore.dev>
-References: <502983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SwayNotificationCenter: 0.12.5 -> 0.12.6
+Date: Tue, 24 Mar 2026 10:49:45 +0000
+Message-ID: <502899.r3998145361@nixpkgs.nixlore.dev>
+In-Reply-To: <502899@nixpkgs.nixlore.dev>
+References: <502899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502983#pullrequestreview-3998127585
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502899#pullrequestreview-3998145361
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I suggest to keep the lexicographical ordering of maintainers. Otherwise LGTM!
+Reviewed-by: DerRockWolf <DerRockWolf@users.noreply.github.com>
