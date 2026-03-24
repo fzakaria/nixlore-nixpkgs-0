@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.13.2 -> 11.13.3
-Date: Mon, 23 Mar 2026 21:07:44 +0000
-Message-ID: <493444.c4113715112@nixpkgs.nixlore.dev>
-In-Reply-To: <493444@nixpkgs.nixlore.dev>
-References: <493444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/initrd: refactor `secrets` option into `secretPaths` and `extraSecretsHook`
+Date: Tue, 24 Mar 2026 05:23:28 +0000
+Message-ID: <493445.c4115482940@nixpkgs.nixlore.dev>
+In-Reply-To: <493445@nixpkgs.nixlore.dev>
+References: <493445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493444#issuecomment-4113715112
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493445#issuecomment-4115482940
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6610
+BTW, for faster feedback on this kind of change, I recommend targeting the `staging-nixos` branch instead (as suggested by the bot, too).
