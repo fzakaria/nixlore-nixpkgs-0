@@ -1,15 +1,17 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stremio-linux-shell: Unable to build 1.0.0-beta.13
-Date: Tue, 24 Mar 2026 13:30:52 +0000
-Message-ID: <503024.c4118335423@nixpkgs.nixlore.dev>
-In-Reply-To: <503024@nixpkgs.nixlore.dev>
-References: <503024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elastic: 1.0.1 -> 1.0.2
+Date: Tue, 24 Mar 2026 13:33:08 +0000
+Message-ID: <502725.c4118354973@nixpkgs.nixlore.dev>
+In-Reply-To: <502725@nixpkgs.nixlore.dev>
+References: <502725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503024#issuecomment-4118335423
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502725#issuecomment-4118354973
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice. How can i test this on a flake based setup?
+> You didn’t update the `hash =`.
+
+:see_no_evil:
