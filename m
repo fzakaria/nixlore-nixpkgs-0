@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elpa: 2025.06.002 -> 2026.02.001
-Date: Tue, 24 Mar 2026 12:59:41 +0000
-Message-ID: <503043.patch.388f5548b49e@nixpkgs.nixlore.dev>
-In-Reply-To: <503043@nixpkgs.nixlore.dev>
-References: <503043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmg: 0.8.8 -> 0.8.9, fix build
+Date: Tue, 24 Mar 2026 13:01:07 +0000
+Message-ID: <503038.c4118066558@nixpkgs.nixlore.dev>
+In-Reply-To: <503038@nixpkgs.nixlore.dev>
+References: <503038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503043/commits/388f5548b49ef4a2f44374b127d80c46c7cea40d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503038#issuecomment-4118066558
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elpa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/el/elpa/package.nix b/pkgs/by-name/el/elpa/package.nix
-index 53df2f856f05..170f03f697e8 100644
---- a/pkgs/by-name/el/elpa/package.nix
-+++ b/pkgs/by-name/el/elpa/package.nix
-@@ -28,13 +28,13 @@ assert blas.isILP64 == scalapack.isILP64;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elpa";
--  version = "2025.06.002";
-+  version = "2026.02.001";
- 
-   passthru = { inherit (blas) isILP64; };
- 
-   src = fetchurl {
-     url = "https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/${finalAttrs.version}/elpa-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-3jGAwG4rDbtWk56ErRpf0WhEZb04rSGWeS0PQCiTf9o=";
-+    sha256 = "sha256-o3nyf029J7LuRQF6/sZW0GQwHpcVDIdGSb39ZJV7de0=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503038`
+Commit: [`41326ad76f7e62d38a64c4e9f06930ed29175889`](https://github.com/NixOS/nixpkgs/commit/41326ad76f7e62d38a64c4e9f06930ed29175889) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41326ad76f7e62d38a64c4e9f06930ed29175889..pull/503038/head))
+Merge: [`201c1392af492b7d5abf9e1bc30006d1d55287c4`](https://github.com/NixOS/nixpkgs/commit/201c1392af492b7d5abf9e1bc30006d1d55287c4)
+
+Logs: https://github.com/langsjo/nixpkgs-review-gha/actions/runs/23490163815
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rmg
+- rmg-wayland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rmg
+- rmg-wayland
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
