@@ -1,33 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/radicle-ci-broker: enable ssh backdoor in interactive mode
-Date: Tue, 24 Mar 2026 11:13:35 +0000
-Message-ID: <503003.patch.52a797e45f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <503003@nixpkgs.nixlore.dev>
-References: <503003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.0.0 -> 26.0.1
+Date: Tue, 24 Mar 2026 11:15:11 +0000
+Message-ID: <502991.r3998290257@nixpkgs.nixlore.dev>
+In-Reply-To: <502991@nixpkgs.nixlore.dev>
+References: <502991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503003/commits/52a797e45f5cdf57e68c0350dadbb55ecb0d2646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502991#pullrequestreview-3998290257
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33e6a3abeff6bb2ad4e1178270810e8b961c6a4f)
----
- nixos/tests/radicle-ci-broker.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/nixos/tests/radicle-ci-broker.nix b/nixos/tests/radicle-ci-broker.nix
-index 6fb0953daac8..bfb0f39b5b40 100644
---- a/nixos/tests/radicle-ci-broker.nix
-+++ b/nixos/tests/radicle-ci-broker.nix
-@@ -69,6 +69,9 @@ in
-       ];
-     };
- 
-+  interactive.sshBackdoor.enable = true;
-+  interactive.defaults.virtualisation.graphics = false;
-+
-   testScript = ''
-     import json
-     import time
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
