@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyliebherrhomeapi: 0.3.0 -> 0.4.1
-Date: Tue, 24 Mar 2026 00:40:39 +0000
-Message-ID: <502884.patch.630e4f94213d@nixpkgs.nixlore.dev>
-In-Reply-To: <502884@nixpkgs.nixlore.dev>
-References: <502884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {python3Packages.,lib}dynd: drop
+Date: Tue, 24 Mar 2026 00:44:32 +0000
+Message-ID: <502867.rc2978391945@nixpkgs.nixlore.dev>
+In-Reply-To: <502867.patch.5e877cb93d35@nixpkgs.nixlore.dev>
+References: <502867@nixpkgs.nixlore.dev> <502867.patch.5e877cb93d35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502884/commits/630e4f94213d4d61646b2a755e7c55816116e998
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502867#discussion_r2978391945
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyliebherrhomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1035,6 +1035,7 @@ mapAliases {
+>    libdevil = throw "libdevil has been removed, as it was unmaintained in Nixpkgs and upstream since 2017"; # Added 2025-09-16
+>    libdevil-nox = throw "libdevil has been removed, as it was unmaintained in Nixpkgs and upstream since 2017"; # Added 2025-09-16
+>    libdwarf-lite = throw "`libdwarf-lite` has been replaced by `libdwarf` as it's mostly a mirror"; # Added 2025-06-16
+> +  libdynd = throw "'libdynd' has been removed due to lack of maintenace"; # Added 2026-03-24
 
-diff --git a/pkgs/development/python-modules/pyliebherrhomeapi/default.nix b/pkgs/development/python-modules/pyliebherrhomeapi/default.nix
-index df6c3ae728ab..77071a755866 100644
---- a/pkgs/development/python-modules/pyliebherrhomeapi/default.nix
-+++ b/pkgs/development/python-modules/pyliebherrhomeapi/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyliebherrhomeapi";
--  version = "0.3.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mettolen";
-     repo = "pyliebherrhomeapi";
-     tag = finalAttrs.version;
--    hash = "sha256-J+s9oRKK2DWZV05M1bvDEBqczaJXuif4t3eOJUgrAu0=";
-+    hash = "sha256-f0+2gqNLeyLP6rOAWay+T04ry21SPA79pm+prG7kJtc=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+  libdynd = throw "'libdynd' has been removed due to lack of maintenance"; # Added 2026-03-24
+```
