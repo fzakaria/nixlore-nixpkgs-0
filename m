@@ -1,17 +1,15 @@
-From: "frankitox" <frankitox@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra-extensions.ghidramcp: init at 1.4
-Date: Mon, 23 Mar 2026 18:25:00 +0000
-Message-ID: <495330.c4112792303@nixpkgs.nixlore.dev>
-In-Reply-To: <495330@nixpkgs.nixlore.dev>
-References: <495330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlitebrowser: add .app bundle for darwin
+Date: Tue, 24 Mar 2026 13:28:59 +0000
+Message-ID: <495064.c4118316117@nixpkgs.nixlore.dev>
+In-Reply-To: <495064@nixpkgs.nixlore.dev>
+References: <495064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495330#issuecomment-4112792303
-X-GitHub-Login: frankitox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495064#issuecomment-4118316117
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! Just note I don't have merge powers in this repo, not even sure what's the procedure. I also found that the latest version of the fork that targets current nixpkgs Ghidra version is 2.0.0 (targets Ghidra 12.0.2) See https://github.com/bethington/ghidra-mcp/releases/tag/v2.0.0
-
-In fact I started browsing Ghidra related issues/PRs because it seems Ghidra is outdated. Latest version is 12.0.4. There's more info in the wiki https://wiki.nixos.org/wiki/Ghidra
+Hey @thanegill, I had updated to the latest version of the package and noticed that the cli version of the app disappeared on macos due to the new patch you added here. I was thinking of raising another request to add it back but I was wondering how you are accessing you Applications folder in Nix? Are you symlinking your /Applications nix profile or is it automatically done in your local nix?
