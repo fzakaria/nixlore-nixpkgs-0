@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqruff: 0.35.4 -> 0.37.3
-Date: Tue, 24 Mar 2026 02:04:46 +0000
-Message-ID: <502860.c4114874528@nixpkgs.nixlore.dev>
-In-Reply-To: <502860@nixpkgs.nixlore.dev>
-References: <502860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.6.0 -> 3.6.1
+Date: Tue, 24 Mar 2026 02:07:17 +0000
+Message-ID: <502753.merged.1774318037@nixpkgs.nixlore.dev>
+In-Reply-To: <502753@nixpkgs.nixlore.dev>
+References: <502753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502860#issuecomment-4114874528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502753
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look fine to me and builds well.
+Merged into master as 8b83ea37882c0a6ceeeb154c2bf0467fc655de7f.
