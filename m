@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.qtile: enable (most) tests
-Date: Tue, 24 Mar 2026 08:47:09 +0000
-Message-ID: <502350.r3997302195@nixpkgs.nixlore.dev>
-In-Reply-To: <502350@nixpkgs.nixlore.dev>
-References: <502350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tplink-omada-client: 1.5.5 -> 1.5.6
+Date: Tue, 24 Mar 2026 08:59:05 +0000
+Message-ID: <502436.r3997397817@nixpkgs.nixlore.dev>
+In-Reply-To: <502436@nixpkgs.nixlore.dev>
+References: <502436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502350#pullrequestreview-3997302195
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502436#pullrequestreview-3997397817
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking better! 2 more comments left.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
