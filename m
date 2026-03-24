@@ -1,52 +1,48 @@
-From: "NilaTheDragon" <nilathedragon@pm.me>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxyman: 3.9.0 -> 3.10.0
-Date: Mon, 23 Mar 2026 23:59:57 +0000
-Message-ID: <502865.patch.93db890c7ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <502865@nixpkgs.nixlore.dev>
-References: <502865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steel: 0-unstable-2026-02-12 -> 0.8.2
+Date: Tue, 24 Mar 2026 00:01:44 +0000
+Message-ID: <502866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502865/commits/93db890c7ef9e5ad0f36349a887bc5debaa61ad3
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502866
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proxyman/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Resolves #502723
 
-diff --git a/pkgs/by-name/pr/proxyman/package.nix b/pkgs/by-name/pr/proxyman/package.nix
-index 9220bdda4773..13a43f11737a 100644
---- a/pkgs/by-name/pr/proxyman/package.nix
-+++ b/pkgs/by-name/pr/proxyman/package.nix
-@@ -3,14 +3,15 @@
-   appimageTools,
-   fetchurl,
-   asar,
-+  nix-update-script,
- }:
- let
-   pname = "proxyman";
--  version = "3.9.0";
-+  version = "3.10.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ProxymanApp/proxyman-windows-linux/releases/download/${version}/Proxyman-${version}.AppImage";
--    hash = "sha256-hv0TYlCHoiWrMRLcPrruI09SC24Pafo9B5kkUpFDyKI=";
-+    hash = "sha256-kprkRi50/GASHZ/NiP6tuYiVp0019W4wIjUXL9H4aBg=";
-   };
- 
-   appimageContents = appimageTools.extract {
-@@ -42,6 +43,11 @@ appimageTools.wrapAppImage {
-       --replace-fail "Exec=AppRun" "Exec=proxyman --"
-   '';
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    inherit src; # needed for nix-update to find the GitHub URL
-+  };
-+
-   meta = {
-     description = "Capture, inspect, and manipulate HTTP(s) requests/responses with ease";
-     homepage = "https://proxyman.com";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502866
+base-commit: e6ebc81ebf9186193375cef03b18fa172bd3f533
