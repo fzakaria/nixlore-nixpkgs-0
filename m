@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] dprint: skip non-release tags in updateScript, 0.52.1 -> 0.53.0
-Date: Tue, 24 Mar 2026 06:04:14 +0000
-Message-ID: <502939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dprint: skip non-release tags in updateScript
+Date: Tue, 24 Mar 2026 06:04:15 +0000
+Message-ID: <502939.patch.796884fb8151@nixpkgs.nixlore.dev>
+In-Reply-To: <502939@nixpkgs.nixlore.dev>
+References: <502939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502939/commits/796884fb81517ae20447c60a01d4ac0d03c7803f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502638.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ade64eea52a1f750c9a00e567bebbb2dbbd9ca1d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502939
-base-commit: ebf69850099969b31edc4440efd130284905e241
+ pkgs/by-name/dp/dprint/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
+index 9a7226cea5e1..6598b970c9c2 100644
+--- a/pkgs/by-name/dp/dprint/package.nix
++++ b/pkgs/by-name/dp/dprint/package.nix
+@@ -79,7 +79,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckKeepEnvironment = [ "HOME" ];
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      # Follow upstream's release policy. Git tags are not enough for this package:
++      # https://github.com/dprint/dprint/issues/1113
++      extraArgs = [ "--use-github-releases" ];
++    };
+   };
+ 
+   meta = {
