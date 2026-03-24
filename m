@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] radicle-ci-broker: 0.26.0 -> 0.27.0
-Date: Tue, 24 Mar 2026 11:28:25 +0000
-Message-ID: <503008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-ci-broker: 0.26.0 -> 0.27.0
+Date: Tue, 24 Mar 2026 11:28:26 +0000
+Message-ID: <503008.patch.3cbf9ef7b65b@nixpkgs.nixlore.dev>
+In-Reply-To: <503008@nixpkgs.nixlore.dev>
+References: <503008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503008/commits/3cbf9ef7b65b59a57faed8dc916fe7a8c5b503fa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502955.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:zwTxygwuz5LDGBq255RA2CbNGrz8/tree/NEWS.md
+(cherry picked from commit 490295fde861c155e5acf6221be9cea5fcfe35c6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503008
-base-commit: e166ad19bc48006db56f94a6bbe3e4880297e94e
+ pkgs/by-name/ra/radicle-ci-broker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-ci-broker/package.nix b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+index 38f3bfe3c3a4..f2d8591da9e2 100644
+--- a/pkgs/by-name/ra/radicle-ci-broker/package.nix
++++ b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+@@ -14,14 +14,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-ci-broker";
+-  version = "0.26.0";
++  version = "0.27.0";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.xyz";
+     repo = "zwTxygwuz5LDGBq255RA2CbNGrz8";
+     node = "z6MkgEMYod7Hxfy9qCvDv5hYHkZ4ciWmLFgfvm3Wn1b2w2FV";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ns2X+XD1AL7vo9fsAm1WTj/HRBmZ9eJhIH/WYF+j4uM=";
++    hash = "sha256-1MXoAj2pa+fRKbu2WtxZb6ki6l86n2k+uqYYMcas6fA=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git_head
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-dMc11UB8qzP9uIF9eU+ScwCTmUS/6yLkRYfTxZYnCa0=";
++  cargoHash = "sha256-EO3KK9u17YWIwJukIDTQdQ25b0lGMuiC/gImGSYBkgs=";
+ 
+   postPatch = ''
+     substituteInPlace build.rs \
