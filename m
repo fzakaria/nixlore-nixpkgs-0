@@ -1,17 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] kargo: 1.7.5 -> 1.7.9
-Date: Tue, 24 Mar 2026 04:30:38 +0000
-Message-ID: <499122.r3996163836@nixpkgs.nixlore.dev>
-In-Reply-To: <499122@nixpkgs.nixlore.dev>
-References: <499122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstk: init at 0.5.7
+Date: Tue, 24 Mar 2026 11:02:22 +0000
+Message-ID: <499495.c4117292211@nixpkgs.nixlore.dev>
+In-Reply-To: <499495@nixpkgs.nixlore.dev>
+References: <499495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499122#pullrequestreview-3996163836
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499495#issuecomment-4117292211
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Thanks @pho3nixf1re, will hope to find someone to merge it then.
