@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "robinheghan" <robinheghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: fix asus-shutdown service unit file in Asusctl
-Date: Tue, 24 Mar 2026 07:18:39 +0000
-Message-ID: <502891.merged.1774336719@nixpkgs.nixlore.dev>
-In-Reply-To: <502891@nixpkgs.nixlore.dev>
-References: <502891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gren: 0.6.3 -> 0.6.5
+Date: Tue, 24 Mar 2026 07:23:02 +0000
+Message-ID: <502951.c4115972766@nixpkgs.nixlore.dev>
+In-Reply-To: <502951@nixpkgs.nixlore.dev>
+References: <502951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502891
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502951#issuecomment-4115972766
+X-GitHub-Login: robinheghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b257c377d8d47dd7941eb3b01ab26caf76a4af1.
+@NixOS/nixpkgs-merge-bot merge
