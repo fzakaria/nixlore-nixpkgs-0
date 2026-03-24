@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeipmi: 1.6.16 -> 1.6.17
-Date: Tue, 24 Mar 2026 12:48:37 +0000
-Message-ID: <503039.patch.4bc70ce40e00@nixpkgs.nixlore.dev>
-In-Reply-To: <503039@nixpkgs.nixlore.dev>
-References: <503039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/lvm: add option for adding lvresize_fs_helper to config
+Date: Tue, 24 Mar 2026 12:49:15 +0000
+Message-ID: <503040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503039/commits/4bc70ce40e00d32f981a1b51660d2f6f96a7a637
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503040
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freeipmi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding `lvresize_fs_helper` unconditionally to the config pulls in bash and thus defeats the efforts of enabling lvm without pulling in bash.
 
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index db92decd1fd4..f8dccc9f2844 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -10,12 +10,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.16";
-+  version = "1.6.17";
-   pname = "freeipmi";
- 
-   src = fetchurl {
-     url = "mirror://gnu/freeipmi/freeipmi-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-W872u562gOSbSjYjV5kwrOeJn1OSWyBF/p+RrWkEER0=";
-+    sha256 = "sha256-Fng9EPqiiEenlczgv4be6qcrj75x0fDcEQHROmtQHsE=";
-   };
- 
-   postPatch = lib.optionalString stdenv.cc.isClang ''
+See https://github.com/NixOS/nixpkgs/commit/8c8d4b0eea464f661faaa53283de3f9a6b96c3e0 and https://github.com/NixOS/nixpkgs/pull/475280/changes/a0eed32cb5d8d38a801ea040b3e0a9ea92381a12
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503040
+base-commit: 7f40e21d6dc3eeaaf655dcc5001ce7b63bd476c5
