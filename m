@@ -1,27 +1,19 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pvsneslib: fix build
-Date: Tue, 24 Mar 2026 01:09:00 +0000
-Message-ID: <502877.c4114718061@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 01:09:24 +0000
+Message-ID: <502877.r3995679010@nixpkgs.nixlore.dev>
 In-Reply-To: <502877@nixpkgs.nixlore.dev>
 References: <502877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502877#issuecomment-4114718061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502877#pullrequestreview-3995679010
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks like either a fluke or GitHub Actions weirdness.
 
-Command: `nixpkgs-review pr 502877`
-Commit: `81d08b43d36e0abb6f46f62837a344800c6384c6`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pvsneslib
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
