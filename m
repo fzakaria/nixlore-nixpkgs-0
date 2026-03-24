@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.13.4 -> 7.13.5
-Date: Tue, 24 Mar 2026 22:06:07 +0000
-Message-ID: <502352.merged.1774389967@nixpkgs.nixlore.dev>
-In-Reply-To: <502352@nixpkgs.nixlore.dev>
-References: <502352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tink-tinkey: init at 1.14.1
+Date: Tue, 24 Mar 2026 22:18:54 +0000
+Message-ID: <502320.c4121774751@nixpkgs.nixlore.dev>
+In-Reply-To: <502320@nixpkgs.nixlore.dev>
+References: <502320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502352
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#issuecomment-4121774751
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0908d8751cd31724077fe1ae4593072ec0c04c7a.
+> ```
+> error: hash mismatch in fixed-output derivation '/nix/store/9k8q76xgzm50lc0xrm2ild02cs0wlg27-tink-tinkey-1.13.0-deps.tar.drv':
+>          specified: sha256-FHgi5o6YBGb++z71wYX23QouE3ufQWxvzfk8/THJWvA=
+>             got:    sha256-v/1BNInQ7X0AGYOIgL+iKGhh0HtwuJ/fY0vbsT8jVh8=
+> ```
