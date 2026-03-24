@@ -1,22 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] fmt_12: 12.0.0 -> 12.1.0
-Date: Tue, 24 Mar 2026 16:50:52 +0000
-Message-ID: <503097.r4000757592@nixpkgs.nixlore.dev>
-In-Reply-To: <503097@nixpkgs.nixlore.dev>
-References: <503097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.7.2 -> 12.7.3
+Date: Tue, 24 Mar 2026 16:53:26 +0000
+Message-ID: <503091.merged.1774371206@nixpkgs.nixlore.dev>
+In-Reply-To: <503091@nixpkgs.nixlore.dev>
+References: <503091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503097#pullrequestreview-4000757592
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503091
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-25.11`, but 29 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-25.11` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-25.11 HEAD) $(git merge-base upstream/release-25.11 HEAD)
-  git rebase --onto ab6003c86610dc9a0a25496ea7b74df769a5e549 e48985617670d5ef2ab89e5e200e8c753c66c198
-  git push --force-with-lease
-  ```
+Merged into master as 18037bf05b501ff299b5bb266e8533ea1a56b4f5.
