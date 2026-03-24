@@ -1,19 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tink-tinkey: init at 1.14.1
-Date: Tue, 24 Mar 2026 22:18:54 +0000
-Message-ID: <502320.c4121774751@nixpkgs.nixlore.dev>
-In-Reply-To: <502320@nixpkgs.nixlore.dev>
-References: <502320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qtile: enable (most) tests
+Date: Tue, 24 Mar 2026 22:28:36 +0000
+Message-ID: <502350.rc2984667737@nixpkgs.nixlore.dev>
+In-Reply-To: <502350.rc2979932483@nixpkgs.nixlore.dev>
+References: <502350@nixpkgs.nixlore.dev> <502350.rc2979932483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#issuecomment-4121774751
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502350#discussion_r2984667737
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> error: hash mismatch in fixed-output derivation '/nix/store/9k8q76xgzm50lc0xrm2ild02cs0wlg27-tink-tinkey-1.13.0-deps.tar.drv':
->          specified: sha256-FHgi5o6YBGb++z71wYX23QouE3ufQWxvzfk8/THJWvA=
->             got:    sha256-v/1BNInQ7X0AGYOIgL+iKGhh0HtwuJ/fY0vbsT8jVh8=
-> ```
+> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+> @@ -105,7 +120,72 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    # Probably won't work in the Nix sandbox due to `xcffib.ConnectionException`
+> +    "test_urgent_hook_fire"
+> +
+> +    # require svg support for gdk-pixbuf
+> +    # Pixbuf error: Unrecognized image file format
+> +    "test_get_cairo_surface"
+> +    "TestImg"
+> +    "test_images_good"
+
+nope, does not work :<
