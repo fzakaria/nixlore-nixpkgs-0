@@ -1,48 +1,30 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/beszel: fix agent status check
-Date: Tue, 24 Mar 2026 10:06:38 +0000
-Message-ID: <502990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/beszel: fix agent status check
+Date: Tue, 24 Mar 2026 10:06:39 +0000
+Message-ID: <502990.patch.b7097ba9d3a3@nixpkgs.nixlore.dev>
+In-Reply-To: <502990@nixpkgs.nixlore.dev>
+References: <502990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502990/commits/b7097ba9d3a31d902e6acff965535ae53b37981a
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix for failing test
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502990
-base-commit: e73f2a8bcf6679a7eb540f88838a19278b94f7ef
+ nixos/tests/beszel.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/beszel.nix b/nixos/tests/beszel.nix
+index d97108ac2c00..fbc6418c985a 100644
+--- a/nixos/tests/beszel.nix
++++ b/nixos/tests/beszel.nix
+@@ -114,6 +114,6 @@
+         agentHost.succeed("/run/current-system/specialisation/agent/bin/switch-to-configuration switch")
+         agentHost.wait_for_unit("beszel-agent.service")
+         agentHost.wait_until_succeeds("journalctl -eu beszel-agent --grep 'SSH connection established'")
+-        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | grep agentHost')
++        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | jq -e \'.items[].status == "up"\' ')
+     '';
+ }
