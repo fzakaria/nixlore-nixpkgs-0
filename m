@@ -1,15 +1,17 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: 0.39.0 -> 0.40.1
-Date: Tue, 24 Mar 2026 12:45:15 +0000
-Message-ID: <497266.c4117964779@nixpkgs.nixlore.dev>
-In-Reply-To: <497266@nixpkgs.nixlore.dev>
-References: <497266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wal-g: version update and major refactoring to allow handling of other databases
+Date: Tue, 24 Mar 2026 14:51:27 +0000
+Message-ID: <497414.r3999886257@nixpkgs.nixlore.dev>
+In-Reply-To: <497414@nixpkgs.nixlore.dev>
+References: <497414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497266#issuecomment-4117964779
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497414#pullrequestreview-3999886257
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build and runs correctly on x86_64-linux
+Approved.
+
+Reviewed-by: timhae <timhae@users.noreply.github.com>
