@@ -1,101 +1,53 @@
 From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.translatehtml: 1.5.2 -> 1.5.3; modernize
-Date: Tue, 24 Mar 2026 17:58:55 +0000
-Message-ID: <503110.patch.58e85c8af610@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.translatehtml: skip pythonImportsCheck on aarch64
+Date: Tue, 24 Mar 2026 17:58:56 +0000
+Message-ID: <503110.patch.38fd937d7569@nixpkgs.nixlore.dev>
 In-Reply-To: <503110@nixpkgs.nixlore.dev>
 References: <503110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503110/commits/58e85c8af610dbe301662e461155d9156def69e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503110/commits/38fd937d7569a832b3eae7e4a2f8d48c673d4d86
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to the package update, this commit:
-
-1. Switches to fetching from GitHub. This is the first version released
-on GitHub, otherwise I'd switch to GitHub in a separate commit.
-2. Uses the modern pyproject python builder.
-3. Removes the recursive attribute set.
 ---
- .../python-modules/translatehtml/default.nix  | 49 +++++++------------
- 1 file changed, 18 insertions(+), 31 deletions(-)
+ .../python-modules/translatehtml/default.nix           | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/translatehtml/default.nix b/pkgs/development/python-modules/translatehtml/default.nix
-index 3ae69fd354e1..efb5d2fb93b1 100644
+index efb5d2fb93b1..87acf0ff9d99 100644
 --- a/pkgs/development/python-modules/translatehtml/default.nix
 +++ b/pkgs/development/python-modules/translatehtml/default.nix
-@@ -1,49 +1,36 @@
+@@ -1,5 +1,6 @@
  {
    lib,
++  stdenv,
    buildPythonPackage,
--  fetchPypi,
--  fetchpatch,
-+  fetchFromGitHub,
-+  writableTmpDirAsHomeHook,
-+  setuptools,
-   argostranslate,
+   fetchFromGitHub,
+   writableTmpDirAsHomeHook,
+@@ -8,6 +9,10 @@
    beautifulsoup4,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
++let
++  inherit (stdenv.hostPlatform) isLinux isAarch64;
++  isAarch64Linux = isLinux && isAarch64;
++in
+ buildPythonPackage (finalAttrs: {
    pname = "translatehtml";
--  version = "1.5.2";
--
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "6b30ceb8b6f174917e2660caf2d2ccbaa71d8d24c815316edf56b061d678820d";
-+  version = "1.5.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "argosopentech";
-+    repo = "translate-html";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-A94N/nfYSVwi0M3SpNFqlXrRNOCpIi9agOCAlH66QcI=";
-   };
- 
--  patches = [
--    # https://github.com/argosopentech/translate-html/pull/15
--    (fetchpatch {
--      url = "https://github.com/argosopentech/translate-html/commit/b1c2d210ec1b5fcd0eb79f578bdb5d3ed5c9963a.patch";
--      hash = "sha256-U65vVuRodMS32Aw6PZlLwaCos51P5B88n5hDgJNMZXU=";
--    })
--  ];
-+  build-system = [ setuptools ];
-+
-+  pythonRelaxDeps = [ "beautifulsoup4" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     argostranslate
+   version = "1.5.3";
+@@ -29,8 +34,11 @@ buildPythonPackage (finalAttrs: {
      beautifulsoup4
    ];
  
--  postPatch = ''
--    ln -s */requires.txt requirements.txt
--
--    substituteInPlace requirements.txt  \
--      --replace "==" ">="
--  '';
--
--  # required for import check to work (argostranslate)
--  env.HOME = "/tmp";
--
-   pythonImportsCheck = [ "translatehtml" ];
--
--  doCheck = false; # no tests
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+-  pythonImportsCheck = [ "translatehtml" ];
++  # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
++  # terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
++  pythonImportsCheck = lib.optional (!isAarch64Linux) "translatehtml";
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++  doCheck = !isAarch64Linux;
  
    meta = {
      description = "Translate HTML using Beautiful Soup and Argos Translate";
-@@ -51,4 +38,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ misuzu ];
-   };
--}
-+})
