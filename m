@@ -1,12 +1,12 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] advanced-scene-switcher: 1.32.6 -> 1.32.9
-Date: Tue, 24 Mar 2026 22:20:59 +0000
-Message-ID: <503182.patch.11e23340a1b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] obs-livesplit-one: 0.4.1 -> 0.4.2
+Date: Tue, 24 Mar 2026 22:21:00 +0000
+Message-ID: <503182.patch.287648eeb568@nixpkgs.nixlore.dev>
 In-Reply-To: <503182@nixpkgs.nixlore.dev>
 References: <503182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503182/commits/11e23340a1b9a9427eba36e49e8710707f5c61aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503182/commits/287648eeb56865daed0ebb016e7a19aab2684ce9
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
- .../obs-studio/plugins/advanced-scene-switcher/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../obs-studio/plugins/obs-livesplit-one/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index 96efc3f3d892..e2c7e81e5317 100644
---- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -36,13 +36,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "advanced-scene-switcher";
--  version = "1.32.6";
-+  version = "1.32.9";
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/default.nix
+index ebb0c3dc863e..75dcf4ee4607 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "obs-livesplit-one";
+-  version = "0.4.1";
++  version = "0.4.2";
  
    src = fetchFromGitHub {
-     owner = "WarmUpTill";
-     repo = "SceneSwitcher";
-     rev = version;
--    hash = "sha256-BQnu7zRk1zOsEqFjmRrOeK/jE+rmnsB1ktW+OfH+L3I=";
-+    hash = "sha256-IActG+roG+nm8GpqNQltp7upogRBDIfAW8JOM2pQmD4=";
+     owner = "LiveSplit";
+     repo = "obs-livesplit-one";
+-    rev = "v${version}";
+-    sha256 = "sha256-4Ar4ChSl226BVFyAnqpWDLxsZF63bxl++sWD+6aENW8=";
++    tag = "v${version}";
++    sha256 = "sha256-ClOvpa8tTR+BQ6tx5ihnfoIJJ7oVAHDllZ7ryzFe5RY=";
    };
  
+-  cargoHash = "sha256-e0FDa72vzRb5AMVmtkvAkiQ5GUXsq0LekqF+wDYDsr8=";
++  cargoHash = "sha256-sRMFl09AW4VBT0oOIsVsCYdYlXUINnNjThYnySkSK+Q=";
+ 
    nativeBuildInputs = [
+     cmake
