@@ -1,19 +1,15 @@
-From: "Knuspii" <Knuspii@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsnes2: 2.0.12 -> 2.1.0
-Date: Tue, 24 Mar 2026 13:12:03 +0000
-Message-ID: <503026.r3999058005@nixpkgs.nixlore.dev>
-In-Reply-To: <503026@nixpkgs.nixlore.dev>
-References: <503026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: 1.79.0 -> 1.80.0
+Date: Tue, 24 Mar 2026 13:12:15 +0000
+Message-ID: <503030.c4118169285@nixpkgs.nixlore.dev>
+In-Reply-To: <503030@nixpkgs.nixlore.dev>
+References: <503030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503026#pullrequestreview-3999058005
-X-GitHub-Login: Knuspii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503030#issuecomment-4118169285
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Knuspii <Knuspii@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
