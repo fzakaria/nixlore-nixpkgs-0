@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 1.4.2 -> 1.4.3
-Date: Tue, 24 Mar 2026 21:09:26 +0000
-Message-ID: <503120.r4002305364@nixpkgs.nixlore.dev>
-In-Reply-To: <503120@nixpkgs.nixlore.dev>
-References: <503120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: 0.17.88 -> 0.17.89
+Date: Tue, 24 Mar 2026 21:09:49 +0000
+Message-ID: <503141.merged.1774386589@nixpkgs.nixlore.dev>
+In-Reply-To: <503141@nixpkgs.nixlore.dev>
+References: <503141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503120#pullrequestreview-4002305364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503141
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as dcbc32e47bfc886f00f50c32173c5481c6e284d8.
