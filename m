@@ -1,52 +1,40 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stremio-linux-shell: fix fetchCargoVendor path
-Date: Tue, 24 Mar 2026 12:41:36 +0000
-Message-ID: <503035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stremio-linux-shell: fix fetchCargoVendor path
+Date: Tue, 24 Mar 2026 12:41:37 +0000
+Message-ID: <503035.patch.e81555bfa9ec@nixpkgs.nixlore.dev>
+In-Reply-To: <503035@nixpkgs.nixlore.dev>
+References: <503035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503035/commits/e81555bfa9ec909d6ea55874bfd3b73b88e6a6c9
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#387337 changed the directory layout of `cargoDeps` such that the vendored dependencies are split by dependency source (e.g., `source-git-0`, `source-git-1`, `source-registry-0`).
-
-Fixes #503024
-
-cc @BeatLink
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+#387337 changed the directory layout of `cargoDeps` such that the
+vendored dependencies are split by dependency source
+(e.g., `source-git-0`, `source-git-1`, `source-registry-0`).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503035
-base-commit: 7f40e21d6dc3eeaaf655dcc5001ce7b63bd476c5
+ pkgs/by-name/st/stremio-linux-shell/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stremio-linux-shell/package.nix b/pkgs/by-name/st/stremio-linux-shell/package.nix
+index f22d7e6bfc23..3b82f29fe336 100644
+--- a/pkgs/by-name/st/stremio-linux-shell/package.nix
++++ b/pkgs/by-name/st/stremio-linux-shell/package.nix
+@@ -66,11 +66,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace src/config.rs \
+       --replace-fail "@serverjs@" "${placeholder "out"}/share/stremio/server.js"
+ 
+-    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
++    substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
+       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+-    substituteInPlace $cargoDepsCopy/xkbcommon-dl-*/src/lib.rs \
++    substituteInPlace $cargoDepsCopy/*/xkbcommon-dl-*/src/lib.rs \
+       --replace-fail "libxkbcommon.so.0" "${libxkbcommon}/lib/libxkbcommon.so.0"
+-    substituteInPlace $cargoDepsCopy/xkbcommon-dl-*/src/x11.rs \
++    substituteInPlace $cargoDepsCopy/*/xkbcommon-dl-*/src/x11.rs \
+       --replace-fail "libxkbcommon-x11.so.0" "${libxkbcommon}/lib/libxkbcommon-x11.so.0"
+   '';
+ 
