@@ -1,15 +1,22 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.8.2 -> 0.8.3
-Date: Tue, 24 Mar 2026 06:33:50 +0000
-Message-ID: <502895.c4115769810@nixpkgs.nixlore.dev>
-In-Reply-To: <502895@nixpkgs.nixlore.dev>
-References: <502895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glibc: 2.42 -> 2.43
+Date: Tue, 24 Mar 2026 06:35:04 +0000
+Message-ID: <502924.rc2979367527@nixpkgs.nixlore.dev>
+In-Reply-To: <502924@nixpkgs.nixlore.dev>
+References: <502924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502895#issuecomment-4115769810
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502924#discussion_r2979367527
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/libraries/mesa/gbm.nix b/pkgs/development/libraries/mesa/gbm.nix
+> @@ -18,17 +18,9 @@ in
+>  stdenv.mkDerivation rec {
+>    pname = "mesa-libgbm";
+>  
+> -  # We don't use the versions from common.nix, because libgbm is a world rebuild,
+
+This change looks unexpected here.
