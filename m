@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysaunum: init at 0.5.0
-Date: Tue, 24 Mar 2026 15:39:04 +0000
-Message-ID: <494463.r4000254810@nixpkgs.nixlore.dev>
-In-Reply-To: <494463@nixpkgs.nixlore.dev>
-References: <494463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Marry `meta.broken` with `meta.problems`
+Date: Tue, 24 Mar 2026 20:35:28 +0000
+Message-ID: <494416.merged.1774384528@nixpkgs.nixlore.dev>
+In-Reply-To: <494416@nixpkgs.nixlore.dev>
+References: <494416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494463#pullrequestreview-4000254810
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494416
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as b6eb3c45b6c6a0fcda3c557f7ab4a2f6374caee1.
