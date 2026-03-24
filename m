@@ -1,44 +1,60 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "Trolus55" <Trolus55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 12.7.2 -> 12.7.3
-Date: Tue, 24 Mar 2026 16:21:46 +0000
-Message-ID: <503091.patch.26a09a5067a0@nixpkgs.nixlore.dev>
-In-Reply-To: <503091@nixpkgs.nixlore.dev>
-References: <503091@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_CoolerControl_3.1.1_=E2=86=92_4.1?=
+Date: Tue, 24 Mar 2026 16:22:10 +0000
+Message-ID: <503092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503091/commits/26a09a5067a0ddd54d8cd09a0ecaa811432b90f2
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503092
+X-GitHub-Login: Trolus55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.7.3
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 209eb9becfd3..8254cb9694d9 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -49,17 +49,17 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "12.7.2";
-+  version = "12.7.3";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ySqvSh2ZdFVCQfKJbz5h2eRYj8BzFEFXoY6peXOzsIE=";
-+    hash = "sha256-HVkyn2MYGAFv0eTDnjs9qB1Kd2v98+hQkNNVFs7KrWs=";
-   };
- 
--  vendorHash = "sha256-lMBRu7RxF4btWBn4NzlnaTAaEC6txx8iQTJxkzQKQh0=";
-+  vendorHash = "sha256-8L3bJtV3kgxRILV7mIY3r77VQuaPn7whwMNWwq5NGN4=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+- Unstable (26.05)
+
+### Package name
+
+coolercontrol.coolercontrold
+
+### Upstream version
+
+4.1
+
+### Nixpkgs version
+
+3.1.1
+
+### Changelog
+
+https://gitlab.com/coolercontrol/coolercontrol/-/blob/main/CHANGELOG.md?ref_type=heads
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@codifryed  @OPNA2608 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/503092
