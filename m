@@ -1,57 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] bitwarden-desktop: 2025.11.2 -> 2025.12.0
-Date: Tue, 24 Mar 2026 20:45:42 +0000
-Message-ID: <503151.patch.dc1055d180da@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] bitwarden-desktop: use the vendored dart from sass-embedded
+Date: Tue, 24 Mar 2026 20:45:43 +0000
+Message-ID: <503151.patch.bcbb01918f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <503151@nixpkgs.nixlore.dev>
 References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/dc1055d180da904110dd2eac75ad4de075fd11c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/bcbb01918f2e574f79129fe6cdf9f1dd0b51ed36
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb11d3c11f1fe3ef182ce8f1a5e87670dcada61c)
+Other dart versions might not work, like when we upgraded dart from
+3.9.3 to 3.10.4 and the build might even silently fail.
+
+(cherry picked from commit cdfe58996753cb9137d772aedecdae0d2f68e815)
 ---
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index 1a189b89ec96..e10dae63b11a 100644
+index e10dae63b11a..6c56b6cebffc 100644
 --- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -34,13 +34,13 @@ let
- in
- buildNpmPackage' rec {
-   pname = "bitwarden-desktop";
--  version = "2025.11.2";
-+  version = "2025.12.0";
+@@ -3,7 +3,7 @@
+   buildNpmPackage,
+   cargo,
+   copyDesktopItems,
+-  dart,
++  dart-sass,
+   darwin,
+   electron_37,
+   fetchFromGitHub,
+@@ -130,8 +130,13 @@ buildNpmPackage' rec {
+       exit 1
+     fi
  
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "desktop-v${version}";
--    hash = "sha256-0djpeXHHqA8tVcQsE/yCDZVnoEuYwUpln2Hhj2chGNc=";
-+    hash = "sha256-i+hLslZ2i94r04vaOzx9e55AR8aXa9sSK8el+Dcp05A=";
-   };
++    # force our dart-sass executable
+     substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+-      --replace-fail "\''${compiler_module_1.compilerModule}/dart-sass/src/dart" "${lib.getExe' dart "dartaotruntime"}"
++      --replace-fail "dart-sass/src/sass.snapshot" "dart-sass/src/sass.snapshot.disabled"
++
++    for f in $(find node_modules/ -name sass -type f -executable); do
++      ln -sf ${lib.getExe dart-sass} $f
++    done
  
-   patches = [
-@@ -87,7 +87,7 @@ buildNpmPackage' rec {
-     "--ignore-scripts"
-   ];
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-l5Lcm1ggF7qFqNuSYRoRPf1Gbt/gH3g6dYu30YTXgsI=";
-+  npmDepsHash = "sha256-OT9Ll+F4e/yOJVpay/zwfEHcBqRvSFOM2mtlrJ8E6fs=";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit
-@@ -97,7 +97,7 @@ buildNpmPackage' rec {
-       cargoRoot
-       patches
-       ;
--    hash = "sha256-WhiKqN+FCR/c9BuwhQT0EoidGUkP2ueSlsnupUflVlM=";
-+    hash = "sha256-rA9zY9TAF6DnsTT3MzU18VeQDm6m25gjZ0rcmnbZb8E=";
-   };
-   cargoRoot = "apps/desktop/desktop_native";
- 
+     pushd apps/desktop/desktop_native/napi
+     npm run build
