@@ -1,34 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liteparse: init at 1.2.0
-Date: Tue, 24 Mar 2026 23:27:13 +0000
-Message-ID: <503172.rc2984890900@nixpkgs.nixlore.dev>
-In-Reply-To: <503172.patch.ffe209c20b13@nixpkgs.nixlore.dev>
-References: <503172@nixpkgs.nixlore.dev> <503172.patch.ffe209c20b13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mppenc: init at 1.16
+Date: Tue, 24 Mar 2026 23:28:15 +0000
+Message-ID: <503190.c4122074861@nixpkgs.nixlore.dev>
+In-Reply-To: <503190@nixpkgs.nixlore.dev>
+References: <503190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503172#discussion_r2984890900
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503190#issuecomment-4122074861
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  npmBuildScript = "build";
-> +
-> +  nativeBuildInputs = [ makeBinaryWrapper ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/lit \
-> +      --set TESSDATA_PREFIX "${tesseract}/share/tessdata"
-> +  '';
+## `nixpkgs-review` result
 
-```suggestion
-  '';
-  
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  doInstallCheck = true;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503190`
+Commit: `a658d6f4ded8a263a753a92a2cbd682802b6de16`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mppenc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mppenc
