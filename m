@@ -1,15 +1,17 @@
-From: "songpola" <songpola@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewalld: convert bool settings to yes/no
-Date: Tue, 24 Mar 2026 07:05:45 +0000
-Message-ID: <502926.c4115900852@nixpkgs.nixlore.dev>
-In-Reply-To: <502926@nixpkgs.nixlore.dev>
-References: <502926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-backgroundremoval: 1.1.13 -> 1.3.7
+Date: Tue, 24 Mar 2026 07:08:31 +0000
+Message-ID: <502950.c4115911599@nixpkgs.nixlore.dev>
+In-Reply-To: <502950@nixpkgs.nixlore.dev>
+References: <502950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502926#issuecomment-4115900852
-X-GitHub-Login: songpola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502950#issuecomment-4115911599
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works! Podman (netavark) stop complaining now. Thank you very much for the quick fix! 💯
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6615
