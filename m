@@ -1,51 +1,21 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: 2025.3.3 -> 2025.3.4
-Date: Tue, 24 Mar 2026 14:28:35 +0000
-Message-ID: <502751.c4118747596@nixpkgs.nixlore.dev>
-In-Reply-To: <502751@nixpkgs.nixlore.dev>
-References: <502751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: init at 0-unstable-2026-03-30
+Date: Tue, 24 Mar 2026 14:29:21 +0000
+Message-ID: <502716.r3999684007@nixpkgs.nixlore.dev>
+In-Reply-To: <502716@nixpkgs.nixlore.dev>
+References: <502716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502751#issuecomment-4118747596
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502716#pullrequestreview-3999684007
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Pull request overview
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 502751`
-Commit: [`868b7da22080eb97914961bdf4bf98db724dfede`](https://github.com/NixOS/nixpkgs/commit/868b7da22080eb97914961bdf4bf98db724dfede) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/868b7da22080eb97914961bdf4bf98db724dfede..pull/502751/head))
-Merge: [`a04fd08a5197131e6434c12bb309108aaa6202a7`](https://github.com/NixOS/nixpkgs/commit/a04fd08a5197131e6434c12bb309108aaa6202a7)
-
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23494164340
+Copilot reviewed 1 out of 1 changed files in this pull request and generated 1 comment.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- jetbrains.idea
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.idea
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.idea
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.idea
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
