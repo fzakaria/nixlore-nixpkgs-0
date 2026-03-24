@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.indevolt-api: 1.2.2 -> 1.2.3
-Date: Tue, 24 Mar 2026 00:45:18 +0000
-Message-ID: <502885.patch.c987bdede7a4@nixpkgs.nixlore.dev>
-In-Reply-To: <502885@nixpkgs.nixlore.dev>
-References: <502885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: use toFile instead of passAsFile
+Date: Tue, 24 Mar 2026 00:46:54 +0000
+Message-ID: <502700.c4114651919@nixpkgs.nixlore.dev>
+In-Reply-To: <502700@nixpkgs.nixlore.dev>
+References: <502700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502885/commits/c987bdede7a40b6ddd5bac0ba0b3cd3e69f8ef42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502700#issuecomment-4114651919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/indevolt-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@booxter wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/indevolt-api/default.nix b/pkgs/development/python-modules/indevolt-api/default.nix
-index a71243a448df..c88df046d164 100644
---- a/pkgs/development/python-modules/indevolt-api/default.nix
-+++ b/pkgs/development/python-modules/indevolt-api/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "indevolt-api";
--  version = "1.2.2";
-+  version = "1.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Xirt";
-     repo = "indevolt-api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IDX7GgEDLryKTVIQM52hApI5Il+V7ay9usmL5FPc6vc=";
-+    hash = "sha256-l5O4Wn3TBG0grAVUnUJPvdavSka+7YX5cpQp7PzxuAg=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: booxter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: booxter is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
