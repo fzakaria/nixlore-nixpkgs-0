@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.33.1 -> 2.34.1
-Date: Tue, 24 Mar 2026 01:07:54 +0000
-Message-ID: <499976.c4114714365@nixpkgs.nixlore.dev>
-In-Reply-To: <499976@nixpkgs.nixlore.dev>
-References: <499976@nixpkgs.nixlore.dev>
+Subject: Re: [staging-next] chromium: fails to launch due to out of range read (SIGILL)
+Date: Tue, 24 Mar 2026 03:19:21 +0000
+Message-ID: <499982.c4115100014@nixpkgs.nixlore.dev>
+In-Reply-To: <499982@nixpkgs.nixlore.dev>
+References: <499982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499976#issuecomment-4114714365
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499982#issuecomment-4115100014
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think nix 2.34 has been backported yet?
+@emilylange has this been raised upstream? I would appreciate if this could be eventually fixed on chromium's side. It looks like this one was an unintentional violation, and the codebase looks like it at least *intends* to be `-fstrict-flex-array=1` clean, so I think there's a good chance that upstream is willing to fix this and possibly even eventually enforce it.
