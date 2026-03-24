@@ -1,49 +1,79 @@
-From: "sigboe" <sigboe@users.noreply.github.com>
+From: "sigboe" <sigboe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] winboat: Fix build by specifying dependency versions
-Date: Tue, 24 Mar 2026 22:29:17 +0000
-Message-ID: <503185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winboat: Update build unpinning nodejs and pinning Electron to v40 with Go 1.25 for guest server
+Date: Tue, 24 Mar 2026 22:29:18 +0000
+Message-ID: <503185.patch.e3c7fb832554@nixpkgs.nixlore.dev>
+In-Reply-To: <503185@nixpkgs.nixlore.dev>
+References: <503185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503185/commits/e3c7fb832554d581a4c078862f094980b3ca4423
 X-GitHub-Login: sigboe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #503112
-The issue listed is specifically for the windows guest server written in go, that broke when go was updated to 1.26. Specifying 1.25 again fixes the issue. Furthermore after successfully compiling the guest server, similar issues happen in the main Winboat package, where electron is updated from 40 to 41, which breaks node-abi, and also nodejs_24 is dropped in nixpkgs.unstable so an update to nodejs_25 is needed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Rexiel Scarlet <37258415+Rexcrazy804@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503185
-base-commit: 6214c690786d058d96962a791bf6d39c8c0276cf
+ pkgs/by-name/wi/winboat/guest-server.nix |  5 +++--
+ pkgs/by-name/wi/winboat/package.nix      | 10 ++++------
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/wi/winboat/guest-server.nix b/pkgs/by-name/wi/winboat/guest-server.nix
+index 8651c181da91..9413eeaff72e 100644
+--- a/pkgs/by-name/wi/winboat/guest-server.nix
++++ b/pkgs/by-name/wi/winboat/guest-server.nix
+@@ -1,9 +1,10 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   winboat,
+ }:
+-buildGoModule {
++
++buildGo125Module {
+   inherit (winboat) version src;
+   modRoot = "guest_server";
+   pname = "winboat-guest-server";
+diff --git a/pkgs/by-name/wi/winboat/package.nix b/pkgs/by-name/wi/winboat/package.nix
+index 838aa63d7790..c3d3efa6a501 100644
+--- a/pkgs/by-name/wi/winboat/package.nix
++++ b/pkgs/by-name/wi/winboat/package.nix
+@@ -1,8 +1,7 @@
+ {
+   lib,
+-  electron,
++  electron_40,
+   zip,
+-  nodejs_24,
+   makeWrapper,
+   udev,
+   usbutils,
+@@ -43,7 +42,6 @@ buildNpmPackage (finalAttrs: {
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+   npmDepsHash = "sha256-DLkI9a030uM2X1et94e4nd/HEyw5ugtK8NEAn/J8p9U=";
+-  nodejs = nodejs_24;
+   makeCacheWritable = true;
+ 
+   guest-server = pkgsCross.mingwW64.callPackage ./guest-server.nix { };
+@@ -61,8 +59,8 @@ buildNpmPackage (finalAttrs: {
+     node scripts/build.ts
+     npm exec electron-builder --linux -- \
+       --dir \
+-      -c.electronDist=${electron.dist} \
+-      -c.electronVersion=${electron.version}
++      -c.electronDist=${electron_40.dist} \
++      -c.electronVersion=${electron_40.version}
+   '';
+ 
+   installPhase = ''
+@@ -83,7 +81,7 @@ buildNpmPackage (finalAttrs: {
+     ln -sf $out/share/winboat/resources/data $out/share/winboat/data
+     ln -sf $out/share/winboat/resources/guest_server $out/share/winboat/guest_server
+ 
+-    makeWrapper ${electron}/bin/electron $out/bin/winboat \
++    makeWrapper ${electron_40}/bin/electron $out/bin/winboat \
+       --add-flag "$out/share/winboat/resources/app.asar" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --suffix PATH : ${
