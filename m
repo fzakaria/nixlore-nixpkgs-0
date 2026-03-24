@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] khal: 0.13.0 -> 0.14.0
-Date: Tue, 24 Mar 2026 20:51:05 +0000
-Message-ID: <503114.rc2984196100@nixpkgs.nixlore.dev>
-In-Reply-To: <503114.patch.7188cd2a6b9b@nixpkgs.nixlore.dev>
-References: <503114@nixpkgs.nixlore.dev> <503114.patch.7188cd2a6b9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 8.1.4 -> 8.1.6
+Date: Tue, 24 Mar 2026 20:51:33 +0000
+Message-ID: <503135.c4121282976@nixpkgs.nixlore.dev>
+In-Reply-To: <503135@nixpkgs.nixlore.dev>
+References: <503135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503114#discussion_r2984196100
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503135#issuecomment-4121282976
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix b/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +      pytest
-> +      pytest-cov
-> +    ];
-> +  };
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-cov
-
-```suggestion
-    pytest-cov-stub
-```
+@NixOS/nixpkgs-merge-bot merge
