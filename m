@@ -1,15 +1,15 @@
-From: "palfrey" <palfrey@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvm_22
-Date: Tue, 24 Mar 2026 12:29:53 +0000
-Message-ID: <487193.c4117857339@nixpkgs.nixlore.dev>
-In-Reply-To: <487193@nixpkgs.nixlore.dev>
-References: <487193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krita: 5.2.14 -> 6.0.0, switch to Qt6
+Date: Tue, 24 Mar 2026 12:55:33 +0000
+Message-ID: <487214.c4118031842@nixpkgs.nixlore.dev>
+In-Reply-To: <487214@nixpkgs.nixlore.dev>
+References: <487214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487193#issuecomment-4117857339
-X-GitHub-Login: palfrey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487214#issuecomment-4118031842
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixpkgs/unstable/llvm_22.aarch64-darwin looks fixed!
+OK, so upstream 6.0.0 "stable" is out, and it warns about being unstable when you try to build it with Qt6, which is fun... However, I really want KF5 gone by 26.05, so I think we should still get this in, and people that want the old version can use the flatpak or whatever.
