@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zabbix: Multiple versions
-Date: Tue, 24 Mar 2026 15:47:11 +0000
-Message-ID: <500344.c4119351223@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 15:47:24 +0000
+Message-ID: <500344.c4119353611@nixpkgs.nixlore.dev>
 In-Reply-To: <500344@nixpkgs.nixlore.dev>
 References: <500344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500344#issuecomment-4119351223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500344#issuecomment-4119353611
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 500344 --extra-nixpkgs-config '{ allowBroken = false
 Commit: `eaf0fa2e47193024d6a6cdf8211fa2a3db08daed`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :white_check_mark: 25 packages built:
 
