@@ -1,57 +1,45 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jupyter-repo2docker: fix build
-Date: Tue, 24 Mar 2026 02:18:02 +0000
-Message-ID: <502898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jupyter-repo2docker: fix build
+Date: Tue, 24 Mar 2026 02:18:03 +0000
+Message-ID: <502898.patch.b3a29bb6be90@nixpkgs.nixlore.dev>
+In-Reply-To: <502898@nixpkgs.nixlore.dev>
+References: <502898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502898/commits/b3a29bb6be904a4152ea457b9b023992302e607b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python313Packages.jupyter-repo2docker
-  - https://hydra.nixos.org/build/324750901
-  - https://hydra.nixos.org/build/324750903
-  - https://hydra.nixos.org/build/324750902
-  - https://hydra.nixos.org/build/324750900
-- python314Packages.jupyter-repo2docker
-  - https://hydra.nixos.org/build/324751157
-  - https://hydra.nixos.org/build/324751155
-  - https://hydra.nixos.org/build/324751156
-  - https://hydra.nixos.org/build/324751154
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502898
-base-commit: 3d7dbd665ee58abf3faece0076b7d10205a160fc
+ .../python-modules/jupyter-repo2docker/default.nix        | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
+index f624965d200c..f432f78011ab 100644
+--- a/pkgs/development/python-modules/jupyter-repo2docker/default.nix
++++ b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
+@@ -14,6 +14,7 @@
+   ruamel-yaml,
+   semver,
+   setuptools,
++  setuptools-scm,
+   toml,
+   traitlets,
+ }:
+@@ -30,9 +31,12 @@ buildPythonPackage rec {
+     hash = "sha256-9ZRew9DspRENxhqpWFTSdP8KcQQHA4vMMECLikt+nsw=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     chardet
+     docker
+     entrypoints
