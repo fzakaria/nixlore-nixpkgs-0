@@ -1,38 +1,29 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mupdf: xcbuild not required
-Date: Tue, 24 Mar 2026 08:02:43 +0000
-Message-ID: <502961.patch.0e95b2a61aee@nixpkgs.nixlore.dev>
-In-Reply-To: <502961@nixpkgs.nixlore.dev>
-References: <502961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.25.17 -> 1.25.19
+Date: Tue, 24 Mar 2026 08:03:50 +0000
+Message-ID: <502942.c4116162175@nixpkgs.nixlore.dev>
+In-Reply-To: <502942@nixpkgs.nixlore.dev>
+References: <502942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502961/commits/0e95b2a61aeeda0b4b3348fa025da991ec2a016f
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502942#issuecomment-4116162175
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mupdf/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+@StarryReverie wants to merge this PR.
 
-diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
-index 8decbcb600dd..0e14f518e7ba 100644
---- a/pkgs/by-name/mu/mupdf/package.nix
-+++ b/pkgs/by-name/mu/mupdf/package.nix
-@@ -35,7 +35,6 @@
-   enablePython ? false,
-   which,
-   swig,
--  xcbuild,
-   gitUpdater,
-   enableBarcode ? false,
-   # for passthru.tests
-@@ -135,7 +134,6 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     fixDarwinDylibNames
--    xcbuild
-   ];
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: StarryReverie is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: StarryReverie is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
