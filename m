@@ -1,15 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/getty: revert overzealous assertion
-Date: Tue, 24 Mar 2026 09:33:48 +0000
-Message-ID: <502957.merged.1774344828@nixpkgs.nixlore.dev>
-In-Reply-To: <502957@nixpkgs.nixlore.dev>
-References: <502957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: fix hash mismatch
+Date: Tue, 24 Mar 2026 09:35:08 +0000
+Message-ID: <502896.c4116713213@nixpkgs.nixlore.dev>
+In-Reply-To: <502896@nixpkgs.nixlore.dev>
+References: <502896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502957
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502896#issuecomment-4116713213
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44cf8e66f93c9cb03abc3e2a0ad08cdc60fa8eda.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502896`
+Commit: `f59c2aed6c17fe626d70a6e2d4a90d3b03bea425`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- fosrl-olm
+
+idk why this broke, but it builds just fine.
