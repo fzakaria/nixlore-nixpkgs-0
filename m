@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] super-productivity: 17.0.12 -> 17.2.1
-Date: Sun, 22 Mar 2026 21:51:33 +0000
-Message-ID: <491247.merged.1774216293@nixpkgs.nixlore.dev>
-In-Reply-To: <491247@nixpkgs.nixlore.dev>
-References: <491247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llrCUDA: init at 4.0.0
+Date: Tue, 24 Mar 2026 15:48:44 +0000
+Message-ID: <491184.c4119367013@nixpkgs.nixlore.dev>
+In-Reply-To: <491184@nixpkgs.nixlore.dev>
+References: <491184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491247
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491184#issuecomment-4119367013
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 98bf8103e311377ca1d648c22f56332756d89bb2.
+@GaetanLepage Can we get this also merged? It's the same situation as llr.
