@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-toml: 2.2.4 -> 2.3.0
-Date: Tue, 24 Mar 2026 22:21:43 +0000
-Message-ID: <503146.merged.1774390903@nixpkgs.nixlore.dev>
-In-Reply-To: <503146@nixpkgs.nixlore.dev>
-References: <503146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] obs-studio-plugins: update 6 plugins to latest
+Date: Tue, 24 Mar 2026 22:24:06 +0000
+Message-ID: <503182.c4121800228@nixpkgs.nixlore.dev>
+In-Reply-To: <503182@nixpkgs.nixlore.dev>
+References: <503182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503146
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503182#issuecomment-4121800228
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22c2bff7e7b388b8dffcf49b6974f22d23369887.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6619
