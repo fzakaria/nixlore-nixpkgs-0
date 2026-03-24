@@ -1,15 +1,17 @@
-From: "sam-tee" <sam-tee@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprgrass: 0.8.2-unstable-2025-10-08 -> 0.54.2
-Date: Tue, 24 Mar 2026 14:52:05 +0000
-Message-ID: <502329.c4118932449@nixpkgs.nixlore.dev>
-In-Reply-To: <502329@nixpkgs.nixlore.dev>
-References: <502329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.67 -> 3.16.69
+Date: Tue, 24 Mar 2026 15:09:31 +0000
+Message-ID: <502233.r4000029188@nixpkgs.nixlore.dev>
+In-Reply-To: <502233@nixpkgs.nixlore.dev>
+References: <502233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502329#issuecomment-4118932449
-X-GitHub-Login: sam-tee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502233#pullrequestreview-4000029188
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the deletion was accidental - sorry about that. Should I open a new PR with all the changes in one commit or is there something else I should do?
+Approved.
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
