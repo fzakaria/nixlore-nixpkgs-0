@@ -1,27 +1,15 @@
 From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blender: 5.0.1 -> 5.1.0
-Date: Tue, 24 Mar 2026 14:46:25 +0000
-Message-ID: <502842.rc2982142160@nixpkgs.nixlore.dev>
-In-Reply-To: <502842.patch.87bc1235066a@nixpkgs.nixlore.dev>
-References: <502842@nixpkgs.nixlore.dev> <502842.patch.87bc1235066a@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 14:46:30 +0000
+Message-ID: <502842.r3999835062@nixpkgs.nixlore.dev>
+In-Reply-To: <502842@nixpkgs.nixlore.dev>
+References: <502842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502842#discussion_r2982142160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502842#pullrequestreview-3999835062
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-> @@ -117,16 +118,22 @@ in
-> [...]
-> +    # Blender actually wants a more recent version of eigen. However, the
-> +    # ceres-solver dependency propagates eigen 3 and appears to be incompatible
-> +    # with more recent versions.
-> +    ./eigen-3-compat.patch
-> +  ]
->    # Minimal backport of hiprt 3.x support from https://projects.blender.org/blender/blender/pulls/144889
-> -  patches = lib.optional rocmSupport ./hiprt-3-compat.patch;
-> +  ++ lib.optional rocmSupport ./hiprt-3-compat.patch;
-
-`nix-build pkgsRocm.blender` fails to apply this patch (and removing it results in a build failure), so the patch needs to be updated.
+Changes requested.
