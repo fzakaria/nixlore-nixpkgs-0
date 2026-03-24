@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.21 -> 8.4.26
-Date: Tue, 24 Mar 2026 16:43:40 +0000
-Message-ID: <502681.merged.1774370620@nixpkgs.nixlore.dev>
-In-Reply-To: <502681@nixpkgs.nixlore.dev>
-References: <502681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: compile pyc at build time
+Date: Tue, 24 Mar 2026 16:44:00 +0000
+Message-ID: <502666.c4119767483@nixpkgs.nixlore.dev>
+In-Reply-To: <502666@nixpkgs.nixlore.dev>
+References: <502666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502681
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502666#issuecomment-4119767483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abbe66b56fcc57ea2687af82878a819ec45f8800.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-502666-to-release-25.11 origin/release-25.11
+cd .worktree/backport-502666-to-release-25.11
+git switch --create backport-502666-to-release-25.11
+git cherry-pick -x 207cdb9ef119dc60a7431e03d48b210c9bf24fbc
+```
