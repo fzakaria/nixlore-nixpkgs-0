@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fmt_12: 12.0.0 -> 12.1.0
-Date: Tue, 24 Mar 2026 16:32:29 +0000
-Message-ID: <503095.closed.1774369949@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 16:32:31 +0000
+Message-ID: <503095.reopened.1774369951@nixpkgs.nixlore.dev>
 In-Reply-To: <503095@nixpkgs.nixlore.dev>
 References: <503095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
