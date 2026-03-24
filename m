@@ -1,31 +1,17 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prmers: 4.18.00-alpha -> 4.18.02-alpha
-Date: Tue, 24 Mar 2026 20:41:52 +0000
-Message-ID: <503086.r4002153919@nixpkgs.nixlore.dev>
-In-Reply-To: <503086@nixpkgs.nixlore.dev>
-References: <503086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apiflask: 3.0.2 -> 3.1.0
+Date: Tue, 24 Mar 2026 20:42:11 +0000
+Message-ID: <503057.r4002155439@nixpkgs.nixlore.dev>
+In-Reply-To: <503057@nixpkgs.nixlore.dev>
+References: <503057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503086#pullrequestreview-4002153919
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503057#pullrequestreview-4002155439
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503086`
-Commit: `9ce2539b62f1a809976d1935fa1ac2daefb4adb4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prmers
-
-Reviewed-by: dstremur <dstremur@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
