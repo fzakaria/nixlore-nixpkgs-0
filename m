@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prmers: 4.18.00-alpha -> 4.18.02-alpha
-Date: Tue, 24 Mar 2026 16:02:07 +0000
-Message-ID: <503086.patch.9ce2539b62f1@nixpkgs.nixlore.dev>
-In-Reply-To: <503086@nixpkgs.nixlore.dev>
-References: <503086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simulide: migrate versions to wrappers
+Date: Tue, 24 Mar 2026 16:03:55 +0000
+Message-ID: <503087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503086/commits/9ce2539b62f1a809976d1935fa1ac2daefb4adb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503087
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prmers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prmers/package.nix b/pkgs/by-name/pr/prmers/package.nix
-index 2a6d309ed209..98935ac3e454 100644
---- a/pkgs/by-name/pr/prmers/package.nix
-+++ b/pkgs/by-name/pr/prmers/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prmers";
--  version = "4.18.00-alpha";
-+  version = "4.18.02-alpha";
- 
-   src = fetchFromGitHub {
-     owner = "cherubrock-seb";
-     repo = "PrMers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FoZd/eBXnHGUZxJ206ExaBuHwzAYyylf+3sE6xPot5I=";
-+    hash = "sha256-0vzJDt/c21m+QvKbgP3LWYGopJAqz6zfD6+JakwYGwA=";
-   };
- 
-   enableParallelBuilding = true;
+This pull request refactors the way different versions of the `simulide` package are defined and included in the package set. Instead of defining version-specific variants in the main `all-packages.nix` file, each version now has its own dedicated package file, simplifying maintenance and improving clarity.
+
+**Refactoring and modularization of `simulide` package versions:**
+
+* Added new package files for each version of `simulide` (`0.4.15`, `1.0.0`, `1.1.0`, `1.2.0`) in the `pkgs/by-name/si/` directory, each overriding the base `simulide` package with the appropriate version and name.
+
+* Removed the direct version-specific `simulide` package definitions from `pkgs/top-level/all-packages.nix`, likely in preparation for referencing the new modular package files elsewhere.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503087
+base-commit: ad5bfc8766463179d4d0216dd6a758f89d65c4af
