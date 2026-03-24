@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: compile pyc at build time
-Date: Tue, 24 Mar 2026 16:43:22 +0000
-Message-ID: <502666.merged.1774370602@nixpkgs.nixlore.dev>
-In-Reply-To: <502666@nixpkgs.nixlore.dev>
-References: <502666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.21 -> 8.4.26
+Date: Tue, 24 Mar 2026 16:43:40 +0000
+Message-ID: <502681.merged.1774370620@nixpkgs.nixlore.dev>
+In-Reply-To: <502681@nixpkgs.nixlore.dev>
+References: <502681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502666
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502681
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c9666ab28e315f1cf459350378e89b1875f7598.
+Merged into master as abbe66b56fcc57ea2687af82878a819ec45f8800.
