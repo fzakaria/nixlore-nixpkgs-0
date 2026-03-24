@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint-plugins.tflint-ruleset-aws: 0.45.0 -> 0.46.0
-Date: Tue, 24 Mar 2026 20:59:41 +0000
-Message-ID: <502937.r4002259696@nixpkgs.nixlore.dev>
-In-Reply-To: <502937@nixpkgs.nixlore.dev>
-References: <502937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempo: 2.10.2 -> 2.10.3
+Date: Tue, 24 Mar 2026 21:00:30 +0000
+Message-ID: <502941.r4002263242@nixpkgs.nixlore.dev>
+In-Reply-To: <502941@nixpkgs.nixlore.dev>
+References: <502941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502937#pullrequestreview-4002259696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502941#pullrequestreview-4002263242
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
