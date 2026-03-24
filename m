@@ -1,51 +1,121 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {python3Packages.,lib}dynd: drop
-Date: Tue, 24 Mar 2026 00:06:44 +0000
-Message-ID: <502867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dynd: drop
+Date: Tue, 24 Mar 2026 00:06:45 +0000
+Message-ID: <502867.patch.c356f7c8bdaa@nixpkgs.nixlore.dev>
+In-Reply-To: <502867@nixpkgs.nixlore.dev>
+References: <502867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502867/commits/c356f7c8bdaa995d889853038e82c166edf33a9b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- part of #445447
-  - broken since Sep 23, 2025
-  - does not compile
-  - upstream seem dead
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502867
-base-commit: 67fd866cc2e4b953e96c265ab3103a8c1bea7b1f
+ .../python-modules/dynd/default.nix           | 69 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 71 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/dynd/default.nix
+
+diff --git a/pkgs/development/python-modules/dynd/default.nix b/pkgs/development/python-modules/dynd/default.nix
+deleted file mode 100644
+index e3a9a8425fcb..000000000000
+--- a/pkgs/development/python-modules/dynd/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  cython,
+-  numpy,
+-  libdynd,
+-  fetchpatch,
+-  cmake,
+-  fetchFromGitHub,
+-  pythonAtLeast,
+-}:
+-
+-buildPythonPackage rec {
+-  version = "0.7.2";
+-  format = "setuptools";
+-  pname = "dynd";
+-
+-  disabled = pythonAtLeast "3.11";
+-
+-  src = fetchFromGitHub {
+-    owner = "libdynd";
+-    repo = "dynd-python";
+-    rev = "v${version}";
+-    sha256 = "19igd6ibf9araqhq9bxmzbzdz05vp089zxvddkiik3b5gb7l17nh";
+-  };
+-
+-  patches = [
+-    # Fix numpy compatibility
+-    # https://github.com/libdynd/dynd-python/issues/746
+-    (fetchpatch {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/numpy-compatibility.patch?h=python-dynd&id=e626acabd041069861311f314ac3dbe9e6fd24b7";
+-      sha256 = "sha256-oA/3G8CGeDhiYXbNX+G6o3QSb7rkKItuCDCbnK3Rt10=";
+-      name = "numpy-compatibility.patch";
+-    })
+-  ];
+-
+-  # setup.py invokes git on build but we're fetching a tarball, so
+-  # can't retrieve git version. We hardcode:
+-  preConfigure = ''
+-    substituteInPlace setup.py --replace "ver = check_output(['git', 'describe', '--dirty'," "ver = '${version}'"
+-    substituteInPlace setup.py --replace "'--always', '--match', 'v*']).decode('ascii').strip('\n')" ""
+-  '';
+-
+-  dontUseCmakeConfigure = true;
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [
+-    cython
+-    libdynd.dev
+-  ];
+-
+-  propagatedBuildInputs = [
+-    libdynd
+-    numpy
+-  ];
+-
+-  #  ModuleNotFoundError: No module named 'dynd.config'
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "dynd" ];
+-
+-  meta = {
+-    homepage = "http://libdynd.org";
+-    license = lib.licenses.bsd2;
+-    description = "Python exposure of dynd";
+-    maintainers = with lib.maintainers; [ teh ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index dd93153c605a..070b98284fbf 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -185,6 +185,7 @@ mapAliases {
+   dogpile_cache = throw "'dogpile_cache' has been renamed to/replaced by 'dogpile-cache'"; # Converted to throw 2025-10-29
+   duckduckgo-search = throw "duckduckgo-search was renamed to ddgs, use ddgs instead"; # added 2025-10-20
+   dukpy = throw "'dukpy' was removed as the only consumer pyload-ng was removed"; # added 2026-03-21
++  dynd = throw "'dynd' has been removed due to lack of maintenance"; # added 2026-03-24
+   easyeda2ato = throw "easyeda2ato as been removed in favor of atopile-easyda2kicad"; # added 2025-06-08
+   EasyProcess = throw "'EasyProcess' has been renamed to/replaced by 'easyprocess'"; # Converted to throw 2025-10-29
+   editdistance-s = throw "editdistance-s has been removed since it was added solely for the identity package, which has moved on to ukkonen"; # added 2025-08-04
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d08f34e023de..33992b7ce72a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4819,8 +4819,6 @@ self: super: with self; {
+ 
+   dynalite-panel = callPackage ../development/python-modules/dynalite-panel { };
+ 
+-  dynd = callPackage ../development/python-modules/dynd { };
+-
+   e2b = callPackage ../development/python-modules/e2b { };
+ 
+   e2b-code-interpreter = callPackage ../development/python-modules/e2b-code-interpreter { };
