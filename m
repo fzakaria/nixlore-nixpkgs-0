@@ -1,29 +1,29 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.16.4 -> 0.16.5
-Date: Tue, 24 Mar 2026 15:11:39 +0000
-Message-ID: <502912.c4119075067@nixpkgs.nixlore.dev>
-In-Reply-To: <502912@nixpkgs.nixlore.dev>
-References: <502912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-branchless: fix fetchCargoVendor path, add version check, fix license
+Date: Tue, 24 Mar 2026 15:11:46 +0000
+Message-ID: <503055.c4119075765@nixpkgs.nixlore.dev>
+In-Reply-To: <503055@nixpkgs.nixlore.dev>
+References: <503055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502912#issuecomment-4119075067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503055#issuecomment-4119075765
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ereslibre wants to merge this PR.
+@bryango wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
+- :x: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ereslibre is a maintainer of all touched packages.
+- :white_check_mark: bryango is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bryango is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:x: Pull Request could not be merged (#305350)
