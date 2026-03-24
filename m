@@ -1,17 +1,17 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elastic: 1.0.1 -> 1.0.2
-Date: Tue, 24 Mar 2026 13:33:08 +0000
-Message-ID: <502725.c4118354973@nixpkgs.nixlore.dev>
-In-Reply-To: <502725@nixpkgs.nixlore.dev>
-References: <502725@nixpkgs.nixlore.dev>
+Subject: Re: stremio-linux-shell: Unable to build 1.0.0-beta.13
+Date: Tue, 24 Mar 2026 13:41:13 +0000
+Message-ID: <503024.c4118411750@nixpkgs.nixlore.dev>
+In-Reply-To: <503024@nixpkgs.nixlore.dev>
+References: <503024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502725#issuecomment-4118354973
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503024#issuecomment-4118411750
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You didn’t update the `hash =`.
+> Nice. How can i test this on a flake based setup?
 
-:see_no_evil:
+Maybe this helps? https://astrid.tech/2022/11/03/0/overlay-nixpkgs-pr/
