@@ -1,31 +1,27 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/beszel: fix agent status check
-Date: Tue, 24 Mar 2026 09:37:33 +0000
-Message-ID: <502981.patch.1f783011e711@nixpkgs.nixlore.dev>
-In-Reply-To: <502981@nixpkgs.nixlore.dev>
-References: <502981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citations: 0.9.0 -> 0.10.0
+Date: Tue, 24 Mar 2026 09:39:06 +0000
+Message-ID: <502730.c4116737325@nixpkgs.nixlore.dev>
+In-Reply-To: <502730@nixpkgs.nixlore.dev>
+References: <502730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502981/commits/1f783011e7114f5004f8d2b244f530a39e88991c
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502730#issuecomment-4116737325
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7097ba9d3a31d902e6acff965535ae53b37981a)
----
- nixos/tests/beszel.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/beszel.nix b/nixos/tests/beszel.nix
-index d97108ac2c00..fbc6418c985a 100644
---- a/nixos/tests/beszel.nix
-+++ b/nixos/tests/beszel.nix
-@@ -114,6 +114,6 @@
-         agentHost.succeed("/run/current-system/specialisation/agent/bin/switch-to-configuration switch")
-         agentHost.wait_for_unit("beszel-agent.service")
-         agentHost.wait_until_succeeds("journalctl -eu beszel-agent --grep 'SSH connection established'")
--        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | grep agentHost')
-+        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | jq -e \'.items[].status == "up"\' ')
-     '';
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502730`
+Commit: `1502a78157a8d1f3ca93eb23268fb09edbe69d6b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- citations
