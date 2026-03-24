@@ -1,39 +1,24 @@
-From: "PRESFIL" <PRESFIL@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] czkawka: Add Krokiet .desktop, icon and metainfo
-Date: Tue, 24 Mar 2026 19:22:29 +0000
-Message-ID: <503126.patch.5c6854542132@nixpkgs.nixlore.dev>
-In-Reply-To: <503126@nixpkgs.nixlore.dev>
-References: <503126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mastodon: 4.5.7 -> 4.5.8
+Date: Tue, 24 Mar 2026 19:23:00 +0000
+Message-ID: <503127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503126/commits/5c68545421329eb51fb30b784c7fc53feec3af2f
-X-GitHub-Login: PRESFIL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503127
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cz/czkawka/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #503089.
 
-diff --git a/pkgs/by-name/cz/czkawka/package.nix b/pkgs/by-name/cz/czkawka/package.nix
-index 2c7743971002..40ac61c8f8b5 100644
---- a/pkgs/by-name/cz/czkawka/package.nix
-+++ b/pkgs/by-name/cz/czkawka/package.nix
-@@ -71,10 +71,16 @@ let
- 
-     # Desktop items, icons and metainfo are not installed automatically
-     postInstall = ''
-+      # Czkawka
-       install -Dm444 -t $out/share/applications data/com.github.qarmin.czkawka.desktop
-       install -Dm444 -t $out/share/icons/hicolor/scalable/apps data/icons/com.github.qarmin.czkawka.svg
-       install -Dm444 -t $out/share/icons/hicolor/scalable/apps data/icons/com.github.qarmin.czkawka-symbolic.svg
-       install -Dm444 -t $out/share/metainfo data/com.github.qarmin.czkawka.metainfo.xml
-+
-+      # Krokiet
-+      install -Dm444 -t $out/share/applications data/io.github.qarmin.krokiet.desktop
-+      install -Dm444 -t $out/share/icons/hicolor/scalable/apps data/icons/io.github.qarmin.krokiet.svg
-+      install -Dm444 -t $out/share/metainfo data/io.github.qarmin.krokiet.metainfo.xml
-     '';
-     dontWrapGApps = true;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503127
+base-commit: e48985617670d5ef2ab89e5e200e8c753c66c198
