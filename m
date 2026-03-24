@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-03-05 -> 0-unstable-2026-03-21
-Date: Tue, 24 Mar 2026 17:39:29 +0000
-Message-ID: <502265.merged.1774373969@nixpkgs.nixlore.dev>
-In-Reply-To: <502265@nixpkgs.nixlore.dev>
-References: <502265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hologram: drop
+Date: Tue, 24 Mar 2026 19:41:16 +0000
+Message-ID: <502161.r4001846475@nixpkgs.nixlore.dev>
+In-Reply-To: <502161@nixpkgs.nixlore.dev>
+References: <502161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502265
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502161#pullrequestreview-4001846475
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f37d1b7dedc9657004027fa101fc2c0b781e133.
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
