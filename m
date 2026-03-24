@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.18 -> 0.3.19
-Date: Tue, 24 Mar 2026 09:06:34 +0000
-Message-ID: <502635.merged.1774343194@nixpkgs.nixlore.dev>
-In-Reply-To: <502635@nixpkgs.nixlore.dev>
-References: <502635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.21 -> 8.4.26
+Date: Tue, 24 Mar 2026 09:24:29 +0000
+Message-ID: <502681.r3997590256@nixpkgs.nixlore.dev>
+In-Reply-To: <502681@nixpkgs.nixlore.dev>
+References: <502681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502635
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502681#pullrequestreview-3997590256
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 833d8e21191db3bdec9ffd8cbb68a62270bb7783.
+Approved.
+
+Thank you so much!!!!
+
+Reviewed-by: osbm <osbm@users.noreply.github.com>
