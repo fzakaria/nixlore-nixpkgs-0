@@ -1,17 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "takac" <takac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages{,_latest}: drop and throw
-Date: Tue, 24 Mar 2026 18:46:12 +0000
-Message-ID: <496365.c4120597395@nixpkgs.nixlore.dev>
-In-Reply-To: <496365@nixpkgs.nixlore.dev>
-References: <496365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codefresh: 0.89.6 -> 1.0.6
+Date: Tue, 24 Mar 2026 19:38:26 +0000
+Message-ID: <496190.r4001831702@nixpkgs.nixlore.dev>
+In-Reply-To: <496190@nixpkgs.nixlore.dev>
+References: <496190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496365#issuecomment-4120597395
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496190#pullrequestreview-4001831702
+X-GitHub-Login: takac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been a while. Finally found the time to sit down and update the docs and fix merge conflicts(from a PR that should not have touched the aliases file, but I digress). Looking good to go for 26.05, barring whatever changes the BEAM maintainers need to do with their docs to remove node2nix mentions.
+Approved.
 
-I'm pretty sure I did the documentation redirects properly, lmk if I haven't.
+Reviewed-by: takac <takac@users.noreply.github.com>
