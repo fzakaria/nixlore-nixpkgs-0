@@ -1,42 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.aiotedee: 0.2.25 -> 0.2.27
-Date: Tue, 24 Mar 2026 19:40:46 +0000
-Message-ID: <503130.patch.bbb182d06da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.greenplanet-energy-api: 0.1.8 -> 0.1.10
+Date: Tue, 24 Mar 2026 19:40:47 +0000
+Message-ID: <503130.patch.0c3090038d61@nixpkgs.nixlore.dev>
 In-Reply-To: <503130@nixpkgs.nixlore.dev>
 References: <503130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503130/commits/bbb182d06da85332db1212a7cb3f7be3cae454ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503130/commits/0c3090038d6170eb9b4d1d5973066f494ab5d6f0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/aiotedee/compare/v0.2.25...v0.2.27
+Diff: https://github.com/petschni/greenplanet-energy-api/compare/v0.1.8...v0.1.10
 
-Changelog: https://github.com/zweckj/aiotedee/releases/tag/v0.2.27
+Changelog: https://github.com/petschni/greenplanet-energy-api/releases/tag/v0.1.10
 ---
- pkgs/development/python-modules/aiotedee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/greenplanet-energy-api/default.nix    | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiotedee/default.nix b/pkgs/development/python-modules/aiotedee/default.nix
-index 7499922ce215..51e9fa355e31 100644
---- a/pkgs/development/python-modules/aiotedee/default.nix
-+++ b/pkgs/development/python-modules/aiotedee/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/greenplanet-energy-api/default.nix b/pkgs/development/python-modules/greenplanet-energy-api/default.nix
+index 5aa98eb06ffb..c885c2c9fb62 100644
+--- a/pkgs/development/python-modules/greenplanet-energy-api/default.nix
++++ b/pkgs/development/python-modules/greenplanet-energy-api/default.nix
+@@ -12,14 +12,14 @@
  
- buildPythonPackage rec {
-   pname = "aiotedee";
--  version = "0.2.25";
-+  version = "0.2.27";
+ buildPythonPackage (finalAttrs: {
+   pname = "greenplanet-energy-api";
+-  version = "0.1.8";
++  version = "0.1.10";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "aiotedee";
-     tag = "v${version}";
--    hash = "sha256-xVZrXKJXQd+Jklka+LGA/q+vgQqsVH+prboM6G3CWWg=";
-+    hash = "sha256-yN5v/kZ3oX3HYqgQR33gyCkGkHaAdPpP1Q9Q0eavJJs=";
+     owner = "petschni";
+     repo = "greenplanet-energy-api";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ffmb4UUVfFhSNAy3Fq+3ERYSfD09JnrR8rKUV0sXjNI=";
++    hash = "sha256-2Maz/deWoHO92ed+k7EqJg6KhdARHl46IN/d/6E3W8E=";
    };
  
    build-system = [ setuptools ];
+@@ -35,6 +35,11 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # connects to mein.green-planet-energy.de
++    "test_get_electricity_prices_timeout"
++  ];
++
+   pythonImportsCheck = [ "greenplanet_energy_api" ];
+ 
+   meta = {
