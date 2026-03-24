@@ -1,36 +1,34 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] varnish60: 6.0.16 -> 6.0.17
-Date: Tue, 24 Mar 2026 20:45:14 +0000
-Message-ID: <503151.patch.84f04dbd3299@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] varnish77: mark as vulnerable to VSV00018
+Date: Tue, 24 Mar 2026 20:45:15 +0000
+Message-ID: <503151.patch.7dc80f0704d8@nixpkgs.nixlore.dev>
 In-Reply-To: <503151@nixpkgs.nixlore.dev>
 References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/84f04dbd32996711bb98dd3c2929275522012705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/7dc80f0704d8012fb37a3fed44d61f5f0211c00b
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes VSV00018
-
-(cherry picked from commit 0ab20072e11449a0ecfcbfda342cc13bf40d2b28)
+https://vinyl-cache.org/security/VSV00018.html
+(cherry picked from commit a4b3c2693d7ea501c3bcb36e5a473fb380410a2e)
 ---
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/varnish/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 8c0c71cd16fe..1faf059c808a 100644
+index 1faf059c808a..7d21f511052e 100644
 --- a/pkgs/servers/varnish/default.nix
 +++ b/pkgs/servers/varnish/default.nix
-@@ -109,8 +109,8 @@ in
- {
-   # EOL (LTS) TBA
-   varnish60 = common {
--    version = "6.0.16";
--    hash = "sha256-ZVJxDHp9LburwlJ1LCR5CKPRaSbNixiEch/l3ZP0QyQ=";
-+    version = "6.0.17";
-+    hash = "sha256-CVmHd1hCDFE/WIZqjc1TfX1O2RqFetdNSO4ihmXoL5k=";
-   };
-   # EOL 2026-03-15
-   varnish77 = common {
+@@ -103,6 +103,9 @@ let
+         license = lib.licenses.bsd2;
+         teams = [ lib.teams.flyingcircus ];
+         platforms = lib.platforms.unix;
++        knownVulnerabilities = lib.optionals (lib.versions.major version == "7") [
++          "VSV00018: https://vinyl-cache.org/security/VSV00018.html"
++        ];
+       };
+     };
+ in
