@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf_data_converter: 0-unstable-2024-10-14 -> 0-unstable-2026-03-10
-Date: Tue, 24 Mar 2026 17:58:19 +0000
-Message-ID: <502736.r4001237800@nixpkgs.nixlore.dev>
-In-Reply-To: <502736@nixpkgs.nixlore.dev>
-References: <502736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.0.1 -> 4.0.1rc3
+Date: Tue, 24 Mar 2026 18:30:01 +0000
+Message-ID: <502960.c4120494136@nixpkgs.nixlore.dev>
+In-Reply-To: <502960@nixpkgs.nixlore.dev>
+References: <502960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502736#pullrequestreview-4001237800
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502960#issuecomment-4120494136
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Regression
