@@ -1,51 +1,50 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockbench: 5.0.7 -> 5.1.1
-Date: Tue, 24 Mar 2026 19:46:29 +0000
-Message-ID: <503128.c4120922534@nixpkgs.nixlore.dev>
-In-Reply-To: <503128@nixpkgs.nixlore.dev>
-References: <503128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre-web: Enable easy inclusion of optional runtime deps
+Date: Tue, 24 Mar 2026 19:46:49 +0000
+Message-ID: <503133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503128#issuecomment-4120922534
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503133
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Requested by a user.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Blocked by calibre-web not building (without these changes).
 
-Command: `nixpkgs-review pr 503128`
-Commit: [`d65bb47e8c7ab619314316a63efaec84b6d3e04a`](https://github.com/NixOS/nixpkgs/commit/d65bb47e8c7ab619314316a63efaec84b6d3e04a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d65bb47e8c7ab619314316a63efaec84b6d3e04a..pull/503128/head))
-Merge: [`f7205a3e736179202cb68487ae07565cd6a37066`](https://github.com/NixOS/nixpkgs/commit/f7205a3e736179202cb68487ae07565cd6a37066)
+## Things done
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23508522646
+- Built on platform:
+  - [ ] x86_64-linux: `nix-build --arg withComics true --arg withGdrive true --arg withGmail true --arg withKobo true --arg withLdap true --arg withMetadata true --arg withOauth true --attr calibre-web`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blockbench
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blockbench
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- blockbench
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- blockbench
+GitHub: https://github.com/NixOS/nixpkgs/pull/503133
+base-commit: cb1b7355d9afbc841890c74c482bbec53c77f2cd
