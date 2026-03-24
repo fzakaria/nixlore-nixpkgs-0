@@ -1,15 +1,42 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] [Backport release-25.11] penpot-desktop: 0.18.1 -> 0.23.0 (#485725)
-Date: Tue, 24 Mar 2026 20:45:48 +0000
-Message-ID: <503151.patch.339e6f7841d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] koodo-reader: 2.0.9 -> 2.2.2
+Date: Tue, 24 Mar 2026 20:45:49 +0000
+Message-ID: <503151.patch.1ef8f6601704@nixpkgs.nixlore.dev>
 In-Reply-To: <503151@nixpkgs.nixlore.dev>
 References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/339e6f7841d6a785c1ca468e02cd0be88db5604e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/1ef8f66017042596ab2502b57e6b0e302a7cc608
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 339e6f7841d6a785c1ca468e02cd0be88db5604e is a merge and has no patch of its own.]
+Diff: https://github.com/troyeguo/koodo-reader/compare/v2.0.9...v2.2.2
+
+Changelog: https://github.com/troyeguo/koodo-reader/releases/tag/v2.2.2
+(cherry picked from commit 27e9fae5e86a52024bbb183f86293be82adc2552)
+---
+ pkgs/by-name/ko/koodo-reader/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ko/koodo-reader/package.nix b/pkgs/by-name/ko/koodo-reader/package.nix
+index 34f6ebf93089..34644fbbf6b9 100644
+--- a/pkgs/by-name/ko/koodo-reader/package.nix
++++ b/pkgs/by-name/ko/koodo-reader/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "koodo-reader";
+-  version = "2.0.9";
++  version = "2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "troyeguo";
+     repo = "koodo-reader";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t93yRd9TrtGZogjpSy0Bse0cM5BFyMaSxFYQFZZyvPM=";
++    hash = "sha256-qfDqatv2OieVcgSzEW+ISbAwNyDTsWTynaxIR3lz1Uo=";
+   };
+ 
+   patches = [
