@@ -1,29 +1,37 @@
-From: "mitchallain" <mitchallain@users.noreply.github.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] fmt_12: 12.0.0 -> 12.1.0
-Date: Tue, 24 Mar 2026 16:38:43 +0000
-Message-ID: <503097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fmt: 12.0.0 -> 12.1.0
+Date: Tue, 24 Mar 2026 16:38:44 +0000
+Message-ID: <503097.patch.d0618a00c724@nixpkgs.nixlore.dev>
+In-Reply-To: <503097@nixpkgs.nixlore.dev>
+References: <503097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503097/commits/d0618a00c724cf32c1450a949f708dc65264cb15
 X-GitHub-Login: mitchallain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Backport of #473178 (commit c0d952e0dbf3) to `release-25.11`.
-
-Update `fmt_12` from 12.0.0 to 12.1.0. This fixes a clang-tidy failure when processing files that include `fmt/std.h` with clang 19+ ([fmtlib/fmt#4552](https://github.com/fmtlib/fmt/issues/4552)).
-
 Changelog: https://github.com/fmtlib/fmt/releases/tag/12.1.0
 
-## Things done
+Closes #465179
 
-- [x] Built on x86_64-linux
-- [x] All 21 upstream tests pass
-- [x] Verified commit exists on `master`
-
+(cherry picked from commit c0d952e0dbf38c6e286c64644c2daf6bb8175f53)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503097
-base-commit: c8b8f3d62a7e04bb3f318f64661cf3a386c6f948
+ pkgs/development/libraries/fmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index 281acff35b35..3b9a89e670f4 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -99,7 +99,7 @@ in
+   };
+ 
+   fmt_12 = generic {
+-    version = "12.0.0";
+-    hash = "sha256-AZDmIeU1HbadC+K0TIAGogvVnxt0oE9U6ocpawIgl6g=";
++    version = "12.1.0";
++    hash = "sha256-ZmI1Dv0ZabPlxa02OpERI47jp7zFfjpeWCy1WyuPYZ0=";
+   };
+ }
