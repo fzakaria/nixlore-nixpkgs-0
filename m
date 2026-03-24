@@ -1,15 +1,19 @@
-From: "nadja-y" <nadja-y@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildLakePackage, leanPackages: init
-Date: Tue, 24 Mar 2026 10:45:06 +0000
-Message-ID: <497946.c4117181037@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 10:58:28 +0000
+Message-ID: <497946.c4117269992@nixpkgs.nixlore.dev>
 In-Reply-To: <497946@nixpkgs.nixlore.dev>
 References: <497946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497946#issuecomment-4117181037
-X-GitHub-Login: nadja-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497946#issuecomment-4117269992
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xhalo32 The .olean files are the primary consumable artifact by default — this is what `import` resolves against, and what every distribution mechanism in the Lean ecosystem ships. Mathlib is resolutely classical; most of its content is `noncomputable` and produces no native code by construction. The weak-minimax test in this PR builds both a library and an executable against mathlib without static library pre-compilation. The assertion that the package "cannot be consumed without recompiling" ([comment](https://github.com/NixOS/nixpkgs/pull/497946#issuecomment-4115658498)) is not borne out by the evidence.
+That is true, your weak-minimax test demonstrates that building the executable is working and I totally get if this is sufficient for the nix builder. However we should consider the developer side of things too: running lake build in your weak-minimax example would not integrate lake and nix seamlessly with the current setup.
+
+To recap: my goal is to get a local lake development environment where I can write Lean code that depends on mathlib e.g. without having to compile all of mathlib locally (even if the olean files are built and cached). This would greatly advance the use cases for the average developer working with lean to package their library with nix. It gives reproducibility and enables a development environment with better caching support than what is currently available.
+
+Thanks for your patience @nadja-y! I'm still a bit unfamiliar with the nixpkgs-way to support a new language ecosystem.
