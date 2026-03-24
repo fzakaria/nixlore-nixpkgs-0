@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siflfran" <siflfran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.serialx: 1.0.0 -> 1.1.1
-Date: Tue, 24 Mar 2026 13:42:39 +0000
-Message-ID: <503058.patch.2e60a91ce9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <503058@nixpkgs.nixlore.dev>
-References: <503058@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_netbird_0.65.3_=E2=86=92_0.67.0?=
+Date: Tue, 24 Mar 2026 14:00:49 +0000
+Message-ID: <503059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503058/commits/2e60a91ce9d01d70e77c733337a3453e6bf60074
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503059
+X-GitHub-Login: siflfran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/serialx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/serialx/default.nix b/pkgs/development/python-modules/serialx/default.nix
-index 868ea9a7b96d..b65ddd007393 100644
---- a/pkgs/development/python-modules/serialx/default.nix
-+++ b/pkgs/development/python-modules/serialx/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "serialx";
--  version = "1.0.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "puddly";
-     repo = "serialx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QYeEtdG3neRRloXOW7cKVyrsGZ5FrKOXs8gfjdyjpIQ=";
-+    hash = "sha256-u9+ffkZLfWt98bmPdnpWaziSpsBWDjvrUJprq1FJimI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+- Unstable (26.05)
+
+### Package name
+
+netbird
+
+### Upstream version
+
+0.67.0
+
+### Nixpkgs version
+
+0.65.3
+
+### Changelog
+
+https://github.com/netbirdio/netbird/releases/tag/v0.67.0
+
+### Additional context
+
+netbird 0.65.3 fails to build against Go 1.26, this has been fixed in 0.67.0.
+
+### Notify maintainers
+
+@nazarewk @saturn745 @LoCrealloc
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/503059
