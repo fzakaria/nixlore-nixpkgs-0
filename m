@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam26Packages.hex: 2.4.0 -> 2.4.1
-Date: Tue, 24 Mar 2026 21:49:57 +0000
-Message-ID: <503162.merged.1774388997@nixpkgs.nixlore.dev>
-In-Reply-To: <503162@nixpkgs.nixlore.dev>
-References: <503162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nodejs_20: 20.20.1 -> 20.20.2
+Date: Tue, 24 Mar 2026 21:51:35 +0000
+Message-ID: <503151.merged.1774389095@nixpkgs.nixlore.dev>
+In-Reply-To: <503151@nixpkgs.nixlore.dev>
+References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503162
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a24d55b784996488fab55d3a2fec61760fcd5e69.
+Merged into master as 068c1884101671ac3ef921fb732596e6018315ce.
