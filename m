@@ -1,29 +1,27 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "Dichgrem" <Dichgrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: compile pyc at build time
-Date: Tue, 24 Mar 2026 00:57:58 +0000
-Message-ID: <502666.c4114685608@nixpkgs.nixlore.dev>
-In-Reply-To: <502666@nixpkgs.nixlore.dev>
-References: <502666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.42 -> 0.1.58
+Date: Tue, 24 Mar 2026 01:11:02 +0000
+Message-ID: <502565.rc2978452875@nixpkgs.nixlore.dev>
+In-Reply-To: <502565.rc2975206097@nixpkgs.nixlore.dev>
+References: <502565@nixpkgs.nixlore.dev> <502565.rc2975206097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502666#issuecomment-4114685608
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502565#discussion_r2978452875
+X-GitHub-Login: Dichgrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+> @@ -37,16 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>      # Building all tests takes too long, and filtering by profile does not solve it.
+>      # It also causes flaky results on Darwin in Hydra.
+> -    "--test"
+> -    "cli_*"
+> -
+> -    # Prefer the "smoke" profile over "ci" to exclude flaky tests: https://github.com/rvben/rumdl/pull/341
+> -    "--profile"
+> -    "smoke"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502666`
-Commit: `207cdb9ef119dc60a7431e03d48b210c9bf24fbc`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- cve-bin-tool
-- cve-bin-tool.dist
-- google-cloud-sdk
+Got it, added `__darwinAllowLocalNetworking = true;` back, restored the smoke profile comment, and cleaned up the stale ones.
