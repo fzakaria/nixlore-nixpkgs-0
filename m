@@ -1,17 +1,17 @@
-From: "paulmiro" <paulmiro@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jellyseerr: rename jellyseerr to seerr
-Date: Tue, 24 Mar 2026 20:20:09 +0000
-Message-ID: <500782.r4002044984@nixpkgs.nixlore.dev>
-In-Reply-To: <500782@nixpkgs.nixlore.dev>
-References: <500782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.1.0 -> 1.1.1
+Date: Tue, 24 Mar 2026 20:25:53 +0000
+Message-ID: <500954.c4121141729@nixpkgs.nixlore.dev>
+In-Reply-To: <500954@nixpkgs.nixlore.dev>
+References: <500954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#pullrequestreview-4002044984
-X-GitHub-Login: paulmiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500954#issuecomment-4121141729
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oh, I forgot to merge this.
 
-Reviewed-by: paulmiro <paulmiro@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
