@@ -1,34 +1,58 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidginPackages.purple-lurch: fix build
-Date: Tue, 24 Mar 2026 00:26:38 +0000
-Message-ID: <502876.patch.b047913e147a@nixpkgs.nixlore.dev>
-In-Reply-To: <502876@nixpkgs.nixlore.dev>
-References: <502876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbass,libbass_fx,libbassmidi,libbassmix: migrate to by-name
+Date: Tue, 24 Mar 2026 00:28:34 +0000
+Message-ID: <502872.c4114585312@nixpkgs.nixlore.dev>
+In-Reply-To: <502872@nixpkgs.nixlore.dev>
+References: <502872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502876/commits/b047913e147a3117562e7f16680fff822b3c7b95
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502872#issuecomment-4114585312
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pidgin/pidgin-plugins/purple-lurch/default.nix           | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-lurch/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-lurch/default.nix
-index ac045726a110..c75cb6fd84db 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-lurch/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-lurch/default.nix
-@@ -22,6 +22,11 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  postPatch = ''
-+    substituteInPlace lib/axc/lib/libsignal-protocol-c/CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.4)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
-     pidgin
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502872`
+Commit: [`63d530f9426040b985973fa3f76b3d2303a6ab81`](https://github.com/NixOS/nixpkgs/commit/63d530f9426040b985973fa3f76b3d2303a6ab81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63d530f9426040b985973fa3f76b3d2303a6ab81..pull/502872/head))
+Merge: [`3e9fd7103eab15c62cb607368a6f298c5cdd8f24`](https://github.com/NixOS/nixpkgs/commit/3e9fd7103eab15c62cb607368a6f298c5cdd8f24)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23466607781
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- interlude
+- libbass
+- libbass_fx
+- libbassmidi
+- libbassmix
+- ultrastar-creator
+- ultrastar-manager
+- vgmtrans
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- interlude
+- libbass
+- libbass_fx
+- libbassmidi
+- libbassmix
+- ultrastar-creator
+- ultrastar-manager
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
