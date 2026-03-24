@@ -1,50 +1,43 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next-25.11 backport] nodejs_22: 22.22.1 -> 22.22.2
-Date: Tue, 24 Mar 2026 22:06:56 +0000
-Message-ID: <503177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_22: 22.22.1 -> 22.22.2
+Date: Tue, 24 Mar 2026 22:06:57 +0000
+Message-ID: <503177.patch.1faaf002795a@nixpkgs.nixlore.dev>
+In-Reply-To: <503177@nixpkgs.nixlore.dev>
+References: <503177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503177/commits/1faaf002795aa3ac6c5fa219ec1727a7e5844724
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/503152
-
-https://nodejs.org/en/blog/vulnerability/march-2026-security-releases
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit c8aca3c231b6b39f945fae8c18cee5d7e786117a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503177
-base-commit: d8df123a51a9d55bcda99b266a9dee89baf53cce
+ pkgs/development/web/nodejs/v22.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 5ea3155a048f..d5aabb16c4b5 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -17,14 +17,16 @@ let
+ 
+   gypPatches =
+     if stdenv.buildPlatform.isDarwin then
+-      callPackage ./gyp-patches.nix { patch_tools = false; }
++      [
++        ./gyp-patches-set-fallback-value-for-CLT-darwin.patch
++      ]
+     else
+       [ ];
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "22.22.1";
+-  sha256 = "87104b07e7acee748bcc5391e1bc69cf3571caa0fdfb8b1d6b5fd3f9599b7849";
++  version = "22.22.2";
++  sha256 = "b6bedd3a8cacd5df7df015a5088264b12c74a277ba60684cb9642ae8eb743132";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
