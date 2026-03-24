@@ -1,44 +1,31 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/lvm: add option for adding lvresize_fs_helper to config
-Date: Tue, 24 Mar 2026 12:49:16 +0000
-Message-ID: <503040.patch.5b4d1acbf5b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/profiles: disable lvm resize helper in bashless profile
+Date: Tue, 24 Mar 2026 12:49:17 +0000
+Message-ID: <503040.patch.b2abc2a2fd97@nixpkgs.nixlore.dev>
 In-Reply-To: <503040@nixpkgs.nixlore.dev>
 References: <503040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503040/commits/5b4d1acbf5b85b827010cba6c3161ca958d08c0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503040/commits/b2abc2a2fd97a73f35c39dd42f459fa553750ea8
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `lvresize_fs_helper` unconditionally to the config pulls in bash
-and thus defeats the efforts of enabling lvm without pulling in bash.
 ---
- nixos/modules/tasks/lvm.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ nixos/modules/profiles/bashless.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
-index 8cf2db05dff4..4b33b3e79ed0 100644
---- a/nixos/modules/tasks/lvm.nix
-+++ b/nixos/modules/tasks/lvm.nix
-@@ -22,6 +22,10 @@ in
-       '';
-     };
+diff --git a/nixos/modules/profiles/bashless.nix b/nixos/modules/profiles/bashless.nix
+index 572f665bfede..501563b97b3d 100644
+--- a/nixos/modules/profiles/bashless.nix
++++ b/nixos/modules/profiles/bashless.nix
+@@ -35,6 +35,8 @@
+   users.manageLingering = lib.mkDefault false;
+   # Relies on the gzip command which depends on bash
+   services.logrotate.enable = lib.mkDefault false;
++  # The resize helper pulls in bash
++  services.lvm.resizeHelper.enable = false;
  
-+    resizeHelper.enable = mkEnableOption "lvresize_fs_helper" // {
-+      default = true;
-+    };
-+
-     package = mkOption {
-       type = types.package;
-       default = pkgs.lvm2;
-@@ -60,7 +64,7 @@ in
- 
-       services.udev.packages = [ cfg.package.out ];
-       environment.etc."lvm/lvm.conf".text =
--        "global/lvresize_fs_helper_executable = ${pkgs.lvm2.scripts}/libexec/lvresize_fs_helper";
-+        mkIf cfg.resizeHelper.enable "global/lvresize_fs_helper_executable = ${pkgs.lvm2.scripts}/libexec/lvresize_fs_helper";
-     })
-     (mkIf config.boot.initrd.services.lvm.enable {
-       # We need lvm2 for the device-mapper rules
+   # Check that the system does not contain a Nix store path that contains the
+   # string "bash".
