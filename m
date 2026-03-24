@@ -1,51 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.yolink-api: migrate to finalAttrs
-Date: Tue, 24 Mar 2026 21:35:22 +0000
-Message-ID: <503165.patch.1dbd26f47f36@nixpkgs.nixlore.dev>
-In-Reply-To: <503165@nixpkgs.nixlore.dev>
-References: <503165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: 146.0.7680.153 -> 146.0.7680.164
+Date: Tue, 24 Mar 2026 21:37:23 +0000
+Message-ID: <503166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503165/commits/1dbd26f47f36e0348a5a6e86ac44b7fe185e60a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yolink-api/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #502819.
 
-diff --git a/pkgs/development/python-modules/yolink-api/default.nix b/pkgs/development/python-modules/yolink-api/default.nix
-index 12c3cb106eec..dddc82a06ff9 100644
---- a/pkgs/development/python-modules/yolink-api/default.nix
-+++ b/pkgs/development/python-modules/yolink-api/default.nix
-@@ -9,7 +9,7 @@
-   tenacity,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "yolink-api";
-   version = "0.6.3";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "YoSmart-Inc";
-     repo = "yolink-api";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-m/AYuGZNXGk7h0YL4p6jRnqbY/XV91u73lpdgSpstnE=";
-   };
- 
-@@ -38,8 +38,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library to interface with Yolink";
-     homepage = "https://github.com/YoSmart-Inc/yolink-api";
--    changelog = "https://github.com/YoSmart-Inc/yolink-api/releases/tag/${src.tag}";
-+    changelog = "https://github.com/YoSmart-Inc/yolink-api/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503166
+base-commit: 90baf7e44390396e3ddf7e0ce83bd6b687409ff5
