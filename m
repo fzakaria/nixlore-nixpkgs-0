@@ -1,51 +1,36 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.goland: 2025.3.3 -> 2025.3.4
-Date: Tue, 24 Mar 2026 14:26:19 +0000
-Message-ID: <502749.c4118731786@nixpkgs.nixlore.dev>
-In-Reply-To: <502749@nixpkgs.nixlore.dev>
-References: <502749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lvm: add option for adding lvresize_fs_helper to config
+Date: Tue, 24 Mar 2026 14:28:15 +0000
+Message-ID: <503040.c4118745241@nixpkgs.nixlore.dev>
+In-Reply-To: <503040@nixpkgs.nixlore.dev>
+References: <503040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502749#issuecomment-4118731786
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503040#issuecomment-4118745241
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 502749`
-Commit: [`ac7e87d32896b706622901e7d669075c7d2e4d32`](https://github.com/NixOS/nixpkgs/commit/ac7e87d32896b706622901e7d669075c7d2e4d32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac7e87d32896b706622901e7d669075c7d2e4d32..pull/502749/head))
-Merge: [`7ffbd319874f6bd56212112ffcc8101142234438`](https://github.com/NixOS/nixpkgs/commit/7ffbd319874f6bd56212112ffcc8101142234438)
-
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23494158147
+Command: `nixpkgs-review pr 503040 --additional-package nixosTests.activation-bashless-image --additional-package nixosTests.activation-bashless-closure --additional-package nixosTests.activation-bashless`
+Commit: `b2abc2a2fd97a73f35c39dd42f459fa553750ea8`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 2 packages blacklisted:
 
-- jetbrains.goland
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
----
-### `aarch64-linux`
+  :white_check_mark: 5 tests built:
 
-  :white_check_mark: 1 package built:
-
-- jetbrains.goland
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.goland
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.goland
+- nixosTests.activation-bashless
+- nixosTests.activation-bashless-closure.initrd
+- nixosTests.activation-bashless-closure.machine
+- nixosTests.activation-bashless-closure.toplevel
+- nixosTests.activation-bashless-image
