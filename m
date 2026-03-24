@@ -1,37 +1,51 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-linux-shell: fix fetchCargoVendor path
-Date: Tue, 24 Mar 2026 13:03:04 +0000
-Message-ID: <503035.c4118084066@nixpkgs.nixlore.dev>
-In-Reply-To: <503035@nixpkgs.nixlore.dev>
-References: <503035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: add platform-specific binaries
+Date: Tue, 24 Mar 2026 13:10:42 +0000
+Message-ID: <502931.c4118155569@nixpkgs.nixlore.dev>
+In-Reply-To: <502931@nixpkgs.nixlore.dev>
+References: <502931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503035#issuecomment-4118084066
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502931#issuecomment-4118155569
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#503035](https://github.com/NixOS/nixpkgs/pull/503035)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 503035`
-Commit: [`e81555bfa9ec909d6ea55874bfd3b73b88e6a6c9`](https://github.com/NixOS/nixpkgs/commit/e81555bfa9ec909d6ea55874bfd3b73b88e6a6c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e81555bfa9ec909d6ea55874bfd3b73b88e6a6c9..pull/503035/head))
-Merge: [`db5e2ed36d1184ea0710af76fd1a294b3c07746d`](https://github.com/NixOS/nixpkgs/commit/db5e2ed36d1184ea0710af76fd1a294b3c07746d)
+Command: `nixpkgs-review pr 502931`
+Commit: [`9b8d2e7e715ce381c7cbe7a5c41ec17021f28259`](https://github.com/NixOS/nixpkgs/commit/9b8d2e7e715ce381c7cbe7a5c41ec17021f28259) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b8d2e7e715ce381c7cbe7a5c41ec17021f28259..pull/502931/head))
+Merge: [`6603761484baefc8c5715230699d03aa98a31eef`](https://github.com/NixOS/nixpkgs/commit/6603761484baefc8c5715230699d03aa98a31eef)
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/23490374012
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23490917078
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- stremio-linux-shell
+- vscode-extensions.kilocode.kilo-code
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- stremio-linux-shell
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.kilocode.kilo-code
