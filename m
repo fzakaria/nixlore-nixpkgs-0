@@ -1,34 +1,30 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mppenc: init at 1.16
-Date: Tue, 24 Mar 2026 23:25:58 +0000
-Message-ID: <503190.c4122066055@nixpkgs.nixlore.dev>
-In-Reply-To: <503190@nixpkgs.nixlore.dev>
-References: <503190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liteparse: init at 1.2.0
+Date: Tue, 24 Mar 2026 23:26:33 +0000
+Message-ID: <503172.rc2984888589@nixpkgs.nixlore.dev>
+In-Reply-To: <503172.patch.ffe209c20b13@nixpkgs.nixlore.dev>
+References: <503172@nixpkgs.nixlore.dev> <503172.patch.ffe209c20b13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503190#issuecomment-4122066055
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503172#discussion_r2984888589
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Fast and lightweight document parser by LlamaIndex";
+> +    homepage = "https://github.com/run-llama/liteparse";
+> +    changelog = "https://github.com/run-llama/liteparse/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ daspk04 ];
+> +    platforms = lib.platforms.all;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503190`
-Commit: `a658d6f4ded8a263a753a92a2cbd682802b6de16`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mppenc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mppenc
+```suggestion
+    platforms = lib.platforms.all;
+    mainProgram = "lit";
+```
