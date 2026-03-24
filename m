@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 9.2.1 -> 9.3.0
-Date: Sun, 22 Mar 2026 15:41:08 +0000
-Message-ID: <493786.c4106476361@nixpkgs.nixlore.dev>
-In-Reply-To: <493786@nixpkgs.nixlore.dev>
-References: <493786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.icalendar: 6.3.2 -> 7.1.2
+Date: Tue, 24 Mar 2026 19:10:45 +0000
+Message-ID: <493912.c4120732368@nixpkgs.nixlore.dev>
+In-Reply-To: <493912@nixpkgs.nixlore.dev>
+References: <493912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493786#issuecomment-4106476361
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493912#issuecomment-4120732368
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #501328 for a more complete update. Let's close this one?
+khal will be compatible with 7.0.2 after #503114
