@@ -1,45 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.prettier.prettier-vscode: 12.3.0 -> 12.4.0
-Date: Tue, 24 Mar 2026 16:16:30 +0000
-Message-ID: <503090.patch.1c8fe0d2fa64@nixpkgs.nixlore.dev>
-In-Reply-To: <503090@nixpkgs.nixlore.dev>
-References: <503090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo-runner: 12.7.2 -> 12.7.3
+Date: Tue, 24 Mar 2026 16:21:45 +0000
+Message-ID: <503091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503090/commits/1c8fe0d2fa643c809b02e4bf1b545c9a78ef2086
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503091
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/prettier.prettier-vscode/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.7.3
 
-diff --git a/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix
-index 0a25104eb2b0..37535f13c86e 100644
---- a/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix
-@@ -16,19 +16,19 @@ let
-   vsix = stdenv.mkDerivation (finalAttrs: {
-     name = "prettier-vscode-${finalAttrs.version}.vsix";
-     pname = "prettier-vscode-vsix";
--    version = "12.3.0";
-+    version = "12.4.0";
- 
-     src = fetchFromGitHub {
-       owner = "prettier";
-       repo = "prettier-vscode";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-a6BBWd+K8boLw+0j6etT/KHmdScLr6mBG7T5pslilTo=";
-+      hash = "sha256-N++WB0CvqYQTRg3SQFf9QJrwSJXtUd7z/kvWXQqOSC4=";
-     };
- 
-     npmDeps = fetchNpmDeps {
-       name = "${finalAttrs.pname}-npm-deps";
-       inherit (finalAttrs) src;
--      hash = "sha256-itl/OXjL6co3smccRwRbuGM427YzBsYh2BvkEc+oX5Y=";
-+      hash = "sha256-vktxhQA2a+D9Nr4vhbmGCnNdGzt0U89K50g0SgiV5SE=";
-     };
- 
-     buildInputs = lib.optionals stdenv.isLinux [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503091
+base-commit: dfec7b0c06ee051391043e2729e5bd6ecfed0d63
