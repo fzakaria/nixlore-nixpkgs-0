@@ -1,15 +1,17 @@
-From: "ChandlerSwift" <ChandlerSwift@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-network-displays: Missing glib-networking dependency?
-Date: Tue, 24 Mar 2026 15:39:17 +0000
-Message-ID: <502092.closed.1774366757@nixpkgs.nixlore.dev>
-In-Reply-To: <502092@nixpkgs.nixlore.dev>
-References: <502092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymodbus-repl: add tabulate to pythonRelaxDeps
+Date: Tue, 24 Mar 2026 15:39:40 +0000
+Message-ID: <502304.r4000259463@nixpkgs.nixlore.dev>
+In-Reply-To: <502304@nixpkgs.nixlore.dev>
+References: <502304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502092
-X-GitHub-Login: ChandlerSwift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502304#pullrequestreview-4000259463
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
