@@ -1,28 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dscribe: fix numpy compatibility
-Date: Tue, 24 Mar 2026 12:26:02 +0000
-Message-ID: <502507.rc2981181409@nixpkgs.nixlore.dev>
-In-Reply-To: <502507.patch.d529fde2ab40@nixpkgs.nixlore.dev>
-References: <502507@nixpkgs.nixlore.dev> <502507.patch.d529fde2ab40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.0.5 -> 2.0.6
+Date: Tue, 24 Mar 2026 12:30:36 +0000
+Message-ID: <502149.c4117863377@nixpkgs.nixlore.dev>
+In-Reply-To: <502149@nixpkgs.nixlore.dev>
+References: <502149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502507#discussion_r2981181409
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502149#issuecomment-4117863377
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dscribe/default.nix b/pkgs/development/python-modules/dscribe/default.nix
-> @@ -34,6 +35,14 @@ buildPythonPackage rec {
->      hash = "sha256-2JY24cR2ie4+4svVWC4rm3Iy6Wfg0n2vkINz032kPWc=";
->    };
->  
-> +  patches = [
-> +    # Fixes numpy compatibility
-> +    (fetchpatch {
-> +      url = "https://github.com/raw/SINGROUP/dscribe/pull/162.patch";
-
-```suggestion
-      url = "https://github.com/SINGROUP/dscribe/pull/162.patch";
-```
-(Sorry, my fault in the earlier comment)
+The release process was FUBAR or also the release in this PR itself?
