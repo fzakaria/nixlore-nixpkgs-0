@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-check: 2.7.6 -> 2.8.0
-Date: Tue, 24 Mar 2026 21:14:48 +0000
-Message-ID: <503145.merged.1774386888@nixpkgs.nixlore.dev>
-In-Reply-To: <503145@nixpkgs.nixlore.dev>
-References: <503145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudgoat: 2.4.0 -> 2.5.0
+Date: Tue, 24 Mar 2026 21:16:35 +0000
+Message-ID: <503102.merged.1774386995@nixpkgs.nixlore.dev>
+In-Reply-To: <503102@nixpkgs.nixlore.dev>
+References: <503102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503145
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503102
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb08fcf47d56307702c333ec9dbf597c4e6a0bf6.
+Merged into master as 3aa415003fd4cd805952e76b9e9e134f95afcbaa.
