@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages: cleanup TODO
-Date: Tue, 24 Mar 2026 20:18:11 +0000
-Message-ID: <503138.closed.1774383491@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 20:18:12 +0000
+Message-ID: <503138.reopened.1774383492@nixpkgs.nixlore.dev>
 In-Reply-To: <503138@nixpkgs.nixlore.dev>
 References: <503138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
