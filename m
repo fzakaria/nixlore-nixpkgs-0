@@ -1,86 +1,77 @@
 From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] {python3Packages.,}com2ann: init at 0.3.0
-Date: Tue, 24 Mar 2026 17:05:52 +0000
-Message-ID: <503101.patch.3bbb2e8ef225@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pytest-flake8-path: init at 1.7.0
+Date: Tue, 24 Mar 2026 17:05:53 +0000
+Message-ID: <503101.patch.9fe82562ce29@nixpkgs.nixlore.dev>
 In-Reply-To: <503101@nixpkgs.nixlore.dev>
 References: <503101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503101/commits/3bbb2e8ef2255120830eb753e674b3be2840f67f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503101/commits/9fe82562ce29494e4720d19acabc686633d95d53
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/com2ann/package.nix           |  3 ++
- .../python-modules/com2ann/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/co/com2ann/package.nix
- create mode 100644 pkgs/development/python-modules/com2ann/default.nix
+ .../pytest-flake8-path/default.nix            | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-flake8-path/default.nix
 
-diff --git a/pkgs/by-name/co/com2ann/package.nix b/pkgs/by-name/co/com2ann/package.nix
+diff --git a/pkgs/development/python-modules/pytest-flake8-path/default.nix b/pkgs/development/python-modules/pytest-flake8-path/default.nix
 new file mode 100644
-index 000000000000..9ae6956b6d34
+index 000000000000..30427421340d
 --- /dev/null
-+++ b/pkgs/by-name/co/com2ann/package.nix
-@@ -0,0 +1,3 @@
-+{ python3Packages }:
-+
-+python3Packages.toPythonApplication python3Packages.com2ann
-diff --git a/pkgs/development/python-modules/com2ann/default.nix b/pkgs/development/python-modules/com2ann/default.nix
-new file mode 100644
-index 000000000000..0ddb8726e539
---- /dev/null
-+++ b/pkgs/development/python-modules/com2ann/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pytest-flake8-path/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  flake8,
 +  pytestCheckHook,
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "com2ann";
-+  version = "0.3.0";
++  pname = "pytest-flake8-path";
++  version = "1.7.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ilevkivskyi";
-+    repo = "com2ann";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-f84IXuA6d9TPBWUyxxr4NYjf7a5MUKbY59ne3K2Yx1s=";
++    owner = "adamchainz";
++    repo = "pytest-flake8-path";
++    tag = finalAttrs.version;
++    hash = "sha256-YdXrFz4yOL37e7wtfxcjNfeL54WQTa4a61qF2kuoNBU=";
 +  };
 +
 +  build-system = [ setuptools ];
++  dependencies = [ flake8 ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "com2ann" ];
++  pythonImportsCheck = [ "pytest_flake8_path" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Tool for translation type comments to type annotations in Python";
-+    homepage = "https://github.com/ilevkivskyi/com2ann";
++    description = "pytest fixture for testing flake8 plugins";
++    homepage = "https://github.com/adamchainz/pytest-flake8-path";
++    changelog = "https://github.com/adamchainz/pytest-flake8-path/blob/main/CHANGELOG.rst";
 +    license = lib.licenses.mit;
-+    mainProgram = "com2ann";
 +    maintainers = with lib.maintainers; [ winter ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bffdd977ba0f..3cccaf06848c 100644
+index 3cccaf06848c..45d5f22c0d06 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3068,6 +3068,8 @@ self: super: with self; {
+@@ -15266,6 +15266,8 @@ self: super: with self; {
  
-   columnize = callPackage ../development/python-modules/columnize { };
+   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
  
-+  com2ann = callPackage ../development/python-modules/com2ann { };
++  pytest-flake8-path = callPackage ../development/python-modules/pytest-flake8-path { };
 +
-   comet-ml = callPackage ../development/python-modules/comet-ml { };
+   pytest-flakes = callPackage ../development/python-modules/pytest-flakes { };
  
-   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
+   pytest-flask = callPackage ../development/python-modules/pytest-flask { };
