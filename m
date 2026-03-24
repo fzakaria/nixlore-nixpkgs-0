@@ -1,15 +1,15 @@
-From: "emenel" <emenel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/guix: enabling guix module causes error on rebuild
-Date: Tue, 24 Mar 2026 13:47:02 +0000
-Message-ID: <502785.closed.1774360022@nixpkgs.nixlore.dev>
-In-Reply-To: <502785@nixpkgs.nixlore.dev>
-References: <502785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.griffelib: 2.0.0 -> 2.0.1
+Date: Tue, 24 Mar 2026 13:50:26 +0000
+Message-ID: <503046.merged.1774360226@nixpkgs.nixlore.dev>
+In-Reply-To: <503046@nixpkgs.nixlore.dev>
+References: <503046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502785
-X-GitHub-Login: emenel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503046
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4dadc5203f16ccff702e755fb59175a972604ac5.
