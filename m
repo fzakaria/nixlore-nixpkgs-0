@@ -1,27 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] khal: 0.13.0 -> 0.14.0
-Date: Tue, 24 Mar 2026 22:05:48 +0000
-Message-ID: <503114.rc2984537120@nixpkgs.nixlore.dev>
-In-Reply-To: <503114.patch.7d0d42afb8dd@nixpkgs.nixlore.dev>
-References: <503114@nixpkgs.nixlore.dev> <503114.patch.7d0d42afb8dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-25.11] imagemagick: 7.1.2-17 -> 7.1.2-18
+Date: Tue, 24 Mar 2026 22:06:10 +0000
+Message-ID: <503174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503114#discussion_r2984537120
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
-> @@ -11,25 +11,16 @@
-> [...]
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-pbBdScyYQMdT2NjCk2dKPkR75Zcizzco2IkXpHkgPR8=";
-> +    hash = "sha256-ltb2c9p/kD0PtYnLxRIm/SNlg+W+Vca6JSA7BahZ9uQ=";
->    };
->  
-> -  patches = [
-> -    # https://github.com/pimutils/khal/pull/1418/
-> -    (fetchpatch {
+Bot-based backport to `staging-25.11`, triggered by a label in #502844.
 
-Remove `fetchpatch` from inputs.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503174
+base-commit: 95bd4283d7e0e254080d4ac5b36dd2a235ee1751
