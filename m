@@ -1,79 +1,22 @@
-From: "Omar Jatoi" <ojatoi@nvidia.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: compile pyc at build time
-Date: Tue, 24 Mar 2026 17:36:50 +0000
-Message-ID: <503105.patch.9a71602818cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-cloud-sdk: compile pyc at build time
+Date: Tue, 24 Mar 2026 17:37:23 +0000
+Message-ID: <503105.r4001076652@nixpkgs.nixlore.dev>
 In-Reply-To: <503105@nixpkgs.nixlore.dev>
 References: <503105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503105/commits/9a71602818cdbec3edbf6ac6ddd4604d3eb66ec3
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503105#pullrequestreview-4001076652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 207cdb9ef119dc60a7431e03d48b210c9bf24fbc)
----
- pkgs/by-name/go/google-cloud-sdk/package.nix | 35 +++++++++++++++++---
- 1 file changed, 31 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-cloud-sdk/package.nix b/pkgs/by-name/go/google-cloud-sdk/package.nix
-index e9fae78d0826..f85ce21f7916 100644
---- a/pkgs/by-name/go/google-cloud-sdk/package.nix
-+++ b/pkgs/by-name/go/google-cloud-sdk/package.nix
-@@ -87,9 +87,6 @@ stdenv.mkDerivation rec {
-     ./gsutil-disable-updates.patch
-   ];
- 
--  # Prevent Python from writing bytecode to ensure build determinism
--  PYTHONDONTWRITEBYTECODE = "1";
--
-   installPhase = ''
-     runHook preInstall
- 
-@@ -109,7 +106,7 @@ stdenv.mkDerivation rec {
-         binaryPath="$out/bin/$program"
-         wrapProgram "$programPath" \
-             --set CLOUDSDK_PYTHON "${pythonEnv}/bin/python" \
--            --set CLOUDSDK_PYTHON_ARGS "-S -W ignore" \
-+            --set CLOUDSDK_PYTHON_ARGS "-S -B -W ignore" \
-             --prefix PYTHONPATH : "${pythonEnv}/${python3.sitePackages}" \
-             --prefix PATH : "${openssl.bin}/bin"
- 
-@@ -160,6 +157,36 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  postInstall = ''
-+    # create cached byte-code at build time, see https://docs.python.org/3/library/compileall.html
-+    # the excluded files contain python 2 syntax that fails to compile with python 3
-+    find $out/google-cloud-sdk -name "*.py" \
-+      -not -path "*/lib/third_party/yaml/scanner.py" \
-+      -not -path "*/lib/third_party/yaml/error.py" \
-+      -not -path "*/lib/third_party/yaml/constructor.py" \
-+      -not -path "*/lib/third_party/yaml/parser.py" \
-+      -not -path "*/lib/third_party/yaml/reader.py" \
-+      -not -path "*/lib/third_party/yaml/loader.py" \
-+      -not -path "*/lib/third_party/yaml/resolver.py" \
-+      -not -path "*/yaml/lib2/scanner.py" \
-+      -not -path "*/yaml/lib2/constructor.py" \
-+      -not -path "*/yaml/lib2/reader.py" \
-+      -not -path "*/yaml/lib2/resolver.py" \
-+      -not -path "*/gcloud_crcmod/python2/crcmod.py" \
-+      -not -path "*/gcloud_crcmod/python2/_crcfunpy.py" \
-+      -not -path "*/concurrent/python2/concurrent/futures/_base.py" \
-+      -not -path "*/third_party/gflags/__init__.py" \
-+      -not -path "*/third_party/gflags/setup.py" \
-+      -not -path "*/third_party/gflags/gflags2man.py" \
-+      -not -path "*/third_party/apitools/setup.py" \
-+      -not -path "*/third_party/apitools/ez_setup.py" \
-+      -not -path "*/lib/third_party/pytz/lazy.py" \
-+      -not -path "*/lib/third_party/fancy_urllib/__init__.py" \
-+      -not -path "*/oauth2client/_pkce.py" \
-+      -not -path "*/ext-runtime/nodejs/test/runtime_test.py" \
-+      -exec ${pythonEnv}/bin/python -OO -m compileall {} +
-+  '';
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     # Avoid trying to write logs to homeless-shelter
+The PR's base branch is set to `master`, but 8103 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
+  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc e48985617670d5ef2ab89e5e200e8c753c66c198
+  git push --force-with-lease
+  ```
