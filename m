@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.20.7 -> 0.20.8
-Date: Tue, 24 Mar 2026 22:02:38 +0000
-Message-ID: <503123.c4121692229@nixpkgs.nixlore.dev>
-In-Reply-To: <503123@nixpkgs.nixlore.dev>
-References: <503123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2387 -> 2.0.2395
+Date: Tue, 24 Mar 2026 22:03:23 +0000
+Message-ID: <503156.c4121695846@nixpkgs.nixlore.dev>
+In-Reply-To: <503156@nixpkgs.nixlore.dev>
+References: <503156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503123#issuecomment-4121692229
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503156#issuecomment-4121695846
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@whispersofthedawn wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: whispersofthedawn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: whispersofthedawn is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 503156`
+Commit: [`94f2d91e497c999d921f092fa0ba2c6560027165`](https://github.com/NixOS/nixpkgs/commit/94f2d91e497c999d921f092fa0ba2c6560027165) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94f2d91e497c999d921f092fa0ba2c6560027165..pull/503156/head))
+Merge: [`434398112264c812350da2b866278c6121b4ecc0`](https://github.com/NixOS/nixpkgs/commit/434398112264c812350da2b866278c6121b4ecc0)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/23514186336
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- all-the-package-names
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- all-the-package-names
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- all-the-package-names
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- all-the-package-names
