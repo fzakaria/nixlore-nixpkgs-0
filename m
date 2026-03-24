@@ -1,15 +1,15 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] opensmtpd-filter-dkimsign: fix libexec path inconsistency
-Date: Tue, 24 Mar 2026 20:27:21 +0000
-Message-ID: <497807.c4121149336@nixpkgs.nixlore.dev>
-In-Reply-To: <497807@nixpkgs.nixlore.dev>
-References: <497807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deepwave: fix build
+Date: Tue, 24 Mar 2026 21:37:54 +0000
+Message-ID: <497734.c4121579080@nixpkgs.nixlore.dev>
+In-Reply-To: <497734@nixpkgs.nixlore.dev>
+References: <497734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497807#issuecomment-4121149336
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497734#issuecomment-4121579080
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it's weird, I just got to update my flake pins and put `procPackages = [ pkgs.opensmtpd-filter.dkimsign ];`, but opensmtpd somehow not giving damns about `OPENSMTPD_PROC_PATH`. ~~Now I remembered why I wanted the diff in `pkgs/opensmtpd`...~~ That wouldn't work anyway.
+Would you be willing to 1) rebase over `master` and 2) migrate to `finalAttrs`?
