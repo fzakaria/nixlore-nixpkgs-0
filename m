@@ -1,19 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "rafaelcga" <rafaelcga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Tue, 24 Mar 2026 19:28:24 +0000
-Message-ID: <446307.c4120829554@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 19:33:43 +0000
+Message-ID: <446307.c4120856067@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4120829554
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4120856067
+X-GitHub-Login: rafaelcga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevertheless, I think, the best conclusion would be, to really just let `crowdsec-setup` execute a script and literally use `mkdir`, etc. to create every file and directory like crowdsec does... in the end...
+> and I can open up my editor, change it and write it.
 
-Does everyone agree here? If no complains are coming until tomorrow, I'll give it a try (hopefully the last try). >:(
-
-Let me mark this as a draft until then....
+Looking into it, the default behaviour is creating a symlink, but if the mode sets write permissions it gets copied from the store. However, this file will be overwritten whenever a rebuild is performed, so any changes done by the service will be lost.
