@@ -1,76 +1,101 @@
-From: "nwf" <nwfilardo@gmail.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/stdenv/linux: update powerpc64le-unknown-linux-gnu bootstrap-files
-Date: Tue, 24 Mar 2026 00:07:16 +0000
-Message-ID: <502868.patch.3ef9f4a7bd56@nixpkgs.nixlore.dev>
-In-Reply-To: <502868@nixpkgs.nixlore.dev>
-References: <502868@nixpkgs.nixlore.dev>
+Subject: Build failure: vscode
+Date: Tue, 24 Mar 2026 00:08:45 +0000
+Message-ID: <502870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502868/commits/3ef9f4a7bd56d51eff7bbcd9773877004008dfbf
-X-GitHub-Login: nwf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502870
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sha256sum of files to be uploaded:
+### Nixpkgs version
 
-$ sha256sum /nix/store/likmilsb0w9mrjd73x62vz88sahx2gbc-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu/on-server/*
-ecc0894582cf85c4199fa4116a832fb6e80296ac5b9725b8fff6496f7f5f97b7  /nix/store/likmilsb0w9mrjd73x62vz88sahx2gbc-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu/on-server/bootstrap-tools.tar.xz
-e7516649dbe702e88c143b1f0ce0b9cb9910ef15a8ed3ae0c3cbc4f57ec36650  /nix/store/likmilsb0w9mrjd73x62vz88sahx2gbc-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu/on-server/busybox
+- Unstable (26.05)
 
-Suggested commands to upload files to 'tarballs.nixos.org':
+### Steps to reproduce
 
-    $ nix-store --realize /nix/store/likmilsb0w9mrjd73x62vz88sahx2gbc-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu
-    $ aws s3 cp --recursive --acl public-read /nix/store/likmilsb0w9mrjd73x62vz88sahx2gbc-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu/on-server/ s3://nixpkgs-tarballs/stdenv/powerpc64le-unknown-linux-gnu/4def26f6e59f6059e1ff4367f743f530739046bf
-    $ aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv/powerpc64le-unknown-linux-gnu/4def26f6e59f6059e1ff4367f743f530739046bf ./
-    $ sha256sum bootstrap-tools.tar.xz busybox
-    $ sha256sum /nix/store/likmilsb0w9mrjd73x62vz88sahx2gbc-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu/on-server/*
+install vscode
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: Cannot build '/nix/store/3q5047ndcl7lrrxzr2jz43skrdhvsvmj-VSCode_1.111.0_linux-x64.tar.gz.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/72n9fymzvkfnjv1pjpkr2vrag3ccxb8p-VSCode_1.111.0_linux-x64.tar.gz
+       Last 21 log lines:
+       > structuredAttrs is enabled
+       >
+       > trying https://update.code.visualstudio.com/1.111.0/linux-x64/stable
+       >   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+       >                                  Dload  Upload  Total   Spent   Left   Speed
+       > 100    163 100    163   0      0   2769      0                              0
+       >   0      0   0      0   0      0      0      0           00:03              0
+       > curl: (22) The requested URL returned error: 503
+       > Warning: Problem : HTTP error. Will retry in 1 second. 3 retries left.
+       > 100    163 100    163   0      0   7552      0                              0
+       >   0      0   0      0   0      0      0      0           00:02              0
+       > curl: (22) The requested URL returned error: 503
+       > Warning: Problem : HTTP error. Will retry in 2 seconds. 2 retries left.
+       > 100    163 100    163   0      0   7261      0                              0
+       >   0      0   0      0   0      0      0      0           00:02              0
+       > curl: (22) The requested URL returned error: 503
+       > Warning: Problem : HTTP error. Will retry in 4 seconds. 1 retry left.
+       > 100    163 100    163   0      0   8159      0                              0
+       >   0      0   0      0   0      0      0      0           00:02              0
+       > curl: (22) The requested URL returned error: 503
+       > error: cannot download VSCode_1.111.0_linux-x64.tar.gz from any mirror
+       For full logs, run:
+         nix log /nix/store/3q5047ndcl7lrrxzr2jz43skrdhvsvmj-VSCode_1.111.0_linux-x64.tar.gz.drv
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.18-xanmod1, NixOS, 26.05 (Yarara), 26.05.20260318.b40629e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/ap9dpkyzikzzh04259wlsvha2mw455x4-source`
+
+
+### Notify maintainers
+
+
+
 ---
- .../powerpc64le-unknown-linux-gnu.nix         | 34 ++++++++-----------
- 1 file changed, 15 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/bootstrap-files/powerpc64le-unknown-linux-gnu.nix b/pkgs/stdenv/linux/bootstrap-files/powerpc64le-unknown-linux-gnu.nix
-index c35cb9b102c0..cde740c6b331 100644
---- a/pkgs/stdenv/linux/bootstrap-files/powerpc64le-unknown-linux-gnu.nix
-+++ b/pkgs/stdenv/linux/bootstrap-files/powerpc64le-unknown-linux-gnu.nix
-@@ -1,25 +1,21 @@
-+# Autogenerated by maintainers/scripts/bootstrap-files/refresh-tarballs.bash as:
-+# $ ./refresh-tarballs.bash --targets=powerpc64le-unknown-linux-gnu
- #
--# Files came from this Hydra build:
--#
--#   https://hydra.nixos.org/build/186237511
--#
--# Which used nixpkgs revision ac43c444780a80e789fd14fe2114acd4a3b5cf9d
--# to instantiate:
--#
--#   /nix/store/nhjbza9vlcyhp9zxfz6lwpc3m2ghrpzj-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu.drv
--#
--# and then built:
--#
--#   /nix/store/fklpm7fy6cp5wz55w0gd8wakyqvzapjx-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu
--#
-+# Metadata:
-+# - nixpkgs revision: 4def26f6e59f6059e1ff4367f743f530739046bf
-+# - hydra build: https://hydra.nixos.org/job/nixpkgs/cross-trunk/bootstrapTools.powerpc64le-unknown-linux-gnu.build/latest
-+# - resolved hydra build: https://hydra.nixos.org/build/324435190
-+# - instantiated derivation: /nix/store/cq42q0ayys42n6i1lwyjbk0za5sh6gj6-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu.drv
-+# - output directory: /nix/store/likmilsb0w9mrjd73x62vz88sahx2gbc-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu
-+# - build time: Fri, 20 Mar 2026 12:10:47 +0000
- {
-+  bootstrapTools = import <nix/fetchurl.nix> {
-+    url = "http://tarballs.nixos.org/stdenv/powerpc64le-unknown-linux-gnu/4def26f6e59f6059e1ff4367f743f530739046bf/bootstrap-tools.tar.xz";
-+    hash = "sha256-7MCJRYLPhcQZn6QRaoMvtugClqxblyW4//ZJb39fl7c=";
-+  };
-   busybox = import <nix/fetchurl.nix> {
--    url = "http://tarballs.nixos.org/stdenv-linux/powerpc64le/ac43c444780a80e789fd14fe2114acd4a3b5cf9d/busybox";
--    sha256 = "sha256-jtPEAsht4AUAG4MLK8xocQSfveUR4ppU1lS4bGI1VN4=";
-+    url = "http://tarballs.nixos.org/stdenv/powerpc64le-unknown-linux-gnu/4def26f6e59f6059e1ff4367f743f530739046bf/busybox";
-+    hash = "sha256-OgJQ5wod0ivNPKEEuVC8xK5J5pvsZ+Jrtf4yLS4PNy4=";
-     executable = true;
-   };
--  bootstrapTools = import <nix/fetchurl.nix> {
--    url = "http://tarballs.nixos.org/stdenv-linux/powerpc64le/ac43c444780a80e789fd14fe2114acd4a3b5cf9d/bootstrap-tools.tar.xz";
--    sha256 = "sha256-MpIDnpZUK3M17qlnuoxfnK0EgxRosm3TMW1WfPZ1+jU=";
--  };
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502870
