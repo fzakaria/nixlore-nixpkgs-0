@@ -1,22 +1,17 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
-Date: Tue, 24 Mar 2026 02:27:40 +0000
-Message-ID: <477049.c4114949395@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 08:36:15 +0000
+Message-ID: <477049.c4116348551@nixpkgs.nixlore.dev>
 In-Reply-To: <477049@nixpkgs.nixlore.dev>
 References: <477049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-4114949395
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-4116348551
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's no real hurry afaik?
+My suggestion is to postpone this to after the 26.05 branch-off.
 
-Well, I believe `waydroid` is still broken by default (linked issue).
-I wouldn't want to rush this change just because of it, of course; I would prefer a patch specifically for it for the time being, which is what https://github.com/NixOS/nixpkgs/pull/466473 was intended to be.
-
-> Maybe it'd be nice to warn if backend != iptables and networking.firewall.extra(Stop)Commands is set to prevent custom rules to just silently vanish with the changed default.
-
-Sounds like a good idea; I don't know the intricacies of the nixos firewall system, but I might learn ✨
+If you can't run all the tests locally, try to ask the infra team to set up a hydra jobset for this PR; if there aren't major failures then make an [announcement](https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574) and merge this.
