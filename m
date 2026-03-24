@@ -1,48 +1,32 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: remove broken entry for removed test
-Date: Tue, 24 Mar 2026 11:43:03 +0000
-Message-ID: <503015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: remove broken entry for removed test
+Date: Tue, 24 Mar 2026 11:43:04 +0000
+Message-ID: <503015.patch.775082198fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <503015@nixpkgs.nixlore.dev>
+References: <503015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503015/commits/775082198fdc833b513aa341deb0eb4f46d39832
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test was removed in 7a131bebe7a5 ("nixseparatedebuginfod: remove") but the entry in `nixos/all-tests.nix` wasn't removed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This test was removed in 7a131bebe7a5 ("nixseparatedebuginfod: remove")
+but the entry in `nixos/all-tests.nix` wasn't removed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503015
-base-commit: 104f0c888986e06325ed22bd03bfd2dd7d3c32c6
+ nixos/tests/all-tests.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 638afcb5f721..2086f7045b56 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1126,7 +1126,6 @@ in
+   nixpkgs-config-allow-unfree-packages-and-predicate =
+     pkgs.callPackage ../../pkgs/stdenv/generic/check-meta-test.nix
+       { };
+-  nixseparatedebuginfod = runTest ./nixseparatedebuginfod.nix;
+   nixseparatedebuginfod2 = runTest ./nixseparatedebuginfod2.nix;
+   node-red = runTest ./node-red.nix;
+   nohang = runTest ./nohang.nix;
