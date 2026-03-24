@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: 0.13.0-unstable-2026-03-09 -> 0.13.0-unstable-2026-03-21
-Date: Tue, 24 Mar 2026 09:09:38 +0000
-Message-ID: <502974.patch.8dbcb7f0b532@nixpkgs.nixlore.dev>
-In-Reply-To: <502974@nixpkgs.nixlore.dev>
-References: <502974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] discourse: 2026.1.1 -> 2026.1.2
+Date: Tue, 24 Mar 2026 09:15:36 +0000
+Message-ID: <502975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502974/commits/8dbcb7f0b532bf0c875d2dafb1ac46f4ed8cb69f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #502479.
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index a8bdd12a4cc8..a0af8d52230e 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "0.13.0-unstable-2026-03-09";
-+  version = "0.13.0-unstable-2026-03-21";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "644cda5ecaa39d0dcf797624c19d5425cb8121ec";
--    sha256 = "sha256-ono0+6pyjJDexaDOH/vYNFNyh636iNfjBMxmWNbgVik=";
-+    rev = "594ec7e1205450ff0753d19f0724bbe8b380465d";
-+    sha256 = "sha256-a496Ayas2IsP3K320EXc/7VDAtrqUzF8OaKNKBWf8lQ=";
-   };
- 
-   sourceRoot = "${src.name}/klippy";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502975
+base-commit: 4de9a09d03b44d5189a3bf5b2baf1b44546a7d7e
