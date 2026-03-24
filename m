@@ -1,19 +1,39 @@
-From: "khrj" <khrj@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop khushraj
-Date: Tue, 24 Mar 2026 04:27:20 +0000
-Message-ID: <502777.r3996156640@nixpkgs.nixlore.dev>
-In-Reply-To: <502777@nixpkgs.nixlore.dev>
-References: <502777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozc: fix ibus component path
+Date: Tue, 24 Mar 2026 04:31:08 +0000
+Message-ID: <502923.c4115325905@nixpkgs.nixlore.dev>
+In-Reply-To: <502923@nixpkgs.nixlore.dev>
+References: <502923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502777#pullrequestreview-3996156640
-X-GitHub-Login: khrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502923#issuecomment-4115325905
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+If someone is having this issue, you can apply this overlay as a temporary fix until the PR gets merged.
 
-I'm not currently maintaining these packages, you can remove my name from maintainers.
-
-Reviewed-by: khrj <khrj@users.noreply.github.com>
+```nix
+final: prev: {
+  ibus-engines = prev.ibus-engines // {
+    mozc = final.symlinkJoin {
+      name = "mozc-patched";
+      paths = [ prev.ibus-engines.mozc ];
+      postBuild = ''
+        mv "$out"/share/ibus/component{s,}
+      '';
+      meta.isIbusEngine = true;
+      inherit (prev.ibus-engines.mozc) src;
+    };
+    mozc-ut = final.symlinkJoin {
+      name = "mozc-patched";
+      paths = [ prev.ibus-engines.mozc-ut ];
+      postBuild = ''
+        mv "$out"/share/ibus/component{s,}
+      '';
+      meta.isIbusEngine = true;
+    };
+  };
+}
+```
