@@ -1,51 +1,76 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odyssey: 1.3 -> 1.5.0
-Date: Tue, 24 Mar 2026 00:17:28 +0000
-Message-ID: <502873.patch.27b187f55395@nixpkgs.nixlore.dev>
-In-Reply-To: <502873@nixpkgs.nixlore.dev>
-References: <502873@nixpkgs.nixlore.dev>
+Subject: eas-cli: cannot launch because node cannot be found
+Date: Tue, 24 Mar 2026 00:18:32 +0000
+Message-ID: <502874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502873/commits/27b187f55395b8a188191a1956ad87905f2ec435
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502874
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odyssey/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/od/odyssey/package.nix b/pkgs/by-name/od/odyssey/package.nix
-index 6f03d92a6af4..f776d973e23f 100644
---- a/pkgs/by-name/od/odyssey/package.nix
-+++ b/pkgs/by-name/od/odyssey/package.nix
-@@ -11,23 +11,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odyssey";
--  version = "1.3";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "yandex";
-     repo = "odyssey";
--    rev = finalAttrs.version;
--    sha256 = "sha256-1ALTKRjpKmmFcAuhmgpcbJBkNuUlTyau8xWDRHh7gf0=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-70h8JJH9+2xmgrADz106DNBLGUH0gnvatoeAbD03eKY=";
-   };
- 
-   patches = [
--    # Fix compression build. Remove with the next release. https://github.com/yandex/odyssey/pull/441
-     (fetchpatch {
--      url = "https://github.com/yandex/odyssey/commit/01ca5b345c4483add7425785c9c33dfa2c135d63.patch";
--      sha256 = "sha256-8UPkZkiI08ZZL6GShhug/5/kOVrmdqYlsD1bcqfxg/w=";
-+      url = "https://github.com/yandex/odyssey/commit/51c0e777aa45157f4f03fbd036113ce6d11ca41f.patch?full_index=1";
-+      hash = "sha256-yytyA2K62v7XwJQ+WJnBGh87AVyeOv0cuzlQ7oYnhFg=";
-     })
--    # Fixes kiwi build.
--    ./fix-missing-c-header.patch
-   ];
- 
-   nativeBuildInputs = [ cmake ];
+- Stable (25.11)
+
+### Describe the bug
+
+The `eas` executable fails with `env: ‘node’: No such file or directory`.
+
+### Steps to reproduce
+
+1. `$ nix-shell -p eas`
+2. `$ eas`
+
+### Expected behaviour
+
+`eas` runs without needing `nodejs` to be specified as an environment package.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.74, NixOS, 25.11 (Xantusia), 25.11.20260302.c581273`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/gxfq7q8jr2lqzjrc3s8dpx5l2rj9h281-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/502874
