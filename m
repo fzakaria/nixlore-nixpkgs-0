@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.peakrdl-regblock: 1.2.0 -> 1.3.0
-Date: Tue, 24 Mar 2026 12:14:11 +0000
-Message-ID: <502995.merged.1774354451@nixpkgs.nixlore.dev>
-In-Reply-To: <502995@nixpkgs.nixlore.dev>
-References: <502995@nixpkgs.nixlore.dev>
+Subject: Re: stremio-linux-shell: Unable to build 1.0.0-beta.13
+Date: Tue, 24 Mar 2026 12:15:12 +0000
+Message-ID: <503024.c4117737195@nixpkgs.nixlore.dev>
+In-Reply-To: <503024@nixpkgs.nixlore.dev>
+References: <503024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502995
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503024#issuecomment-4117737195
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 091ecddd67b957cdee656d12d3c92597097f8281.
+Looks like the layout of `$cargoDepsCopy` changed. I'll see if I can find any info about that.
