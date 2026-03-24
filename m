@@ -1,37 +1,29 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shipwright: 9.1.2 -> 9.2.1
-Date: Tue, 24 Mar 2026 22:02:32 +0000
-Message-ID: <503173.patch.80b01b125dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <503173@nixpkgs.nixlore.dev>
-References: <503173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.20.7 -> 0.20.8
+Date: Tue, 24 Mar 2026 22:02:38 +0000
+Message-ID: <503123.c4121692229@nixpkgs.nixlore.dev>
+In-Reply-To: <503123@nixpkgs.nixlore.dev>
+References: <503123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503173/commits/80b01b125dcfc19e7a24d27534b6879eb18704d5
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503123#issuecomment-4121692229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shipwright/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@whispersofthedawn wants to merge this PR.
 
-diff --git a/pkgs/by-name/sh/shipwright/package.nix b/pkgs/by-name/sh/shipwright/package.nix
-index 5ea17b1edb64..95f9fd42fd93 100644
---- a/pkgs/by-name/sh/shipwright/package.nix
-+++ b/pkgs/by-name/sh/shipwright/package.nix
-@@ -117,12 +117,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shipwright";
--  version = "9.1.2";
-+  version = "9.2.1";
-   src = fetchFromGitHub {
-     owner = "harbourmasters";
-     repo = "shipwright";
-     tag = finalAttrs.version;
--    hash = "sha256-kFi5yo+CGH67NU7haDAbzWCURzsUYMlRzx66XGvh0a0=";
-+    hash = "sha256-t3QwJqXMmeC2B26YW1kMnnmRVXOVZA+1SMmDPvTa0FQ=";
-     fetchSubmodules = true;
-     deepClone = true;
-     postFetch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: whispersofthedawn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: whispersofthedawn is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
