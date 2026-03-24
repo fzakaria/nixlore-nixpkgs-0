@@ -1,46 +1,33 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] p4: 2024.1/2596294 -> 2025.2/2907753
-Date: Tue, 24 Mar 2026 22:55:03 +0000
-Message-ID: <503188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] p4: move bin output first
+Date: Tue, 24 Mar 2026 22:55:04 +0000
+Message-ID: <503188.patch.0c92db4bba1f@nixpkgs.nixlore.dev>
+In-Reply-To: <503188@nixpkgs.nixlore.dev>
+References: <503188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503188/commits/0c92db4bba1f5dbc01fcbc4a4e21bcd1f5001457
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This fixes "nix run"
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503188
-base-commit: 703bbddf59a878dcb54ea5f0957f9d50bada8628
+ pkgs/by-name/p4/p4/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/p4/p4/package.nix b/pkgs/by-name/p4/p4/package.nix
+index 5e443e93a83a..1cf748539115 100644
+--- a/pkgs/by-name/p4/p4/package.nix
++++ b/pkgs/by-name/p4/p4/package.nix
+@@ -51,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ jam ];
+ 
+   outputs = [
+-    "out"
+     "bin"
++    "out"
+     "dev"
+   ];
+ 
