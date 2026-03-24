@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marimo: 0.21.0 -> 0.21.1
-Date: Tue, 24 Mar 2026 23:47:07 +0000
-Message-ID: <503196.patch.9d7dc8091bba@nixpkgs.nixlore.dev>
-In-Reply-To: <503196@nixpkgs.nixlore.dev>
-References: <503196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liteparse: init at 1.2.0
+Date: Tue, 24 Mar 2026 23:47:17 +0000
+Message-ID: <503172.rc2984955331@nixpkgs.nixlore.dev>
+In-Reply-To: <503172.rc2984890900@nixpkgs.nixlore.dev>
+References: <503172@nixpkgs.nixlore.dev> <503172.rc2984890900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503196/commits/9d7dc8091bba20cf8a9808343771534db8b1abf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503172#discussion_r2984955331
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  npmBuildScript = "build";
+> +
+> +  nativeBuildInputs = [ makeBinaryWrapper ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/lit \
+> +      --set TESSDATA_PREFIX "${tesseract}/share/tessdata"
+> +  '';
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index 849164d58884..49e67171bae4 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -31,13 +31,13 @@
- }:
- buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.21.0";
-+  version = "0.21.1";
-   pyproject = true;
- 
-   # The github archive does not include the static assets
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tNUVhY7e1raiW1jOlx/WIIDLuJc4pzqvbCnDTaSJ1Hs=";
-+    hash = "sha256-0YzuyKyptOHe9gJH4avi/sR2q+71Hi0NXRB56jf4b1U=";
-   };
- 
-   build-system = [ uv-build ];
+Thanks @GaetanLepage !
+
+The version check fails at present. Seems like the lock file needs to be updated ? [c.f](https://github.com/run-llama/liteparse/blob/270d558441fefdc4a53da258c5ee0cf9d5881286/package-lock.json#L3)
