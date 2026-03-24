@@ -1,30 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.0.30 -> 0.0.35
-Date: Tue, 24 Mar 2026 22:35:22 +0000
-Message-ID: <502963.c4121855318@nixpkgs.nixlore.dev>
-In-Reply-To: <502963@nixpkgs.nixlore.dev>
-References: <502963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.kopf: fix build
+Date: Tue, 24 Mar 2026 22:35:35 +0000
+Message-ID: <502893.rc2984704242@nixpkgs.nixlore.dev>
+In-Reply-To: <502893.patch.c85c6a577602@nixpkgs.nixlore.dev>
+References: <502893@nixpkgs.nixlore.dev> <502893.patch.c85c6a577602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502963#issuecomment-4121855318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502893#discussion_r2984704242
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/kopf/default.nix b/pkgs/development/python-modules/kopf/default.nix
+> @@ -44,6 +47,7 @@ buildPythonPackage rec {
+>      python-json-logger
+>      aiohttp
+>      iso8601
+> +    jsonpatch
+>      clickclick
+>      typing-extensions
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502963 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.xformers.gpuCheck --package python314Packages.xformers.gpuCheck`
-Commit: `5fa9e8ba59a808a6daa097488950be7cdd898342`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.xformers.gpuCheck
-- python314Packages.xformers.gpuCheck.dist (python314Packages.xformers.gpuCheck.dist.dist)
-- python3Packages.xformers.gpuCheck
-- python3Packages.xformers.gpuCheck.dist (python3Packages.xformers.gpuCheck.dist.dist)
+No longer needed.
