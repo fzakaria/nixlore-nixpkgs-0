@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.7.2 -> 12.7.3
-Date: Tue, 24 Mar 2026 16:54:01 +0000
-Message-ID: <503099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-runner: 12.7.2 -> 12.7.3
+Date: Tue, 24 Mar 2026 16:54:02 +0000
+Message-ID: <503099.patch.08cdb645eedc@nixpkgs.nixlore.dev>
+In-Reply-To: <503099@nixpkgs.nixlore.dev>
+References: <503099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503099/commits/08cdb645eedc40bdfaa75abb085526b599766415
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #503091.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.7.3
+(cherry picked from commit 26a09a5067a0ddd54d8cd09a0ecaa811432b90f2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503099
-base-commit: e48985617670d5ef2ab89e5e200e8c753c66c198
+ pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index 209eb9becfd3..8254cb9694d9 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -49,17 +49,17 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "forgejo-runner";
+-  version = "12.7.2";
++  version = "12.7.3";
+ 
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ySqvSh2ZdFVCQfKJbz5h2eRYj8BzFEFXoY6peXOzsIE=";
++    hash = "sha256-HVkyn2MYGAFv0eTDnjs9qB1Kd2v98+hQkNNVFs7KrWs=";
+   };
+ 
+-  vendorHash = "sha256-lMBRu7RxF4btWBn4NzlnaTAaEC6txx8iQTJxkzQKQh0=";
++  vendorHash = "sha256-8L3bJtV3kgxRILV7mIY3r77VQuaPn7whwMNWwq5NGN4=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
