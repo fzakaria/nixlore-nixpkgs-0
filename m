@@ -1,34 +1,34 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rails Active Storage has possible content type bypass via metadata in direct uploads
-Date: Tue, 24 Mar 2026 11:43:46 +0000
-Message-ID: <503020@nixpkgs.nixlore.dev>
+Subject: Rails has a possible XSS vulnerability in its Action View tag helpers
+Date: Tue, 24 Mar 2026 11:43:51 +0000
+Message-ID: <503021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503021
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33173](https://nvd.nist.gov/vuln/detail/CVE-2026-33173)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0742)
+- [CVE-2026-33168](https://nvd.nist.gov/vuln/detail/CVE-2026-33168)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0743)
 
 ## Description
 
-Active Storage allows users to attach cloud and local files in Rails applications. Prior to versions 8.1.2.1, 8.0.4.1, and 7.2.3.1, `DirectUploadsController` accepts arbitrary metadata from the client and persists it on the blob. Because internal flags like `identified` and `analyzed` are stored in the same metadata hash, a direct-upload client can set these flags to skip MIME detection and analysis. This allows an attacker to upload arbitrary content while claiming a safe `content_type`, bypassing any validations that rely on Active Storage's automatic content type identification. Versions 8.1.2.1, 8.0.4.1, and 7.2.3.1 contain a patch.
+Action View provides conventions and helpers for building web pages with the Rails framework. Prior to versions 8.1.2.1, 8.0.4.1, and 7.2.3.1, when a blank string is used as an HTML attribute name in Action View tag helpers, the attribute escaping is bypassed, producing malformed HTML. A carefully crafted attribute value could then be misinterpreted by the browser as a separate attribute name, possibly leading to XSS. Applications that allow users to specify custom HTML attributes are affected. Versions 8.1.2.1, 8.0.4.1, and 7.2.3.1 contain a patch.
 
 Affected packages
-- `rubyPackages.activestorage` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
-- `rubyPackages_3_1.activestorage`
-- `rubyPackages_3_2.activestorage`
-- `rubyPackages_3_3.activestorage` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
-- `rubyPackages_3_4.activestorage` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
-- `rubyPackages_4_0.activestorage` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+- `rubyPackages.actionview` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+- `rubyPackages_3_1.actionview`
+- `rubyPackages_3_2.actionview`
+- `rubyPackages_3_3.actionview` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+- `rubyPackages_3_4.actionview` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+- `rubyPackages_4_0.actionview` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/rails/rails/security/advisories/GHSA-qcfx-2mfw-w4cg
+Upstream advisory: https://github.com/rails/rails/security/advisories/GHSA-v55j-83pf-r9cq
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/503020
+GitHub: https://github.com/NixOS/nixpkgs/issues/503021
