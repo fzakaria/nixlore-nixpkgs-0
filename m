@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tplink-omada-client: 1.5.5 -> 1.5.6
-Date: Tue, 24 Mar 2026 09:04:59 +0000
-Message-ID: <502436.merged.1774343099@nixpkgs.nixlore.dev>
-In-Reply-To: <502436@nixpkgs.nixlore.dev>
-References: <502436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reptor: 0.33 -> 0.34
+Date: Tue, 24 Mar 2026 09:05:17 +0000
+Message-ID: <502551.merged.1774343117@nixpkgs.nixlore.dev>
+In-Reply-To: <502551@nixpkgs.nixlore.dev>
+References: <502551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502551
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f029aa7c0d8f11413785a2a90725cc9c96b392d.
+Merged into master as 778baf524e1a508f79924e9e8347cb32d109f1d1.
