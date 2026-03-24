@@ -1,17 +1,19 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fceux: fix build failure (minizip)
-Date: Tue, 24 Mar 2026 14:58:38 +0000
-Message-ID: <502759.c4118981362@nixpkgs.nixlore.dev>
-In-Reply-To: <502759@nixpkgs.nixlore.dev>
-References: <502759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-branchless: fix fetchCargoVendor path, add version check, fix license
+Date: Tue, 24 Mar 2026 15:00:45 +0000
+Message-ID: <503055.c4118996615@nixpkgs.nixlore.dev>
+In-Reply-To: <503055@nixpkgs.nixlore.dev>
+References: <503055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502759#issuecomment-4118981362
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503055#issuecomment-4118996615
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fwiw, here's an explanation and a patch that could be adapted for `fceux` rather than switching to `minizip-ng`, if you prefer.
+Thanks for taking a look at this!
 
-Here? where? @azban
+> Looking good! Btw, how did you find out the license has changed? I haven't noticed... Good catch! I will try to call the merge bot (as a maintainer) but it may or may not succeed: @NixOS/nixpkgs-merge-bot merge
+
+Sometimes, when making routine changes like adding `versionCheckHook`, I manually check if `meta.license` is still accurate. This has proven to be useful quite a few times now!
