@@ -1,13 +1,13 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zen-browser: init at 1.19.5b
-Date: Mon, 23 Mar 2026 19:34:16 +0000
-Message-ID: <496647.c4113198495@nixpkgs.nixlore.dev>
-In-Reply-To: <496647@nixpkgs.nixlore.dev>
-References: <496647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] litellm: 1.80.0 -> 1.81.14
+Date: Tue, 24 Mar 2026 03:50:18 +0000
+Message-ID: <497015.c4115210518@nixpkgs.nixlore.dev>
+In-Reply-To: <497015@nixpkgs.nixlore.dev>
+References: <497015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496647#issuecomment-4113198495
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497015#issuecomment-4115210518
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 496647`
-Commit: `c9e6a02a07a592bd4d55daa215436b5d01e15cd0`
+Command: `nixpkgs-review pr 497015 --package nixosTests.litellm`
+Commit: `b0234de4746c3690c005269ac42d5b8bd40ecf66`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 1 test built:
 
-- zen-browser-unwrapped
+- nixosTests.litellm
