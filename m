@@ -1,48 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] vencord: 1.14.5 -> 1.14.6
-Date: Tue, 24 Mar 2026 20:45:31 +0000
-Message-ID: <503151.patch.86ffcea3a7f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] unifi: mark vulnerable
+Date: Tue, 24 Mar 2026 20:45:32 +0000
+Message-ID: <503151.patch.e1d4673b29e3@nixpkgs.nixlore.dev>
 In-Reply-To: <503151@nixpkgs.nixlore.dev>
 References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/86ffcea3a7f40e58e0e0601d5148085767ddbbe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/e1d4673b29e33be5296070e847f2063516f6c2bc
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21bdfc6f95ce9bc2f6428d27ab7b2316540f91f7)
+Not-cherry-picked-because: Fixed on master.
 ---
- pkgs/by-name/ve/vencord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/un/unifi/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 448f9cdf9fb8..67fedf81acc2 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -19,13 +19,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.14.5";
-+  version = "1.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FZ00lhPr4R0Bo8zwBfc/Y8eMfbTcRxjH3YwDBm1NSQk=";
-+    hash = "sha256-Wl89sRv49os6uRuYQVB/LgsOD7Rz3DPoxqeeELyY/o4=";
-   };
- 
-   patches = [ ./fix-deps.patch ];
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 2;
--    hash = "sha256-K9rjPsODn56kM2k5KZHxY99n8fKvWbRbxuxFpYVXYks=";
-+    hash = "sha256-b8Ko87Ddu3jcigbxluhsADJTsGVatiW5snXSXtrYho0=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
+index 4ee170e5e183..676567468f5d 100644
+--- a/pkgs/by-name/un/unifi/package.nix
++++ b/pkgs/by-name/un/unifi/package.nix
+@@ -42,6 +42,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://www.ui.com";
+     description = "Controller for Ubiquiti UniFi access points";
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    knownVulnerabilities = [
++      "The following vulnerabilities are fixed in version 9.0.118 and 10.1.89:"
++      "CVE-2026-22557 (CVSSv3.1 10.0/Critical)"
++      "CVE-2026-22558 (CVSSv3.1 7.7/High)"
++      "Version 10.1.89 is packaged in Nixpkgs' unstable branch, and contains some breaking changes compared to this version."
++      "Please see https://community.ui.com/releases/Security-Advisory-Bulletin-062-062/c29719c0-405e-4d4a-8f26-e343e99f931b for more information."
++    ];
+     license = lib.licenses.unfree;
+     platforms = [
+       "x86_64-linux"
