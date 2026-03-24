@@ -1,29 +1,31 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liteparse: init at 1.2.0
-Date: Tue, 24 Mar 2026 23:47:17 +0000
-Message-ID: <503172.rc2984955331@nixpkgs.nixlore.dev>
-In-Reply-To: <503172.rc2984890900@nixpkgs.nixlore.dev>
-References: <503172@nixpkgs.nixlore.dev> <503172.rc2984890900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.24 -> 0.0.25
+Date: Tue, 24 Mar 2026 23:50:23 +0000
+Message-ID: <503192.c4122158907@nixpkgs.nixlore.dev>
+In-Reply-To: <503192@nixpkgs.nixlore.dev>
+References: <503192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503172#discussion_r2984955331
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503192#issuecomment-4122158907
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  npmBuildScript = "build";
-> +
-> +  nativeBuildInputs = [ makeBinaryWrapper ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/lit \
-> +      --set TESSDATA_PREFIX "${tesseract}/share/tessdata"
-> +  '';
+## `nixpkgs-review` result
 
-Thanks @GaetanLepage !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The version check fails at present. Seems like the lock file needs to be updated ? [c.f](https://github.com/run-llama/liteparse/blob/270d558441fefdc4a53da258c5ee0cf9d5881286/package-lock.json#L3)
+Command: `nixpkgs-review pr 503192`
+Commit: `5f4a5d3df0a635f83a2ee40f989a4752693dd682`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- ty
