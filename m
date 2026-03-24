@@ -1,15 +1,46 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {cwltool,python3Packages.{cwl-{upgrader,utils},schema-salad}}: fix build
-Date: Tue, 24 Mar 2026 01:02:49 +0000
-Message-ID: <502396.c4114698951@nixpkgs.nixlore.dev>
-In-Reply-To: <502396@nixpkgs.nixlore.dev>
-References: <502396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bristol: fix build with gcc15
+Date: Tue, 24 Mar 2026 01:21:15 +0000
+Message-ID: <502323.c4114753612@nixpkgs.nixlore.dev>
+In-Reply-To: <502323@nixpkgs.nixlore.dev>
+References: <502323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502396#issuecomment-4114698951
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502323#issuecomment-4114753612
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:melting_face:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502323`
+Commit: [`baf4a1cbc0db186abc0ca320922baf2d42eb0a41`](https://github.com/NixOS/nixpkgs/commit/baf4a1cbc0db186abc0ca320922baf2d42eb0a41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baf4a1cbc0db186abc0ca320922baf2d42eb0a41..pull/502323/head))
+Merge: [`aa5f70ee085b2a6d4275cc9d04dbf5d692ffb8d2`](https://github.com/NixOS/nixpkgs/commit/aa5f70ee085b2a6d4275cc9d04dbf5d692ffb8d2)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23468402033
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-502323-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/s34wlcidr53glczd764ynx72jwh9v3wx-bristol-0.60.11
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bristol
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
