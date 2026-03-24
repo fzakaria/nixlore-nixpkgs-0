@@ -1,93 +1,59 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.kopf: 1.40.0 -> 1.44.4
-Date: Tue, 24 Mar 2026 01:53:36 +0000
-Message-ID: <502893.patch.c85c6a577602@nixpkgs.nixlore.dev>
-In-Reply-To: <502893@nixpkgs.nixlore.dev>
-References: <502893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.10.12 -> 0.11.0
+Date: Tue, 24 Mar 2026 01:56:54 +0000
+Message-ID: <502879.c4114853283@nixpkgs.nixlore.dev>
+In-Reply-To: <502879@nixpkgs.nixlore.dev>
+References: <502879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502893/commits/c85c6a5776021f7d83ed4967747d0a938beeafe8
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502879#issuecomment-4114853283
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/kopf/default.nix           | 24 +++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/kopf/default.nix b/pkgs/development/python-modules/kopf/default.nix
-index 6597773c5830..520c602fbd31 100644
---- a/pkgs/development/python-modules/kopf/default.nix
-+++ b/pkgs/development/python-modules/kopf/default.nix
-@@ -10,9 +10,10 @@
-   aiohttp,
-   iso8601,
-   python-json-logger,
--  clickclick,
--  typing-extensions,
-+  click,
- 
-+  jsonpatch,
-+  kmock,
-   pytest-mock,
-   pytest-timeout,
-   pytest-asyncio,
-@@ -25,14 +26,14 @@
- 
- buildPythonPackage rec {
-   pname = "kopf";
--  version = "1.40.0";
-+  version = "1.44.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nolar";
-     repo = "kopf";
-     tag = version;
--    hash = "sha256-AXaEV3+p5NytKhuUkoaWBG4oNhPKQwoCRTmUkmb26RQ=";
-+    hash = "sha256-AwIaWAwBBmQqxNQqFS8qNDlA+pjw5mQG3XKwamS3oQo=";
-   };
- 
-   build-system = [
-@@ -45,8 +46,8 @@ buildPythonPackage rec {
-     python-json-logger
-     aiohttp
-     iso8601
--    clickclick
--    typing-extensions
-+    jsonpatch
-+    click
-   ];
- 
-   nativeCheckInputs = [
-@@ -55,6 +56,7 @@ buildPythonPackage rec {
-     pytest-timeout
-     pytest-asyncio
-     pytest-mock
-+    kmock
-     freezegun
-     certvalidator
-     aresponses
-@@ -66,12 +68,20 @@ buildPythonPackage rec {
-     "tests/admission/test_certificates.py"
-     "tests/e2e/test_examples.py"
- 
--    #Module certbuilder unavailable in nixpkgs
-+    # Module certbuilder unavailable in nixpkgs
-     "tests/admission/test_webhook_detection.py"
-     "tests/admission/test_webhook_ngrok.py"
-     "tests/admission/test_webhook_server.py"
-+    "tests/authentication/test_credentials.py"
-   ];
- 
-+  disabledTests = [
-+    # assert [] to due missing certificate
-+    "test_connection_info_as_ssl_context_when_insecure"
-+  ];
-+
-+  pytestFlags = [ "-Wignore::pytest.PytestUnraisableExceptionWarning" ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   pythonImportsCheck = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502879 -p uv -p uv.tests`
+Commit: [`ed001aa0c40a579e2b682a1742858b603ec99373`](https://github.com/NixOS/nixpkgs/commit/ed001aa0c40a579e2b682a1742858b603ec99373) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed001aa0c40a579e2b682a1742858b603ec99373..pull/502879/head))
+Merge: [`9d2c80579024b6ae04d8f3d1e1d314d9db75e4f7`](https://github.com/NixOS/nixpkgs/commit/9d2c80579024b6ae04d8f3d1e1d314d9db75e4f7)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23467429406
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
