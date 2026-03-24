@@ -1,26 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dscribe: fix numpy compatibility
-Date: Tue, 24 Mar 2026 09:59:15 +0000
-Message-ID: <502507.rc2980368012@nixpkgs.nixlore.dev>
-In-Reply-To: <502507.patch.d529fde2ab40@nixpkgs.nixlore.dev>
-References: <502507@nixpkgs.nixlore.dev> <502507.patch.d529fde2ab40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.cirq-core: fix build
+Date: Tue, 24 Mar 2026 10:49:40 +0000
+Message-ID: <502527.c4117213667@nixpkgs.nixlore.dev>
+In-Reply-To: <502527@nixpkgs.nixlore.dev>
+References: <502527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502507#discussion_r2980368012
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502527#issuecomment-4117213667
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dscribe/default.nix b/pkgs/development/python-modules/dscribe/default.nix
-> @@ -34,6 +35,14 @@ buildPythonPackage rec {
->      hash = "sha256-2JY24cR2ie4+4svVWC4rm3Iy6Wfg0n2vkINz032kPWc=";
->    };
->  
-> +  patches = [
-> +    # Fixes numpy compatibility
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/SINGROUP/dscribe/pull/162.patch";
-
-Why not the regular link?  (https://github.com/raw/SINGROUP/dscribe/pull/162.patch)
-Also: I think the patch should have a "name".
+- Can't reproduce the failures on `x86_64-darwin`
+- I don't have an `aarch64-darwin` system to test on, but we're only patching a test file, so I guess it's sufficiently unlikely that this is a regression. Or am I missing something? 🤔
