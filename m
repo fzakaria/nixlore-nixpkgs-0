@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: use separateDebugInfo
-Date: Mon, 23 Mar 2026 23:55:34 +0000
-Message-ID: <500826.merged.1774310134@nixpkgs.nixlore.dev>
-In-Reply-To: <500826@nixpkgs.nixlore.dev>
-References: <500826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport staging-25.11] Various: Move to Qt6
+Date: Tue, 24 Mar 2026 01:05:28 +0000
+Message-ID: <500663.c4114706798@nixpkgs.nixlore.dev>
+In-Reply-To: <500663@nixpkgs.nixlore.dev>
+References: <500663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500826
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500663#issuecomment-4114706798
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 89f67141e813377742568bdf2424e2125e68ba50.
+New PR with only the spyder chages: https://github.com/NixOS/nixpkgs/pull/502886
