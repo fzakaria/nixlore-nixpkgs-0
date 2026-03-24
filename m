@@ -1,48 +1,48 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "JaideAirblade" <JaideAirblade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dprint: 0.52.1 -> 0.53.0
-Date: Tue, 24 Mar 2026 06:04:16 +0000
-Message-ID: <502939.patch.d776b3f3e1ff@nixpkgs.nixlore.dev>
-In-Reply-To: <502939@nixpkgs.nixlore.dev>
-References: <502939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readest: add glib-networking
+Date: Tue, 24 Mar 2026 06:05:01 +0000
+Message-ID: <502940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502939/commits/d776b3f3e1ff352877bfdfee9b4de75ad9e0fae3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502940
+X-GitHub-Login: JaideAirblade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/dprint/dprint/releases/tag/0.53.0
+## Things done
 
-Diff: https://github.com/dprint/dprint/compare/0.52.1...0.53.0
-(cherry picked from commit 5a0620431f2b6f270f05fa2646102c1dd127b683)
+Added glib-networking to readest package to fix login functionality.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 6598b970c9c2..03d5a8bc0b03 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.52.1";
-+  version = "0.53.0";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-CV0txMWYL9s11pA59D/RCt/s8GZ9LpUqOpEhK0yOhfA=";
-+    hash = "sha256-4LtE/r/qUiZb4bOph/XEx+U0g11fvyX/nKZh8Ikt0SQ=";
-   };
- 
--  cargoHash = "sha256-ca5e5wWRfMz+qCMbAUlMls8u+txcHgZ0R9dzN+dm1L4=";
-+  cargoHash = "sha256-BV+hyiuIvn811E1y0IWOTkjtEpH/l6drWHXeMIXeOWk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/502940
+base-commit: 468894586ca853a5e960b52388a6347084fcce31
