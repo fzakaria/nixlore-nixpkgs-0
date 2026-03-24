@@ -1,19 +1,46 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg-tool: use structuredAttrs instead of passAsFile
-Date: Tue, 24 Mar 2026 08:30:58 +0000
-Message-ID: <502715.c4116316948@nixpkgs.nixlore.dev>
-In-Reply-To: <502715@nixpkgs.nixlore.dev>
-References: <502715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radicle-desktop: 0.8.0 -> 0.9.0, add updateScript
+Date: Tue, 24 Mar 2026 08:35:30 +0000
+Message-ID: <502966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502715#issuecomment-4116316948
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502966
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To elaborate (I've been shooting off multiple PRs related to this so not all are explained very well): nixpkgs is moving towards a future where `__structuredAttrs` is enabled by default, but `passAsFile` does not work with `__structuredAttrs`.
+## Things done
 
-`passAsFile` exists to safely pass around large variables between nix and the builder that would otherwise potentially cause "Argument list too long" errors, so instead of a variable `$var` the contents of the variable can be accessed via a file at `$varPath`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-However, with `__structuredAttrs` enabled, these variables are safely passed anyway in the environment, so one just has to be careful not to trigger the same "Argument list too long" inside the script. Using `printf "%s"` is safe because it's a shell builtin, and I've just tested the `/dev/stdin` trick on a 1000MB string and that also still works.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/502966
+base-commit: e2f3041eef8bc27fb964509d44cc8123ac249b52
