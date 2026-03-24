@@ -1,52 +1,36 @@
-From: "mariovagomarzal" <mariovagomarzal@users.noreply.github.com>
+From: "mariovagomarzal" <mariovagomarzal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibtool: fix build with GCC >= 14
-Date: Tue, 24 Mar 2026 19:45:12 +0000
-Message-ID: <503132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibtool: fix build with GCC >= 14
+Date: Tue, 24 Mar 2026 19:45:13 +0000
+Message-ID: <503132.patch.57143660a0b8@nixpkgs.nixlore.dev>
+In-Reply-To: <503132@nixpkgs.nixlore.dev>
+References: <503132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503132/commits/57143660a0b8014df6ba679762e3d8c54165bda7
 X-GitHub-Login: mariovagomarzal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-`bibtool` uses K&R-style (old-style) C function definitions, which GCC 14 no longer accepts by default (see [-Werror=old-style-definition](https://gcc.gnu.org/gcc-14/porting_to.html)). This causes the build to fail on Linux with the current toolchain.
-
-The fix compiles bibtool with `-std=gnu89` to restore compatibility until upstream merges the proper fix: https://github.com/ge-ne/bibtool/pull/96
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+bibtool uses K&R-style function definitions, which GCC 14 no longer
+accepts by default. Compile with -std=gnu89 as a workaround until
+upstream merges https://github.com/ge-ne/bibtool/pull/96.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503132
-base-commit: cb1b7355d9afbc841890c74c482bbec53c77f2cd
+ pkgs/by-name/bi/bibtool/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/bi/bibtool/package.nix b/pkgs/by-name/bi/bibtool/package.nix
+index 0c0bdf12b2fc..c8f8be66dd6c 100644
+--- a/pkgs/by-name/bi/bibtool/package.nix
++++ b/pkgs/by-name/bi/bibtool/package.nix
+@@ -17,6 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # Perl for running test suite.
+   buildInputs = [ perl ];
+ 
++  # Uses K&R function definitions, which are not supported by GCC >= 14.
++  # https://github.com/ge-ne/bibtool/pull/96
++  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
++
+   installTargets = [
+     "install"
+     "install.man"
