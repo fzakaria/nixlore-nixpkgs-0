@@ -1,31 +1,25 @@
-From: "toinux" <26522723+itzwam@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-channel: fix broken newline in tmpfiles rule - staging
-Date: Tue, 24 Mar 2026 19:16:56 +0000
-Message-ID: <503125.patch.4bff6a4eb56f@nixpkgs.nixlore.dev>
-In-Reply-To: <503125@nixpkgs.nixlore.dev>
-References: <503125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.production: 580.142 -> 595.58.03
+Date: Tue, 24 Mar 2026 19:19:52 +0000
+Message-ID: <503107.rc2983781207@nixpkgs.nixlore.dev>
+In-Reply-To: <503107.rc2983716289@nixpkgs.nixlore.dev>
+References: <503107@nixpkgs.nixlore.dev> <503107.rc2983716289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503125/commits/4bff6a4eb56f03834d7974dfb821d5a4f58a4e42
-X-GitHub-Login: itzwam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503107#discussion_r2983781207
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/nix-channel.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -157,6 +157,16 @@ rec {
+>    # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
+>    # adding to the `nvidia_x11_legacy*` entries.
+>  
+> +  # LTSB supported until Aug 2028
+> +  legacy_580 = generic {
 
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index b05505687193..62af362078ba 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -96,7 +96,7 @@ in
-     };
- 
-     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
--      ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
-+      "f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos"
-     ];
- 
-     system.activationScripts.no-nix-channel = mkIf (!cfg.channel.enable) (
+Something like:
+
+> The default NVIDIA drivers no longer support Maxwell (GTX 1xxx) or older GPUs. Pin the nvidia package to `config.boot.kernelPackages.nvidiaPackages.legacy_580` for continued support.
