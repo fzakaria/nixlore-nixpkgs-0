@@ -1,17 +1,16 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boiboite-opener-framework: drop
-Date: Tue, 24 Mar 2026 19:43:50 +0000
-Message-ID: <502659.r4001858312@nixpkgs.nixlore.dev>
-In-Reply-To: <502659@nixpkgs.nixlore.dev>
-References: <502659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.slack-sdk: disable failing test on aarch64-darwin
+Date: Tue, 24 Mar 2026 19:58:53 +0000
+Message-ID: <502578.c4120988864@nixpkgs.nixlore.dev>
+In-Reply-To: <502578@nixpkgs.nixlore.dev>
+References: <502578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502659#pullrequestreview-4001858312
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502578#issuecomment-4120988864
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Building `krr`, which depends on `slack-sdk`, fails because `slack-sdk` tests fail on `aarch64-darwin`.
+https://github.com/NixOS/nixpkgs/pull/498992#issuecomment-4062632634
