@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] khal: 0.13.0 -> 0.14.0
-Date: Tue, 24 Mar 2026 20:50:37 +0000
-Message-ID: <503114.rc2984192985@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 20:51:05 +0000
+Message-ID: <503114.rc2984196100@nixpkgs.nixlore.dev>
 In-Reply-To: <503114.patch.7188cd2a6b9b@nixpkgs.nixlore.dev>
 References: <503114@nixpkgs.nixlore.dev> <503114.patch.7188cd2a6b9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503114#discussion_r2984192985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503114#discussion_r2984196100
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix b/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +
-> +  optional-dependencies = {
-> +    dev = [
-> +      hatch
 > +      pytest
 > +      pytest-cov
 > +    ];
 > +  };
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
 
 ```suggestion
+    pytest-cov-stub
 ```
