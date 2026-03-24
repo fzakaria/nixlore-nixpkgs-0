@@ -1,48 +1,50 @@
-From: "ja1den" <ja1den@users.noreply.github.com>
+From: "Jaiden Douglas" <contact@ja1den.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] include-what-you-use: 0.25 -> 0.26
-Date: Tue, 24 Mar 2026 01:06:28 +0000
-Message-ID: <502887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] include-what-you-use: 0.25 -> 0.26
+Date: Tue, 24 Mar 2026 01:06:29 +0000
+Message-ID: <502887.patch.9386c3aed3d6@nixpkgs.nixlore.dev>
+In-Reply-To: <502887@nixpkgs.nixlore.dev>
+References: <502887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502887/commits/9386c3aed3d6c9853df6695847a4480db599d923
 X-GitHub-Login: ja1den
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/include-what-you-use/include-what-you-use/releases/tag/0.26
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502887
-base-commit: 92d057c90ecc4e69c8a251c9c691f90e9149263a
+ .../tools/analysis/include-what-you-use/default.nix           | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+index 8aaf257c572b..6b558203663b 100644
+--- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
++++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+@@ -11,11 +11,11 @@ stdenv.mkDerivation rec {
+   pname = "include-what-you-use";
+   # Make sure to bump `llvmPackages` in "pkgs/top-level/all-packages.nix" to the supported version:
+   # https://github.com/include-what-you-use/include-what-you-use?tab=readme-ov-file#clang-compatibility
+-  version = "0.25";
++  version = "0.26";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
+-    hash = "sha256-voH51UmIgUYkZQYN3Ci1h8ASVCVccG05fRpJTWnrXv0=";
++    hash = "sha256-UkfAyaWd+dFOiqdAj/7EE0xqSu8S9ZCSkRH7/qyTCgg=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9732092816f4..2b785608fff3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5804,7 +5804,7 @@ with pkgs;
+   iaca = iaca_3_0;
+ 
+   include-what-you-use = callPackage ../development/tools/analysis/include-what-you-use {
+-    llvmPackages = llvmPackages_21;
++    llvmPackages = llvmPackages_22;
+   };
+ 
+   inherit (callPackage ../applications/misc/inochi2d { })
