@@ -1,17 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
-Date: Tue, 24 Mar 2026 13:35:26 +0000
-Message-ID: <498106.c4118369950@nixpkgs.nixlore.dev>
-In-Reply-To: <498106@nixpkgs.nixlore.dev>
-References: <498106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor-profiles: use structuredAttrs instead of passAsFile
+Date: Tue, 24 Mar 2026 17:54:00 +0000
+Message-ID: <498254.r4001212341@nixpkgs.nixlore.dev>
+In-Reply-To: <498254@nixpkgs.nixlore.dev>
+References: <498254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#issuecomment-4118369950
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498254#pullrequestreview-4001212341
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This would be solved with the part where I suggest using the gappsWrapperArgs to add the libraries needed to the gnome wrapper. It's just to have a clean build process...
+Approved.
 
-Right, I didn't know that. Learned something new. I've applied your fix. :slightly_smiling_face:
+Assuming no weird escape-sequence pitfalls with printf, this looks sensible to me
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
