@@ -1,34 +1,34 @@
 From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.argos-translate-files: skip pythonImportsCheck on aarch64
-Date: Tue, 24 Mar 2026 17:58:57 +0000
-Message-ID: <503110.patch.96b9f4f77c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libretranslate: skip pythonImportsCheck on aarch64
+Date: Tue, 24 Mar 2026 17:58:58 +0000
+Message-ID: <503110.patch.4891d4e7f41c@nixpkgs.nixlore.dev>
 In-Reply-To: <503110@nixpkgs.nixlore.dev>
 References: <503110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503110/commits/96b9f4f77c283ee4c2fb3b5fe90cbb8ac6904f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503110/commits/4891d4e7f41c16aef42f0a384989804f0f6f0e15
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/argos-translate-files/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/libretranslate/default.nix         | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/argos-translate-files/default.nix b/pkgs/development/python-modules/argos-translate-files/default.nix
-index dc86edc06605..6003dd24a067 100644
---- a/pkgs/development/python-modules/argos-translate-files/default.nix
-+++ b/pkgs/development/python-modules/argos-translate-files/default.nix
+diff --git a/pkgs/development/python-modules/libretranslate/default.nix b/pkgs/development/python-modules/libretranslate/default.nix
+index 1b3cc31e3cf4..7a5561effa66 100644
+--- a/pkgs/development/python-modules/libretranslate/default.nix
++++ b/pkgs/development/python-modules/libretranslate/default.nix
 @@ -1,5 +1,6 @@
  {
    lib,
 +  stdenv,
+   pkgs,
    buildPythonPackage,
    fetchFromGitHub,
-   pytestCheckHook,
-@@ -11,6 +12,10 @@
-   translatehtml,
+@@ -32,6 +33,10 @@
+   lndir,
  }:
  
 +let
@@ -36,25 +36,18 @@ index dc86edc06605..6003dd24a067 100644
 +  isAarch64Linux = isLinux && isAarch64;
 +in
  buildPythonPackage (finalAttrs: {
-   pname = "argos-translate-files";
-   version = "1.4.4";
-@@ -43,15 +48,16 @@ buildPythonPackage (finalAttrs: {
-     translatehtml
-   ];
+   pname = "libretranslate";
+   version = "1.9.5";
+@@ -90,7 +95,11 @@ buildPythonPackage (finalAttrs: {
  
--  doCheck = true;
--
-   nativeCheckInputs = [
-     pytestCheckHook
-     # pythonImportsCheck needs a home dir for argostranslatefiles
-     writableTmpDirAsHomeHook
-   ];
- 
--  pythonImportsCheck = [ "argostranslatefiles" ];
+   # needed to import the argostranslate module
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+-  pythonImportsCheck = [ "libretranslate" ];
++
 +  # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
 +  # terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
-+  pythonImportsCheck = lib.optional (!isAarch64Linux) "argostranslatefiles";
++  pythonImportsCheck = lib.optional (!isAarch64Linux) "libretranslate";
 +  doCheck = !isAarch64Linux;
  
-   meta = {
-     description = "Translate files using Argos Translate";
+   passthru = {
+     static-compressed =
