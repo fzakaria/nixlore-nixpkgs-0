@@ -1,48 +1,50 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] koodo-reader: 2.2.3 -> 2.2.4
-Date: Tue, 24 Mar 2026 20:45:53 +0000
-Message-ID: <503151.patch.7aa378dd68ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] mautrix-signal: 26.02.2 -> 26.03
+Date: Tue, 24 Mar 2026 20:45:54 +0000
+Message-ID: <503151.patch.82c1fac12bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <503151@nixpkgs.nixlore.dev>
 References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/7aa378dd68abfe7e883d24297deefad750d42be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/82c1fac12bb9b7d0422eb34c74128c317394c202
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34c0180093214c7e89c76c6aea144bc26712fea8)
+(cherry picked from commit c2a13157b6f40bb905a5a5e5633718931ee7cbc1)
 ---
- pkgs/by-name/ko/koodo-reader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mautrix-signal/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ko/koodo-reader/package.nix b/pkgs/by-name/ko/koodo-reader/package.nix
-index 5fc8f3031b09..c1013d200b71 100644
---- a/pkgs/by-name/ko/koodo-reader/package.nix
-+++ b/pkgs/by-name/ko/koodo-reader/package.nix
-@@ -24,13 +24,13 @@ let
+diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
+index 1763bbbc6b42..df308096af69 100644
+--- a/pkgs/by-name/ma/mautrix-signal/package.nix
++++ b/pkgs/by-name/ma/mautrix-signal/package.nix
+@@ -20,14 +20,14 @@ let
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "koodo-reader";
--  version = "2.2.3";
-+  version = "2.2.4";
+ buildGoModule rec {
+   pname = "mautrix-signal";
+-  version = "26.02.2";
+-  tag = "v0.2602.2";
++  version = "26.03";
++  tag = "v0.2603.0";
  
    src = fetchFromGitHub {
-     owner = "troyeguo";
-     repo = "koodo-reader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VQC1xvFw6TDw6P3UcQ4Y++UpjSgEGiRh0M+i1Z8O+N4=";
-+    hash = "sha256-KUcI+0+ICMdwAF30CLM3QdS+X8UnYiHhcYkvEQ6WgS8=";
+     owner = "mautrix";
+     repo = "signal";
+     inherit tag;
+-    hash = "sha256-+VhplU/7FR8itvjqsn4wwfUlDiIQZmhXgh8rNm/mjS8=";
++    hash = "sha256-6CTgzhAojDBn7mArysuSh9GUGaleUHb4HFNq+shpKy4=";
    };
  
-   patches = [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs =
+@@ -44,7 +44,7 @@ buildGoModule rec {
  
-   yarnOfflineCache = fetchYarnDeps {
-     inherit (finalAttrs) src patches;
--    hash = "sha256-p5Lj1x3bF+5HANHG9ubnMRtZ8hJlQRbdlfB/JMrJZCI=";
-+    hash = "sha256-XyFcY0XeNdNzLuqfv9Z2/41875Nl5OrAT/QVyI/+OQc=";
-   };
+   CGO_LDFLAGS = lib.optional withGoolm [ cppStdLib ];
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-TFz5P8czj8J9+QTFHjffCldw8Je2+DiM49W7jv5rY/I=";
++  vendorHash = "sha256-RDr8EUqix8XXMTUGCwCCkQyuvYQeZ8wpYM/dU2dw0m0=";
+ 
+   ldflags = [
+     "-X"
