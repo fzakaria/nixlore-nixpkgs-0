@@ -1,19 +1,17 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin-desktop: Fix build by removing old patches
-Date: Tue, 24 Mar 2026 14:25:54 +0000
-Message-ID: <503045.r3999657468@nixpkgs.nixlore.dev>
-In-Reply-To: <503045@nixpkgs.nixlore.dev>
-References: <503045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: init at 0-unstable-2026-03-30
+Date: Tue, 24 Mar 2026 14:26:02 +0000
+Message-ID: <502716.c4118729738@nixpkgs.nixlore.dev>
+In-Reply-To: <502716@nixpkgs.nixlore.dev>
+References: <502716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503045#pullrequestreview-3999657468
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502716#issuecomment-4118729738
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Awesome. One less redundant step!
-
-Reviewed-by: randoneering <randoneering@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6617
