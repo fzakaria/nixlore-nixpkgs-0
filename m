@@ -1,32 +1,15 @@
-From: =?utf-8?q?=E7=B6=BE?= <aya@fubuki.me>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asusctl: fix asus-shutdown service
-Date: Tue, 24 Mar 2026 01:26:19 +0000
-Message-ID: <502891.patch.755eeb67f105@nixpkgs.nixlore.dev>
-In-Reply-To: <502891@nixpkgs.nixlore.dev>
-References: <502891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: 0-unstable-2026-02-12 -> 0.8.2
+Date: Tue, 24 Mar 2026 01:26:59 +0000
+Message-ID: <502866.c4114769803@nixpkgs.nixlore.dev>
+In-Reply-To: <502866@nixpkgs.nixlore.dev>
+References: <502866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502891/commits/755eeb67f1050940b4eae6e3f4a042f9d44bf642
-X-GitHub-Login: laxect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502866#issuecomment-4114769803
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asusctl/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/as/asusctl/package.nix b/pkgs/by-name/as/asusctl/package.nix
-index 93b1397178c6..2424512c0cb7 100644
---- a/pkgs/by-name/as/asusctl/package.nix
-+++ b/pkgs/by-name/as/asusctl/package.nix
-@@ -50,6 +50,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail /usr/bin/asusd $out/bin/asusd \
-       --replace-fail /bin/sleep ${lib.getExe' coreutils "sleep"}
- 
-+    substituteInPlace data/asus-shutdown.service \
-+      --replace-fail /usr/bin/asus-shutdown $out/bin/asus-shutdown
-+
-     substituteInPlace Makefile \
-       --replace-fail /usr/bin/grep ${lib.getExe gnugrep}
- 
+I dont think previous NIxpkgs versions was tagged, and #492359 seems like it's a bug in the update script. Imo we better continue to do `0-unstable-*` versioning.
