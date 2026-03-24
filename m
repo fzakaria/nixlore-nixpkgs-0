@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "paulmiro" <paulmiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jellyseerr: rename jellyseerr to seerr
-Date: Tue, 24 Mar 2026 20:02:55 +0000
-Message-ID: <500782.c4121016160@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 20:20:09 +0000
+Message-ID: <500782.r4002044984@nixpkgs.nixlore.dev>
 In-Reply-To: <500782@nixpkgs.nixlore.dev>
 References: <500782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#issuecomment-4121016160
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#pullrequestreview-4002044984
+X-GitHub-Login: paulmiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me know if you need a merge after @camillemndn approves.
+Approved.
+
+Reviewed-by: paulmiro <paulmiro@users.noreply.github.com>
