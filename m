@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcodes: 0.55.0 -> 0.56.0
-Date: Tue, 24 Mar 2026 11:22:44 +0000
-Message-ID: <502968.r3998335319@nixpkgs.nixlore.dev>
-In-Reply-To: <502968@nixpkgs.nixlore.dev>
-References: <502968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] nixos{,/tests}/radicle: adopt; radicle-node: link radicle-ci-broker test
+Date: Tue, 24 Mar 2026 11:23:08 +0000
+Message-ID: <503003.merged.1774351388@nixpkgs.nixlore.dev>
+In-Reply-To: <503003@nixpkgs.nixlore.dev>
+References: <503003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502968#pullrequestreview-3998335319
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503003
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-25.11 as e166ad19bc48006db56f94a6bbe3e4880297e94e.
