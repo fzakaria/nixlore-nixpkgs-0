@@ -1,25 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: disable `nixosTests.nixos-test-driver.containers` for now
-Date: Tue, 24 Mar 2026 11:43:28 +0000
-Message-ID: <503014.rc2980932661@nixpkgs.nixlore.dev>
-In-Reply-To: <503014.patch.39cb250ae878@nixpkgs.nixlore.dev>
-References: <503014@nixpkgs.nixlore.dev> <503014.patch.39cb250ae878@nixpkgs.nixlore.dev>
+Subject: Rails Active Support has a possible ReDoS vulnerability in number_to_delimited
+Date: Tue, 24 Mar 2026 11:43:31 +0000
+Message-ID: <503016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503014#discussion_r2980932661
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503016
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -150,7 +150,9 @@ in
->      node-name = runTest ./nixos-test-driver/node-name.nix;
->      busybox = runTest ./nixos-test-driver/busybox.nix;
->      console-log = runTest ./nixos-test-driver/console-log.nix;
-> -    containers = runTest ./nixos-test-driver/containers.nix;
-> +    # Disabled until we figure out if we want to expose `/dev/net` in the build
-> +    # sandbox on Hydra. See <https://github.com/NixOS/infra/issues/987>.
-> +    # containers = runTest ./nixos-test-driver/containers.nix;
+- [CVE-2026-33169](https://nvd.nist.gov/vuln/detail/CVE-2026-33169)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0738)
 
-Can't we disable it with `meta.hydraPlatforms = [];`? While Hydra shouldn't build it, I'd very much like to keep it "accessible" in-tree.
+## Description
+
+Active Support is a toolkit of support libraries and Ruby core extensions extracted from the Rails framework. `NumberToDelimitedConverter` uses a lookahead-based regular expression with `gsub!` to insert thousands delimiters. Prior to versions 8.1.2.1, 8.0.4.1, and 7.2.3.1, the interaction between the repeated lookahead group and `gsub!` can produce quadratic time complexity on long digit strings. Versions 8.1.2.1, 8.0.4.1, and 7.2.3.1 contain a patch.
+
+Affected packages
+- `rubyPackages.activesupport` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+- `rubyPackages_3_1.activesupport`
+- `rubyPackages_3_2.activesupport`
+- `rubyPackages_3_3.activesupport` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+- `rubyPackages_3_4.activesupport` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+- `rubyPackages_4_0.activesupport` (7.2.3@nixos-25.11, 7.2.3@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/rails/rails/security/advisories/GHSA-cg4j-q9v8-6v38
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/503016
