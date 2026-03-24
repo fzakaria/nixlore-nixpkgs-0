@@ -1,48 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/getty: revert overzealous assertion
-Date: Tue, 24 Mar 2026 07:54:46 +0000
-Message-ID: <502957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/getty: revert overzealous assertion
+Date: Tue, 24 Mar 2026 07:54:47 +0000
+Message-ID: <502957.patch.a5635ffcb728@nixpkgs.nixlore.dev>
+In-Reply-To: <502957@nixpkgs.nixlore.dev>
+References: <502957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502957/commits/a5635ffcb72893ed7b02151e7cfd4db0ab95a5db
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not true that autoLoginUser has no effect when loginOptions is set.  Partial revert of https://github.com/NixOS/nixpkgs/pull/489469.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It is not true that autoLoginUser has no effect when loginOptions is
+set.  Partial revert of be703cf473ba ("nixos/kmscon: run agetty under
+kmscon").
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502957
-base-commit: ebebb7072e01d84afec27c5b4581f43041c9f36d
+ nixos/modules/services/ttys/getty.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index 73db27519aa5..01d2858602b6 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -132,12 +132,6 @@ in
+   ###### implementation
+ 
+   config = mkIf config.console.enable {
+-    assertions = [
+-      {
+-        assertion = cfg.loginOptions != null -> cfg.autologinUser == null;
+-        message = "services.getty.autoLoginUser has no effect when services.getty.loginOptions is set.";
+-      }
+-    ];
+     # Note: this is set here rather than up there so that changing
+     # nixos.label would not rebuild manual pages
+     services.getty.greetingLine = mkDefault ''<<< Welcome to ${config.system.nixos.distroName} ${config.system.nixos.label} (\m) - \l >>>'';
