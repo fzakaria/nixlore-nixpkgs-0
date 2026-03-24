@@ -1,25 +1,19 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] eden: 0.1.1 -> 0.2.0
-Date: Tue, 24 Mar 2026 02:20:04 +0000
-Message-ID: <501957.c4114926118@nixpkgs.nixlore.dev>
-In-Reply-To: <501957@nixpkgs.nixlore.dev>
-References: <501957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-rollouts: 1.8.4 -> 1.9.0
+Date: Tue, 24 Mar 2026 04:53:30 +0000
+Message-ID: <501804.r3996225357@nixpkgs.nixlore.dev>
+In-Reply-To: <501804@nixpkgs.nixlore.dev>
+References: <501804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501957#issuecomment-4114926118
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501804#pullrequestreview-3996225357
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The updateScript can be simplified as:
+Approved.
 
-``` nix
-  updateScript = nix-update-script {
-    extraArgs = [
-      "--subpackage=nx_tzdb"
-    ];
-  };
-```
+@NixOS/nixpkgs-merge-bot merge
 
-See https://github.com/Mic92/nix-update/?tab=readme-ov-file#subpackages
+Reviewed-by: psibi <psibi@users.noreply.github.com>
