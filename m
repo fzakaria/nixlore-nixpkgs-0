@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odc-geo: 0.5.0 -> 0.5.1
-Date: Mon, 23 Mar 2026 23:13:42 +0000
-Message-ID: <500241.merged.1774307622@nixpkgs.nixlore.dev>
-In-Reply-To: <500241@nixpkgs.nixlore.dev>
-References: <500241@nixpkgs.nixlore.dev>
+Subject: Re: SiYuan renderSprig: missing admin check allows any user to read full workspace DB
+Date: Tue, 24 Mar 2026 02:07:22 +0000
+Message-ID: <500149.closed.1774318042@nixpkgs.nixlore.dev>
+In-Reply-To: <500149@nixpkgs.nixlore.dev>
+References: <500149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500241
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500149
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e291c0d2818a7415c7592534b39933a55368d65b.
+Closed.
