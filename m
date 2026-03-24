@@ -1,49 +1,92 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] khal: 0.13.0 -> 0.14.0
-Date: Tue, 24 Mar 2026 18:19:48 +0000
-Message-ID: <503114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.sphinxfeed-lsaffre: init at 0.3.6
+Date: Tue, 24 Mar 2026 18:19:49 +0000
+Message-ID: <503114.patch.7188cd2a6b9b@nixpkgs.nixlore.dev>
+In-Reply-To: <503114@nixpkgs.nixlore.dev>
+References: <503114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503114/commits/7188cd2a6b9b0b1b9c378ea8efe9f505a83257fe
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to add a new dependency, `python3Packages.sphinxfeed-lsaffre`, since `python3Packages.sphinxcontrib-newsfeed` is no longer maintained and broken with sphinx >= 9 (I believe).
-Khal was the only user in nixpkgs, it might make sense to remove `sphinxcontrib-newsfeed` now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is a new dependency of khal. The package was almost completely
+generated via `nix-init`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503114
-base-commit: 8bc295fb25866e4485fd829e62b55885a673063d
+ .../sphinxfeed-lsaffre/default.nix            | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
+
+diff --git a/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix b/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
+new file mode 100644
+index 000000000000..1bddcab744a7
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  feedgen,
++  python-dateutil,
++  sphinx,
++  pytestCheckHook,
++  pytest-cov-stub,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "sphinxfeed-lsaffre";
++  version = "0.3.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "lsaffre";
++    repo = "sphinxfeed";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-2hS8EzaUlxAqBT0R5NMYAuj3ZMPq+x5nqJnidQOAGfM=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    feedgen
++    python-dateutil
++    sphinx
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
++
++  pythonImportsCheck = [
++    "sphinxfeed"
++  ];
++
++  meta = {
++    description = "Automatically generates an RSS feed when a build is run";
++    homepage = "https://github.com/lsaffre/sphinxfeed";
++    changelog = "https://github.com/lsaffre/sphinxfeed/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.antonmosich ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bffdd977ba0f..07742139e40a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18280,6 +18280,8 @@ self: super: with self; {
+ 
+   sphinxext-rediraffe = callPackage ../development/python-modules/sphinxext-rediraffe { };
+ 
++  sphinxfeed-lsaffre = callPackage ../development/python-modules/sphinxfeed-lsaffre { };
++
+   spiderpy = callPackage ../development/python-modules/spiderpy { };
+ 
+   spidev = callPackage ../development/python-modules/spidev { };
