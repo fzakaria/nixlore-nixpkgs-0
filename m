@@ -1,114 +1,52 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] signal-desktop: 8.2.1 -> 8.3.0
-Date: Tue, 24 Mar 2026 20:44:59 +0000
-Message-ID: <503151.patch.d3547a48b1bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] freetube: 0.23.14 -> 0.23.15
+Date: Tue, 24 Mar 2026 20:45:00 +0000
+Message-ID: <503151.patch.a75e6a96326a@nixpkgs.nixlore.dev>
 In-Reply-To: <503151@nixpkgs.nixlore.dev>
 References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/d3547a48b1bdf945d8645c85936259f2b0d1653b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/a75e6a96326a438d4a1c235a5e15eeca1d52b404
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d90b7023615262d3f365a3e676af07175cbb1a78)
+Changelog:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.15-beta
+Diff:
+https://github.com/FreeTubeApp/FreeTube/compare/v0.23.14-beta...v0.23.15-beta
+(cherry picked from commit d5cf1d713ba9348b13d94c122ba0fb72694e51d3)
 ---
- pkgs/by-name/si/signal-desktop/package.nix         | 10 +++++-----
- pkgs/by-name/si/signal-desktop/ringrtc.nix         |  6 +++---
- pkgs/by-name/si/signal-desktop/webrtc-sources.json |  8 ++++----
- 3 files changed, 12 insertions(+), 12 deletions(-)
+ pkgs/by-name/fr/freetube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 5b0aef02a60b..938f4d76db91 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -55,13 +55,13 @@ let
-     '';
-   });
- 
--  version = "8.2.1";
-+  version = "8.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-Fti57SjU0LAQsJth01rTlsmDoaOTVpN56t7FGuPM8nc=";
-+    hash = "sha256-udwV9xmNI2FYqE5i2aP6NQWaXUVLWMV1NODBRhkAkRo=";
-   };
- 
-   sticker-creator = stdenv.mkDerivation (finalAttrs: {
-@@ -163,15 +163,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fetcherVersion = 3;
-     hash =
-       if withAppleEmojis then
--        "sha256-gfMqGzO0bvDCfcbb4gvGVA62zk8MyAYlZ2zcQrwVT88="
-+        "sha256-A43ZOqLffaMiVvVlX0s7bsdz8qM1LiQuJ0Ka8x5B3OQ="
-       else
--        "sha256-soPMTGqg4drhiEtGp2SJOZdGOEXKpH2oWYVPTPhIkQg=";
-+        "sha256-O5k7k2WbsSI1BEzrAkrtQX9ZMxP6oekllA+5wF0FCHQ=";
-   };
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     SIGNAL_ENV = "production";
--    SOURCE_DATE_EPOCH = 1773422147;
-+    SOURCE_DATE_EPOCH = 1773926124;
-   }
-   // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-     # Disable code signing during local macOS builds.
-diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-index 5cf9fec84d75..cc1637a61bc7 100644
---- a/pkgs/by-name/si/signal-desktop/ringrtc.nix
-+++ b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-@@ -19,16 +19,16 @@ let
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index 5dbeafa3ac70..e69445678d87 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -20,13 +20,13 @@ let
  in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ringrtc";
--  version = "2.65.2";
-+  version = "2.65.3";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.23.14";
++  version = "0.23.15";
  
    src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "ringrtc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tNdpZlXGg7Fnw/Gnk+HV2f8JIvF2PeHvEzc3VfVGWuI=";
-+    hash = "sha256-rdCEwaGlWXj4H4uz+NJYgmvJXdHjDMGQMY22gUIosh0=";
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-9CO5/EcFPO50awY1QNutbAqDG2rhOv3DYk97/9YNVWI=";
++    hash = "sha256-tYRvR75qbJwt6U4KzT9jrJjO5UznpoALqhUTDkeUlzI=";
    };
  
--  cargoHash = "sha256-XukHhZZxbQbFMGvYiC0AgBJG9B1FnmPOkdhE6qPxOkk=";
-+  cargoHash = "sha256-FnjratJF6MDmZibSt8+5ysjPuOlbau2fI6uWDLCuyPg=";
+   # Darwin requires writable Electron dist
+@@ -49,7 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-   preConfigure = ''
-     # Check for matching webrtc version
-diff --git a/pkgs/by-name/si/signal-desktop/webrtc-sources.json b/pkgs/by-name/si/signal-desktop/webrtc-sources.json
-index 8864557d8bc7..129aea9e877b 100644
---- a/pkgs/by-name/si/signal-desktop/webrtc-sources.json
-+++ b/pkgs/by-name/si/signal-desktop/webrtc-sources.json
-@@ -1,10 +1,10 @@
- {
-     "src": {
-         "args": {
--            "hash": "sha256-z+hCmu9BxN/hPIWWtjl3NY8IcAxMmZWG/Y3QsylL6H8=",
-+            "hash": "sha256-1XnmNuqUVx+jpwFO1zj7TGb97IhGHQcBE6/WIjWgpK8=",
-             "owner": "signalapp",
-             "repo": "webrtc",
--            "tag": "7444f"
-+            "tag": "7444g"
-         },
-         "fetcher": "fetchFromGitHub"
-     },
-@@ -26,10 +26,10 @@
-     },
-     "src/ringrtc/opus/src": {
-         "args": {
--            "hash": "sha256-63JClPZ+Me6thFp6iPf++jV2K1hF0KR1n6Bly+ocNq8=",
-+            "hash": "sha256-I1f+J//ZJBMj88+PQhsYBjz3fm4Ll3ckZD+fYa6/3Y0=",
-             "owner": "xiph",
-             "repo": "opus",
--            "rev": "55513e81d8f606bd75d0ff773d2144e5f2a732f5"
-+            "rev": "22244de5a79bd1d6d623c32e72bf1954b56235be"
-         },
-         "fetcher": "fetchFromGitHub"
-     },
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-sM9CkDnATSEUf/uuUyT4JuRmjzwa1WzIyNYEw69MPtU=";
++    hash = "sha256-sxDlPB3CWbFAm3WZ6AlwuVu/4UFR9Stl3q0wpkUXPPU=";
+   };
+ 
+   nativeBuildInputs = [
