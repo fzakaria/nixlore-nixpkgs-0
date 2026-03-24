@@ -1,19 +1,19 @@
-From: "Knuspii" <Knuspii@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] include-what-you-use: 0.25 -> 0.26
-Date: Tue, 24 Mar 2026 09:25:06 +0000
-Message-ID: <502887.r3997593795@nixpkgs.nixlore.dev>
-In-Reply-To: <502887@nixpkgs.nixlore.dev>
-References: <502887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: add glib-networking
+Date: Tue, 24 Mar 2026 09:25:36 +0000
+Message-ID: <502940.c4116655101@nixpkgs.nixlore.dev>
+In-Reply-To: <502940@nixpkgs.nixlore.dev>
+References: <502940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502887#pullrequestreview-3997593795
-X-GitHub-Login: Knuspii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502940#issuecomment-4116655101
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You changed the PR title which is fine, but the commit still doesn't fit the convention. Since we're dealing with a single commit, [amending it](https://stackoverflow.com/questions/179123/how-to-modify-existing-unpushed-commit-messages#179147) would be enough in this case:
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Knuspii <Knuspii@users.noreply.github.com>
+```shellSession
+git commit --amend -m "readest: fix Login by adding glib-networking"
+```
