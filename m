@@ -1,33 +1,31 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] teams/radicle: init
-Date: Tue, 24 Mar 2026 12:05:44 +0000
-Message-ID: <503028.patch.0f1494af7f5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] radicle-ci-broker: add radicle team as maintainer
+Date: Tue, 24 Mar 2026 12:05:45 +0000
+Message-ID: <503028.patch.dcb8521ca855@nixpkgs.nixlore.dev>
 In-Reply-To: <503028@nixpkgs.nixlore.dev>
 References: <503028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503028/commits/0f1494af7f5d5ec076e75450f3d3e2f95b3a7549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503028/commits/dcb8521ca855c047628e8ad34b8a2823e211947e
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ra/radicle-ci-broker/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index a4dd4e619691..ef8d01cac28e 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -687,6 +687,10 @@ with lib.maintainers;
-     enableFeatureFreezePing = true;
+diff --git a/pkgs/by-name/ra/radicle-ci-broker/package.nix b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+index eb58afa5334a..54a86ae40314 100644
+--- a/pkgs/by-name/ra/radicle-ci-broker/package.nix
++++ b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       mit
+       asl20
+     ];
+-    maintainers = with lib.maintainers; [ defelo ];
++    teams = [ lib.teams.radicle ];
+     mainProgram = "cib";
    };
- 
-+  radicle = {
-+    github = "radicle";
-+  };
-+
-   rocm = {
-     github = "rocm";
-   };
+ })
