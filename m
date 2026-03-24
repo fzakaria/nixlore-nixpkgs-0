@@ -1,81 +1,90 @@
 From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.flake8-comprehensions: init at 3.17.0
-Date: Tue, 24 Mar 2026 17:05:54 +0000
-Message-ID: <503101.patch.d2b9123a7333@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] shed: init at 2025.6.1
+Date: Tue, 24 Mar 2026 17:05:55 +0000
+Message-ID: <503101.patch.07ec3e10ab62@nixpkgs.nixlore.dev>
 In-Reply-To: <503101@nixpkgs.nixlore.dev>
 References: <503101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503101/commits/d2b9123a73334a51cb7f40e7ad14a0272a065c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503101/commits/07ec3e10ab62899fa3e4e544b3eff5d27da2bd62
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flake8-comprehensions/default.nix         | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/flake8-comprehensions/default.nix
+ pkgs/by-name/sh/shed/package.nix | 65 ++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/sh/shed/package.nix
 
-diff --git a/pkgs/development/python-modules/flake8-comprehensions/default.nix b/pkgs/development/python-modules/flake8-comprehensions/default.nix
+diff --git a/pkgs/by-name/sh/shed/package.nix b/pkgs/by-name/sh/shed/package.nix
 new file mode 100644
-index 000000000000..5ca987afd507
+index 000000000000..86abc5f6bf77
 --- /dev/null
-+++ b/pkgs/development/python-modules/flake8-comprehensions/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/sh/shed/package.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  flake8,
-+  pytestCheckHook,
-+  pytest-flake8-path,
++  git,
 +  nix-update-script,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "flake8-comprehensions";
-+  version = "3.17.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "shed";
++  version = "2025.6.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "adamchainz";
-+    repo = "flake8-comprehensions";
++    owner = "Zac-HD";
++    repo = "shed";
 +    tag = finalAttrs.version;
-+    hash = "sha256-czSMAUO+dOC3WNQi/P8duu/wlNtiPlRpI65VZ8wOfSc=";
++    hash = "sha256-VF9AsF+hEO4W2lsuZvPQRtJGx2NcRQqjiijSWgQ9kVo=";
 +  };
 +
-+  build-system = [ setuptools ];
-+  dependencies = [ flake8 ];
++  postUnpack = ''
++    # Tests depend on the source being in a directory named `shed`
++    mv "$sourceRoot" shed
++    sourceRoot=shed
++  '';
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-flake8-path
++  build-system = with python3Packages; [ setuptools ];
++  dependencies = with python3Packages; [
++    black
++    com2ann
++    libcst
++    pyupgrade
++    ruff
 +  ];
-+  pythonImportsCheck = [ "flake8_comprehensions" ];
++
++  nativeCheckInputs =
++    (with python3Packages; [
++      pytestCheckHook
++      pytest-cov
++      flake8-comprehensions
++      hypothesis
++      hypothesmith
++      ruff
++    ])
++    ++ [ git ];
++  preCheck = ''
++    git -c advice.defaultBranchName=false init
++  '';
++  disabledTests = [
++    # Formatting differs with current versions of dependencies.
++    "test_saved_examples[C413-"
++  ];
++  pythonImportsCheck = [ "shed" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "flake8 plugin to help you write better list/set/dict comprehensions";
-+    homepage = "https://github.com/adamchainz/flake8-comprehensions";
-+    changelog = "https://github.com/adamchainz/flake8-comprehensions/blob/${finalAttrs.version}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
++    description = "Canonicalises Python code";
++    homepage = "https://github.com/Zac-HD/shed";
++    changelog = "https://github.com/Zac-HD/shed/blob/${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "shed";
 +    maintainers = with lib.maintainers; [ winter ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45d5f22c0d06..286cb3f777a1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5579,6 +5579,8 @@ self: super: with self; {
- 
-   flake8-class-newline = callPackage ../development/python-modules/flake8-class-newline { };
- 
-+  flake8-comprehensions = callPackage ../development/python-modules/flake8-comprehensions { };
-+
-   flake8-debugger = callPackage ../development/python-modules/flake8-debugger { };
- 
-   flake8-deprecated = callPackage ../development/python-modules/flake8-deprecated { };
