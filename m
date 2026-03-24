@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj: 9.7.1 -> 9.8.0
-Date: Tue, 24 Mar 2026 08:27:40 +0000
-Message-ID: <498606.c4116301016@nixpkgs.nixlore.dev>
-In-Reply-To: <498606@nixpkgs.nixlore.dev>
-References: <498606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beads: 0.42.0 -> 1.0.0
+Date: Tue, 24 Mar 2026 08:36:32 +0000
+Message-ID: <498876.c4116350672@nixpkgs.nixlore.dev>
+In-Reply-To: <498876@nixpkgs.nixlore.dev>
+References: <498876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498606#issuecomment-4116301016
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498876#issuecomment-4116350672
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very strange: mod_tiles failed here, but succeed locally...
+@SkohTV I squashed the commits!
