@@ -1,19 +1,48 @@
-From: "vitorpavani" <vitorpavani@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gnome: 49.4 -> 50.0
-Date: Tue, 24 Mar 2026 21:13:52 +0000
-Message-ID: <501286.c4121401769@nixpkgs.nixlore.dev>
-In-Reply-To: <501286@nixpkgs.nixlore.dev>
-References: <501286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drift: init at 0.6.1
+Date: Tue, 24 Mar 2026 23:09:54 +0000
+Message-ID: <501529.c4122003625@nixpkgs.nixlore.dev>
+In-Reply-To: <501529@nixpkgs.nixlore.dev>
+References: <501529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286#issuecomment-4121401769
-X-GitHub-Login: vitorpavani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501529#issuecomment-4122003625
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick question while testing locally — building the VM with our overlay is taking a very long time (24h+) because overlaying glib and gtk4 causes cache misses for everything that transitively depends on them (WebKit, Qt, ffmpeg, Python packages, etc.) — all ~300+ packages have to compile from source with no binary cache hits.
+## `nixpkgs-review` result
 
-Is there a smarter way to structure the overlay to avoid this cascade? For example, is it possible to scope the glib/gtk4 bumps only to the GNOME packages that actually need them, rather than replacing them globally? Or is there a known binary cache (like a Hydra jobset) for staging that has these packages pre-built?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Any tips on speeding up local testing of a large GNOME stack bump would be appreciated.
+Command: `nixpkgs-review pr 501529`
+Commit: `19332d1728a88e421a93f5da00fe54135671fe57`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- drift
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- drift
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- drift
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- drift
