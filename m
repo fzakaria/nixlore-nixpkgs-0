@@ -1,50 +1,43 @@
-From: "Dan-Theriault" <Dan-Theriault@users.noreply.github.com>
+From: "Dan Theriault" <dan@theriault.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tailscale: do not set "loose" reverse path filtering
-Date: Tue, 24 Mar 2026 03:31:22 +0000
-Message-ID: <502918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tailscale: do not set loose reverse path filtering
+Date: Tue, 24 Mar 2026 03:31:23 +0000
+Message-ID: <502918.patch.72baf48fd3dc@nixpkgs.nixlore.dev>
+In-Reply-To: <502918@nixpkgs.nixlore.dev>
+References: <502918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502918/commits/72baf48fd3dcb2fc87cf7d8755e79c59e2b888f5
 X-GitHub-Login: Dan-Theriault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of Tailscale v1.96.2, Tailscale's firewall rules properly mark their traffic, eliminating the need for this setting.
-
-See [tailscale changelog](https://tailscale.com/changelog#2026-03-18) and [relevant documentation](https://tailscale.com/docs/reference/reference-architectures/gcp#linux-vms-using-exit-nodes).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As of Tailscale v1.96.2, Tailscale's firewall rules properly mark their
+traffic, eliminating the need for this setting.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502918
-base-commit: b0d3faa43b2bd4cc22fdf98ee00cac4f2f47ac8a
+ nixos/modules/services/networking/tailscale.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 0d3e5ae78429..ba7100fc7744 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -72,7 +72,6 @@ in
+ 
+         To use these these features, you will still need to call `sudo tailscale up` with the relevant flags like `--advertise-exit-node` and `--exit-node`.
+ 
+-        When set to `client` or `both`, reverse path filtering will be set to loose instead of strict.
+         When set to `server` or `both`, IP forwarding will be enabled.
+       '';
+     };
+@@ -256,10 +255,6 @@ in
+ 
+     networking.firewall.allowedUDPPorts = mkIf cfg.openFirewall [ cfg.port ];
+ 
+-    networking.firewall.checkReversePath = mkIf (
+-      cfg.useRoutingFeatures == "client" || cfg.useRoutingFeatures == "both"
+-    ) "loose";
+-
+     networking.dhcpcd.denyInterfaces = [ cfg.interfaceName ];
+ 
+     systemd.network.networks."50-tailscale" = mkIf isNetworkd {
