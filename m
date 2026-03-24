@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.python-google-weather-api: 0.0.4 -> 0.0.6
-Date: Tue, 24 Mar 2026 19:40:49 +0000
-Message-ID: <503130.patch.5bc635fdb793@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.xiaomi-ble: 1.9.0 -> 1.10.0
+Date: Tue, 24 Mar 2026 19:40:50 +0000
+Message-ID: <503130.patch.02ab40afaf79@nixpkgs.nixlore.dev>
 In-Reply-To: <503130@nixpkgs.nixlore.dev>
 References: <503130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503130/commits/5bc635fdb7937860d0ba549b518c40ec326ad8dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503130/commits/02ab40afaf79fdca9f8a5837b758cf1a26bf09cf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/python-google-weather-api/compare/v0.0.4...v0.0.6
+Diff: https://github.com/Bluetooth-Devices/xiaomi-ble/compare/v1.9.0...v1.10.0
 
-Changelog: https://github.com/tronikos/python-google-weather-api/releases/tag/v0.0.6
+Changelog: https://github.com/Bluetooth-Devices/xiaomi-ble/releases/tag/v1.10.0
 ---
- .../python-modules/python-google-weather-api/default.nix      | 4 ++--
+ pkgs/development/python-modules/xiaomi-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-google-weather-api/default.nix b/pkgs/development/python-modules/python-google-weather-api/default.nix
-index 0eccbed7cb73..4b24304ef9e2 100644
---- a/pkgs/development/python-modules/python-google-weather-api/default.nix
-+++ b/pkgs/development/python-modules/python-google-weather-api/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/xiaomi-ble/default.nix b/pkgs/development/python-modules/xiaomi-ble/default.nix
+index 47cd1ea00256..0e36b0e812b9 100644
+--- a/pkgs/development/python-modules/xiaomi-ble/default.nix
++++ b/pkgs/development/python-modules/xiaomi-ble/default.nix
+@@ -18,14 +18,14 @@
  
- buildPythonPackage rec {
-   pname = "python-google-weather-api";
--  version = "0.0.4";
-+  version = "0.0.6";
+ buildPythonPackage (finalAttrs: {
+   pname = "xiaomi-ble";
+-  version = "1.9.0";
++  version = "1.10.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tronikos";
-     repo = "python-google-weather-api";
-     tag = "v${version}";
--    hash = "sha256-5ljKaIwG78oufb0iRaqTY46wxelAiuQUvhmRbZWo5Fk=";
-+    hash = "sha256-Vbiw2fbSGBIBmM8siRSTSjt64ZM7k/HFv/V66dzY6B0=";
+     owner = "Bluetooth-Devices";
+     repo = "xiaomi-ble";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5601Dm+namYAP9lZJm8wO4RDngLJjynNupqOA30po8Q=";
++    hash = "sha256-Rn0GoDh91GBi2lDMS6iN7unxtZAJq1WDpb49jQ2GUjQ=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
