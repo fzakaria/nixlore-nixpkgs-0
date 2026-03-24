@@ -1,17 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nix-channel: fix broken newline in tmpfiles rule
-Date: Tue, 24 Mar 2026 14:34:41 +0000
-Message-ID: <503065.r3999726037@nixpkgs.nixlore.dev>
-In-Reply-To: <503065@nixpkgs.nixlore.dev>
-References: <503065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlock: 0.9.2 -> 0.9.3
+Date: Tue, 24 Mar 2026 14:43:26 +0000
+Message-ID: <503066.c4118862467@nixpkgs.nixlore.dev>
+In-Reply-To: <503066@nixpkgs.nixlore.dev>
+References: <503066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503065#pullrequestreview-3999726037
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503066#issuecomment-4118862467
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+## `nixpkgs-review` result
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503066`
+Commit: `389ebfb5edf3175fc8cdbace53acea4b4780159d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlock
