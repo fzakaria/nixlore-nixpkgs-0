@@ -1,49 +1,58 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nexttrace: 1.5.0 -> 1.6.1
-Date: Tue, 24 Mar 2026 16:24:11 +0000
-Message-ID: <503093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nexttrace: 1.5.0 -> 1.6.1
+Date: Tue, 24 Mar 2026 16:24:12 +0000
+Message-ID: <503093.patch.616ba4bf2473@nixpkgs.nixlore.dev>
+In-Reply-To: <503093@nixpkgs.nixlore.dev>
+References: <503093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503093/commits/616ba4bf2473f95cee3f271dd6ef3ea772192fa9
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nxtrace/NTrace-core/compare/v1.5.0...v1.6.1
-Changelog: https://github.com/nxtrace/NTrace-core/releases/tag/v1.6.1
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503093
-base-commit: dfec7b0c06ee051391043e2729e5bd6ecfed0d63
+ pkgs/by-name/ne/nexttrace/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nexttrace/package.nix b/pkgs/by-name/ne/nexttrace/package.nix
+index 8b1c62ad8369..388eaa798da0 100644
+--- a/pkgs/by-name/ne/nexttrace/package.nix
++++ b/pkgs/by-name/ne/nexttrace/package.nix
+@@ -7,15 +7,15 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "nexttrace";
+-  version = "1.5.0";
++  version = "1.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "nxtrace";
+     repo = "NTrace-core";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-Ui3Vm9Q6VJXW9hGDFCuOCUmoSO8SE5ufRYq0niY6ojo=";
++    sha256 = "sha256-EKsOPE5EGkUtgNIf60ojvMJfZwtSwDzVDDEeKPBLWhY=";
+   };
+-  vendorHash = "sha256-8KxY3KYcaaZZjk+IIKdu8tzGhgGUlJ5nyMMSKhe41kg=";
++  vendorHash = "sha256-fUM2mWbol1lM6moygeCFiGHyYZfaVzz6edZM6zoGrSg=";
+ 
+   buildInputs = [ libpcap ];
+ 
+@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
+     "-s"
+     "-w"
+     "-X github.com/nxtrace/NTrace-core/config.Version=v${finalAttrs.version}"
+-    "-checklinkname=0" # refers to https://github.com/nxtrace/NTrace-core/issues/247
+   ];
+ 
+   postInstall = ''
+@@ -34,7 +33,7 @@ buildGoModule (finalAttrs: {
+ 
+   meta = {
+     description = "Open source visual route tracking CLI tool";
+-    homepage = "https://mtr.moe";
++    homepage = "https://www.nxtrace.org/";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ sharzy ];
+     mainProgram = "nexttrace";
