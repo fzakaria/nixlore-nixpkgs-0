@@ -1,23 +1,29 @@
-From: "laxect" <laxect@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: fix asus-shutdown service unit file in Asusctl
-Date: Tue, 24 Mar 2026 07:11:40 +0000
-Message-ID: <502891.rc2979497785@nixpkgs.nixlore.dev>
-In-Reply-To: <502891.rc2979279913@nixpkgs.nixlore.dev>
-References: <502891@nixpkgs.nixlore.dev> <502891.rc2979279913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gren: 0.6.3 -> 0.6.5
+Date: Tue, 24 Mar 2026 07:11:56 +0000
+Message-ID: <502929.c4115925172@nixpkgs.nixlore.dev>
+In-Reply-To: <502929@nixpkgs.nixlore.dev>
+References: <502929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502891#discussion_r2979497785
-X-GitHub-Login: laxect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502929#issuecomment-4115925172
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asusctl/package.nix b/pkgs/by-name/as/asusctl/package.nix
-> @@ -50,6 +50,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        --replace-fail /usr/bin/asusd $out/bin/asusd \
->        --replace-fail /bin/sleep ${lib.getExe' coreutils "sleep"}
->  
-> +    substituteInPlace data/asus-shutdown.service \
-> +      --replace-fail /usr/bin/asus-shutdown $out/bin/asus-shutdown \
+@robinheghan wants to merge this PR.
 
-Trailing slash removed
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: robinheghan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: robinheghan is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
