@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam26Packages.hex: 2.4.0 -> 2.4.1
-Date: Tue, 24 Mar 2026 21:23:14 +0000
-Message-ID: <503162.patch.2fdd825e8e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <503162@nixpkgs.nixlore.dev>
-References: <503162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "[Backport release-25.11] opensmtpd-filter-dkimsign: fix libexec path inconsistency"
+Date: Tue, 24 Mar 2026 21:34:01 +0000
+Message-ID: <503163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503162/commits/2fdd825e8e0a9d95286bd6908362e7c692b3961f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503163
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/hex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#497807
 
-diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
-index 48a6d6d38a6b..c9455c193cda 100644
---- a/pkgs/development/beam-modules/hex/default.nix
-+++ b/pkgs/development/beam-modules/hex/default.nix
-@@ -18,13 +18,13 @@ let
-     self:
-     stdenv.mkDerivation rec {
-       pname = "hex";
--      version = "2.4.0";
-+      version = "2.4.1";
- 
-       src = fetchFromGitHub {
-         owner = "hexpm";
-         repo = "hex";
-         rev = "v${version}";
--        sha256 = "sha256-EuzDALjyXLT4TadLzgsGcSAYONJqVBKTl0L+YfNuS3I=";
-+        sha256 = "sha256-K6ucUWoh5QOXWAciJ04Jo3UIiRxHfcWSKRY/EL/qHjw=";
-       };
- 
-       setupHook = writeText "setupHook.sh" ''
+Breaks someone's server (https://github.com/NixOS/nixpkgs/pull/497807#issuecomment-4120763696), not certain why, especially since the reporter gave no details whatsoever. @alemonmk do you know why? If not we can just merge this (or a revert against unstable, if that's broken too) and then apply a fixed version later.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503163
+base-commit: 90baf7e44390396e3ddf7e0ce83bd6b687409ff5
