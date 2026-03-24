@@ -1,24 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phart: fix build
-Date: Tue, 24 Mar 2026 19:22:49 +0000
-Message-ID: <502904.r4001754892@nixpkgs.nixlore.dev>
-In-Reply-To: <502904@nixpkgs.nixlore.dev>
-References: <502904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: set CARGO_BIN_EXE_<name> for integration tests
+Date: Tue, 24 Mar 2026 19:29:23 +0000
+Message-ID: <502752.rc2983825323@nixpkgs.nixlore.dev>
+In-Reply-To: <502752.rc2983331574@nixpkgs.nixlore.dev>
+References: <502752@nixpkgs.nixlore.dev> <502752.rc2983331574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502904#pullrequestreview-4001754892
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502752#discussion_r2983825323
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/rust/build-rust-crate/test/default.nix b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+> @@ -425,6 +425,74 @@ rec {
+> [...]
+> +          expectedTestOutputs = [
+> +            "test runs_binary ... ok"
+> +          ];
+> +        };
+> +        rustBinTestsCargoBinExeAutoDetect = {
+> +          # Auto-detected src/bin/*.rs binaries are discovered at build
+> +          # time, so CARGO_BIN_EXE_<name> is set via an env-array prefix
+> +          # on rustc rather than a derivation attr.
 
-- Diff LGTM
-- Verified that all of `phart` and `python3{12,13,14}Packages.phart` build on `x86_64-linux`
-- Verified that the [quick start example](https://github.com/scottvr/phart/blob/main/README.md#quick-start) works with `phart` on `x86_64-linux`
-- See the nixpkgs-review result for build results on other platforms
-
-Thank you!
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+reworded :)
