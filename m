@@ -1,15 +1,50 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.yoavbls.pretty-ts-errors: 0.8.4 -> 0.8.6
-Date: Tue, 24 Mar 2026 21:01:13 +0000
-Message-ID: <502984.merged.1774386073@nixpkgs.nixlore.dev>
-In-Reply-To: <502984@nixpkgs.nixlore.dev>
-References: <502984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.timm: 1.0.25 -> 1.0.26
+Date: Tue, 24 Mar 2026 21:01:28 +0000
+Message-ID: <502862.c4121333771@nixpkgs.nixlore.dev>
+In-Reply-To: <502862@nixpkgs.nixlore.dev>
+References: <502862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502984
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502862#issuecomment-4121333771
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37f8897878c513723aed905f84e842712a2f47ae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502862 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `1dceef4cefefa90420f0b0fe4317c0531264f402`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- nixpkgs-manual
+- python313Packages.effdet
+- python313Packages.effdet.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.timm
+- python313Packages.timm.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python314Packages.effdet
+- python314Packages.effdet.dist
+- python314Packages.open-clip-torch
+- python314Packages.open-clip-torch.dist
+- python314Packages.timm
+- python314Packages.timm.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
+- rclip
+- rclip.dist
+- unstructured-api
