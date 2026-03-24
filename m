@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-03-13 -> 0-unstable-2026-03-23
+Subject: [PATCH 082/100] [Backport release-25.11] shaka-packager: 3.4.2 -> 3.7.0 (#501826)
 Date: Tue, 24 Mar 2026 20:45:38 +0000
-Message-ID: <503080.r4002177730@nixpkgs.nixlore.dev>
-In-Reply-To: <503080@nixpkgs.nixlore.dev>
-References: <503080@nixpkgs.nixlore.dev>
+Message-ID: <503151.patch.7fbf1d6172b3@nixpkgs.nixlore.dev>
+In-Reply-To: <503151@nixpkgs.nixlore.dev>
+References: <503151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503080#pullrequestreview-4002177730
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503151/commits/7fbf1d6172b32857a1aa3c778c8c3bf1451f73c1
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+[nixlore: commit 7fbf1d6172b32857a1aa3c778c8c3bf1451f73c1 is a merge and has no patch of its own.]
