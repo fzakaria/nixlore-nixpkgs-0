@@ -1,17 +1,15 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wal-g: version update and major refactoring to allow handling of other databases
-Date: Tue, 24 Mar 2026 14:51:27 +0000
-Message-ID: <497414.r3999886257@nixpkgs.nixlore.dev>
-In-Reply-To: <497414@nixpkgs.nixlore.dev>
-References: <497414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiremix: 0.9.0 -> 0.10.0
+Date: Tue, 24 Mar 2026 14:58:01 +0000
+Message-ID: <497088.merged.1774364281@nixpkgs.nixlore.dev>
+In-Reply-To: <497088@nixpkgs.nixlore.dev>
+References: <497088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497414#pullrequestreview-3999886257
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: timhae <timhae@users.noreply.github.com>
+Merged into master as 6dd32f5aac0abbd2ae514242f86c57aa0479718a.
