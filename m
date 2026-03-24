@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.6.0 -> 3.6.1
-Date: Tue, 24 Mar 2026 02:07:52 +0000
-Message-ID: <502753.c4114884044@nixpkgs.nixlore.dev>
-In-Reply-To: <502753@nixpkgs.nixlore.dev>
-References: <502753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqruff: 0.35.4 -> 0.37.3
+Date: Tue, 24 Mar 2026 02:10:25 +0000
+Message-ID: <502860.merged.1774318225@nixpkgs.nixlore.dev>
+In-Reply-To: <502860@nixpkgs.nixlore.dev>
+References: <502860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502753#issuecomment-4114884044
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502860
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-502753-to-release-25.11 origin/release-25.11
-cd .worktree/backport-502753-to-release-25.11
-git switch --create backport-502753-to-release-25.11
-git cherry-pick -x 68c6bc9644c05251c8ea138bdced7baa27c2a050
-```
+Merged into master as 3d7dbd665ee58abf3faece0076b7d10205a160fc.
