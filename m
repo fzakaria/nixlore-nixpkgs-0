@@ -1,48 +1,29 @@
-From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: CVE-2026-27459
-Date: Tue, 24 Mar 2026 09:57:15 +0000
-Message-ID: <502987.patch.25b47d8e2518@nixpkgs.nixlore.dev>
-In-Reply-To: <502987@nixpkgs.nixlore.dev>
-References: <502987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citations: 0.9.0 -> 0.10.0
+Date: Tue, 24 Mar 2026 09:57:26 +0000
+Message-ID: <502730.c4116852764@nixpkgs.nixlore.dev>
+In-Reply-To: <502730@nixpkgs.nixlore.dev>
+References: <502730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502987/commits/25b47d8e2518f6b54fb5c216de7a2ed7b45d7373
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502730#issuecomment-4116852764
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-cloud-sdk/package.nix | 18 +-----------------
- 1 file changed, 1 insertion(+), 17 deletions(-)
+@BenediktBroich wants to merge this PR.
 
-diff --git a/pkgs/by-name/go/google-cloud-sdk/package.nix b/pkgs/by-name/go/google-cloud-sdk/package.nix
-index 4700d958d68d..a8965185fa6a 100644
---- a/pkgs/by-name/go/google-cloud-sdk/package.nix
-+++ b/pkgs/by-name/go/google-cloud-sdk/package.nix
-@@ -26,24 +26,8 @@
- 
- let
-   python3 = python312;
--  # include a compatible pyopenssl version: https://github.com/NixOS/nixpkgs/issues/379291
--  # remove ASAP: https://github.com/googleapis/google-api-python-client/issues/2554
--  pythonCustom = python3.override {
--    self = pythonCustom;
--    packageOverrides = _: super: {
--      pyopenssl = super.pyopenssl.overridePythonAttrs (old: rec {
--        version = "24.2.1";
--        src = old.src.override {
--          tag = version;
--          hash = "sha256-/TQnDWdycN4hQ7ZGvBhMJEZVafmL+0wy9eJ8hC6rfio=";
--        };
--        # 36 failed tests
--        doCheck = false;
--      });
--    };
--  };
- 
--  pythonEnv = pythonCustom.withPackages (
-+  pythonEnv = python3.withPackages (
-     p:
-     with p;
-     [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: BenediktBroich is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: BenediktBroich is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
