@@ -1,15 +1,17 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prmers: 4.18.00-alpha -> 4.18.02-alpha
-Date: Tue, 24 Mar 2026 20:42:19 +0000
-Message-ID: <503086.c4121228945@nixpkgs.nixlore.dev>
-In-Reply-To: <503086@nixpkgs.nixlore.dev>
-References: <503086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20260315135612 -> 20260324091222
+Date: Tue, 24 Mar 2026 20:42:58 +0000
+Message-ID: <503060.r4002160680@nixpkgs.nixlore.dev>
+In-Reply-To: <503060@nixpkgs.nixlore.dev>
+References: <503060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503086#issuecomment-4121228945
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503060#pullrequestreview-4002160680
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
