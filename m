@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.mkDerivation: prepare for structuredAttrs
-Date: Tue, 24 Mar 2026 13:18:48 +0000
-Message-ID: <502579.rc2981517726@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 13:25:37 +0000
+Message-ID: <502579.rc2981564200@nixpkgs.nixlore.dev>
 In-Reply-To: <502579.rc2981354066@nixpkgs.nixlore.dev>
 References: <502579@nixpkgs.nixlore.dev> <502579.rc2981354066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502579#discussion_r2981517726
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502579#discussion_r2981564200
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        buildFlags=(${concatStringsSep " " buildFlags})
 > +        checkFlags=(${concatStringsSep " " checkFlags})
 
-I had a previous implementation where I included a `map (f: ''"f"'') flags` that should take care of that, but it didn't seem necessary in the current state of nixpkgs so I left it out to minimize the diff, but would you consider that an improvement?
-
-`escapeShellArg` unfortunately didn't work, because the `setupCompileFlags` may contain `"-package-db=$setupPackageConfDir"` which should be expanded, not escaped.
+Since `setupCompileFlags` is not an argument to the builder, I guess it could be treated differently than the others.
