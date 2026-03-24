@@ -1,17 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mitchallain" <mitchallain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmt_12: 12.0.0 -> 12.1.0
-Date: Tue, 24 Mar 2026 16:36:54 +0000
-Message-ID: <503095.r4000675071@nixpkgs.nixlore.dev>
-In-Reply-To: <503095@nixpkgs.nixlore.dev>
-References: <503095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] fmt_12: 12.0.0 -> 12.1.0
+Date: Tue, 24 Mar 2026 16:38:43 +0000
+Message-ID: <503097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503095#pullrequestreview-4000675071
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503097
+X-GitHub-Login: mitchallain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-25.11`, but this PR causes 22252 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
+## Description
+
+Backport of #473178 (commit c0d952e0dbf3) to `release-25.11`.
+
+Update `fmt_12` from 12.0.0 to 12.1.0. This fixes a clang-tidy failure when processing files that include `fmt/std.h` with clang 19+ ([fmtlib/fmt#4552](https://github.com/fmtlib/fmt/issues/4552)).
+
+Changelog: https://github.com/fmtlib/fmt/releases/tag/12.1.0
+
+## Things done
+
+- [x] Built on x86_64-linux
+- [x] All 21 upstream tests pass
+- [x] Verified commit exists on `master`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503097
+base-commit: c8b8f3d62a7e04bb3f318f64661cf3a386c6f948
