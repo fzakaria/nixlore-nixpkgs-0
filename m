@@ -1,50 +1,52 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-25.11] beszel: 0.15.4 -> 0.18.4
-Date: Tue, 24 Mar 2026 09:37:25 +0000
-Message-ID: <502981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] beszel: 0.15.4 -> 0.16.1
+Date: Tue, 24 Mar 2026 09:37:26 +0000
+Message-ID: <502981.patch.04b4032f91ad@nixpkgs.nixlore.dev>
+In-Reply-To: <502981@nixpkgs.nixlore.dev>
+References: <502981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502981/commits/04b4032f91ad9ca82b9d1c005f1aaff148d53dfd
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/495282 / https://github.com/advisories/GHSA-phwh-4f42-gwf3
-
-Test is failing on unstable too (fix is in https://github.com/NixOS/nixpkgs/pull/502990)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 367725e62255d63734d386ee5d521e2827475c93)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/502981
-base-commit: 4de9a09d03b44d5189a3bf5b2baf1b44546a7d7e
+ pkgs/by-name/be/beszel/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
+index b22585cf571f..f6948cf2fcd6 100644
+--- a/pkgs/by-name/be/beszel/package.nix
++++ b/pkgs/by-name/be/beszel/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule rec {
+   pname = "beszel";
+-  version = "0.15.4";
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "henrygd";
+     repo = "beszel";
+     tag = "v${version}";
+-    hash = "sha256-sIABMb8geSaVYdpaWmtlDgfEVPtX9wb5gZOK6+apGAU=";
++    hash = "sha256-fPVjJfMaTSPolB6l2t1b2CjSaX3Gc4/0Nruy4OY9RAc=";
+   };
+ 
+   webui = buildNpmPackage {
+@@ -48,10 +48,10 @@ buildGoModule rec {
+ 
+     sourceRoot = "${src.name}/internal/site";
+ 
+-    npmDepsHash = "sha256-87Kf0i1idmg4jK31SZBoz/p4/oxqB0aGhEvYzA9GRnQ=";
++    npmDepsHash = "sha256-YVYHNAf0JdTpqUYq5JosuzWLOsZkbX2okNPj5JQTOto=";
+   };
+ 
+-  vendorHash = "sha256-MP06kn8iFpz9AOv3LQqSGGSe4c7JvP/Kp4Nmsuga99o=";
++  vendorHash = "sha256-fXiCddu7DE6NLNJkYupQsAK0xMBoL0K5T7Ig0IuIbD4=";
+ 
+   preBuild = ''
+     mkdir -p internal/site/dist
