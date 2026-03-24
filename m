@@ -1,12 +1,12 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: PURL fetcher introduction
-Date: Tue, 24 Mar 2026 12:06:37 +0000
-Message-ID: <454333.rc2981069552@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2026 12:15:13 +0000
+Message-ID: <454333.rc2981120404@nixpkgs.nixlore.dev>
 In-Reply-To: <454333.patch.8478c2384ba1@nixpkgs.nixlore.dev>
 References: <454333@nixpkgs.nixlore.dev> <454333.patch.8478c2384ba1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#discussion_r2981069552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#discussion_r2981120404
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
 > @@ -319,3 +319,22 @@ A readonly attribute that concatenates all CPE parts in one string.
->  #### `meta.identifiers.possibleCPEs` {#var-meta-identifiers-possibleCPEs}
->  
->  A readonly attribute containing the list of guesses for what CPE for this package can look like. It includes all variants of version handling mentioned above. Each item is an attrset with attributes `cpeParts` and `cpe` for each guess.
-> +
-> +### Package URL {#sec-meta-identifiers-purl}
-> +
+> [...]
 > +[Package-URL](https://github.com/package-url/purl-spec) (PURL) is a specification to reliably identify and locate software packages. Through identification of software packages, additional (non-major) use cases are e.g. software license cross-verification via third party databases or initial vulnerability response management. Package URL's shall default to the mkDerivation.src, as the original consumed software package is the single point of truth.
+> +
+> +#### `meta.identifiers.purlParts` {#var-meta-identifiers-purlParts}
+> +
+> +This attribute contains an attribute set of all parts of the PURL for this package.
+> +
+> +* `type` mandatory [type](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/docs/standard/summary.md) which needs to be provided
+> +* `spec` specify the PURL in accordance with the [purl-spec](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/purl-specification.md)
 
-"Package URL's shall default to the mkDerivation.src" is no longer true 'in nixpkgs', but consuming tools are expected to make this association (at least for now). That seems like a good start to me.
+why is this field named 'spec'? what's the motivation for splitting the 'type' and the rest of the purl like this, over 'just' having a purl string? Are you expecting more fields in the future?
