@@ -1,28 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.miniflux: 1.1.5 -> 1.1.6
-Date: Tue, 24 Mar 2026 14:37:47 +0000
-Message-ID: <502996.c4118818706@nixpkgs.nixlore.dev>
-In-Reply-To: <502996@nixpkgs.nixlore.dev>
-References: <502996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea-oss: 2025.3.3 -> 2025.3.4
+Date: Tue, 24 Mar 2026 14:43:15 +0000
+Message-ID: <502757.c4118861228@nixpkgs.nixlore.dev>
+In-Reply-To: <502757@nixpkgs.nixlore.dev>
+References: <502757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502996#issuecomment-4118818706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502757#issuecomment-4118861228
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wariuccio wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: wariuccio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 502757`
+Commit: [`ca5223f829de59d27d34b21604e5f76dba1687fc`](https://github.com/NixOS/nixpkgs/commit/ca5223f829de59d27d34b21604e5f76dba1687fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca5223f829de59d27d34b21604e5f76dba1687fc..pull/502757/head))
+Merge: [`3c44fc362bbb6bb3973684e2d1391084f1908562`](https://github.com/NixOS/nixpkgs/commit/3c44fc362bbb6bb3973684e2d1391084f1908562)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23494169542
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- jetbrains.idea-oss
+
+  :white_check_mark: 13 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- jetbrains.idea-oss
+
+  :white_check_mark: 13 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
