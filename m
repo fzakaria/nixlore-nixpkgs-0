@@ -1,47 +1,60 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "verifiedtm" <verifiedtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {riseup,calyx}-vpn: migrate to by-name
-Date: Tue, 24 Mar 2026 15:10:59 +0000
-Message-ID: <503064.c4119070537@nixpkgs.nixlore.dev>
-In-Reply-To: <503064@nixpkgs.nixlore.dev>
-References: <503064@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_just_1.47.1_=E2=86=92_1.48.0?=
+Date: Tue, 24 Mar 2026 15:12:04 +0000
+Message-ID: <503074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503064#issuecomment-4119070537
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503074
+X-GitHub-Login: verifiedtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 503064`
-Commit: [`2fe64ece19b9797ab46ad92a23dfc45136c44d0c`](https://github.com/NixOS/nixpkgs/commit/2fe64ece19b9797ab46ad92a23dfc45136c44d0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fe64ece19b9797ab46ad92a23dfc45136c44d0c..pull/503064/head))
-Merge: [`95e424b00b892a2a3083346e174751441ba11706`](https://github.com/NixOS/nixpkgs/commit/95e424b00b892a2a3083346e174751441ba11706)
+### Package name
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23496595102
+just
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 2 packages built:
+1.48.0
 
-- riseup-vpn (bitmask-vpn)
-- calyx-vpn
+### Nixpkgs version
 
----
-### `aarch64-linux`
+1.47.1
 
-  :white_check_mark: 2 packages built:
+### Changelog
 
-- riseup-vpn (bitmask-vpn)
-- calyx-vpn
+https://github.com/casey/just/releases/tag/1.48.0
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### Additional context
+
+This release has numerous bug fixes, stabilizes lazy evaluation and adds improved shell completions
+
+### Notify maintainers
+
+@xrelkd @06kellyjac @ryan4yin
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/503074
