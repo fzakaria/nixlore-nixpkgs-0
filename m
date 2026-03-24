@@ -1,33 +1,15 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nodejs_25: 25.8.1 -> 25.8.2
-Date: Tue, 24 Mar 2026 21:48:06 +0000
-Message-ID: <503168.patch.5ef0ec635dd1@nixpkgs.nixlore.dev>
-In-Reply-To: <503168@nixpkgs.nixlore.dev>
-References: <503168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 146.0.7680.153 -> 146.0.7680.164
+Date: Tue, 24 Mar 2026 21:48:24 +0000
+Message-ID: <503166.merged.1774388904@nixpkgs.nixlore.dev>
+In-Reply-To: <503166@nixpkgs.nixlore.dev>
+References: <503166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503168/commits/5ef0ec635dd1925c24dcc9b27cf9798815a73e3e
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503166
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v25.nix b/pkgs/development/web/nodejs/v25.nix
-index 933bdd2c5221..5cff17d273a4 100644
---- a/pkgs/development/web/nodejs/v25.nix
-+++ b/pkgs/development/web/nodejs/v25.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "25.8.1";
--  sha256 = "0b25b2b5fab80ea8b43fdaa7451f50065571e0bfda2524ca42bde8b98fe4d2d9";
-+  version = "25.8.2";
-+  sha256 = "3efb19e757dc59bb21632507200d2de782369d5226a68955e9372c925fdf2471";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Merged into release-25.11 as 1073dad219cb244572b74da2b20c7fe39cb3fa9e.
