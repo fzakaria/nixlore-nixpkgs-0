@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 146.0.7680.153 -> 146.0.7680.164
-Date: Tue, 24 Mar 2026 21:43:29 +0000
-Message-ID: <503166.r4002481993@nixpkgs.nixlore.dev>
-In-Reply-To: <503166@nixpkgs.nixlore.dev>
-References: <503166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.14.0 -> 24.14.1
+Date: Tue, 24 Mar 2026 21:44:10 +0000
+Message-ID: <503153.merged.1774388650@nixpkgs.nixlore.dev>
+In-Reply-To: <503153@nixpkgs.nixlore.dev>
+References: <503153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503166#pullrequestreview-4002481993
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503153
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into staging as d0a406bf79d281e5bfbede3a7721b4d6115bcb2c.
