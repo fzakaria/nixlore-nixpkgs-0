@@ -1,17 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/doc:_note_that_`/dev/net`_is_required_for?= =?utf-8?q?_nspawn=E2=86=94qemu_networking?=
-Date: Tue, 24 Mar 2026 11:35:49 +0000
-Message-ID: <503006.rc2980894971@nixpkgs.nixlore.dev>
-In-Reply-To: <503006.patch.1f8668e21c39@nixpkgs.nixlore.dev>
-References: <503006@nixpkgs.nixlore.dev> <503006.patch.1f8668e21c39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfsTools: fix darwin build
+Date: Tue, 24 Mar 2026 11:36:23 +0000
+Message-ID: <503001.c4117487326@nixpkgs.nixlore.dev>
+In-Reply-To: <503001@nixpkgs.nixlore.dev>
+References: <503001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503006#discussion_r2980894971
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503001#issuecomment-4117487326
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
+> Aha, so this is [plougher/squashfs-tools#356](https://github.com/plougher/squashfs-tools/pull/356).
 
-`/dev/net` is shown here?
+...that would have been a convenient link for me to include here, wouldn't it... (sorry about that!)
+
+> It is merged upstream, can you add a comment to explain that it’s a patch for an issue in 4.9.5 with a reminder to remove the patch again in the next update? I suppose it would fail to apply and we would notice, but still it’s good have some trace of why the patch is needed in the package source code itself.
+
+Done (thanks for the explanation, still getting the hang of what's typically included in code versus commit message versus pull request description).
