@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bumpp: 11.0.0 -> 11.0.1
-Date: Tue, 24 Mar 2026 15:10:43 +0000
-Message-ID: <503073.patch.2609a392368e@nixpkgs.nixlore.dev>
-In-Reply-To: <503073@nixpkgs.nixlore.dev>
-References: <503073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {riseup,calyx}-vpn: migrate to by-name
+Date: Tue, 24 Mar 2026 15:10:59 +0000
+Message-ID: <503064.c4119070537@nixpkgs.nixlore.dev>
+In-Reply-To: <503064@nixpkgs.nixlore.dev>
+References: <503064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503073/commits/2609a392368e6edf5baa1f902f9b28445b0b97a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503064#issuecomment-4119070537
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bumpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bumpp/package.nix b/pkgs/by-name/bu/bumpp/package.nix
-index ac34f9190626..bb97601005fc 100644
---- a/pkgs/by-name/bu/bumpp/package.nix
-+++ b/pkgs/by-name/bu/bumpp/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bumpp";
--  version = "11.0.0";
-+  version = "11.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "antfu-collective";
-     repo = "bumpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-opZYlEQSZo6V+McFy6gFMfchLYuu5oEP4XuqEkd18F0=";
-+    hash = "sha256-f64kQn5Kk3jIMOCK1CCyuUMAdcSg9UkhCqlvBW+Dubo=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503064`
+Commit: [`2fe64ece19b9797ab46ad92a23dfc45136c44d0c`](https://github.com/NixOS/nixpkgs/commit/2fe64ece19b9797ab46ad92a23dfc45136c44d0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fe64ece19b9797ab46ad92a23dfc45136c44d0c..pull/503064/head))
+Merge: [`95e424b00b892a2a3083346e174751441ba11706`](https://github.com/NixOS/nixpkgs/commit/95e424b00b892a2a3083346e174751441ba11706)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23496595102
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- riseup-vpn (bitmask-vpn)
+- calyx-vpn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- riseup-vpn (bitmask-vpn)
+- calyx-vpn
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
