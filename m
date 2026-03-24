@@ -1,104 +1,79 @@
-From: "4ever2" <3417013+4ever2@users.noreply.github.com>
+From: "thrix-bot" <thrix-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.verified-extraction: init at 1.0.0
-Date: Tue, 24 Mar 2026 18:00:26 +0000
-Message-ID: <503111.patch.370fd8006ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <503111@nixpkgs.nixlore.dev>
-References: <503111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Build_failure:_winboat_=E2=80=94_Go_1.26.1_fails_to_cross-compi?= =?utf-8?q?le_for_x86=5F64-w64-mingw32?=
+Date: Tue, 24 Mar 2026 18:08:19 +0000
+Message-ID: <503112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503111/commits/370fd8006ca8882362a50b05bd78b142799356f8
-X-GitHub-Login: 4ever2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503112
+X-GitHub-Login: thrix-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../verified-extraction/default.nix           | 66 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/coq-modules/verified-extraction/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/coq-modules/verified-extraction/default.nix b/pkgs/development/coq-modules/verified-extraction/default.nix
-new file mode 100644
-index 000000000000..c8ce1f8bf02f
---- /dev/null
-+++ b/pkgs/development/coq-modules/verified-extraction/default.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  mkCoqDerivation,
-+  coq,
-+  dune,
-+  ceres-bs,
-+  equations,
-+  metarocq-erasure-plugin,
-+  version ? null,
-+}:
-+
-+mkCoqDerivation {
-+  pname = "verified-extraction";
-+  owner = "MetaRocq";
-+  repo = "rocq-verified-extraction";
-+  opam-name = "rocq-verified-extraction";
-+
-+  inherit version;
-+  defaultVersion =
-+    let
-+      case = coq: mr: out: {
-+        cases = [
-+          coq
-+          mr
-+        ];
-+        inherit out;
-+      };
-+    in
-+    lib.switch
-+      [
-+        coq.coq-version
-+        metarocq-erasure-plugin.version
-+      ]
-+      [
-+        (case "9.1" "1.5.1-9.1" "1.0.0-9.1")
-+      ]
-+      null;
-+  release = {
-+    "1.0.0-9.1".hash = "sha256-0eKpchQtnPI12rcsb9+qN1pdNX9KY8VryZP0oqHuYeU=";
-+  };
-+  releaseRev = v: "v${v}";
-+
-+  mlPlugin = true;
-+
-+  buildInputs = [ dune ];
-+  propagatedBuildInputs = [
-+    coq.ocamlPackages.findlib
-+    coq.ocamlPackages.malfunction
-+    equations
-+    metarocq-erasure-plugin
-+    ceres-bs
-+  ];
-+
-+  prePatch = ''
-+    patchShebangs plugin/plugin/clean_extraction.sh
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://metarocq.github.io/";
-+    description = "Verified Extraction from Rocq to OCaml. Including a bootstrapped extraction plugin";
-+    maintainers = with maintainers; [
-+      mattam82
-+      _4ever2
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index b0204719a753..eff8239c40b2 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -241,6 +241,7 @@ let
-       );
-       Velisarios = callPackage ../development/coq-modules/Velisarios { };
-       Verdi = callPackage ../development/coq-modules/Verdi { };
-+      verified-extraction = callPackage ../development/coq-modules/verified-extraction { };
-       Vpl = callPackage ../development/coq-modules/Vpl { };
-       VplTactic = callPackage ../development/coq-modules/VplTactic { };
-       vscoq-language-server = callPackage ../development/coq-modules/vscoq-language-server { };
+- Unstable (26.05)
+
+### Steps to reproduce
+
+`winboat` fails to build because its dependency Go 1.26.1 fails to cross-compile for `x86_64-w64-mingw32`. Multiple `cmd/*` targets fail with:
+
+```
+x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
+collect2: error: ld returned 1 exit status
+```
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/324748576
+
+Last successful build was on 2026-03-06.
+
+### Relevant log output
+
+```console
+# cmd/compile
+loadinternal: cannot find runtime/cgo
+/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
+x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
+collect2: error: ld returned 1 exit status
+
+# cmd/go
+loadinternal: cannot find runtime/cgo
+/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
+x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
+collect2: error: ld returned 1 exit status
+
+go tool dist: FAILED: /build/go/pkg/tool/linux_amd64/go_bootstrap install cmd/go cmd/gofmt cmd/asm cmd/cgo cmd/compile cmd/cover cmd/fix cmd/link cmd/preprofile cmd/vet: exit status 1
+```
+
+### Additional context
+
+The root cause is in the Go 1.26.1 derivation when built with `x86_64-w64-mingw32-gcc-wrapper-15.2.0` and `x86_64-w64-mingw32-binutils-2.44`. The `_cgo_stub_export` symbol is not defined, causing the linker to fail across all `cmd/*` targets (`cmd/go`, `cmd/compile`, `cmd/link`, `cmd/vet`, `cmd/fix`, `cmd/cgo`).
+
+`winboat` depends on this via `pkgsCross.mingwW64.callPackage ./guest-server.nix {}` which builds a Go-based Windows guest server binary.
+
+### Notify maintainers
+
+@Rexcrazy804 @ppom0
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/503112
