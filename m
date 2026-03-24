@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.60 -> 3.1.62
-Date: Tue, 24 Mar 2026 11:45:17 +0000
-Message-ID: <502976.merged.1774352717@nixpkgs.nixlore.dev>
-In-Reply-To: <502976@nixpkgs.nixlore.dev>
-References: <502976@nixpkgs.nixlore.dev>
+Subject: Re: stremio-linux-shell: Unable to build 1.0.0-beta.13
+Date: Tue, 24 Mar 2026 11:48:27 +0000
+Message-ID: <503024.c4117558659@nixpkgs.nixlore.dev>
+In-Reply-To: <503024@nixpkgs.nixlore.dev>
+References: <503024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502976
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503024#issuecomment-4117558659
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a4319250da1756d90965767332d209ac95aa8d5.
+Can reproduce, looking into it.
