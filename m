@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lvm: add option for adding lvresize_fs_helper to config
-Date: Tue, 24 Mar 2026 14:04:59 +0000
-Message-ID: <503040.c4118579291@nixpkgs.nixlore.dev>
-In-Reply-To: <503040@nixpkgs.nixlore.dev>
-References: <503040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgrest: 14.6 -> 14.7
+Date: Tue, 24 Mar 2026 14:09:40 +0000
+Message-ID: <503044.merged.1774361380@nixpkgs.nixlore.dev>
+In-Reply-To: <503044@nixpkgs.nixlore.dev>
+References: <503044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503040#issuecomment-4118579291
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503044
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also add this to the bashless profile and run the bashless tests?
+Merged into master as fe357a911dc64e9bc313c94b6bbe7df6cd93dc63.
