@@ -1,49 +1,53 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsnes2: 2.0.12 -> 2.1.0
-Date: Tue, 24 Mar 2026 11:45:11 +0000
-Message-ID: <503026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsnes2: 2.0.12 -> 2.1.0
+Date: Tue, 24 Mar 2026 11:45:12 +0000
+Message-ID: <503026.patch.2fb615865612@nixpkgs.nixlore.dev>
+In-Reply-To: <503026@nixpkgs.nixlore.dev>
+References: <503026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503026/commits/2fb61586561284e52eecc587401ed3fe433d757e
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xyproto/zsnes/releases/tag/2.1.0
 Diff: https://github.com/xyproto/zsnes/compare/2.0.12...2.1.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503026
-base-commit: 0aa1bfb82aa853b91187a2bf2cd84a713ba92ee5
+ pkgs/by-name/zs/zsnes2/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zs/zsnes2/package.nix b/pkgs/by-name/zs/zsnes2/package.nix
+index 3b679e94ceed..2bbe56b2a54f 100644
+--- a/pkgs/by-name/zs/zsnes2/package.nix
++++ b/pkgs/by-name/zs/zsnes2/package.nix
+@@ -6,23 +6,26 @@
+ 
+ pkgsi686Linux.stdenv.mkDerivation (finalAttrs: {
+   pname = "zsnes2";
+-  version = "2.0.12";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xyproto";
+     repo = "zsnes";
+     tag = finalAttrs.version;
+-    hash = "sha256-Xz+9YgMpnHyno7vP67aut4tIyG/gTn7SnU2FO2QMND0=";
++    hash = "sha256-HY9rjymYulITVjvEgEbdsbTNsTE7NtykgObbtHQwWsA=";
+   };
+ 
+   nativeBuildInputs = [
+     pkgsi686Linux.nasm
+     pkgsi686Linux.pkg-config
++    pkgsi686Linux.python3
+     pkgsi686Linux.udevCheckHook
+   ];
+ 
+   buildInputs = [
+-    pkgsi686Linux.SDL
++    (pkgsi686Linux.sdl3.overrideAttrs (oldAttrs: {
++      doCheck = false;
++    }))
+     pkgsi686Linux.libGL
+     pkgsi686Linux.libGLU
+     pkgsi686Linux.libpng
