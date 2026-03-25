@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "claymorwan" <claymorwan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sequoia-wot
-Date: Wed, 25 Mar 2026 14:12:17 +0000
-Message-ID: <503053.c4126929732@nixpkgs.nixlore.dev>
-In-Reply-To: <503053@nixpkgs.nixlore.dev>
-References: <503053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: fix patch for blueprint-compiler 0.20.4
+Date: Wed, 25 Mar 2026 14:13:45 +0000
+Message-ID: <502830.c4126939933@nixpkgs.nixlore.dev>
+In-Reply-To: <502830@nixpkgs.nixlore.dev>
+References: <502830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503053#issuecomment-4126929732
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502830#issuecomment-4126939933
+X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the issue. A fix is available in:
-
-- https://github.com/NixOS/nixpkgs/pull/503388
+o yea i legit forgot i could use `fetchpatch2`, it's my first time PR'ing a patch i'll try to remember next time thanks
