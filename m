@@ -1,287 +1,501 @@
-From: "AhmadFaraaj" <AhmadFaraaj@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Build_failure:_winboat_=E2=80=94_Go_1.26.1_fails_to_cross-c?= =?utf-8?q?ompile_for_x86=5F64-w64-mingw32?=
-Date: Wed, 25 Mar 2026 15:42:29 +0000
-Message-ID: <503112.c4127645429@nixpkgs.nixlore.dev>
-In-Reply-To: <503112@nixpkgs.nixlore.dev>
-References: <503112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpmConfigHook: disable version management before any execution of pnpm commands
+Date: Wed, 25 Mar 2026 15:47:23 +0000
+Message-ID: <503118.c4127683271@nixpkgs.nixlore.dev>
+In-Reply-To: <503118@nixpkgs.nixlore.dev>
+References: <503118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503112#issuecomment-4127645429
-X-GitHub-Login: AhmadFaraaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503118#issuecomment-4127683271
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sudo nixos-rebuild switch --upgrade
-unpacking 1 channels...
-unpacking 1 channels...
-building the system configuration...
-these 16 derivations will be built:
-  /nix/store/8pxj4fwgahxryf9chpi1bbw4rmwmzbmd-go-1.26.1.drv
-  /nix/store/cl7b6h5b38j2cf6cj90kjvhzac8s74qn-winboat-guest-server-x86_64-w64-mingw32-0.9.0.drv
-  /nix/store/xy3d5rg89lc2lbi8sdv8qwyfdkm526pv-winboat-0.9.0.drv
-  /nix/store/2gnlwschp3ym0iyhjrqmmk043wvfwgj7-system-path.drv
-  /nix/store/ws6vh9975gllzqkfd3ndkf028lrkb04q-dbus-1.drv
-  /nix/store/p1x7ynn62a13b7ckgjk0p7gj0iq501h2-X-Restart-Triggers-dbus.drv
-  /nix/store/4zzrs21fva73bpadgqv8v0w9iikwixi6-unit-dbus.service.drv
-  /nix/store/mw20a1q43y2a9x66d9hggfhm48irq072-unit-accounts-daemon.service.drv
-  /nix/store/s4dh4zxfw3v5153q6b2rx64vacvgymv2-X-Restart-Triggers-polkit.drv
-  /nix/store/x4azb9m0di37sm3mwspq4ww7la02lyd8-unit-polkit.service.drv
-  /nix/store/7d58s9lrvpcvqlx1knd554k4w0dz2l19-system-units.drv
-  /nix/store/saxckms59qpipfa37w3sghlk6ypzksyk-unit-dbus.service.drv
-  /nix/store/7i83b066z8gh3gz0qppn47i5rqg8xnyp-user-units.drv
-  /nix/store/vpxq8iabnfajzb3d8zc4g1k8j831nabv-etc.drv
-  /nix/store/25dckpvs0bnj8bihm674hja8mrk6wsip-activate.drv
-  /nix/store/vq8dhzacj6783ajcwph30zah0zzai3lm-nixos-system-nixos-26.05pre967235.6c9a78c09ff4.drv
-building '/nix/store/8pxj4fwgahxryf9chpi1bbw4rmwmzbmd-go-1.26.1.drv'...
-structuredAttrs is enabled
-Running phase: unpackPhase
-unpacking source archive /nix/store/b3iyrfl5d63q3pz7zdssap7rn0y740is-go1.26.1.src.tar.gz
-source root is go
-setting SOURCE_DATE_EPOCH to timestamp 1772743511 of file "go/test/zerosize.go"
-Running phase: patchPhase
-applying patch /nix/store/58h26pzb3xf1j3bp5dbvq1i91jd6qkyi-iana-etc-1.25.patch
-patching file src/net/lookup_unix.go
-patching file src/net/port_unix.go
-applying patch /nix/store/jabn1ygdnia1qh609fhlv9l22d64ikki-mailcap-1.17.patch
-patching file src/mime/type_unix.go
-Hunk #1 succeeded at 25 (offset -1 lines).
-applying patch /nix/store/saqfaak77h30lr5hrsdbzbp59s5iffl2-tzdata-1.19.patch
-patching file src/time/zoneinfo_unix.go
-Hunk #1 succeeded at 19 with fuzz 2 (offset 1 line).
-applying patch /nix/store/x48d0s4gns4jrck6qkwrpqn7nh9ygpx6-remove-tools-1.11.patch
-patching file src/go/build/build.go
-Hunk #1 succeeded at 2027 (offset 319 lines).
-patching file src/runtime/extern.go
-Hunk #1 succeeded at 367 with fuzz 2 (offset 138 lines).
-applying patch /nix/store/yrgw8jl365x0mqxwx57fdqnc2v0awcmb-go_no_vendor_checks-1.26.patch
-patching file src/cmd/go/internal/modload/import.go
-patching file src/cmd/go/internal/modload/vendor.go
-applying patch /nix/store/0vg12vdgqd6s5wxajyglqa9y63rk58pf-go-env-go_ldso.patch
-patching file src/cmd/dist/buildruntime.go
-patching file src/cmd/link/internal/ld/elf.go
-Hunk #1 succeeded at 1823 (offset -104 lines).
-patching file src/internal/buildcfg/cfg.go
-patching script interpreter paths in .
-./lib/time/update.bash: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./lib/wasm/go_js_wasm_exec: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./lib/wasm/go_wasip1_wasm_exec: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./misc/ios/clangwrap.sh: interpreter directive changed from "#!/bin/sh" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh"
-./src/all.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/bootstrap.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/buildall.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/clean.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/compile/internal/ssa/_gen/cover.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/vendor/golang.org/x/sys/plan9/mkall.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/vendor/golang.org/x/sys/plan9/mkerrors.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/vendor/golang.org/x/sys/plan9/mksysnum_plan9.sh: interpreter directive changed from "#!/bin/sh" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh"
-./src/cmd/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/vendor/golang.org/x/sys/windows/mkerrors.bash: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/vendor/golang.org/x/sys/windows/mkknownfolderids.bash: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmd/vendor/golang.org/x/tools/internal/diff/lcs/git.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/cmp.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/crypto/internal/boring/build-boring.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/crypto/internal/boring/build-goboring.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/crypto/internal/boring/build.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/go/doc/comment/mkstd.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/make.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/race.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/run.bash: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/runtime/race/mkcgo.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/simd/archsimd/_gen/simdgen/etetest.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/syscall/mkall.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/syscall/mkerrors.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash"
-./src/syscall/mksysnum_plan9.sh: interpreter directive changed from "#!/bin/sh" to "/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh"
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
+No new failures.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503118`
+Commit: `4f0a7d184a072d3c828e0d25bb7efea66d08a036`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- clipgrab
+- openclaw
+- stoat-desktop
+
+  :x: 8 packages failed to build:
+
+- documenso
+- dorion
+- gitlab-duo
+- prisma_7
+- qtgreet
+- sftool-gui
+- stremio-linux-shell
+- vikunja-desktop
+
+  :white_check_mark: 368 packages built:
+
+- adl
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- aonsoku
+- apache-airflow
+- apache-airflow.dist
+- apache-answer
+- artalk
+- astro-language-server
+- authelia
+- auto-editor
+- autobrr
+- autoprefixer
+- backrest
+- bash-language-server
+- bilibili-tui
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
+- bluesky-pds
+- botamusique
+- bumpp
+- caddyfile-language-server
+- castero
+- castero.dist
+- catt
+- catt.dist
+- cdxgen
+- celluloid
+- changelogen
+- cine
+- clapper
+- clapper-enhancers
+- clash-verge-rev
+- claude-code-router
+- cliamp
+- coc-cmake
+- concurrently
+- context7-mcp
+- conventional-changelog-cli
+- cplay-ng
+- cplay-ng.dist
+- cspell
+- curseradio
+- curseradio.dist
+- daed
+- deadlock-mod-manager
+- delfin
+- deltachat-desktop
+- dep-scan
+- dep-scan.dist
+- discourse
+- discourseAllPlugins
+- dmlive
+- dokieli
+- dra-cla
+- e-search
+- emmet-language-server
+- en-croissant
+- equicord
+- etherpad-lite
+- fedistar
+- feishin
+- ff2mpv
+- ff2mpv-go
+- filebrowser
+- firezone-gui-client
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- flood
+- folo
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- gale
+- gallery-dl
+- gallery-dl.dist
+- garage-webui
+- ghostfolio
+- gitbutler
+- gitea
+- gitea.data
+- gitify
+- goaway
+- gonic
+- goofcord
+- gophertube
+- gpodder
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- haruna
+- heroic
+- heroic-unwrapped
+- home-assistant-custom-lovelace-modules.atomic-calendar-revive
+- home-assistant-custom-lovelace-modules.custom-sidebar
+- home-assistant-custom-lovelace-modules.kiosk-mode
+- homebox
+- homepage-dashboard
+- homer
+- hydrus
+- hydrus.doc
+- hypnotix
+- immich
+- immich-cli
+- immich-kiosk
+- invidtui
+- it-tools
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jellyfin-tui
+- jellyseerr
+- jellytui
+- jftui
+- karakeep
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kikoplay
+- kilocode-cli
+- klipperscreen
+- kodiPackages.sendtokodi
+- ldap-manager
+- legcord
+- lemmy-ui
+- linkwarden
+- linux-wallpaperengine
+- liquidsoap
+- lollypop
+- memento
+- memos
+- meshtastic-web
+- metacubexd
+- mgrep
+- minitube
+- misskey
+- mkchromecast
+- mkchromecast.dist
+- modrinth-app
+- modrinth-app-unwrapped
+- monophony
+- monophony.dist
+- moodle-dl
+- moodle-dl.dist
+- moonfire-nvr
+- moonlight
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- mopidy-youtube.dist (mopidyPackages.mopidy-youtube.dist)
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-handler
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- n8n
+- n8n-nodes-evolution-api
+- ni
+- nrm
+- ocis
+- openlist
+- openspec
+- overlayed
+- oxfmt
+- paperless-ngx
+- paperless-ngx.dist
+- parabolic
+- parca
+- parrot
+- pawn-appetit
+- pear-desktop
+- peertube
+- peertube.cli
+- peertube.runner
+- persepolis
+- pgrok
+- pgrok.server
+- photoqt
+- picgo
+- pinchflat
+- pipe-viewer
+- pipe-viewer.devdoc
+- piped
+- pipeline
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- pnpmConfigHook
+- pocket-id
+- podman-desktop
+- porn-vault
+- postcss
+- previewqt
+- prisma_6
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.bgutil-ytdlp-pot-provider.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.tubeup
+- python313Packages.tubeup.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.yark
+- python313Packages.yark.dist
+- yt-dlp (python313Packages.yt-dlp)
+- python313Packages.yt-dlp-ejs
+- python313Packages.yt-dlp-ejs.dist
+- yt-dlp-light (python313Packages.yt-dlp-light)
+- yt-dlp-light.dist (python313Packages.yt-dlp-light.dist)
+- yt-dlp.dist (python313Packages.yt-dlp.dist)
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider.dist
+- python314Packages.django-filingcabinet
+- python314Packages.django-filingcabinet.dist
+- python314Packages.gradio
+- python314Packages.gradio-client
+- python314Packages.gradio-client.dist
+- python314Packages.gradio-pdf
+- python314Packages.gradio-pdf.dist
+- python314Packages.gradio.dist
+- python314Packages.mpv
+- python314Packages.mpv.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.tubeup
+- python314Packages.tubeup.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- python314Packages.yark
+- python314Packages.yark.dist
+- python314Packages.yt-dlp
+- python314Packages.yt-dlp-ejs
+- python314Packages.yt-dlp-ejs.dist
+- python314Packages.yt-dlp-light
+- python314Packages.yt-dlp-light.dist
+- python314Packages.yt-dlp.dist
+- qimgv
+- quantframe
+- qui
+- radiance-vj
+- radio-cli
+- radioboat
+- readest
+- remark42
+- rembg
+- rembg.dist
+- renovate
+- rmfakecloud
+- rolldown
+- rquickshare
+- rsshub
+- satisfactorymodmanager
+- scdl
+- scdl.dist
+- serve
+- session-desktop
+- shadcn
+- sharedown
+- sharkey
+- shira
+- shira.dist
+- shoko-webui
+- shopify-cli
+- signal-desktop
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- siyuan
+- sketchybar-app-font
+- slidev-cli
+- slimevr
+- somafm-cli
+- sparkle
+- splayer
+- spotdl
+- spotdl.dist
+- stylelint-lsp
+- sub-store
+- sub-store-frontend
+- subtitleedit
+- svelte-check
+- svelte-language-server
+- svp
+- switchfin
+- synchrony
+- syncyomi
+- szurubooru.server
+- szurubooru.server.dist
+- tabby-agent
+- tailwindcss-language-server
+- taler-challenger
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- taze
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
+- tests.home-assistant-component-tests.media_extractor
+- textlint
+- tomato-c
+- tsx
+- tuba
+- turborepo-remote-cache
+- typespec
+- umami
+- varia
+- vencord
+- vencord-web-extension
+- vesktop
+- vidcutter
+- vidcutter.dist
+- video-downloader
+- vikunja
+- vimPlugins.coc-cmake
+- vitejs
+- voicevox
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.rooveterinaryinc.roo-cline
+- vtsls
+- vue-language-server
+- wealthfolio
+- webcord-vencord
+- woodpecker-server
+- wox
+- wrangler
+- wtwitch
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdl-sub
+- ytdl-sub.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist
+- ytui-music
+- zammad
+- zenn-cli
+- zigbee2mqtt
+- zipline
+- zulip
+
+---
+
+Error logs: `x86_64-linux`
+
+documenso
+<pre>npm error gyp ERR! cwd /build/source/node_modules/canvas
+npm error gyp ERR! node -v v24.14.0
+npm error gyp ERR! node-gyp -v v12.2.0
+npm error gyp ERR! $npm_package_name canvas
+npm error gyp ERR! $npm_package_version 2.11.2
+npm error gyp ERR! not ok
+npm error node-pre-gyp ERR! build error
+npm error node-pre-gyp ERR! stack Error: Failed to execute &#x27;/nix/store/4pl6afcwfmv0xn65r7mqjy3avpb785j9-nodejs-slim-24.14.0/bin/node /nix/store/sma9mk6iadva3r3b52a5zx8dmnaai4bl-nodejs-slim-24.14.0-npm/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js build --fallback-to-build --update-binary --module=/build/source/node_modules/canvas/build/Release/canvas.node --module_name=canvas --module_path=/build/source/node_modules/canvas/build/Release --napi_version=10 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v137&#x27; (1)
+npm error node-pre-gyp ERR! stack     at ChildProcess.&lt;anonymous&gt; (/build/source/node_modules/@mapbox/node-pre-gyp/lib/util/compile.js:89:23)
+npm error node-pre-gyp ERR! stack     at ChildProcess.emit (node:events:508:28)
+npm error node-pre-gyp ERR! stack     at maybeClose (node:internal/child_process:1100:16)
+npm error node-pre-gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:305:5)
+npm error node-pre-gyp ERR! System Linux 6.18.13-zen1
+npm error node-pre-gyp ERR! command &quot;/nix/store/4pl6afcwfmv0xn65r7mqjy3avpb785j9-nodejs-slim-24.14.0/bin/node&quot; &quot;/build/source/node_modules/.bin/node-pre-gyp&quot; &quot;install&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot;
+npm error node-pre-gyp ERR! cwd /build/source/node_modules/canvas
+npm error node-pre-gyp ERR! node -v v24.14.0
+npm error node-pre-gyp ERR! node-pre-gyp -v v1.0.11
+npm error node-pre-gyp ERR! not ok
+npm error Log files were not written due to an error writing to the directory: /nix/store/m4d0hckndwadljinshlbzmbfcbz8xcmg-documenso-1.12.6-npm-deps/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
+
+gitlab-duo
+<pre>shrinking RPATHs of ELF executables and libraries in /nix/store/gay12nmvpckhghwz45kf3myva59afwdp-gitlab-duo-8.67.0
+shrinking /nix/store/gay12nmvpckhghwz45kf3myva59afwdp-gitlab-duo-8.67.0/bin/duo
+checking for references to /build/ in /nix/store/gay12nmvpckhghwz45kf3myva59afwdp-gitlab-duo-8.67.0...
+patching script interpreter paths in /nix/store/gay12nmvpckhghwz45kf3myva59afwdp-gitlab-duo-8.67.0
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+Did not find version 8.67.0 in the output of the command /nix/store/gay12nmvpckhghwz45kf3myva59afwdp-gitlab-duo-8.67.0/bin/duo --version
+323003 |   }
+323004 |   enhanceDscWithOpenTelemetryRootSpanName(client);
+323005 |   setupEventContextTrace(client);
+323006 |   return client;
+323007 | }
+323008 | function validateOpenTelemetrySetup() {
+         ^
+SyntaxError: Cannot declare a function that shadows a let/const/class/function variable &#x27;_init&#x27;.
+      at &lt;parse&gt; (/$bunfs/root/duo-linux-x64:323008:1)
+      at native:11:43
+
+Bun v1.3.10 (Linux x64)</pre>
+
+sftool-gui
+<pre>node_modules/.pnpm/node_modules/.bin/esbuild: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/parser: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/update-browserslist-db: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/rollup: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/yaml: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/cssesc: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/glob: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/node-which: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/he: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/vue-demi-switch: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/sh&quot;
+Finished pnpmConfigHook
 Running phase: buildPhase
-real-time non-blocking time  (microseconds, -R) unlimited
-core file size              (blocks, -c) 0
-data seg size               (kbytes, -d) unlimited
-scheduling priority                 (-e) 0
-file size                   (blocks, -f) unlimited
-pending signals                     (-i) 29307
-max locked memory           (kbytes, -l) 8192
-max memory size             (kbytes, -m) unlimited
-open files                          (-n) 1024
-pipe size                (512 bytes, -p) 8
-POSIX message queues         (bytes, -q) 819200
-real-time priority                  (-r) 0
-stack size                  (kbytes, -s) 8192
-cpu time                   (seconds, -t) unlimited
-max user processes                  (-u) 29307
-virtual memory              (kbytes, -v) unlimited
-file locks                          (-x) unlimited
-/build/go/src /build/go
-Building Go cmd/dist using /nix/store/ad956r80yjynjrjy2rlbx5fppglcjqgp-go-1.24.13-linux-amd64-bootstrap/share/go. (go1.24.13 linux/amd64)
-# _/build/go/src/cmd/dist
-loadinternal: cannot find runtime/cgo
-Building Go toolchain1 using /nix/store/ad956r80yjynjrjy2rlbx5fppglcjqgp-go-1.24.13-linux-amd64-bootstrap/share/go.
-# bootstrap/cmd/asm
-loadinternal: cannot find runtime/cgo
-# bootstrap/cmd/cgo
-loadinternal: cannot find runtime/cgo
-# bootstrap/cmd/link
-loadinternal: cannot find runtime/cgo
-# bootstrap/cmd/compile
-loadinternal: cannot find runtime/cgo
-Building Go bootstrap cmd/go (go_bootstrap) using Go toolchain1.
-warning: unable to find runtime/cgo.a
-Building Go toolchain2 using go_bootstrap and Go toolchain1.
-# cmd/asm
-loadinternal: cannot find runtime/cgo
-# cmd/cgo
-loadinternal: cannot find runtime/cgo
-# cmd/preprofile
-loadinternal: cannot find runtime/cgo
-# cmd/link
-loadinternal: cannot find runtime/cgo
-# cmd/compile
-loadinternal: cannot find runtime/cgo
-Building Go toolchain3 using go_bootstrap and Go toolchain2.
-# cmd/cgo
-loadinternal: cannot find runtime/cgo
-# cmd/asm
-loadinternal: cannot find runtime/cgo
-# cmd/preprofile
-loadinternal: cannot find runtime/cgo
-# cmd/link
-loadinternal: cannot find runtime/cgo
-# cmd/compile
-loadinternal: cannot find runtime/cgo
-Building commands for host, linux/amd64.
-# cmd/asm
-loadinternal: cannot find runtime/cgo
-# cmd/cgo
-loadinternal: cannot find runtime/cgo
-# cmd/gofmt
-loadinternal: cannot find runtime/cgo
-# cmd/compile
-loadinternal: cannot find runtime/cgo
-# cmd/cover
-loadinternal: cannot find runtime/cgo
-# cmd/preprofile
-loadinternal: cannot find runtime/cgo
-# cmd/link
-loadinternal: cannot find runtime/cgo
-# cmd/fix
-loadinternal: cannot find runtime/cgo
-# cmd/vet
-loadinternal: cannot find runtime/cgo
-# cmd/go
-loadinternal: cannot find runtime/cgo
-Building packages and commands for target, windows/amd64.
-# cmd/asm
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b323/exe/a.out.exe /build/go-link-4188175974/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-4188175974/go.o -Wl,-T,/build/go-link-4188175974/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing tauriBuildHook
+/build/source/src-tauri /build/source
+cargo-tauri.hook cargoFlags: -j 16 --target x86_64-unknown-linux-gnu --offline --profile release
+cargo-tauri.hook tauriFlags: --bundles deb --target x86_64-unknown-linux-gnu
+        Info Looking up installed tauri packages to check mismatched versions...
+       Error Found version mismatched Tauri packages. Make sure the NPM package and Rust crate versions are on the same major/minor releases:
+tauri (v2.6.2) : @tauri-apps/api (v2.5.0)</pre>
 
-# cmd/gofmt
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b321/exe/a.out.exe /build/go-link-2359767902/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-2359767902/go.o -Wl,-T,/build/go-link-2359767902/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/cgo
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b343/exe/a.out.exe /build/go-link-4236712977/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-4236712977/go.o -Wl,-T,/build/go-link-4236712977/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/go
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b001/exe/a.out.exe /build/go-link-1779048718/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-1779048718/go.o -Wl,-T,/build/go-link-1779048718/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/cover
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b577/exe/a.out.exe /build/go-link-4163873385/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-4163873385/go.o -Wl,-T,/build/go-link-4163873385/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/preprofile
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b654/exe/a.out.exe /build/go-link-1390693873/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-1390693873/go.o -Wl,-T,/build/go-link-1390693873/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/fix
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b587/exe/a.out.exe /build/go-link-2711332623/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-2711332623/go.o -Wl,-T,/build/go-link-2711332623/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/link
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b633/exe/a.out.exe /build/go-link-574263732/export_file
-.def -Wl,--no-insert-timestamp /build/go-link-574263732/go.o -Wl,-T,/build/go-link-574263732/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/vet
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b657/exe/a.out.exe /build/go-link-3602100058/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-3602100058/go.o -Wl,-T,/build/go-link-3602100058/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-# cmd/compile
-loadinternal: cannot find runtime/cgo
-/build/go/pkg/tool/linux_amd64/link: running x86_64-w64-mingw32-gcc failed: exit status 1
-/nix/store/3y1nfkx8q009pkhz89w6mvkad76m7rw4-x86_64-w64-mingw32-gcc-wrapper-15.2.0/bin/x86_64-w64-mingw32-gcc -m64 -Wl,-S -mconsole -Wl,--tsaware -Wl,--nxcompat -Wl,--major-os-version=6 -Wl,
---minor-os-version=1 -Wl,--major-subsystem-version=6 -Wl,--minor-subsystem-version=1 -Wl,--dynamicbase -Wl,--high-entropy-va -o $WORK/b345/exe/a.out.exe /build/go-link-3804429119/export_fil
-e.def -Wl,--no-insert-timestamp /build/go-link-3804429119/go.o -Wl,-T,/build/go-link-3804429119/fix_debug_gdb_scripts.ld -Wl,--start-group -lmingwex -lmingw32 -Wl,--end-group -lkernel32
-/nix/store/76ayrcgqj4430szvd9wgbgq6znnxsvc0-x86_64-w64-mingw32-binutils-2.44/bin/x86_64-w64-mingw32-ld: cannot export _cgo_stub_export: symbol not defined
-collect2: error: ld returned 1 exit status
-
-go tool dist: FAILED: /build/go/pkg/tool/linux_amd64/go_bootstrap install cmd/go cmd/gofmt cmd/asm cmd/cgo cmd/compile cmd/cover cmd/fix cmd/link cmd/preprofile cmd/vet: exit status 1
-error: Cannot build '/nix/store/8pxj4fwgahxryf9chpi1bbw4rmwmzbmd-go-1.26.1.drv'.
-       Reason: builder failed with exit code 2.
-       Output paths:
-         /nix/store/pm0rpaqfn0nvxdp7k6yh4srydksw2zfz-go-1.26.1
-error: Cannot build '/nix/store/cl7b6h5b38j2cf6cj90kjvhzac8s74qn-winboat-guest-server-x86_64-w64-mingw32-0.9.0.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/bdyviii0m5k3gyd2ld6qnp0d331312ip-winboat-guest-server-x86_64-w64-mingw32-0.9.0
-error: Cannot build '/nix/store/xy3d5rg89lc2lbi8sdv8qwyfdkm526pv-winboat-0.9.0.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/nfp36kf5ff0qx8p4g0jkyf2v9mpzqayx-winboat-0.9.0
-error: Cannot build '/nix/store/2gnlwschp3ym0iyhjrqmmk043wvfwgj7-system-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/05x1800liv4fg82kvzm9vafrqpwmkjhl-system-path
-error: Cannot build '/nix/store/vq8dhzacj6783ajcwph30zah0zzai3lm-nixos-system-nixos-26.05pre967235.6c9a78c09ff4.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/5dn82alxz50fgsllmgfrvvhmi58ihb2d-nixos-system-nixos-26.05pre967235.6c9a78c09ff4
-Command 'nix-build '<nixpkgs/nixos>' --attr config.system.build.toplevel --no-out-link' returned non-zero exit status 100.
+stremio-linux-shell
+<pre>Using versionCheckHook
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/cb6125pws1142nv0wpniwz422h9ndcmp-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/1j6dwi75q57gp9hyf4lsr4ggik1q4flb-allow-local-network-access.patch
+patching file src/webview/app/mod.rs
+applying patch /nix/store/jxg3wc9jic28cryv1q96s29p50h9n4wl-fix-getshaderinfolog-call.patch
+patching file src/shared/renderer/utils.rs
+applying patch /nix/store/xgf1780qcifmsm7svvrxrxa8ka829vi0-better-server-path.patch
+patching file src/config.rs
+substituteInPlace called without any files to operate on (files must come before options!)</pre>
