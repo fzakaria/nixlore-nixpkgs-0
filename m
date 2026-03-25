@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [backport-25.11] qt6: 6.10.1 -> 6.10.2
-Date: Wed, 25 Mar 2026 09:16:11 +0000
-Message-ID: <502474.merged.1774430171@nixpkgs.nixlore.dev>
-In-Reply-To: <502474@nixpkgs.nixlore.dev>
-References: <502474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadabra2: fix build with boost 1.89
+Date: Wed, 25 Mar 2026 09:32:26 +0000
+Message-ID: <502383.rc2986944717@nixpkgs.nixlore.dev>
+In-Reply-To: <502383.rc2973398070@nixpkgs.nixlore.dev>
+References: <502383@nixpkgs.nixlore.dev> <502383.rc2973398070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502474
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502383#discussion_r2986944717
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-25.11 as 112518b9ec2cbff466866b404dfeac24096a3608.
+> diff --git a/pkgs/by-name/ca/cadabra2/package.nix b/pkgs/by-name/ca/cadabra2/package.nix
+
+Fixed
