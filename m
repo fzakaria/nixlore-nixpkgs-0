@@ -1,56 +1,45 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [25.11] etcd_3_{4,5,6}: update
-Date: Wed, 25 Mar 2026 09:52:48 +0000
-Message-ID: <503305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] etcd_3_4: 3.4.39 -> 3.4.42
+Date: Wed, 25 Mar 2026 09:52:49 +0000
+Message-ID: <503305.patch.f5a352fcfc96@nixpkgs.nixlore.dev>
+In-Reply-To: <503305@nixpkgs.nixlore.dev>
+References: <503305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503305/commits/f5a352fcfc9668510ca527db828f2eb77514d4fa
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/502215
-
-Also builds them against go 1.25 instead of 1.24, because 1.24 is EOL and because of the security patches that require 1.25. (`go: go.mod requires go >= 1.25.0 (running go 1.24.13; GOTOOLCHAIN=local)`)
-
-Changelogs:
-
-- https://github.com/etcd-io/etcd/releases/tag/v3.4.42
-- https://github.com/etcd-io/etcd/releases/tag/v3.5.28
-- https://github.com/etcd-io/etcd/releases/tag/v3.6.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/etcd-io/etcd/compare/v3.4.39...v3.4.42
+(cherry picked from commit 77ea61a3a5f6fc35f97fa9872cbda562462e6433)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503305
-base-commit: af7a2a6cdb6a8969e3e77cb9c16849984a6e9de5
+ pkgs/by-name/et/etcd_3_4/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/et/etcd_3_4/package.nix b/pkgs/by-name/et/etcd_3_4/package.nix
+index 059bafd39d78..046f5ba224c5 100644
+--- a/pkgs/by-name/et/etcd_3_4/package.nix
++++ b/pkgs/by-name/et/etcd_3_4/package.nix
+@@ -7,17 +7,17 @@
+ 
+ buildGo124Module rec {
+   pname = "etcd";
+-  version = "3.4.39";
++  version = "3.4.42";
+ 
+   src = fetchFromGitHub {
+     owner = "etcd-io";
+     repo = "etcd";
+     rev = "v${version}";
+-    hash = "sha256-S1aNEd7pPgSu8vFhXIYFjEvfBG3OtmuKCvD5Zgj0m30=";
++    hash = "sha256-Ue5Mcksy3LiXLaVdxNz83V9qrxQfzxL5kw4rZobYcvY=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-CqeSRyWDw1nCKlAI46iJXT5XjI3elxufx87QIlHwp1w=";
++  vendorHash = "sha256-DqKVZ4Z2RMRwi4Z/6Rh3SE6NSyuHePSYrIM7sPyPC74=";
+ 
+   preBuild = ''
+     go mod tidy
