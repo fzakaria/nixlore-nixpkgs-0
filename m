@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] tinyssh: 20250501 -> 20260301
-Date: Wed, 25 Mar 2026 20:07:21 +0000
-Message-ID: <503493.patch.aaced0b186b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] [25.11] koodo-reader: 2.0.9 -> 2.2.4 (#501910)
+Date: Wed, 25 Mar 2026 20:07:22 +0000
+Message-ID: <503493.patch.d87f03ddbcf7@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/aaced0b186b57b4d62a24432c19d12dba20f636b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/d87f03ddbcf7d2e2753c9dd9be6df71d803860d7
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79333a86a6d36263d4965e72d00703b9cb447106)
----
- pkgs/by-name/ti/tinyssh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ti/tinyssh/package.nix b/pkgs/by-name/ti/tinyssh/package.nix
-index 254afaa63513..f7715c5f2e5c 100644
---- a/pkgs/by-name/ti/tinyssh/package.nix
-+++ b/pkgs/by-name/ti/tinyssh/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tinyssh";
--  version = "20250501";
-+  version = "20260301";
- 
-   src = fetchFromGitHub {
-     owner = "janmojzis";
-     repo = "tinyssh";
-     tag = finalAttrs.version;
--    hash = "sha256-72UHCJ8XaJ2lwXAOnLlhDUQOEElFkyCVswgFtYEuxPA=";
-+    hash = "sha256-tg4Qi+0yQ0aObqDb1e/hFyJdvtsnW9pC3CYJ9vzZ8aY=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
+[nixlore: commit d87f03ddbcf7d2e2753c9dd9be6df71d803860d7 is a merge and has no patch of its own.]
