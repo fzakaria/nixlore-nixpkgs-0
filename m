@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.waderyan.gitblame: 12.1.0 -> 13.0.0
-Date: Wed, 25 Mar 2026 21:49:11 +0000
-Message-ID: <503518.patch.68b0da0b6c60@nixpkgs.nixlore.dev>
-In-Reply-To: <503518@nixpkgs.nixlore.dev>
-References: <503518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: fix eval errors due to builtins.toFile
+Date: Wed, 25 Mar 2026 21:50:15 +0000
+Message-ID: <503515.c4130054984@nixpkgs.nixlore.dev>
+In-Reply-To: <503515@nixpkgs.nixlore.dev>
+References: <503515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503518/commits/68b0da0b6c6074851b2d2f9b9368d9ebd9dcafde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503515#issuecomment-4130054984
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 09a58314ff85..54935ea02d3b 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5219,8 +5219,8 @@ let
-         mktplcRef = {
-           name = "gitblame";
-           publisher = "waderyan";
--          version = "12.1.0";
--          sha256 = "sha256-S+OeS7YlygElzO/jgHidlIMLFmAOL3tQPcv/063LIEM=";
-+          version = "13.0.0";
-+          sha256 = "sha256-I6b4GDM8Ogf+ZH2lD2g4fUkQY9ktuO1xqxfSH6vAMVk=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/waderyan.gitblame/changelog";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503515`
+Commit: `240c01dcfe0391e225b34e6de545b4fdad006194`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nix-required-mounts
+- nix-required-mounts.dist
