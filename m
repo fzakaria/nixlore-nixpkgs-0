@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marimo: 0.21.0 -> 0.21.1
-Date: Wed, 25 Mar 2026 20:25:39 +0000
-Message-ID: <503196.r4009637814@nixpkgs.nixlore.dev>
-In-Reply-To: <503196@nixpkgs.nixlore.dev>
-References: <503196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibm-cloud-sdk-core: 3.24.3 -> 3.24.4
+Date: Wed, 25 Mar 2026 20:26:56 +0000
+Message-ID: <503240.merged.1774470416@nixpkgs.nixlore.dev>
+In-Reply-To: <503240@nixpkgs.nixlore.dev>
+References: <503240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503196#pullrequestreview-4009637814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503240
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 43756b1854089ba6b041ce2d8f6b73b019890392.
