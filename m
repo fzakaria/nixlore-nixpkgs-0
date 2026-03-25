@@ -1,43 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] owntracks-frontend: init at 2.15.3
-Date: Wed, 25 Mar 2026 16:38:51 +0000
-Message-ID: <503243.r4008178745@nixpkgs.nixlore.dev>
-In-Reply-To: <503243@nixpkgs.nixlore.dev>
-References: <503243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sonarr: 4.0.16.2944 -> 4.0.17.2952
+Date: Wed, 25 Mar 2026 16:40:30 +0000
+Message-ID: <503428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503243#pullrequestreview-4008178745
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503428
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #501809.
 
-I'm not really familiar with the package but LGTM :)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 503243`
-Commit: [`73573c7238f7c3741e30a7ec99ae6266c01db82c`](https://github.com/NixOS/nixpkgs/commit/73573c7238f7c3741e30a7ec99ae6266c01db82c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73573c7238f7c3741e30a7ec99ae6266c01db82c..pull/503243/head))
-Merge: [`35bbd58a48b54d6e957ef8a5563d1a9fb3ab903a`](https://github.com/NixOS/nixpkgs/commit/35bbd58a48b54d6e957ef8a5563d1a9fb3ab903a)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23552093625
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- owntracks-frontend
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- owntracks-frontend
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/503428
+base-commit: d5a852467070c77947e80a96617bd170cc8c08bb
