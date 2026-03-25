@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.25.0 -> 0.25.1
-Date: Wed, 25 Mar 2026 21:01:40 +0000
-Message-ID: <503478.r4009854161@nixpkgs.nixlore.dev>
-In-Reply-To: <503478@nixpkgs.nixlore.dev>
-References: <503478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] littlefs-fuse: 2.7.14 -> 2.7.15
+Date: Wed, 25 Mar 2026 21:01:48 +0000
+Message-ID: <503282.merged.1774472508@nixpkgs.nixlore.dev>
+In-Reply-To: <503282@nixpkgs.nixlore.dev>
+References: <503282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503478#pullrequestreview-4009854161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503282
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1b3ee6687f8f07bd27d16307d11351eecb496ea5.
