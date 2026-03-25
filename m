@@ -1,15 +1,27 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyamg: fix build
-Date: Wed, 25 Mar 2026 00:57:41 +0000
-Message-ID: <502994.c4122423296@nixpkgs.nixlore.dev>
-In-Reply-To: <502994@nixpkgs.nixlore.dev>
-References: <502994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: 0-unstable-2026-02-12 -> 0.8.2
+Date: Wed, 25 Mar 2026 01:28:59 +0000
+Message-ID: <502866.rc2985217695@nixpkgs.nixlore.dev>
+In-Reply-To: <502866.rc2982808140@nixpkgs.nixlore.dev>
+References: <502866@nixpkgs.nixlore.dev> <502866.rc2982808140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502994#issuecomment-4122423296
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502866#discussion_r2985217695
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't have access to a device with darwin to test the build failure, unfortunately. The fact it works on python13 but not python14 suggests something funny might be happening with the darwin python infrastructure?
+> diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
+> @@ -17,18 +17,18 @@
+> [...]
+> +  version = "0.8.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "mattwparas";
+>      repo = "steel";
+> -    rev = "e9cb24fe9c6584f4a352c3cb43e7f0bd934e3277";
+> -    hash = "sha256-9ZyAPqZNcAP1ObxVxjK+q87ZyKMPzaDno1v7JweU6z4=";
+> +    rev = "v${finalAttrs.version}";
+
+I can make this change, but do we want to move to tags or keep with commits as @HigherOrderLogic was suggesting?
