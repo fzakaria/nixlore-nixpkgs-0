@@ -1,17 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djangorestframework-stubs: 3.16.7 -> 3.16.8
-Date: Wed, 25 Mar 2026 20:24:11 +0000
-Message-ID: <503249.r4009630454@nixpkgs.nixlore.dev>
-In-Reply-To: <503249@nixpkgs.nixlore.dev>
-References: <503249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xmlsec: cleanup, skip failing test on `x86_64-darwin`
+Date: Wed, 25 Mar 2026 20:25:16 +0000
+Message-ID: <503195.rc2990846703@nixpkgs.nixlore.dev>
+In-Reply-To: <503195.rc2985128054@nixpkgs.nixlore.dev>
+References: <503195@nixpkgs.nixlore.dev> <503195.rc2985128054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503249#pullrequestreview-4009630454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503195#discussion_r2990846703
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
+> @@ -1,67 +1,88 @@
+> [...]
+> +
+>    pythonImportsCheck = [ "xmlsec" ];
+>  
+>    meta = {
+>      description = "Python bindings for the XML Security Library";
+>      homepage = "https://github.com/mehcode/python-xmlsec";
+> -    changelog = "https://github.com/xmlsec/python-xmlsec/releases/tag/${version}";
+> +    changelog = "https://github.com/mehcode/python-xmlsec/releases/tag/${finalAttrs.src.tag}";
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+But redirects to xmlsec.
