@@ -1,15 +1,17 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.supabase-auth: 2.28.3 -> 2.29.0
-Date: Wed, 25 Mar 2026 20:54:33 +0000
-Message-ID: <503408.c4129715747@nixpkgs.nixlore.dev>
-In-Reply-To: <503408@nixpkgs.nixlore.dev>
-References: <503408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butler: 15.26.0 -> 15.26.1
+Date: Wed, 25 Mar 2026 20:54:55 +0000
+Message-ID: <503337.r4009822012@nixpkgs.nixlore.dev>
+In-Reply-To: <503337@nixpkgs.nixlore.dev>
+References: <503337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503408#issuecomment-4129715747
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503337#pullrequestreview-4009822012
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of https://github.com/NixOS/nixpkgs/pull/500418
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
