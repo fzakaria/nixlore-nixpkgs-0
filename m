@@ -1,50 +1,61 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zizmor: 1.22.0 -> 1.23.1
-Date: Wed, 25 Mar 2026 08:01:21 +0000
-Message-ID: <503283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zizmor: 1.22.0 -> 1.23.1
+Date: Wed, 25 Mar 2026 08:01:22 +0000
+Message-ID: <503283.patch.cbac3cce593f@nixpkgs.nixlore.dev>
+In-Reply-To: <503283@nixpkgs.nixlore.dev>
+References: <503283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503283/commits/cbac3cce593f4ae11566bb98b3a8c62dffff930c
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/zizmorcore/zizmor/releases/tag/v1.23.1
-
-https://github.com/zizmorcore/zizmor/compare/v1.22.0...v1.23.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503283
-base-commit: 6f8040e39672049c7b08a472e7df31ed7d40ee0f
+ pkgs/by-name/zi/zizmor/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
+index e1cad4928953..8da3f33a4f07 100644
+--- a/pkgs/by-name/zi/zizmor/package.nix
++++ b/pkgs/by-name/zi/zizmor/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zizmor";
+-  version = "1.22.0";
++  version = "1.23.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zizmorcore";
+     repo = "zizmor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HRwtjke7kDq+mrTLwyWU0aEGxdgdbimcg42J1baDXhs=";
++    hash = "sha256-fNpIcOVPw0beoN10JM92ITOxCupUZj8xV+P4VXIilRo=";
+   };
+ 
+-  cargoHash = "sha256-UuSBd+RppydP0+cG1iNarikbhBtoZZbIUxiwgq3EZaU=";
++  cargoHash = "sha256-K0lL46Mbx3Bqbhxqz21s0xsz7W9GKeG3Qw72fek0c/M=";
+ 
+   buildInputs = [
+     rust-jemalloc-sys
+@@ -30,6 +30,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+   ];
+ 
++  checkFlags = [
++    # need network
++    "--skip=audit::known_vulnerable_actions::tests::test_first_patched_version_priority"
++    "--skip=audit::known_vulnerable_actions::tests::test_fix_symbolic_ref"
++    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_action_with_subpath"
++    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_actions_checkout"
++    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_actions_setup_node"
++    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_multiple_vulnerable_actions"
++    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_third_party_action"
++  ];
++
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd zizmor \
+       --bash <("$out/bin/zizmor" --completions bash) \
