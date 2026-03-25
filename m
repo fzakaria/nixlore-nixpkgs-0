@@ -1,34 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbmbasic: fix build
-Date: Wed, 25 Mar 2026 01:34:28 +0000
-Message-ID: <503211.patch.b0900bad2ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <503211@nixpkgs.nixlore.dev>
-References: <503211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apt: 3.1.15 -> 3.1.16, add update script
+Date: Wed, 25 Mar 2026 01:40:53 +0000
+Message-ID: <503212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503211/commits/b0900bad2ea931a4df8859fd283e4fc3359dfea5
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503212
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cb/cbmbasic/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+`apt` has had 3 minor releases in recent 1 month, btw I am ready to adopt this package.
 
-diff --git a/pkgs/by-name/cb/cbmbasic/package.nix b/pkgs/by-name/cb/cbmbasic/package.nix
-index 38fd85923edc..f6019dae8d97 100644
---- a/pkgs/by-name/cb/cbmbasic/package.nix
-+++ b/pkgs/by-name/cb/cbmbasic/package.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-aA/ivRap+aDd2wi6KWXam9eP/21lOn6OWTeZ4i/S9Bs=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace cbmbasic.c \
-+      --replace-fail "typedef unsigned char bool;" ""
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross-compilation)
+  ~~- [ ] x86_64-darwin~~
+  ~~- [ ] aarch64-darwin~~
+  (Linux platform only)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503212
+base-commit: a8526804aa49e877887c87dbd7327c08b43eb45f
