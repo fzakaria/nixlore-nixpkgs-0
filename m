@@ -1,16 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: avoid crashing when fds are closed by using `log::`
-Date: Wed, 25 Mar 2026 20:42:10 +0000
-Message-ID: <503032.c4129643836@nixpkgs.nixlore.dev>
-In-Reply-To: <503032@nixpkgs.nixlore.dev>
-References: <503032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyxxd: 1.3.11 -> 1.3.14
+Date: Wed, 25 Mar 2026 20:43:41 +0000
+Message-ID: <502903.merged.1774471421@nixpkgs.nixlore.dev>
+In-Reply-To: <502903@nixpkgs.nixlore.dev>
+References: <502903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503032#issuecomment-4129643836
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502903
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nixos-rebuild-target-host
-@ofborg test nixos-rebuild-target-host-interrupted
+Merged into staging as 93da4756e7c15c82efff28424066b2b837bdd9fc.
