@@ -1,48 +1,52 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [Backport release-25.11] freecad: 1.0.2 -> 1.1.0
-Date: Wed, 25 Mar 2026 20:06:31 +0000
-Message-ID: <503493@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] softmaker-{office,nx}: 1228 -> 1230
+Date: Wed, 25 Mar 2026 20:06:32 +0000
+Message-ID: <503493.patch.bb3da7073076@nixpkgs.nixlore.dev>
+In-Reply-To: <503493@nixpkgs.nixlore.dev>
+References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/bb3da70730766e86c26eea7e541467b7c5f8d19c
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport #503302 manually because of merge conflicts
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 99e1a1602345e120bfbd4a101d06b9968a70d393)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503493
-base-commit: 4590696c8693fea477850fe379a01544293ca4e2
+ pkgs/applications/office/softmaker/softmaker-office-nx.nix | 4 ++--
+ pkgs/applications/office/softmaker/softmaker-office.nix    | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/softmaker/softmaker-office-nx.nix b/pkgs/applications/office/softmaker/softmaker-office-nx.nix
+index 0c0a8369d922..e6e4e1c33937 100644
+--- a/pkgs/applications/office/softmaker/softmaker-office-nx.nix
++++ b/pkgs/applications/office/softmaker/softmaker-office-nx.nix
+@@ -6,9 +6,9 @@
+   # overridable. This is useful when the upstream archive was replaced
+   # and nixpkgs is not in sync yet.
+   officeVersion ? {
+-    version = "1228";
++    version = "1230";
+     edition = "";
+-    hash = "sha256-Va0QkLQtsPbDAo3ygfp6UKr0OkLLBS0yAup+xLoLD0s=";
++    hash = "sha256-/4qKFnLoou1ZuGkRt+2Yf/FPGOnYhx7fnE+8D3gutaY=";
+   },
+ 
+   ...
+diff --git a/pkgs/applications/office/softmaker/softmaker-office.nix b/pkgs/applications/office/softmaker/softmaker-office.nix
+index ef178c0ce109..e92103a3bd1a 100644
+--- a/pkgs/applications/office/softmaker/softmaker-office.nix
++++ b/pkgs/applications/office/softmaker/softmaker-office.nix
+@@ -7,9 +7,9 @@
+   # Softmaker Office or when the upstream archive was replaced and
+   # nixpkgs is not in sync yet.
+   officeVersion ? {
+-    version = "1228";
++    version = "1230";
+     edition = "2024";
+-    hash = "sha256-3/pdn3LLYy5U6GZp5jABH2oMpP/kDU9oAO9KvMwo9V8=";
++    hash = "sha256-xaXS22feHbRVPWP43vGbfptoT2S6jLUrGVFQ3xY7SJY=";
+   },
+ 
+   ...
