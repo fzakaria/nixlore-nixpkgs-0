@@ -1,36 +1,46 @@
-From: "nicknb" <nicknb@posteo.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdo: 2.5.1 -> 2.6.0
-Date: Wed, 25 Mar 2026 15:59:47 +0000
-Message-ID: <503418.patch.510109d2b32f@nixpkgs.nixlore.dev>
-In-Reply-To: <503418@nixpkgs.nixlore.dev>
-References: <503418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2026-03-25
+Date: Wed, 25 Mar 2026 16:00:34 +0000
+Message-ID: <503412.c4127791358@nixpkgs.nixlore.dev>
+In-Reply-To: <503412@nixpkgs.nixlore.dev>
+References: <503412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503418/commits/510109d2b32f0c01a9545a52dcbd7f2f322f05db
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503412#issuecomment-4127791358
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cd/cdo/package.nix b/pkgs/by-name/cd/cdo/package.nix
-index 992e8e141062..1290dbc7ded4 100644
---- a/pkgs/by-name/cd/cdo/package.nix
-+++ b/pkgs/by-name/cd/cdo/package.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cdo";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   src = fetchurl {
-     url = "https://code.mpimet.mpg.de/attachments/download/29864/cdo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-QYv5HoZMv+VHw8jhUNMUGc+nFefTRVCMVZGxq9pUV9E=";
-+    hash = "sha256-dS1c2m+j/bigTc6havWRjl+fVGV9ml0uNa409XVcMdg=";
-   };
- 
-   # Dependencies
+I think https://github.com/NixOS/nixpkgs/pull/481511 might have broken `vusted` when I was doing a `build all` of the package set.
+```bash
+error: Cannot build '/nix/store/yn1xdxxsnqjs240v9xrp8g8haxhyf1bc-lua5.2-vusted-2.5.3-1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/3h8szlaf99yjnnrppzkz6g8qsi3cz1y7-lua5.2-vusted-2.5.3-1
+       Last 22 log lines:
+       > structuredAttrs is enabled
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/ypnq4if81idzrv5dybvfn1ififnyylqh-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Running phase: installPhase
+       >
+       >
+       > vusted 2.5.3-1 depends on luasystem >= 0.4.5 (0.7.0-1 installed: success)
+       > vusted 2.5.3-1 depends on busted >= 2.2.0 (2.3.0-1 installed: success)
+       > No existing manifest. Attempting to rebuild...
+       > vusted 2.5.3-1 is now installed in /nix/store/3h8szlaf99yjnnrppzkz6g8qsi3cz1y7-lua5.2-vusted-2.5.3-1 (license: MIT <http://opensource.org/licenses/MIT>)
+       >
+       > Running phase: fixupPhase
+       > shrinking RPATHs of ELF executables and libraries in /nix/store/3h8szlaf99yjnnrppzkz6g8qsi3cz1y7-lua5.2-vusted-2.5.3-1
+       > checking for references to /build/ in /nix/store/3h8szlaf99yjnnrppzkz6g8qsi3cz1y7-lua5.2-vusted-2.5.3-1...
+       > patching script interpreter paths in /nix/store/3h8szlaf99yjnnrppzkz6g8qsi3cz1y7-lua5.2-vusted-2.5.3-1
+       > stripping (with command strip and flags -S -p) in  /nix/store/3h8szlaf99yjnnrppzkz6g8qsi3cz1y7-lua5.2-vusted-2.5.3-1/bin
+       > substituteStream() in derivation lua5.2-vusted-2.5.3-1: ERROR: pattern /nix/store/y7l215m0s8rgm27szbzrb618k2794xbw-lua-5.2.4 doesn't match anything in file '/nix/store/3h8szlaf99yjnnrppzkz6g8qsi3cz1y7-lua5.2-vusted-2.5.3-1/bin/vusted'
+       For full logs, run:
+         nix log /nix/store/yn1xdxxsnqjs240v9xrp8g8haxhyf1bc-lua5.2-vusted-2.5.3-1.drv
+```
