@@ -1,15 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] teams/radicle: init
-Date: Wed, 25 Mar 2026 13:14:19 +0000
-Message-ID: <503028.r4006578828@nixpkgs.nixlore.dev>
-In-Reply-To: <503028@nixpkgs.nixlore.dev>
-References: <503028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pprof: 0-unstable-2025-03-02 -> 0-unstable-2026-03-02
+Date: Wed, 25 Mar 2026 13:18:47 +0000
+Message-ID: <502958.r4006611026@nixpkgs.nixlore.dev>
+In-Reply-To: <502958@nixpkgs.nixlore.dev>
+References: <502958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503028#pullrequestreview-4006578828
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502958#pullrequestreview-4006611026
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: lromor <lromor@users.noreply.github.com>
