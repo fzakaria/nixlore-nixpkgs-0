@@ -1,48 +1,67 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbao: 2.5.1 -> 2.5.2
-Date: Wed, 25 Mar 2026 19:41:15 +0000
-Message-ID: <503485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbao: 2.5.1 -> 2.5.2
+Date: Wed, 25 Mar 2026 19:41:16 +0000
+Message-ID: <503485.patch.c39c277c8423@nixpkgs.nixlore.dev>
+In-Reply-To: <503485@nixpkgs.nixlore.dev>
+References: <503485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503485/commits/c39c277c8423007e3f02488d311d3c7c82cae557
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/openbao/openbao/releases/tag/v2.5.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503485
-base-commit: 4b9fa2dfde865a732db679288601455b857396ff
+ pkgs/by-name/op/openbao/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index 35c7920708e5..1d004376fe40 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   buildGoModule,
+   installShellFiles,
+   versionCheckHook,
+@@ -15,16 +14,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "openbao";
+-  version = "2.5.1";
++  version = "2.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "openbao";
+     repo = "openbao";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pVFsyNg9ccSFAdHb/fjeVoMBh1nKcjwcFfVBBqFalIo=";
++    hash = "sha256-fqsCQf9wFlzMWC4XV1BclWlYG649VhhZBKlGrdsbqKc=";
+   };
+ 
+-  vendorHash = "sha256-8F8HCbpk8st1o/64Y442lzzFXBnCs+mEYREYcj/s5KI=";
++  vendorHash = "sha256-0L+0U4tM7/ObNjXcSZcvIw7Y/RwYs2iRsLA2zSYmexU=";
+ 
+   proxyVendor = true;
+ 
+@@ -39,15 +38,6 @@ buildGoModule (finalAttrs: {
+     "-X github.com/openbao/openbao/version.buildDate=1970-01-01T00:00:00Z"
+   ];
+ 
+-  patches = [
+-    # Fixes interactive CLI usage that needs stty https://github.com/openbao/openbao/pull/2535
+-    (fetchpatch2 {
+-      name = "pr2535-fix-interactive-cli.patch";
+-      url = "https://github.com/openbao/openbao/commit/e3fec111e3f6fd543c79c08f46d2256cd93f78e7.patch?full_index=1";
+-      hash = "sha256-ixpWKfVT1dPAjF7RKS2tBpAr1YAqNkvf4/L7Be/C8Es=";
+-    })
+-  ];
+-
+   postConfigure = lib.optionalString withUi ''
+     cp -r --no-preserve=mode ${finalAttrs.passthru.ui} http/web_ui
+   '';
