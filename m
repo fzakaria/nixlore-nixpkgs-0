@@ -1,39 +1,106 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] glycin-loaders: consistently use `lib.mesonBool`
-Date: Wed, 25 Mar 2026 13:39:57 +0000
-Message-ID: <503377.patch.f527f6d8a87c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] glycin-thumbnailer: init at 2.1.1
+Date: Wed, 25 Mar 2026 13:39:58 +0000
+Message-ID: <503377.patch.d4ccc96bfe45@nixpkgs.nixlore.dev>
 In-Reply-To: <503377@nixpkgs.nixlore.dev>
 References: <503377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503377/commits/f527f6d8a87c64a49dfda35068a530c4996a5c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503377/commits/d4ccc96bfe453bac2bfc6ff0e40a4cee2e8fb70b
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glycin-loaders/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../by-name/gl/glycin-thumbnailer/package.nix | 81 +++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/gl/glycin-thumbnailer/package.nix
 
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-index 329c0d47ec01..8d1998e1c3b4 100644
---- a/pkgs/by-name/gl/glycin-loaders/package.nix
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -71,11 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    "-Dglycin-loaders=true"
--    "-Dglycin-thumbnailer=false"
--    "-Dlibglycin=false"
--    "-Dlibglycin-gtk4=false"
--    "-Dvapi=false"
-+    (lib.mesonBool "glycin-loaders" true)
-+    (lib.mesonBool "glycin-thumbnailer" false)
+diff --git a/pkgs/by-name/gl/glycin-thumbnailer/package.nix b/pkgs/by-name/gl/glycin-thumbnailer/package.nix
+new file mode 100644
+index 000000000000..8ae50e84b7d5
+--- /dev/null
++++ b/pkgs/by-name/gl/glycin-thumbnailer/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenv,
++  cargo,
++  fontconfig,
++  glib,
++  glycin-loaders,
++  libglycin,
++  libseccomp,
++  meson,
++  ninja,
++  pkg-config,
++  rustc,
++  rustPlatform,
++  wrapGAppsNoGuiHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "glycin-thumbnailer";
++
++  inherit (libglycin) version src cargoDeps;
++
++  nativeBuildInputs = [
++    cargo
++    libglycin.patchVendorHook
++    meson
++    ninja
++    pkg-config
++    rustc
++    rustPlatform.cargoSetupHook
++    wrapGAppsNoGuiHook
++  ];
++
++  buildInputs = [
++    fontconfig
++    glib
++    glycin-loaders
++    libglycin
++    libglycin.setupHook
++    libseccomp
++  ];
++
++  mesonFlags = [
++    (lib.mesonBool "glycin-loaders" false)
++    (lib.mesonBool "glycin-thumbnailer" true)
 +    (lib.mesonBool "libglycin" false)
 +    (lib.mesonBool "libglycin-gtk4" false)
-+    (lib.mesonBool "vapi" false)
-     (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
-     (lib.mesonOption "loaders" (
-       lib.concatMapStringsSep "," (loader: "glycin-${loader}") enabledLoaders
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # Thumbnailer files are in `glycin-loaders`, but we provide them in this package
++  postInstall = ''
++    mkdir -p $out/share/thumbnailers
++    (
++      shopt -s failglob
++
++      for loader in ${lib.concatStringsSep " " glycin-loaders.passthru.enabledLoaders}; do
++        substitute \
++          "../glycin-loaders/glycin-$loader/glycin-$loader.thumbnailer.in" \
++          "$out/share/thumbnailers/glycin-$loader.thumbnailer" \
++          --subst-var-by "BINDIR" "$out/bin"
++      done
++    )
++  '';
++
++  meta = {
++    description = "Glycin thumbnailers for several formats";
++    homepage = "https://gitlab.gnome.org/GNOME/glycin";
++    changelog = "https://gitlab.gnome.org/GNOME/glycin/-/tags/${finalAttrs.version}";
++    license = with lib.licenses; [
++      mpl20 # or
++      lgpl21Plus
++    ];
++    maintainers = with lib.maintainers; [ thunze ];
++    teams = [ lib.teams.gnome ];
++    platforms = lib.platforms.linux;
++    mainProgram = "glycin-thumbnailer";
++  };
++})
