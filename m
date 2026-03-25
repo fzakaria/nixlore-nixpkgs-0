@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lsassy: 3.1.15 -> 3.1.16
-Date: Wed, 25 Mar 2026 14:33:59 +0000
-Message-ID: <503191.c4127095532@nixpkgs.nixlore.dev>
-In-Reply-To: <503191@nixpkgs.nixlore.dev>
-References: <503191@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Release_schedule?=
+Date: Wed, 25 Mar 2026 14:34:15 +0000
+Message-ID: <503391.c4127097676@nixpkgs.nixlore.dev>
+In-Reply-To: <503391@nixpkgs.nixlore.dev>
+References: <503391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503191#issuecomment-4127095532
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503391#issuecomment-4127097676
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503191`
-Commit: `3ee8abfa1ddfb7b19c0a3561e7abae3f73fed0d9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- netexec
-- netexec.dist
-- python313Packages.lsassy
-- python313Packages.lsassy.dist
-- python314Packages.lsassy
-- python314Packages.lsassy.dist
+Let's have a great release cycle 🎉
