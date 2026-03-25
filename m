@@ -1,16 +1,15 @@
-From: "Kladki" <Kladki@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simplex-chat-desktop: should require libnotify as a dependency for notifications
-Date: Tue, 24 Mar 2026 21:25:00 +0000
-Message-ID: <479493.c4121484283@nixpkgs.nixlore.dev>
-In-Reply-To: <479493@nixpkgs.nixlore.dev>
-References: <479493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aristotle: init at 2.1.0
+Date: Wed, 25 Mar 2026 00:59:57 +0000
+Message-ID: <479492.c4122431085@nixpkgs.nixlore.dev>
+In-Reply-To: <479492@nixpkgs.nixlore.dev>
+References: <479492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479493#issuecomment-4121484283
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479492#issuecomment-4122431085
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is pretty clearly a fallback, I doubt anyone would be happy with this as the notifications they get in 2026 (the black bar wasn't added by me, only the pixelation):
-https://github.com/user-attachments/assets/5c1e4eb3-2d81-427a-b5c3-d8a3a6fef710
+Could we get this merged? There are no critical blocker and the PR already went through 3 package versions
