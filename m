@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ifstate: 2.2.4 -> 2.2.5
-Date: Wed, 25 Mar 2026 19:21:44 +0000
-Message-ID: <503477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ifstate: 2.2.4 -> 2.2.5
+Date: Wed, 25 Mar 2026 19:21:45 +0000
+Message-ID: <503477.patch.ce0425c5fdbe@nixpkgs.nixlore.dev>
+In-Reply-To: <503477@nixpkgs.nixlore.dev>
+References: <503477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503477/commits/ce0425c5fdbee49c5ff3b157dc2208ce90b49a02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502851.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 309765413ecdbb2c865c5e5fe7427b7df41fd6a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503477
-base-commit: d644f95300493701aa0190eae644d9bcb821f8da
+ pkgs/by-name/if/ifstate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
+index 427dc86ac190..ff3e3042b26c 100644
+--- a/pkgs/by-name/if/ifstate/package.nix
++++ b/pkgs/by-name/if/ifstate/package.nix
+@@ -13,12 +13,12 @@
+ }:
+ 
+ let
+-  version = "2.2.4";
++  version = "2.2.5";
+   src = fetchFromCodeberg {
+     owner = "routerkit";
+     repo = "ifstate";
+     tag = version;
+-    hash = "sha256-vxRzSZ/sb8n4itLTb+608DbuJ/jK1IIukCwxiBHimoE=";
++    hash = "sha256-KdOlKjs/Zv8TsCiMpA87gb7KKpl4Ohg512yiuNHcV9o=";
+   };
+   docs = stdenv.mkDerivation {
+     pname = "ifstate-docs";
