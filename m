@@ -1,51 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbiton: 2.73.0 -> 2.73.1
-Date: Wed, 25 Mar 2026 12:33:45 +0000
-Message-ID: <503129.c4126237780@nixpkgs.nixlore.dev>
-In-Reply-To: <503129@nixpkgs.nixlore.dev>
-References: <503129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgx: 0.7.0 -> 0.8.1
+Date: Wed, 25 Mar 2026 12:34:42 +0000
+Message-ID: <503223.c4126244657@nixpkgs.nixlore.dev>
+In-Reply-To: <503223@nixpkgs.nixlore.dev>
+References: <503223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503129#issuecomment-4126237780
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503223#issuecomment-4126244657
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Cameo007 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Cameo007 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 503129`
-Commit: [`3f8c52b01e81551b54e0fa1f937e224c072234e4`](https://github.com/NixOS/nixpkgs/commit/3f8c52b01e81551b54e0fa1f937e224c072234e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f8c52b01e81551b54e0fa1f937e224c072234e4..pull/503129/head))
-Merge: [`dd94616813974e219ab05f804bfe45599842663d`](https://github.com/NixOS/nixpkgs/commit/dd94616813974e219ab05f804bfe45599842663d)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/23540906381
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- orbiton
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- orbiton
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- orbiton
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- orbiton
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
