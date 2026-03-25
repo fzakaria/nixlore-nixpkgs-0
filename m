@@ -1,17 +1,17 @@
-From: "nicdumz" <nicdumz@users.noreply.github.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jellyseerr: rename jellyseerr to seerr
-Date: Wed, 25 Mar 2026 10:19:48 +0000
-Message-ID: <500782.c4125347246@nixpkgs.nixlore.dev>
-In-Reply-To: <500782@nixpkgs.nixlore.dev>
-References: <500782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: workaround for transparency problems on wayland
+Date: Wed, 25 Mar 2026 10:37:51 +0000
+Message-ID: <500717.c4125461593@nixpkgs.nixlore.dev>
+In-Reply-To: <500717@nixpkgs.nixlore.dev>
+References: <500717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#issuecomment-4125347246
-X-GitHub-Login: nicdumz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500717#issuecomment-4125461593
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, I added this as part of the first change but I'm a little bit uncomfortable with this.
+> FreeCAD 1.1 released, seems obsolete
 
-Ideally we would have several small PRs with independent changes. I wasn't intending to upgrade the seerr version as part of the renaming.
+Thought it would take longer given the number of items for 1.1 I've seen when I submitted this PR, but yes. It's obsolete now.
