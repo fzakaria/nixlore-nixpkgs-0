@@ -1,15 +1,39 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] [Backport release-25.11] pyxattr: render available on Darwin (#502653)
-Date: Wed, 25 Mar 2026 20:07:14 +0000
-Message-ID: <503493.patch.b0399c225afe@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] cryptomator: 1.18.0 -> 1.18.1
+Date: Wed, 25 Mar 2026 20:07:15 +0000
+Message-ID: <503493.patch.dfd6268691a0@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/b0399c225afe97c40c9c15dc23258ec4902f0ae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/dfd6268691a031a9238f425cd306a6844928db25
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b0399c225afe97c40c9c15dc23258ec4902f0ae2 is a merge and has no patch of its own.]
+(cherry picked from commit 73162f98c9b63034f63a1809c5f5678d209c0986)
+---
+ pkgs/by-name/cr/cryptomator/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
+index ce778d581e42..8c458a9a9990 100644
+--- a/pkgs/by-name/cr/cryptomator/package.nix
++++ b/pkgs/by-name/cr/cryptomator/package.nix
+@@ -17,13 +17,13 @@ let
+ in
+ maven.buildMavenPackage rec {
+   pname = "cryptomator";
+-  version = "1.18.0";
++  version = "1.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cryptomator";
+     repo = "cryptomator";
+     tag = version;
+-    hash = "sha256-UWe9iBgb6eBasHnqfBtOFnZlLF1XCIF0y+ebphYQkQw=";
++    hash = "sha256-C2pvToxIK8gPzmqcRKYCu4B2FBrOGcH2Uzpjdt3nZZs=";
+   };
+ 
+   mvnJdk = jdk;
