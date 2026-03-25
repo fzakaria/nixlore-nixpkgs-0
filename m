@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-data: 1.4.6 -> 1.4.7
-Date: Wed, 25 Mar 2026 17:22:44 +0000
-Message-ID: <503442.patch.a607282d32f9@nixpkgs.nixlore.dev>
-In-Reply-To: <503442@nixpkgs.nixlore.dev>
-References: <503442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unvanquished: 0.55.3 -> 0.56.1
+Date: Wed, 25 Mar 2026 17:24:20 +0000
+Message-ID: <503434.c4128379976@nixpkgs.nixlore.dev>
+In-Reply-To: <503434@nixpkgs.nixlore.dev>
+References: <503434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503442/commits/a607282d32f937a6546429946973b601303098d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503434#issuecomment-4128379976
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes, that is expected, that's also why the version number is starting
+with a zero.
 
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index 902243a36a17..f1c1bb7d8b6d 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.4.6";
-+  version = "1.4.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-data";
-     tag = finalAttrs.version;
--    hash = "sha256-VlipDL74RlBokbVYNC+aM3QQ2IBUwMeMkL4ZQsBCirE=";
-+    hash = "sha256-V2WH24+I9e7gjtqt19O8sm8crzkkl90z6eDFiZAWLQY=";
-   };
- 
-   build-system = [
+On Wed, 2026-03-25 at 10:22 -0700, Matthieu Coudron wrote:
+> teto left a comment (NixOS/nixpkgs#503434)
+> on launch this tells me this is a "beta version of unvanquished". Is
+> this expected ?
+> —
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
