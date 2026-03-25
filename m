@@ -1,15 +1,17 @@
-From: "boralg" <boralg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repomix: 1.12.0 -> 1.13.0
-Date: Wed, 25 Mar 2026 08:59:22 +0000
-Message-ID: <502697.c4124865960@nixpkgs.nixlore.dev>
-In-Reply-To: <502697@nixpkgs.nixlore.dev>
-References: <502697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.5.2 -> 0.5.3
+Date: Wed, 25 Mar 2026 09:05:08 +0000
+Message-ID: <502732.c4124896565@nixpkgs.nixlore.dev>
+In-Reply-To: <502732@nixpkgs.nixlore.dev>
+References: <502732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502697#issuecomment-4124865960
-X-GitHub-Login: boralg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502732#issuecomment-4124896565
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6623
