@@ -1,33 +1,15 @@
-From: "noahgitsham" <noahgitsham@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-linux-shell: fix fetchCargoVendor path
-Date: Wed, 25 Mar 2026 00:10:26 +0000
-Message-ID: <503035.r4003166401@nixpkgs.nixlore.dev>
-In-Reply-To: <503035@nixpkgs.nixlore.dev>
-References: <503035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: use toFile instead of passAsFile
+Date: Wed, 25 Mar 2026 00:10:44 +0000
+Message-ID: <502719.merged.1774397444@nixpkgs.nixlore.dev>
+In-Reply-To: <502719@nixpkgs.nixlore.dev>
+References: <502719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503035#pullrequestreview-4003166401
-X-GitHub-Login: noahgitsham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502719
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-On my first run after building I got this:
-```
-Non-C locale detected. This is not supported.
-Call 'setlocale(LC_NUMERIC, "C");' in your code.
-
-thread 'main' (253521) panicked at src/player/mod.rs:170:10:
-Failed to create mpv: Null
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
-
-However I am unable to reproduce this anymore, so I believe it's an upstream issue, and is unrelated to the changes here.
-
-_(This package is still in early beta, and I've encountered a number of similarly unreproducible issues when using it day-to-day)_
-
-Working as expected aside from this, LGTM
-
-Reviewed-by: noahgitsham <noahgitsham@users.noreply.github.com>
+Merged into master as faab353a22c3b7ca87c09876359cbd5e34639856.
