@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fasmg: l45p -> l4gs
-Date: Wed, 25 Mar 2026 10:36:00 +0000
-Message-ID: <503320.patch.7dedd850f7f4@nixpkgs.nixlore.dev>
-In-Reply-To: <503320@nixpkgs.nixlore.dev>
-References: <503320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] morewaita-icon-theme: propagate adwaita-icon-theme
+Date: Wed, 25 Mar 2026 10:37:42 +0000
+Message-ID: <503321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503320/commits/7dedd850f7f4adc49953b9216e5f49900c7a79be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503321
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fasmg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Morewaita requires Adwaita[^1], it'd be nice if it followed our adwaita-icon-theme package and propagated its requirements: https://github.com/NixOS/nixpkgs/blob/6c9a78c09ff4d6c21d0319114873508a6ec01655/pkgs/by-name/ad/adwaita-icon-theme/package.nix#L36-L39
 
-diff --git a/pkgs/by-name/fa/fasmg/package.nix b/pkgs/by-name/fa/fasmg/package.nix
-index ed6f8d65485a..8b9618b5a498 100644
---- a/pkgs/by-name/fa/fasmg/package.nix
-+++ b/pkgs/by-name/fa/fasmg/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fasmg";
--  version = "l45p";
-+  version = "l4gs";
- 
-   src = fetchzip {
-     url = "https://flatassembler.net/fasmg.${finalAttrs.version}.zip";
--    sha256 = "sha256-0/P20DiRZbqZHoxWiBPs6wXqpbvRroisyF0dCdmd+j8=";
-+    sha256 = "sha256-lx46RKXVu6z3+luIizSfGf697wJvS+ccwZaOgGwGXr4=";
-     stripRoot = false;
-   };
- 
+[^1]: https://github.com/somepaulo/MoreWaita?tab=readme-ov-file#installation
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503321
+base-commit: 5af49f0189b7d21862205721796255a40edb4577
