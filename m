@@ -1,49 +1,32 @@
-From: "coolGi69" <coolGi69@users.noreply.github.com>
+From: "coolGi" <me@coolgi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/monado: fix performance being degraded
-Date: Wed, 25 Mar 2026 17:14:15 +0000
-Message-ID: <503439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/monado: fix performance being degraded
+Date: Wed, 25 Mar 2026 17:14:16 +0000
+Message-ID: <503439.patch.a6376cbcbdd1@nixpkgs.nixlore.dev>
+In-Reply-To: <503439@nixpkgs.nixlore.dev>
+References: <503439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503439/commits/a6376cbcbdd1871de4c117cf7ebcbdf83f5252eb
 X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A simple change to the Monado service's environment variables to add things that improve performance for users.
-These variables are already in Envision, which is the recommended way to run Monado on other distros, so this PR just puts them on the default Monado service provided by Nix.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503439
-base-commit: 56c51ea608f56117bf2b54c9d3c0772835e62d34
+ nixos/modules/services/hardware/monado.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+index e7d9bb45b711..488f0af850fb 100644
+--- a/nixos/modules/services/hardware/monado.nix
++++ b/nixos/modules/services/hardware/monado.nix
+@@ -81,6 +81,9 @@ in
+           IPC_EXIT_ON_DISCONNECT = mkDefault "off";
+           # Needed to avoid libbasalt.so: cannot open shared object file: No such file or directory
+           VIT_SYSTEM_LIBRARY_PATH = mkDefault "${pkgs.basalt-monado}/lib/libbasalt.so";
++          # Improves performance
++          # https://gitlab.com/gabmus/envision/-/blob/2f731053537044b1f72b259bea795473ea0c205a/src/profiles/lighthouse.rs#L19
++          U_PACING_APP_USE_MIN_FRAME_PERIOD = mkDefault "1";
+         };
+ 
+         preStart = mkIf cfg.forceDefaultRuntime ''
