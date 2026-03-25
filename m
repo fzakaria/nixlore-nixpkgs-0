@@ -1,30 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slixmpp-omemo: init at 2.1.0
-Date: Wed, 25 Mar 2026 13:38:02 +0000
-Message-ID: <501897.rc2988299282@nixpkgs.nixlore.dev>
-In-Reply-To: <501897.patch.8237393b9276@nixpkgs.nixlore.dev>
-References: <501897@nixpkgs.nixlore.dev> <501897.patch.8237393b9276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 4.0.16.2944 -> 4.0.17.2952
+Date: Wed, 25 Mar 2026 15:41:02 +0000
+Message-ID: <501809.c4127631715@nixpkgs.nixlore.dev>
+In-Reply-To: <501809@nixpkgs.nixlore.dev>
+References: <501809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501897#discussion_r2988299282
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501809#issuecomment-4127631715
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slixmpp-omemo/default.nix b/pkgs/development/python-modules/slixmpp-omemo/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    slixmpp
-> +    omemo
-> +    oldmemo
-
-```suggestion
-    oldmemo
-    oldmemo.optional-dependencies.xml
-```
+This just poped up
+- <https://github.com/Sonarr/Sonarr/security/advisories/GHSA-h5qx-5hjf-7c9r>
+- <https://github.com/Sonarr/Sonarr/security/advisories/GHSA-h393-v5hm-6h8f>
