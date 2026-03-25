@@ -1,15 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-ganesha: 9.8 -> 9.9
-Date: Wed, 25 Mar 2026 10:26:01 +0000
-Message-ID: <503254.merged.1774434361@nixpkgs.nixlore.dev>
-In-Reply-To: <503254@nixpkgs.nixlore.dev>
-References: <503254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.0.2 -> 1.1.0
+Date: Wed, 25 Mar 2026 10:26:18 +0000
+Message-ID: <503302.rc2987240499@nixpkgs.nixlore.dev>
+In-Reply-To: <503302.patch.389a4006b26c@nixpkgs.nixlore.dev>
+References: <503302@nixpkgs.nixlore.dev> <503302.patch.389a4006b26c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503254
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503302#discussion_r2987240499
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ec72a990907e7789ca6292dde2889bedf1a749b.
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+
+openmpi is missing
+
+```suggestion
+      medfile
+      mpi
+```
