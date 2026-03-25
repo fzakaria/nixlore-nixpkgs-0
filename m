@@ -1,48 +1,34 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] vikunja: 2.2.0 -> 2.2.2
-Date: Wed, 25 Mar 2026 19:34:13 +0000
-Message-ID: <503483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vikunja: use pnpm fetcherVersion 3
+Date: Wed, 25 Mar 2026 19:34:14 +0000
+Message-ID: <503483.patch.118a0e6cbdf3@nixpkgs.nixlore.dev>
+In-Reply-To: <503483@nixpkgs.nixlore.dev>
+References: <503483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503483/commits/118a0e6cbdf396c552838d469a5c9be1065ad09a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of the vikunja component from #503415 https://github.com/NixOS/nixpkgs/pull/503426
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit ea5705c09349a29dac144a6f6cdd156048f9b592)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503483
-base-commit: aaec67619bd31d8d0608695ae68d4f6116823749
+ pkgs/by-name/vi/vikunja/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+index be966b41b31d..5dcfb4539af0 100644
+--- a/pkgs/by-name/vi/vikunja/package.nix
++++ b/pkgs/by-name/vi/vikunja/package.nix
+@@ -36,8 +36,8 @@ let
+         sourceRoot
+         ;
+       pnpm = pnpm_10;
+-      fetcherVersion = 1;
+-      hash = "sha256-j84UVbLIqPz56Djy0vafhAOn9ZFM+kuTcBhfYZBYEDI=";
++      fetcherVersion = 3;
++      hash = "sha256-5eTw3W5cmdD8dEfZyJ+2cUBMbkPhF1S5gJMEojJYV2w=";
+     };
+ 
+     nativeBuildInputs = [
