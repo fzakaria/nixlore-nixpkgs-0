@@ -1,18 +1,15 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
-Date: Wed, 25 Mar 2026 14:22:27 +0000
-Message-ID: <503358.c4127007002@nixpkgs.nixlore.dev>
-In-Reply-To: <503358@nixpkgs.nixlore.dev>
-References: <503358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-tool-tui: 0.8.2 -> 0.8.3
+Date: Wed, 25 Mar 2026 14:23:20 +0000
+Message-ID: <503306.merged.1774448600@nixpkgs.nixlore.dev>
+In-Reply-To: <503306@nixpkgs.nixlore.dev>
+References: <503306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#issuecomment-4127007002
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's mostly just shipped alongside it on the release artifacts. One more thing; isn't this supposed to be wrapped with FFmpeg, yt-dlp and deno?
-https://github.com/EllyVR/VRCVideoCacher/blob/main/VRCVideoCacher/YTDL/YtdlManager.cs#L32-L46
-
-Would be preferable over letting the manager download it itself.
+Merged into master as baf905afa8732334b3569a0a20658c6468ab627a.
