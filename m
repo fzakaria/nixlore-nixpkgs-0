@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-ls: 0.38.5 -> 0.38.6
-Date: Wed, 25 Mar 2026 13:01:41 +0000
-Message-ID: <503366.patch.4cc6a37a28e4@nixpkgs.nixlore.dev>
-In-Reply-To: <503366@nixpkgs.nixlore.dev>
-References: <503366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
+Date: Wed, 25 Mar 2026 13:02:15 +0000
+Message-ID: <503358.rc2988075027@nixpkgs.nixlore.dev>
+In-Reply-To: <503358.patch.f419f35cff24@nixpkgs.nixlore.dev>
+References: <503358@nixpkgs.nixlore.dev> <503358.patch.f419f35cff24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503366/commits/4cc6a37a28e4bb34c96b21503f2bdc65fd74a789
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#discussion_r2988075027
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/vr/vrcvideocacher/package.nix b/pkgs/by-name/vr/vrcvideocacher/package.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  buildDotnetModule,
+> +  dotnetCorePackages,
+> +  fetchFromGitHub,
+> +  lib,
+> +  versionCheckHook,
 
-diff --git a/pkgs/by-name/te/terraform-ls/package.nix b/pkgs/by-name/te/terraform-ls/package.nix
-index 7132b7938c15..77aba54cace8 100644
---- a/pkgs/by-name/te/terraform-ls/package.nix
-+++ b/pkgs/by-name/te/terraform-ls/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "terraform-ls";
--  version = "0.38.5";
-+  version = "0.38.6";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-ls";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sMYOdd7+fut6Rko4jcaITfT7YdXoRzWsfWsOBvKoBhY=";
-+    hash = "sha256-pIZoTAWl6J2z/BHxrpyVjhyA54v9vM8r1Q1eCmBvUZs=";
-   };
- 
--  vendorHash = "sha256-qN09XAkk8cvzsXxr0v7ttlChhqMWBTawQ6PQlpxJWK4=";
-+  vendorHash = "sha256-MMmL/1yHMzNZSXmMVGawrhIi4fIluBgozWFMuiFEoBs=";
- 
-   ldflags = [
-     "-s"
+```suggestion
+```
+Unused, program doesn't seem to have a version command.
