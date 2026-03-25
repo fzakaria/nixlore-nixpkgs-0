@@ -1,52 +1,34 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] {pkgsCross.aarch64-darwin.,}discord*: update
-Date: Wed, 25 Mar 2026 13:28:09 +0000
-Message-ID: <503372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] discord-canary: 0.0.902 -> 0.0.925
+Date: Wed, 25 Mar 2026 13:28:10 +0000
+Message-ID: <503372.patch.56cf5c1af3fa@nixpkgs.nixlore.dev>
+In-Reply-To: <503372@nixpkgs.nixlore.dev>
+References: <503372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503372/commits/56cf5c1af3fafd9724abf2138bc1a29f9c8f3cbb
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/503361
-
-Commit messages written from the perspective of Linux, which made the most sense to me since this org is called NixOS after all...
-
-Only built and ran the linux executables, don't have a mac, sorry.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503372
-base-commit: 32366eda214527d7d49b763542cf3b834542cdc8
+ .../networking/instant-messengers/discord/sources.json      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
+index c58be4ad600c..70b0f38ee627 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/sources.json
++++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
+@@ -1,8 +1,8 @@
+ {
+   "linux-canary": {
+-    "hash": "sha256-0/A5x/5F60fGN/V6n+OZh6dqsi7D2zuSNABflXK0zF4=",
+-    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.902/discord-canary-0.0.902.tar.gz",
+-    "version": "0.0.902"
++    "hash": "sha256-byxxEliSZCecwxzsAP5GvrS5tz+fCj0/erBDC9hToug=",
++    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.925/discord-canary-0.0.925.tar.gz",
++    "version": "0.0.925"
+   },
+   "linux-development": {
+     "hash": "sha256-Xe5PjHDWXU+eIAcBID34gjuADmAl1JAQLmXUAi/p4tg=",
