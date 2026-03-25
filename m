@@ -1,17 +1,27 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfsTools: fix darwin build
-Date: Wed, 25 Mar 2026 11:47:31 +0000
-Message-ID: <503001.c4125952778@nixpkgs.nixlore.dev>
-In-Reply-To: <503001@nixpkgs.nixlore.dev>
-References: <503001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] cryptomator: 1.18.0 -> 1.19.2, fix 3 security issues
+Date: Wed, 25 Mar 2026 12:14:18 +0000
+Message-ID: <502740.c4126106441@nixpkgs.nixlore.dev>
+In-Reply-To: <502740@nixpkgs.nixlore.dev>
+References: <502740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503001#issuecomment-4125952778
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502740#issuecomment-4126106441
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> make the patch conditional on `stdenv.hostPlatform.isDarwin`
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502740`
+Commit: `5c9cda9794261b9d515be91c0e88697b5c0b1b32`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cryptomator
