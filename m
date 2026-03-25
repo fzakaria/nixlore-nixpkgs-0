@@ -1,38 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MasterofNull" <MasterofNull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deskflow: 1.25.0 -> 1.26.0
-Date: Wed, 25 Mar 2026 04:51:49 +0000
-Message-ID: <503256.patch.8292d56c430f@nixpkgs.nixlore.dev>
-In-Reply-To: <503256@nixpkgs.nixlore.dev>
-References: <503256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lore-sync: init
+Date: Wed, 25 Mar 2026 04:56:39 +0000
+Message-ID: <503257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503256/commits/8292d56c430f3a4724bd09cc9f52dbb7d06ad35f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503257
+X-GitHub-Login: MasterofNull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deskflow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
-index e391c3410856..f159d015d3a3 100644
---- a/pkgs/by-name/de/deskflow/package.nix
-+++ b/pkgs/by-name/de/deskflow/package.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deskflow";
--  version = "1.25.0";
-+  version = "1.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "deskflow";
-     repo = "deskflow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IclKXYCvYHMK4e1z1efmOHUaJqnmZgofK5r6Ml+i5OI=";
-+    hash = "sha256-XcSG47Ysjn+wrJH5DC/XXGXcneXcW7xIhAn6sguuv+s=";
-   };
- 
-   postPatch = ''
+Add a new NixOS module for synchronizing kernel patches from lore.kernel.org.
+
+## Features
+
+- Periodic sync from kernel mailing list archives via public-inbox
+- Support for 14 kernel subsystems:
+  - `dri-devel` - DRM/Graphics
+  - `netdev` - Networking
+  - `linux-fsdevel` - Filesystems
+  - `linux-mm` - Memory management
+  - `linux-security-module` - LSM
+  - `linux-hardening` - KSPP hardening
+  - `rust-for-linux` - Rust kernel development
+  - `linux-block`, `linux-btrfs`, `linux-ext4`, `linux-xfs` - Storage
+  - `linux-usb`, `linux-pci` - Hardware
+- Optional public-inbox/lei support for full mbox archives
+- Fallback to Atom feeds for lightweight sync
+- Automatic index generation
+- Full systemd hardening (DynamicUser, sandboxing)
+
+## Motivation
+
+Kernel developers and security teams need to track upstream patch discussions. This module provides an automated way to sync patches from lore.kernel.org, the official Linux kernel mailing list archive.
+
+## Example Usage
+
+Basic setup:
+```nix
+services.lore-sync = {
+  enable = true;
+  subsystems = [ "linux-hardening" "rust-for-linux" ];
+};
+```
+
+Full configuration:
+```nix
+services.lore-sync = {
+  enable = true;
+  subsystems = [ "dri-devel" "netdev" "rust-for-linux" ];
+  interval = "6h";
+  lookbackDays = 14;
+  useLei = true;  # Use public-inbox for full mbox
+};
+```
+
+## Use Cases
+
+- Kernel developers tracking patch discussions
+- Security teams monitoring hardening patches (KSPP)
+- Anyone following Rust-for-Linux development
+- Maintainers tracking filesystem/driver patches
+
+## Checklist
+
+- [x] Module follows nixpkgs conventions
+- [x] Options have descriptions and examples
+- [x] systemd service is hardened (DynamicUser, sandboxing)
+- [x] Added to nixos/modules/module-list.nix
+- [ ] Documentation (can add if requested)
+- [ ] NixOS test (can add if requested)
+
+## Related
+
+- lore.kernel.org: https://lore.kernel.org/
+- public-inbox: https://public-inbox.org/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503257
+base-commit: bdd0b60b21e7acc731931dd3a4ee138ac30cf8a3
