@@ -1,40 +1,122 @@
 From: "Ai-Ya-Ya" <spg2500@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskellPackages.duckdb-ffi: add duckdb C++ libs as a dependency
-Date: Wed, 25 Mar 2026 21:16:04 +0000
-Message-ID: <503508.patch.f53bd5a63e87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskellPackages.HDBC: update name of unixODBC
+Date: Wed, 25 Mar 2026 21:16:05 +0000
+Message-ID: <503508.patch.65b86eb499b4@nixpkgs.nixlore.dev>
 In-Reply-To: <503508@nixpkgs.nixlore.dev>
 References: <503508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503508/commits/f53bd5a63e87b01984a8bd1f86f75ae23f786832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503508/commits/65b86eb499b4174dfcf632cda1a1f4d5600526a1
 X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the old Setup.hs in https://github.com/Tritlo/duckdb-haskell/issues/2
-used to do this, but that approach was not compatible with Nix
+unixodbc -> unixODBC
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../haskell-modules/hackage-packages.nix      | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 221b4d2e30ef..055c7b600dcd 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -2225,6 +2225,15 @@ builtins.intersectAttrs super {
-         }
-       );
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index ebdd9297374a..ae8359947fa2 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -17676,7 +17676,7 @@ self: {
+       HDBC,
+       mtl,
+       time,
+-      unixodbc,
++      unixODBC,
+       utf8-string,
+     }:
+     mkDerivation {
+@@ -17694,11 +17694,11 @@ self: {
+         time
+         utf8-string
+       ];
+-      librarySystemDepends = [ unixodbc ];
++      librarySystemDepends = [ unixODBC ];
+       description = "ODBC driver for HDBC";
+       license = lib.licenses.bsd3;
+     }
+-  ) { inherit (pkgs) unixodbc; };
++  ) { unixODBC = null; };
  
-+  duckdb-ffi = overrideCabal (drv: {
-+    librarySystemDepends = (drv.librarySystemDepends or [ ]) ++ [ pkgs.duckdb ];
-+
-+    configureFlags = (drv.configureFlags or [ ]) ++ [
-+      "--extra-include-dirs=${lib.getDev pkgs.duckdb}/include"
-+      "--extra-lib-dirs=${pkgs.duckdb}/lib"
-+    ];
-+  }) super.duckdb-ffi;
-+
-   # Upper bounds of text and bytestring too strict: https://github.com/zsedem/haskell-cpython/pull/24
-   cpython = doJailbreak super.cpython;
+   HDBC-postgresql = callPackage (
+     {
+@@ -364729,7 +364729,7 @@ self: {
+       base,
+       hsql,
+       old-time,
+-      unixodbc,
++      unixODBC,
+     }:
+     mkDerivation {
+       pname = "hsql-odbc";
+@@ -364740,12 +364740,12 @@ self: {
+         hsql
+         old-time
+       ];
+-      librarySystemDepends = [ unixodbc ];
++      librarySystemDepends = [ unixODBC ];
+       description = "A Haskell Interface to ODBC";
+       license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+     }
+-  ) { inherit (pkgs) unixodbc; };
++  ) { unixODBC = null; };
  
+   hsql-postgresql = callPackage (
+     {
+@@ -499179,7 +499179,7 @@ self: {
+       text,
+       time,
+       transformers,
+-      unixodbc,
++      unixODBC,
+       unliftio-core,
+       weigh,
+     }:
+@@ -499206,7 +499206,7 @@ self: {
+         transformers
+         unliftio-core
+       ];
+-      librarySystemDepends = [ unixodbc ];
++      librarySystemDepends = [ unixODBC ];
+       executableHaskellDepends = [
+         base
+         bytestring
+@@ -499233,7 +499233,7 @@ self: {
+       license = lib.licenses.bsd3;
+       mainProgram = "odbc";
+     }
+-  ) { inherit (pkgs) unixodbc; };
++  ) { unixODBC = null; };
+ 
+   odd-jobs = callPackage (
+     {
+@@ -646195,7 +646195,7 @@ self: {
+       logging,
+       text,
+       transformers,
+-      unixodbc,
++      unixODBC,
+     }:
+     mkDerivation {
+       pname = "sqlcli";
+@@ -646207,13 +646207,13 @@ self: {
+         text
+         transformers
+       ];
+-      librarySystemDepends = [ unixodbc ];
++      librarySystemDepends = [ unixODBC ];
+       description = "Bindings for SQL/CLI (ODBC) C API";
+       license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
+     }
+-  ) { inherit (pkgs) unixodbc; };
++  ) { unixODBC = null; };
+ 
+   sqlcli-odbc = callPackage (
+     {
