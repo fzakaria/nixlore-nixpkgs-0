@@ -1,15 +1,36 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] [Backport release-25.11] softmaker-{office,nx}: 1228 -> 1230 (#478576)
-Date: Wed, 25 Mar 2026 20:07:07 +0000
-Message-ID: <503493.patch.93fc8666f44a@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] llvmPackages_git: 23.0.0-unstable-2026-03-15 -> 23.0.0-unstable-2026-03-22
+Date: Wed, 25 Mar 2026 20:07:08 +0000
+Message-ID: <503493.patch.f0bc7c97c3a4@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/93fc8666f44aadf0d673346350a553a2c4857de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/f0bc7c97c3a4118b3d95205033605162cdca7387
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 93fc8666f44aadf0d673346350a553a2c4857de9 is a merge and has no patch of its own.]
+(cherry picked from commit 3d72d0828887b836b41d9c6d186d4edaf25d797a)
+---
+ pkgs/development/compilers/llvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index c097be6213f6..2e9cedef07ff 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -27,9 +27,9 @@ let
+     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
+     "21.1.7".officialRelease.sha256 = "sha256-SaRJ7+iZMhhBdcUDuJpMAY4REQVhrvYMqI2aq3Kz08o=";
+     "23.0.0-git".gitRelease = {
+-      rev = "696e82db339ce6dc907378bd977ec7857cc892e9";
+-      rev-version = "23.0.0-unstable-2026-03-15";
+-      sha256 = "sha256-rX5GMsPJcKLkePHryT+Ru3X0S6BzM71uRoKT1ftmnO4=";
++      rev = "c911b8492374942bf4cfe35411e90a35d3837f6a";
++      rev-version = "23.0.0-unstable-2026-03-22";
++      sha256 = "sha256-LrA705BjLHt8U2qazT6+tOLglxNxTbwiCdTkYYIzIfU=";
+     };
+   }
+   // llvmVersions;
