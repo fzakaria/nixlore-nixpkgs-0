@@ -1,19 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jwt_tool: init at 2.3.0
-Date: Wed, 25 Mar 2026 02:54:08 +0000
-Message-ID: <502043.r4003592387@nixpkgs.nixlore.dev>
-In-Reply-To: <502043@nixpkgs.nixlore.dev>
-References: <502043@nixpkgs.nixlore.dev>
+Subject: Re: nixos/boot: Unconditional aes_generic kernel module references
+Date: Wed, 25 Mar 2026 03:01:14 +0000
+Message-ID: <501777.c4122799925@nixpkgs.nixlore.dev>
+In-Reply-To: <501777@nixpkgs.nixlore.dev>
+References: <501777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502043#pullrequestreview-4003592387
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501777#issuecomment-4122799925
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-related https://github.com/NixOS/nixpkgs/issues/81418
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+I asked in matrix and the response that I got was that stratisroot has been broken for a while, so I'm not sure if it makes sense to fix here.
