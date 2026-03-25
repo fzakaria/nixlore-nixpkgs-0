@@ -1,48 +1,35 @@
-From: "SandWoodJones" <SandWoodJones@users.noreply.github.com>
+From: "SandWood Jones" <sandwoodjones@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mauiman, mauikit: init at 4.0.2
-Date: Wed, 25 Mar 2026 01:24:19 +0000
-Message-ID: <503209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sandwoodjones
+Date: Wed, 25 Mar 2026 01:24:20 +0000
+Message-ID: <503209.patch.0081f8ded330@nixpkgs.nixlore.dev>
+In-Reply-To: <503209@nixpkgs.nixlore.dev>
+References: <503209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503209/commits/0081f8ded330ccf5d2864c2e540166a555cd6a89
 X-GitHub-Login: SandWoodJones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MauiMan is a settings management library for the Maui desktop. MauiKit is a toolkit for building applications built on top of it. Both were previously deprecated aliases in `aliases.nix`. These have been removed and replaced with fresh Qt6 packages.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503209
-base-commit: c4fbd818f0007468c1ea412f5d5b657403a50f8b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 49a4cbcb7956..55b4503182ce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24005,6 +24005,12 @@
+     githubId = 96694484;
+     name = "Sandeep Patel";
+   };
++  sandwoodjones = {
++    name = "Raul Rodrigues";
++    github = "SandWoodJones";
++    githubId = 35671374;
++    email = "sandwoodjones@gmail.com";
++  };
+   sandydoo = {
+     name = "Sander";
+     github = "sandydoo";
