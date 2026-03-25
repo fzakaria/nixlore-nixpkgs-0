@@ -1,15 +1,15 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: incremental installation progress bar
-Date: Wed, 25 Mar 2026 05:11:22 +0000
-Message-ID: <503228.c4123668022@nixpkgs.nixlore.dev>
-In-Reply-To: <503228@nixpkgs.nixlore.dev>
-References: <503228@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cosmic-applets
+Date: Wed, 25 Mar 2026 05:12:10 +0000
+Message-ID: <503239.c4123674752@nixpkgs.nixlore.dev>
+In-Reply-To: <503239@nixpkgs.nixlore.dev>
+References: <503239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503228#issuecomment-4123668022
-X-GitHub-Login: bahrom04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503239#issuecomment-4123674752
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:fire:
+The issue is already fixed by #502494, it will arrive in nixos-unstable in a few days
