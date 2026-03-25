@@ -1,168 +1,53 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freecad: 1.0.2 -> 1.1.0
-Date: Wed, 25 Mar 2026 09:36:40 +0000
-Message-ID: <503302.patch.389a4006b26c@nixpkgs.nixlore.dev>
-In-Reply-To: <503302@nixpkgs.nixlore.dev>
-References: <503302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] re-plistbuddy,betterdisplay,cyberduck,enpass-mac: add PlistBuddy replacement
+Date: Wed, 25 Mar 2026 09:37:17 +0000
+Message-ID: <503303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503302/commits/389a4006b26ce9fd2acc3b6b2f846393d6f44f17
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503303
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Samuel Rounce <srounce@users.noreply.github.com>
----
- .../0002-FreeCad-OndselSolver-pkgconfig.patch |  7 ----
- .../0003-FreeCad-fix-font-load-crash.patch    | 26 ---------------
- .../0004-FreeCad-fix-boost-189-build.patch    | 13 --------
- pkgs/by-name/fr/freecad/package.nix           | 32 ++++---------------
- 4 files changed, 6 insertions(+), 72 deletions(-)
- delete mode 100644 pkgs/by-name/fr/freecad/0002-FreeCad-OndselSolver-pkgconfig.patch
- delete mode 100644 pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch
- delete mode 100644 pkgs/by-name/fr/freecad/0004-FreeCad-fix-boost-189-build.patch
+The `PlistBuddy` utility provided by xcbuild is incomplete and not fully compatible with the tool present on darwin machines.
+This is an issue for two reasons:
+- we sometimes need extra patches, like in case or pinentry, or need to do extra processing like stripping quotes
+- we rely on xcbuild which is not maintained anymore and provides a number of half-baked tools
 
-diff --git a/pkgs/by-name/fr/freecad/0002-FreeCad-OndselSolver-pkgconfig.patch b/pkgs/by-name/fr/freecad/0002-FreeCad-OndselSolver-pkgconfig.patch
-deleted file mode 100644
-index 194220ec6e14..000000000000
---- a/pkgs/by-name/fr/freecad/0002-FreeCad-OndselSolver-pkgconfig.patch
-+++ /dev/null
-@@ -1,7 +0,0 @@
----- a/src/3rdParty/OndselSolver/OndselSolver.pc.in
--+++ b/src/3rdParty/OndselSolver/OndselSolver.pc.in
--@@ -3,2 +3,2 @@
---libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
---includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
--+libdir=@CMAKE_INSTALL_LIBDIR@
--+includedir=@CMAKE_INSTALL_INCLUDEDIR@
-diff --git a/pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch b/pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch
-deleted file mode 100644
-index aedb74361fd4..000000000000
---- a/pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--diff --git a/src/Gui/PreferencePages/DlgSettingsEditor.cpp b/src/Gui/PreferencePages/DlgSettingsEditor.cpp
--index 0dda987..01568f1 100755
----- a/src/Gui/PreferencePages/DlgSettingsEditor.cpp
--+++ b/src/Gui/PreferencePages/DlgSettingsEditor.cpp
--@@ -288,7 +288,9 @@ void DlgSettingsEditor::loadSettings()
--     QStringList fixedFamilyNames;
--     for (const auto& name : familyNames) {
--         if (QFontDatabase().isFixedPitch(name)) {
---            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0) {
--+            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0
--+                && name.compare(QLatin1String("cursor.pcf"), Qt::CaseInsensitive) != 0)
--+              {
--                 fixedFamilyNames.append(name);
--             }
--         }
--@@ -298,7 +300,9 @@ void DlgSettingsEditor::loadSettings()
--     QStringList fixedFamilyNames;
--     for (const auto& name : familyNames) {
--         if (QFontDatabase::isFixedPitch(name)) {
---            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0) {
--+            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0
--+                && name.compare(QLatin1String("cursor.pcf"), Qt::CaseInsensitive) != 0)
--+              {
--                 fixedFamilyNames.append(name);
--             }
--         }
-diff --git a/pkgs/by-name/fr/freecad/0004-FreeCad-fix-boost-189-build.patch b/pkgs/by-name/fr/freecad/0004-FreeCad-fix-boost-189-build.patch
-deleted file mode 100644
-index 074933ce0fa7..000000000000
---- a/pkgs/by-name/fr/freecad/0004-FreeCad-fix-boost-189-build.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/cMake/FreeCAD_Helpers/SetupBoost.cmake b/cMake/FreeCAD_Helpers/SetupBoost.cmake
--index 0bb1343..1a389bf 100644
----- a/cMake/FreeCAD_Helpers/SetupBoost.cmake
--+++ b/cMake/FreeCAD_Helpers/SetupBoost.cmake
--@@ -3,7 +3,7 @@ macro(SetupBoost)
-- 
--     set(_boost_TEST_VERSIONS ${Boost_ADDITIONAL_VERSIONS})
-- 
---    set (BOOST_COMPONENTS filesystem program_options regex system thread date_time)
--+    set (BOOST_COMPONENTS filesystem program_options regex thread date_time)
--     find_package(Boost ${BOOST_MIN_VERSION}
--         COMPONENTS ${BOOST_COMPONENTS} REQUIRED)
-- 
-diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index 6acc386738f0..6c7d484c1940 100644
---- a/pkgs/by-name/fr/freecad/package.nix
-+++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -6,7 +6,6 @@
-   doxygen,
-   eigen,
-   fetchFromGitHub,
--  fetchpatch,
-   fmt,
-   gts,
-   hdf5,
-@@ -15,6 +14,7 @@
-   libspnav,
-   libxmu,
-   medfile,
-+  mpi,
-   ninja,
-   ode,
-   opencascade-occt,
-@@ -55,13 +55,13 @@ in
- freecad-utils.makeCustomizable (
-   stdenv.mkDerivation (finalAttrs: {
-     pname = "freecad";
--    version = "1.0.2";
-+    version = "1.1.0";
- 
-     src = fetchFromGitHub {
-       owner = "FreeCAD";
-       repo = "FreeCAD";
-       tag = finalAttrs.version;
--      hash = "sha256-J//O/ABMFa3TFYwR0wc8d1UTA5iSFnEP2thOjuCN+uE=";
-+      hash = "sha256-knyc4Ts9dd12i0SsVDeoCs37jrMxekc07KBf3wJvNgk=";
-       fetchSubmodules = true;
-     };
- 
-@@ -84,6 +84,7 @@ freecad-utils.makeCustomizable (
-       libxmu
-       libspnav
-       medfile
-+      mpi
-       ode
-       xercesc
-       yaml-cpp
-@@ -98,32 +99,11 @@ freecad-utils.makeCustomizable (
-     ]
-     ++ pythonDeps;
- 
--    patches = [
--      ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
--      ./0002-FreeCad-OndselSolver-pkgconfig.patch
--
--      # https://github.com/FreeCAD/FreeCAD/pull/21710
--      ./0003-FreeCad-fix-font-load-crash.patch
--
--      # Fix build for boost 1.89 or later, remove once FreeCad 1.1 is released
--      # based on https://github.com/FreeCAD/FreeCAD/commit/0f6d00d2a547df0f5c2ba5ef0f79044a49b0a2d
--      ./0004-FreeCad-fix-boost-189-build.patch
--
--      (fetchpatch {
--        url = "https://github.com/FreeCAD/FreeCAD/commit/8e04c0a3dd9435df0c2dec813b17d02f7b723b19.patch?full_index=1";
--        hash = "sha256-H6WbJFTY5/IqEdoi5N+7D4A6pVAmZR4D+SqDglwS18c=";
--      })
--      # Inform Coin to use EGL when on Wayland
--      # https://github.com/FreeCAD/FreeCAD/pull/21917
--      (fetchpatch {
--        url = "https://github.com/FreeCAD/FreeCAD/commit/60aa5ff3730d77037ffad0c77ba96b99ef0c7df3.patch?full_index=1";
--        hash = "sha256-K6PWQ1U+/fsjDuir7MiAKq71CAIHar3nKkO6TKYl32k=";
--      })
--    ];
-+    patches = [ ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch ];
- 
-     postPatch = ''
-       substituteInPlace src/Mod/Fem/femmesh/gmshtools.py \
--        --replace-fail 'self.gmsh_bin = "gmsh"' 'self.gmsh_bin = "${lib.getExe gmsh}"'
-+        --replace-fail 'self.gmsh_bin = ""' 'self.gmsh_bin = "${lib.getExe gmsh}"'
-     '';
- 
-     cmakeFlags = [
+I'm trying to replace that dependency with a few tools which have much better compatibility. In this case, `re-plistbuddy` provides `PlistBuddy` and `plutil` which can be used to progressively replace the xcbuild dependency in larger packages.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503303
+base-commit: 973315778268ecac3b1709d3d2dee04f45b7d429
