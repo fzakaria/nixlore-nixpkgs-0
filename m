@@ -1,15 +1,15 @@
-From: "natecox" <natecox@users.noreply.github.com>
+From: "syhe" <syhe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: direnv: fails to build
-Date: Wed, 25 Mar 2026 21:20:56 +0000
-Message-ID: <502464.c4129860577@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 21:26:31 +0000
+Message-ID: <502464.c4129888690@nixpkgs.nixlore.dev>
 In-Reply-To: <502464@nixpkgs.nixlore.dev>
 References: <502464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502464#issuecomment-4129860577
-X-GitHub-Login: natecox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502464#issuecomment-4129888690
+X-GitHub-Login: syhe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still seeing this today. `nixos-unstable` on `aarch64-darwin`
+@natecox That's because that channel hasn't updated yet. https://nixpkgs-tracker.ocfox.me/?pr=502769
