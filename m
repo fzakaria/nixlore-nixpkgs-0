@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zvbi: disable tests on musl
-Date: Wed, 25 Mar 2026 13:10:56 +0000
-Message-ID: <503355.merged.1774444256@nixpkgs.nixlore.dev>
-In-Reply-To: <503355@nixpkgs.nixlore.dev>
-References: <503355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
+Date: Wed, 25 Mar 2026 13:11:12 +0000
+Message-ID: <503358.r4006558382@nixpkgs.nixlore.dev>
+In-Reply-To: <503358@nixpkgs.nixlore.dev>
+References: <503358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503355
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#pullrequestreview-4006558382
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32366eda214527d7d49b763542cf3b834542cdc8.
+Changes requested.
