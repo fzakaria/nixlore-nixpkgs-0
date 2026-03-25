@@ -1,30 +1,73 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/imaginary: restart on OOMKill
-Date: Wed, 25 Mar 2026 19:29:52 +0000
-Message-ID: <503481.patch.fba11df3ac34@nixpkgs.nixlore.dev>
-In-Reply-To: <503481@nixpkgs.nixlore.dev>
-References: <503481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev30 -> 1.9.dev2
+Date: Wed, 25 Mar 2026 19:30:04 +0000
+Message-ID: <503454.c4129224239@nixpkgs.nixlore.dev>
+In-Reply-To: <503454@nixpkgs.nixlore.dev>
+References: <503454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503481/commits/fba11df3ac34473ecdb821ac46954634abf39c02
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503454#issuecomment-4129224239
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/imaginary.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
-index 3b4fd07d56e0..abb53432373b 100644
---- a/nixos/modules/services/networking/imaginary.nix
-+++ b/nixos/modules/services/networking/imaginary.nix
-@@ -94,6 +94,7 @@ in
-                 );
-           in
-           "${pkgs.imaginary}/bin/imaginary ${utils.escapeSystemdExecArgs args}";
-+        Restart = "on-failure";
-         ProtectProc = "invisible";
-         BindReadOnlyPaths = lib.optional (cfg.settings ? mount) cfg.settings.mount;
-         CapabilityBoundingSet = if cfg.port < 1024 then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503454`
+Commit: `05dc2f782992f86c8c3c983270b59e9e50b2223b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- portmod
+- portmod.dist
+- python313Packages.python-sat
+- python313Packages.python-sat.dist
+- python314Packages.python-sat
+- python314Packages.python-sat.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- portmod
+- portmod.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.python-sat
+- python313Packages.python-sat.dist
+- python314Packages.python-sat
+- python314Packages.python-sat.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+portmod
+<pre>FAILED test/test_vfs.py::test_find_file - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+FAILED test/test_vfs.py::test_local_vfs - assert (None)
+FAILED test/test_vfs.py::test_remove_vfs - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_validate - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_info[True] - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_info[False] - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_search - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_use - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_mirror - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_add_remove_global - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_global - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_reenable_global - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_add_remove_mod - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_add_remove_global_mod - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_global_on_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_reenable_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_reenable_global_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_texture_size_override - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+= 45 failed, 116 passed, 4 skipped, 11 deselected, 1 xfailed, 16 errors in 209.72s (0:03:29) =</pre>
