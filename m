@@ -1,24 +1,70 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/firewalld: convert bool settings to yes/no
-Date: Wed, 25 Mar 2026 04:13:25 +0000
-Message-ID: <503248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/firewalld: convert bool settings to yes/no
+Date: Wed, 25 Mar 2026 04:13:26 +0000
+Message-ID: <503248.patch.da6e57e100d1@nixpkgs.nixlore.dev>
+In-Reply-To: <503248@nixpkgs.nixlore.dev>
+References: <503248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503248/commits/da6e57e100d1a1aaade10e39e467136b22eb36ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502926.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3ddc937bee84b47489978fc275d9b642c37ea8b3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503248
-base-commit: 735a15e91bcb1b3e0883a91d3c9dfd4475d1bc54
+ .../services/networking/firewalld/settings.nix    | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/networking/firewalld/settings.nix b/nixos/modules/services/networking/firewalld/settings.nix
+index d47e56aac17d..4bfe864d25d3 100644
+--- a/nixos/modules/services/networking/firewalld/settings.nix
++++ b/nixos/modules/services/networking/firewalld/settings.nix
+@@ -1,20 +1,20 @@
+ {
+   config,
+   lib,
+-  pkgs,
+   ...
+ }:
+ 
+ let
+   cfg = config.services.firewalld;
+-  format = pkgs.formats.keyValue { };
+   inherit (lib) mkOption;
+   inherit (lib.types)
++    attrsOf
+     bool
+     commas
+     either
+     enum
+     nonEmptyStr
++    oneOf
+     separatedString
+     submodule
+     ;
+@@ -27,7 +27,10 @@ in
+     '';
+     default = { };
+     type = submodule {
+-      freeformType = format.type;
++      freeformType = attrsOf (oneOf [
++        bool
++        nonEmptyStr
++      ]);
+       options = {
+         DefaultZone = mkOption {
+           type = nonEmptyStr;
+@@ -191,8 +194,8 @@ in
+       }
+     ];
+ 
+-    environment.etc."firewalld/firewalld.conf" = {
+-      source = format.generate "firewalld.conf" cfg.settings;
+-    };
++    environment.etc."firewalld/firewalld.conf".text = lib.concatMapAttrsStringSep "\n" (
++      k: v: "${k}=${if lib.isBool v then lib.boolToYesNo v else v}"
++    ) cfg.settings;
+   };
+ }
