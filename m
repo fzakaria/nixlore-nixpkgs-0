@@ -1,25 +1,63 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: 3.1.8 -> 3.1.9
-Date: Wed, 25 Mar 2026 14:13:32 +0000
-Message-ID: <495259.rc2988530516@nixpkgs.nixlore.dev>
-In-Reply-To: <495259.rc2926967617@nixpkgs.nixlore.dev>
-References: <495259@nixpkgs.nixlore.dev> <495259.rc2926967617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vibe-audio-visualizer: init at 3.0.0
+Date: Wed, 25 Mar 2026 23:43:45 +0000
+Message-ID: <495129.rc2991695197@nixpkgs.nixlore.dev>
+In-Reply-To: <495129.rc2971808066@nixpkgs.nixlore.dev>
+References: <495129@nixpkgs.nixlore.dev> <495129.rc2971808066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495259#discussion_r2988530516
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495129#discussion_r2991695197
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eq/equibop/node-modules.nix b/pkgs/by-name/eq/equibop/node-modules.nix
-> @@ -50,8 +50,8 @@ stdenvNoCC.mkDerivation {
->  
->    outputHash =
->      {
-> -      x86_64-linux = "sha256-os/+0Xb3N1NMtTMP/G9bhELoQF3kDfqzuKUP5RcelJI=";
-> -      aarch64-linux = "sha256-EvHJQGtW62AOyMnWAEK0HsrwU875JrbMeqD+ctBEI3k=";
-> +      x86_64-linux = "sha256-pJp4l0QJAg42gj/R4bq4P1iVtMehkvNs7hv9/3RmNsI=";
-> +      aarch64-linux = "sha256-pJp4l0QJAg42gj/R4bq4P1iVtMehkvNs7hv9/3RmNsI="; # hash differs sometimes
+> diff --git a/pkgs/by-name/vi/vibe-audio-visualizer/package.nix b/pkgs/by-name/vi/vibe-audio-visualizer/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  ];
+> +
+> +  # tests require a gpu (which requires `hardware.graphics.enable = true`)
+> +  doCheck = false;
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/vibe \
+> +      --suffix LD_LIBRARY_PATH : ${
 
-bun being a royal pain in the ass probably, this thread got burried under my radar. I'll rebase ontop of a more recent nixpkgs rev and try generating the hashes again.
+I have tried
+```nix
+buildInputs = [
+    vulkan-tools
+  ] ++ runtimeDependencies;
+
+  runtimeDependencies = [
+    alsa-lib
+    libgbm
+    libGL
+    libxkbcommon
+    # Without vulkan-loader present, wgpu won't find any adapter
+    vulkan-loader
+    vulkan-validation-layers
+    # Without wayland in library path, this warning is raised:
+    # "No windowing system present. Using surfaceless platform"
+    wayland
+  ];
+
+  # tests require a gpu (which requires `hardware.graphics.enable = true`)
+  doCheck = false;
+
+  buildType = "debug";
+
+  postInstall = ''
+    patchelf --set-rpath "${lib.makeLibraryPath runtimeDependencies}" ${placeholder "out"}/bin/vibe
+  '';
+```
+but doing so gives me
+```
+warning: Git tree '/home/tornax/projects/nixpkgs' is dirty
+  ERROR vibe: The wayland library could not be loaded
+    at vibe/src/main.rs:62
+
+Error: Fatal error
+```
+I have no idea how to fix that otherwise.
