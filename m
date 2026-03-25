@@ -1,62 +1,44 @@
-From: "BlueDrink9" <BlueDrink9@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[25.11]_Update_Request:_kdePackages.plasma-desktop_6.5.5_?= =?utf-8?q?=E2=86=92_6.5.6?=
-Date: Wed, 25 Mar 2026 19:48:21 +0000
-Message-ID: <503488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.3.0 -> 8.4.0
+Date: Wed, 25 Mar 2026 19:51:04 +0000
+Message-ID: <503472.c4129347954@nixpkgs.nixlore.dev>
+In-Reply-To: <503472@nixpkgs.nixlore.dev>
+References: <503472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503488
-X-GitHub-Login: BlueDrink9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503472#issuecomment-4129347954
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 503472`
+Commit: [`6f44f4c5e8bf7480263b675146a1fb5f82931473`](https://github.com/NixOS/nixpkgs/commit/6f44f4c5e8bf7480263b675146a1fb5f82931473) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f44f4c5e8bf7480263b675146a1fb5f82931473..pull/503472/head))
+Merge: [`ff4f47ac710fba7d953d6b2fe40e8d143dcb4438`](https://github.com/NixOS/nixpkgs/commit/ff4f47ac710fba7d953d6b2fe40e8d143dcb4438)
 
-kdePackages.plasma-desktop
-
-### Upstream version
-
-6.5.6
-
-### Nixpkgs version
-
-6.6.3
-
-### Changelog
-
-https://kde.org/announcements/changelogs/plasma/6/6.5.5-6.5.6/
-
-### Additional context
-
-This is a request to backport the bugfix version of the core plasma package, since the unstable version bumps a feature release (which for such a core, large package, comes with a whole bunch of other potentially unwanted, breaking or unprepared-for changes)
-
-In my case this fixes a months old bug preventing the use of tiling window manages with Plasma, which is stopping me updating from nixos 25.05
-
-### Notify maintainers
-
-@ttuegel @FRidh @K900 @LunNova @NickCao @SuperSandro2000 @bkchr @ilya-fedin @mjm @nyanloutre @peterhoeg
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23559175598
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- signal-desktop
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/503488
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
