@@ -1,16 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.3.0 -> 1.3.2
-Date: Wed, 25 Mar 2026 07:09:50 +0000
-Message-ID: <503181.c4124287683@nixpkgs.nixlore.dev>
-In-Reply-To: <503181@nixpkgs.nixlore.dev>
-References: <503181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lasuite-meet{,-frontend}: 1.11.0 -> 1.12.0
+Date: Wed, 25 Mar 2026 07:10:05 +0000
+Message-ID: <503275.merged.1774422605@nixpkgs.nixlore.dev>
+In-Reply-To: <503275@nixpkgs.nixlore.dev>
+References: <503275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503181#issuecomment-4124287683
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503275
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about the many force pushes here. Had to sort CI failing somehow.
-I hope this is okay now. Please, renew your review/approval.
+Merged into master as 2b772c21c564364cfb5ea92c930178f0400a645c.
