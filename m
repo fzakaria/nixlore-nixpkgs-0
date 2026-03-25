@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylette: 5.1.1 -> 5.1.2
-Date: Wed, 25 Mar 2026 22:38:45 +0000
-Message-ID: <503522.patch.18f81feb891a@nixpkgs.nixlore.dev>
-In-Reply-To: <503522@nixpkgs.nixlore.dev>
-References: <503522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ifstate: 2.2.4 -> 2.2.5
+Date: Wed, 25 Mar 2026 22:40:15 +0000
+Message-ID: <503477.c4130297497@nixpkgs.nixlore.dev>
+In-Reply-To: <503477@nixpkgs.nixlore.dev>
+References: <503477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503522/commits/18f81feb891a27c2d4f148243d29c31edfcb130a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503477#issuecomment-4130297497
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylette/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#503477](https://github.com/NixOS/nixpkgs/pull/503477)
 
-diff --git a/pkgs/development/python-modules/pylette/default.nix b/pkgs/development/python-modules/pylette/default.nix
-index 86199b6b1899..6cf2063ea947 100644
---- a/pkgs/development/python-modules/pylette/default.nix
-+++ b/pkgs/development/python-modules/pylette/default.nix
-@@ -15,14 +15,14 @@
- }:
- buildPythonPackage rec {
-   pname = "pylette";
--  version = "5.1.1";
-+  version = "5.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "qTipTip";
-     repo = "Pylette";
-     tag = version;
--    hash = "sha256-BDKJtinSMZQ+6ok9i9IYeCs4XjB44W1zJntXsE/MeGw=";
-+    hash = "sha256-5zQJrdXUr2J/si8YPNR/5FvhTOFZRMwXjpakt3vJWs0=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503477`
+Commit: [`ce0425c5fdbee49c5ff3b157dc2208ce90b49a02`](https://github.com/NixOS/nixpkgs/commit/ce0425c5fdbee49c5ff3b157dc2208ce90b49a02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce0425c5fdbee49c5ff3b157dc2208ce90b49a02..pull/503477/head))
+Merge: [`c256869a3ea60bca03c76115f00b071c22b2660d`](https://github.com/NixOS/nixpkgs/commit/c256869a3ea60bca03c76115f00b071c22b2660d)
+
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/23567655069
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ifstate
+- ifstate.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ifstate
+- ifstate.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
