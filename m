@@ -1,34 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] linux_6_18: 6.18.19 -> 6.18.20
-Date: Wed, 25 Mar 2026 11:43:27 +0000
-Message-ID: <503345.patch.08fa7f86cf42@nixpkgs.nixlore.dev>
-In-Reply-To: <503345@nixpkgs.nixlore.dev>
-References: <503345@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/57] ruff: 0.15.6 -> 0.15.7
+Date: Wed, 25 Mar 2026 11:43:28 +0000
+Message-ID: <503344.patch.5a66391625ec@nixpkgs.nixlore.dev>
+In-Reply-To: <503344@nixpkgs.nixlore.dev>
+References: <503344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503345/commits/08fa7f86cf422b5cc48e14424620bcefa5925e43
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503344/commits/5a66391625ec01e0d48b8cfb7a3a9d8651582f13
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca4bbc18c935c93c338aebe4b57fb463e0a9e566)
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.7
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index ef9d7bda0956..c3802968e6d5 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,8 +30,8 @@
-         "lts": true
-     },
-     "6.18": {
--        "version": "6.18.19",
--        "hash": "sha256:0309xd8ifsy9pa19s8qnsyxkmcqq4z3p16jckjnnhz6h3hkpibza",
-+        "version": "6.18.20",
-+        "hash": "sha256:0lrm76rdlr92kjq3g410qdff9v49mpdf400lmsh7hq74k2ymlyl3",
-         "lts": true
-     },
-     "6.19": {
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 72235a369e99..4eb1a03897a4 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,18 +16,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.15.6";
++  version = "0.15.7";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-a8A9FdfrGCyg6TdunsZcXqAzeXb9pCWO/02f9Nl5juU=";
++    hash = "sha256-aDRFNJKvxuHPYaZtoM+93DxJGsTPMLKGBH5QhIiTh0Y=";
+   };
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-TD5FLdi4YJwDzJpCctNKYxUNj/VgMnB/OBp3exk3cZw=";
++  cargoHash = "sha256-m3VkHXhjemXVOFFVSUOVz0xD2Rc2pMsP+dnMYQD29uI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
