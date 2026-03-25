@@ -1,15 +1,17 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: fix patch for blueprint-compiler 0.20.4
-Date: Wed, 25 Mar 2026 14:13:45 +0000
-Message-ID: <502830.c4126939933@nixpkgs.nixlore.dev>
-In-Reply-To: <502830@nixpkgs.nixlore.dev>
-References: <502830@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mdx:_2.5.1_=E2=86=92_2.5.2?=
+Date: Wed, 25 Mar 2026 14:25:56 +0000
+Message-ID: <502739.r4007107114@nixpkgs.nixlore.dev>
+In-Reply-To: <502739@nixpkgs.nixlore.dev>
+References: <502739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502830#issuecomment-4126939933
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502739#pullrequestreview-4007107114
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-o yea i legit forgot i could use `fetchpatch2`, it's my first time PR'ing a patch i'll try to remember next time thanks
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
