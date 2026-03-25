@@ -1,47 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golds: 0.8.2 -> 0.8.3
-Date: Wed, 25 Mar 2026 10:29:35 +0000
-Message-ID: <503318.patch.83aa45a7c8b4@nixpkgs.nixlore.dev>
-In-Reply-To: <503318@nixpkgs.nixlore.dev>
-References: <503318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicle-job: 0.5.1 -> 0.5.2, fetch from seed.radicle.xyz
+Date: Wed, 25 Mar 2026 10:29:41 +0000
+Message-ID: <503200.c4125409967@nixpkgs.nixlore.dev>
+In-Reply-To: <503200@nixpkgs.nixlore.dev>
+References: <503200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503318/commits/83aa45a7c8b4b4a49ce42834336cea74fb052c7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503200#issuecomment-4125409967
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/golds/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/golds/package.nix b/pkgs/by-name/go/golds/package.nix
-index f955d5433997..24eb0d7f5cd5 100644
---- a/pkgs/by-name/go/golds/package.nix
-+++ b/pkgs/by-name/go/golds/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "golds";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "go101";
-     repo = "golds";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6jtBwET3JSSh2DQq9MtLn2YokfK9ODYtYrcfI0W8m5I=";
-+    hash = "sha256-s4vzQ+ntty1XLe65sEBxxN+Amp162k40LmJ7AT2/26U=";
-   };
- 
-   # nixpkgs is not using the go distpack archive and missing a VERSION file in the source
-@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
-   # https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855322027
-   patches = [ ./info_module-gover.patch ];
- 
--  vendorHash = "sha256-CL9CdLGeMTxXazJUr2+syQYJZXafX6ARzmEOHn7l14I=";
-+  vendorHash = "sha256-qG6QeoIC6O+DzDTaKqtBIGaoG1jeyvNmcYFi/BVkPX0=";
- 
-   ldflags = [ "-s" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503200 -a nixosTests.radicle-ci-broker`
+Commit: [`31d9a26b34abaa99bb0f67ec19340a0082f8fb66`](https://github.com/NixOS/nixpkgs/commit/31d9a26b34abaa99bb0f67ec19340a0082f8fb66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31d9a26b34abaa99bb0f67ec19340a0082f8fb66..pull/503200/head))
+Merge: [`29cc040bd0597d4154a895c78f06e6368634123d`](https://github.com/NixOS/nixpkgs/commit/29cc040bd0597d4154a895c78f06e6368634123d)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/23536086596
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-503200-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/66l0pl9fbd47s8hrsk7hv3kiwwc3fzbs-vm-test-run-radicle-ci-broker \
+  /nix/store/2p6s8bxdr07210aykhv9cg9innklqysd-radicle-job-0.5.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-503200-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/q3lqdnm30hlln57m6aclmj71jiijxrdi-radicle-job-0.5.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-503200-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/0si4zslbykv5mxm8y4qbnwsai9s787gp-radicle-job-0.5.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.radicle-ci-broker
+
+  :white_check_mark: 1 package built:
+
+- radicle-job
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radicle-job
+
+  :grey_question: 1 package not supported by the current system:
+
+- nixosTests.radicle-ci-broker
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- radicle-job
+
+  :grey_question: 1 package not supported by the current system:
+
+- nixosTests.radicle-ci-broker
