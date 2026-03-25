@@ -1,36 +1,104 @@
 From: "Kitsune" <kitsune@akitsune.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Kitsune
-Date: Wed, 25 Mar 2026 18:35:23 +0000
-Message-ID: <503456.patch.0cb50945dbae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] steamvr-linux-fixes: add 0.1.4
+Date: Wed, 25 Mar 2026 18:35:24 +0000
+Message-ID: <503456.patch.09daa4363918@nixpkgs.nixlore.dev>
 In-Reply-To: <503456@nixpkgs.nixlore.dev>
 References: <503456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503456/commits/0cb50945dbae6d7f6fd1f10b9d9af5607971d546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503456/commits/09daa43639183f9018c4ead1d2ee0dc1ddbf21e3
 X-GitHub-Login: KitsuneDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../st/steamvr-linux-fixes/package.nix        | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/st/steamvr-linux-fixes/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2b5db0ef9971..c8d1082c5146 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14426,6 +14426,13 @@
-     githubId = 7587245;
-     name = "Kit Langton";
-   };
-+  Kitsune = {
-+    name = "Lunae V";
-+    github = "KitsuneDev";
-+    githubId = 11809449;
-+    email = "kitsune@akitsune.dev";
-+    matrix = "@kitsune:akitsune.dev";
+diff --git a/pkgs/by-name/st/steamvr-linux-fixes/package.nix b/pkgs/by-name/st/steamvr-linux-fixes/package.nix
+new file mode 100644
+index 000000000000..71dbe720f0cb
+--- /dev/null
++++ b/pkgs/by-name/st/steamvr-linux-fixes/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  vulkan-headers,
++  vulkan-loader,
++  python3Packages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "steamvr-linux-fixes";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "BnuuySolutions";
++    repo = "SteamVRLinuxFixes";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Zvk7I4df+Y8FsnkNLZ+h3SsdFK9BL35TCJgsSk/G58U=";
++
++    fetchSubmodules = true;
 +  };
-   kitsunoff = {
-     github = "kitsunoff";
-     githubId = 58953114;
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    vulkan-headers
++    vulkan-loader
++  ];
++
++  env.NIX_CFLAGS_LINK = "-Wl,-z,noexecstack";
++
++  cmakeFlags = [
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DISTORM" "${python3Packages.distorm3.src}")
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 libsteamvr_linux_fixes.so -t $out/lib
++
++    layerJson="$out/share/vulkan/implicit_layer.d/VkLayer_steamvr_linux_fixes.json"
++
++    install -Dm644 "$src/VkLayer_steamvr_linux_fixes.json" "$layerJson"
++
++    substituteInPlace "$layerJson" \
++      --replace-fail \
++        '"library_path": "./libsteamvr_linux_fixes.so"' \
++        '"library_path": "'"$out"'/lib/libsteamvr_linux_fixes.so"'
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Vulkan layer that patches SteamVR vrcompositor for wired HMDs";
++    longDescription = ''
++      A Vulkan layer that patches SteamVR's vrcompositor to address issues for
++      wired headsets (Vive, Index, Beyond, PSVR2, etc), applying fixes such as correct
++      refresh rate support, frame presentation latency via VK_KHR_present_wait,
++      FIFO_LATEST_READY on NVIDIA, swapchain usage flags for Mesa, and a crash
++      on zero-sized texture allocation.
++
++      Add to programs.steam.extraPackages to use with Steam on NixOS. The layer
++      activates automatically via the Vulkan implicit layer mechanism and can be
++      disabled at runtime by setting DISABLE_STEAMVR_LINUX_FIXES=1.
++    '';
++    homepage = "https://github.com/BnuuySolutions/SteamVRLinuxFixes";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Kitsune ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++  };
++})
