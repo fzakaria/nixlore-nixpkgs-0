@@ -1,23 +1,29 @@
-From: "husjon" <husjon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pureref: 2.0.3 -> 2.1.1
-Date: Wed, 25 Mar 2026 21:10:22 +0000
-Message-ID: <485934.rc2991068579@nixpkgs.nixlore.dev>
-In-Reply-To: <485934.rc2985635950@nixpkgs.nixlore.dev>
-References: <485934@nixpkgs.nixlore.dev> <485934.rc2985635950@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 21:21:51 +0000
+Message-ID: <485934.c4129865060@nixpkgs.nixlore.dev>
+In-Reply-To: <485934@nixpkgs.nixlore.dev>
+References: <485934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485934#discussion_r2991068579
-X-GitHub-Login: husjon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485934#issuecomment-4129865060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pureref/package.nix b/pkgs/by-name/pu/pureref/package.nix
-> @@ -19,7 +19,7 @@ let
->            cacert
->            dpkg
->          ];
-> -        outputHash = "sha256-VdKu1YQa+//FbNWqgTPoUhY4pSekgVohI53D4i5hVkQ=";
-> +        outputHash = "sha256-1zZkZNARVfs2Vo4JIpwq7OYSIVga4Iaqs2XJlYYQuGE=";
+@ElnuDev wants to merge this PR.
 
-This was completed as part of the force-push https://github.com/NixOS/nixpkgs/pull/485934/changes/e3a9537b76c1db954d39917c5de4ffe65d3821ab :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ElnuDev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ElnuDev is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
