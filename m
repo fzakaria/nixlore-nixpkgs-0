@@ -1,24 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] natscli: 0.3.1 -> 0.3.2
-Date: Wed, 25 Mar 2026 14:54:52 +0000
-Message-ID: <503401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.production: 580.142 -> 595.58.03
+Date: Wed, 25 Mar 2026 14:54:53 +0000
+Message-ID: <503107.rc2988806341@nixpkgs.nixlore.dev>
+In-Reply-To: <503107.rc2983716289@nixpkgs.nixlore.dev>
+References: <503107@nixpkgs.nixlore.dev> <503107.rc2983716289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503107#discussion_r2988806341
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #503380.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -157,6 +157,16 @@ rec {
+>    # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
+>    # adding to the `nvidia_x11_legacy*` entries.
+>  
+> +  # LTSB supported until Aug 2028
+> +  legacy_580 = generic {
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/503401
-base-commit: 24565c6631dd3761c6ef71bc7a5010c38652974c
+Release note added and rebased
