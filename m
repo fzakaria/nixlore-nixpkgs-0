@@ -1,46 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] wireshark: 4.6.3 -> 4.6.4
-Date: Wed, 25 Mar 2026 20:06:36 +0000
-Message-ID: <503493.patch.6b2d2160091a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] netexec: apply patch for CVE-2026-27884
+Date: Wed, 25 Mar 2026 20:06:37 +0000
+Message-ID: <503493.patch.b52f03966227@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/6b2d2160091a2994914ad90195bd8fe74820c609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/b52f03966227f901e2399b68a6313a899e0a1f00
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-3203, CVE-2026-3202 and CVE-2026-3201.
+Fixes #494755
 
-https://www.wireshark.org/security/wnpa-sec-2026-07.html
-https://www.wireshark.org/security/wnpa-sec-2026-06.html
-https://www.wireshark.org/security/wnpa-sec-2026-05.html
-(cherry picked from commit ca8f86d4820f9e507fdce6d2fe5118924a060132)
+Not-cherry-picked-because: unstable is using a different version and a
+different set of dependencies.
 ---
- pkgs/by-name/wi/wireshark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/netexec/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
-index 5293c378af7e..fe93c80535cd 100644
---- a/pkgs/by-name/wi/wireshark/package.nix
-+++ b/pkgs/by-name/wi/wireshark/package.nix
-@@ -59,7 +59,7 @@ in
+diff --git a/pkgs/by-name/ne/netexec/package.nix b/pkgs/by-name/ne/netexec/package.nix
+index 858d52bf0e49..350aa2e5623e 100644
+--- a/pkgs/by-name/ne/netexec/package.nix
++++ b/pkgs/by-name/ne/netexec/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   python312,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -45,6 +46,14 @@ python.pkgs.buildPythonApplication rec {
+     "neo4j"
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wireshark-${if withQt then "qt" else "cli"}";
--  version = "4.6.3";
-+  version = "4.6.4";
- 
-   outputs = [
-     "out"
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "wireshark";
-     owner = "wireshark";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DthYkAW6UYnsDLQf2h3jgJB8RZoasjREWV1NTtZv7PQ=";
-+    hash = "sha256-h254dXxloBC5xQYcpeaLlAj2Ip4eQWHYSPPJLkIwQZw=";
-   };
- 
-   patches = [
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-27884.patch";
++      url = "https://github.com/Pennyw0rth/NetExec/commit/7d027f2774d0520b322d60f9c99b9ab3edb4035e.patch";
++      hash = "sha256-2iVQypHbjPSH4Tg+TTLHuGFdN1MGVXIvt1Lfgc1QqJw=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail " @ git+https://github.com/fortra/impacket.git" "" \
