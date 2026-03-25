@@ -1,62 +1,21 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghgrab: init at 1.1.0
-Date: Wed, 25 Mar 2026 20:10:51 +0000
-Message-ID: <503495.patch.a6724b4e59ce@nixpkgs.nixlore.dev>
-In-Reply-To: <503495@nixpkgs.nixlore.dev>
-References: <503495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] openbao: 2.4.4 -> 2.5.2
+Date: Wed, 25 Mar 2026 20:12:45 +0000
+Message-ID: <503487.c4129475617@nixpkgs.nixlore.dev>
+In-Reply-To: <503487@nixpkgs.nixlore.dev>
+References: <503487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503495/commits/a6724b4e59ce6266be0c01562959df583c51fa48
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503487#issuecomment-4129475617
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/gh/ghgrab/package.nix | 36 ++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/gh/ghgrab/package.nix
+https://github.com/openbao/openbao/releases/tag/v2.5.0 does contain a breaking change, but it's one that has been announced almost a year ago in https://github.com/openbao/openbao/releases/tag/v2.3.1, https://openbao.org/docs/deprecation/unauthed-rekey/ and is mentioned all over the OpenBao's own documentation.
 
-diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-new file mode 100644
-index 000000000000..1d360bd32066
---- /dev/null
-+++ b/pkgs/by-name/gh/ghgrab/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  stdenv,
-+}:
-+
-+# note: upstream has a flake
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ghgrab";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "abhixdd";
-+    repo = "ghgrab";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-09+DI1/jKfcbPNB1rUyXtu642TuU7z9UBbQllg9uoQM=";
-+  };
-+
-+  cargoHash = "sha256-9o5AQxe/G5Yc6T/Ogtvq1N32t2eM8jAKt6CIvNBzX70=";
-+
-+  # fails on darwin
-+  # https://github.com/abhixdd/ghgrab/issues/31
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--skip=agent_tree_invalid_url_returns_json_error"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/abhixdd/ghgrab/releases/tag/v${finalAttrs.version}";
-+    description = "Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI";
-+    homepage = "https://github.com/abhixdd/ghgrab";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ phanirithvij ];
-+    mainProgram = "ghgrab";
-+  };
-+})
+While this breaking change is the reason why #487003 hasn't been backported earlier, it shouldn't affect most users in practice. If anything, this fixes another silly vulnerability, as outlined in the deprecation notes.
+
+Backporting #487003 allows us to also backport #493410 and #503485, both of which fix much more severe security issues.
+
+Currently waiting for #503485 to be merged.
