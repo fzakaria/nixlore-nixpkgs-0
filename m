@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] radicle-job: 0.5.1 -> 0.5.2, fetch from seed.radicle.xyz
-Date: Wed, 25 Mar 2026 10:51:38 +0000
-Message-ID: <503325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radicle-job: fetch from `seed.radicle.xyz`
+Date: Wed, 25 Mar 2026 10:51:39 +0000
+Message-ID: <503325.patch.cec8110309ce@nixpkgs.nixlore.dev>
+In-Reply-To: <503325@nixpkgs.nixlore.dev>
+References: <503325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503325/commits/cec8110309cec635e8681269b28ac1fc6b0f6106
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #503200.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 55a3694ca97d118d8f3431b3103d9a15a249229f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503325
-base-commit: af7a2a6cdb6a8969e3e77cb9c16849984a6e9de5
+ pkgs/by-name/ra/radicle-job/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-job/package.nix b/pkgs/by-name/ra/radicle-job/package.nix
+index b5b9d2b1e774..0488c28a3d19 100644
+--- a/pkgs/by-name/ra/radicle-job/package.nix
++++ b/pkgs/by-name/ra/radicle-job/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   version = "0.5.1";
+ 
+   src = fetchFromRadicle {
+-    seed = "iris.radicle.xyz";
++    seed = "seed.radicle.xyz";
+     repo = "z2UcCU1LgMshWvXj6hXSDDrwB8q8M";
+     tag = "releases/v${finalAttrs.version}";
+     hash = "sha256-1gvOpdgnug46PUD+4LZF8u73L3XpQGMGZyQCvnYvkgE=";
+@@ -33,8 +33,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Create, update, and query Radicle Job Collaborative Objects";
+-    homepage = "https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M";
+-    changelog = "https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/tree/CHANGELOG.md";
++    homepage = "https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M";
++    changelog = "https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/tree/CHANGELOG.md";
+     license = with lib.licenses; [
+       mit
+       asl20
