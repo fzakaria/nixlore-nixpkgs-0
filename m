@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repomix: 1.12.0 -> 1.13.0
-Date: Wed, 25 Mar 2026 09:28:14 +0000
-Message-ID: <502697.c4125031067@nixpkgs.nixlore.dev>
-In-Reply-To: <502697@nixpkgs.nixlore.dev>
-References: <502697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: avoid crashing when fds are closed by using `log::`
+Date: Wed, 25 Mar 2026 09:31:22 +0000
+Message-ID: <503032.c4125050625@nixpkgs.nixlore.dev>
+In-Reply-To: <503032@nixpkgs.nixlore.dev>
+References: <503032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502697#issuecomment-4125031067
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503032#issuecomment-4125050625
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@boralg wants to merge this PR.
+I have now tested this change, in my environments it seems to have the intended effect and produce reasonably well-formatted output. Still keeping as draft because the code changes need another quality pass, but looking promising AFAICS
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: boralg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: boralg is a maintainer of all touched packages.
+@ElvishJerricco if you want to do an early review I can take into account any feedback
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@r-vdp and @ncfavier: if you have the chance, I'd much appreciate it if you could take this PR for a spin, since you observed issues with the previous approach that I didn't hit on my environments.
