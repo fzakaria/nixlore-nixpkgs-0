@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.onnxslim: 0.1.82 -> 0.1.92
-Date: Mon, 16 Mar 2026 10:20:05 +0000
-Message-ID: <450683.c4066609291@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 00:32:23 +0000
+Message-ID: <450683.c4122336492@nixpkgs.nixlore.dev>
 In-Reply-To: <450683@nixpkgs.nixlore.dev>
 References: <450683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450683#issuecomment-4066609291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450683#issuecomment-4122336492
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for python3Packages.onnxslim is: https://pypi.org/project/onnxslim
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.1.88 with grep in /nix/store/hcl7d58b067n9dqqiq881rf2bqi122vm-python3.13-onnxslim-0.1.88
-- found 0.1.88 in filename of file in /nix/store/hcl7d58b067n9dqqiq881rf2bqi122vm-python3.13-onnxslim-0.1.88
+- found 0.1.90 with grep in /nix/store/6ycj79yip4bkdgd4gp0xlwvzdfa8wxg1-python3.13-onnxslim-0.1.90
+- found 0.1.90 in filename of file in /nix/store/6ycj79yip4bkdgd4gp0xlwvzdfa8wxg1-python3.13-onnxslim-0.1.90
 
 ---
 
@@ -54,7 +54,7 @@ python314Packages.onnxslim
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/hcl7d58b067n9dqqiq881rf2bqi122vm-python3.13-onnxslim-0.1.88 \
+nix-store -r /nix/store/6ycj79yip4bkdgd4gp0xlwvzdfa8wxg1-python3.13-onnxslim-0.1.90 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.onnxslim https://github.com/r-ryantm/nixpkgs/archive/b82a75677861de1e50b7e0b0a31791e1d2c138fb.tar.gz
+nix-build -A python3Packages.onnxslim https://github.com/r-ryantm/nixpkgs/archive/8040eac34406a9de7d93f8c55879f63bffed8b84.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/b82a75677861de1e50b7e0b0a31791e1d2c138fb#python3Packages.onnxslim
+nix build github:r-ryantm/nixpkgs/8040eac34406a9de7d93f8c55879f63bffed8b84#python3Packages.onnxslim
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/hcl7d58b067n9dqqiq881rf2bqi122vm-python3.13-onnxslim-0.1.88
-ls -la /nix/store/hcl7d58b067n9dqqiq881rf2bqi122vm-python3.13-onnxslim-0.1.88/bin
+ls -la /nix/store/6ycj79yip4bkdgd4gp0xlwvzdfa8wxg1-python3.13-onnxslim-0.1.90
+ls -la /nix/store/6ycj79yip4bkdgd4gp0xlwvzdfa8wxg1-python3.13-onnxslim-0.1.90/bin
 ```
 ---
 
@@ -93,7 +93,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `b82a75677861de1e50b7e0b0a31791e1d2c138fb`
+Commit: `8040eac34406a9de7d93f8c55879f63bffed8b84`
 
 ---
 ### `x86_64-linux`
