@@ -1,38 +1,91 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] libglycin: add glycin-thumbnailer to `passthru.tests`
-Date: Wed, 25 Mar 2026 13:40:00 +0000
-Message-ID: <503377.patch.3298717b0870@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] glycin-thumbnailer: add thumbnailer package test
+Date: Wed, 25 Mar 2026 13:40:01 +0000
+Message-ID: <503377.patch.aac10d3941fb@nixpkgs.nixlore.dev>
 In-Reply-To: <503377@nixpkgs.nixlore.dev>
 References: <503377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503377/commits/3298717b08706d9b95577d846bde6c1f414405c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503377/commits/aac10d3941fba7db4901830285dcd51ad165f964
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libglycin/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../by-name/gl/glycin-thumbnailer/package.nix |  3 ++
+ pkgs/by-name/gl/glycin-thumbnailer/tests.nix  | 44 +++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/gl/glycin-thumbnailer/tests.nix
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index b2eeab914a7f..4dc30b8f88a0 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -15,6 +15,7 @@
-   glib,
-   gobject-introspection,
-   glycin-loaders,
-+  glycin-thumbnailer,
-   libglycin-gtk4,
+diff --git a/pkgs/by-name/gl/glycin-thumbnailer/package.nix b/pkgs/by-name/gl/glycin-thumbnailer/package.nix
+index 8ae50e84b7d5..71587b42237e 100644
+--- a/pkgs/by-name/gl/glycin-thumbnailer/package.nix
++++ b/pkgs/by-name/gl/glycin-thumbnailer/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  callPackage,
+   cargo,
    fontconfig,
-   libseccomp,
-@@ -146,6 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tests = {
-       inherit
-         glycin-loaders
-+        glycin-thumbnailer
-         libglycin-gtk4
-         ;
-     };
+   glib,
+@@ -65,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
+ 
++  passthru.tests.thumbnailer = callPackage ./tests.nix { };
++
+   meta = {
+     description = "Glycin thumbnailers for several formats";
+     homepage = "https://gitlab.gnome.org/GNOME/glycin";
+diff --git a/pkgs/by-name/gl/glycin-thumbnailer/tests.nix b/pkgs/by-name/gl/glycin-thumbnailer/tests.nix
+new file mode 100644
+index 000000000000..da7f2a845de1
+--- /dev/null
++++ b/pkgs/by-name/gl/glycin-thumbnailer/tests.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  glycin-thumbnailer,
++  shared-mime-info,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "glycin-thumbnailer-test";
++  inherit (glycin-thumbnailer) version;
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "sophie-h";
++    repo = "test-images";
++    rev = "f7a06d9131a5686c1b58c56f42f9fda9ea5e620d";
++    hash = "sha256-qoteYmliUha3lY21PRM0FaeYu9aD5MsygBTsTYog9SE=";
++  };
++
++  # Fix incorrectly detected MIME types
++  preBuild = ''
++    export XDG_DATA_DIRS=${shared-mime-info}/share:$XDG_DATA_DIRS
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    cd images/
++    mkdir -p $out
++
++    for image in color/* icon/*; do
++      for size in 128 256 512 1024; do
++        input="file://$(realpath "$image")"
++        output="$out/$(basename "$image")-$size.png"
++
++        ${lib.getExe glycin-thumbnailer} -i "$input" -o "$output" -s $size
++        file -E "$output"
++      done
++    done
++
++    runHook postBuild
++  '';
++})
