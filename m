@@ -1,27 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xmlsec: cleanup, skip failing test on `x86_64-darwin`
-Date: Wed, 25 Mar 2026 00:51:28 +0000
-Message-ID: <503195.rc2985128054@nixpkgs.nixlore.dev>
-In-Reply-To: <503195.patch.f16c4dad2411@nixpkgs.nixlore.dev>
-References: <503195@nixpkgs.nixlore.dev> <503195.patch.f16c4dad2411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] {tor,mullvad}-browser: 15.0.7 -> 15.0.8
+Date: Wed, 25 Mar 2026 00:52:28 +0000
+Message-ID: <503081.r4003294739@nixpkgs.nixlore.dev>
+In-Reply-To: <503081@nixpkgs.nixlore.dev>
+References: <503081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503195#discussion_r2985128054
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503081#pullrequestreview-4003294739
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
-> @@ -1,67 +1,88 @@
-> [...]
-> +
->    pythonImportsCheck = [ "xmlsec" ];
->  
->    meta = {
->      description = "Python bindings for the XML Security Library";
->      homepage = "https://github.com/mehcode/python-xmlsec";
-> -    changelog = "https://github.com/xmlsec/python-xmlsec/releases/tag/${version}";
-> +    changelog = "https://github.com/mehcode/python-xmlsec/releases/tag/${finalAttrs.src.tag}";
+Approved.
 
-Isn't the repo owner xmlsec?
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
