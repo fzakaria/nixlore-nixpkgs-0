@@ -1,58 +1,32 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: 12.0.2 -> 12.0.4
-Date: Wed, 25 Mar 2026 23:29:51 +0000
-Message-ID: <502853.c4130488691@nixpkgs.nixlore.dev>
-In-Reply-To: <502853@nixpkgs.nixlore.dev>
-References: <502853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-linux-shell: fix fetchCargoVendor path
+Date: Wed, 25 Mar 2026 23:37:31 +0000
+Message-ID: <503035.c4130523827@nixpkgs.nixlore.dev>
+In-Reply-To: <503035@nixpkgs.nixlore.dev>
+References: <503035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502853#issuecomment-4130488691
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503035#issuecomment-4130523827
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Working as expected aside from this, LGTM
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for taking a look at this!
 
-Command: `nixpkgs-review pr 502853`
-Commit: `6500b67dd56c3bc9c40901d4ea5bc3db14671859`
+> On my first run after building I got this:
+> 
+> ```
+> Non-C locale detected. This is not supported.
+> Call 'setlocale(LC_NUMERIC, "C");' in your code.
+> 
+> thread 'main' (253521) panicked at src/player/mod.rs:170:10:
+> Failed to create mpv: Null
+> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+> ```
+> 
+> However I am unable to reproduce this anymore, so I believe it's an upstream issue, and is unrelated to the changes here.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- ghidra
-- ghidra-extensions.findcrypt
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidra-firmware-utils
-- ghidra-extensions.ghidra-golanganalyzerextension
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.kaiju
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
-- ghidra-extensions.wasm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- ghidra
-- ghidra-extensions.findcrypt
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidra-firmware-utils
-- ghidra-extensions.ghidra-golanganalyzerextension
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.kaiju
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
-- ghidra-extensions.wasm
+Yeah, I'm familiar with the issue, it's unrelated to the changes here. I haven't been able to reproduce it consistently yet either, unfortunately, but I'll see what I can do.
