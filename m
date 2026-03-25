@@ -1,50 +1,101 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "Ai-Ya-Ya" <spg2500@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskellPackages.duckdb: add duckdb C++ library as build dependency
-Date: Wed, 25 Mar 2026 21:16:02 +0000
-Message-ID: <503508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages.duckdb-ffi: disable tests
+Date: Wed, 25 Mar 2026 21:16:03 +0000
+Message-ID: <503508.patch.c5611461dfee@nixpkgs.nixlore.dev>
+In-Reply-To: <503508@nixpkgs.nixlore.dev>
+References: <503508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503508/commits/c5611461dfee762059092bcab1977991d8a5f83b
 X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I added `duckdb`'s C++ libraries as a build dependency for `duckdb-ffi`, in similar manner as `libtorch-ffi`. This should help with https://github.com/Tritlo/duckdb-haskell/issues/4.
-
-There is a test that fails, that will be fixed upstream (https://github.com/Tritlo/duckdb-haskell/issues/8). Disabled testing for now.
-
-- Built on platform:
-  - [X] x86_64-linux (wsl2)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable: (not applicable)
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/Tritlo/duckdb-haskell/issues/8, issue for one test
+that has been fixed upstream in
+https://github.com/Tritlo/duckdb-haskell/pull/9
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503508
-base-commit: 560a259aae79f2731d6b2893b9f32980be84eb6c
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ .../configuration-hackage2nix/transitive-broken.yaml         | 2 --
+ pkgs/development/haskell-modules/hackage-packages.nix        | 4 ----
+ 4 files changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 288f6ec593b4..2a733bc90ace 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2033,6 +2033,11 @@ with haskellLib;
+   # Test suite does not compile.
+   feed = dontCheck super.feed;
+ 
++  # 2026-03-25: one test fails
++  # https://github.com/Tritlo/duckdb-haskell/issues/8
++  # TODO: remove after PR https://github.com/Tritlo/duckdb-haskell/pull/9 is merged
++  duckdb-ffi = dontCheck super.duckdb-ffi;
++
+   spacecookie = overrideCabal (old: {
+     buildTools = (old.buildTools or [ ]) ++ [ pkgs.buildPackages.installShellFiles ];
+     # let testsuite discover the resulting binary
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 60df5d516cc9..17d3a3f57dd5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1515,7 +1515,6 @@ broken-packages:
+   - dtw # failure in job https://hydra.nixos.org/build/233198932 at 2023-09-02
+   - dual # failure in job https://hydra.nixos.org/build/252724683 at 2024-03-16
+   - dualizer # failure in job https://hydra.nixos.org/build/233237592 at 2023-09-02
+-  - duckdb-ffi # failure in job https://hydra.nixos.org/build/311300709, https://github.com/Tritlo/duckdb-haskell/issues/2
+   - duckdb-haskell # failure in job https://hydra.nixos.org/build/318373036 at 2026-01-10
+   - duckling # failure in job https://hydra.nixos.org/build/233247880 at 2023-09-02
+   - duet # failure in job https://hydra.nixos.org/build/233219004 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 222d6b70953c..fe438c5c2b83 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -216,7 +216,6 @@ dont-distribute-packages:
+  - bbi
+  - bdcs
+  - bdcs-api
+- - beam-duckdb
+  - beam-th
+  - beautifHOL
+  - bech32-th
+@@ -792,7 +791,6 @@ dont-distribute-packages:
+  - dsmc-tools
+  - DSTM
+  - dtd
+- - duckdb-simple
+  - duoidal-transformers
+  - duoids-hedgehog
+  - Dust
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3840e5f3c285..ebdd9297374a 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -101504,7 +101504,6 @@ self: {
+       ];
+       description = "DuckDB backend for Beam";
+       license = lib.licensesSpdx."MIT";
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
+@@ -208575,8 +208574,6 @@ self: {
+       ];
+       description = "Haskell FFI bindings for DuckDB";
+       license = lib.licensesSpdx."MPL-2.0";
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { inherit (pkgs) duckdb; };
+ 
+@@ -208664,7 +208661,6 @@ self: {
+       ];
+       description = "Haskell FFI bindings for DuckDB";
+       license = lib.licensesSpdx."MPL-2.0";
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
