@@ -1,18 +1,25 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] linuxPackages.nvidiaPackages.production: 580.119.02 -> 580.142
-Date: Wed, 25 Mar 2026 15:07:17 +0000
-Message-ID: <500757.c4127356556@nixpkgs.nixlore.dev>
-In-Reply-To: <500757@nixpkgs.nixlore.dev>
-References: <500757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 1.7.9 -> 1.8.4
+Date: Wed, 25 Mar 2026 16:45:47 +0000
+Message-ID: <500731.rc2989605732@nixpkgs.nixlore.dev>
+In-Reply-To: <500731.patch.2ac412186fa8@nixpkgs.nixlore.dev>
+References: <500731@nixpkgs.nixlore.dev> <500731.patch.2ac412186fa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500757#issuecomment-4127356556
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500731#discussion_r2989605732
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To my understanding the nvidia drivers are not backported to the current versions, if not needed. But I could be wrong about that.
+> diff --git a/pkgs/by-name/ch/cherry-studio/package.nix b/pkgs/by-name/ch/cherry-studio/package.nix
+> @@ -63,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    strictDeps = true;
+>  
+>    env = {
+> -    YARN_ENABLE_SCRIPTS = "false";
+> +    npm_config_manage_package_manager_versions = "false";
 
-I stopped at 580.126.18 because the goal was to unbreak the linux 6.19 build and that's the version where they did that. (https://www.nvidia.com/en-gb/drivers/details/264101/)
-If I should update it to a later version, please let me know and I cherry-pick those as well.
+```suggestion
+```
+Unnecessary since #503118
