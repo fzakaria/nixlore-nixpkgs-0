@@ -1,49 +1,48 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/57] unifont: add update script
-Date: Wed, 25 Mar 2026 11:43:18 +0000
-Message-ID: <503344.patch.f18bc77644b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/57] unifont: 16.0.03 -> 17.0.03
+Date: Wed, 25 Mar 2026 11:43:19 +0000
+Message-ID: <503344.patch.d389e519b762@nixpkgs.nixlore.dev>
 In-Reply-To: <503344@nixpkgs.nixlore.dev>
 References: <503344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503344/commits/f18bc77644b976469a19ed9c1d8a96e445e9cd34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503344/commits/d389e519b7626199568d79d10fb0385498b25a59
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unifont/package.nix |  2 ++
- pkgs/by-name/un/unifont/update.sh   | 10 ++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100755 pkgs/by-name/un/unifont/update.sh
+ pkgs/by-name/un/unifont/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
-index 910d12abca5a..222393f16e3e 100644
+index 222393f16e3e..e9dadab19090 100644
 --- a/pkgs/by-name/un/unifont/package.nix
 +++ b/pkgs/by-name/un/unifont/package.nix
-@@ -62,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+@@ -9,21 +9,21 @@
  
-+  passthru.updateScript = ./update.sh;
-+
-   meta = {
-     description = "Unicode font for Base Multilingual Plane";
-     homepage = "https://unifoundry.com/unifont/";
-diff --git a/pkgs/by-name/un/unifont/update.sh b/pkgs/by-name/un/unifont/update.sh
-new file mode 100755
-index 000000000000..86ab374c8d40
---- /dev/null
-+++ b/pkgs/by-name/un/unifont/update.sh
-@@ -0,0 +1,10 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl common-updater-scripts
-+
-+set -euo pipefail
-+
-+latest=$(curl -sL "https://ftp.gnu.org/gnu/unifont/" | grep -oP 'unifont-\K\d+\.\d+\.\d+' | sort -V | tail -1)
-+
-+update-source-version unifont "$latest" --ignore-same-version --source-key=otf
-+update-source-version unifont "$latest" --ignore-same-version --source-key=pcf
-+update-source-version unifont "$latest" --ignore-same-version --source-key=bdf
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unifont";
+-  version = "16.0.03";
++  version = "17.0.03";
+ 
+   otf = fetchurl {
+     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.otf";
+-    hash = "sha256-9TnyHLrjkWoJP4GdNsR3EtVwGshtrO2KaOzPe9nTPAw=";
++    hash = "sha256-JgccWpdTPO/cvGsGRefuJ5QTBJB58J9ZKyaRbKbCG/U=";
+   };
+ 
+   pcf = fetchurl {
+     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.pcf.gz";
+-    hash = "sha256-ysKULOBusx4n7NfYRAzEoRfqaTNn5JtjigTVmb7wozY=";
++    hash = "sha256-byijyRE71OdtTqYdymQV73yds1an+AuRbJFTlRsaj+0=";
+   };
+ 
+   bdf = fetchurl {
+     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.bdf.gz";
+-    hash = "sha256-fz0WZKwcBR9ZoaE2DdZU942CwkamiMNC6GPOx/a6ldQ=";
++    hash = "sha256-MNUDAtrKYx4s9FTZdHEX2YyfNcCxivT2fS+l4RaZIDM=";
+   };
+ 
+   nativeBuildInputs = [
