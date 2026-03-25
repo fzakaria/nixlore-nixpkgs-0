@@ -1,61 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/solanum: modernize and adjust permissions
-Date: Wed, 25 Mar 2026 15:20:28 +0000
-Message-ID: <503405.patch.4191a780d2db@nixpkgs.nixlore.dev>
-In-Reply-To: <503405@nixpkgs.nixlore.dev>
-References: <503405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubectx: 0.10.0 -> 0.10.2
+Date: Wed, 25 Mar 2026 15:20:43 +0000
+Message-ID: <503406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503405/commits/4191a780d2dbcb07bd41441153222363d6b4a4d0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503406
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/solanum.nix | 21 ++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+Release: https://github.com/ahmetb/kubectx/releases/tag/v0.10.2
+Diff: https://github.com/ahmetb/kubectx/compare/v0.10.0...v0.10.2
 
-diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-index ffdaba5de246..d21056a2e9d5 100644
---- a/nixos/modules/services/networking/solanum.nix
-+++ b/nixos/modules/services/networking/solanum.nix
-@@ -12,7 +12,6 @@ let
-     mkOption
-     types
-     ;
--  inherit (pkgs) solanum util-linux;
-   cfg = config.services.solanum;
- 
-   configFile = pkgs.writeText "solanum.conf" cfg.config;
-@@ -104,12 +103,28 @@ in
-             configFile
-           ];
-           serviceConfig = {
--            ExecStart = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile /etc/solanum/ircd.conf -pidfile /run/solanum/ircd.pid";
--            ExecReload = "${util-linux}/bin/kill -HUP $MAINPID";
-+            ExecStart = toString [
-+              (lib.getExe pkgs.solanum)
-+              "-foreground"
-+              "-logfile"
-+              "/dev/stdout"
-+              "-configfile"
-+              "/etc/solanum/ircd.conf"
-+              "-pidfile"
-+              "/run/solanum/ircd.pid"
-+            ];
-+            ExecReload = toString [
-+              (lib.getExe' pkgs.util-linux "kill")
-+              "-HUP"
-+              "$MAINPID"
-+            ];
-             DynamicUser = true;
-             User = "solanum";
-             StateDirectory = "solanum";
-+            StateDiectoryMode = "0750";
-             RuntimeDirectory = "solanum";
-+            RuntimeDirectoryMode = "0700";
-+            UMask = "0027";
-             LimitNOFILE = "${toString cfg.openFilesLimit}";
-           };
-         };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503406
+base-commit: 7375f79eccedeb9802b77520fe7dfbe11c53f877
