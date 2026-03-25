@@ -1,19 +1,27 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
-Date: Mon, 23 Mar 2026 20:00:17 +0000
-Message-ID: <485407.rc2977279128@nixpkgs.nixlore.dev>
-In-Reply-To: <485407.rc2973094093@nixpkgs.nixlore.dev>
-References: <485407@nixpkgs.nixlore.dev> <485407.rc2973094093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.39.0 -> 0.40.0
+Date: Wed, 25 Mar 2026 12:33:07 +0000
+Message-ID: <485245.c4126233157@nixpkgs.nixlore.dev>
+In-Reply-To: <485245@nixpkgs.nixlore.dev>
+References: <485245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#discussion_r2977279128
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485245#issuecomment-4126233157
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rolldown/package.nix b/pkgs/by-name/ro/rolldown/package.nix
+## `nixpkgs-review` result
 
-Oh I forgot I added that. It was originally part of the openclaw package in a `let ... in` block, but since there wasn't anything specific about it I moved it into its own package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I agree that should be changed.
+Command: `nixpkgs-review pr 485245`
+Commit: `e96a7605ff28aef46898ab20c1ecf40d0c0e5f4a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atlantis
