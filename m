@@ -1,27 +1,19 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asccli: init at 1.0.1
-Date: Wed, 25 Mar 2026 16:50:11 +0000
-Message-ID: <501799.rc2989634405@nixpkgs.nixlore.dev>
-In-Reply-To: <501799.rc2984479645@nixpkgs.nixlore.dev>
-References: <501799@nixpkgs.nixlore.dev> <501799.rc2984479645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: temporary fix for matrix-sdk-sqlite failure
+Date: Wed, 25 Mar 2026 19:34:21 +0000
+Message-ID: <501997.r4009336889@nixpkgs.nixlore.dev>
+In-Reply-To: <501997@nixpkgs.nixlore.dev>
+References: <501997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501799#discussion_r2989634405
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501997#pullrequestreview-4009336889
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asccli/package.nix b/pkgs/by-name/as/asccli/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +
-> +  nativeCheckInputs = [ git ];
-> +  checkFlags =
-> +    let
-> +      skippedTests = [
+Approved.
 
-Doing `__darwinAllowLocalNetworking = true;` was enough to lower the skipped tests to only 5 when sandbox is on. Adding `ASC_BYPASS_KEYCHAIN=1` per docs. Updated to 0.46.1.
+I've been using this for a few days now.
+
+Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
