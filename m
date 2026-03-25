@@ -1,19 +1,19 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-networkd: Add missing options to VLAN
-Date: Wed, 25 Mar 2026 14:13:45 +0000
-Message-ID: <503063.r4007017990@nixpkgs.nixlore.dev>
-In-Reply-To: <503063@nixpkgs.nixlore.dev>
-References: <503063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sish: 2.21.1 -> 2.22.1
+Date: Wed, 25 Mar 2026 14:13:46 +0000
+Message-ID: <503183.r4007018220@nixpkgs.nixlore.dev>
+In-Reply-To: <503183@nixpkgs.nixlore.dev>
+References: <503183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503063#pullrequestreview-4007017990
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503183#pullrequestreview-4007018220
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Validating {Egress,Ingress}QOSMaps is non-trivial, so it's probably not worth it.
+Change looks good to me.
 
-Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
