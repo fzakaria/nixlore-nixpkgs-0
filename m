@@ -1,45 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.whenever: 0.9.5 -> 0.10.0b2
-Date: Wed, 25 Mar 2026 23:20:21 +0000
-Message-ID: <503531.patch.91c7fff179ce@nixpkgs.nixlore.dev>
-In-Reply-To: <503531@nixpkgs.nixlore.dev>
-References: <503531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
+Date: Wed, 25 Mar 2026 23:25:02 +0000
+Message-ID: <503470.rc2991630879@nixpkgs.nixlore.dev>
+In-Reply-To: <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
+References: <503470@nixpkgs.nixlore.dev> <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503531/commits/91c7fff179ce4dccee3d10587196c6c78025157e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#discussion_r2991630879
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/whenever/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix b/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +    ];
+> +    hash = "sha256-hdilSmsD8DSSvY4R7iixFhgl7putQiFl85qqyJG6PjM=";
+> +  };
+> +in
+> +(
+> +  (buildMozillaMach {
+> +    pname = "mullvad-browser";
+> +    inherit version src;
 
-diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
-index 87500e110e07..2e7437201bcb 100644
---- a/pkgs/development/python-modules/whenever/default.nix
-+++ b/pkgs/development/python-modules/whenever/default.nix
-@@ -19,19 +19,19 @@
- 
- buildPythonPackage rec {
-   pname = "whenever";
--  version = "0.9.5";
-+  version = "0.10.0b2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ariebovenberg";
-     repo = "whenever";
-     tag = version;
--    hash = "sha256-HGASKQHQWXPzMcTHylRG94ZdL2gwLyHyfoTywllMTdA=";
-+    hash = "sha256-39vl5/v4bkfNXuU9dXnXgUhR8NagvHFX2IRdS77e/nI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-i5hbXk+CFrsnIhT3DjnWbP2GaIqJxll8fbxCFz/21M8=";
-+    hash = "sha256-L4k0s28AYqOV/M9BQsczZT08bwtDYIzEdgpdR4z8CeU=";
-   };
- 
-   build-system = [
+```suggestion
+    inherit src;
+    version = "140.9.0esr";
+    packageVersion = version;
+```
+
+I'm pretty sure this is necessary to make sure `buildMozillaMach` does all the right things.
