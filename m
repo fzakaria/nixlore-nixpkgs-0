@@ -1,54 +1,98 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "kaynetik" <aleksandar@nesovic.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gather_v1/v2: initi gather [darwin-only]
-Date: Wed, 25 Mar 2026 08:14:29 +0000
-Message-ID: <503285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gatherv1: init at 1.35.1
+Date: Wed, 25 Mar 2026 08:14:30 +0000
+Message-ID: <503285.patch.43441eb86153@nixpkgs.nixlore.dev>
+In-Reply-To: <503285@nixpkgs.nixlore.dev>
+References: <503285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503285/commits/43441eb8615324c6289aa96a2c943067c790934c
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Gather Town desktop clients for macOS:
-- `gatherv1` (legacy v1 client, 1.35.1)
-- `gatherv2` (current v2 client, 0.39.1)
-
-Both are Darwin-only unfree binary packages installed from upstream DMGs.
-Update scripts hit the Gather releases API redirect to discover new versions.
-Homepage: https://www.gather.town
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: kaynetik <aleksandar@nesovic.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503285
-base-commit: d4fb0d80e14a26bfde150b85f5a795328aa95803
+ pkgs/by-name/ga/gatherv1/package.nix | 72 ++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gatherv1/package.nix
+
+diff --git a/pkgs/by-name/ga/gatherv1/package.nix b/pkgs/by-name/ga/gatherv1/package.nix
+new file mode 100644
+index 000000000000..d0b7eb8d35a7
+--- /dev/null
++++ b/pkgs/by-name/ga/gatherv1/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  _7zz,
++  writeShellApplication,
++  curl,
++  common-updater-scripts,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "gatherv1";
++  version = "1.35.1";
++
++  src = fetchurl {
++    url = "https://downloads.gather.town/desktop/Gather-${finalAttrs.version}-universal.dmg";
++    hash = "sha256-3EPNd+UmafpVlNSeejqTXdvv3WsezZHF6upfs9ji2no=";
++  };
++
++  dontBuild = true;
++  dontFixup = true;
++
++  nativeBuildInputs = [ _7zz ];
++
++  sourceRoot = "Gather.app";
++
++  unpackPhase = ''
++    runHook preUnpack
++    7zz x -sns- "$src"
++    runHook postUnpack
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications/Gather.app"
++    cp -R . "$out/Applications/Gather.app"
++    mkdir -p "$out/bin"
++    ln -s "$out/Applications/Gather.app/Contents/MacOS/Gather" "$out/bin/gatherv1"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "gatherv1-update-script";
++    runtimeInputs = [
++      curl
++      common-updater-scripts
++    ];
++    text = ''
++      version=$(
++        curl -sI https://api.v2.gather.town/api/v2/releases/latest/macos/v1 \
++          | grep -i '^location:' \
++          | grep -oE '[0-9]+\.[0-9]+\.[0-9]+'
++      )
++      update-source-version gatherv1 "$version" --file=./pkgs/by-name/ga/gatherv1/package.nix
++    '';
++  });
++
++  meta = {
++    description = "Virtual office and event space for remote collaboration (legacy v1 client)";
++    homepage = "https://www.gather.town";
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ kaynetik ];
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++    mainProgram = "gatherv1";
++  };
++})
