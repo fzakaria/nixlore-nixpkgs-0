@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rain: 1.24.2 -> 1.24.3
-Date: Wed, 25 Mar 2026 20:59:25 +0000
-Message-ID: <503335.merged.1774472365@nixpkgs.nixlore.dev>
-In-Reply-To: <503335@nixpkgs.nixlore.dev>
-References: <503335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tkey-ssh-agent: 1.1.0 -> 1.1.1
+Date: Wed, 25 Mar 2026 21:00:17 +0000
+Message-ID: <503109.c4129747575@nixpkgs.nixlore.dev>
+In-Reply-To: <503109@nixpkgs.nixlore.dev>
+References: <503109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503335
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503109#issuecomment-4129747575
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b20c52460c3723a402e8c31a2d8ff4aceef2e81.
+Thanks!
