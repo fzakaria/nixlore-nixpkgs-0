@@ -1,32 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solanum: select debug optimized build type
-Date: Wed, 25 Mar 2026 15:40:47 +0000
-Message-ID: <503411.patch.3369c6bc394e@nixpkgs.nixlore.dev>
-In-Reply-To: <503411@nixpkgs.nixlore.dev>
-References: <503411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qh3: 1.6.0 -> 1.7.0
+Date: Wed, 25 Mar 2026 15:41:10 +0000
+Message-ID: <503258.c4127633036@nixpkgs.nixlore.dev>
+In-Reply-To: <503258@nixpkgs.nixlore.dev>
+References: <503258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503411/commits/3369c6bc394e82953f8911ac10d80946a3eab85a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503258#issuecomment-4127633036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what upstream assumes and it provides a good mix of performance
-and debuggability.
----
- pkgs/by-name/so/solanum/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
-index e047951639bc..ec3dc8ba8843 100644
---- a/pkgs/by-name/so/solanum/package.nix
-+++ b/pkgs/by-name/so/solanum/package.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i "/install_emptydir/d" meson.build
-   '';
- 
-+  mesonBuildType = "debugoptimized";
-   mesonFlags = [
-     # (lib.mesonOption "custom_version" finalAttrs.src.rev)
-     (lib.mesonBool "fhs_paths" true)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-503258-to-release-25.11 origin/release-25.11
+cd .worktree/backport-503258-to-release-25.11
+git switch --create backport-503258-to-release-25.11
+git cherry-pick -x 8e420191799aa9700c5768c65057d096ae17c84f
+```
