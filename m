@@ -1,10 +1,12 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] certspotter: 0.21.0 -> 0.24.0
-Date: Wed, 25 Mar 2026 17:05:44 +0000
-Message-ID: <503435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] certspotter: 0.21.0 -> 0.24.0
+Date: Wed, 25 Mar 2026 17:05:45 +0000
+Message-ID: <503435.patch.2cc38cbb7aea@nixpkgs.nixlore.dev>
+In-Reply-To: <503435@nixpkgs.nixlore.dev>
+References: <503435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503435/commits/2cc38cbb7aea4e22ec4bb65212dae8afeb93a2dd
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,42 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/SSLMate/certspotter/compare/v0.21.0...v0.24.0
 Changelog: https://github.com/SSLMate/certspotter/blob/v0.24.0/CHANGELOG.md
 
-Fixed `certspotter --version` not displaying the version.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also fixed `certspotter --version` not displaying the version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503435
-base-commit: 5e11f7acce6c3469bef9df154d78534fa7ae8b6c
+ pkgs/by-name/ce/certspotter/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ce/certspotter/package.nix b/pkgs/by-name/ce/certspotter/package.nix
+index ef0f417d08a6..ed1079a472c3 100644
+--- a/pkgs/by-name/ce/certspotter/package.nix
++++ b/pkgs/by-name/ce/certspotter/package.nix
+@@ -7,20 +7,26 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "certspotter";
+-  version = "0.21.0";
++  version = "0.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SSLMate";
+     repo = "certspotter";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-cJIjJyWvy/prx97jUvVToJsEdMa0MpqATD9rO8G2biY=";
++    hash = "sha256-OmukbtHOvyfjRb7WdAc3A3I5FlWmQD515dNeJ5JiJ0k=";
+   };
+ 
+-  vendorHash = "sha256-CLq/QFnZ5OLv7wT+VYr5SkSgmwt1g6cBYcAlB4Z/3wE=";
++  vendorHash = "sha256-F7qNpvjWqywPPLTKw90bfy6V83/LMQcV+Gml2n1Wd2A=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
++    "-X main.Version=${finalAttrs.version}"
++    "-X main.Source=software.sslmate.com/src/certspotter"
++  ];
++
++  checkFlags = [
++    "-skip=TestParseFromURL" # requires network access
+   ];
+ 
+   nativeBuildInputs = [ lowdown-unsandboxed ];
