@@ -1,52 +1,50 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] softmaker-{office,nx}: 1228 -> 1230
-Date: Wed, 25 Mar 2026 20:06:32 +0000
-Message-ID: <503493.patch.bb3da7073076@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] qdrant: apply patch for CVE-2026-25628
+Date: Wed, 25 Mar 2026 20:06:33 +0000
+Message-ID: <503493.patch.eb57e9f78130@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/bb3da70730766e86c26eea7e541467b7c5f8d19c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/eb57e9f78130cb9ee3e7a86c0a5ca684a23c5bfc
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99e1a1602345e120bfbd4a101d06b9968a70d393)
----
- pkgs/applications/office/softmaker/softmaker-office-nx.nix | 4 ++--
- pkgs/applications/office/softmaker/softmaker-office.nix    | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+https://github.com/qdrant/qdrant/security/advisories/GHSA-f632-vm87-2m2f
 
-diff --git a/pkgs/applications/office/softmaker/softmaker-office-nx.nix b/pkgs/applications/office/softmaker/softmaker-office-nx.nix
-index 0c0a8369d922..e6e4e1c33937 100644
---- a/pkgs/applications/office/softmaker/softmaker-office-nx.nix
-+++ b/pkgs/applications/office/softmaker/softmaker-office-nx.nix
-@@ -6,9 +6,9 @@
-   # overridable. This is useful when the upstream archive was replaced
-   # and nixpkgs is not in sync yet.
-   officeVersion ? {
--    version = "1228";
-+    version = "1230";
-     edition = "";
--    hash = "sha256-Va0QkLQtsPbDAo3ygfp6UKr0OkLLBS0yAup+xLoLD0s=";
-+    hash = "sha256-/4qKFnLoou1ZuGkRt+2Yf/FPGOnYhx7fnE+8D3gutaY=";
-   },
+Fixes #488049
+
+Not-cherry-picked-because: unstable is using 1.16.x which includes some BC
+---
+ pkgs/by-name/qd/qdrant/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/qd/qdrant/package.nix b/pkgs/by-name/qd/qdrant/package.nix
+index 2232b2761d77..3458ba56f1e6 100644
+--- a/pkgs/by-name/qd/qdrant/package.nix
++++ b/pkgs/by-name/qd/qdrant/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   protobuf,
+   pkg-config,
+   openssl,
+@@ -24,6 +25,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   ...
-diff --git a/pkgs/applications/office/softmaker/softmaker-office.nix b/pkgs/applications/office/softmaker/softmaker-office.nix
-index ef178c0ce109..e92103a3bd1a 100644
---- a/pkgs/applications/office/softmaker/softmaker-office.nix
-+++ b/pkgs/applications/office/softmaker/softmaker-office.nix
-@@ -7,9 +7,9 @@
-   # Softmaker Office or when the upstream archive was replaced and
-   # nixpkgs is not in sync yet.
-   officeVersion ? {
--    version = "1228";
-+    version = "1230";
-     edition = "2024";
--    hash = "sha256-3/pdn3LLYy5U6GZp5jABH2oMpP/kDU9oAO9KvMwo9V8=";
-+    hash = "sha256-xaXS22feHbRVPWP43vGbfptoT2S6jLUrGVFQ3xY7SJY=";
-   },
+   cargoHash = "sha256-U5CPqwsYW6QCGg2mFKzX50imnrvfGNSuFtYkwAB1OE4=";
  
-   ...
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-25628.patch";
++      url = "https://github.com/qdrant/qdrant/commit/32b7fdfb7f542624ecd1f7c8d3e2b13c4e36a2c1.patch";
++      hash = "sha256-dXbWWRzODpUU3PhTD8935KH9G2I+sw/l/hKGECN5yVw=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     protobuf
+     rustPlatform.bindgenHook
