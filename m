@@ -1,28 +1,17 @@
 From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
-Date: Wed, 25 Mar 2026 13:24:27 +0000
-Message-ID: <503358.c4126586087@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 13:24:32 +0000
+Message-ID: <503358.r4006651172@nixpkgs.nixlore.dev>
 In-Reply-To: <503358@nixpkgs.nixlore.dev>
 References: <503358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#issuecomment-4126586087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#pullrequestreview-4006651172
 X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503358`
-Commit: `39f110c3d6411e3538e38fefa5be48fdf287d000`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- vrcvideocacher
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
