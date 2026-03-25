@@ -1,27 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
-Date: Wed, 25 Mar 2026 20:22:08 +0000
-Message-ID: <503470.rc2990831114@nixpkgs.nixlore.dev>
-In-Reply-To: <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
-References: <503470@nixpkgs.nixlore.dev> <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 0-unstable-2026-03-16 -> 0-unstable-2026-03-24
+Date: Wed, 25 Mar 2026 20:22:30 +0000
+Message-ID: <503247.r4009621170@nixpkgs.nixlore.dev>
+In-Reply-To: <503247@nixpkgs.nixlore.dev>
+References: <503247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#discussion_r2990831114
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503247#pullrequestreview-4009621170
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix b/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +      inherit mullvadbrowser-assets;
-> +    };
-> +
-> +    meta = {
-> +      description = "Privacy-focused browser made in collaboration between The Tor Project and Mullvad";
-> +      homepage = "https://mullvad.net/browser";
-> +      mainProgram = "mullvad-browser";
-> +      maintainers = with lib.maintainers; [
+Approved.
 
-Have you added yourself as a maintainer?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
