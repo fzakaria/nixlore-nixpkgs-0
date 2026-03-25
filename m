@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant-custom-components.heatmiserneo: init at 3.2.2
-Date: Wed, 25 Mar 2026 18:29:30 +0000
-Message-ID: <440662.rc2990206538@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 18:29:38 +0000
+Message-ID: <440662.rc2990207264@nixpkgs.nixlore.dev>
 In-Reply-To: <440662.patch.4b73768dc484@nixpkgs.nixlore.dev>
 References: <440662@nixpkgs.nixlore.dev> <440662.patch.4b73768dc484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440662#discussion_r2990206538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440662#discussion_r2990207264
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/async-property/default.nix b/pkgs/development/python-modules/async-property/default.nix
 > @@ -0,0 +1,39 @@
 > [...]
-> +  setuptools,
-> +}:
+> +    sha256 = "sha256-Bn8PDAGNLeL3/g6mB9lGQm1jblHIOJl2w248McJ3oaE=";
+> +  };
 > +
-> +buildPythonPackage rec {
-> +  pname = "async-property";
-> +  version = "0.2.2";
-> +  pyproject = true;
-> +  build-system = [ setuptools ];
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace-fail "pytest-runner" ""
+> +  '';
+> +
 
 ```suggestion
+
+  build-system = [ setuptools ];
+
 ```
