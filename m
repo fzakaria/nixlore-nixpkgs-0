@@ -1,45 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vue-language-server: 3.2.5 -> 3.2.6
-Date: Wed, 25 Mar 2026 15:58:09 +0000
-Message-ID: <503417.patch.9ade5afa7491@nixpkgs.nixlore.dev>
-In-Reply-To: <503417@nixpkgs.nixlore.dev>
-References: <503417@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lmstudio
+Date: Wed, 25 Mar 2026 15:58:32 +0000
+Message-ID: <503315.c4127776516@nixpkgs.nixlore.dev>
+In-Reply-To: <503315@nixpkgs.nixlore.dev>
+References: <503315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503417/commits/9ade5afa7491e60da70b6ddc3c50b5cefc996806
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503315#issuecomment-4127776516
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vue-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@aduh95 thanks for the report!
 
-diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index 8143c12ae141..02e95b048124 100644
---- a/pkgs/by-name/vu/vue-language-server/package.nix
-+++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -11,19 +11,19 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vue-language-server";
--  version = "3.2.5";
-+  version = "3.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "vuejs";
-     repo = "language-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WvxZz3Rtv1AWWVJjPiUaddoyBQXUsnucg/QXCKtNXbk=";
-+    hash = "sha256-Igy7Tc2rWbLX7jeuQm8MYbgeKfPYA1a92E8B11CrUyo=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-rc0oq+dujIhCa+axSj5RjXsHKzh5BCpNAJ6w1vnCtt8=";
-+    hash = "sha256-unlZBLcDGP6laU2smtOP+hVrvp8HDPBqEk3MmmhO8sE=";
-   };
- 
-   nativeBuildInputs = [
+So, I don't have access to a Mac to test this, but searching around suggests that we shouldn't be using `--deep` anyways, and maybe instead signing from the inside out? It's an ecosystem I'm not familiar with, so I'm sorry I can't be more help--I'm happy to take patches though.
+
+Sorry for the inconvenience :(
