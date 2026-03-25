@@ -1,15 +1,22 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool-tui: 0.8.2 -> 0.8.3
-Date: Wed, 25 Mar 2026 14:00:14 +0000
-Message-ID: <503306.c4126844906@nixpkgs.nixlore.dev>
-In-Reply-To: <503306@nixpkgs.nixlore.dev>
-References: <503306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnutar: enable strictDeps, cleanup
+Date: Wed, 25 Mar 2026 14:01:00 +0000
+Message-ID: <503199.rc2988449223@nixpkgs.nixlore.dev>
+In-Reply-To: <503199.patch.0fbb9827f2ed@nixpkgs.nixlore.dev>
+References: <503199@nixpkgs.nixlore.dev> <503199.patch.0fbb9827f2ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503306#issuecomment-4126844906
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199#discussion_r2988449223
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -847,7 +847,6 @@ in
+>                findutils
+>                gawk
+>                gnused
+> -              gnutar
+
+I don't understand this line.
