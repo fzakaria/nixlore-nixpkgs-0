@@ -1,48 +1,49 @@
-From: "wfdewith" <wfdewith@users.noreply.github.com>
+From: "Wim de With" <wf@dewith.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ansible-pylibssh: 1.3.0 -> 1.4.0
-Date: Wed, 25 Mar 2026 13:16:25 +0000
-Message-ID: <503368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ansible-pylibssh: migrate to finalAttrs
+Date: Wed, 25 Mar 2026 13:16:26 +0000
+Message-ID: <503368.patch.e46d436564ab@nixpkgs.nixlore.dev>
+In-Reply-To: <503368@nixpkgs.nixlore.dev>
+References: <503368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503368/commits/e46d436564ab6acf92e55d66fc0746a76d7a1da3
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package name on PyPI changed to use an underscore instead of a hyphen.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503368
-base-commit: 32366eda214527d7d49b763542cf3b834542cdc8
+ .../python-modules/ansible-pylibssh/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansible-pylibssh/default.nix b/pkgs/development/python-modules/ansible-pylibssh/default.nix
+index a16793c70f16..39c1601b0a89 100644
+--- a/pkgs/development/python-modules/ansible-pylibssh/default.nix
++++ b/pkgs/development/python-modules/ansible-pylibssh/default.nix
+@@ -11,13 +11,13 @@
+   wheel,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "ansible-pylibssh";
+   version = "1.3.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-JD6hsJYrC2secXrA5p2sljbmHsZbNyYMMXsjYMbjDKc=";
+   };
+ 
+@@ -37,8 +37,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python bindings to client functionality of libssh specific to Ansible use case";
+     homepage = "https://github.com/ansible/pylibssh";
+-    changelog = "https://github.com/ansible/pylibssh/releases/tag/v${version}";
++    changelog = "https://github.com/ansible/pylibssh/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [ wfdewith ];
+   };
+-}
++})
