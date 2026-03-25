@@ -1,27 +1,46 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "WGUNDERWOOD" <WGUNDERWOOD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
-Date: Wed, 25 Mar 2026 18:27:30 +0000
-Message-ID: <503451.rc2990195319@nixpkgs.nixlore.dev>
-In-Reply-To: <503451@nixpkgs.nixlore.dev>
-References: <503451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tex-fmt: 0.5.6 -> 0.5.7
+Date: Wed, 25 Mar 2026 18:28:04 +0000
+Message-ID: <503455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r2990195319
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503455
+X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix b/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +
-> +    find $out -type f -executable -name 'jspawnhelper' | \
-> +    while IFS= read -r f ; do
-> +      patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $f
-> +    done
-> +  '';
-> +
-> +  meta = {
+## Things done
 
-No `meta.mainProgram` ?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503455
+base-commit: 6214c690786d058d96962a791bf6d39c8c0276cf
