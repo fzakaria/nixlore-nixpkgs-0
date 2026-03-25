@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ibm-cloud-sdk-core: 3.24.3 -> 3.24.4
-Date: Wed, 25 Mar 2026 20:21:40 +0000
-Message-ID: <503240.r4009617211@nixpkgs.nixlore.dev>
-In-Reply-To: <503240@nixpkgs.nixlore.dev>
-References: <503240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
+Date: Wed, 25 Mar 2026 20:22:08 +0000
+Message-ID: <503470.rc2990831114@nixpkgs.nixlore.dev>
+In-Reply-To: <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
+References: <503470@nixpkgs.nixlore.dev> <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503240#pullrequestreview-4009617211
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#discussion_r2990831114
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix b/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +      inherit mullvadbrowser-assets;
+> +    };
+> +
+> +    meta = {
+> +      description = "Privacy-focused browser made in collaboration between The Tor Project and Mullvad";
+> +      homepage = "https://mullvad.net/browser";
+> +      mainProgram = "mullvad-browser";
+> +      maintainers = with lib.maintainers; [
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Have you added yourself as a maintainer?
