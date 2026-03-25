@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.daqp: 0.7.2 -> 0.8.3
-Date: Wed, 25 Mar 2026 13:31:39 +0000
-Message-ID: <503374.patch.b599e9d73be8@nixpkgs.nixlore.dev>
-In-Reply-To: <503374@nixpkgs.nixlore.dev>
-References: <503374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
+Date: Wed, 25 Mar 2026 13:32:18 +0000
+Message-ID: <503358.rc2988256358@nixpkgs.nixlore.dev>
+In-Reply-To: <503358.patch.f419f35cff24@nixpkgs.nixlore.dev>
+References: <503358@nixpkgs.nixlore.dev> <503358.patch.f419f35cff24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503374/commits/b599e9d73be8ed7522fa78cddd2b51a5d124fdf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#discussion_r2988256358
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/daqp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/vr/vrcvideocacher/package.nix b/pkgs/by-name/vr/vrcvideocacher/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  dotnetCorePackages,
+> +  fetchFromGitHub,
+> +  lib,
+> +  nix-update-script,
+> +}:
+> +buildDotnetModule rec {
+> +  pname = "vrcvideocacher";
+> +  version = "2026.3.14";
 
-diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
-index 76d5f5876a37..9d0ec11447f0 100644
---- a/pkgs/development/python-modules/daqp/default.nix
-+++ b/pkgs/development/python-modules/daqp/default.nix
-@@ -10,14 +10,14 @@
- }:
- buildPythonPackage rec {
-   pname = "daqp";
--  version = "0.7.2";
-+  version = "0.8.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "darnstrom";
-     repo = "daqp";
-     tag = "v${version}";
--    hash = "sha256-I+ObnFAAhRoYtPEDXGP6BI+Zk9CH5yU27JJ+tWbcACQ=";
-+    hash = "sha256-bjHu3hXMuqi4rzN2KnOnfKUWvdsoWZgB/13+Yac4Mw8=";
-   };
- 
-   sourceRoot = "${src.name}/interfaces/daqp-python";
+```suggestion
+  version = "0-unstable-2026-03-14";
+```
+I'm sorry I missed this one... I should cut down on the coffee...
