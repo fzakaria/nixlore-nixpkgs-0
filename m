@@ -1,15 +1,24 @@
-From: "coolGi69" <coolGi69@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
-Date: Wed, 25 Mar 2026 14:48:42 +0000
-Message-ID: <503358.c4127210627@nixpkgs.nixlore.dev>
-In-Reply-To: <503358@nixpkgs.nixlore.dev>
-References: <503358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alertmanager-ntfy: 1.1.0 -> 1.2.1
+Date: Wed, 25 Mar 2026 14:49:13 +0000
+Message-ID: <503331.c4127215623@nixpkgs.nixlore.dev>
+In-Reply-To: <503331@nixpkgs.nixlore.dev>
+References: <503331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#issuecomment-4127210627
-X-GitHub-Login: coolGi69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503331#issuecomment-4127215623
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took a slightly different & cleaner approach, but achieves the same thing. Nice spotting by the way!
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-503331-to-release-25.11 origin/release-25.11
+cd .worktree/backport-503331-to-release-25.11
+git switch --create backport-503331-to-release-25.11
+git cherry-pick -x 33b4b27b055e8be5307e78d8d2b56acd38d0deb5
+```
