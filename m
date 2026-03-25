@@ -1,23 +1,20 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Wed, 25 Mar 2026 13:02:26 +0000
-Message-ID: <500271.rc2988076062@nixpkgs.nixlore.dev>
-In-Reply-To: <500271.rc2974954450@nixpkgs.nixlore.dev>
-References: <500271@nixpkgs.nixlore.dev> <500271.rc2974954450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-safehouse: init at 0.10.1
+Date: Wed, 25 Mar 2026 13:14:24 +0000
+Message-ID: <500211.c4126520725@nixpkgs.nixlore.dev>
+In-Reply-To: <500211@nixpkgs.nixlore.dev>
+References: <500211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#discussion_r2988076062
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500211#issuecomment-4126520725
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -439,7 +488,7 @@ in
->  
->      imapsieve.mailbox = mkOption {
->        default = [ ];
-> -      description = "Configure Sieve filtering rules on IMAP actions";
-> +      description = "Configure Sieve filtering rules on IMAP actions, this option is no longer used starting from Dovecot version 2.4.";
+## `nixpkgs-review` result
 
-Ah, neat, didn’t know about those.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500211`
+Commit: `5eb2d83633e547815b406ca18311117ecaecd2ce`
