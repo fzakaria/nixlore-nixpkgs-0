@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: 0.5.2 -> 0.5.3
-Date: Wed, 25 Mar 2026 09:05:08 +0000
-Message-ID: <502732.c4124896565@nixpkgs.nixlore.dev>
-In-Reply-To: <502732@nixpkgs.nixlore.dev>
-References: <502732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminusdb: fix fetchCargoVendor path
+Date: Wed, 25 Mar 2026 09:14:49 +0000
+Message-ID: <503048.merged.1774430089@nixpkgs.nixlore.dev>
+In-Reply-To: <503048@nixpkgs.nixlore.dev>
+References: <503048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502732#issuecomment-4124896565
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503048
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6623
+Merged into master as d16f40b3e386552221dbff36b4ca965ab791b00f.
