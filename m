@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.3.0 -> 1.3.2
-Date: Wed, 25 Mar 2026 14:29:15 +0000
-Message-ID: <503181.merged.1774448955@nixpkgs.nixlore.dev>
-In-Reply-To: <503181@nixpkgs.nixlore.dev>
-References: <503181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Release_schedule?=
+Date: Wed, 25 Mar 2026 14:30:09 +0000
+Message-ID: <503391.c4127063233@nixpkgs.nixlore.dev>
+In-Reply-To: <503391@nixpkgs.nixlore.dev>
+References: <503391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503181
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503391#issuecomment-4127063233
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cc3d95941ea7cdc5606f8c54f1be277d289d718.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/lets-have-a-great-26-05-release-cycle/76588/1
