@@ -1,53 +1,28 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.7.9 -> 1.8.4
-Date: Wed, 25 Mar 2026 19:49:26 +0000
-Message-ID: <500731.c4129338953@nixpkgs.nixlore.dev>
-In-Reply-To: <500731@nixpkgs.nixlore.dev>
-References: <500731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4-{mac,qt,qt5}: enable mac gui
+Date: Wed, 25 Mar 2026 20:30:37 +0000
+Message-ID: <500850.rc2990874646@nixpkgs.nixlore.dev>
+In-Reply-To: <500850.rc2989932311@nixpkgs.nixlore.dev>
+References: <500850@nixpkgs.nixlore.dev> <500850.rc2989932311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500731#issuecomment-4129338953
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#discussion_r2990874646
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
+> @@ -164,28 +184,43 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # basename libiconv.2.dylib into a single bundled file. libintl is linked
+> +    # against Darwin libiconv's ABI (_iconv), while libpsl pulls GNU libiconv
+> +    # (_libiconv) into the closure. Point libintl back at the Darwin store path
+> +    # to avoid the basename collision inside the app bundle.
+> +    install_name_tool \
+> +      -change @rpath/libiconv.2.dylib ${libiconv}/lib/libiconv.2.dylib \
+> +      $out/Applications/Transmission.app/Contents/MacOS/libintl.8.dylib
+>    '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 500731`
-Commit: `ec3699f73c8e1bf5bd938d39ed3543a177d5eb0d`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- cherry-studio
-
----
-
-Error logs: `x86_64-linux`
-
-cherry-studio
-<pre>    libgcc_s.so.1 -&gt; found: /nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-setting RPATH to: /nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-searching for dependencies of /nix/store/jkxfm0gl3gl88l6sxpx9yml40b0bbs7h-cherry-studio-1.8.3/opt/cherry-studio/resources/app.asar.unpacked/node_modules/@napi-rs/canvas-linux-x64-gnu/skia.linux-x64-gnu.node
-    libgcc_s.so.1 -&gt; found: /nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-setting RPATH to: /nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-searching for dependencies of /nix/store/jkxfm0gl3gl88l6sxpx9yml40b0bbs7h-cherry-studio-1.8.3/opt/cherry-studio/resources/app.asar.unpacked/node_modules/@napi-rs/canvas-linux-x64-musl/skia.linux-x64-musl.node
-searching for dependencies of /nix/store/jkxfm0gl3gl88l6sxpx9yml40b0bbs7h-cherry-studio-1.8.3/opt/cherry-studio/resources/app.asar.unpacked/node_modules/selection-hook/build/Release/selection-hook.node
-    libstdc++.so.6 -&gt; found: /nix/store/ab3753m6i7isgvzphlar0a8xb84gl96i-gcc-15.2.0-lib/lib
-    libgcc_s.so.1 -&gt; found: /nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-setting RPATH to: /nix/store/ab3753m6i7isgvzphlar0a8xb84gl96i-gcc-15.2.0-lib/lib:/nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-searching for dependencies of /nix/store/jkxfm0gl3gl88l6sxpx9yml40b0bbs7h-cherry-studio-1.8.3/opt/cherry-studio/resources/app.asar.unpacked/node_modules/@paymoapp/electron-shutdown-handler/build/Release/PaymoWinShutdownHandler.node
-    libstdc++.so.6 -&gt; found: /nix/store/ab3753m6i7isgvzphlar0a8xb84gl96i-gcc-15.2.0-lib/lib
-    libgcc_s.so.1 -&gt; found: /nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-setting RPATH to: /nix/store/ab3753m6i7isgvzphlar0a8xb84gl96i-gcc-15.2.0-lib/lib:/nix/store/hbnbbbx1n96v1waiiaid9fmg4li4i1kp-gcc-15.2.0-libgcc/lib
-auto-patchelf: 3 dependencies could not be satisfied
-error: auto-patchelf could not satisfy dependency libasound.so.2 wanted by /nix/store/jkxfm0gl3gl88l6sxpx9yml40b0bbs7h-cherry-studio-1.8.3/opt/cherry-studio/resources/app.asar.unpacked/node_modules/@anthropic-ai/claude-agent-sdk/vendor/audio-capture/x64-linux/audio-capture.node
-error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/jkxfm0gl3gl88l6sxpx9yml40b0bbs7h-cherry-studio-1.8.3/opt/cherry-studio/resources/app.asar.unpacked/node_modules/@img/sharp-linuxmusl-x64/lib/sharp-linuxmusl-x64.node
-error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/jkxfm0gl3gl88l6sxpx9yml40b0bbs7h-cherry-studio-1.8.3/opt/cherry-studio/resources/app.asar.unpacked/node_modules/@img/sharp-libvips-linuxmusl-x64/lib/libvips-cpp.so.8.17.1
-auto-patchelf failed to find all the required dependencies.
-Add the missing dependencies to --libs or use `--ignore-missing=&quot;foo.so.1 bar.so etc.so&quot;`.</pre>
+Unfortunately not, without the fixup I get this issue https://github.com/NixOS/nixpkgs/pull/500850#issuecomment-4078394112
+I spent a lot of time trying to get it working, but no luck 😔 If you have some ideas for a different approach, I'm happy to try though!
