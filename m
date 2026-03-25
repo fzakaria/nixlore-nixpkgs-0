@@ -1,27 +1,41 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4-{mac,qt,qt5}: enable mac gui
-Date: Wed, 25 Mar 2026 21:38:34 +0000
-Message-ID: <500850.rc2991207138@nixpkgs.nixlore.dev>
-In-Reply-To: <500850.rc2989932311@nixpkgs.nixlore.dev>
-References: <500850@nixpkgs.nixlore.dev> <500850.rc2989932311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] litestream: 0.3.14 -> 0.5.10
+Date: Wed, 25 Mar 2026 22:59:39 +0000
+Message-ID: <500605.c4130370601@nixpkgs.nixlore.dev>
+In-Reply-To: <500605@nixpkgs.nixlore.dev>
+References: <500605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#discussion_r2991207138
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500605#issuecomment-4130370601
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-> @@ -164,28 +184,43 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # basename libiconv.2.dylib into a single bundled file. libintl is linked
-> +    # against Darwin libiconv's ABI (_iconv), while libpsl pulls GNU libiconv
-> +    # (_libiconv) into the closure. Point libintl back at the Darwin store path
-> +    # to avoid the basename collision inside the app bundle.
-> +    install_name_tool \
-> +      -change @rpath/libiconv.2.dylib ${libiconv}/lib/libiconv.2.dylib \
-> +      $out/Applications/Transmission.app/Contents/MacOS/libintl.8.dylib
->    '';
+## `nixpkgs-review` result
 
-It’s usually a matter of doing less: just allowing the compiled binary that links to libraries in the store to be copied directly into the `.app` rather than chasing the `.dylib`s to copy in. Usually people use a separate tool for the latter.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500605`
+Commit: `68f8d064842d1ad59fed1c86c833aa5bd4e9932d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- litestream
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- litestream
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- litestream
