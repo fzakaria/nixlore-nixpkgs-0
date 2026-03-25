@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailutils: 3.19 -> 3.21
-Date: Wed, 25 Mar 2026 14:04:58 +0000
-Message-ID: <502793.c4126877766@nixpkgs.nixlore.dev>
-In-Reply-To: <502793@nixpkgs.nixlore.dev>
-References: <502793@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sequoia-wot
+Date: Wed, 25 Mar 2026 14:12:17 +0000
+Message-ID: <503053.c4126929732@nixpkgs.nixlore.dev>
+In-Reply-To: <503053@nixpkgs.nixlore.dev>
+References: <503053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502793#issuecomment-4126877766
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503053#issuecomment-4126929732
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tests pass for me without nss_wrapper on both x86_64-linux and aarch64-linux. Are you sure there isn't something wrong with your own sandbox configuration?
+Thanks for the issue. A fix is available in:
 
-I'm using nix 2.34.1 ... I very much hope this isn't Nix version dependent, or that I mis-diagnosed something.
+- https://github.com/NixOS/nixpkgs/pull/503388
