@@ -1,17 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wolfssl: 5.8.4 -> 5.9.0
-Date: Wed, 25 Mar 2026 13:00:12 +0000
-Message-ID: <502646.c4126422452@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 13:01:41 +0000
+Message-ID: <502646.closed.1774443701@nixpkgs.nixlore.dev>
 In-Reply-To: <502646@nixpkgs.nixlore.dev>
 References: <502646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502646#issuecomment-4126422452
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thanks, that is very good to know!
-
-I'll change it to `staging-nixos` once again.
+Closed without merging.
