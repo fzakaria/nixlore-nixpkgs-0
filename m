@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencode-desktop: fix build
-Date: Wed, 25 Mar 2026 18:21:19 +0000
-Message-ID: <503261.rc2990161033@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 18:23:51 +0000
+Message-ID: <503261.rc2990176055@nixpkgs.nixlore.dev>
 In-Reply-To: <503261.rc2986139824@nixpkgs.nixlore.dev>
 References: <503261@nixpkgs.nixlore.dev> <503261.rc2986139824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503261#discussion_r2990161033
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503261#discussion_r2990176055
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  strictDeps = true;
 > +  buildInputs = (
 
-Both lists are optional tho.  That's why the params are outside.
+Oops, you're right ! Ignore me.
