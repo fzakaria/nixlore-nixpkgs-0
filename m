@@ -1,15 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.icalendar: 6.3.2 -> 7.1.2
-Date: Tue, 24 Mar 2026 19:10:45 +0000
-Message-ID: <493912.c4120732368@nixpkgs.nixlore.dev>
-In-Reply-To: <493912@nixpkgs.nixlore.dev>
-References: <493912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hooky: init at 1.0.3
+Date: Wed, 25 Mar 2026 04:08:40 +0000
+Message-ID: <493902.c4123061844@nixpkgs.nixlore.dev>
+In-Reply-To: <493902@nixpkgs.nixlore.dev>
+References: <493902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493912#issuecomment-4120732368
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493902#issuecomment-4123061844
+X-GitHub-Login: brandonchinn178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-khal will be compatible with 7.0.2 after #503114
+ping @qweered
