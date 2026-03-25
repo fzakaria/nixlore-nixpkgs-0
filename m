@@ -1,95 +1,81 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] rstudio: 2026.01.0+392 -> 2026.01.1+403, change pname to lowercase
-Date: Wed, 25 Mar 2026 20:06:47 +0000
-Message-ID: <503493.patch.0af4fabe71a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] linuxPackages.openafs: Patch for Linux kernel 6.19
+Date: Wed, 25 Mar 2026 20:06:48 +0000
+Message-ID: <503493.patch.ee8a63928546@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/0af4fabe71a08135ec5bd9594c92adfa9aa115d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/ee8a639285462bcb73076ee478ea31e3356abb1b
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a08860ec7c630b78ec010e694b5641e09f9d168)
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit 10f366744ef6fd77c07c4e826b45742da275f855)
 ---
- pkgs/by-name/rs/rstudio/package.nix | 32 ++++++++++++++---------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/servers/openafs/1.8/module.nix | 42 ++++++++++++++++++++++-------
+ 1 file changed, 33 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
-index 46ef10ce86b7..8298a13f95fc 100644
---- a/pkgs/by-name/rs/rstudio/package.nix
-+++ b/pkgs/by-name/rs/rstudio/package.nix
-@@ -83,21 +83,21 @@ let
-     ln -s ${quarto}/share $out/share
-   '';
- in
--stdenv.mkDerivation rec {
--  pname = "RStudio";
--  version = "2026.01.0+392";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rstudio";
-+  version = "2026.01.1+403";
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index d91eadd91164..6d4f1619e1bc 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -43,23 +43,47 @@ stdenv.mkDerivation {
+       url = "https://github.com/openafs/openafs/commit/eb6753d93b930ad7d65772a9751117f6969a5e92.patch";
+       hash = "sha256-97/MdG9DrHEtOKCRLCTgl6ZEtqLUsaNs9LcAzcyrTF4=";
+     })
+-    # Linux: mount_nodev removed, use new mount API
++    # Linux: Use get_tree_nodev
+     (fetchpatch {
+-      url = "https://gerrit.openafs.org/changes/16646/revisions/93db75395149e1f0dbdc3a0572f58449dd9da98d/patch";
++      url = "https://gerrit.openafs.org/changes/16646/revisions/d8202bcd24c90cfef138e54264355d242d8f2f2a/patch";
+       decode = "base64 -d";
+-      hash = "sha256-5eYliZV3WPjbQ3WGvZuqzeu060MHRof2yozSWPn+Njg=";
++      hash = "sha256-lj7tRCrgWFPFsd5cMg9CQAFOx3VYUf3fS4JGNyAgnWk=";
+     })
+-    # Linux: Rename LINUX_WRITEPAGES_USES_FOLIOS
++    # Linux: Introduce LINUX_WRITE_CACHE_PAGES_USES_FOLIOS
+     (fetchpatch {
+-      url = "https://gerrit.openafs.org/changes/16650/revisions/1e5801afe3069a9ca586c745ae1e26feb8f1048f/patch";
++      url = "https://gerrit.openafs.org/changes/16650/revisions/cef9524c481520040dc93a02f5df9cd9eb8907a2/patch";
+       decode = "base64 -d";
+-      hash = "sha256-qtqe64qhRwNBwfKkGhuEAKFDMFDirFxz9M0Wvtk+r1Q=";
++      hash = "sha256-SUJxhIL1vNDS8IO6GVGQ8aZOa6XabR3qFfTzWV6umao=";
+     })
+-    # Linux: Don't use write_cache_pages for writepages
++    # Linux: Avoid write_cache_pages() for ->writepages()
+     (fetchpatch {
+-      url = "https://gerrit.openafs.org/changes/16648/revisions/652674cec6c6c7349709dc080b6a2db3253424e6/patch";
++      url = "https://gerrit.openafs.org/changes/16648/revisions/dd83364354692eaa323b246df17fec2a3f11057d/patch";
+       decode = "base64 -d";
+-      hash = "sha256-5T4hOge3U5uk3NSFxocYEjgfXU1Se5FkQk2rCRZDlfU=";
++      hash = "sha256-3hPqwfkpRkS/XXmWjl+zy4KmVL8RkBuhmC+O0D/h85U=";
++    })
++    # Linux: Move afs_root()/afs_fill_super() in osi_vfsops
++    (fetchpatch {
++      url = "https://gerrit.openafs.org/changes/16673/revisions/dfd3e87daf227884fa0da7bbab83db1b9de9b882/patch";
++      decode = "base64 -d";
++      hash = "sha256-mWv/C5Yus4EZFrsQObCiOGA3nO2DAl1JWm8+YMHaabA=";
++    })
++    # Linux: Use sockaddr_unsized for socket->ops->bind
++    (fetchpatch {
++      url = "https://gerrit.openafs.org/changes/16683/revisions/1a5864a5ff777142de3110a6e7848fd5769f933a/patch";
++      decode = "base64 -d";
++      hash = "sha256-lHRxDUIyFZNAvJ8J+4SfP9ETU/wnjGh6s5E+bmrQG08=";
++    })
++    # Linux: Pass 3rd parameter to filemap_alloc_folio()
++    (fetchpatch {
++      url = "https://gerrit.openafs.org/changes/16684/revisions/870e0aeb9d6f26a814ee38ce1becf12b562b7fa1/patch";
++      decode = "base64 -d";
++      hash = "sha256-DZfi6OK9TYovwmYNrgI+WxGS13cQjdGODlSn3rQO/Gk=";
++    })
++    # Linux: implement aops->migrate_folio
++    (fetchpatch {
++      url = "https://gerrit.openafs.org/changes/16689/revisions/6d294581969039eea65c974c3a8c565917df9c6a/patch";
++      decode = "base64 -d";
++      hash = "sha256-XXzrDfoG4BbEDp6C4TElN0+3ytTu4VP5goDiZlq8DjU=";
+     })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "rstudio";
-     repo = "rstudio";
--    tag = "v${version}";
--    hash = "sha256-Q79uoNKh4plRFTe3uOTr27Hh/fMMkCbRPveZyq7cHQk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-s+t48LLvxdit6US6MB4DvpEZtUY6SSK5Qha1k4VW0Qk=";
-   };
- 
-   # sources fetched into _deps via cmake's FetchContent
-   extSrcs = stdenv.mkDerivation {
--    name = "${pname}-${version}-ext-srcs";
--    inherit src;
-+    name = "rstudio-${finalAttrs.version}-ext-srcs";
-+    inherit (finalAttrs) src;
- 
-     nativeBuildInputs = [
-       cacert
-@@ -192,10 +192,10 @@ stdenv.mkDerivation rec {
-     # on Darwin, cmake uses find_library to locate R instead of using the PATH
-     NIX_LDFLAGS = "-L${R}/lib/R/lib";
- 
--    RSTUDIO_VERSION_MAJOR = lib.versions.major version;
--    RSTUDIO_VERSION_MINOR = lib.versions.minor version;
--    RSTUDIO_VERSION_PATCH = lib.versions.patch version;
--    RSTUDIO_VERSION_SUFFIX = "+" + toString (lib.tail (lib.splitString "+" version));
-+    RSTUDIO_VERSION_MAJOR = lib.versions.major finalAttrs.version;
-+    RSTUDIO_VERSION_MINOR = lib.versions.minor finalAttrs.version;
-+    RSTUDIO_VERSION_PATCH = lib.versions.patch finalAttrs.version;
-+    RSTUDIO_VERSION_SUFFIX = "+" + toString (lib.tail (lib.splitString "+" finalAttrs.version));
-   };
- 
-   patches = [
-@@ -246,9 +246,9 @@ stdenv.mkDerivation rec {
-   makeCacheWritable = true;
- 
-   npmDeps = fetchNpmDeps {
--    name = "rstudio-${version}-npm-deps";
--    inherit src;
--    postPatch = "cd ${npmRoot}";
-+    name = "rstudio-${finalAttrs.version}-npm-deps";
-+    inherit (finalAttrs) src;
-+    postPatch = "cd ${finalAttrs.npmRoot}";
-     hash = "sha256-7gXLCFhan/TCTlc2okMWuWzfRYXmuwcqhmGKAqJOEM0=";
-   };
- 
-@@ -359,7 +359,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/rstudio/rstudio/tree/${src.rev}/version/news";
-+    changelog = "https://github.com/rstudio/rstudio/tree/${finalAttrs.src.rev}/version/news";
-     description = "Set of integrated tools for the R language";
-     homepage = "https://www.rstudio.com/";
-     license = lib.licenses.agpl3Only;
-@@ -372,4 +372,4 @@ stdenv.mkDerivation rec {
-     # rstudio-server on darwin is only partially supported by upstream
-     platforms = lib.platforms.linux ++ lib.optionals (!server) lib.platforms.darwin;
-   };
--}
-+})
