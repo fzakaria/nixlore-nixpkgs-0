@@ -1,33 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
-Date: Wed, 25 Mar 2026 23:25:02 +0000
-Message-ID: <503470.rc2991630879@nixpkgs.nixlore.dev>
-In-Reply-To: <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
-References: <503470@nixpkgs.nixlore.dev> <503470.patch.793131bb17e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cernlib: 2024.06.12.0 -> 2025.09.18.4
+Date: Wed, 25 Mar 2026 23:26:39 +0000
+Message-ID: <503220.merged.1774481199@nixpkgs.nixlore.dev>
+In-Reply-To: <503220@nixpkgs.nixlore.dev>
+References: <503220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#discussion_r2991630879
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503220
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix b/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +    ];
-> +    hash = "sha256-hdilSmsD8DSSvY4R7iixFhgl7putQiFl85qqyJG6PjM=";
-> +  };
-> +in
-> +(
-> +  (buildMozillaMach {
-> +    pname = "mullvad-browser";
-> +    inherit version src;
-
-```suggestion
-    inherit src;
-    version = "140.9.0esr";
-    packageVersion = version;
-```
-
-I'm pretty sure this is necessary to make sure `buildMozillaMach` does all the right things.
+Merged into master as 71783038fb64efa841eae6def376c178195802df.
