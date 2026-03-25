@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-azuretools.vscode-bicep: 0.38.33 -> 0.41.2
-Date: Fri, 20 Mar 2026 07:27:58 +0000
-Message-ID: <464417.merged.1773991678@nixpkgs.nixlore.dev>
-In-Reply-To: <464417@nixpkgs.nixlore.dev>
-References: <464417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rollo-printer: init at 1.8.4
+Date: Wed, 25 Mar 2026 15:23:15 +0000
+Message-ID: <464258.c4127484387@nixpkgs.nixlore.dev>
+In-Reply-To: <464258@nixpkgs.nixlore.dev>
+References: <464258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464417
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464258#issuecomment-4127484387
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a049be4fa8b70af775e9a42dd89b2d7e12b6d46.
+OK, I think we're good for a final review and merge now.
