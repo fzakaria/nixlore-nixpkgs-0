@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gnuradioMinimal.pkgs.osmosdr: make it possible to disable features
-Date: Wed, 04 Mar 2026 13:08:46 +0000
-Message-ID: <433777.merged.1772629726@nixpkgs.nixlore.dev>
-In-Reply-To: <433777@nixpkgs.nixlore.dev>
-References: <433777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.acme: init at 0.4.1
+Date: Wed, 25 Mar 2026 09:59:06 +0000
+Message-ID: <433676.c4125219606@nixpkgs.nixlore.dev>
+In-Reply-To: <433676@nixpkgs.nixlore.dev>
+References: <433676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433777
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433676#issuecomment-4125219606
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8802d67160518b251b89d915c52ff02700416d99.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2885
