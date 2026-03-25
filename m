@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubihsm-shell: 2.7.1 -> 2.7.2
-Date: Wed, 25 Mar 2026 11:46:03 +0000
-Message-ID: <503346.patch.1d5a9126a283@nixpkgs.nixlore.dev>
-In-Reply-To: <503346@nixpkgs.nixlore.dev>
-References: <503346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.58.3 -> 0.62.0
+Date: Wed, 25 Mar 2026 11:48:08 +0000
+Message-ID: <503244.c4125956229@nixpkgs.nixlore.dev>
+In-Reply-To: <503244@nixpkgs.nixlore.dev>
+References: <503244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503346/commits/1d5a9126a2837d49230d435724410957e8899c21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503244#issuecomment-4125956229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yu/yubihsm-shell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Munksgaard wants to merge this PR.
 
-diff --git a/pkgs/by-name/yu/yubihsm-shell/package.nix b/pkgs/by-name/yu/yubihsm-shell/package.nix
-index f9214e5c4231..8412e073e881 100644
---- a/pkgs/by-name/yu/yubihsm-shell/package.nix
-+++ b/pkgs/by-name/yu/yubihsm-shell/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yubihsm-shell";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "Yubico";
-     repo = "yubihsm-shell";
-     rev = finalAttrs.version;
--    hash = "sha256-/hmG7yVxCVTrpmm/S7oDKQQyXIEO+S5D9wMTc7oW9Io=";
-+    hash = "sha256-qWz9fWhwNObvHERvJTWSN3DQsaPNnPEp4SEdYQvFAlY=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Munksgaard is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Munksgaard is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
