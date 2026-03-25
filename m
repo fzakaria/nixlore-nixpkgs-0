@@ -1,15 +1,29 @@
-From: "mkuennek" <mkuennek@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64-darwin: dotnet-sdk 8.0.419 aborts in ICU during `dotnet --info` (breaks wrapped installCheck)
-Date: Wed, 25 Mar 2026 11:30:41 +0000
-Message-ID: <502224.c4125849057@nixpkgs.nixlore.dev>
-In-Reply-To: <502224@nixpkgs.nixlore.dev>
-References: <502224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qtile: enable (most) tests
+Date: Wed, 25 Mar 2026 13:00:09 +0000
+Message-ID: <502350.rc2988062269@nixpkgs.nixlore.dev>
+In-Reply-To: <502350.rc2979932483@nixpkgs.nixlore.dev>
+References: <502350@nixpkgs.nixlore.dev> <502350.rc2979932483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502224#issuecomment-4125849057
-X-GitHub-Login: mkuennek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502350#discussion_r2988062269
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having the same issue with 10.0.201. The issue first appeared after update to macOS 26.4
+> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+> @@ -105,7 +120,72 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    # Probably won't work in the Nix sandbox due to `xcffib.ConnectionException`
+> +    "test_urgent_hook_fire"
+> +
+> +    # require svg support for gdk-pixbuf
+> +    # Pixbuf error: Unrecognized image file format
+> +    "test_get_cairo_surface"
+> +    "TestImg"
+> +    "test_images_good"
+
+> nope, does not work :<
+
+Adding `librsvg` to `checkInputs` (host platform's dependencies for tests) makes these tests succeed. (I just checked that locally).
