@@ -1,19 +1,29 @@
-From: "iamlyth" <iamlyth@users.noreply.github.com>
+From: "cmspam" <cmspam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vlc: bluraylib changes break aacs
-Date: Tue, 24 Mar 2026 13:46:34 +0000
-Message-ID: <491989.c4118450525@nixpkgs.nixlore.dev>
-In-Reply-To: <491989@nixpkgs.nixlore.dev>
-References: <491989@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6.6's Spectacle OCR not working despite tesseract being installed.
+Date: Wed, 25 Mar 2026 12:04:00 +0000
+Message-ID: <491913.c4126046410@nixpkgs.nixlore.dev>
+In-Reply-To: <491913@nixpkgs.nixlore.dev>
+References: <491913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491989#issuecomment-4118450525
-X-GitHub-Login: iamlyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491913#issuecomment-4126046410
+X-GitHub-Login: cmspam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incorrect pull request listed for source of issue: 
+Is it just me or did this stop working at some point?
+I have my languages enabled for the override in environment.systemPackages:
 
-https://github.com/nixos/nixpkgs/pull/370686
+```
+    (kdePackages.spectacle.override {
+      tesseractLanguages = [
+        "eng"
+        "jpn"
+        "jpn_vert"
+        "mon"
+      ];
+    })
+```
 
-This is the change that no longer works for me
+This used to work. But at some point it seems to no longer work... at least in my case, spectacle doesn't recognize the tesseract languages being available.
