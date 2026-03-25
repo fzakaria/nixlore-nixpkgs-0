@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission_4-{mac,qt,qt5}: enable mac gui
-Date: Wed, 25 Mar 2026 21:09:06 +0000
-Message-ID: <500850.rc2991063192@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 21:13:11 +0000
+Message-ID: <500850.rc2991081375@nixpkgs.nixlore.dev>
 In-Reply-To: <500850.rc2989932311@nixpkgs.nixlore.dev>
 References: <500850@nixpkgs.nixlore.dev> <500850.rc2989932311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#discussion_r2991063192
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#discussion_r2991081375
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      $out/Applications/Transmission.app/Contents/MacOS/libintl.8.dylib
 >    '';
 
-That looks like it’s still trying to bundle the libraries in `Transmission.app`, right? We can just skip that step and reference them from the Nix store.
+Tried that too by changing the copy to just linking, but kept running into cmake issues that produced only a generic failure. (I'm sure it's doable somehow)
+I'll give it one more push today...
