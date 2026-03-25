@@ -1,37 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zvbi: disable tests on musl
-Date: Wed, 25 Mar 2026 12:40:45 +0000
-Message-ID: <503355.patch.ad64bdfc3171@nixpkgs.nixlore.dev>
-In-Reply-To: <503355@nixpkgs.nixlore.dev>
-References: <503355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.49.0 -> 0.51.2
+Date: Wed, 25 Mar 2026 12:40:58 +0000
+Message-ID: <503106.r4006354653@nixpkgs.nixlore.dev>
+In-Reply-To: <503106@nixpkgs.nixlore.dev>
+References: <503106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503355/commits/ad64bdfc3171cc9030adb9d53548da65c7580592
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503106#pullrequestreview-4006354653
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 576488560054 ("zvbi: enable doCheck")
----
- pkgs/by-name/zv/zvbi/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
-index 6652fb1b4f0b..8307fdba361d 100644
---- a/pkgs/by-name/zv/zvbi/package.nix
-+++ b/pkgs/by-name/zv/zvbi/package.nix
-@@ -49,7 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && !stdenv.hostPlatform.isDarwin;
-+  doCheck =
-+    stdenv.buildPlatform.canExecute stdenv.hostPlatform
-+    && !stdenv.hostPlatform.isDarwin
-+    &&
-+      # musl does not support TZDIR, used by the tzdata setup hook.
-+      !stdenv.hostPlatform.isMusl;
- 
-   passthru = {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+Reviewed-by: DaVinci42 <DaVinci42@users.noreply.github.com>
