@@ -1,36 +1,48 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] dprint: skip non-release tags in updateScript
-Date: Wed, 25 Mar 2026 20:07:38 +0000
-Message-ID: <503493.patch.796884fb8151@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] dprint: 0.52.1 -> 0.53.0
+Date: Wed, 25 Mar 2026 20:07:39 +0000
+Message-ID: <503493.patch.d776b3f3e1ff@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/796884fb81517ae20447c60a01d4ac0d03c7803f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/d776b3f3e1ff352877bfdfee9b4de75ad9e0fae3
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ade64eea52a1f750c9a00e567bebbb2dbbd9ca1d)
+Release: https://github.com/dprint/dprint/releases/tag/0.53.0
+
+Diff: https://github.com/dprint/dprint/compare/0.52.1...0.53.0
+(cherry picked from commit 5a0620431f2b6f270f05fa2646102c1dd127b683)
 ---
- pkgs/by-name/dp/dprint/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/dp/dprint/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 9a7226cea5e1..6598b970c9c2 100644
+index 6598b970c9c2..03d5a8bc0b03 100644
 --- a/pkgs/by-name/dp/dprint/package.nix
 +++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -79,7 +79,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckKeepEnvironment = [ "HOME" ];
+@@ -12,7 +12,7 @@
  
-   passthru = {
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      # Follow upstream's release policy. Git tags are not enough for this package:
-+      # https://github.com/dprint/dprint/issues/1113
-+      extraArgs = [ "--use-github-releases" ];
-+    };
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dprint";
+-  version = "0.52.1";
++  version = "0.53.0";
+ 
+   # Prefer repository rather than crate here
+   #   - They have Cargo.lock in the repository
+@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "dprint";
+     repo = "dprint";
+     tag = finalAttrs.version;
+-    hash = "sha256-CV0txMWYL9s11pA59D/RCt/s8GZ9LpUqOpEhK0yOhfA=";
++    hash = "sha256-4LtE/r/qUiZb4bOph/XEx+U0g11fvyX/nKZh8Ikt0SQ=";
    };
  
-   meta = {
+-  cargoHash = "sha256-ca5e5wWRfMz+qCMbAUlMls8u+txcHgZ0R9dzN+dm1L4=";
++  cargoHash = "sha256-BV+hyiuIvn811E1y0IWOTkjtEpH/l6drWHXeMIXeOWk=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
