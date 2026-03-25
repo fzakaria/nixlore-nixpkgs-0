@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysaunum: 0.5.0 -> 0.6.0
-Date: Wed, 25 Mar 2026 12:38:05 +0000
-Message-ID: <503354.patch.1ea14203528d@nixpkgs.nixlore.dev>
-In-Reply-To: <503354@nixpkgs.nixlore.dev>
-References: <503354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.49.0 -> 0.51.2
+Date: Wed, 25 Mar 2026 12:39:51 +0000
+Message-ID: <503106.c4126280457@nixpkgs.nixlore.dev>
+In-Reply-To: <503106@nixpkgs.nixlore.dev>
+References: <503106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503354/commits/1ea14203528d3964d3c9d7c07a145cd3b9a8776c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503106#issuecomment-4126280457
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysaunum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pysaunum/default.nix b/pkgs/development/python-modules/pysaunum/default.nix
-index 9c97b665b580..b3b5c32ba3b6 100644
---- a/pkgs/development/python-modules/pysaunum/default.nix
-+++ b/pkgs/development/python-modules/pysaunum/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysaunum";
--  version = "0.5.0";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mettolen";
-     repo = "pysaunum";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0O/U79265YCr3iauVxXL0NRjVy7TZhlfUV3idfYa3fc=";
-+    hash = "sha256-pyyiuBJ95bnhsM3X/jPdxepP/S0kx3MVJHwKUPXRBzM=";
-   };
- 
-   build-system = [ setuptools ];
+@NixOS/nixpkgs-merge-bot merge
