@@ -1,13 +1,13 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jellyseerr: rename jellyseerr to seerr
-Date: Wed, 25 Mar 2026 12:21:12 +0000
-Message-ID: <500782.rc2987836188@nixpkgs.nixlore.dev>
-In-Reply-To: <500782.patch.849bac24f8d1@nixpkgs.nixlore.dev>
-References: <500782@nixpkgs.nixlore.dev> <500782.patch.849bac24f8d1@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 12:24:45 +0000
+Message-ID: <500782.rc2987854879@nixpkgs.nixlore.dev>
+In-Reply-To: <500782.rc2987836188@nixpkgs.nixlore.dev>
+References: <500782@nixpkgs.nixlore.dev> <500782.rc2987836188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#discussion_r2987836188
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500782#discussion_r2987854879
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -- [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as [services.jellyseerr](#opt-services.jellyseerr.enable).
 > +- [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as `services.jellyseerr`.
 
-Does it make sense to update this ? the repo is redirected
+I think it does make sense to update it. I don't know exactly how they work but IIUC GitHub redirects aren't necessarily forever and are relatively easy to break. If we know it redirects we should use the target. Although a better site overall is probably https://seerr.dev/ rather than GitHub.
