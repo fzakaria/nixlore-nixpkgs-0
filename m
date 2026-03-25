@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nglview: fix build
-Date: Wed, 25 Mar 2026 08:11:30 +0000
-Message-ID: <502634.rc2986507676@nixpkgs.nixlore.dev>
-In-Reply-To: <502634.rc2983123717@nixpkgs.nixlore.dev>
-References: <502634@nixpkgs.nixlore.dev> <502634.rc2983123717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.8.4 -> 5.9.0
+Date: Wed, 25 Mar 2026 09:21:18 +0000
+Message-ID: <502646.c4124985055@nixpkgs.nixlore.dev>
+In-Reply-To: <502646@nixpkgs.nixlore.dev>
+References: <502646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502634#discussion_r2986507676
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502646#issuecomment-4124985055
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nglview/default.nix b/pkgs/development/python-modules/nglview/default.nix
-> @@ -18,32 +17,23 @@
-> [...]
-> +    hash = "sha256-LAz/LFseKgpy4zkwh85ErgMIUkxapflTV4EtPtvCboM=";
->    };
-> 
-> +  nativeBuildInputs = [
-> +    pythonRelaxDepsHook
-> +  ];
-> +
-> +  pythonRelaxDeps = [ "numpy" ];
-
-Than add a commentary to the package declaration.
+Why not target `staging-nixos` to get to master earlier?  Am I missing something?
