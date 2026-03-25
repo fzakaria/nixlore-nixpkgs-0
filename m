@@ -1,27 +1,51 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Wed, 25 Mar 2026 12:58:50 +0000
-Message-ID: <500271.rc2988053426@nixpkgs.nixlore.dev>
-In-Reply-To: <500271.rc2987854569@nixpkgs.nixlore.dev>
-References: <500271@nixpkgs.nixlore.dev> <500271.rc2987854569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assetripper: 1.3.10 -> 1.3.12
+Date: Wed, 25 Mar 2026 13:00:22 +0000
+Message-ID: <500114.c4126423542@nixpkgs.nixlore.dev>
+In-Reply-To: <500114@nixpkgs.nixlore.dev>
+References: <500114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#discussion_r2988053426
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500114#issuecomment-4126423542
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -69,236 +83,428 @@ let
-> [...]
-> +
-> +                  See <https://doc.dovecot.org/2.4.2/core/summaries/settings.html#pop3_uidl_format>.
-> +                '';
-> +                type = nullOr str;
-> +              };
-> +
-> +              auth_mechanisms = mkOption {
-> +                default = ["plain login"];
+## `nixpkgs-review` result
 
-Oh oops, that’s a mistake. That’s what I wanted to write.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 500114`
+Commit: [`46b409f34cb4be05d1faa1468481fbda3def434c`](https://github.com/NixOS/nixpkgs/commit/46b409f34cb4be05d1faa1468481fbda3def434c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46b409f34cb4be05d1faa1468481fbda3def434c..pull/500114/head))
+Merge: [`a610d645c57fd5780a2f8453c5adf5e25b25548d`](https://github.com/NixOS/nixpkgs/commit/a610d645c57fd5780a2f8453c5adf5e25b25548d)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/23541798692
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- assetripper
