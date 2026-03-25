@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridtracker2: 2.260111.0 -> 2.260323.0
-Date: Wed, 25 Mar 2026 06:51:08 +0000
-Message-ID: <495157.c4124212134@nixpkgs.nixlore.dev>
-In-Reply-To: <495157@nixpkgs.nixlore.dev>
-References: <495157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdarr: 2.58.02 -> 2.66.01
+Date: Wed, 25 Mar 2026 06:56:05 +0000
+Message-ID: <495458.c4124231279@nixpkgs.nixlore.dev>
+In-Reply-To: <495458@nixpkgs.nixlore.dev>
+References: <495458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495157#issuecomment-4124212134
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495458#issuecomment-4124231279
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cryolitia wants to merge this PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Cryolitia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Cryolitia is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6621
