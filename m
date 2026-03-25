@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maddy: 0.8.2 -> 0.9.2
-Date: Wed, 25 Mar 2026 13:55:21 +0000
-Message-ID: <503383.patch.cb97e897914e@nixpkgs.nixlore.dev>
-In-Reply-To: <503383@nixpkgs.nixlore.dev>
-References: <503383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hugo: 0.158.0 -> 0.159.0
+Date: Wed, 25 Mar 2026 13:56:43 +0000
+Message-ID: <503384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503383/commits/cb97e897914ec1fdc61548bd5e204dba7bdea5ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503384
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release: https://github.com/gohugoio/hugo/releases/tag/v0.159.0
+Diff: https://github.com/gohugoio/hugo/compare/v0.158.0...v0.159.0
 
-diff --git a/pkgs/by-name/ma/maddy/package.nix b/pkgs/by-name/ma/maddy/package.nix
-index e8a523ecd06e..cb05c5c4bf0f 100644
---- a/pkgs/by-name/ma/maddy/package.nix
-+++ b/pkgs/by-name/ma/maddy/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "maddy";
--  version = "0.8.2";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "foxcpp";
-     repo = "maddy";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-+tj2h1rAdr0SPgLGGzVf5sdFmhcwY76fkMm2P/gYFuo=";
-+    sha256 = "sha256-sJREwnytaQqIXddBhqvtyXD8hvmnJxUtj/SdwLOaFOs=";
-   };
- 
--  vendorHash = "sha256-+xsG7z2wSxoZ1vEJIDBtwDMiU7zKCtZOsYPUhv6HMpQ=";
-+  vendorHash = "sha256-So7V4qTowd/A4Go/UHblBU2LwbIlBvoDfouXvxO9ulA=";
- 
-   tags = [ "libpam" ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503384
+base-commit: 3576d07e300079de02aa6a74eeef879d1f288968
