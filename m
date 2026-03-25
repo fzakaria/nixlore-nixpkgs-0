@@ -1,34 +1,63 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.8.3 -> 0.8.5
-Date: Wed, 25 Mar 2026 20:04:18 +0000
-Message-ID: <503453.c4129426018@nixpkgs.nixlore.dev>
-In-Reply-To: <503453@nixpkgs.nixlore.dev>
-References: <503453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache.links: pass through hardening-related flags
+Date: Wed, 25 Mar 2026 20:05:12 +0000
+Message-ID: <503139.c4129431365@nixpkgs.nixlore.dev>
+In-Reply-To: <503139@nixpkgs.nixlore.dev>
+References: <503139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503453#issuecomment-4129426018
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503139#issuecomment-4129431365
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Here's a small flake that reproduces the issue:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+{
+  inputs = {
+    nixpkgs.url    = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-pr.url = "github:NixOS/nixpkgs/pull/503139/head";
+  };
 
-Command: `nixpkgs-review pr 503453`
-Commit: `ac8588d9fe95cd4b6ec7e778aaa34bd1a4b5f23e`
+  outputs = { self, nixpkgs, nixpkgs-pr }:
+    let
+      system = "x86_64-linux";
 
----
-### `x86_64-linux`
+      # brokenStdenv wraps the riscv64 cross-compiler with ccache and then
+      # enables the "shadowstack" hardening flag, which maps to
+      # -fcf-protection=return (x86 only).
+      mkRepro = pkgs:
+        let
+          crossPkgs    = pkgs.pkgsCross.riscv64;
+          crossCC      = crossPkgs.stdenv.cc;
+          ccacheCC     = pkgs.ccacheWrapper.override { cc = crossCC; };
+          brokenStdenv = crossPkgs.stdenv.override { cc = ccacheCC; };
+        in
+        brokenStdenv.mkDerivation {
+          name = "repro";
+          hardeningEnable = [ "shadowstack" ];
+          src = pkgs.writeText "hello.c" ''
+            int main(void) { return 0; }
+          '';
+          unpackPhase  = "cp $src hello.c";
+          buildPhase   = "$CC -o hello hello.c";
+          installPhase = "mkdir -p $out/bin && mv hello $out/bin/";
+        };
+    in
+    {
+      packages.${system} = {
+        # Fails: cc1: error: '-fcf-protection' is not compatible with this target
+        without-fix = mkRepro nixpkgs.legacyPackages.${system};
 
-  :white_check_mark: 1 package built:
+        # Succeeds: hardeningUnsupportedFlags is propagated, hardening is suppressed
+        with-fix    = mkRepro nixpkgs-pr.legacyPackages.${system};
 
-- cargo-llvm-cov
+        default = self.packages.${system}.without-fix;
+      };
+    };
+}
+```
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-llvm-cov
+A slightly convoluted example, but the case in which I encountered it (Intels LLVM fork) requires multi-hour long builds ^^'
