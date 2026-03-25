@@ -1,93 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lasuite-meet: 1.11.0 -> 1.12.0
-Date: Wed, 25 Mar 2026 06:59:38 +0000
-Message-ID: <503275.patch.00cd194f78dd@nixpkgs.nixlore.dev>
-In-Reply-To: <503275@nixpkgs.nixlore.dev>
-References: <503275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnutar: enable strictDeps, cleanup
+Date: Wed, 25 Mar 2026 07:00:44 +0000
+Message-ID: <503199.rc2986209200@nixpkgs.nixlore.dev>
+In-Reply-To: <503199.patch.0fbb9827f2ed@nixpkgs.nixlore.dev>
+References: <503199@nixpkgs.nixlore.dev> <503199.patch.0fbb9827f2ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503275/commits/00cd194f78ddfba65d02c60a8ec50c472503e034
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199#discussion_r2986209200
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/suitenumerique/meet/compare/v1.11.0...v1.12.0
+> diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
+> @@ -76,14 +77,11 @@ stdenv.mkDerivation rec {
+>        pipes), it can even access remote devices or files (as
+>        archives).
+>      '';
+> -    homepage = "https://www.gnu.org/software/tar/";
+> -
+> +    homepage = "https://www.gnu.org/software/tar";
 
-Changelog: https://github.com/suitenumerique/meet/blob/v1.12.0/CHANGELOG.md
----
- pkgs/by-name/la/lasuite-meet/gh1199.patch | 32 -----------------------
- pkgs/by-name/la/lasuite-meet/package.nix  |  8 ++----
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/by-name/la/lasuite-meet/gh1199.patch
-
-diff --git a/pkgs/by-name/la/lasuite-meet/gh1199.patch b/pkgs/by-name/la/lasuite-meet/gh1199.patch
-deleted file mode 100644
-index 8545a1f6d108..000000000000
---- a/pkgs/by-name/la/lasuite-meet/gh1199.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--From cacd75fc0aeba7cf1733193c28c6118e2c249999 Mon Sep 17 00:00:00 2001
--From: Martin Weinelt <hexa@darmstadt.ccc.de>
--Date: Tue, 24 Mar 2026 16:07:00 +0100
--Subject: [PATCH] =?UTF-8?q?=F0=9F=90=9B(backend):=20fix=20module=20inclusi?=
-- =?UTF-8?q?on=20with=20uv-build?=
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--After migrating to uv-build only the module matching the project name was
--included in sdist/wheel packages. Without a src layout additional modules
--need to be tracked manually to ship them in built packages.
-----
-- pyproject.toml | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/pyproject.toml b/pyproject.toml
--index 1f7757146..4a04e995d 100644
----- a/pyproject.toml
--+++ b/pyproject.toml
--@@ -90,6 +90,11 @@ dev = [
-- ]
--
-- [tool.uv.build-backend]
--+module-name = [
--+    "core",
--+    "demo",
--+    "meet"
--+]
-- module-root = ""
-- source-exclude = [
--     "**/tests/**",
-diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
-index 3dc1aa9547ee..6c66b61c6540 100644
---- a/pkgs/by-name/la/lasuite-meet/package.nix
-+++ b/pkgs/by-name/la/lasuite-meet/package.nix
-@@ -13,14 +13,14 @@ in
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "lasuite-meet";
--  version = "1.11.0";
-+  version = "1.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "meet";
-     tag = "v${version}";
--    hash = "sha256-CvpGDfdK1+EJ+Tj9NLrfRfK4VpJVcDqezVJL6ZVdOQ8=";
-+    hash = "sha256-xm9NhsoM4ggLdtULfiUqJkB41n8q6eS8g4Q/zBaKRbs=";
-   };
- 
-   sourceRoot = "source/src/backend";
-@@ -28,10 +28,6 @@ python.pkgs.buildPythonApplication rec {
-   patches = [
-     # Support configuration throught environment variables for SECURE_*
-     ./secure_settings.patch
--    # Fix module inclusion after switching to uv-build
--    # https://github.com/suitenumerique/meet/pull/1199
--    ./gh1199.patch
--
-   ];
- 
-   postPatch = ''
+Without the trailing slash in the URL the browser and server must do/handle two requests instead of one.
