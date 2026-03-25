@@ -1,27 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] healthchecks: 4.0 -> 4.1, add maintainer olduser101
-Date: Wed, 25 Mar 2026 12:58:12 +0000
-Message-ID: <502573.rc2988049644@nixpkgs.nixlore.dev>
-In-Reply-To: <502573.rc2987990800@nixpkgs.nixlore.dev>
-References: <502573@nixpkgs.nixlore.dev> <502573.rc2987990800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.8.4 -> 5.9.0
+Date: Wed, 25 Mar 2026 13:00:12 +0000
+Message-ID: <502646.c4126422452@nixpkgs.nixlore.dev>
+In-Reply-To: <502646@nixpkgs.nixlore.dev>
+References: <502646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502573#discussion_r2988049644
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502646#issuecomment-4126422452
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/healthchecks/package.nix b/pkgs/by-name/he/healthchecks/package.nix
-> @@ -15,14 +15,14 @@ let
-> [...]
->    pyproject = false;
->  
->    src = fetchFromGitHub {
->      owner = "healthchecks";
->      repo = "healthchecks";
->      tag = "v${version}";
-> -    sha256 = "sha256-gRFqtxpXvHtiYApIpYbTVl2GrY4VfYktl58ZLNvzXPs=";
-> +    sha256 = "sha256-zRPMa+AEE/wFP3FiYf+BdS3CduhWyGpvgg6/rlZrk7s=";
+Ah, thanks, that is very good to know!
 
-Can we move to using `hash` instead?
+I'll change it to `staging-nixos` once again.
