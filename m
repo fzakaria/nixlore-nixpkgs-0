@@ -1,17 +1,19 @@
 From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Wed, 25 Mar 2026 22:51:58 +0000
-Message-ID: <446307.c4130341838@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 22:52:49 +0000
+Message-ID: <446307.c4130345264@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4130341838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4130345264
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding a previous comment, I don't see (maybe I'm missing something ?) any use in using DynamicUser while providing a user at the same time, but it adds complexity, so as far as my understanding goes, I'm in support of just letting it go.
+@gaelj 
 
-We could also go the other way around: Removing the user and keeping `DynamicUser` instead. But one of the main reasons why I started to use `DynamicUser=true` is due to this RFC: https://github.com/NixOS/rfcs/blob/master/rfcs/0052-dynamic-ids.md
+> However updating again after that stays blocked:
+
+I've got the feeling that you're being blocked by the community server. Could that be? Maybe due to the many rebuilds, hence often requesting of their server.
