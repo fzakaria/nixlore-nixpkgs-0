@@ -1,40 +1,49 @@
-From: "c6rg0" <gdrozbik08@gmail.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] iaito: 6.0.4 -> 6.0.7
-Date: Wed, 25 Mar 2026 20:06:51 +0000
-Message-ID: <503493.patch.56a06ea301e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] iaito: 6.0.7 -> 6.1.0
+Date: Wed, 25 Mar 2026 20:06:52 +0000
+Message-ID: <503493.patch.a01345c20f29@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/56a06ea301e79d105a32e65f25317908caa81878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/a01345c20f29cc4d610b6986206a17e6abb62a20
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 562887ddf8fdf811c6d24237ccc675f9992ce273)
+(cherry picked from commit ea184790091809def9171699010395267a35a1c0)
 ---
- pkgs/by-name/ia/iaito/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ia/iaito/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ia/iaito/package.nix b/pkgs/by-name/ia/iaito/package.nix
-index 8eb467c7aca3..4edb3551cf30 100644
+index 4edb3551cf30..edfbcb53addf 100644
 --- a/pkgs/by-name/ia/iaito/package.nix
 +++ b/pkgs/by-name/ia/iaito/package.nix
 @@ -11,14 +11,14 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
    pname = "iaito";
--  version = "6.0.4";
-+  version = "6.0.7";
+-  version = "6.0.7";
++  version = "6.1.0";
  
    srcs = [
      (fetchFromGitHub {
        owner = "radareorg";
        repo = "iaito";
        tag = finalAttrs.version;
--      hash = "sha256-99SuUTwHcpyJ5V9Cnanm6ylH3NVgyk3TmDoaFVwFE4E=";
-+      hash = "sha256-sATBtjNboSnk3j1PVm60HZO1MDw1A4FRttVp0M4t+/I=";
+-      hash = "sha256-sATBtjNboSnk3j1PVm60HZO1MDw1A4FRttVp0M4t+/I=";
++      hash = "sha256-nvMx0zbfsphfBgxdQnk+EhRpQnJ2Qv05rF7w+zQUUQg=";
        name = "main";
      })
      (fetchFromGitHub {
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    "-Dwith_qt6=true"
++    (lib.mesonBool "with_qt6" true)
+   ];
+ 
+   postBuild = ''
