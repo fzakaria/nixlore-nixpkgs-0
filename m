@@ -1,38 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "c6rg0" <gdrozbik08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] firefox-esr-140-unwrapped: 140.8.0esr -> 140.9.0esr
-Date: Wed, 25 Mar 2026 20:07:33 +0000
-Message-ID: <503493.patch.052863c2d0ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] uv: 0.9.29 -> 0.9.30
+Date: Wed, 25 Mar 2026 20:07:34 +0000
+Message-ID: <503493.patch.174ce77d2880@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/052863c2d0ba6847e945f0a58196700f1a08a06d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/174ce77d28809e22bc4a277d88126d92566eb9e6
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.9.0/releasenotes/
-(cherry picked from commit cf48e319523c7c5da8f8b3f649614289c7aabbe9)
+(cherry picked from commit 6455023b6adbe18e1f48bc8024a1082b9c5b85be)
 ---
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/uv/uv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 35accab85d56..c920d47bb04c 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 5618eee97a90..e361393a5657 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -18,16 +18,16 @@
  
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.8.0esr";
-+  version = "140.9.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "3baca73c5c264884afa4b1d76ded4417119640e1161b8fed4ca406f0ec44e7f685258f5085f473dc9eff9057a6548a9b59cec3c696358dd1032503aa75f91d05";
-+    sha512 = "bc03fd2a73d00a88bd0a3c9eeaefe618ffb34226fb7bc2fac4a02246ff29fe038423bf77538273ee6fac25fb1e3e4fa98bb522026ae3427a0ad5f41d2ec6ba98";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.9.29";
++  version = "0.9.30";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-HsMZzn7D2C19Uu9xmz4NRaK+cGcoiyJYaAq1Z9f5nwY=";
++    hash = "sha256-PDp7yktF2ek6KVlJvYsLn7VgV1ulgWnjAXKozJW3JKU=";
    };
  
-   meta = {
+-  cargoHash = "sha256-q+LeKIasQwhgAdq0N43cPK/dHkS45tV73tCCvrjnFfA=";
++  cargoHash = "sha256-KoVAUbVheq/x5e7scqf8ZSyC0ZAXlcZJ7svuiuT7NzQ=";
+ 
+   buildInputs = [
+     rust-jemalloc-sys
