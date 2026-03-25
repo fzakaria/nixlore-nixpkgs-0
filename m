@@ -1,53 +1,15 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectx: 0.10.0 -> 0.10.2
-Date: Wed, 25 Mar 2026 15:20:44 +0000
-Message-ID: <503406.patch.3290de00aff6@nixpkgs.nixlore.dev>
-In-Reply-To: <503406@nixpkgs.nixlore.dev>
-References: <503406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird/dashboard: actually set it up correctly
+Date: Wed, 25 Mar 2026 15:21:15 +0000
+Message-ID: <503356.merged.1774452075@nixpkgs.nixlore.dev>
+In-Reply-To: <503356@nixpkgs.nixlore.dev>
+References: <503356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503406/commits/3290de00aff62112e9f2de03a50278ec78e48d54
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503356
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectx/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ku/kubectx/package.nix b/pkgs/by-name/ku/kubectx/package.nix
-index c468f8fbacb5..9e2287753123 100644
---- a/pkgs/by-name/ku/kubectx/package.nix
-+++ b/pkgs/by-name/ku/kubectx/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubectx";
--  version = "0.10.0";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "ahmetb";
-     repo = "kubectx";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LgZz/fRpIf/D3WmRic/P8O+wOrgKbDyAyBWzdOxXjKQ=";
-+    hash = "sha256-rbfdqksNqWv2evrCl+2jMft2wBo7iWJoLvCABl1MUgk=";
-   };
- 
--  vendorHash = "sha256-BbGXJM1RMn7dgd8aaaGxRkqgs398rwpONWUcCcWNZow=";
-+  vendorHash = "sha256-6bzTLnT69IdLwgbz/zZhjQYm8WpimJlItutW6fvwACs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -34,6 +34,9 @@ buildGoModule (finalAttrs: {
-     description = "Fast way to switch between clusters and namespaces in kubectl";
-     license = lib.licenses.asl20;
-     homepage = "https://github.com/ahmetb/kubectx";
--    maintainers = with lib.maintainers; [ jlesquembre ];
-+    maintainers = with lib.maintainers; [
-+      jlesquembre
-+      miniharinn
-+    ];
-   };
- })
+Merged into master as 4c8605bcf8f3867e714cc19a04e5e4192bb98768.
