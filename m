@@ -1,67 +1,50 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vaisriv" <vaisriv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vikunja, vikunja-desktop: 2.2.0 -> 2.2.2
-Date: Wed, 25 Mar 2026 18:58:33 +0000
-Message-ID: <503415.c4129010552@nixpkgs.nixlore.dev>
-In-Reply-To: <503415@nixpkgs.nixlore.dev>
-References: <503415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update vaisriv name and email
+Date: Wed, 25 Mar 2026 19:00:22 +0000
+Message-ID: <503466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503415#issuecomment-4129010552
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503466
+X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- In the maintainers list:
+  - Updated my name
+  - Updated my email address
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 503415 --additional-package vikunja.tests`
-Commit: `ff54986aa8c335a51aeb93d832bb0c50ce2e576e`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vikunja
-- vikunja-desktop
-- vikunja.tests.vikunja
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vikunja.tests.vikunja
-
-  :white_check_mark: 2 packages built:
-
-- vikunja
-- vikunja-desktop
-
----
-
-Error logs: `aarch64-linux`
-
-vikunja.tests.vikunja
-<pre>vikunjaSqlite: Guest root shell did not produce any data yet...
-vikunjaSqlite:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
-vikunjaSqlite: Guest root shell did not produce any data yet...
-vikunjaSqlite:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
-vikunjaSqlite: Guest root shell did not produce any data yet...
-vikunjaSqlite:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
-vikunjaSqlite: Guest root shell did not produce any data yet...
-vikunjaSqlite:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
-vikunjaSqlite: Guest root shell did not produce any data yet...
-vikunjaSqlite:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
-vikunjaSqlite: Guest root shell did not produce any data yet...
-vikunjaSqlite:   To debug, enter the VM and run &#x27;systemctl status backdoor.service&#x27;.
-timeout reached; test terminating...
-kill QemuMachine (pid 10)
-qemu-system-aarch64: terminating on signal 15 from pid 6 (/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12/bin/python3.13)
-vde_switch: EOF data port: Interrupted system call
-cleanup
-kill QemuMachine (pid 10)
-vde_switch: EOF on stdin, cleaning up and exiting
-Terminated                 /nix/store/1f4nkpfycqrg9z1idfngx6kzqz51aqwc-nixos-test-driver-vikunja/bin/nixos-test-driver -o $out</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/503466
+base-commit: cf261d882337816a6656967a1844970dea4ab9ce
