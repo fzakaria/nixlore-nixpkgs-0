@@ -1,15 +1,15 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvpn3-25
-Date: Wed, 25 Mar 2026 03:14:42 +0000
-Message-ID: <502073.c4122837639@nixpkgs.nixlore.dev>
-In-Reply-To: <502073@nixpkgs.nixlore.dev>
-References: <502073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libde265: 1.0.16 -> 1.0.18
+Date: Wed, 25 Mar 2026 04:18:55 +0000
+Message-ID: <502119.c4123164601@nixpkgs.nixlore.dev>
+In-Reply-To: <502119@nixpkgs.nixlore.dev>
+References: <502119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502073#issuecomment-4122837639
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502119#issuecomment-4123164601
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks unrelated? The issue isn't a parsing error, but the compiler warning that is emitted because `ParseFromString` returns a bool representing whether or not the parsing was successful. The package is built to turn warnings into errors so the build will not succeed. The code as-is assumes that the parsing will be successful, and if it isn't it will fail down the line with another exception.
+Closes #502531 and #502629.
