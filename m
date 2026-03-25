@@ -1,45 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mollysocket: 1.7.0 -> 1.7.1
-Date: Wed, 25 Mar 2026 15:31:41 +0000
-Message-ID: <503410.patch.62211a822af9@nixpkgs.nixlore.dev>
-In-Reply-To: <503410@nixpkgs.nixlore.dev>
-References: <503410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectx: 0.10.0 -> 0.10.2
+Date: Wed, 25 Mar 2026 15:31:58 +0000
+Message-ID: <503406.c4127559344@nixpkgs.nixlore.dev>
+In-Reply-To: <503406@nixpkgs.nixlore.dev>
+References: <503406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503410/commits/62211a822af99da23860fa08adbc601dd8b17e57
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503406#issuecomment-4127559344
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mollyim/mollysocket/compare/1.7.0...1.7.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mollyim/mollysocket/releases/tag/1.7.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503406`
+Commit: [`3290de00aff62112e9f2de03a50278ec78e48d54`](https://github.com/NixOS/nixpkgs/commit/3290de00aff62112e9f2de03a50278ec78e48d54) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3290de00aff62112e9f2de03a50278ec78e48d54..pull/503406/head))
+Merge: [`3676f2dffa91f77eb8f8ea3700ccd0151a0f4e3e`](https://github.com/NixOS/nixpkgs/commit/3676f2dffa91f77eb8f8ea3700ccd0151a0f4e3e)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23548831891
+
 ---
- pkgs/by-name/mo/mollysocket/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mo/mollysocket/package.nix b/pkgs/by-name/mo/mollysocket/package.nix
-index 0784652120fa..ec2bd2067843 100644
---- a/pkgs/by-name/mo/mollysocket/package.nix
-+++ b/pkgs/by-name/mo/mollysocket/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mollysocket";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "mollyim";
-     repo = "mollysocket";
-     tag = finalAttrs.version;
--    hash = "sha256-AmbhTjf1KhDc6Y0yrXKzL6gPMJ9Wx8e8HqdbBHr7/cY=";
-+    hash = "sha256-QtyFIN04t4XuZfgTja14YAJmYqfZNDh1Dygv2QlXyxY=";
-   };
- 
--  cargoHash = "sha256-/WUcaGrIQvPXrcOvSpEGR6mCiey1ULWcLpXzcpvEh7E=";
-+  cargoHash = "sha256-CBRVFWr3FUy+aRT/xU9nbu8bvf0565jGkvSO1E8+1UI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  :white_check_mark: 1 package built:
+
+- kubectx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubectx
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kubectx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kubectx
