@@ -1,39 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kea: 3.0.2 -> 3.0.3
-Date: Wed, 25 Mar 2026 12:57:51 +0000
-Message-ID: <503363.patch.ec0cf5869980@nixpkgs.nixlore.dev>
-In-Reply-To: <503363@nixpkgs.nixlore.dev>
-References: <503363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rgx: 0.7.0 -> 0.8.1
+Date: Wed, 25 Mar 2026 12:59:16 +0000
+Message-ID: <503364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503363/commits/ec0cf586998067fd582e11da53503d3ef9a0a6ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.3
+Bot-based backport to `release-25.11`, triggered by a label in #503223.
 
-Fixes: CVE-2026-3608
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ke/kea/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
-index 3acec26710ae..1ed011f2e21a 100644
---- a/pkgs/by-name/ke/kea/package.nix
-+++ b/pkgs/by-name/ke/kea/package.nix
-@@ -29,11 +29,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kea";
--  version = "3.0.2"; # only even minor versions are stable
-+  version = "3.0.3"; # only even minor versions are stable
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/kea/${finalAttrs.version}/kea-${finalAttrs.version}.tar.xz";
--    hash = "sha256-KfTkT6SPYv4VFY0XQR4ANJYgMlDbezRZwsecCfN5pUE=";
-+    hash = "sha256-CXAt2weLY36F3pI2y+3T+51698bnlwJsU4tFdIrU1jE=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/503364
+base-commit: d9ada3f16ae1e15e696a9fdda4388f2c9f4abeef
