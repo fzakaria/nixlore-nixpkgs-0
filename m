@@ -1,19 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cernlib: 2024.06.12.0 -> 2025.09.18.4
-Date: Wed, 25 Mar 2026 14:28:18 +0000
-Message-ID: <503220.r4007126138@nixpkgs.nixlore.dev>
-In-Reply-To: <503220@nixpkgs.nixlore.dev>
-References: <503220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] natscli: 0.3.1 -> 0.3.2
+Date: Wed, 25 Mar 2026 14:28:38 +0000
+Message-ID: <503380.c4127050720@nixpkgs.nixlore.dev>
+In-Reply-To: <503380@nixpkgs.nixlore.dev>
+References: <503380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503220#pullrequestreview-4007126138
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503380#issuecomment-4127050720
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Command: `nixpkgs-review pr 503380`
+Commit: `385433d5cdc1b697ed1953e362b0a5dcb8a2448f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- natscli
