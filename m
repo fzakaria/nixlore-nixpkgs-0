@@ -1,63 +1,48 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache.links: pass through hardening-related flags
-Date: Wed, 25 Mar 2026 20:05:12 +0000
-Message-ID: <503139.c4129431365@nixpkgs.nixlore.dev>
-In-Reply-To: <503139@nixpkgs.nixlore.dev>
-References: <503139@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [Backport release-25.11] freecad: 1.0.2 -> 1.1.0
+Date: Wed, 25 Mar 2026 20:06:31 +0000
+Message-ID: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503139#issuecomment-4129431365
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a small flake that reproduces the issue:
+Backport #503302 manually because of merge conflicts
 
-```nix
-{
-  inputs = {
-    nixpkgs.url    = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixpkgs-pr.url = "github:NixOS/nixpkgs/pull/503139/head";
-  };
+## Things done
 
-  outputs = { self, nixpkgs, nixpkgs-pr }:
-    let
-      system = "x86_64-linux";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-      # brokenStdenv wraps the riscv64 cross-compiler with ccache and then
-      # enables the "shadowstack" hardening flag, which maps to
-      # -fcf-protection=return (x86 only).
-      mkRepro = pkgs:
-        let
-          crossPkgs    = pkgs.pkgsCross.riscv64;
-          crossCC      = crossPkgs.stdenv.cc;
-          ccacheCC     = pkgs.ccacheWrapper.override { cc = crossCC; };
-          brokenStdenv = crossPkgs.stdenv.override { cc = ccacheCC; };
-        in
-        brokenStdenv.mkDerivation {
-          name = "repro";
-          hardeningEnable = [ "shadowstack" ];
-          src = pkgs.writeText "hello.c" ''
-            int main(void) { return 0; }
-          '';
-          unpackPhase  = "cp $src hello.c";
-          buildPhase   = "$CC -o hello hello.c";
-          installPhase = "mkdir -p $out/bin && mv hello $out/bin/";
-        };
-    in
-    {
-      packages.${system} = {
-        # Fails: cc1: error: '-fcf-protection' is not compatible with this target
-        without-fix = mkRepro nixpkgs.legacyPackages.${system};
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-        # Succeeds: hardeningUnsupportedFlags is propagated, hardening is suppressed
-        with-fix    = mkRepro nixpkgs-pr.legacyPackages.${system};
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-        default = self.packages.${system}.without-fix;
-      };
-    };
-}
-```
-
-A slightly convoluted example, but the case in which I encountered it (Intels LLVM fork) requires multi-hour long builds ^^'
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503493
+base-commit: 4590696c8693fea477850fe379a01544293ca4e2
