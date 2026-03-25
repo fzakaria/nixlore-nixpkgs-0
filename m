@@ -1,22 +1,27 @@
-From: "sigboe" <sigboe@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winboat: Fix build by specifying dependency versions
-Date: Wed, 25 Mar 2026 13:34:15 +0000
-Message-ID: <503185.c4126655793@nixpkgs.nixlore.dev>
-In-Reply-To: <503185@nixpkgs.nixlore.dev>
-References: <503185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
+Date: Wed, 25 Mar 2026 13:34:44 +0000
+Message-ID: <503358.rc2988274834@nixpkgs.nixlore.dev>
+In-Reply-To: <503358.rc2988256358@nixpkgs.nixlore.dev>
+References: <503358@nixpkgs.nixlore.dev> <503358.rc2988256358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503185#issuecomment-4126655793
-X-GitHub-Login: sigboe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#discussion_r2988274834
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Rexcrazy804 Idk, is there something wrong with the checks?
-Still cant run nixpkgs review
-```
--> Fetching eval results from GitHub actions
-...Results are not (yet) available. Retrying in 10s
-..............
-```
-This says the check was skipped? https://github.com/NixOS/nixpkgs/pull/503185/checks?check_run_id=68513162655
+> diff --git a/pkgs/by-name/vr/vrcvideocacher/package.nix b/pkgs/by-name/vr/vrcvideocacher/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  dotnetCorePackages,
+> +  fetchFromGitHub,
+> +  lib,
+> +  nix-update-script,
+> +}:
+> +buildDotnetModule rec {
+> +  pname = "vrcvideocacher";
+> +  version = "2026.3.14";
+
+No, yours is correct. I thought this was a pin to a rev. You can mark this as resolved. :sweat:
