@@ -1,50 +1,58 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-sat: 1.8.dev30 -> 1.9.dev2
-Date: Wed, 25 Mar 2026 18:14:34 +0000
-Message-ID: <503454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-sat: 1.8.dev30 -> 1.9.dev2
+Date: Wed, 25 Mar 2026 18:14:35 +0000
+Message-ID: <503454.patch.05dc2f782992@nixpkgs.nixlore.dev>
+In-Reply-To: <503454@nixpkgs.nixlore.dev>
+References: <503454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503454/commits/05dc2f782992f86c8c3c983270b59e9e50b2223b
 X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://pysathq.github.io/updates/)
-
-The source code for the newly integrated kissat 4.0.4 solver is not included in the pysat repo. Pysat attemps to fetch it at build time, so we prefetch it and link it in the patch phase of the derivation.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503454
-base-commit: 6214c690786d058d96962a791bf6d39c8c0276cf
+ .../python-modules/python-sat/default.nix       | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-sat/default.nix b/pkgs/development/python-modules/python-sat/default.nix
+index 7f4a8cf420a3..094e040e707b 100644
+--- a/pkgs/development/python-modules/python-sat/default.nix
++++ b/pkgs/development/python-modules/python-sat/default.nix
+@@ -6,10 +6,17 @@
+   six,
+   pypblib,
+   pytestCheckHook,
++  fetchurl,
+ }:
++let
++  kissat404src = fetchurl {
++    url = "https://github.com/arminbiere/kissat/archive/refs/tags/rel-4.0.4.tar.gz";
++    hash = "sha256-v+k+qmMjtIAR5LH890s/LiD53lRHZ+coAJ5bIBgpYZM=";
++  };
++in
+ buildPythonPackage (finalAttrs: {
+   pname = "python-sat";
+-  version = "1.8.dev30";
++  version = "1.9.dev2";
+   pyproject = true;
+ 
+   build-system = [ setuptools ];
+@@ -17,9 +24,15 @@ buildPythonPackage (finalAttrs: {
+   src = fetchPypi {
+     inherit (finalAttrs) version;
+     pname = "python_sat";
+-    hash = "sha256-KaR6NPD6wzA0WcYzq/ptRFBeI0Pfumz/S2rVlsDKnU4=";
++    hash = "sha256-JntHdC4xhDVt8uzZzMn7bmIkMFjrwlZWBs8z0E4WeeU=";
+   };
+ 
++  # The kissat source archive is not included in the repo and pysat attempts to
++  # download it at build time. We therefore prefetch and link it.
++  prePatch = ''
++    ln -s ${kissat404src} solvers/kissat404.tar.gz
++  '';
++
+   preBuild = ''
+     export MAKEFLAGS="-j$NIX_BUILD_CORES"
+   '';
