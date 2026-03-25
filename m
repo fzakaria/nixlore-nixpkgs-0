@@ -1,49 +1,29 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.228.0 -> 0.229.0
-Date: Wed, 25 Mar 2026 16:47:58 +0000
-Message-ID: <503431.patch.6ea6b5881567@nixpkgs.nixlore.dev>
-In-Reply-To: <503431@nixpkgs.nixlore.dev>
-References: <503431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gather_v1/v2: initi gather [darwin-only]
+Date: Wed, 25 Mar 2026 16:49:36 +0000
+Message-ID: <503285.c4128153826@nixpkgs.nixlore.dev>
+In-Reply-To: <503285@nixpkgs.nixlore.dev>
+References: <503285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503431/commits/6ea6b5881567ead0d610cdd60014d937220b5bbd
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503285#issuecomment-4128153826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kaynetik wants to merge this PR.
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index adda2d364972..03646b340b83 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -108,7 +108,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.228.0";
-+  version = "0.229.0";
- 
-   outputs = [
-     "out"
-@@ -121,7 +121,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oQ3cW4cFBkyrO4elTXB3Etek6ilL0XkB45z/tuPwTJs=";
-+    hash = "sha256-ZO4HzzzTb5rlBbzVCpE14DEzLkE3a7v2IKdyzlCTpaA=";
-   };
- 
-   postPatch = ''
-@@ -147,7 +147,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-K4lxI11fEuLYBWy6Z+o0MmtJFJYawwS4UUq0Jgue2hE=";
-+  cargoHash = "sha256-Q7sjd5u1jPIK6WogCByaXAVU7D6jcev1oRmfQ7y39i4=";
- 
-   nativeBuildInputs = [
-     cmake
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: kaynetik is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
