@@ -1,34 +1,15 @@
-From: "Atemo-C" <c.roux1993@gmail.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add atemo-c
-Date: Wed, 25 Mar 2026 21:24:35 +0000
-Message-ID: <503510.patch.e748955b681a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_Merge_branch_'master'_of_https://github.com/Atemo-C?= =?utf-8?q?/nixpkgs-prstuff_i=E2=80=A6?=
+Date: Wed, 25 Mar 2026 21:24:36 +0000
+Message-ID: <503510.patch.7b4b62cd86d2@nixpkgs.nixlore.dev>
 In-Reply-To: <503510@nixpkgs.nixlore.dev>
 References: <503510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503510/commits/e748955b681a0c62b563411ba1d4ed04eb6ab9f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503510/commits/7b4b62cd86d2051a232a0858b08911c57bea642d
 X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c79cba377258..10d87f3928a6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2532,6 +2532,11 @@
-     name = "Dmitriy";
-     keys = [ { fingerprint = "922D A6E7 58A0 FE4C FAB4 E4B2 FD26 6B81 0DF4 8DF2"; } ];
-   };
-+  atemo-c = {
-+    name = "Atemo Cajaku";
-+    github = "atemo-c";
-+    githubId = "160250128";
-+  };
-   atemu = {
-     name = "Atemu";
-     email = "nixpkgs@mail.atemu.net";
+[nixlore: commit 7b4b62cd86d2051a232a0858b08911c57bea642d is a merge and has no patch of its own.]
