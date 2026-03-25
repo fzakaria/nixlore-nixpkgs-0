@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canokey-qemu: mark broken
-Date: Sat, 21 Mar 2026 18:01:53 +0000
-Message-ID: <443806.c4103846931@nixpkgs.nixlore.dev>
-In-Reply-To: <443806@nixpkgs.nixlore.dev>
-References: <443806@nixpkgs.nixlore.dev>
+Subject: Re: documentation: General advice on handling package name conflicts
+Date: Wed, 25 Mar 2026 17:59:27 +0000
+Message-ID: <443984.c4128626870@nixpkgs.nixlore.dev>
+In-Reply-To: <443984@nixpkgs.nixlore.dev>
+References: <443984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443806#issuecomment-4103846931
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984#issuecomment-4128626870
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to build qemu with latest canokey-qemu and got a linker error: https://github.com/canokeys/canokey-qemu/issues/10
+lux and lux-cli cc @mrcjkb
