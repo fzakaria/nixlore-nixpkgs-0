@@ -1,74 +1,99 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.phonopy: 2.47.1 -> 3.2.1
-Date: Wed, 25 Mar 2026 21:26:55 +0000
-Message-ID: <503512.patch.7dd777fe84dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.atomman: cleanup
+Date: Wed, 25 Mar 2026 21:26:56 +0000
+Message-ID: <503512.patch.9540aa9c7a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <503512@nixpkgs.nixlore.dev>
 References: <503512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503512/commits/7dd777fe84dcf806eceda1074309efc2fd964150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503512/commits/9540aa9c7a7fb60ade13eafc19495f035072055d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/phonopy/phonopy/compare/v2.47.1...v3.2.1
-
-Changelog: http://phonopy.github.io/phonopy/changelog.html
 ---
- .../python-modules/phonopy/default.nix          | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ .../python-modules/atomman/default.nix        | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
-index f8fff2da8374..f1e53c10f103 100644
---- a/pkgs/development/python-modules/phonopy/default.nix
-+++ b/pkgs/development/python-modules/phonopy/default.nix
-@@ -9,7 +9,6 @@
-   ninja,
-   numpy,
-   scikit-build-core,
+diff --git a/pkgs/development/python-modules/atomman/default.nix b/pkgs/development/python-modules/atomman/default.nix
+index 4d75c8eb2e74..412eb22f84c8 100644
+--- a/pkgs/development/python-modules/atomman/default.nix
++++ b/pkgs/development/python-modules/atomman/default.nix
+@@ -1,24 +1,31 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
+   cython,
++  numpy,
++  setuptools,
++
++  # dependencies
+   datamodeldict,
+-  fetchFromGitHub,
+   matplotlib,
+   numericalunits,
+-  numpy,
+   pandas,
+-  phonopy,
+   potentials,
+-  pytestCheckHook,
+   requests,
+   scipy,
 -  setuptools,
-   setuptools-scm,
- 
-   # dependencies
-@@ -23,25 +22,29 @@
-   pytestCheckHook,
+   toolz,
+   xmltodict,
++
++  # tests
++  phonopy,
++  pytestCheckHook,
++
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "phonopy";
--  version = "2.47.1";
-+  version = "3.2.1";
+   pname = "atomman";
+   version = "1.5.2";
    pyproject = true;
- 
+@@ -26,14 +33,14 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "phonopy";
-     repo = "phonopy";
+     owner = "usnistgov";
+     repo = "atomman";
 -    tag = "v${version}";
--    hash = "sha256-zHEhYzSQKGre3LLtY555F3oTA8BowBy6InU79Mn2Cxo=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JSLwABXVYhGm9nb4W9M0AKCU98grBpfyHp5JB8KcIJc=";
+     hash = "sha256-UmvMYVM1YmLvSaVLzWHdxYpRU+Z3z65cy7mfmDZfDG0=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "nanobind<2.10.0" "nanobind"
-+  '';
-+
    build-system = [
-     cmake
-     nanobind
-     ninja
-     numpy
-     scikit-build-core
 -    setuptools
-     setuptools-scm
+-    numpy
+     cython
++    numpy
++    setuptools
    ];
-   dontUseCmakeConfigure = true;
-@@ -75,4 +78,4 @@ buildPythonPackage rec {
-       chn
-     ];
+ 
+   dependencies = [
+@@ -65,16 +72,17 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    "test_unique_shifts_prototype" # needs network access to download database files
++    # needs network access to download database files
++    "test_unique_shifts_prototype"
+   ];
+ 
+   pythonImportsCheck = [ "atomman" ];
+ 
+   meta = {
+-    changelog = "https://github.com/usnistgov/atomman/blob/${src.rev}/UPDATES.rst";
++    changelog = "https://github.com/usnistgov/atomman/blob/${finalAttrs.src.tag}/UPDATES.rst";
+     description = "Atomistic Manipulation Toolkit";
+     homepage = "https://github.com/usnistgov/atomman/";
+     license = lib.licenses.mit;
+     maintainers = [ ];
    };
 -}
 +})
