@@ -1,50 +1,50 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] qdrant: apply patch for CVE-2026-25628
-Date: Wed, 25 Mar 2026 20:06:33 +0000
-Message-ID: <503493.patch.eb57e9f78130@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] moodle: 5.0.4 -> 5.0.6
+Date: Wed, 25 Mar 2026 20:06:34 +0000
+Message-ID: <503493.patch.94366e9ebc05@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/eb57e9f78130cb9ee3e7a86c0a5ca684a23c5bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/94366e9ebc051f997c2c9b27c9d994f659e116c4
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/qdrant/qdrant/security/advisories/GHSA-f632-vm87-2m2f
+Fixes:
+* CVE-2026-26045 / https://github.com/NixOS/nixpkgs/issues/494335
+* CVE-2026-26046 / https://github.com/NixOS/nixpkgs/issues/494334
+* CVE-2026-26047 / https://github.com/NixOS/nixpkgs/issues/494337
 
-Fixes #488049
+Changes:
+https://moodledev.io/general/releases/5.0/5.0.5
+https://moodledev.io/general/releases/5.0/5.0.6
 
-Not-cherry-picked-because: unstable is using 1.16.x which includes some BC
+Not-cherry-picked-because: unstable is using the 5.1.x branch
 ---
- pkgs/by-name/qd/qdrant/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/servers/web-apps/moodle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qd/qdrant/package.nix b/pkgs/by-name/qd/qdrant/package.nix
-index 2232b2761d77..3458ba56f1e6 100644
---- a/pkgs/by-name/qd/qdrant/package.nix
-+++ b/pkgs/by-name/qd/qdrant/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  fetchpatch,
-   protobuf,
-   pkg-config,
-   openssl,
-@@ -24,6 +25,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
+index f49036c24914..fb0d425c92b4 100644
+--- a/pkgs/servers/web-apps/moodle/default.nix
++++ b/pkgs/servers/web-apps/moodle/default.nix
+@@ -8,7 +8,7 @@
+ }:
  
-   cargoHash = "sha256-U5CPqwsYW6QCGg2mFKzX50imnrvfGNSuFtYkwAB1OE4=";
+ let
+-  version = "5.0.4";
++  version = "5.0.6";
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2026-25628.patch";
-+      url = "https://github.com/qdrant/qdrant/commit/32b7fdfb7f542624ecd1f7c8d3e2b13c4e36a2c1.patch";
-+      hash = "sha256-dXbWWRzODpUU3PhTD8935KH9G2I+sw/l/hKGECN5yVw=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     protobuf
-     rustPlatform.bindgenHook
+   versionParts = lib.take 2 (lib.splitVersion version);
+   # 4.2 -> 402, 3.11 -> 311
+@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.moodle.org/download.php/direct/stable${stableVersion}/${pname}-${version}.tgz";
+-    hash = "sha256-AhW1AF6IFK3BDRQqTkJom08IwEABZdeh8r+ro4P0Res=";
++    hash = "sha256-T8ueeYqPwqf6DkyXfeAA+NkLArkR1OHZqkRe32SOf3o=";
+   };
+ 
+   phpConfig = writeText "config.php" ''
