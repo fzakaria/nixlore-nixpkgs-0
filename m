@@ -1,49 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] netexec: apply patch for CVE-2026-27884
-Date: Wed, 25 Mar 2026 20:06:37 +0000
-Message-ID: <503493.patch.b52f03966227@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] koodo-reader: 2.0.9 -> 2.2.2
+Date: Wed, 25 Mar 2026 20:06:38 +0000
+Message-ID: <503493.patch.1ef8f6601704@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/b52f03966227f901e2399b68a6313a899e0a1f00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/1ef8f66017042596ab2502b57e6b0e302a7cc608
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #494755
+Diff: https://github.com/troyeguo/koodo-reader/compare/v2.0.9...v2.2.2
 
-Not-cherry-picked-because: unstable is using a different version and a
-different set of dependencies.
+Changelog: https://github.com/troyeguo/koodo-reader/releases/tag/v2.2.2
+(cherry picked from commit 27e9fae5e86a52024bbb183f86293be82adc2552)
 ---
- pkgs/by-name/ne/netexec/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ko/koodo-reader/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netexec/package.nix b/pkgs/by-name/ne/netexec/package.nix
-index 858d52bf0e49..350aa2e5623e 100644
---- a/pkgs/by-name/ne/netexec/package.nix
-+++ b/pkgs/by-name/ne/netexec/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   python312,
-   writableTmpDirAsHomeHook,
- }:
-@@ -45,6 +46,14 @@ python.pkgs.buildPythonApplication rec {
-     "neo4j"
-   ];
+diff --git a/pkgs/by-name/ko/koodo-reader/package.nix b/pkgs/by-name/ko/koodo-reader/package.nix
+index 34f6ebf93089..34644fbbf6b9 100644
+--- a/pkgs/by-name/ko/koodo-reader/package.nix
++++ b/pkgs/by-name/ko/koodo-reader/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "koodo-reader";
+-  version = "2.0.9";
++  version = "2.2.2";
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2026-27884.patch";
-+      url = "https://github.com/Pennyw0rth/NetExec/commit/7d027f2774d0520b322d60f9c99b9ab3edb4035e.patch";
-+      hash = "sha256-2iVQypHbjPSH4Tg+TTLHuGFdN1MGVXIvt1Lfgc1QqJw=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail " @ git+https://github.com/fortra/impacket.git" "" \
+   src = fetchFromGitHub {
+     owner = "troyeguo";
+     repo = "koodo-reader";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t93yRd9TrtGZogjpSy0Bse0cM5BFyMaSxFYQFZZyvPM=";
++    hash = "sha256-qfDqatv2OieVcgSzEW+ISbAwNyDTsWTynaxIR3lz1Uo=";
+   };
+ 
+   patches = [
