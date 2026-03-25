@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.b2sdk: 2.10.3 -> 2.10.4
-Date: Wed, 25 Mar 2026 09:54:20 +0000
-Message-ID: <497190.merged.1774432460@nixpkgs.nixlore.dev>
-In-Reply-To: <497190@nixpkgs.nixlore.dev>
-References: <497190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
+Date: Wed, 25 Mar 2026 13:50:02 +0000
+Message-ID: <497402.c4126773425@nixpkgs.nixlore.dev>
+In-Reply-To: <497402@nixpkgs.nixlore.dev>
+References: <497402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497190
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#issuecomment-4126773425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61a431ff6443616a23722867d94cc24473b739d4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6626
