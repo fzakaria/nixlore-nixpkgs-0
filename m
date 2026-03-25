@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolGi69" <coolGi69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alertmanager-ntfy: 1.1.0 -> 1.2.1
-Date: Wed, 25 Mar 2026 14:55:00 +0000
-Message-ID: <503402.patch.0056c55c118e@nixpkgs.nixlore.dev>
-In-Reply-To: <503402@nixpkgs.nixlore.dev>
-References: <503402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
+Date: Wed, 25 Mar 2026 14:55:52 +0000
+Message-ID: <503358.c4127267345@nixpkgs.nixlore.dev>
+In-Reply-To: <503358@nixpkgs.nixlore.dev>
+References: <503358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503402/commits/0056c55c118ef33abe2e9b2147807ca33515a9c4
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#issuecomment-4127267345
+X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33b4b27b055e8be5307e78d8d2b56acd38d0deb5)
----
- pkgs/by-name/al/alertmanager-ntfy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/al/alertmanager-ntfy/package.nix b/pkgs/by-name/al/alertmanager-ntfy/package.nix
-index 6b71784c2d8f..617f1deb6256 100644
---- a/pkgs/by-name/al/alertmanager-ntfy/package.nix
-+++ b/pkgs/by-name/al/alertmanager-ntfy/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "alertmanager-ntfy";
--  version = "1.1.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "alexbakker";
-     repo = "alertmanager-ntfy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ELck6TDdRO32BWir0RKW2QLjqXmnKLGVxagUN5ujtV4=";
-+    hash = "sha256-+gNpmSrvyNSgCgZrC9L1/a5zDmbVJInqSjfsE0d8Imo=";
-   };
- 
--  vendorHash = "sha256-1M0H/d6aBA8sKhVp8U9VL7mb09+q1sMdoCI2eg9/F9U=";
-+  vendorHash = "sha256-++jIi53fckPkU4ZVgR2DkSfHZlA39w5jx4TfAlcsKIM=";
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
+Just realised myself as well. Forgot to `git commit --all --amend --no-edit` before continuing on my rebase :sweat_smile: . Should be fixed now!
