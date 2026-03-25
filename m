@@ -1,17 +1,34 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-node-unstable: 1.7.1 -> 1.8.0-rc.2
-Date: Wed, 25 Mar 2026 12:45:18 +0000
-Message-ID: <503104.r4006388427@nixpkgs.nixlore.dev>
-In-Reply-To: <503104@nixpkgs.nixlore.dev>
-References: <503104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpanel: 0-unstable-2026-01-07 -> 0-unstable-2026-03-23
+Date: Wed, 25 Mar 2026 12:45:34 +0000
+Message-ID: <503350.c4126323756@nixpkgs.nixlore.dev>
+In-Reply-To: <503350@nixpkgs.nixlore.dev>
+References: <503350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503104#pullrequestreview-4006388427
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503350#issuecomment-4126323756
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503350`
+Commit: `2fdd6f08109a2642ef76034d6de8596077c50982`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
