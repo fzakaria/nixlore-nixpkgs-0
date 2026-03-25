@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc: 2.58.0 -> 2.59.0
-Date: Wed, 25 Mar 2026 10:27:28 +0000
-Message-ID: <503299.c4125396702@nixpkgs.nixlore.dev>
-In-Reply-To: <503299@nixpkgs.nixlore.dev>
-References: <503299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.0.2 -> 1.1.0
+Date: Wed, 25 Mar 2026 10:29:32 +0000
+Message-ID: <503302.r4005579231@nixpkgs.nixlore.dev>
+In-Reply-To: <503302@nixpkgs.nixlore.dev>
+References: <503302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503299#issuecomment-4125396702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503302#pullrequestreview-4005579231
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shikanime wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: shikanime is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shikanime is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Hi thanks for this, just a few tweaks needed. I'm wondering why as the gmsh path modification been removed? Can you also include a link to the release in the FreeCAD repo in the body of the commit message please. I had begun preparing a PR for this earlier which has all of these changes already made: https://github.com/NixOS/nixpkgs/compare/master...srounce:nixpkgs:update-freecad-to-1_1?expand=1
