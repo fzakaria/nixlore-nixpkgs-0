@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.10 -> 1.3.11
-Date: Wed, 25 Mar 2026 18:33:23 +0000
-Message-ID: <501259.merged.1774463603@nixpkgs.nixlore.dev>
-In-Reply-To: <501259@nixpkgs.nixlore.dev>
-References: <501259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter-grammars.tree-sitter-just: update upstream; 2025-01-05 -> 2026-03-15
+Date: Wed, 25 Mar 2026 19:01:08 +0000
+Message-ID: <501353.c4129025417@nixpkgs.nixlore.dev>
+In-Reply-To: <501353@nixpkgs.nixlore.dev>
+References: <501353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501353#issuecomment-4129025417
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abd9a1f54edea34a256735f0cda7614d26a0b0e.
+Eh, why not.
