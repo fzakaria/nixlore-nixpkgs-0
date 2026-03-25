@@ -1,36 +1,60 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] llvmPackages_git: 23.0.0-unstable-2026-03-15 -> 23.0.0-unstable-2026-03-22
-Date: Wed, 25 Mar 2026 20:07:08 +0000
-Message-ID: <503493.patch.f0bc7c97c3a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] pyxattr: render available on Darwin
+Date: Wed, 25 Mar 2026 20:07:09 +0000
+Message-ID: <503493.patch.bbb0801d3beb@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/f0bc7c97c3a4118b3d95205033605162cdca7387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/bbb0801d3bebb17007eaa456710f83fb97c64cfd
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d72d0828887b836b41d9c6d186d4edaf25d797a)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+pyxattr can function on Darwin as per
+https://github.com/iustin/pyxattr/blob/main/setup.py#L47.
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index c097be6213f6..2e9cedef07ff 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -27,9 +27,9 @@ let
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.7".officialRelease.sha256 = "sha256-SaRJ7+iZMhhBdcUDuJpMAY4REQVhrvYMqI2aq3Kz08o=";
-     "23.0.0-git".gitRelease = {
--      rev = "696e82db339ce6dc907378bd977ec7857cc892e9";
--      rev-version = "23.0.0-unstable-2026-03-15";
--      sha256 = "sha256-rX5GMsPJcKLkePHryT+Ru3X0S6BzM71uRoKT1ftmnO4=";
-+      rev = "c911b8492374942bf4cfe35411e90a35d3837f6a";
-+      rev-version = "23.0.0-unstable-2026-03-22";
-+      sha256 = "sha256-LrA705BjLHt8U2qazT6+tOLglxNxTbwiCdTkYYIzIfU=";
-     };
-   }
-   // llvmVersions;
+attr is not required to compile the C extension in this scenario.
+
+The code is slightly cleaned up as well.
+
+This was tested with `doCheck = true;` on Darwin as there's no sandbox
+there.
+
+Change-Id: Ie64bde938936407d77b833bfcbc6a675f7eb2e9d
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+(cherry picked from commit 718400d5786c4990a927e055a9645019a453d8b7)
+---
+ pkgs/development/python-modules/pyxattr/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyxattr/default.nix b/pkgs/development/python-modules/pyxattr/default.nix
+index d560e74a3e93..7b5b7969e6f2 100644
+--- a/pkgs/development/python-modules/pyxattr/default.nix
++++ b/pkgs/development/python-modules/pyxattr/default.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+-  pkgs,
++  attr,
+   fetchPypi,
++  stdenv,
+   buildPythonPackage,
+ }:
+ 
+@@ -18,11 +19,12 @@ buildPythonPackage rec {
+   # IOError: [Errno 95] Operation not supported (expected)
+   doCheck = false;
+ 
+-  buildInputs = with pkgs; [ attr ];
++  buildInputs = lib.optional (lib.meta.availableOn stdenv.buildPlatform attr) attr;
+ 
+   meta = {
+     description = "Python extension module which gives access to the extended attributes for filesystem objects available in some operating systems";
+     license = lib.licenses.lgpl21Plus;
+-    inherit (pkgs.attr.meta) platforms;
++    # Darwin doesn't need `attr` for this.
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }
