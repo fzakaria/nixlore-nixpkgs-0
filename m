@@ -1,93 +1,33 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gst-thumbnailers: init at 1.0.alpha.1
-Date: Wed, 25 Mar 2026 21:21:50 +0000
-Message-ID: <503509.patch.bdee969b3fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gst-thumbnailers: enable `strictDeps` and `__structuredAttrs`
+Date: Wed, 25 Mar 2026 21:21:51 +0000
+Message-ID: <503509.patch.468c14958186@nixpkgs.nixlore.dev>
 In-Reply-To: <503509@nixpkgs.nixlore.dev>
 References: <503509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503509/commits/bdee969b3fcbb157809754d8125d05e4236f0bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503509/commits/468c14958186e22f3988336e8f90fae350962ed7
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e5d418a47773e9c804abe3acf39e1b2d9b9252a)
+(cherry picked from commit 142919df8ee4d4c86008982e64e5c503891faeb5)
 ---
- pkgs/by-name/gs/gst-thumbnailers/package.nix | 67 ++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/gs/gst-thumbnailers/package.nix
+ pkgs/by-name/gs/gst-thumbnailers/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/gs/gst-thumbnailers/package.nix b/pkgs/by-name/gs/gst-thumbnailers/package.nix
-new file mode 100644
-index 000000000000..3b84499f8a7c
---- /dev/null
+index 3b84499f8a7c..61f8d397b1ae 100644
+--- a/pkgs/by-name/gs/gst-thumbnailers/package.nix
 +++ b/pkgs/by-name/gs/gst-thumbnailers/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  rustPlatform,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  cargo,
-+  rustc,
-+  wrapGAppsNoGuiHook,
-+  gst_all_1,
-+  fontconfig,
-+  libglycin,
-+  glycin-loaders,
-+}:
+@@ -51,6 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libglycin
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gst-thumbnailers";
-+  version = "1.0.alpha.1";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "gst-thumbnailers";
-+    tag = finalAttrs.version;
-+    hash = "sha256-LOdD8ECSK+QuXkE8jjIg5IfZSQ5FcIi3hmZ2vAaaBKI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-PIqEEijKe+wsX6idqoIB591h1Yj4mixwXDKDN4caO9I=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+    wrapGAppsNoGuiHook
-+  ];
-+
-+  buildInputs = [
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-ugly
-+    fontconfig
-+    libglycin
-+  ];
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
-+    )
-+  '';
-+
-+  meta = {
-+    description = "Generate thumbnailer for video and audio files";
-+    homepage = "https://gitlab.gnome.org/GNOME/gst-thumbnailers";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.aleksana ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
