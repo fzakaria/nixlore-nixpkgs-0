@@ -1,15 +1,24 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev30 -> 1.9.dev2
-Date: Wed, 25 Mar 2026 19:42:35 +0000
-Message-ID: <503454.c4129300041@nixpkgs.nixlore.dev>
-In-Reply-To: <503454@nixpkgs.nixlore.dev>
-References: <503454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] openbao: 2.4.4 -> 2.5.2
+Date: Wed, 25 Mar 2026 19:42:50 +0000
+Message-ID: <503487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503454#issuecomment-4129300041
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503487
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failure for `portmod` on `aarch64-linux` is probably because this was run on `x86_64-linux` in a VM. I'll rerun `nixpkgs-review` on a native `aarch64-linux` machine.
+Bot-based backport to `release-25.11`, triggered by a label in #487003.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503487
+base-commit: aaec67619bd31d8d0608695ae68d4f6116823749
