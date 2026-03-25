@@ -1,50 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vikunja, vikunja-desktop: 2.2.0 -> 2.2.2
-Date: Wed, 25 Mar 2026 15:51:33 +0000
-Message-ID: <503415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vikunja: 2.2.0 -> 2.2.2
+Date: Wed, 25 Mar 2026 15:51:34 +0000
+Message-ID: <503415.patch.28f9c34b050f@nixpkgs.nixlore.dev>
+In-Reply-To: <503415@nixpkgs.nixlore.dev>
+References: <503415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503415/commits/28f9c34b050ff55036c3ecdf6d2ae4a226242c9a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
- - https://github.com/go-vikunja/vikunja/blob/v2.2.1/CHANGELOG.md
- - https://github.com/go-vikunja/vikunja/blob/v2.2.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/go-vikunja/vikunja/blob/v2.2.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503415
-base-commit: 6e80a55cd41cd97903fdbd080154450651b694f3
+ pkgs/by-name/vi/vikunja/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+index c50b145dc10a..7e3d459a88a5 100644
+--- a/pkgs/by-name/vi/vikunja/package.nix
++++ b/pkgs/by-name/vi/vikunja/package.nix
+@@ -14,12 +14,12 @@
+ }:
+ 
+ let
+-  version = "2.2.0";
++  version = "2.2.2";
+   src = fetchFromGitHub {
+     owner = "go-vikunja";
+     repo = "vikunja";
+     rev = "v${version}";
+-    hash = "sha256-QmFuPKbhPX+pgUPmeUglmg2OvqBRpeeA9Xz0l1tscfM=";
++    hash = "sha256-+Tqo9z+QXzcYNWZl+DoHaClkMokTa6a2S1FlazZBDyI=";
+   };
+ 
+   frontend = stdenv.mkDerivation (finalAttrs: {
+@@ -37,7 +37,7 @@ let
+         ;
+       pnpm = pnpm_10_29_2;
+       fetcherVersion = 3;
+-      hash = "sha256-5eTw3W5cmdD8dEfZyJ+2cUBMbkPhF1S5gJMEojJYV2w=";
++      hash = "sha256-M1bAP9FRrMQ9TggQaXx3+PCZMTPvIxF9QVO0gKr1Irg=";
+     };
+ 
+     nativeBuildInputs = [
