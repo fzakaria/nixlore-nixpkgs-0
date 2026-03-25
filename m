@@ -1,27 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "noahgitsham" <noahgitsham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.0.30 -> 0.0.35
-Date: Tue, 24 Mar 2026 23:48:26 +0000
-Message-ID: <502963.rc2984958605@nixpkgs.nixlore.dev>
-In-Reply-To: <502963.rc2984950292@nixpkgs.nixlore.dev>
-References: <502963@nixpkgs.nixlore.dev> <502963.rc2984950292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-linux-shell: fix fetchCargoVendor path
+Date: Wed, 25 Mar 2026 00:10:26 +0000
+Message-ID: <503035.r4003166401@nixpkgs.nixlore.dev>
+In-Reply-To: <503035@nixpkgs.nixlore.dev>
+References: <503035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502963#discussion_r2984958605
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503035#pullrequestreview-4003166401
+X-GitHub-Login: noahgitsham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-> @@ -81,51 +89,127 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } {
-> [...]
-> +    ];
->  
->    dependencies = [
->      numpy
->      torch
-> +  ]
-> +  ++ lib.optionals cudaSupport [
-> +    pynvml
+Approved.
 
-Maybe it's more an unofficial optional dependency, but it caused some tests to fail.
+On my first run after building I got this:
+```
+Non-C locale detected. This is not supported.
+Call 'setlocale(LC_NUMERIC, "C");' in your code.
+
+thread 'main' (253521) panicked at src/player/mod.rs:170:10:
+Failed to create mpv: Null
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+
+However I am unable to reproduce this anymore, so I believe it's an upstream issue, and is unrelated to the changes here.
+
+_(This package is still in early beta, and I've encountered a number of similarly unreproducible issues when using it day-to-day)_
+
+Working as expected aside from this, LGTM
+
+Reviewed-by: noahgitsham <noahgitsham@users.noreply.github.com>
