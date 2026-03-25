@@ -1,27 +1,18 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] cryptomator: 1.18.0 -> 1.19.2, fix 3 security issues
-Date: Wed, 25 Mar 2026 12:14:18 +0000
-Message-ID: <502740.c4126106441@nixpkgs.nixlore.dev>
-In-Reply-To: <502740@nixpkgs.nixlore.dev>
-References: <502740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/i18n: allow imperative locale management via localectl
+Date: Wed, 25 Mar 2026 12:17:22 +0000
+Message-ID: <502971.c4126126451@nixpkgs.nixlore.dev>
+In-Reply-To: <502971@nixpkgs.nixlore.dev>
+References: <502971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502740#issuecomment-4126106441
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502971#issuecomment-4126126451
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Should probably wait for https://github.com/NixOS/nixpkgs/pull/488508 and https://github.com/NixOS/nixpkgs/pull/445146
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502740`
-Commit: `5c9cda9794261b9d515be91c0e88697b5c0b1b32`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cryptomator
+Also, seems that `systemd-localed` does not pick up `$LANG` at boot, so it tends to default to `C.UTF-8` when (as with this PR) `/etc/locale.conf` is not present.
+What this means is that `i18n.defaultLocale` and `i18n.extraLocaleSettings` are essentially ignored if `imperativeLocale = true;`
