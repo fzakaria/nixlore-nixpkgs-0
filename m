@@ -1,29 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rgx: 0.7.0 -> 0.8.1
-Date: Wed, 25 Mar 2026 13:44:17 +0000
-Message-ID: <503364.c4126733882@nixpkgs.nixlore.dev>
-In-Reply-To: <503364@nixpkgs.nixlore.dev>
-References: <503364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap-{full,minimal}: refactor to by-name
+Date: Wed, 25 Mar 2026 13:45:09 +0000
+Message-ID: <503373.c4126740021@nixpkgs.nixlore.dev>
+In-Reply-To: <503373@nixpkgs.nixlore.dev>
+References: <503373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503364#issuecomment-4126733882
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503373#issuecomment-4126740021
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cameo007 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Cameo007 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 503373`
+Commit: [`1b4902cdf6d2f47e97c54ab7a7b9c24fda87c94d`](https://github.com/NixOS/nixpkgs/commit/1b4902cdf6d2f47e97c54ab7a7b9c24fda87c94d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b4902cdf6d2f47e97c54ab7a7b9c24fda87c94d..pull/503373/head))
+Merge: [`19087af2842b22cc98f8c614d8bff993ed8fe742`](https://github.com/NixOS/nixpkgs/commit/19087af2842b22cc98f8c614d8bff993ed8fe742)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23544060698
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
