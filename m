@@ -1,27 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] liteparse: init at 1.2.0
-Date: Wed, 25 Mar 2026 00:05:18 +0000
-Message-ID: <503172.rc2985005577@nixpkgs.nixlore.dev>
-In-Reply-To: <503172.rc2984890900@nixpkgs.nixlore.dev>
-References: <503172@nixpkgs.nixlore.dev> <503172.rc2984890900@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 00:05:21 +0000
+Message-ID: <503172.r4003151635@nixpkgs.nixlore.dev>
+In-Reply-To: <503172@nixpkgs.nixlore.dev>
+References: <503172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503172#discussion_r2985005577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503172#pullrequestreview-4003151635
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  npmBuildScript = "build";
-> +
-> +  nativeBuildInputs = [ makeBinaryWrapper ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/lit \
-> +      --set TESSDATA_PREFIX "${tesseract}/share/tessdata"
-> +  '';
+Approved.
 
-Ok let's leave it commented for now.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
