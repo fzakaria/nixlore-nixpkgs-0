@@ -1,47 +1,53 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.deepdiff: 8.6.1 -> 8.6.2
-Date: Wed, 25 Mar 2026 21:07:04 +0000
-Message-ID: <503504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.deepdiff: 8.6.1 -> 8.6.2
+Date: Wed, 25 Mar 2026 21:07:05 +0000
+Message-ID: <503504.patch.19e1c432d050@nixpkgs.nixlore.dev>
+In-Reply-To: <503504@nixpkgs.nixlore.dev>
+References: <503504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503504/commits/19e1c432d0503b0e4c6a8f7af39ae1a30ba2a997
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/seperman/deepdiff/compare/8.6.1...8.6.2
 
-## Things done
+Changelog: https://github.com/seperman/deepdiff/blob/8.6.2/CHANGELOG.md
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes #502618.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503504
-base-commit: 2c3827dee9f7bacae8d6c73f3de6e8dff42e5e84
+ pkgs/development/python-modules/deepdiff/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
+index fc51d319ed94..aafd8d198b00 100644
+--- a/pkgs/development/python-modules/deepdiff/default.nix
++++ b/pkgs/development/python-modules/deepdiff/default.nix
+@@ -30,14 +30,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "deepdiff";
+-  version = "8.6.1";
++  version = "8.6.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "seperman";
+     repo = "deepdiff";
+     tag = version;
+-    hash = "sha256-1DB1OgIS/TSMd+Pqd2vvW+qwM/b5+Dy3qStlg+asidE=";
++    hash = "sha256-/XRPP8O2ykoXwOZ2ou/7Yoa1x7t45dCx6G3aq30o3Wc=";
+   };
+ 
+   build-system = [
+@@ -80,6 +80,8 @@ buildPythonPackage rec {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Times out on darwin in Hydra
+     "test_repeated_timer"
++    # Requires too much RAM and fails only on Darwin from some reason.
++    "test_restricted_unpickler_memory_exhaustion_cve"
+   ];
+ 
+   pythonImportsCheck = [ "deepdiff" ];
