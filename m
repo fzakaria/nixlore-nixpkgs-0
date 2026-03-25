@@ -1,17 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.3.0 -> 1.3.2
-Date: Wed, 25 Mar 2026 05:57:07 +0000
-Message-ID: <503181.r4004189228@nixpkgs.nixlore.dev>
-In-Reply-To: <503181@nixpkgs.nixlore.dev>
-References: <503181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: fix nixos test
+Date: Wed, 25 Mar 2026 06:02:31 +0000
+Message-ID: <503262.c4124025481@nixpkgs.nixlore.dev>
+In-Reply-To: <503262@nixpkgs.nixlore.dev>
+References: <503262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503181#pullrequestreview-4004189228
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503262#issuecomment-4124025481
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: graham33 <graham33@users.noreply.github.com>
+Yeah we really need a better way.
