@@ -1,19 +1,23 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assetripper: 1.3.10 -> 1.3.12
-Date: Wed, 25 Mar 2026 13:00:23 +0000
-Message-ID: <500114.r4006488378@nixpkgs.nixlore.dev>
-In-Reply-To: <500114@nixpkgs.nixlore.dev>
-References: <500114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
+Date: Wed, 25 Mar 2026 13:02:26 +0000
+Message-ID: <500271.rc2988076062@nixpkgs.nixlore.dev>
+In-Reply-To: <500271.rc2974954450@nixpkgs.nixlore.dev>
+References: <500271@nixpkgs.nixlore.dev> <500271.rc2974954450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500114#pullrequestreview-4006488378
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#discussion_r2988076062
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -439,7 +488,7 @@ in
+>  
+>      imapsieve.mailbox = mkOption {
+>        default = [ ];
+> -      description = "Configure Sieve filtering rules on IMAP actions";
+> +      description = "Configure Sieve filtering rules on IMAP actions, this option is no longer used starting from Dovecot version 2.4.";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Ah, neat, didn’t know about those.
