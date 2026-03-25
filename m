@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kernel updates for 2026-03-25
+Subject: [PATCH 10/57] Merge master into staging-nixos
 Date: Wed, 25 Mar 2026 11:43:26 +0000
-Message-ID: <503322.c4125929636@nixpkgs.nixlore.dev>
-In-Reply-To: <503322@nixpkgs.nixlore.dev>
-References: <503322@nixpkgs.nixlore.dev>
+Message-ID: <503344.patch.f7f45c3fb860@nixpkgs.nixlore.dev>
+In-Reply-To: <503344@nixpkgs.nixlore.dev>
+References: <503344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503322#issuecomment-4125929636
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503344/commits/f7f45c3fb8603f3253dcc8bed4b4a724f6cbdd92
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #503345
+[nixlore: commit f7f45c3fb8603f3253dcc8bed4b4a724f6cbdd92 is a merge and has no patch of its own.]
