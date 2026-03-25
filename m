@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: 2025.3.3 -> 2025.3.4
-Date: Wed, 25 Mar 2026 17:01:13 +0000
-Message-ID: <502751.merged.1774458073@nixpkgs.nixlore.dev>
-In-Reply-To: <502751@nixpkgs.nixlore.dev>
-References: <502751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glibc: 2.42 -> 2.43
+Date: Wed, 25 Mar 2026 17:12:08 +0000
+Message-ID: <502924.c4128300197@nixpkgs.nixlore.dev>
+In-Reply-To: <502924@nixpkgs.nixlore.dev>
+References: <502924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502751
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502924#issuecomment-4128300197
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c6cf3f9abee3d8ee22c1588c8b5c32418ddce58.
+I asked @K900 what we did last time and they said set up a Hydra job building stuff. @vcunat maybe that's right to do here?
