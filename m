@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwindows-lv2: 34.0 -> 36.0
-Date: Wed, 25 Mar 2026 17:47:50 +0000
-Message-ID: <503204.c4128541350@nixpkgs.nixlore.dev>
-In-Reply-To: <503204@nixpkgs.nixlore.dev>
-References: <503204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnutar: enable strictDeps, cleanup
+Date: Wed, 25 Mar 2026 17:47:54 +0000
+Message-ID: <503199.c4128541804@nixpkgs.nixlore.dev>
+In-Reply-To: <503199@nixpkgs.nixlore.dev>
+References: <503199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503204#issuecomment-4128541350
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199#issuecomment-4128541804
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+> > I'd like clarification on the removal of the line in the stdenv.
+> 
+> Without removing it, nixpkgs-vet would fail.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Weird. Add it as a separate (first in the series) commit then?
