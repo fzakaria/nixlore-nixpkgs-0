@@ -1,43 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vuls: 0.37.0 -> 0.38.6
-Date: Wed, 25 Mar 2026 18:55:20 +0000
-Message-ID: <503465.patch.b12b8763615e@nixpkgs.nixlore.dev>
-In-Reply-To: <503465@nixpkgs.nixlore.dev>
-References: <503465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja, vikunja-desktop: 2.2.0 -> 2.2.2
+Date: Wed, 25 Mar 2026 18:55:32 +0000
+Message-ID: <503415.c4128993516@nixpkgs.nixlore.dev>
+In-Reply-To: <503415@nixpkgs.nixlore.dev>
+References: <503415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503465/commits/b12b8763615e91f7aeaf0fd5cbbe05130754dbc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503415#issuecomment-4128993516
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vuls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/vu/vuls/package.nix b/pkgs/by-name/vu/vuls/package.nix
-index 6ff8f697d484..26326b77d9da 100644
---- a/pkgs/by-name/vu/vuls/package.nix
-+++ b/pkgs/by-name/vu/vuls/package.nix
-@@ -6,17 +6,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vuls";
--  version = "0.37.0";
-+  version = "0.38.6";
- 
-   src = fetchFromGitHub {
-     owner = "future-architect";
-     repo = "vuls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BkFFFo0+5f2OmxlleUaqsoX8gesytXGHuSwLTnTJnV0=";
-+    hash = "sha256-DY2woiaA6RisbOmHMoIr3sLn2kEccru58LGtST/iY3E=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-fyuY0GbdZpBw7nbPIZqLakRwOCHQLaEeuihtkIGOzzU=";
-+  vendorHash = "sha256-s2N6MCcqMfwjW095iwOv8hHcrB6NC6XSkrtdSGWq8bE=";
- 
-   ldflags = [
-     "-s"
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-503415-to-release-25.11 origin/release-25.11
+cd .worktree/backport-503415-to-release-25.11
+git switch --create backport-503415-to-release-25.11
+git cherry-pick -x 28f9c34b050ff55036c3ecdf6d2ae4a226242c9a ff54986aa8c335a51aeb93d832bb0c50ce2e576e
+```
