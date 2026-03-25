@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: remove qmake workaround since #493988 has landed on master
-Date: Wed, 25 Mar 2026 14:06:21 +0000
-Message-ID: <501603.c4126886772@nixpkgs.nixlore.dev>
-In-Reply-To: <501603@nixpkgs.nixlore.dev>
-References: <501603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka-unwrapped: 1.12.214 -> 1.12.217
+Date: Wed, 25 Mar 2026 21:18:59 +0000
+Message-ID: <501684.merged.1774473539@nixpkgs.nixlore.dev>
+In-Reply-To: <501684@nixpkgs.nixlore.dev>
+References: <501684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501603#issuecomment-4126886772
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501684
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2886
+Merged into master as 8d7fdd92231db2225f7f95eefe97b3e546c2db78.
