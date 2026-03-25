@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
-Date: Wed, 25 Mar 2026 13:50:02 +0000
-Message-ID: <497402.c4126773425@nixpkgs.nixlore.dev>
-In-Reply-To: <497402@nixpkgs.nixlore.dev>
-References: <497402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: 3.3.5 -> 3.4.6
+Date: Wed, 25 Mar 2026 17:13:37 +0000
+Message-ID: <497268.c4128309444@nixpkgs.nixlore.dev>
+In-Reply-To: <497268@nixpkgs.nixlore.dev>
+References: <497268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#issuecomment-4126773425
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497268#issuecomment-4128309444
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6626
+Closed in favor of https://github.com/NixOS/nixpkgs/pull/502834
