@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OldUser101" <OldUser101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brutus: 1.2.0 -> 1.2.1
-Date: Wed, 25 Mar 2026 16:59:41 +0000
-Message-ID: <503245.r4008320249@nixpkgs.nixlore.dev>
-In-Reply-To: <503245@nixpkgs.nixlore.dev>
-References: <503245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {pkgsCross.aarch64-darwin.,}discord*: update
+Date: Wed, 25 Mar 2026 17:00:15 +0000
+Message-ID: <503372.c4128223966@nixpkgs.nixlore.dev>
+In-Reply-To: <503372@nixpkgs.nixlore.dev>
+References: <503372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503245#pullrequestreview-4008320249
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503372#issuecomment-4128223966
+X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 503372`
+Commit: `5052dd12d5e953b62cef3e075a195575233fc073`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- discord
+- discord-canary
+- discord-ptb
