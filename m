@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrord: 3.193.0 -> 3.194.0
-Date: Wed, 25 Mar 2026 03:38:01 +0000
-Message-ID: <503083.merged.1774409881@nixpkgs.nixlore.dev>
-In-Reply-To: <503083@nixpkgs.nixlore.dev>
-References: <503083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everforest-gtk-theme: 0-unstable-2025-10-15 -> 0-unstable-2025-10-23, build themes
+Date: Wed, 25 Mar 2026 03:38:06 +0000
+Message-ID: <503242.c4122916610@nixpkgs.nixlore.dev>
+In-Reply-To: <503242@nixpkgs.nixlore.dev>
+References: <503242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503242#issuecomment-4122916610
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94c75554e30c8c1ac2f59b609c2a2958384ae8b9.
+Somehow I only just noticed #332543 exists, so maybe this is redundant.
