@@ -1,48 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsshub: 0-unstable-2026-03-16 -> 0-unstable-2026-03-24
-Date: Wed, 25 Mar 2026 04:00:10 +0000
-Message-ID: <503247.patch.07c726364e20@nixpkgs.nixlore.dev>
-In-Reply-To: <503247@nixpkgs.nixlore.dev>
-References: <503247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.0 -> 0.11.1
+Date: Wed, 25 Mar 2026 04:05:33 +0000
+Message-ID: <503236.c4123031941@nixpkgs.nixlore.dev>
+In-Reply-To: <503236@nixpkgs.nixlore.dev>
+References: <503236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503247/commits/07c726364e200001bcab7f46cf202db51113044a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503236#issuecomment-4123031941
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsshub/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-index 2a77e1c4ac50..ef1484add6d3 100644
---- a/pkgs/by-name/rs/rsshub/package.nix
-+++ b/pkgs/by-name/rs/rsshub/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rsshub";
--  version = "0-unstable-2026-03-16";
-+  version = "0-unstable-2026-03-24";
- 
-   src = fetchFromGitHub {
-     owner = "DIYgod";
-     repo = "RSSHub";
--    rev = "85b5444d07ed23e1e7e57511ed65d028bcab71eb";
--    hash = "sha256-CMcKIXqchbBzE8ENehPDt/F4BErTsYHCnWJObImTkLc=";
-+    rev = "df6b73d8663c0ba4c11bae89a61cf0b87c8c52a5";
-+    hash = "sha256-6YasIbThh5S7UH7WFVEdl++96hL3BEmxdp/QAAzIm18=";
-   };
- 
-   patches = [
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 3;
--    hash = "sha256-wjCPiw+DMcqP6qEc0V9sA1vM5uZbz+sNyMGbGwjt9JY=";
-+    hash = "sha256-uzPDx48dWAguQ3PolTWz0HDtnO6qBVlKpJRn+ub7mM0=";
-     pnpm = pnpm_10;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503236 -p uv -p uv.tests`
+Commit: [`4852eb87ca59667808f85c7c5c03b2c413cd503e`](https://github.com/NixOS/nixpkgs/commit/4852eb87ca59667808f85c7c5c03b2c413cd503e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4852eb87ca59667808f85c7c5c03b2c413cd503e..pull/503236/head))
+Merge: [`7d092229a65be037b859ee9a64754b4940334010`](https://github.com/NixOS/nixpkgs/commit/7d092229a65be037b859ee9a64754b4940334010)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23522856046
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
