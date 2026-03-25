@@ -1,59 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.0 -> 0.11.1
-Date: Wed, 25 Mar 2026 04:05:33 +0000
-Message-ID: <503236.c4123031941@nixpkgs.nixlore.dev>
-In-Reply-To: <503236@nixpkgs.nixlore.dev>
-References: <503236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/firewalld: convert bool settings to yes/no
+Date: Wed, 25 Mar 2026 04:13:25 +0000
+Message-ID: <503248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503236#issuecomment-4123031941
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #502926.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 503236 -p uv -p uv.tests`
-Commit: [`4852eb87ca59667808f85c7c5c03b2c413cd503e`](https://github.com/NixOS/nixpkgs/commit/4852eb87ca59667808f85c7c5c03b2c413cd503e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4852eb87ca59667808f85c7c5c03b2c413cd503e..pull/503236/head))
-Merge: [`7d092229a65be037b859ee9a64754b4940334010`](https://github.com/NixOS/nixpkgs/commit/7d092229a65be037b859ee9a64754b4940334010)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23522856046
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/503248
+base-commit: 735a15e91bcb1b3e0883a91d3c9dfd4475d1bc54
