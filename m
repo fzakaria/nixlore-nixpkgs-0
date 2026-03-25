@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluemap: 5.16 -> 5.29
-Date: Wed, 25 Mar 2026 20:31:47 +0000
-Message-ID: <503157.r4009677989@nixpkgs.nixlore.dev>
-In-Reply-To: <503157@nixpkgs.nixlore.dev>
-References: <503157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtk: 0.31.0 -> 0.33.1
+Date: Wed, 25 Mar 2026 20:31:56 +0000
+Message-ID: <503491.r4009679051@nixpkgs.nixlore.dev>
+In-Reply-To: <503491@nixpkgs.nixlore.dev>
+References: <503491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503157#pullrequestreview-4009677989
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503491#pullrequestreview-4009679051
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use jre 25.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
