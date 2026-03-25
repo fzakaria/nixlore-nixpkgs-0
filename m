@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.228.0 -> 0.229.0
-Date: Wed, 25 Mar 2026 19:24:57 +0000
-Message-ID: <503431.merged.1774466697@nixpkgs.nixlore.dev>
-In-Reply-To: <503431@nixpkgs.nixlore.dev>
-References: <503431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qobuz-player: 0.7.4 -> 0.8.0
+Date: Wed, 25 Mar 2026 19:25:34 +0000
+Message-ID: <503479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503431
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae0c3342b1b092e799bbad038770f05b5eca080a.
+Bot-based backport to `release-25.11`, triggered by a label in #503370.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503479
+base-commit: d644f95300493701aa0190eae644d9bcb821f8da
