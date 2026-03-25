@@ -1,17 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qwen-code: 0.10.5 -> 0.13.1
-Date: Wed, 25 Mar 2026 08:57:07 +0000
-Message-ID: <500712.c4124854010@nixpkgs.nixlore.dev>
-In-Reply-To: <500712@nixpkgs.nixlore.dev>
-References: <500712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] litestream: 0.3.14 -> 0.5.10
+Date: Wed, 25 Mar 2026 10:10:28 +0000
+Message-ID: <500605.r4005496196@nixpkgs.nixlore.dev>
+In-Reply-To: <500605@nixpkgs.nixlore.dev>
+References: <500605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500712#issuecomment-4124854010
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500605#pullrequestreview-4005496196
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/QwenLM/qwen-code/releases/tag/v0.12.6
-
-added update to it and then to latest 0.13.0
+I don't have the time nor the expertise currently to review most of those changes. Maybe someone else can jump in? Sorry about that
