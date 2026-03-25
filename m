@@ -1,50 +1,47 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnutar: enable strictDeps, cleanup
-Date: Wed, 25 Mar 2026 00:09:04 +0000
-Message-ID: <503199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnutar: enable strictDeps
+Date: Wed, 25 Mar 2026 00:09:05 +0000
+Message-ID: <503199.patch.9bb5ec2a32e4@nixpkgs.nixlore.dev>
+In-Reply-To: <503199@nixpkgs.nixlore.dev>
+References: <503199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199/commits/9bb5ec2a32e46077051c341f0b1d6a1b8a90fe3d
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #178468
-
-cc @RossComputerGuy
-
-## Things Done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503199
-base-commit: 394d844d357e047a48c820241a1625a6ade2eccd
+ pkgs/tools/archivers/gnutar/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
+index c7e65d9ce7f9..50742065796a 100644
+--- a/pkgs/tools/archivers/gnutar/default.nix
++++ b/pkgs/tools/archivers/gnutar/default.nix
+@@ -40,20 +40,16 @@ stdenv.mkDerivation rec {
+     "info"
+   ];
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  strictDeps = true;
++
++  nativeBuildInputs = [ autoreconfHook ] ++ lib.optional stdenv.hostPlatform.isCygwin gettext;
+ 
+   # Add libintl on Darwin specifically as it fails to link (or skip)
+   # NLS on it's own:
+   #  "_libintl_textdomain", referenced from:
+   #    _main in tar.o
+   #  ld: symbol(s) not found for architecture x86_64
+-  buildInputs =
+-    lib.optional aclSupport acl
+-    ++ lib.optional stdenv.hostPlatform.isDarwin libintl
+-    # gettext gets pulled in via autoreconfHook because strictDeps is not set,
+-    # and is linked against. Without this, it doesn't end up in HOST_PATH.
+-    # TODO: enable strictDeps, and either make this dependency explicit, or remove it
+-    ++ lib.optional stdenv.hostPlatform.isCygwin gettext;
++  buildInputs = lib.optional aclSupport acl ++ lib.optional stdenv.hostPlatform.isDarwin libintl;
+ 
+   # May have some issues with root compilation because the bootstrap tool
+   # cannot be used as a login shell for now.
