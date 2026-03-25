@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 2.0.123 -> 2.0.124
-Date: Wed, 25 Mar 2026 14:40:56 +0000
-Message-ID: <503396.patch.29921dd3b069@nixpkgs.nixlore.dev>
-In-Reply-To: <503396@nixpkgs.nixlore.dev>
-References: <503396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: enable split sections on darwin
+Date: Wed, 25 Mar 2026 14:41:48 +0000
+Message-ID: <503187.c4127154892@nixpkgs.nixlore.dev>
+In-Reply-To: <503187@nixpkgs.nixlore.dev>
+References: <503187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503396/commits/29921dd3b0696c41876eb9920df6d5ce72c31b70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503187#issuecomment-4127154892
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There's no difference in code size because the option is not really supported on Darwin right now https://gitlab.haskell.org/ghc/ghc/-/issues/24962 
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index 672bc93211d3..f1d7fc6f9d77 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "automatic-timezoned";
--  version = "2.0.123";
-+  version = "2.0.124";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = "automatic-timezoned";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Czewvy/IJluulgvfnSQDA+FKiHD/13fE5i2wz0AaVxs=";
-+    sha256 = "sha256-B7cfrO3Kz1xS9htjZXXLQaFvbc0g4fowParTVvXdqA8=";
-   };
- 
--  cargoHash = "sha256-C5HT5u4Z7kJm550VfApr2IfMNk4Lhw8nQCNlZzqYeKk=";
-+  cargoHash = "sha256-YQV5e9/iTvx76ch6D/iNGgWJaa3rAr6dN8mlEXtatDs=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+
+Also see https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12834
