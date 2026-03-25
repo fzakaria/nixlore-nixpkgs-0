@@ -1,19 +1,27 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: add a `slim` passthru helper
-Date: Wed, 25 Mar 2026 14:03:36 +0000
-Message-ID: <503326.c4126868100@nixpkgs.nixlore.dev>
-In-Reply-To: <503326@nixpkgs.nixlore.dev>
-References: <503326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.verified-extraction: init at 1.0.0
+Date: Wed, 25 Mar 2026 14:03:55 +0000
+Message-ID: <503111.rc2988467646@nixpkgs.nixlore.dev>
+In-Reply-To: <503111.patch.370fd8006ca8@nixpkgs.nixlore.dev>
+References: <503111@nixpkgs.nixlore.dev> <503111.patch.370fd8006ca8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503326#issuecomment-4126868100
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503111#discussion_r2988467646
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened https://github.com/NixOS/nixpkgs/pull/503386 as yet another alternative, PTAL.
+> diff --git a/pkgs/development/coq-modules/verified-extraction/default.nix b/pkgs/development/coq-modules/verified-extraction/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  dune_3,
+> +  ceres-bs,
+> +  equations,
+> +  metarocq-erasure-plugin,
+> +  version ? null,
+> +}:
+> +
+> +(mkCoqDerivation {
 
-> would have to somehow make sure the `nixpkgs` is overridden with that change, which I'm not sure is easy(/possible?) to do.
-
-That's certainly possible, see https://nixos.wiki/wiki/Overlays#In_a_Nix_flake.
+This opening parenthesis `(` is surprising. Is it here on purpose?
