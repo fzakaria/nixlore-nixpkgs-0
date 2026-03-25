@@ -1,33 +1,48 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Cal-Nine" <Cal-Nine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_6_1: 6.1.166 -> 6.1.167
-Date: Wed, 25 Mar 2026 10:39:55 +0000
-Message-ID: <503322.patch.798e8c8aa7d7@nixpkgs.nixlore.dev>
-In-Reply-To: <503322@nixpkgs.nixlore.dev>
-References: <503322@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/triforce-lv2 x86 Suport
+Date: Wed, 25 Mar 2026 10:41:40 +0000
+Message-ID: <503323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503322/commits/798e8c8aa7d7346fd8e70a6c691df8090ad44535
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503323
+X-GitHub-Login: Cal-Nine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 3997dcdb57e5..8eaa7261baa0 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.166",
--        "hash": "sha256:0jcl12gjlfdf9pwqg1m84rzwnrj3grxxgk5blrq8zlaq45sgr3c1",
-+        "version": "6.1.167",
-+        "hash": "sha256:1jwqwp2fg3wdsh9w663rbnbv1rvsvksv1pj4bzns8swp0wy0a618",
-         "lts": true
-     },
-     "5.15": {
+Please select a version.
+
+### Describe the proposed module
+
+Some x86 macs use beamforming microphones, and so `triforce-lv2` is used over at [lemmyg/t2-apple-audio-dsp](https://github.com/lemmyg/t2-apple-audio-dsp). Please support x86 platform.
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@yuka
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/503323
