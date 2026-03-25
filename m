@@ -1,17 +1,32 @@
-From: "Sh3Rm4n" <Sh3Rm4n@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jsongrep: init at 0.7.0
-Date: Wed, 25 Mar 2026 06:20:30 +0000
-Message-ID: <486338.r4004287846@nixpkgs.nixlore.dev>
-In-Reply-To: <486338@nixpkgs.nixlore.dev>
-References: <486338@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2026 20:13:05 +0000
+Message-ID: <486338.rc2990788565@nixpkgs.nixlore.dev>
+In-Reply-To: <486338.patch.d775f12b8d0d@nixpkgs.nixlore.dev>
+References: <486338@nixpkgs.nixlore.dev> <486338.patch.d775f12b8d0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486338#pullrequestreview-4004287846
-X-GitHub-Login: Sh3Rm4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486338#discussion_r2990788565
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/js/jsongrep/package.nix b/pkgs/by-name/js/jsongrep/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+> +    for shell in bash fish zsh; do
+> +      installShellCompletion --cmd jg \
+> +        --"$shell" <(
+> +          "$out"/bin/${finalAttrs.meta.mainProgram} \
+> +            generate shell "$shell"
+> +        )
+> +    done
 
-Reviewed-by: Sh3Rm4n <Sh3Rm4n@users.noreply.github.com>
+```suggestion
+    installShellCompletion --cmd jg \
+      --"bash" <("$out/bin/jg" generate shell "bash")
+      --"fish" <("$out/bin/jg" generate shell "fish")
+      --"zsh" <("$out/bin/jg" generate shell "zsh")
+```
