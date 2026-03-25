@@ -1,81 +1,66 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "c6rg0" <gdrozbik08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] linuxPackages.openafs: Patch for Linux kernel 6.19
-Date: Wed, 25 Mar 2026 20:06:48 +0000
-Message-ID: <503493.patch.ee8a63928546@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] radare2: 6.0.4 -> 6.0.7
+Date: Wed, 25 Mar 2026 20:06:49 +0000
+Message-ID: <503493.patch.6b1c7d016d46@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/ee8a639285462bcb73076ee478ea31e3356abb1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/6b1c7d016d465bdfbdfe13dbecb3c154cbe1a63b
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 10f366744ef6fd77c07c4e826b45742da275f855)
+(cherry picked from commit 66a19f3c45904f10e63b4a47dc7ed1c6af50debe)
 ---
- pkgs/servers/openafs/1.8/module.nix | 42 ++++++++++++++++++++++-------
- 1 file changed, 33 insertions(+), 9 deletions(-)
+ .../tools/analysis/radare2/default.nix         | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index d91eadd91164..6d4f1619e1bc 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -43,23 +43,47 @@ stdenv.mkDerivation {
-       url = "https://github.com/openafs/openafs/commit/eb6753d93b930ad7d65772a9751117f6969a5e92.patch";
-       hash = "sha256-97/MdG9DrHEtOKCRLCTgl6ZEtqLUsaNs9LcAzcyrTF4=";
-     })
--    # Linux: mount_nodev removed, use new mount API
-+    # Linux: Use get_tree_nodev
-     (fetchpatch {
--      url = "https://gerrit.openafs.org/changes/16646/revisions/93db75395149e1f0dbdc3a0572f58449dd9da98d/patch";
-+      url = "https://gerrit.openafs.org/changes/16646/revisions/d8202bcd24c90cfef138e54264355d242d8f2f2a/patch";
-       decode = "base64 -d";
--      hash = "sha256-5eYliZV3WPjbQ3WGvZuqzeu060MHRof2yozSWPn+Njg=";
-+      hash = "sha256-lj7tRCrgWFPFsd5cMg9CQAFOx3VYUf3fS4JGNyAgnWk=";
-     })
--    # Linux: Rename LINUX_WRITEPAGES_USES_FOLIOS
-+    # Linux: Introduce LINUX_WRITE_CACHE_PAGES_USES_FOLIOS
-     (fetchpatch {
--      url = "https://gerrit.openafs.org/changes/16650/revisions/1e5801afe3069a9ca586c745ae1e26feb8f1048f/patch";
-+      url = "https://gerrit.openafs.org/changes/16650/revisions/cef9524c481520040dc93a02f5df9cd9eb8907a2/patch";
-       decode = "base64 -d";
--      hash = "sha256-qtqe64qhRwNBwfKkGhuEAKFDMFDirFxz9M0Wvtk+r1Q=";
-+      hash = "sha256-SUJxhIL1vNDS8IO6GVGQ8aZOa6XabR3qFfTzWV6umao=";
-     })
--    # Linux: Don't use write_cache_pages for writepages
-+    # Linux: Avoid write_cache_pages() for ->writepages()
-     (fetchpatch {
--      url = "https://gerrit.openafs.org/changes/16648/revisions/652674cec6c6c7349709dc080b6a2db3253424e6/patch";
-+      url = "https://gerrit.openafs.org/changes/16648/revisions/dd83364354692eaa323b246df17fec2a3f11057d/patch";
-       decode = "base64 -d";
--      hash = "sha256-5T4hOge3U5uk3NSFxocYEjgfXU1Se5FkQk2rCRZDlfU=";
-+      hash = "sha256-3hPqwfkpRkS/XXmWjl+zy4KmVL8RkBuhmC+O0D/h85U=";
-+    })
-+    # Linux: Move afs_root()/afs_fill_super() in osi_vfsops
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16673/revisions/dfd3e87daf227884fa0da7bbab83db1b9de9b882/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-mWv/C5Yus4EZFrsQObCiOGA3nO2DAl1JWm8+YMHaabA=";
-+    })
-+    # Linux: Use sockaddr_unsized for socket->ops->bind
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16683/revisions/1a5864a5ff777142de3110a6e7848fd5769f933a/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-lHRxDUIyFZNAvJ8J+4SfP9ETU/wnjGh6s5E+bmrQG08=";
-+    })
-+    # Linux: Pass 3rd parameter to filemap_alloc_folio()
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16684/revisions/870e0aeb9d6f26a814ee38ce1becf12b562b7fa1/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-DZfi6OK9TYovwmYNrgI+WxGS13cQjdGODlSn3rQO/Gk=";
-+    })
-+    # Linux: implement aops->migrate_folio
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16689/revisions/6d294581969039eea65c974c3a8c565917df9c6a/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-XXzrDfoG4BbEDp6C4TElN0+3ytTu4VP5goDiZlq8DjU=";
-     })
-   ];
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index c1385454c145..2c02ec2648ce 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -32,33 +32,33 @@ let
+   binaryninja = fetchFromGitHub {
+     owner = "Vector35";
+     repo = "binaryninja-api";
+-    rev = "c40a5f04deec68d388b2072dc42b29141089f9ce"; # https://github.com/radareorg/radare2/blob/master/subprojects/binaryninja.wrap
+-    hash = "sha256-IfuGgwVI51urQxhaYkYsE45NkScgxKmmEBV6Pllhwmo=";
++    rev = "5accfca2dc53fe5685dbe9e74f519a7f2f657d48"; # https://github.com/radareorg/radare2/blob/master/subprojects/binaryninja.wrap
++    hash = "sha256-ysTLRmD372mZNAxL+ua7tsPsYyFVPaiDctLUNKKIE4o=";
+   };
  
+   sdb = fetchFromGitHub {
+-    owner = "radare";
++    owner = "radareorg";
+     repo = "sdb";
+-    tag = "2.2.0"; # https://github.com/radareorg/radare2/blob/master/subprojects/sdb.wrap
+-    hash = "sha256-S/aL3F6+Z/rqelfIJaZaBF1IxSmhA1qE9ahFvKARoaE=";
++    tag = "2.3.0"; # https://github.com/radareorg/radare2/blob/master/subprojects/sdb.wrap
++    hash = "sha256-u8sD278Gd5XZkxJZikojh44WketQImx+FtHBQEj8EO0=";
+   };
+ 
+   qjs = fetchFromGitHub {
+     owner = "quickjs-ng";
+     repo = "quickjs";
+-    rev = "7238ee64dbc2fbdea044555cda8cda78785a93ed"; # https://github.com/radareorg/radare2/blob/master/subprojects/qjs.wrap
+-    hash = "sha256-1ZeLCTmbrlRrZB9El3L497gt3QUA5GIScrFVIBkxA88=";
++    rev = "d405777f7eefa22c17c12970317ef3d6e7658f5a"; # https://github.com/radareorg/radare2/blob/master/subprojects/qjs.wrap
++    hash = "sha256-6/9DmEU+CrZiykiKdLaQy7ds1TvNuyEbat7M6RNuTgs=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "radare2";
+-  version = "6.0.4";
++  version = "6.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "radare";
+     repo = "radare2";
+     tag = finalAttrs.version;
+-    hash = "sha256-B0xCQPD27NcCDvRJK1/yyjtrlEJoSTD7e2cu5JIo95w=";
++    hash = "sha256-/WVzqHaDwztvLskE9mSewPlfnVfFPRHQYKvuOitSeNo=";
+   };
+ 
+   mesonFlags = [
