@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] sub-store-frontend: 2.16.21 -> 2.16.22
-Date: Wed, 25 Mar 2026 20:07:30 +0000
-Message-ID: <503493.patch.3e719afe95e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] firefox-unwrapped: 148.0.2 -> 149.0
+Date: Wed, 25 Mar 2026 20:07:31 +0000
+Message-ID: <503493.patch.a3d4aadfbd8e@nixpkgs.nixlore.dev>
 In-Reply-To: <503493@nixpkgs.nixlore.dev>
 References: <503493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/3e719afe95e0b4ebf89b2795a909adc7327734f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503493/commits/a3d4aadfbd8e1b17343176b00aeba80bb151f27d
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca261c88759b75683d64b6cf663d25e7493b137d)
+https://www.mozilla.org/en-US/firefox/149.0/releasenotes/
+(cherry picked from commit 5a2aec39ff00e72fe54c9e81eca73ba7a18ff11d)
 ---
- pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
-index acd93bc083d5..634d010190c4 100644
---- a/pkgs/by-name/su/sub-store-frontend/package.nix
-+++ b/pkgs/by-name/su/sub-store-frontend/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index e3c185382895..3fd45023ffa3 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store-frontend";
--  version = "2.16.21";
-+  version = "2.16.22";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store-Front-End";
-     tag = finalAttrs.version;
--    hash = "sha256-3Ep7V6+vvhwuD4WYP6X8ga3PmPr+ItojCRYwqmVpuKs=";
-+    hash = "sha256-uAELNNa2hmN7khVi8qzfpXqp3X849j13+Xta2UZ8ouw=";
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "148.0.2";
++  version = "149.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "56a93ae5235f38704f2f56b6246daddadd3bcef1db797cca10202fb919ba2f0e1459defaaa41cf188f269108efaef1b76ccbfae33d50ecbd52765176b4320bef";
++    sha512 = "cdd871a7738fb70d85a703e89c4874d1bf44184b4c9b28901902adcbfa25c199675e746306bb59d66821e6ecd17e07c99b66a48d827f39acca6c3b012b95371a";
    };
  
-   nativeBuildInputs = [
+   meta = {
