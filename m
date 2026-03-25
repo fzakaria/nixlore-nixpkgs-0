@@ -1,43 +1,15 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin: 18.13.3 -> 18.13.5
-Date: Wed, 25 Mar 2026 11:06:29 +0000
-Message-ID: <503333.patch.15be3f79240e@nixpkgs.nixlore.dev>
-In-Reply-To: <503333@nixpkgs.nixlore.dev>
-References: <503333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: add a `slim` passthru helper
+Date: Wed, 25 Mar 2026 11:07:45 +0000
+Message-ID: <503326.r4005822894@nixpkgs.nixlore.dev>
+In-Reply-To: <503326@nixpkgs.nixlore.dev>
+References: <503326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503333/commits/15be3f79240e278117b05b6fea60448c9dfc75fb
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503326#pullrequestreview-4005822894
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/atuinsh/atuin/releases/tag/v18.13.5
----
- pkgs/by-name/at/atuin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
-index 3630d8620b38..ac90f7738351 100644
---- a/pkgs/by-name/at/atuin/package.nix
-+++ b/pkgs/by-name/at/atuin/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "atuin";
--  version = "18.13.3";
-+  version = "18.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "atuinsh";
-     repo = "atuin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hLt6CDHEPV8BVpOADVn4bLNcBz89eC2jKtIexHG0yAY=";
-+    hash = "sha256-XOFD7ZvSejNOrXjcR4jBrjimoWC0oNX7DEPN43ACQpE=";
-   };
- 
--  cargoHash = "sha256-VYwzMnfc/a4Sghmr5oMfhvoMkaWlY4w4e4Flu8MWQg0=";
-+  cargoHash = "sha256-4H57Fm6OnA7TaZTfOZeJhsc2s+hZw/MpWAbgtz+L0C4=";
- 
-   # atuin's default features include 'check-updates', which do not make sense
-   # for distribution builds. List all other default features.
+I'd really prefer the solution from #501357, for two reasons: first of all, referring to `nodejs.src` just makes conceptually more sense than `nodejs.slim.src`: the intent is to get the sources of `nodejs`, that fact that they "can be found via slim" is an implementation detail that seems strange to expose. Secondly, perhaps less convincing, while this solution makes it easier to deal with the breaking change in https://github.com/NixOS/nixpkgs/pull/481461, #501357 un-breaks it without needing downstream code changes, which seems neater - and is especially convenient when the downstream codebase is still on a pre-#501357 version but you'd like to use it with a newer nixpkgs (I ran into this in such a situation, with dream2nix. That component is effectively unmaintained AFAIK, so while reviving maintainership or migrating away from it is the better long-term solution, it would be really nice if this change didn't force that yet :) .
