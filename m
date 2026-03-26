@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: fix build with gcc15
-Date: Thu, 26 Mar 2026 21:00:02 +0000
-Message-ID: <503840.merged.1774558802@nixpkgs.nixlore.dev>
-In-Reply-To: <503840@nixpkgs.nixlore.dev>
-References: <503840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linearmodels: cleanup, fix
+Date: Thu, 26 Mar 2026 21:01:16 +0000
+Message-ID: <503793.merged.1774558876@nixpkgs.nixlore.dev>
+In-Reply-To: <503793@nixpkgs.nixlore.dev>
+References: <503793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503840
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503793
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d7a5f3d25e7ef309c4409c33a908158d55d1cf2.
+Merged into master as d018e22ac69a94cdf2341a455a2f3c75bb59833e.
