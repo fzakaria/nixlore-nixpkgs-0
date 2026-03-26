@@ -1,102 +1,15 @@
 From: "xBLACKICEx" <xBLACKICEx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] dependi-lsp: init at 1.6.1
-Date: Thu, 26 Mar 2026 03:02:29 +0000
-Message-ID: <503577@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] kernel updates for 2026-03-25 (#503322)
+Date: Thu, 26 Mar 2026 03:02:30 +0000
+Message-ID: <503577.patch.52d19bd92118@nixpkgs.nixlore.dev>
+In-Reply-To: <503577@nixpkgs.nixlore.dev>
+References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/52d19bd92118c0af7cdadfab555c7dea94ce41b7
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `dependi-lsp`, the Language Server Protocol (LSP) backend for the `Dependi` extension in Zed Editor. It provides dependency update suggestions and vulnerability diagnostics.
-
-Package details:
-
-* Name: `dependi-lsp`
-* Version: `1.6.1`
-* Source: GitHub tag `v1.6.1` (`mpiton/zed-dependi`)
-* Build system: `rustPlatform.buildRustPackage`
-* Monorepo layout:
-
-  * `cargoRoot = "dependi-lsp"`
-  * `buildAndTestSubdir = "dependi-lsp"`
-* Binary: `dependi-lsp`
-* Tests: `doCheck = false` (integration tests require network access)
-
-## Things done
-
-* Built on platform:
-
-  * [x] x86_64-linux
-  * [ ] aarch64-linux
-  * [ ] x86_64-darwin
-  * [ ] aarch64-darwin
-* Tested, as applicable:
-
-  * [ ] NixOS tests
-  * [ ] Package tests
-  * [ ] lib/tests or pkgs/test
-* [ ] Ran `nixpkgs-review`.
-* [x] Tested basic functionality of binary:
-
-  * `./result/bin/dependi-lsp --help`
-* Nixpkgs Release Notes
-
-  * [ ] Package update
-* NixOS Release Notes
-
-  * [ ] Module addition
-  * [ ] Module update
-* [x] Fits CONTRIBUTING.md and pkgs guidelines.
-
-## Testing
-
-Tested locally on **x86_64-linux (NixOS)**.
-
-### 1. Build package
-
-```bash
-nix-build -A dependi-lsp
-```
-
-### 2. Verify binary
-
-```bash
-./result/bin/dependi-lsp --help
-```
-
-### 3. Zed integration
-
-Install the Dependi extension in Zed:
-
-https://zed.dev/extensions/dependi
-
-Build and print the store path:
-
-```bash id="5g9p0c"
-nix build nixpkgs#dependi-lsp --print-out-paths --no-link
-```
-
-Configure LSP override in `settings.json`:
-
-```json id="h0q6pr"
-{
-  "lsp": {
-    "dependi": {
-      "binary": {
-        "ignore_system_version": false,
-        "path": "/nix/store/xxx-dependi-lsp-1.6.1/bin/dependi-lsp",
-        "arguments": []
-      }
-    }
-  }
-}
-```
-
-Then open a supported dependency file (e.g. `Cargo.toml` or `package.json`) to verify diagnostics and completions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/503577
-base-commit: 46db2e09e1d3f113a13c0d7b81e2f221c63b8ce9
+[nixlore: commit 52d19bd92118c0af7cdadfab555c7dea94ce41b7 is a merge and has no patch of its own.]
