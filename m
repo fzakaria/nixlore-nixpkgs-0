@@ -1,19 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stevenblack: add `whitelistRegex` option
-Date: Tue, 24 Mar 2026 16:42:18 +0000
-Message-ID: <484658.r4000707332@nixpkgs.nixlore.dev>
-In-Reply-To: <484658@nixpkgs.nixlore.dev>
-References: <484658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_jj-fzf_0.34.0_=E2=86=92_0.37.0?=
+Date: Thu, 26 Mar 2026 21:47:12 +0000
+Message-ID: <484791.c4138462807@nixpkgs.nixlore.dev>
+In-Reply-To: <484791@nixpkgs.nixlore.dev>
+References: <484791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484658#pullrequestreview-4000707332
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484791#issuecomment-4138462807
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+See #503866 for the next request.
