@@ -1,52 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "OpalBolt" <OpalBolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Pakcages.socid-extractor: migrate to finalAttrs
-Date: Thu, 26 Mar 2026 05:41:22 +0000
-Message-ID: <503601.patch.324cfa33ae83@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.pytenable: 1.9.0 -> 1.9.1 (#508863)
+Date: Thu, 26 Mar 2026 05:41:23 +0000
+Message-ID: <503601.patch.593571048528@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/324cfa33ae83cc1fc05b98127c540619eb65ce74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/593571048528ea5e4d4b58d25dc71a4f1dcc3a06
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/socid-extractor/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/socid-extractor/default.nix b/pkgs/development/python-modules/socid-extractor/default.nix
-index a851a5ba55ab..5b650087ff1b 100644
---- a/pkgs/development/python-modules/socid-extractor/default.nix
-+++ b/pkgs/development/python-modules/socid-extractor/default.nix
-@@ -8,7 +8,7 @@
-   requests,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "socid-extractor";
-   version = "0.0.28";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "soxoj";
-     repo = "socid-extractor";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-eLdJw2teMG/DlG8F8p3nm+L2+iY1zD2QbNHjWAyjtPY=";
-   };
- 
-@@ -38,9 +38,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module to extract details from personal pages";
-     homepage = "https://github.com/soxoj/socid-extractor";
--    changelog = "https://github.com/soxoj/socid-extractor/blob/v${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/soxoj/socid-extractor/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "socid_extractor";
-   };
--}
-+})
+[nixlore: commit 593571048528ea5e4d4b58d25dc71a4f1dcc3a06 is a merge and has no patch of its own.]
