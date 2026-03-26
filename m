@@ -1,46 +1,49 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] async-cache: 1.1.1 -> 2.0.0
-Date: Thu, 26 Mar 2026 06:40:54 +0000
-Message-ID: <503618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] async-cache: 1.1.1 -> 2.0.0
+Date: Thu, 26 Mar 2026 06:40:55 +0000
+Message-ID: <503618.patch.cf826b75891f@nixpkgs.nixlore.dev>
+In-Reply-To: <503618@nixpkgs.nixlore.dev>
+References: <503618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503618/commits/cf826b75891f27ea6b2494f98bc82e5af995254f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503618
-base-commit: 50e6e147d704e1f510c85093b548fd8d7301f7f7
+ .../development/python-modules/async-cache/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/async-cache/default.nix b/pkgs/development/python-modules/async-cache/default.nix
+index b6cdfbf3edc7..8d0952f515cf 100644
+--- a/pkgs/development/python-modules/async-cache/default.nix
++++ b/pkgs/development/python-modules/async-cache/default.nix
+@@ -6,16 +6,16 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage (finalAttrs: {
+   pname = "async-cache";
+-  version = "1.1.1";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "iamsinghrajat";
+     repo = "async-cache";
+-    rev = "9925f07920e6b585dc6345f49b7f477b3e1b8c2c"; # doesn't tag releases :(
+-    hash = "sha256-AVSdtWPs1c8AE5PNOq+BdXzBXkI0aeFVzxxPl/ATyU0=";
++    tag = finalAttrs.version;
++    hash = "sha256-lkjxdx/VePkJCZFFKLjtb9a33XzhHGiRWe5H35uMUFg=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -30,4 +30,4 @@ buildPythonPackage {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.lukegb ];
+   };
+-}
++})
