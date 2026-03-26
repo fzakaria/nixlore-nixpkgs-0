@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] andcli: 2.6.0 -> 2.6.1
-Date: Thu, 26 Mar 2026 06:44:31 +0000
-Message-ID: <503619.patch.e7506a17c7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <503619@nixpkgs.nixlore.dev>
-References: <503619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.2.1 -> 1.3.0
+Date: Thu, 26 Mar 2026 06:47:45 +0000
+Message-ID: <503586.merged.1774507665@nixpkgs.nixlore.dev>
+In-Reply-To: <503586@nixpkgs.nixlore.dev>
+References: <503586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503619/commits/e7506a17c7c9ab1604a14c3eabed59e44da744ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503586
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/andcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
-index 5ff60790ce76..2753d00b83f4 100644
---- a/pkgs/by-name/an/andcli/package.nix
-+++ b/pkgs/by-name/an/andcli/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "andcli";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   subPackages = [ "cmd/andcli" ];
- 
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "tjblackheart";
-     repo = "andcli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iJSeUMELbyuL8h/8dfWVA5jDW3XpXG6y1mCkWRF1Kpo=";
-+    hash = "sha256-iNquGZfnXIo/UcTcRYdw+reV5TEPymHsX3kZdT66IPw=";
-   };
- 
-   vendorHash = "sha256-ZfU8Sf9M2dz9aIhwiK58zGIrcpmaw8wMAdcpxxvkUsQ=";
+Merged into master as 6f2bd12ede90ea2fa32822647ce9f70cd42218f6.
