@@ -1,17 +1,27 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raxml: fix build with gcc15
-Date: Thu, 26 Mar 2026 09:43:16 +0000
-Message-ID: <503688.r4012673330@nixpkgs.nixlore.dev>
-In-Reply-To: <503688@nixpkgs.nixlore.dev>
-References: <503688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ghgrab: init at 1.1.0
+Date: Thu, 26 Mar 2026 09:43:46 +0000
+Message-ID: <503680.rc2993605937@nixpkgs.nixlore.dev>
+In-Reply-To: <503680.rc2993595301@nixpkgs.nixlore.dev>
+References: <503680@nixpkgs.nixlore.dev> <503680.rc2993595301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503688#pullrequestreview-4012673330
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503680#discussion_r2993605937
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/abhixdd/ghgrab/releases/tag/v${finalAttrs.version}";
+> +    description = "Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI";
+> +    homepage = "https://github.com/abhixdd/ghgrab";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ phanirithvij ];
 
-Reviewed-by: unode <unode@users.noreply.github.com>
+cc @NixOS/nixpkgs-ci
