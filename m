@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] grafana-dash-n-grab: 0.9.2 -> 0.9.3
-Date: Thu, 26 Mar 2026 20:56:04 +0000
-Message-ID: <503851.patch.6fc90ca24841@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.nvdflw-inspect: explicitly add setuptools to build-system
+Date: Thu, 26 Mar 2026 20:56:05 +0000
+Message-ID: <503851.patch.e961d99daa57@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/6fc90ca24841f9fcc105eb37fb399f47e4e74b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/e961d99daa5746a35933d4f3fb961997c174e68a
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grafana-dash-n-grab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nvdlfw-inspect/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/gr/grafana-dash-n-grab/package.nix b/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-index 1e2ad910c82c..69819d96a2d1 100644
---- a/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-+++ b/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/nvdlfw-inspect/default.nix b/pkgs/development/python-modules/nvdlfw-inspect/default.nix
+index ab7f1db22e2f..76aa000c5c67 100644
+--- a/pkgs/development/python-modules/nvdlfw-inspect/default.nix
++++ b/pkgs/development/python-modules/nvdlfw-inspect/default.nix
+@@ -3,6 +3,9 @@
+   buildPythonPackage,
+   fetchFromGitHub,
  
- buildGoModule (finalAttrs: {
-   pname = "grafana-dash-n-grab";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     rev = "v${finalAttrs.version}";
-     owner = "esnet";
-     repo = "gdg";
--    sha256 = "sha256-fKLyUaKcZfrBarKumjLmK+g9C0VZOYixxNXP7rU83co=";
-+    sha256 = "sha256-K8/NhTFfYk9oL2wpRxFLobEx3aW6fx7PzLxf5wFNbFY=";
++  # build-system
++  setuptools,
++
+   # dependencies
+   pyyaml,
+   torch,
+@@ -27,6 +30,10 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-qLyPzdwIIXHUDeP226w4yo2B1fqOKZ3yeSXrG3pNQyk=";
    };
  
--  vendorHash = "sha256-MXWJ/riQTzAgUNJWvAzSvdHTAzRymlHheeNyJoKGAF4=";
-+  vendorHash = "sha256-8ZIu9U6OFRD4pu8K/AUBesX/SRyMkOKi8cdScHBdKnk=";
- 
-   ldflags = [
-     "-s"
++  build-system = [
++    setuptools
++  ];
++
+   dependencies = [
+     pyyaml
+     torch
