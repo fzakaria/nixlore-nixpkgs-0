@@ -1,30 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: n8n Vulnerable to XSS via Binary Data Inline HTML Rendering
-Date: Thu, 26 Mar 2026 08:10:10 +0000
-Message-ID: <503650@nixpkgs.nixlore.dev>
+Subject: NATS is vulnerable to MQTT hijacking via Client ID
+Date: Thu, 26 Mar 2026 08:10:16 +0000
+Message-ID: <503651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503651
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33749](https://nvd.nist.gov/vuln/detail/CVE-2026-33749)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0757)
-- affected package maintainers: cc @gepbird
+- [CVE-2026-33215](https://nvd.nist.gov/vuln/detail/CVE-2026-33215)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0758)
+- affected package maintainers: cc @swdunlop, @derekcollison
 
 ## Description
 
-n8n is an open source workflow automation platform. Prior to versions 1.123.27, 2.13.3, and 2.14.1, an authenticated user with permission to create or modify workflows could craft a workflow that produces an HTML binary data object without a filename. The `/rest/binary-data` endpoint served such responses inline on the n8n origin without `Content-Disposition` or `Content-Security-Policy` headers, allowing the HTML to render in the browser with full same-origin JavaScript access. By sending the resulting URL to a higher-privileged user, an attacker could execute JavaScript in the victim's authenticated session, enabling exfiltration of workflows and credentials, modification of workflows, or privilege escalation to admin. The issue has been fixed in n8n versions 1.123.27, 2.13.3, and 2.14.1. Users should upgrade to one of these versions or later to remediate the vulnerability. If upgrading is not immediately possible, administrators should consider the following temporary mitigations: Limit workflow creation and editing permissions to fully trusted users only, and/or restrict network access to the n8n instance to prevent untrusted users from accessing binary data URLs. These workarounds do not fully remediate the risk and should only be used as short-term mitigation measures.
+NATS-Server is a High-Performance server for NATS.io, a cloud and edge native messaging system. The nats-server provides an MQTT client interface. Prior to versions 2.11.15 and 2.12.5, Sessions and Messages can by hijacked via MQTT Client ID malfeasance. Versions 2.11.15 and 2.12.5 patch the issue. No known workarounds are available.
+
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `n8n` (1.123.23@nixos-25.11, 2.10.4@nixos-unstable)
+- `nats-server` (2.12.3@nixos-25.11, 2.12.5@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/n8n-io/n8n/security/advisories/GHSA-qfc3-hm4j-7q77
+Upstream advisory: https://github.com/nats-io/nats-server/security/advisories/GHSA-fcjp-h8cc-6879
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/503650
+GitHub: https://github.com/NixOS/nixpkgs/issues/503651
