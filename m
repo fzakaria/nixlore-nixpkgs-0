@@ -1,48 +1,33 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinball: fix versioning
-Date: Thu, 26 Mar 2026 19:54:42 +0000
-Message-ID: <503837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinball: fix versioning
+Date: Thu, 26 Mar 2026 19:54:43 +0000
+Message-ID: <503837.patch.130633355300@nixpkgs.nixlore.dev>
+In-Reply-To: <503837@nixpkgs.nixlore.dev>
+References: <503837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503837/commits/13063335530060af620b735c2c710631e36c0cc0
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the version string pointed at a 2020 tag, while the latest tag before the used commit was set in 2023
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+the version string pointed at a 2020 tag, while the latest tag before
+the used commit was set in 2023
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503837
-base-commit: 692c0140d02a1a9e8956d5a5afa5352db1499358
+ pkgs/by-name/pi/pinball/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pi/pinball/package.nix b/pkgs/by-name/pi/pinball/package.nix
+index a92b3c0951cb..7c272ba7931f 100644
+--- a/pkgs/by-name/pi/pinball/package.nix
++++ b/pkgs/by-name/pi/pinball/package.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "pinball";
+-  version = "0.3.20201218-unstable-2024-11-14";
++  version = "0.3.20230219-unstable-2024-11-14";
+ 
+   src = fetchFromGitHub {
+     owner = "adoptware";
