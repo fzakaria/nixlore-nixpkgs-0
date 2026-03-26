@@ -1,52 +1,69 @@
-From: "Melurann" <Melurann@users.noreply.github.com>
+From: "melurann" <fruroa21@htl-kaindorf.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cewl: fix missing getoptlong gem
-Date: Thu, 26 Mar 2026 19:58:50 +0000
-Message-ID: <503839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cewl: fix missing getoptlong gem
+Date: Thu, 26 Mar 2026 19:58:51 +0000
+Message-ID: <503839.patch.9d16d54f2c36@nixpkgs.nixlore.dev>
+In-Reply-To: <503839@nixpkgs.nixlore.dev>
+References: <503839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503839/commits/9d16d54f2c36739c2d1f4bbdcfb0aa630b55b0dc
 X-GitHub-Login: Melurann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #503826
-
-`getoptlong` isn't installed in CeWL's upstream `Gemfile`, because it was historicaly part of Ruby's standard library. In newer Ruby versions it was extracted into a separate gem, but CeWL's upstream has not updated their `Gemfile`. As a result, the nixpkgs build fails with `Error: getoptlong gem not installed.`
-
-This adds `getoptlong` from [rubygems](https://rubygems.org/gems/getoptlong) to gemset.nix and Gemfile to fix the issue.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503839
-base-commit: 1fe7ac27f9679b64ac0144195ed3bec658e3b9b2
+ pkgs/by-name/ce/cewl/Gemfile      |  1 +
+ pkgs/by-name/ce/cewl/Gemfile.lock |  2 ++
+ pkgs/by-name/ce/cewl/gemset.nix   | 10 ++++++++++
+ 3 files changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/ce/cewl/Gemfile b/pkgs/by-name/ce/cewl/Gemfile
+index 97d9ae757acc..26e2741e627e 100644
+--- a/pkgs/by-name/ce/cewl/Gemfile
++++ b/pkgs/by-name/ce/cewl/Gemfile
+@@ -1,4 +1,5 @@
+ source 'https://rubygems.org'
++gem 'getoptlong'
+ gem 'mime'
+ gem 'mime-types', ">=3.3.1"
+ gem 'mini_exiftool'
+diff --git a/pkgs/by-name/ce/cewl/Gemfile.lock b/pkgs/by-name/ce/cewl/Gemfile.lock
+index 6f9bd20b1e0f..92df12d3d70e 100644
+--- a/pkgs/by-name/ce/cewl/Gemfile.lock
++++ b/pkgs/by-name/ce/cewl/Gemfile.lock
+@@ -1,6 +1,7 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
++    getoptlong (0.2.1)
+     logger (1.7.0)
+     mime (0.4.4)
+     mime-types (3.7.0)
+@@ -25,6 +26,7 @@ PLATFORMS
+   ruby
+ 
+ DEPENDENCIES
++  getoptlong
+   mime
+   mime-types (>= 3.3.1)
+   mini_exiftool
+diff --git a/pkgs/by-name/ce/cewl/gemset.nix b/pkgs/by-name/ce/cewl/gemset.nix
+index 1fc11621b17b..3430f892e3b3 100644
+--- a/pkgs/by-name/ce/cewl/gemset.nix
++++ b/pkgs/by-name/ce/cewl/gemset.nix
+@@ -1,4 +1,14 @@
+ {
++  getoptlong = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "198vy9dxyzibqdbw9jg8p2ljj9iknkyiqlyl229vz55rjxrz08zx";
++      type = "gem";
++    };
++    version = "0.2.1";
++  };
+   logger = {
+     groups = [ "default" ];
+     platforms = [ ];
