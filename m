@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] buildkit: 0.28.0 -> 0.28.1
-Date: Thu, 26 Mar 2026 20:54:47 +0000
-Message-ID: <503851.patch.ce8e2e432d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.rocketchat-api: 3.1.0 -> 3.4.0
+Date: Thu, 26 Mar 2026 20:54:48 +0000
+Message-ID: <503851.patch.f0d187d722fc@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/ce8e2e432d42b31a3cc858ca033cfc49685e3dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/f0d187d722fcb5f6bb275f985c74284f3fe791a4
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/jadolg/rocketchat_API/compare/3.1.0...3.4.0
+
+Changelog: https://github.com/jadolg/rocketchat_API/releases/tag/3.4.0
 ---
- pkgs/by-name/bu/buildkit/package.nix | 4 ++--
+ pkgs/development/python-modules/rocketchat-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
-index ab5b9bee256b..ea1a26620edb 100644
---- a/pkgs/by-name/bu/buildkit/package.nix
-+++ b/pkgs/by-name/bu/buildkit/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/rocketchat-api/default.nix b/pkgs/development/python-modules/rocketchat-api/default.nix
+index 628547e877f2..86f3423a6a13 100644
+--- a/pkgs/development/python-modules/rocketchat-api/default.nix
++++ b/pkgs/development/python-modules/rocketchat-api/default.nix
+@@ -10,14 +10,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "buildkit";
--  version = "0.28.0";
-+  version = "0.28.1";
+ buildPythonPackage rec {
+   pname = "rocketchat-api";
+-  version = "3.1.0";
++  version = "3.4.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-DJ/nA8EPEx7OQBScP1LupOlMXgpsWXSJaBXdTgtyTg0=";
-+    hash = "sha256-tGn4TQZq1kcueuadwORRZbLTeJs79E7TFEwawfiFGsY=";
+     owner = "jadolg";
+     repo = "rocketchat_API";
+     tag = version;
+-    hash = "sha256-K3b50mknji+pRTHfLdOBfvvr/zI8knjAzt5/0jhn3Tg=";
++    hash = "sha256-DA4CBgtcg0TOLm5HrDxbyQK/qOfgwIFw86Yk1s4pBFM=";
    };
  
-   vendorHash = null;
+   build-system = [
