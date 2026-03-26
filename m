@@ -1,15 +1,17 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix build by relaxing wand dependency
-Date: Thu, 26 Mar 2026 21:17:19 +0000
-Message-ID: <503253.c4138276273@nixpkgs.nixlore.dev>
-In-Reply-To: <503253@nixpkgs.nixlore.dev>
-References: <503253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
+Date: Thu, 26 Mar 2026 21:34:40 +0000
+Message-ID: <503470.c4138373712@nixpkgs.nixlore.dev>
+In-Reply-To: <503470@nixpkgs.nixlore.dev>
+References: <503470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503253#issuecomment-4138276273
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#issuecomment-4138373712
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tested with patching `requirements.txt`? The [changelog](https://docs.wand-py.org/en/0.7.0/changes.html) doesn't show any breaking changes and would be a much simpler fix.
+Two build issues I found while trying to run nixpkgs-review-gha: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/23618187601
+- the darwin builds only work if the file system is case sensitive (as the linux binary archive has similarly named files/folders)
+- the aarch64-linux build fails because `--disable-eme` is not a valid configuration for this architecture. Should this be prevented by `buildMozillaMach` or by this package?
