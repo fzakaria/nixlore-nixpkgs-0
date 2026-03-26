@@ -1,37 +1,37 @@
-From: "A Frederick Christensen" <fauxmight@users.noreply.github.com>
+From: "azban" <me@azban.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] webull-desktop: fix unfindable .desktop file
-Date: Thu, 26 Mar 2026 05:40:25 +0000
-Message-ID: <503601.patch.356ee9197f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] vimPlugins.fff-nvim: 0.5.1 -> 0.5.2
+Date: Thu, 26 Mar 2026 05:40:26 +0000
+Message-ID: <503601.patch.be45f239d79a@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/356ee9197f29211f99dd9f7bc52fb56477002d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/be45f239d79a23fedde8e048cae33f7ed975b6bb
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/webull-desktop/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../editors/vim/plugins/non-generated/fff-nvim/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
-index fcacb5bb94c1..39f8206199a2 100644
---- a/pkgs/by-name/we/webull-desktop/package.nix
-+++ b/pkgs/by-name/we/webull-desktop/package.nix
-@@ -60,7 +60,13 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir $out/bin
-     ln -s $out/usr/local/WebullDesktop/WebullDesktop $out/bin/webull-desktop
-     substituteInPlace $out/usr/share/applications/WebullDesktop.desktop \
--      --replace-fail Categories=Utiltity Categories=Finance
-+      --replace-fail Categories=Utiltity Categories=Finance \
-+      --replace-fail "Exec=/usr/local/WebullDesktop/WebullDesktop" "Exec=webull-desktop" \
-+      --replace-fail "Icon=WebullDesktop.png" "Icon=WebullDesktop" \
-+      --replace-fail "Version=8.2.0" "Version=${finalAttrs.version}"
-+
-+    ln -s $out/usr/share $out/share
-+
- 
-     addAutoPatchelfSearchPath $out/usr/local/WebullDesktop
-     addAutoPatchelfSearchPath $out/usr/local/WebullDesktop/platforms
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+index 75dc05429434..dc0ccce421d1 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+@@ -11,12 +11,12 @@
+   vimUtils,
+ }:
+ let
+-  version = "0.5.1";
++  version = "0.5.2";
+   src = fetchFromGitHub {
+     owner = "dmtrKovalenko";
+     repo = "fff.nvim";
+     tag = "v${version}";
+-    hash = "sha256-pFOmYa6JgGsLefkqgBtS1IvQJ+dVnkyLTXObxrfhZno=";
++    hash = "sha256-rv33dRf53m9iJwRl56z9oU0EuY1wUChsZyHOi/3gv4A=";
+   };
+   fff-nvim-lib = rustPlatform.buildRustPackage {
+     pname = "fff-nvim-lib";
