@@ -1,42 +1,45 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] hugo: 0.158.0 -> 0.159.0
-Date: Thu, 26 Mar 2026 03:02:52 +0000
-Message-ID: <503577.patch.c3b70ef7de6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] mollysocket: 1.7.0 -> 1.7.1
+Date: Thu, 26 Mar 2026 03:02:53 +0000
+Message-ID: <503577.patch.62211a822af9@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/c3b70ef7de6dedf7bea61672ca0892d6d12f538e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/62211a822af99da23860fa08adbc601dd8b17e57
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/mollyim/mollysocket/compare/1.7.0...1.7.1
+
+Changelog: https://github.com/mollyim/mollysocket/releases/tag/1.7.1
 ---
- pkgs/by-name/hu/hugo/package.nix | 6 +++---
+ pkgs/by-name/mo/mollysocket/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
-index 3de3901492ed..a0d45e357986 100644
---- a/pkgs/by-name/hu/hugo/package.nix
-+++ b/pkgs/by-name/hu/hugo/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/mo/mollysocket/package.nix b/pkgs/by-name/mo/mollysocket/package.nix
+index 0784652120fa..ec2bd2067843 100644
+--- a/pkgs/by-name/mo/mollysocket/package.nix
++++ b/pkgs/by-name/mo/mollysocket/package.nix
+@@ -10,16 +10,16 @@
  
- buildGoModule (finalAttrs: {
-   pname = "hugo";
--  version = "0.158.0";
-+  version = "0.159.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mollysocket";
+-  version = "1.7.0";
++  version = "1.7.1";
  
    src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = "hugo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7/zrJdoJVDVHt/2qKPkfrxjxMMpB2F2i0fCXZLkd7gw=";
-+    hash = "sha256-R+XUgATk6KHaQ+hTIbFSHEzC0VIzaVLna0mMGDRZILw=";
+     owner = "mollyim";
+     repo = "mollysocket";
+     tag = finalAttrs.version;
+-    hash = "sha256-AmbhTjf1KhDc6Y0yrXKzL6gPMJ9Wx8e8HqdbBHr7/cY=";
++    hash = "sha256-QtyFIN04t4XuZfgTja14YAJmYqfZNDh1Dygv2QlXyxY=";
    };
  
--  vendorHash = "sha256-StGdZ1FP6906jFbqoYQgrbEOx1YPCsqE+01ITQgtaEU=";
-+  vendorHash = "sha256-qAZ+EnU1Yaom8QHjaMoAJSaN7HslNpwifmBMlgnmmAE=";
+-  cargoHash = "sha256-/WUcaGrIQvPXrcOvSpEGR6mCiey1ULWcLpXzcpvEh7E=";
++  cargoHash = "sha256-CBRVFWr3FUy+aRT/xU9nbu8bvf0565jGkvSO1E8+1UI=";
  
-   checkFlags =
-     let
+   nativeBuildInputs = [
+     pkg-config
