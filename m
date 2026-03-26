@@ -1,54 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] xdg-desktop-portal.tests: fix the eval
-Date: Thu, 26 Mar 2026 20:55:27 +0000
-Message-ID: <503851.patch.6b0ae59ea628@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] models-dev: 0-unstable-2026-03-17 -> 0-unstable-2026-03-26
+Date: Thu, 26 Mar 2026 20:55:28 +0000
+Message-ID: <503851.patch.d8c59bbaffb4@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/6b0ae59ea628e9691794e9662634bd58501cfeac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/d8c59bbaffb475353191dc43c9160aca2a65ec96
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the chnage the eval fails in `master` as:
-
-    $ nix-instantiate -A xdg-desktop-portal.tests
-    ...
-    error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'test-icon-validation'
-         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:536:13
-
-       … while evaluating attribute 'buildCommand' of derivation 'test-icon-validation'
-         at pkgs/build-support/trivial-builders/default.nix:80:17:
-           79|         enableParallelBuilding = true;
-           80|         inherit buildCommand name;
-             |                 ^
-           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
-
-       error: path 'pkgs/applications/audio/zynaddsubfx/ZynLogo.svg' does not exist
 ---
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/mo/models-dev/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 915ad886485c..0adeef13b04f 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -179,7 +179,7 @@ stdenv.mkDerivation (finalAttrs: {
-       installedTests = nixosTests.installed-tests.xdg-desktop-portal;
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index 17c1b6ba0d9b..8d25a5c9bc0d 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -9,12 +9,12 @@
+ }:
+ let
+   pname = "models-dev";
+-  version = "0-unstable-2026-03-17";
++  version = "0-unstable-2026-03-26";
+   src = fetchFromGitHub {
+     owner = "anomalyco";
+     repo = "models.dev";
+-    rev = "7d3cc61a48f545739f05042b43110ea11147ac03";
+-    hash = "sha256-Iyg1IAp3AiqxPqYil/ZhH7dXxkwxW9B3t3LwYMTiRjE=";
++    rev = "62015086c67bd76ebeb29cecb468834c9e17b938";
++    hash = "sha256-fIqUY3usE8pf10Q0SmLUZ9VB6TXeyiXcX4j97NRS4u4=";
+   };
  
-       validate-icon = runCommand "test-icon-validation" { } ''
--        ${finalAttrs.finalPackage}/libexec/xdg-desktop-portal-validate-icon --ruleset=desktop --sandbox --path=${../../../applications/audio/zynaddsubfx/ZynLogo.svg} > "$out"
-+        ${finalAttrs.finalPackage}/libexec/xdg-desktop-portal-validate-icon --ruleset=desktop --sandbox --path=${../../../by-name/zy/zynaddsubfx/ZynLogo.svg} > "$out"
-         grep format=svg "$out"
-       '';
-     };
+   node_modules = stdenvNoCC.mkDerivation {
