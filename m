@@ -1,53 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.88.1 -> 2.89.0
-Date: Thu, 26 Mar 2026 22:56:19 +0000
-Message-ID: <503878.patch.f33adc6b7bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <503878@nixpkgs.nixlore.dev>
-References: <503878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-netapp: fix broken update
+Date: Thu, 26 Mar 2026 22:56:51 +0000
+Message-ID: <503872.c4138852191@nixpkgs.nixlore.dev>
+In-Reply-To: <503872@nixpkgs.nixlore.dev>
+References: <503872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503878/commits/f33adc6b7bd4fb92014a60851f83097e33cb70b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503872#issuecomment-4138852191
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index af8512eaaf00..7174fc1fca70 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -1,25 +1,25 @@
- {
-   lib,
-   fetchFromGitHub,
--  buildGo126Module,
-+  buildGoModule,
-   installShellFiles,
-   stdenv,
-   testers,
-   gh,
- }:
- 
--buildGo126Module (finalAttrs: {
-+buildGoModule (finalAttrs: {
-   pname = "gh";
--  version = "2.88.1";
-+  version = "2.89.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aM5hpkI4MTQ6eNUB4FVNQRSNUmwI84dTdVMUANtrnJk=";
-+    hash = "sha256-SiPcji8CbJd6GwWmsIFWq3874Mr9/VggOATX9yKYjow=";
-   };
- 
--  vendorHash = "sha256-RD40Lqg6EF0T12JJ7Y4B5L2KIvwRHcgGRU1UMiU3qTo=";
-+  vendorHash = "sha256-Sko+jTkGUTiR66Mv/p5INv/CLID1EK2v9fY0GfIeckg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503872`
+Commit: [`4f38af4f3766c49307559059cd25eb00afb09d13`](https://github.com/NixOS/nixpkgs/commit/4f38af4f3766c49307559059cd25eb00afb09d13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f38af4f3766c49307559059cd25eb00afb09d13..pull/503872/head))
+Merge: [`d439237543ae84663152a5c5e6e735b65a615f15`](https://github.com/NixOS/nixpkgs/commit/d439237543ae84663152a5c5e6e735b65a615f15)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/23621930144
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.google-cloud-netapp
+- python313Packages.google-cloud-netapp.dist
+- python314Packages.google-cloud-netapp
+- python314Packages.google-cloud-netapp.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.google-cloud-netapp
+- python313Packages.google-cloud-netapp.dist
+- python314Packages.google-cloud-netapp
+- python314Packages.google-cloud-netapp.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.google-cloud-netapp
+- python313Packages.google-cloud-netapp.dist
+- python314Packages.google-cloud-netapp
+- python314Packages.google-cloud-netapp.dist
