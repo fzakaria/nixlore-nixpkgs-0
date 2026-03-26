@@ -1,29 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirpstack-concentratord: 4.6.0 -> 4.7.0
-Date: Thu, 26 Mar 2026 14:18:38 +0000
-Message-ID: <503327.c4135274148@nixpkgs.nixlore.dev>
-In-Reply-To: <503327@nixpkgs.nixlore.dev>
-References: <503327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasmg: l45p -> l4gs
+Date: Thu, 26 Mar 2026 14:24:06 +0000
+Message-ID: <503320.merged.1774535046@nixpkgs.nixlore.dev>
+In-Reply-To: <503320@nixpkgs.nixlore.dev>
+References: <503320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503327#issuecomment-4135274148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503320
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stv0g wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: stv0g is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: stv0g is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 2bf3cea98454701237cf3a4dea6b6f2fef0acc26.
