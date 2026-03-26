@@ -1,54 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.blackjax: 1.3 -> 1.4
-Date: Thu, 26 Mar 2026 22:51:18 +0000
-Message-ID: <503850.c4138828879@nixpkgs.nixlore.dev>
-In-Reply-To: <503850@nixpkgs.nixlore.dev>
-References: <503850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra: drop
+Date: Thu, 26 Mar 2026 22:52:24 +0000
+Message-ID: <503834.c4138832797@nixpkgs.nixlore.dev>
+In-Reply-To: <503834@nixpkgs.nixlore.dev>
+References: <503834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503850#issuecomment-4138828879
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503834#issuecomment-4138832797
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Will fix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503850`
-Commit: `49c11d92142613f4fb617988db8cca39ce11a7a9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
+Can you also replace `python311` with `python3`? That's what made me look into cassandra in the first place.
