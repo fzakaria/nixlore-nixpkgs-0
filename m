@@ -1,17 +1,15 @@
-From: "bmrips" <bmrips@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clean: fix build with gcc 15
-Date: Thu, 26 Mar 2026 08:59:28 +0000
-Message-ID: <503226.r4012414454@nixpkgs.nixlore.dev>
-In-Reply-To: <503226@nixpkgs.nixlore.dev>
-References: <503226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghgrab: init at 1.1.0
+Date: Thu, 26 Mar 2026 09:07:53 +0000
+Message-ID: <503495.merged.1774516073@nixpkgs.nixlore.dev>
+In-Reply-To: <503495@nixpkgs.nixlore.dev>
+References: <503495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503226#pullrequestreview-4012414454
-X-GitHub-Login: bmrips
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503495
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bmrips <bmrips@users.noreply.github.com>
+Merged into master as d71ed1bc60f86a2123fb01f42d08f1922b50f5f5.
