@@ -1,48 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.blinkpy: 0.25.3 -> 0.25.5
-Date: Thu, 26 Mar 2026 02:58:13 +0000
-Message-ID: <503575.patch.330744f58606@nixpkgs.nixlore.dev>
-In-Reply-To: <503575@nixpkgs.nixlore.dev>
-References: <503575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.elevenlabs: 2.39.1 -> 2.40.0
+Date: Thu, 26 Mar 2026 03:01:15 +0000
+Message-ID: <503576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503575/commits/330744f5860622f7e5dcbc5043488ce19fa09907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503576
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fronzbot/blinkpy/compare/v0.25.3...v0.25.5
+Diff: https://github.com/elevenlabs/elevenlabs-python/compare/v2.39.1...v2.40.0
 
-Changelog: https://github.com/fronzbot/blinkpy/releases/tag/v0.25.5
+Changelog: https://github.com/elevenlabs/elevenlabs-python/releases/tag/v2.40.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/blinkpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
-index 00c597008bb6..3fa66c2160f7 100644
---- a/pkgs/development/python-modules/blinkpy/default.nix
-+++ b/pkgs/development/python-modules/blinkpy/default.nix
-@@ -15,19 +15,19 @@
- 
- buildPythonPackage rec {
-   pname = "blinkpy";
--  version = "0.25.3";
-+  version = "0.25.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fronzbot";
-     repo = "blinkpy";
-     tag = "v${version}";
--    hash = "sha256-1MROZbA6NDZ5mKmvcjyrYAx+tEP6Cyj2k1754v2W1Mw=";
-+    hash = "sha256-wtuegaYB7/lh9d5kKgSEwCztLpaKcwHi9+ryMvGXVg8=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "wheel~=0.40.0" wheel \
-+      --replace-fail "wheel>=0.40,<0.47" wheel \
-       --replace-fail "setuptools>=68,<81" setuptools
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/503576
+base-commit: 35160caa95cab954ad4170cdf09deb3a0de67c35
