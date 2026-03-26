@@ -1,71 +1,42 @@
-From: "FelixLusseau" <94113911+FelixLusseau@users.noreply.github.com>
+From: "dichgrem" <brcefy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] deezer-desktop: 7.1.100 -> 7.1.110
-Date: Thu, 26 Mar 2026 20:55:30 +0000
-Message-ID: <503851.patch.4656c6b37ead@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] sing-box: 1.13.3 -> 1.13.4
+Date: Thu, 26 Mar 2026 20:55:31 +0000
+Message-ID: <503851.patch.8491c3ae98b9@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/4656c6b37ead7e70b9530dbf8a9e7567f6c51afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/8491c3ae98b933197eaa394fec773755a3d4b29b
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/deezer-desktop/package.nix | 26 +++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/sing-box/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/de/deezer-desktop/package.nix b/pkgs/by-name/de/deezer-desktop/package.nix
-index ee9556a02ace..20485351d119 100644
---- a/pkgs/by-name/de/deezer-desktop/package.nix
-+++ b/pkgs/by-name/de/deezer-desktop/package.nix
-@@ -4,18 +4,19 @@
-   fetchurl,
-   makeWrapper,
-   electron,
-+  writeScript,
- }:
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 0ed59725427a..90d7ceb8ccb6 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -10,16 +10,16 @@
  
- let
--  version = "7.1.100";
-+  version = "7.1.110";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-x64.tar.xz";
--      hash = "sha256-KU7dmXXJGLVoDf/iHP3LBcbc/+ldTdYsRD3LyGvbvZc=";
-+      hash = "sha256-g8HAAp36l0GrAg/bJOjlvNT13Z9p/geDbA5XQCk3QvM=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-arm64.tar.xz";
--      hash = "sha256-sLso74DJaJK/o8cYYHEI/XNXjcl1MgfkegsCEOw+79Y=";
-+      hash = "sha256-W6br5bvRwgrfSiwwO5OMwfReev7t3mvI6L0zTIIDiwI=";
-     };
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+-  version = "1.13.3";
++  version = "1.13.4";
+ 
+   src = fetchFromGitHub {
+     owner = "SagerNet";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Kf9aVnCvN6wSegBzFyix+sUtvl/b+zUrbXDf7baxfNo=";
++    hash = "sha256-4u1GgIBXkFrorcZ9Z+83peaIlZHmUp6zmsZWC4k9GkY=";
    };
  
-@@ -62,6 +63,25 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+-  vendorHash = "sha256-oQst3UHdQ2aHc/yS2w72mSu8Set+CsgNZgYLnwUcmNo=";
++  vendorHash = "sha256-mfgCwTXwd6T1mzmHR3tTF4aKtfn4ehztVyeXrtEKDsk=";
  
-+  passthru = {
-+    inherit srcs;
-+    updateScript = writeScript "update-deezer-desktop" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p curl jq common-updater-scripts
-+      set -eu -o pipefail
-+
-+      latest_version="$(
-+        curl --fail --silent --show-error --location \
-+          'https://api.github.com/repos/aunetx/deezer-linux/releases/latest' |
-+          jq -r '.tag_name | ltrimstr("v")'
-+      )"
-+
-+      for platform in ${lib.escapeShellArgs (lib.attrNames srcs)}; do
-+        update-source-version "${finalAttrs.pname}" "$latest_version" --ignore-same-version --source-key="passthru.srcs.$platform"
-+      done
-+    '';
-+  };
-+
-   meta = {
-     description = "Unofficial Linux port of the music streaming application";
-     homepage = "https://github.com/aunetx/deezer-linux";
+   tags = [
+     "with_gvisor"
