@@ -1,96 +1,40 @@
-From: "kurogeek" <kurogeek@lmvhaus.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.django-ical: init at 1.9.2
-Date: Thu, 26 Mar 2026 20:54:33 +0000
-Message-ID: <503851.patch.69377cfa057c@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] genemichaels: 0.9.5 -> 0.9.6
+Date: Thu, 26 Mar 2026 20:54:34 +0000
+Message-ID: <503851.patch.29836a676bfb@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/69377cfa057c1bdf9b967d5e570f299bc1333794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/29836a676bfbb2d0fa5b9898fbeacd32179c12e7
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-ical/default.nix    | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-ical/default.nix
+ pkgs/by-name/ge/genemichaels/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-ical/default.nix b/pkgs/development/python-modules/django-ical/default.nix
-new file mode 100644
-index 000000000000..09f8e8a6c271
---- /dev/null
-+++ b/pkgs/development/python-modules/django-ical/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  buildPythonPackage,
-+  django,
-+  fetchFromGitHub,
-+  lib,
-+  pytest-django,
-+  pytestCheckHook,
-+  setuptools-scm,
-+  icalendar,
-+  django-recurrence,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-ical";
-+  version = "1.9.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jazzband";
-+    repo = "django-ical";
-+    tag = finalAttrs.version;
-+    hash = "sha256-DUe0loayGcUS7MTyLn+g0KBxbIY7VsaoQNHGSMbMI3U=";
-+  };
-+
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [
-+    django
-+    django-recurrence
-+    icalendar
-+  ];
-+
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE=test_settings
-+  '';
-+
-+  disabledTestPaths = [
-+    # AssertionError: 'Japan' != 'JST': there seems to be wrong raw data feed
-+    "django_ical/tests/test_feed.py::ICal20FeedTest::test_timezone"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "django_ical"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-django
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "iCal feeds for Django based on Django's syndication feed framework";
-+    homepage = "https://github.com/jazzband/django-ical";
-+    changelog = "https://github.com/jazzband/django-ical/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kurogeek ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4640b26e4b9b..83a6e390a2e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4206,6 +4206,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ge/genemichaels/package.nix b/pkgs/by-name/ge/genemichaels/package.nix
+index 532aef28d5a6..c992d35bd362 100644
+--- a/pkgs/by-name/ge/genemichaels/package.nix
++++ b/pkgs/by-name/ge/genemichaels/package.nix
+@@ -7,14 +7,14 @@
  
-   django-i18nfield = callPackage ../development/python-modules/django-i18nfield { };
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "genemichaels";
+-  version = "0.9.5";
++  version = "0.9.6";
  
-+  django-ical = callPackage ../development/python-modules/django-ical { };
-+
-   django-import-export = callPackage ../development/python-modules/django-import-export { };
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-KaGG2amPk/+fL7xLAfZw4SmCzXc+hS/9IkBG7G6sngI=";
++    hash = "sha256-H/IqREaLvfKQZGOioIJ7t3GdNzTTiE3fYlMOaxXASr4=";
+   };
  
-   django-ipware = callPackage ../development/python-modules/django-ipware { };
+-  cargoHash = "sha256-RkGKzE/EKA1VUkVTTMdMKhtUrs3kmy4uDAHq2hJs5yk=";
++  cargoHash = "sha256-16axK0kQnkr99x13OvAqhCQz7hT1rRMZIRW4MgNOo40=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
