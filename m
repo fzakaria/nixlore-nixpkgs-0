@@ -1,57 +1,21 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fyrox-project-manager{-unwrapped,}: init at 1.0.1
-Date: Thu, 26 Mar 2026 12:54:57 +0000
-Message-ID: <503737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: Make overridable
+Date: Thu, 26 Mar 2026 12:54:58 +0000
+Message-ID: <503686.c4134513826@nixpkgs.nixlore.dev>
+In-Reply-To: <503686@nixpkgs.nixlore.dev>
+References: <503686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503737
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503686#issuecomment-4134513826
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fyrox is a feature-rich game engine written in Rust: https://fyrox.rs
+> what you just tried totally makes sense, although that would not use the hostPkgs
 
-It's distributed as a single binary, `fyrox-project-manager`, which leverages Rust and Cargo to build your projects. This includes bundling the editor, runtime executors, etc. as different crates within your project, hence the runtime dependency on cargo, rustc, and pkg-config.
+Coorect. I'd argue that this way also has a value since that's what I guess I'd do if I had to hack on the test-driver and throw this against a VM test in a downstream project. When you're not caring about cross then, this is fine.
 
-The following workflow has been tested for this package:
+> I am not sure at this point if we should fix the way you just tried or remove it, as we can still go the nixpkgs overlays route
 
-1. Running `fyrox-project-manager`;
-2. Initializing a project from the project manager;
-3. Exporting the project to a desktop executable;
-4. Running said executable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/503737
-base-commit: 8f7639a0d4d3233183a100eea1c119eb6bb58c0b
+That's fair. I'd propose to mark the whole option as `readOnly` then to make it clear that one isn't supposed to change it by hand, no?
