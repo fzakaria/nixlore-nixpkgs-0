@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.73.2 -> 1.73.3
-Date: Thu, 26 Mar 2026 12:23:36 +0000
-Message-ID: <503617.r4013697375@nixpkgs.nixlore.dev>
-In-Reply-To: <503617@nixpkgs.nixlore.dev>
-References: <503617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplz: remove
+Date: Thu, 26 Mar 2026 12:29:46 +0000
+Message-ID: <503697.c4134298906@nixpkgs.nixlore.dev>
+In-Reply-To: <503697@nixpkgs.nixlore.dev>
+References: <503697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503617#pullrequestreview-4013697375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503697#issuecomment-4134298906
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+this needs an alias to explain it got removed and maybe recommend alternatives
