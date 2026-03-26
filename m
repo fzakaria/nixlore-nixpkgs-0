@@ -1,67 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: build with lmdb support
-Date: Thu, 26 Mar 2026 12:30:05 +0000
-Message-ID: <503727.patch.dc43bb51b906@nixpkgs.nixlore.dev>
-In-Reply-To: <503727@nixpkgs.nixlore.dev>
-References: <503727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyfa: 2.65.4 -> 2.66.1
+Date: Thu, 26 Mar 2026 12:30:56 +0000
+Message-ID: <503723.c4134308063@nixpkgs.nixlore.dev>
+In-Reply-To: <503723@nixpkgs.nixlore.dev>
+References: <503723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503727/commits/dc43bb51b9060b7b2d91d8c4da4e7e7a0627b4db
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503723#issuecomment-4134308063
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postfix/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
-index ef6bdb60057c..801c569f24ff 100644
---- a/pkgs/by-name/po/postfix/package.nix
-+++ b/pkgs/by-name/po/postfix/package.nix
-@@ -8,6 +8,7 @@
-   openssl,
-   cyrus_sasl,
-   libnsl,
-+  lmdb,
-   coreutils,
-   findutils,
-   gnugrep,
-@@ -39,6 +40,7 @@ let
-       "-DUSE_CYRUS_SASL"
-       "-I${cyrus_sasl'.dev}/include/sasl"
-       "-DHAS_DB_BYPASS_MAKEDEFS_CHECK"
-+      "-DHAS_LMDB"
-       # Fix build with gcc15, no upstream fix for stable releases:
-       # https://www.mail-archive.com/postfix-devel@postfix.org/msg01270.html
-       "-std=gnu17"
-@@ -58,11 +60,12 @@ let
-   );
-   auxlibs = lib.concatStringsSep " " (
-     [
-+      "-lcrypto"
-       "-ldb"
-+      "-llmdb"
-       "-lnsl"
-       "-lresolv"
-       "-lsasl2"
--      "-lcrypto"
-       "-lssl"
-     ]
-     ++ lib.optional withPgSQL "-lpq"
-@@ -87,11 +90,12 @@ stdenv.mkDerivation (finalAttrs: {
-     m4
-   ];
-   buildInputs = [
--    db
--    openssl
-     cyrus_sasl'
-+    db
-     icu
-     libnsl
-+    lmdb
-+    openssl
-     pcre2
-   ]
-   ++ lib.optional withPgSQL libpq
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
