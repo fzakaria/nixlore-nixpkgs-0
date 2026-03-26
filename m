@@ -1,96 +1,51 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.llama-cloud: 0.1.45 -> 1.6.0
-Date: Thu, 26 Mar 2026 20:55:38 +0000
-Message-ID: <503851.patch.59a9c4923aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.llama-index-cli: 0.5.5 -> 0.5.6
+Date: Thu, 26 Mar 2026 20:55:39 +0000
+Message-ID: <503851.patch.90e977ecc330@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/59a9c4923aba3082907f78aeb125947ea15ff5fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/90e977ecc330663f675faf50132e5d7c4bf8f4df
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-cloud/default.nix    | 47 ++++++++++++++++---
- 1 file changed, 41 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/llama-index-cli/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
-index d33c235c3d60..36d6f9150c96 100644
---- a/pkgs/development/python-modules/llama-cloud/default.nix
-+++ b/pkgs/development/python-modules/llama-cloud/default.nix
-@@ -2,32 +2,67 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  hatchling,
-+  hatch-fancy-pypi-readme,
-+  pythonOlder,
-+  pythonAtLeast,
-+
-+  # Dependencies
-   httpx,
--  poetry-core,
-   pydantic,
-   anyio,
-+  distro,
-+  sniffio,
-+
-+  # Test dependencies
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-xdist,
-+  dirty-equals,
-+  respx,
-+  llama-index-core,
+diff --git a/pkgs/development/python-modules/llama-index-cli/default.nix b/pkgs/development/python-modules/llama-index-cli/default.nix
+index 527883d53771..c0f0ad00bfcb 100644
+--- a/pkgs/development/python-modules/llama-index-cli/default.nix
++++ b/pkgs/development/python-modules/llama-index-cli/default.nix
+@@ -6,18 +6,17 @@
+   llama-index-core,
+   llama-index-embeddings-openai,
+   llama-index-llms-openai,
+-  llama-index-vector-stores-chroma,
  }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "llama-cloud";
--  version = "0.1.45";
-+  version = "1.6.0";
+   pname = "llama-index-cli";
+-  version = "0.5.5";
++  version = "0.5.6";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "llama_cloud";
+     pname = "llama_index_cli";
      inherit (finalAttrs) version;
--    hash = "sha256-FAJEAIzFcQ4xrpfGBDlzo6mWmlGw84FV+jOoQ0B46Ko=";
-+    hash = "sha256-sAx133a1m+zKcvJix1WllSnwwJ8M2nnghu7e/GLVmsg=";
+-    hash = "sha256-ot5aIvZ19gkIyM0f2HPxMs8r/fNGL6ee9fvmuVcnows=";
++    hash = "sha256-ThTQcv6/Ym0F+CHQSoWN6N2cx8mDdmWKCrmEifWmvPc=";
    };
  
--  build-system = [ poetry-core ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "hatchling==1.26.3" "hatchling>=1.26.3"
-+  '';
-+
-+  build-system = [
-+    hatchling
-+    hatch-fancy-pypi-readme
-+  ];
- 
-   dependencies = [
-     httpx
-     pydantic
-+    distro
-+    sniffio
-+    anyio
+   build-system = [ hatchling ];
+@@ -26,7 +25,6 @@ buildPythonPackage (finalAttrs: {
+     llama-index-core
+     llama-index-embeddings-openai
+     llama-index-llms-openai
+-    llama-index-vector-stores-chroma
    ];
  
--  # Module has no tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-xdist
-+    dirty-equals
-+    respx
-+  ]
-+  ++ lib.optional (pythonOlder "3.14") llama-index-core;
-+
-+  # Transitively requires google-pasta (broken on 3.14) through llama-index-core
-+  disabledTestPaths = lib.optional (pythonAtLeast "3.14") "tests/test_index.py";
- 
-   pythonImportsCheck = [ "llama_cloud" ];
- 
+   # Tests are only available in the mono repo
