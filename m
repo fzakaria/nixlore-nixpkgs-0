@@ -1,27 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ghgrab: init at 1.1.0
-Date: Thu, 26 Mar 2026 09:43:46 +0000
-Message-ID: <503680.rc2993605937@nixpkgs.nixlore.dev>
-In-Reply-To: <503680.rc2993595301@nixpkgs.nixlore.dev>
-References: <503680@nixpkgs.nixlore.dev> <503680.rc2993595301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/grub: re-install grub on package change
+Date: Thu, 26 Mar 2026 09:43:50 +0000
+Message-ID: <503690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503680#discussion_r2993605937
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/abhixdd/ghgrab/releases/tag/v${finalAttrs.version}";
-> +    description = "Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI";
-> +    homepage = "https://github.com/abhixdd/ghgrab";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ phanirithvij ];
+Bot-based backport to `release-25.11`, triggered by a label in #495788.
 
-cc @NixOS/nixpkgs-ci
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503690
+base-commit: 358fa47b0c95d229ecd1dcb719c272c0661a5da9
