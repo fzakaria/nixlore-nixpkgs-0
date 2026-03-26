@@ -1,15 +1,15 @@
 From: "xBLACKICEx" <xBLACKICEx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] jetbrains.idea: 2025.3.3 -> 2025.3.4 (#502751)
-Date: Thu, 26 Mar 2026 03:03:54 +0000
-Message-ID: <503577.patch.8c6cf3f9abee@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.tencentcloud-sdk-python: 3.1.62 -> 3.1.63 (#503395)
+Date: Thu, 26 Mar 2026 03:03:55 +0000
+Message-ID: <503577.patch.8942b4253803@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/8c6cf3f9abee3d8ee22c1588c8b5c32418ddce58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/8942b4253803445eac8a3dc53ee7df329633e332
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8c6cf3f9abee3d8ee22c1588c8b5c32418ddce58 is a merge and has no patch of its own.]
+[nixlore: commit 8942b4253803445eac8a3dc53ee7df329633e332 is a merge and has no patch of its own.]
