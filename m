@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "caius" <caius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] cargo-msrv: add chrjabs as maintainer
-Date: Thu, 26 Mar 2026 13:48:08 +0000
-Message-ID: <503703.merged.1774532888@nixpkgs.nixlore.dev>
-In-Reply-To: <503703@nixpkgs.nixlore.dev>
-References: <503703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] lixPackageSets.lix_2_94.lix: 2.94.0 -> 2.94.1, lixPackageSets.lix_2_95: init at 2.95.1
+Date: Thu, 26 Mar 2026 13:48:28 +0000
+Message-ID: <503746.r4014321914@nixpkgs.nixlore.dev>
+In-Reply-To: <503746@nixpkgs.nixlore.dev>
+References: <503746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503703
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503746#pullrequestreview-4014321914
+X-GitHub-Login: caius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8d6c0ff9403ff75f853c127bd5de922dbd35d45c.
+Approved.
+
+Looks sensible to me, thanks for putting the backport together
+
+Reviewed-by: caius <caius@users.noreply.github.com>
