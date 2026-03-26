@@ -1,51 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.sseclient-py: migrate to finalAttrs
-Date: Thu, 26 Mar 2026 20:55:58 +0000
-Message-ID: <503851.patch.949644123283@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.loqedapi: 2.1.10 -> 2.1.11
+Date: Thu, 26 Mar 2026 20:55:59 +0000
+Message-ID: <503851.patch.6dcdf2d1391a@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/94964412328321e410be82bded2f4ffc95f3dc7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/6dcdf2d1391ac9ed35763ac215be043fa9ad71ee
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sseclient-py/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/loqedapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sseclient-py/default.nix b/pkgs/development/python-modules/sseclient-py/default.nix
-index 8d3b039ded28..30803aaa6b10 100644
---- a/pkgs/development/python-modules/sseclient-py/default.nix
-+++ b/pkgs/development/python-modules/sseclient-py/default.nix
-@@ -6,7 +6,7 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/loqedapi/default.nix b/pkgs/development/python-modules/loqedapi/default.nix
+index 4b58b061a009..4714a74495d7 100644
+--- a/pkgs/development/python-modules/loqedapi/default.nix
++++ b/pkgs/development/python-modules/loqedapi/default.nix
+@@ -10,14 +10,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "sseclient-py";
-   version = "1.9.0";
+ buildPythonPackage rec {
+   pname = "loqedapi";
+-  version = "2.1.10";
++  version = "2.1.11";
    pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "mpetazzoni";
-     repo = "sseclient";
--    tag = "sseclient-py-${version}";
-+    tag = "sseclient-py-${finalAttrs.version}";
-     hash = "sha256-AIldZFElGgSbw38aZWCWI1N35MiE+b9D1s/XhD7aIvo=";
+     owner = "cpolhout";
+     repo = "loqedAPI";
+     tag = "v${version}";
+-    hash = "sha256-IYzrGqql6mmm+FmasxFJvKgHvg7n81WOu+GGAEQ1+Os=";
++    hash = "sha256-DLnjIq0YQIspPWYP9KT0UZ9UPGg5SOjYuVM7XqCUqTo=";
    };
  
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Pure-Python Server Side Events (SSE) client";
-     homepage = "https://github.com/mpetazzoni/sseclient";
--    changelog = "https://github.com/mpetazzoni/sseclient/releases/tag/sseclient-py-${src.tag}";
-+    changelog = "https://github.com/mpetazzoni/sseclient/releases/tag/sseclient-py-${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ jamiemagee ];
-   };
--}
-+})
+   nativeBuildInputs = [
