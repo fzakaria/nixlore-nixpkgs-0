@@ -1,34 +1,37 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maturin: add miniharinn as a maintainer
-Date: Thu, 26 Mar 2026 12:10:44 +0000
-Message-ID: <503725.patch.18b7ef197ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <503725@nixpkgs.nixlore.dev>
-References: <503725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyfa: 2.65.4 -> 2.66.1
+Date: Thu, 26 Mar 2026 12:16:22 +0000
+Message-ID: <503723.c4134188434@nixpkgs.nixlore.dev>
+In-Reply-To: <503723@nixpkgs.nixlore.dev>
+References: <503723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503725/commits/18b7ef197ef5b81b084caf5d1b8e1d4f5e08e8f5
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503723#issuecomment-4134188434
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maturin/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index f6662f87b3b2..8c08f6a0643f 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -64,7 +64,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       asl20 # or
-       mit
-     ];
--    maintainers = with lib.maintainers; [ getchoo ];
-+    maintainers = with lib.maintainers; [
-+      getchoo
-+      miniharinn
-+    ];
-     mainProgram = "maturin";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503723`
+Commit: [`c38e323e6cbfb1d4a89b3dc187f8585746251f1d`](https://github.com/NixOS/nixpkgs/commit/c38e323e6cbfb1d4a89b3dc187f8585746251f1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c38e323e6cbfb1d4a89b3dc187f8585746251f1d..pull/503723/head))
+Merge: [`c28f6a8f9d31ac5849a59c70faa82dfcfe04dc6f`](https://github.com/NixOS/nixpkgs/commit/c28f6a8f9d31ac5849a59c70faa82dfcfe04dc6f)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/23593483212
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
