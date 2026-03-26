@@ -1,51 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.huum: migrate to finalAttrs
-Date: Thu, 26 Mar 2026 20:55:02 +0000
-Message-ID: <503851.patch.003eaaac45a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] mongodb-atlas-cli: 1.53.0 -> 1.53.2
+Date: Thu, 26 Mar 2026 20:55:03 +0000
+Message-ID: <503851.patch.14c56331ae56@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/003eaaac45a70603440bf328696a983b05fde0fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/14c56331ae56497432b4f51dd24a8ce8a5d8ef30
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/huum/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/mo/mongodb-atlas-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huum/default.nix b/pkgs/development/python-modules/huum/default.nix
-index 3ed88b4cd355..8ef21f5b760f 100644
---- a/pkgs/development/python-modules/huum/default.nix
-+++ b/pkgs/development/python-modules/huum/default.nix
-@@ -9,7 +9,7 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
+index 0c612503572e..896dbb72a08f 100644
+--- a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
++++ b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
+@@ -11,16 +11,16 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "huum";
-   version = "0.8.2";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+ buildGoModule (finalAttrs: {
+   pname = "mongodb-atlas-cli";
+-  version = "1.53.0";
++  version = "1.53.2";
+ 
    src = fetchFromGitHub {
-     owner = "frwickst";
-     repo = "pyhuum";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-PM1At/AqKZ0QIJWlQeeTYqnQqK1wOnd4eRLyd7MvFLk=";
+     owner = "mongodb";
+     repo = "mongodb-atlas-cli";
+     tag = "atlascli/v${finalAttrs.version}";
+-    hash = "sha256-BOqXkm7PJAZUx1fuuTXhrubgWcI6MNiS6nBIRQEILVY=";
++    hash = "sha256-njclhtUYLya51mZSb4VKdR0CslaVGpFbYPw4v9qMEjo=";
    };
  
-@@ -39,8 +39,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for Huum saunas";
-     homepage = "https://github.com/frwickst/pyhuum";
--    changelog = "https://github.com/frwickst/pyhuum/releases/tag/${src.tag}";
-+    changelog = "https://github.com/frwickst/pyhuum/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+-  vendorHash = "sha256-ANwv4OGmMcdPssMzDIYGPPDjdQqqlCqxx9UR5nMf3Jo=";
++  vendorHash = "sha256-5P5wiWY4KnSR2T67BT/9d1xKPZdCZ7SE6oYjWmMcN/Q=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
