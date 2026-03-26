@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shelfmark: init at 1.2.0, add NixOS module and test
-Date: Thu, 26 Mar 2026 21:56:40 +0000
-Message-ID: <498942.rc2997874519@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 21:57:44 +0000
+Message-ID: <498942.rc2997878401@nixpkgs.nixlore.dev>
 In-Reply-To: <498942.patch.3757b61622b8@nixpkgs.nixlore.dev>
 References: <498942@nixpkgs.nixlore.dev> <498942.patch.3757b61622b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r2997874519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r2997878401
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      INGEST_DIR = cfg.ingestDir;
 > +      ENABLE_LOGGING = lib.mkDefault "false";
 
-Put this inside `options`.
+I assume `journalctl` still works?
