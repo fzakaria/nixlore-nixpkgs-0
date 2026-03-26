@@ -1,33 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] vscode-extensions.waderyan.gitblame: 12.1.0 -> 13.0.0
-Date: Thu, 26 Mar 2026 20:54:39 +0000
-Message-ID: <503851.patch.77b83e65387e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] zed-discord-presence: 0.11.0 -> 0.11.1
+Date: Thu, 26 Mar 2026 20:54:40 +0000
+Message-ID: <503851.patch.8c52e923ab11@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/77b83e65387eaaff674b750ac1149c1b900d1eb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/8c52e923ab11e447dc6f75e30dafd8e2cebb126f
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zed-discord-presence/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c56b90ed1a12..921c5449cfc2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5219,8 +5219,8 @@ let
-         mktplcRef = {
-           name = "gitblame";
-           publisher = "waderyan";
--          version = "12.1.0";
--          sha256 = "sha256-S+OeS7YlygElzO/jgHidlIMLFmAOL3tQPcv/063LIEM=";
-+          version = "13.0.0";
-+          sha256 = "sha256-I6b4GDM8Ogf+ZH2lD2g4fUkQY9ktuO1xqxfSH6vAMVk=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/waderyan.gitblame/changelog";
+diff --git a/pkgs/by-name/ze/zed-discord-presence/package.nix b/pkgs/by-name/ze/zed-discord-presence/package.nix
+index 3d99195c7d62..a1eecfd62e74 100644
+--- a/pkgs/by-name/ze/zed-discord-presence/package.nix
++++ b/pkgs/by-name/ze/zed-discord-presence/package.nix
+@@ -7,17 +7,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-discord-presence";
+-  version = "0.11.0";
++  version = "0.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "xhyrom";
+     repo = "zed-discord-presence";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HmSJipRWVB1rXyO5ZK1ksyCLDzSJD820Klo88A7NLx4=";
++    hash = "sha256-Y7Tns5UwYzDKKgo1AvLDTFxdpJrnXg5QBWhGsyecAXU=";
+   };
+ 
+   cargoBuildFlags = [ "--package discord-presence-lsp" ];
+-  cargoHash = "sha256-x9sB90jW7v2SGggLILgLbBfFV7DkJazcrUiKAfIroMA=";
++  cargoHash = "sha256-z7SXterBkLT88LxgmcGFkUEWGBf2rSCgvd2NjMJuSOM=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
