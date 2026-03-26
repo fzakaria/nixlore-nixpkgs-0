@@ -1,18 +1,35 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets-filetote: 1.3.5 -> 1.3.6, migrate to uv-build
-Date: Wed, 25 Mar 2026 14:06:57 +0000
-Message-ID: <481370.c4126890778@nixpkgs.nixlore.dev>
-In-Reply-To: <481370@nixpkgs.nixlore.dev>
-References: <481370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cookidoo-api: 0.15.0 -> 0.17.2
+Date: Thu, 26 Mar 2026 03:00:11 +0000
+Message-ID: <481150.c4131250203@nixpkgs.nixlore.dev>
+In-Reply-To: <481150@nixpkgs.nixlore.dev>
+References: <481150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481370#issuecomment-4126890778
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481150#issuecomment-4131250203
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm a ci check is failing https://github.com/NixOS/nixpkgs/actions/runs/22924636258/job/66531835621?pr=481370
-This looks like a failure of the runner while checking out the repository and not a problem with the PR.
+## `nixpkgs-review` result
 
-Restarting the CI would likely succeed (even if now it might require rebasing it again to merge)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481150`
+Commit: `0e8b63eb3858780a7e14c7369cf218463cfbfd21`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- home-assistant-component-tests.cookidoo
+- home-assistant-component-tests.swiss_public_transport
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cookidoo-api
+- python313Packages.cookidoo-api.dist
+- python314Packages.cookidoo-api
+- python314Packages.cookidoo-api.dist
