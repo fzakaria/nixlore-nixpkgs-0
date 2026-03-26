@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ozturkkl" <ozturkkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsender: init at 1.5.7
-Date: Thu, 26 Mar 2026 22:36:45 +0000
-Message-ID: <499685.merged.1774564605@nixpkgs.nixlore.dev>
-In-Reply-To: <499685@nixpkgs.nixlore.dev>
-References: <499685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
+Date: Thu, 26 Mar 2026 23:06:15 +0000
+Message-ID: <499988.rc2998162586@nixpkgs.nixlore.dev>
+In-Reply-To: <499988.rc2991641248@nixpkgs.nixlore.dev>
+References: <499988@nixpkgs.nixlore.dev> <499988.rc2991641248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499685
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#discussion_r2998162586
+X-GitHub-Login: ozturkkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa49e94b431ecd47d42df44e899da41268473b5b.
+> diff --git a/nixos/modules/services/hardware/framework-control.nix b/nixos/modules/services/hardware/framework-control.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStart = lib.getExe cfg.package;
+> +        Restart = "on-failure";
+> +        RestartSec = "5s";
+> +        NoNewPrivileges = true;
+> +        PrivateTmp = true;
+> +      };
+
+I will try these on the weekend and get back to you.
