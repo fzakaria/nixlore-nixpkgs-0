@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gsender: init at 1.5.7
-Date: Thu, 26 Mar 2026 22:30:24 +0000
-Message-ID: <499685.r4017701668@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 22:36:45 +0000
+Message-ID: <499685.merged.1774564605@nixpkgs.nixlore.dev>
 In-Reply-To: <499685@nixpkgs.nixlore.dev>
 References: <499685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499685#pullrequestreview-4017701668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499685
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as aa49e94b431ecd47d42df44e899da41268473b5b.
