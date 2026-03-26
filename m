@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcv: 0.3.1 -> 0.3.2
-Date: Thu, 26 Mar 2026 07:10:34 +0000
-Message-ID: <503627.patch.33fd533838e1@nixpkgs.nixlore.dev>
-In-Reply-To: <503627@nixpkgs.nixlore.dev>
-References: <503627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parca: 0.26.0 -> 0.27.1
+Date: Thu, 26 Mar 2026 07:13:45 +0000
+Message-ID: <503597.c4132248484@nixpkgs.nixlore.dev>
+In-Reply-To: <503597@nixpkgs.nixlore.dev>
+References: <503597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503627/commits/33fd533838e168b909435393e7d296aadd0ce0b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503597#issuecomment-4132248484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dc/dcv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@metalmatze wants to merge this PR.
 
-diff --git a/pkgs/by-name/dc/dcv/package.nix b/pkgs/by-name/dc/dcv/package.nix
-index 870f3b715247..2d024c2a43eb 100644
---- a/pkgs/by-name/dc/dcv/package.nix
-+++ b/pkgs/by-name/dc/dcv/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dcv";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "tokuhirom";
-     repo = "dcv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OwfGZq+ce6RNb5dhNHsQ15iMPoEp7QlaYIUVYIiVqmI=";
-+    hash = "sha256-j2cr0GaOEHc1qlvlfYkP2ggcrbalKLdMnN54MFfrb5s=";
-   };
- 
--  vendorHash = "sha256-xwTPb+eGsisYB9Jy7rG9tQlIbnKWTbAdXqJBsjB0YK0=";
-+  vendorHash = "sha256-IHDrGT14wV5/36V/NhyeBEL3h9CGVpvlHqunF/Urw0E=";
- 
-   # Don't use the vendored dependencies as they are out of sync with go.mod
-   # Instead, let Go download dependencies through the module proxy
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: metalmatze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: metalmatze is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
