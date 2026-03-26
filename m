@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] flare-signal: 0.20.0 -> 0.20.1
-Date: Thu, 26 Mar 2026 22:14:51 +0000
-Message-ID: <503767.merged.1774563291@nixpkgs.nixlore.dev>
-In-Reply-To: <503767@nixpkgs.nixlore.dev>
-References: <503767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cldr-annotations: 48.1 -> 48.2
+Date: Thu, 26 Mar 2026 22:19:07 +0000
+Message-ID: <503711.merged.1774563547@nixpkgs.nixlore.dev>
+In-Reply-To: <503711@nixpkgs.nixlore.dev>
+References: <503711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503767
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4f0612f75fd39379d63cf59d3b9078dae6137706.
+Merged into master as d91f58a584e872c571f2a139e51084f7127f7163.
