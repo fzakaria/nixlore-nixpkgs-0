@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove eigengrau
-Date: Thu, 26 Mar 2026 01:04:19 +0000
-Message-ID: <501102.merged.1774487059@nixpkgs.nixlore.dev>
-In-Reply-To: <501102@nixpkgs.nixlore.dev>
-References: <501102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miro: env.RUSTFLAGS -> libcosmicAppHook
+Date: Thu, 26 Mar 2026 15:18:09 +0000
+Message-ID: <501071.r4015159309@nixpkgs.nixlore.dev>
+In-Reply-To: <501071@nixpkgs.nixlore.dev>
+References: <501071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501102
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501071#pullrequestreview-4015159309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e60dd512f5c02dbe13d7d80710f528816d67d6f7.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
