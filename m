@@ -1,23 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
-Date: Thu, 26 Mar 2026 17:07:55 +0000
-Message-ID: <492341.r4015864058@nixpkgs.nixlore.dev>
-In-Reply-To: <492341@nixpkgs.nixlore.dev>
-References: <492341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-code: init at 0.26.0324
+Date: Thu, 26 Mar 2026 22:32:22 +0000
+Message-ID: <492345.rc2998001526@nixpkgs.nixlore.dev>
+In-Reply-To: <492345.patch.9541f75d4b58@nixpkgs.nixlore.dev>
+References: <492345@nixpkgs.nixlore.dev> <492345.patch.9541f75d4b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#pullrequestreview-4015864058
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492345#discussion_r2998001526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/cortex-code/package.nix b/pkgs/by-name/co/cortex-code/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  autoPatchelfHook,
+> +  makeWrapper,
+> +  icu,
+> +}:
+> +
+> +let
+> +  version = "1.0.39+183749.d046a8122126";
+> +  encodedVersion = lib.replaceStrings [ "+" ] [ "%2B" ] version;
 
-I think we are good now.
-
-Just note that a19cef42e9f1fcd1dfd2a7f8a3c33378b2a8d2dc reads
-`cliairplay: init at 0-unstable-2025-12-30` while it should say
-`cliairplay: init at 0.2-unstable-2025-12-30` since you implemented https://github.com/NixOS/nixpkgs/pull/492341#discussion_r2941223493.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+```suggestion
+  encodedVersion = lib.replaceString "+" "%2B" version;
+```
