@@ -1,13 +1,13 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.etelemetry: fix build
-Date: Thu, 26 Mar 2026 22:37:36 +0000
-Message-ID: <501673.rc2998020758@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 22:46:23 +0000
+Message-ID: <501673.rc2998072621@nixpkgs.nixlore.dev>
 In-Reply-To: <501673.rc2997880377@nixpkgs.nixlore.dev>
 References: <501673@nixpkgs.nixlore.dev> <501673.rc2997880377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501673#discussion_r2998020758
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501673#discussion_r2998072621
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > -
 
-Hmm, I can still see it in the diff 🤔
+Fixed
