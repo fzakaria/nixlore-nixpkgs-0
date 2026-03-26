@@ -1,29 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.1.4_=E2=86=92_1.1.5;_multi-output_d?= =?utf-8?q?erivation?=
-Date: Thu, 26 Mar 2026 08:27:43 +0000
-Message-ID: <501660.c4132639970@nixpkgs.nixlore.dev>
-In-Reply-To: <501660@nixpkgs.nixlore.dev>
-References: <501660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-gateway-mesh: init at 4.1.3
+Date: Thu, 26 Mar 2026 08:32:19 +0000
+Message-ID: <501582.r4012137526@nixpkgs.nixlore.dev>
+In-Reply-To: <501582@nixpkgs.nixlore.dev>
+References: <501582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501660#issuecomment-4132639970
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501582#pullrequestreview-4012137526
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping from my user config
+Changes requested.
 
-```console
-$ man nixtamal-manifest
-No manual entry for nixtamal-manifest
-$ nix shell https://github.com/NixOS/nixpkgs/archive/845fd0d8f12f89bc5ea26e0e4eb4552e01991bf0.tar.gz#nixtamal --command man nixtamal-manifest
-```
+Built on `x86_64-linux`.
 
-This works (`nix command`’s `nix shell`)
-
-```console
-$  nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/845fd0d8f12f89bc5ea26e0e4eb4552e01991bf0.tar.gz -p nixtamal --run 'LANG=C man nixtamal'
-```
-
-This does not (`nix-shell`)
+Running `./result/bin/chirpstack-gateway-mesh --help` works.
