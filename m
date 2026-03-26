@@ -1,42 +1,33 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] tor: 0.4.9.5 -> 0.4.9.6
-Date: Thu, 26 Mar 2026 03:03:41 +0000
-Message-ID: <503577.patch.3205377804ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] vikunja: use pnpm fetcherVersion 3
+Date: Thu, 26 Mar 2026 03:03:42 +0000
+Message-ID: <503577.patch.ea5705c09349@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/3205377804ef27e8f57df9da8a60373fe1b6fff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/ea5705c09349a29dac144a6f6cdd156048f9b592
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.6/ReleaseNotes
-TROVE: https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE
-
-This release fixes two security issues: TROVE-2026-003 (high severity)
-and TROVE-2026-004 (medium severity). It also includes several improved
-defense in depth measures and bug fixes.
 ---
- pkgs/by-name/to/tor/package.nix | 4 ++--
+ pkgs/by-name/vi/vikunja/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
-index 034771bef7f8..34cd1257f932 100644
---- a/pkgs/by-name/to/tor/package.nix
-+++ b/pkgs/by-name/to/tor/package.nix
-@@ -46,11 +46,11 @@ in
+diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+index d8eb22590011..c50b145dc10a 100644
+--- a/pkgs/by-name/vi/vikunja/package.nix
++++ b/pkgs/by-name/vi/vikunja/package.nix
+@@ -36,8 +36,8 @@ let
+         sourceRoot
+         ;
+       pnpm = pnpm_10_29_2;
+-      fetcherVersion = 1;
+-      hash = "sha256-j84UVbLIqPz56Djy0vafhAOn9ZFM+kuTcBhfYZBYEDI=";
++      fetcherVersion = 3;
++      hash = "sha256-5eTw3W5cmdD8dEfZyJ+2cUBMbkPhF1S5gJMEojJYV2w=";
+     };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tor";
--  version = "0.4.9.5";
-+  version = "0.4.9.6";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
--    hash = "sha256-yUnC+Gs0jmSJGXb2seScF3ZVsj35cZMEm/G4zTCZ4Xk=";
-+    hash = "sha256-qJq6lwUumWOmVLQN8tRr4H6Ka24k5UN5F/2BrNkKcBc=";
-   };
- 
-   outputs = [
+     nativeBuildInputs = [
