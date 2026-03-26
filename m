@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] argonaut: 2.14.1 -> 2.15.0
-Date: Thu, 26 Mar 2026 20:54:50 +0000
-Message-ID: <503851.patch.7b8add85a0a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.pyaxencoapi: 1.0.6 -> 1.0.7
+Date: Thu, 26 Mar 2026 20:54:51 +0000
+Message-ID: <503851.patch.f54a46755b01@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/7b8add85a0a404e34dcab7c58f0f89a32e27e0bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/f54a46755b0137d1424a84fad9e2985a3d49c9a8
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/argonaut/package.nix | 4 ++--
+ pkgs/development/python-modules/pyaxencoapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ar/argonaut/package.nix b/pkgs/by-name/ar/argonaut/package.nix
-index 4625009caec2..b9ab3c821b17 100644
---- a/pkgs/by-name/ar/argonaut/package.nix
-+++ b/pkgs/by-name/ar/argonaut/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/pyaxencoapi/default.nix b/pkgs/development/python-modules/pyaxencoapi/default.nix
+index a03546fc4f42..9053e8b558e4 100644
+--- a/pkgs/development/python-modules/pyaxencoapi/default.nix
++++ b/pkgs/development/python-modules/pyaxencoapi/default.nix
+@@ -12,14 +12,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "argonaut";
--  version = "2.14.1";
-+  version = "2.15.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyaxencoapi";
+-  version = "1.0.6";
++  version = "1.0.7";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "darksworm";
-     repo = "argonaut";
+     owner = "AXENCO-FR";
+     repo = "ha-py-axenco-api";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-vD7XDgENQWexNNMq41W0eC0snUA+JUZeXIBTCH1lbks=";
-+    hash = "sha256-LDw2/8l/jipCVIMYeco08LukIfx3Kk1ROXkvU69SK5g=";
+-    hash = "sha256-Tr5HPNUrbpapOcI8pyKnN25RgXh5AokWGQCe3X4645g=";
++    hash = "sha256-Ml58+kstIpqQUXDt/jpZeR8ueu5U3nnH7hiUcZxveAM=";
    };
  
-   vendorHash = "sha256-xln/WmZbi0+rHqMMHRgt0ar/EaBDNscCsd/NckJZnMw=";
+   build-system = [ setuptools ];
