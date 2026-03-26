@@ -1,30 +1,39 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] checkcov: fix build
-Date: Thu, 26 Mar 2026 20:55:00 +0000
-Message-ID: <503851.patch.55da941dfdac@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.huum: 0.8.1 -> 0.8.2
+Date: Thu, 26 Mar 2026 20:55:01 +0000
+Message-ID: <503851.patch.9d7caa98c3a8@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/55da941dfdac0b090dc5a03391da4b47e77d02b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/9d7caa98c3a86c2ef6d60e6180cf8a3f94f5a9fc
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/checkov/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/huum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index f00a2482d522..b8c1e53439ae 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -65,6 +65,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     "pycep-parser"
-     "rustworkx"
-     "schema"
-+    "tabulate"
-     "termcolor"
-     "urllib3"
-   ];
+diff --git a/pkgs/development/python-modules/huum/default.nix b/pkgs/development/python-modules/huum/default.nix
+index cae8c5b3c33e..3ed88b4cd355 100644
+--- a/pkgs/development/python-modules/huum/default.nix
++++ b/pkgs/development/python-modules/huum/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "huum";
+-  version = "0.8.1";
++  version = "0.8.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "frwickst";
+     repo = "pyhuum";
+     tag = version;
+-    hash = "sha256-8wldXJAdo1PK4bKX0rKJjNwwTS5FSgr9RcwiyVhESb8=";
++    hash = "sha256-PM1At/AqKZ0QIJWlQeeTYqnQqK1wOnd4eRLyd7MvFLk=";
+   };
+ 
+   build-system = [ poetry-core ];
