@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
-Date: Thu, 26 Mar 2026 16:31:58 +0000
-Message-ID: <503470.c4136435413@nixpkgs.nixlore.dev>
-In-Reply-To: <503470@nixpkgs.nixlore.dev>
-References: <503470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lua-https: init at 0-unstable-2025-02-28
+Date: Thu, 26 Mar 2026 16:34:55 +0000
+Message-ID: <503542.r4015692402@nixpkgs.nixlore.dev>
+In-Reply-To: <503542@nixpkgs.nixlore.dev>
+References: <503542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#issuecomment-4136435413
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503542#pullrequestreview-4015692402
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we’d need to bit‐for‐bit match the upstream reproducible builds for privacy‐sensitive browsers like this. That probably means not devendoring libraries, and if it gets to the point of needing a specific compiler version that upstream uses and that we don’t have, it probably won’t be maintainable.
+while the package looks ok, for now its sole consumer would be https://github.com/NixOS/nixpkgs/pull/503561#pullrequestreview-4015684658 , which I am not excited to see in nixpkgs (game is fun though via the online version).
+
+In absence of consumer, there is little point to merge this
