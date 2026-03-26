@@ -1,18 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 4.1.1 -> 6.14.0
-Date: Thu, 26 Mar 2026 00:29:25 +0000
-Message-ID: <501935.c4130721840@nixpkgs.nixlore.dev>
-In-Reply-To: <501935@nixpkgs.nixlore.dev>
-References: <501935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slixmpp-omemo: init at 2.1.0
+Date: Thu, 26 Mar 2026 07:56:52 +0000
+Message-ID: <501897.rc2993096792@nixpkgs.nixlore.dev>
+In-Reply-To: <501897.rc2988231424@nixpkgs.nixlore.dev>
+References: <501897@nixpkgs.nixlore.dev> <501897.rc2988231424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501935#issuecomment-4130721840
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501897#discussion_r2993096792
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried disabling the tests and enabling the integration, got this error:
-` OSError: [Errno 30] Read-only file system: '/var/lib/hass/custom_components/oref_alert/cards/oref-alert-polygons.js'`
+> diff --git a/pkgs/development/python-modules/slixmpp-omemo/default.nix b/pkgs/development/python-modules/slixmpp-omemo/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    oldmemo
+> +    twomemo
+> +    typing-extensions
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
 
-I wonder if that's also an issue in the tests.
+added myself
