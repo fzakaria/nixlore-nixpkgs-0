@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Endermanbugzjfc" <Endermanbugzjfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Thu, 26 Mar 2026 00:37:24 +0000
-Message-ID: <436806.r4010739468@nixpkgs.nixlore.dev>
-In-Reply-To: <436806@nixpkgs.nixlore.dev>
-References: <436806@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 01:33:50 +0000
+Message-ID: <436806.rc2991974704@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.rc2991838159@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.rc2991838159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#pullrequestreview-4010739468
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2991974704
+X-GitHub-Login: Endermanbugzjfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    homepage = "https://github.com/Anuken/animdustry";
+> +    downloadPage = "https://github.com/Anuken/animdustry/releases";
+> +    description = "Anime gacha rhythm game";
+> +    longDescription = ''
+> +      The anime gacha bullet hell rhythm game that was created as a Mindustry (2022) April 1st event.
+> +    '';
+> +    license = with lib.licenses; [
+> +      unfree
+
+?????????????????????????????????¿ 🛐🛐🛐🛐
