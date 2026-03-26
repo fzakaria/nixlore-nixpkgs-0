@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Adomas_Jatu=C5=BEis?= <adomixaszvers@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] keystore-explorer: use jdk17
-Date: Thu, 26 Mar 2026 13:46:07 +0000
-Message-ID: <503750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keystore-explorer: use jdk17
+Date: Thu, 26 Mar 2026 13:46:08 +0000
+Message-ID: <503750.patch.4bbc3f36c3b7@nixpkgs.nixlore.dev>
+In-Reply-To: <503750@nixpkgs.nixlore.dev>
+References: <503750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503750/commits/4bbc3f36c3b764c87b51ad1f90e1a336099c128a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #489334.
+Java 17 is the new minimal version as stated in release notes of 5.6.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 845879107082d3d9c705f8faa63b65ddb3d489e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503750
-base-commit: b7ca90e0881802689694b44d4182f2d4a7684af1
+ pkgs/by-name/ke/keystore-explorer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keystore-explorer/package.nix b/pkgs/by-name/ke/keystore-explorer/package.nix
+index 646028c204ac..91f9edfcae41 100644
+--- a/pkgs/by-name/ke/keystore-explorer/package.nix
++++ b/pkgs/by-name/ke/keystore-explorer/package.nix
+@@ -2,13 +2,13 @@
+   fetchzip,
+   lib,
+   stdenv,
+-  jdk11,
++  jdk17,
+   runtimeShell,
+   glib,
+   wrapGAppsHook3,
+ }:
+ let
+-  jdk = jdk11;
++  jdk = jdk17;
+ in
+ stdenv.mkDerivation rec {
+   version = "5.6.1";
