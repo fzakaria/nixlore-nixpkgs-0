@@ -1,32 +1,32 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NATS credentials are exposed in monitoring port via command-line argv
-Date: Thu, 26 Mar 2026 08:10:35 +0000
-Message-ID: <503660@nixpkgs.nixlore.dev>
+Subject: NATS has MQTT plaintext password disclosure
+Date: Thu, 26 Mar 2026 08:10:48 +0000
+Message-ID: <503661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503661
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33247](https://nvd.nist.gov/vuln/detail/CVE-2026-33247)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0767)
+- [CVE-2026-33216](https://nvd.nist.gov/vuln/detail/CVE-2026-33216)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0768)
 - affected package maintainers: cc @swdunlop, @derekcollison
 
 ## Description
 
-NATS-Server is a High-Performance server for NATS.io, a cloud and edge native messaging system. Prior to versions 2.11.15 and 2.12.6, if a nats-server is run with static credentials for all clients provided via argv (the command-line), then those credentials are visible to any user who can see the monitoring port, if that too is enabled. The `/debug/vars` end-point contains an unredacted copy of argv. Versions 2.11.15 and 2.12.6 contain a fix. As a workaround, configure credentials inside a configuration file instead of via argv, and do not enable the monitoring port if using secrets in argv. Best practice remains to not expose the monitoring port to the Internet, or to untrusted network sources.
+NATS-Server is a High-Performance server for NATS.io, a cloud and edge native messaging system. Prior to versions 2.11.15 and 2.12.6, for MQTT deployments using usercodes/passwords: MQTT passwords are incorrectly classified as a non-authenticating identity statement (JWT) and exposed via monitoring endpoints. Versions 2.11.14 and 2.12.6 contain a fix. As a workaround, ensure monitoring end-points are adequately secured. Best practice remains to not expose the monitoring endpoint to the Internet or other untrusted network users.
 
-**7.4 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N
+**8.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
+- Scope (S): Changed (C)
 - Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Integrity (I): None (N)
 - Availability (A): None (N)
 
 Affected packages
@@ -34,8 +34,8 @@ Affected packages
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/nats-io/nats-server/security/advisories/GHSA-x6g4-f6q3-fqvv
+Upstream advisory: https://github.com/nats-io/nats-server/security/advisories/GHSA-v722-jcv5-w7mc
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/503660
+GitHub: https://github.com/NixOS/nixpkgs/issues/503661
