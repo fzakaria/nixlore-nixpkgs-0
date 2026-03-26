@@ -1,48 +1,34 @@
 From: "jiamingc" <jiamingc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] curlconverter: init at 4.12.0
-Date: Thu, 26 Mar 2026 20:44:19 +0000
-Message-ID: <503847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jiamingc
+Date: Thu, 26 Mar 2026 20:44:20 +0000
+Message-ID: <503847.patch.f8b1507d9598@nixpkgs.nixlore.dev>
+In-Reply-To: <503847@nixpkgs.nixlore.dev>
+References: <503847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503847/commits/f8b1507d959857b5a1e22a825a5284b0df264c83
 X-GitHub-Login: jiamingc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Curlconverter](https://github.com/curlconverter/curlconverter) is a tool for converting curl command lines into other formats, such as a Python script. I'm packaging it so that I can install and use its command line interface.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503847
-base-commit: 7a8fcdb5cc8efca302c476beb8c8192b3d2ca76c
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 68168bea8a72..264c2a48a42a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12521,6 +12521,11 @@
+     name = "Jonathan Hult";
+     keys = [ { fingerprint = "DEE7 054C 5D43 ABEA C0F9  8BE4 3512 C8F8 2E2F 2A16"; } ];
+   };
++  jiamingc = {
++    name = "Jiaming Chen";
++    github = "jiamingc";
++    githubId = 21327067;
++  };
+   jiegec = {
+     name = "Jiajie Chen";
+     email = "c@jia.je";
