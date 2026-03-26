@@ -1,27 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
-Date: Thu, 26 Mar 2026 20:07:41 +0000
-Message-ID: <503470.rc2997404759@nixpkgs.nixlore.dev>
-In-Reply-To: <503470.rc2991548295@nixpkgs.nixlore.dev>
-References: <503470@nixpkgs.nixlore.dev> <503470.rc2991548295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-authentication-service: 1.13.0 -> 1.14.0
+Date: Thu, 26 Mar 2026 20:22:29 +0000
+Message-ID: <503489.c4137972119@nixpkgs.nixlore.dev>
+In-Reply-To: <503489@nixpkgs.nixlore.dev>
+References: <503489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#discussion_r2997404759
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503489#issuecomment-4137972119
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix b/pkgs/by-name/mu/mullvad-browser-unwrapped/package.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +        free
-> +      ];
-> +    };
-> +  }).override
-> +  {
-> +    enableOfficialBranding = true;
-> +    drmSupport = false;
-> +    crashreporterSupport = false;
-
-Thanks for digging. I disabled `geolocationSupport` and left `webrtcSupport` enabled.
+`darwin` build failures are not new.
