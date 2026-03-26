@@ -1,46 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: use Python 3.13
-Date: Thu, 26 Mar 2026 19:53:45 +0000
-Message-ID: <503835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: use Python 3.13
+Date: Thu, 26 Mar 2026 19:53:46 +0000
+Message-ID: <503835.patch.bd6accf313f6@nixpkgs.nixlore.dev>
+In-Reply-To: <503835@nixpkgs.nixlore.dev>
+References: <503835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503835/commits/bd6accf313f6776632405eea2763979d502ba8f7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503835
-base-commit: 692c0140d02a1a9e8956d5a5afa5352db1499358
+ pkgs/by-name/ma/mastodon/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mastodon/package.nix b/pkgs/by-name/ma/mastodon/package.nix
+index b6bdd426d2ea..2bf76f28a662 100644
+--- a/pkgs/by-name/ma/mastodon/package.nix
++++ b/pkgs/by-name/ma/mastodon/package.nix
+@@ -9,7 +9,7 @@
+   ruby_3_3,
+   writeShellScript,
+   brotli,
+-  python311,
++  python3,
+ 
+   # Allow building a fork or custom version of Mastodon:
+   pname ? "mastodon",
+@@ -23,7 +23,6 @@
+ }:
+ let
+   nodejs-slim = nodejs-slim_22;
+-  python3 = python311;
+   ruby = ruby_3_3;
+   yarn-berry = yarn-berry_4.override { nodejs = nodejs-slim; };
+ in
