@@ -1,48 +1,41 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "Denperidge" <cat@denperidge.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] way-edges: 0.11.1 -> 0.12.1
-Date: Thu, 26 Mar 2026 18:21:42 +0000
-Message-ID: <503816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] way-edges: 0.11.1 -> 0.12.1
+Date: Thu, 26 Mar 2026 18:21:43 +0000
+Message-ID: <503816.patch.81977db45a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <503816@nixpkgs.nixlore.dev>
+References: <503816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503816/commits/81977db45a7aad393dc1b277f3a6d320a2aedaf6
 X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #498749
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503816
-base-commit: 52af87695daff77a3926ff91abd17b234b69a629
+ pkgs/by-name/wa/way-edges/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/way-edges/package.nix b/pkgs/by-name/wa/way-edges/package.nix
+index 0495e54e8991..a6f1cc8f0698 100644
+--- a/pkgs/by-name/wa/way-edges/package.nix
++++ b/pkgs/by-name/wa/way-edges/package.nix
+@@ -11,15 +11,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "way-edges";
+-  version = "0.11.1";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "way-edges";
+     repo = "way-edges";
+     tag = finalAttrs.version;
+-    hash = "sha256-1P4iOsoQolxfVGZEe+x0DvcDwB5bdBqR0OsfL+y3qQM=";
++    hash = "sha256-hvIy5WAv+DqA8Agln2Wgc8dHG/yDktfUU1k/3nlwjmw=";
+   };
+-  cargoHash = "sha256-RSCBQUZp6mxZcwsvr6OwQeXa5CmEhN8QUezv0By5j/s=";
++  cargoHash = "sha256-E1MmCUBZSXkV0oEJ7vHiO2YawnTteu24h2+IVgB71fc=";
+ 
+   nativeBuildInputs = [
+     pkg-config
