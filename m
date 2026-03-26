@@ -1,15 +1,33 @@
-From: "xBLACKICEx" <xBLACKICEx@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] tor: 0.4.9.5 -> 0.4.9.6 (#503424)
-Date: Thu, 26 Mar 2026 03:03:44 +0000
-Message-ID: <503577.patch.e38218d057d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] vscode-extensions.banacorn.agda-mode: 0.6.8 -> 0.8.0
+Date: Thu, 26 Mar 2026 03:03:45 +0000
+Message-ID: <503577.patch.adcf1f348361@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/e38218d057d7bd72a6e0cf1d04ca2ea038373a14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/adcf1f3483617d258753f6672a72e9b5b0fd41f0
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e38218d057d7bd72a6e0cf1d04ca2ea038373a14 is a merge and has no patch of its own.]
+---
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 09a58314ff85..165e3c176182 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -497,8 +497,8 @@ let
+         mktplcRef = {
+           publisher = "banacorn";
+           name = "agda-mode";
+-          version = "0.6.8";
+-          hash = "sha256-rMRajooaU3W2tHhM3rBsRS0i5Ppp137m9yW9eIqLPos=";
++          version = "0.8.0";
++          hash = "sha256-2xYC+tStBXTL4koqUOcyxQUTDTipeUMTFLbrwqA6p7Q=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/banacorn.agda-mode/changelog";
