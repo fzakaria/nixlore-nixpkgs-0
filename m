@@ -1,47 +1,23 @@
-From: "ISibboI" <ISibboI@users.noreply.github.com>
+From: "twaldecker" <twaldecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
-Date: Thu, 26 Mar 2026 12:02:51 +0000
-Message-ID: <496822.c4134078589@nixpkgs.nixlore.dev>
-In-Reply-To: <496822@nixpkgs.nixlore.dev>
-References: <496822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
+Date: Thu, 26 Mar 2026 16:09:57 +0000
+Message-ID: <496845.rc2996087473@nixpkgs.nixlore.dev>
+In-Reply-To: <496845.patch.64714414e410@nixpkgs.nixlore.dev>
+References: <496845@nixpkgs.nixlore.dev> <496845.patch.64714414e410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4134078589
-X-GitHub-Login: ISibboI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496845#discussion_r2996087473
+X-GitHub-Login: twaldecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, using [this flake](https://github.com/ISibboI/numpy-nixpkgs-sigill), I can use numpy on my old machine:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -34,7 +34,7 @@
+>     If `github` begins with a numeral, `handle` should be prefixed with an underscore.
+>     ```nix
+>     _1example = {
+> -     github = "1example";
+> +   github = "1example";
 
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem
-      (system:
-        let
-          overlays = [ (final: prev: {
-            python314Packages.numpy = prev.python314Packages.numpy.overrideAttrs (old: { mesonFlags = (old.mesonFlags or []) ++ [
-              "-Dcpu-baseline=native"
-              "-Dcpu-dispatch=none"
-            ];}); 
-          }) ];
-          pkgs = import nixpkgs {
-            inherit system overlays;
-          };
-        in
-        with pkgs;
-        {
-          devShells.default = mkShell {
-            buildInputs = [ python314 python314Packages.numpy ];
-          };
-        }
-      );
-}
-```
-
-However, using the same overlay in my configuration.nix does not help, home assistant still crashes with SIGILL on startup.
+Remove these changes
