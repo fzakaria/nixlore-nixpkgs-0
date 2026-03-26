@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle-completion: 9.3.1 -> 9.4.1
-Date: Thu, 26 Mar 2026 02:01:24 +0000
-Message-ID: <503563.patch.62cac9a04568@nixpkgs.nixlore.dev>
-In-Reply-To: <503563@nixpkgs.nixlore.dev>
-References: <503563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kea: 3.0.2 -> 3.0.3
+Date: Thu, 26 Mar 2026 02:06:38 +0000
+Message-ID: <503564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503563/commits/62cac9a0456894eac46141859da0db408d0d9760
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gradle-completion/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #503363.
 
-diff --git a/pkgs/by-name/gr/gradle-completion/package.nix b/pkgs/by-name/gr/gradle-completion/package.nix
-index 73b88f4afced..0e50c2c13bf6 100644
---- a/pkgs/by-name/gr/gradle-completion/package.nix
-+++ b/pkgs/by-name/gr/gradle-completion/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gradle-completion";
--  version = "9.3.1";
-+  version = "9.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "gradle";
-     repo = "gradle-completion";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PeX8ygojftjXGqeRWvPOm/FLlCCH0kikF/MO3olKbKg=";
-+    hash = "sha256-bqbi0Mg+MahS4ICmfC6kuEWVJ6t6GUdHB6Y5ATtbJ8c=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503564
+base-commit: 754077c4751bce74c34471a38eb40be821258139
