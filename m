@@ -1,15 +1,24 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] veilid: 0.5.2 -> 0.5.3
-Date: Thu, 26 Mar 2026 07:03:33 +0000
-Message-ID: <502732.merged.1774508613@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 07:04:05 +0000
+Message-ID: <502732.c4132201250@nixpkgs.nixlore.dev>
 In-Reply-To: <502732@nixpkgs.nixlore.dev>
 References: <502732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502732
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502732#issuecomment-4132201250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7792c2809aac2ae04667373458f3872d84147f26.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-502732-to-release-25.11 origin/release-25.11
+cd .worktree/backport-502732-to-release-25.11
+git switch --create backport-502732-to-release-25.11
+git cherry-pick -x cbd24e196fa1fcb8d4fd835ff5acc983e85f353e
+```
