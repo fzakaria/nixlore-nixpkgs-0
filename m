@@ -1,19 +1,29 @@
-From: "jakuzure" <jakuzure@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certinfo: 1.0.39 -> 1.0.40
-Date: Thu, 26 Mar 2026 07:42:16 +0000
-Message-ID: <503631.r4012032646@nixpkgs.nixlore.dev>
-In-Reply-To: <503631@nixpkgs.nixlore.dev>
-References: <503631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ory: 1.2.0 -> 1.3.0
+Date: Thu, 26 Mar 2026 07:44:24 +0000
+Message-ID: <503565.c4132391463@nixpkgs.nixlore.dev>
+In-Reply-To: <503565@nixpkgs.nixlore.dev>
+References: <503565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503631#pullrequestreview-4012032646
-X-GitHub-Login: jakuzure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503565#issuecomment-4132391463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@debtquity wants to merge this PR.
 
-tested package, everything working fine
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: debtquity is a maintainer of all touched packages.
 
-Reviewed-by: jakuzure <jakuzure@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
