@@ -1,29 +1,29 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirpstack-gateway-mesh: init at 4.1.3
-Date: Thu, 26 Mar 2026 08:20:19 +0000
-Message-ID: <501582.rc2993196272@nixpkgs.nixlore.dev>
-In-Reply-To: <501582.patch.0a8686a247b3@nixpkgs.nixlore.dev>
-References: <501582@nixpkgs.nixlore.dev> <501582.patch.0a8686a247b3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.1.4_=E2=86=92_1.1.5;_multi-output_d?= =?utf-8?q?erivation?=
+Date: Thu, 26 Mar 2026 08:27:43 +0000
+Message-ID: <501660.c4132639970@nixpkgs.nixlore.dev>
+In-Reply-To: <501660@nixpkgs.nixlore.dev>
+References: <501660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501582#discussion_r2993196272
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501660#issuecomment-4132639970
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix b/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
-> +  doInstallCheck = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
+Dropping from my user config
 
-Nit: `meta.platforms` should be set for the reason shown below. Available platforms are listed [here](https://github.com/NixOS/nixpkgs/blob/master/lib/systems/doubles.nix).
+```console
+$ man nixtamal-manifest
+No manual entry for nixtamal-manifest
+$ nix shell https://github.com/NixOS/nixpkgs/archive/845fd0d8f12f89bc5ea26e0e4eb4552e01991bf0.tar.gz#nixtamal --command man nixtamal-manifest
+```
 
-https://github.com/NixOS/nixpkgs/blob/1a180b6dbe0f17484fcbd6c639e5a9d9a80256f8/pkgs/README.md?plain=1#L1147
+This works (`nix command`’s `nix shell`)
+
+```console
+$  nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/845fd0d8f12f89bc5ea26e0e4eb4552e01991bf0.tar.gz -p nixtamal --run 'LANG=C man nixtamal'
+```
+
+This does not (`nix-shell`)
