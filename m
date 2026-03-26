@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lixPackageSets.lix_2_94.lix: 2.94.0 -> 2.94.1, lixPackageSets.lix_2_95: init at 2.95.1
-Date: Thu, 26 Mar 2026 12:14:17 +0000
-Message-ID: <500176.merged.1774527257@nixpkgs.nixlore.dev>
-In-Reply-To: <500176@nixpkgs.nixlore.dev>
-References: <500176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
+Date: Thu, 26 Mar 2026 12:20:58 +0000
+Message-ID: <500271.c4134227845@nixpkgs.nixlore.dev>
+In-Reply-To: <500271@nixpkgs.nixlore.dev>
+References: <500271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500176
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4134227845
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 085868b4dff26bde1b0d7458bd8f819916d2a66f.
+@kfiz: Yes, Dovecot compiles scripts as needed. And with 2.4 you can tell it where to put the compiled files (for example in a temp dir) with [sieve_script_bin_path](https://doc.dovecot.org/2.4.0/core/summaries/settings.html#sieve_script_bin_path) instead of next to the source file which of course won't work when it's a file in the store.
+
+See for example https://git.dblsaiko.net/systems/tree/configurations/polaris/dovecot.nix#n120
