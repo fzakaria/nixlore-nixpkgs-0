@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.waderyan.gitblame: 12.1.0 -> 13.0.0
-Date: Thu, 26 Mar 2026 19:28:14 +0000
-Message-ID: <503518.merged.1774553294@nixpkgs.nixlore.dev>
-In-Reply-To: <503518@nixpkgs.nixlore.dev>
-References: <503518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-discord-presence: 0.11.0 -> 0.11.1
+Date: Thu, 26 Mar 2026 19:29:29 +0000
+Message-ID: <503521.merged.1774553369@nixpkgs.nixlore.dev>
+In-Reply-To: <503521@nixpkgs.nixlore.dev>
+References: <503521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503521
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 009bf4a13065e7ab826d3a5d96d10acdb5ec80ee.
+Merged into master as d0339cfe94446c760e98ab480478597a94371e1b.
