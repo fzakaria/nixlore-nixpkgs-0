@@ -1,80 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] elvis-erlang: 5.0.2 -> 5.0.3
-Date: Thu, 26 Mar 2026 05:40:34 +0000
-Message-ID: <503601.patch.a0f50bab3623@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] terraform-providers.okta_okta: 6.6.1 -> 6.9.0
+Date: Thu, 26 Mar 2026 05:40:35 +0000
+Message-ID: <503601.patch.a99a44714115@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/a0f50bab3623e0b415485b04c71b5dad90a6eacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/a99a4471411590a7e329ad9121b4609aba191952
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../beam-modules/elvis-erlang/default.nix     |  4 ++--
- .../beam-modules/elvis-erlang/rebar-deps.nix  | 21 ++++---------------
- 2 files changed, 6 insertions(+), 19 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/elvis-erlang/default.nix b/pkgs/development/beam-modules/elvis-erlang/default.nix
-index 605fd728534a..c1f8d4d4d3a9 100644
---- a/pkgs/development/beam-modules/elvis-erlang/default.nix
-+++ b/pkgs/development/beam-modules/elvis-erlang/default.nix
-@@ -11,12 +11,12 @@
- rebar3Relx rec {
-   releaseType = "escript";
-   pname = "elvis-erlang";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "inaka";
-     repo = "elvis";
--    hash = "sha256-QGA9vAWMgRhKHKc0XdoAymssFJSMM/xYDvKY6NC0Yys=";
-+    hash = "sha256-4fr44qTMSc5X12aMSAOUk2gfZcJZsaCCoBMoOg6l7zE=";
-     tag = version;
-   };
- 
-diff --git a/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
-index 207c83bf3b74..2dfe5d698303 100644
---- a/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
-+++ b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
-@@ -12,16 +12,6 @@ in
- let
-   self = packages // (overrides self packages);
-   packages = with self; {
--    zipper = builder {
--      name = "zipper";
--      version = "1.1.0";
--      src = fetchHex {
--        pkg = "zipper";
--        version = "1.1.0";
--        sha256 = "sha256-RkTIOug+88CYYMte1Zewx1n7vNZK1bAKYvUa5IrvdTU=";
--      };
--      beamDeps = [ ];
--    };
-     katana_code = builder {
-       name = "katana_code";
-       version = "2.4.3";
-@@ -44,16 +34,13 @@ let
-     };
-     elvis_core = builder {
-       name = "elvis_core";
--      version = "5.0.2";
-+      version = "5.0.3";
-       src = fetchHex {
-         pkg = "elvis_core";
--        version = "5.0.2";
--        sha256 = "sha256-SFa4TuS6ENxtjKBAoS2tZ5yXAuBRFIADvTsfsYUTxdc=";
-+        version = "5.0.3";
-+        sha256 = "sha256-nGWgQqVCYwB0K4mueG9ynWshjyFFyzYLi7x807Powmw=";
-       };
--      beamDeps = [
--        katana_code
--        zipper
--      ];
-+      beamDeps = [ katana_code ];
-     };
-   };
- in
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 580980abb969..b9c42144edbb 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1004,13 +1004,13 @@
+     "vendorHash": "sha256-ucXmHK7jrahc78nE2cf5p5PPCSNV5DAQ53KM2SfJnjo="
+   },
+   "okta_okta": {
+-    "hash": "sha256-sr3Q39Lx47+OT4alUEic7PBvtZKTwQ9Do15YfbVn9b4=",
++    "hash": "sha256-Ub41ML88NKsMC6q1C67DCBTrG9qD0cBhAkizZdIRRBc=",
+     "homepage": "https://registry.terraform.io/providers/okta/okta",
+     "owner": "okta",
+     "repo": "terraform-provider-okta",
+-    "rev": "v6.6.1",
++    "rev": "v6.9.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-EqXLfVayaOG/G3c6EkgQoPGNwnG2qKSlDo2ai/onmQE="
++    "vendorHash": "sha256-0NaqVCibwiK7WY6hIFGd2kB/okyh6ZsZ+BAe5mGP38A="
+   },
+   "oktadeveloper_oktaasa": {
+     "hash": "sha256-2LhxgowqKvDDDOwdznusL52p2DKP+UiXALHcs9ZQd0U=",
