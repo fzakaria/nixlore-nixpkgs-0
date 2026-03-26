@@ -1,42 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynintendoparental: 2.3.2.1 -> 2.3.3
-Date: Thu, 26 Mar 2026 03:26:33 +0000
-Message-ID: <503584.patch.79c6e8a78d92@nixpkgs.nixlore.dev>
-In-Reply-To: <503584@nixpkgs.nixlore.dev>
-References: <503584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 146.0.7680.153-1 -> 146.0.7680.164-1
+Date: Thu, 26 Mar 2026 03:31:51 +0000
+Message-ID: <503557.r4011205899@nixpkgs.nixlore.dev>
+In-Reply-To: <503557@nixpkgs.nixlore.dev>
+References: <503557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503584/commits/79c6e8a78d92c7943c0740077bcf220f45821e9d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503557#pullrequestreview-4011205899
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pantherale0/pynintendoparental/compare/2.3.2.1...2.3.3
+Approved.
 
-Changelog: https://github.com/pantherale0/pynintendoparental/releases/tag/2.3.3
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/3aaw9dp1yz4wqvh376yf6w6wqqrvzgp7-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503557`
+Commit: `fbf3d2f46009e5ac8ad0dc55be25e01189a14238`
+
 ---
- .../development/python-modules/pynintendoparental/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pynintendoparental/default.nix b/pkgs/development/python-modules/pynintendoparental/default.nix
-index 917524e83b92..a8c1978a498b 100644
---- a/pkgs/development/python-modules/pynintendoparental/default.nix
-+++ b/pkgs/development/python-modules/pynintendoparental/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pynintendoparental";
--  version = "2.3.2.1";
-+  version = "2.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pantherale0";
-     repo = "pynintendoparental";
-     tag = finalAttrs.version;
--    hash = "sha256-dQoYollXElYU1j/O5D6kt3d1lpbVyhAtekA9o5eV0Ws=";
-+    hash = "sha256-2qcupx+x578E+n+YsmB81XrVE5M0QFZPP82H5KxEkss=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
