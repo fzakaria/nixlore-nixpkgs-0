@@ -1,27 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shelfmark: init at 1.2.0, add NixOS module and test
-Date: Thu, 26 Mar 2026 22:01:26 +0000
-Message-ID: <498942.rc2997890870@nixpkgs.nixlore.dev>
-In-Reply-To: <498942.patch.3757b61622b8@nixpkgs.nixlore.dev>
-References: <498942@nixpkgs.nixlore.dev> <498942.patch.3757b61622b8@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 22:02:36 +0000
+Message-ID: <498942.rc2997894980@nixpkgs.nixlore.dev>
+In-Reply-To: <498942.patch.a469aa29b0e2@nixpkgs.nixlore.dev>
+References: <498942@nixpkgs.nixlore.dev> <498942.patch.a469aa29b0e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r2997890870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r2997894980
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/shelfmark.nix b/nixos/modules/services/misc/shelfmark.nix
-> @@ -0,0 +1,147 @@
+> diff --git a/pkgs/by-name/sh/shelfmark-frontend/package.nix b/pkgs/by-name/sh/shelfmark-frontend/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    };
+> +    runHook preInstall
+> +    cp -r dist $out
+> +    runHook postInstall
+> +  '';
 > +
-> +    systemd.tmpfiles.rules =
-> +      let
-> +        ingestIsUnderState = lib.hasPrefix "/var/lib/shelfmark" cfg.ingestDir;
-> +      in
-> +      lib.optionals ingestIsUnderState [
-> +        "d '${cfg.ingestDir}' 0750 - - - -"
+> +  meta = {
+> +    description = "Shelfmark frontend";
+> +    homepage = "https://github.com/calibrain/shelfmark";
 
-Does this work despite `DynamicUser`, which symlinks `/var/lib/shelfmark` to `/var/lib/private/shelfmark`?
+```suggestion
+    homepage = "https://github.com/calibrain/shelfmark/tree/main/src/frontend";
+```
