@@ -1,30 +1,39 @@
-From: "April John" <aprl@acab.dev>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] putty: add aprl as maintainer
-Date: Thu, 26 Mar 2026 03:03:33 +0000
-Message-ID: <503577.patch.72b07307037f@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] kea: 3.0.2 -> 3.0.3
+Date: Thu, 26 Mar 2026 03:03:34 +0000
+Message-ID: <503577.patch.ec0cf5869980@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/72b07307037fb1cea90e20c74d8791d28fb1ed6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/ec0cf586998067fd582e11da53503d3ef9a0a6ef
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/putty/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.3
 
-diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index a402394e3b5b..30f963d66c0b 100644
---- a/pkgs/applications/networking/remote/putty/default.nix
-+++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -69,6 +69,7 @@ stdenv.mkDerivation rec {
-   ];
+Fixes: CVE-2026-3608
+---
+ pkgs/by-name/ke/kea/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
+index 3acec26710ae..1ed011f2e21a 100644
+--- a/pkgs/by-name/ke/kea/package.nix
++++ b/pkgs/by-name/ke/kea/package.nix
+@@ -29,11 +29,11 @@
  
-   meta = {
-+    maintainers = with lib.maintainers; [ aprl ];
-     description = "Free Telnet/SSH Client";
-     longDescription = ''
-       PuTTY is a free implementation of Telnet and SSH for Windows and Unix
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kea";
+-  version = "3.0.2"; # only even minor versions are stable
++  version = "3.0.3"; # only even minor versions are stable
+ 
+   src = fetchurl {
+     url = "https://ftp.isc.org/isc/kea/${finalAttrs.version}/kea-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-KfTkT6SPYv4VFY0XQR4ANJYgMlDbezRZwsecCfN5pUE=";
++    hash = "sha256-CXAt2weLY36F3pI2y+3T+51698bnlwJsU4tFdIrU1jE=";
+   };
+ 
+   patches = [
