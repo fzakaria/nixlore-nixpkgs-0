@@ -1,20 +1,27 @@
-From: "affhp" <affhp@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: finamp: add aarch64 support
-Date: Thu, 26 Mar 2026 13:17:57 +0000
-Message-ID: <503742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests: respect meta.hydraPlatforms
+Date: Thu, 26 Mar 2026 13:19:49 +0000
+Message-ID: <503721.rc2994845880@nixpkgs.nixlore.dev>
+In-Reply-To: <503721.patch.2bf826c902e4@nixpkgs.nixlore.dev>
+References: <503721@nixpkgs.nixlore.dev> <503721.patch.2bf826c902e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503742
-X-GitHub-Login: affhp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503721#discussion_r2994845880
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it support aarch64
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -58,12 +63,17 @@ let
+> [...]
+> -              ${system} = hydraJob config.driver;
+> -            };
+> +          let
+> +            inherit (config) driver;
+> +          in
+> +          lib.optionalAttrs (builtins.elem system (getPlatforms driver)) (
+> +            if attrNamesOnly then
+> +              hydraJob driver
 
-https://github.com/UnicornsOnLSD/finamp/pull/1484
-
-@DSeeLP
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/503742
+This is a material change. Previously we were passing `config.test`. Was this intentional?
