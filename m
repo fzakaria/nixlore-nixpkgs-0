@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] arkade: 0.11.88 -> 0.11.91
-Date: Thu, 26 Mar 2026 20:54:43 +0000
-Message-ID: <503851.patch.438cecd665bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] node-red: 4.1.7 -> 4.1.8
+Date: Thu, 26 Mar 2026 20:54:44 +0000
+Message-ID: <503851.patch.9111a90b1334@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/438cecd665bde7633a1741f747d5fc5dc6a68757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/9111a90b1334ca46b74eab44e31e8371040014c0
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arkade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/node-red/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
-index 341d843a2df2..b6a486444dde 100644
---- a/pkgs/by-name/ar/arkade/package.nix
-+++ b/pkgs/by-name/ar/arkade/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/no/node-red/package.nix b/pkgs/by-name/no/node-red/package.nix
+index 9164119c64bb..8d34b98d578a 100644
+--- a/pkgs/by-name/no/node-red/package.nix
++++ b/pkgs/by-name/no/node-red/package.nix
+@@ -9,16 +9,16 @@
  
- buildGoModule (finalAttrs: {
-   pname = "arkade";
--  version = "0.11.88";
-+  version = "0.11.91";
+ buildNpmPackage rec {
+   pname = "node-red";
+-  version = "4.1.7";
++  version = "4.1.8";
  
    src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     tag = finalAttrs.version;
--    hash = "sha256-ISito/qTolDRyYSn3z/J6Zc07RlaKWm7t1ugUt3bDkI=";
-+    hash = "sha256-9X+JVCtvkSU1JE1ZjpMIOedwIhoryWFe25hGWKyjecU=";
+     owner = "node-red";
+     repo = "node-red";
+     tag = version;
+-    hash = "sha256-J7LwIXicEMlWtnO1dXjipVOOQQKUB2bc8uJu0Yd/J7s=";
++    hash = "sha256-IjV3hS1v+KgtXbXO2/Nr4GpABK+l2HXfqsPukGD7ViQ=";
    };
  
-   env.CGO_ENABLED = 0;
+-  npmDepsHash = "sha256-OiaUGSpSiQoQlwh28FZcKD1lPjt6VrTLu0KuOfAg2IE=";
++  npmDepsHash = "sha256-eFRA3oJeuxHWrZepWyGztvNdJ3QKG+J6pAxQhdVqxxw=";
+ 
+   nativeBuildInputs = [ jq ];
+ 
