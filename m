@@ -1,29 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghgrab: init at 1.1.0
-Date: Thu, 26 Mar 2026 05:22:25 +0000
-Message-ID: <503495.rc2992558790@nixpkgs.nixlore.dev>
-In-Reply-To: <503495.patch.a6724b4e59ce@nixpkgs.nixlore.dev>
-References: <503495@nixpkgs.nixlore.dev> <503495.patch.a6724b4e59ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gambit-project: 16.5.0 -> 16.6.0
+Date: Thu, 26 Mar 2026 05:26:01 +0000
+Message-ID: <503458.c4131779997@nixpkgs.nixlore.dev>
+In-Reply-To: <503458@nixpkgs.nixlore.dev>
+References: <503458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503495#discussion_r2992558790
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503458#issuecomment-4131779997
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    hash = "sha256-09+DI1/jKfcbPNB1rUyXtu642TuU7z9UBbQllg9uoQM=";
-> +  };
-> +
-> +  cargoHash = "sha256-9o5AQxe/G5Yc6T/Ogtvq1N32t2eM8jAKt6CIvNBzX70=";
-> +
-> +  meta = {
-> +    changelog = "https://github.com/abhixdd/ghgrab/releases/tag/v${finalAttrs.version}";
-> +    description = "A simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI";
+@t4ccer wants to merge this PR.
 
-```suggestion
-    description = "Simple, pretty tool that lets you search and download files from GitHub without leaving your CLI";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: t4ccer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: t4ccer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
