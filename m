@@ -1,17 +1,17 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdmr: 0.13.3 -> 0.14.0
-Date: Thu, 26 Mar 2026 15:36:28 +0000
-Message-ID: <503743.r4015295365@nixpkgs.nixlore.dev>
-In-Reply-To: <503743@nixpkgs.nixlore.dev>
-References: <503743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: redirect switch-to-configuration stdout to stderr
+Date: Thu, 26 Mar 2026 15:38:18 +0000
+Message-ID: <503712.c4136050998@nixpkgs.nixlore.dev>
+In-Reply-To: <503712@nixpkgs.nixlore.dev>
+References: <503712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503743#pullrequestreview-4015295365
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503712#issuecomment-4136050998
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why not change this in stc directly?
 
-Reviewed-by: juliadin <juliadin@users.noreply.github.com>
+We could, and I think we should, but it's nixos-rebuild that's guaranteeing that it will only ever output the final store path on stdout, so I think it makes sense that it also makes sure that it does so by never passing stdout to any subprocesses.
