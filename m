@@ -1,30 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cantools: 41.2.1 -> 41.3.0
-Date: Thu, 26 Mar 2026 21:43:27 +0000
-Message-ID: <503516.c4138429056@nixpkgs.nixlore.dev>
-In-Reply-To: <503516@nixpkgs.nixlore.dev>
-References: <503516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] obs-studio-plugins: update 6 plugins to latest
+Date: Thu, 26 Mar 2026 21:49:52 +0000
+Message-ID: <503182.rc2997850516@nixpkgs.nixlore.dev>
+In-Reply-To: <503182.patch.f0e397a05341@nixpkgs.nixlore.dev>
+References: <503182@nixpkgs.nixlore.dev> <503182.patch.f0e397a05341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503516#issuecomment-4138429056
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503182#discussion_r2997850516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow.nix b/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow.nix
+> @@ -8,13 +8,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "obs-stroke-glow-shadow";
+> -  version = "v1.5.2";
+> +  version = "v1.5.3";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503516`
-Commit: `19e02ec00d3a5033f32b24a34c087e68ff637fe9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.cantools
-- python313Packages.cantools.dist
-- python314Packages.cantools
-- python314Packages.cantools.dist
+```suggestion
+  version = "1.5.3";
+```
