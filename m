@@ -1,48 +1,62 @@
-From: "asakura" <asakura@users.noreply.github.com>
+From: "Mikalai Seva" <mikalai.seva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nufmt: 0-unstable-2025-12-29 -> 0-unstable-2026-03-26
-Date: Thu, 26 Mar 2026 12:36:43 +0000
-Message-ID: <503731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nufmt: 0-unstable-2025-12-29 -> 0-unstable-2026-03-26
+Date: Thu, 26 Mar 2026 12:36:44 +0000
+Message-ID: <503731.patch.45c295e46955@nixpkgs.nixlore.dev>
+In-Reply-To: <503731@nixpkgs.nixlore.dev>
+References: <503731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503731/commits/45c295e4695582523e751725ca4c6db9c362a96e
 X-GitHub-Login: asakura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/nushell/nufmt/ has got many bug fixes
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503731
-base-commit: 4e0b4e720d8b8419f7fbc509fdd2ff6e3427f6dd
+ pkgs/by-name/nu/nufmt/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/nu/nufmt/package.nix b/pkgs/by-name/nu/nufmt/package.nix
+index c195c54be827..a67d8406714a 100644
+--- a/pkgs/by-name/nu/nufmt/package.nix
++++ b/pkgs/by-name/nu/nufmt/package.nix
+@@ -7,29 +7,29 @@
+ }:
+ rustPlatform.buildRustPackage {
+   pname = "nufmt";
+-  version = "0-unstable-2025-12-29";
++  version = "0-unstable-2026-03-26";
+ 
+   src = fetchFromGitHub {
+     owner = "nushell";
+     repo = "nufmt";
+-    rev = "c03e166babe7b77f1a80a7916ab1e8e2437bba06";
+-    hash = "sha256-VZiRmo9/jxAFCSr2bHrf89qb6o1Obwt2+O3NrIrokZo=";
++    rev = "074930a23bc89a5f720a0d46ac2853f3153817c2";
++    hash = "sha256-XqiUPAVM6OuyNo9HbBKW+OKQrE7QbSjDRtyfmIYQRxs=";
+   };
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+   ];
+ 
+-  cargoHash = "sha256-BpKhgF3LUQRL1mNCR5Iq4/Q+eRaOf+JgQCuUfloRhzk=";
++  cargoHash = "sha256-heHFiW1/2qV6BJH7Y0ObSV1sPfVaU0m2KLbASdzca8s=";
+ 
+-  # NOTE: Patch follows similar intention upstream https://github.com/nushell/nufmt/commit/35962223fbd4c1a924b4ccfb8c7ad81fe2863b86
++  # NOTE: Patch follows similar intention upstream https://github.com/nushell/nufmt/commit/074930a23bc89a5f720a0d46ac2853f3153817c2
+   postPatch = ''
+-    substituteInPlace tests/main.rs --replace-fail \
+-      'const TEST_BINARY: &str = "target/debug/nufmt";' \
+-      'const TEST_BINARY: &str = "target/${stdenv.hostPlatform.rust.rustcTarget}/release/nufmt";'
+     substituteInPlace tests/ground_truth.rs --replace-fail \
+-      'const TEST_BINARY: &str = "target/debug/nufmt";' \
+-      'const TEST_BINARY: &str = "target/${stdenv.hostPlatform.rust.rustcTarget}/release/nufmt";'
++      '        let path = PathBuf::from(target_dir).join("debug").join(exe_name);' \
++      '        let path = PathBuf::from(target_dir).join("${stdenv.hostPlatform.rust.rustcTarget}/release").join(exe_name);'
++    substituteInPlace tests/ground_truth.rs --replace-fail \
++      '    let default_path = PathBuf::from("target").join("debug").join(exe_name);' \
++      '    let default_path = PathBuf::from("target").join("${stdenv.hostPlatform.rust.rustcTarget}/release").join(exe_name);'
+   '';
+ 
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
