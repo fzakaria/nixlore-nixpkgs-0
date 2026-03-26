@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whenever: 0.9.5 -> 0.10.0b2
-Date: Thu, 26 Mar 2026 00:16:31 +0000
-Message-ID: <503531.c4130674687@nixpkgs.nixlore.dev>
-In-Reply-To: <503531@nixpkgs.nixlore.dev>
-References: <503531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.pygments: patch CVE-2026-4539
+Date: Thu, 26 Mar 2026 00:22:01 +0000
+Message-ID: <503538.merged.1774484521@nixpkgs.nixlore.dev>
+In-Reply-To: <503538@nixpkgs.nixlore.dev>
+References: <503538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503531#issuecomment-4130674687
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503538
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pre-existing
-
-https://hydra.nixos.org/build/324294303
-https://hydra.nixos.org/build/325048777
-https://hydra.nixos.org/build/324314496
+Merged into staging-25.11 as 11faed99c35d69818bc3dce2cb4484b16cd8039e.
