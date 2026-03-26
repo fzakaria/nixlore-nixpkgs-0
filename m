@@ -1,30 +1,38 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] hugo: add miniharinn as a maintainer
-Date: Thu, 26 Mar 2026 03:03:36 +0000
-Message-ID: <503577.patch.87fc9e13907e@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] vikunja-desktop: remove shamefully hoist pnpm flag
+Date: Thu, 26 Mar 2026 03:03:37 +0000
+Message-ID: <503577.patch.6a5e79847605@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/87fc9e13907edd5e8ff5b7de9ff6d2603427b2b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/6a5e798476054b408d1c37202cbdf126e0db161c
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hu/hugo/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/vi/vikunja-desktop/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
-index a0d45e357986..2fe1ea2668d6 100644
---- a/pkgs/by-name/hu/hugo/package.nix
-+++ b/pkgs/by-name/hu/hugo/package.nix
-@@ -87,6 +87,7 @@ buildGoModule (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       Frostman
-       savtrip
-+      miniharinn
-     ];
-   };
- })
+diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
+index c6344500deed..08da86688c3e 100644
+--- a/pkgs/by-name/vi/vikunja-desktop/package.nix
++++ b/pkgs/by-name/vi/vikunja-desktop/package.nix
+@@ -29,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+   inherit version src;
+ 
+   sourceRoot = "${finalAttrs.src.name}/desktop";
+-  pnpmInstallFlags = [ "--shamefully-hoist" ];
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs)
+@@ -37,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+       version
+       src
+       sourceRoot
+-      pnpmInstallFlags
+       ;
+     pnpm = pnpm_10_29_2;
+     fetcherVersion = 3;
