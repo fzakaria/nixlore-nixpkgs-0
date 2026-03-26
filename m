@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.arcam-fmj: 2.0.0 -> 2.1.0
-Date: Thu, 26 Mar 2026 16:50:27 +0000
-Message-ID: <503792.patch.6b74cf77bde9@nixpkgs.nixlore.dev>
-In-Reply-To: <503792@nixpkgs.nixlore.dev>
-References: <503792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.4.3-nightly.dd56a3a-unstable-2026-03-20 -> 0.4.3-nightly.0a18692-unstable-2026-03-24
+Date: Thu, 26 Mar 2026 16:50:28 +0000
+Message-ID: <503784.merged.1774543828@nixpkgs.nixlore.dev>
+In-Reply-To: <503784@nixpkgs.nixlore.dev>
+References: <503784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503792/commits/6b74cf77bde9a9c7bacc6a435c21c522de3d8003
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503784
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arcam-fmj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index 869a7f59d763..8605bff8ca6c 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "arcam-fmj";
--  version = "2.0.0";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elupus";
-     repo = "arcam_fmj";
-     tag = version;
--    hash = "sha256-OiBTlAcSLhaMWbp5k+0yU1amSpLKnJA+3Q56lyiSDUA=";
-+    hash = "sha256-qcSqsfbA5maGDTf07fz4dwlrMUF5wnWPsWcYWbsFiwQ=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 5cc4f467b8f2d832fc35867b3fac57c3a9b5b837.
