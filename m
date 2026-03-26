@@ -1,17 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gliner: 0.2.25 -> 0.2.26
-Date: Thu, 26 Mar 2026 16:33:27 +0000
-Message-ID: <503753.r4015682805@nixpkgs.nixlore.dev>
-In-Reply-To: <503753@nixpkgs.nixlore.dev>
-References: <503753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] flclash: 0.8.91 -> 0.8.92
+Date: Thu, 26 Mar 2026 16:33:32 +0000
+Message-ID: <503787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503753#pullrequestreview-4015682805
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503787
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #487135.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503787
+base-commit: 7be2c1cba792c5719c8562fec6b5312efd81d06a
