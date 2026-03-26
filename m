@@ -1,163 +1,51 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-rebuild-ng: redirect switch-to-configuration stdout to stderr
-Date: Thu, 26 Mar 2026 11:27:52 +0000
-Message-ID: <503712.patch.b4bb9c85250f@nixpkgs.nixlore.dev>
-In-Reply-To: <503712@nixpkgs.nixlore.dev>
-References: <503712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyxel: 2.3.18 -> 2.8.10
+Date: Thu, 26 Mar 2026 11:30:13 +0000
+Message-ID: <503713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503712/commits/b4bb9c85250fe78dee0aadbc727a3e4dec803bd8
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503713
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-rebuild-ng intentionally prints only the resulting store path to
-stdout so callers can script against it (see the print_result comment
-in services.py). However, switch-to-configuration's stdout was inherited
-unredirected, so any output from it or its children leaked into ours.
+Release: https://github.com/kitao/pyxel/releases/tag/v2.8.10
+Diff: https://github.com/kitao/pyxel/compare/v2.3.18...v2.8.10
 
-See #503032 which accidentaly broke this contract.
+This is quite a big leap from`2.3.x` to `2.8.x`. I've also added myself as a maintainer.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py       |  6 ++++++
- .../by-name/ni/nixos-rebuild-ng/src/tests/test_main.py | 10 ++++++++++
- pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py |  4 ++++
- 3 files changed, 20 insertions(+)
-
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index 95ebb3c9c0c2..0e89656ec7aa 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -717,6 +717,12 @@ def switch_to_configuration(
-         },
-         remote=target_host,
-         sudo=sudo,
-+        # switch-to-configuration is not expected to produce meaningful
-+        # stdout, but if it (or any of its children) does, it would leak
-+        # into our stdout and break the "only the store path on stdout"
-+        # contract documented in services.py (see print_result). Redirect
-+        # its stdout to our stderr defensively.
-+        stdout=sys.stderr,
-     )
- 
- 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-index 456a41f46eac..3ebba4edc5b6 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-@@ -249,6 +249,7 @@ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
-                     "boot",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **(
-                     DEFAULT_RUN_KWARGS
-                     | {
-@@ -547,6 +548,7 @@ def test_execute_nix_switch_flake(mock_run: Mock, tmp_path: Path) -> None:
-                     "switch",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-@@ -795,6 +797,7 @@ def test_execute_nix_switch_build_target_host(
-                     "switch",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-@@ -920,6 +923,7 @@ def test_execute_nix_switch_flake_target_host(
-                     "switch",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-@@ -1047,6 +1051,7 @@ def test_execute_nix_switch_flake_build_host(
-                     "switch",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-@@ -1132,6 +1137,7 @@ def test_execute_switch_rollback(mock_run: Mock, tmp_path: Path) -> None:
-                     "switch",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-@@ -1307,6 +1313,7 @@ def test_execute_test_flake(mock_run: Mock, tmp_path: Path) -> None:
-             call(
-                 [config_path / "bin/switch-to-configuration", "test"],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-@@ -1372,6 +1379,7 @@ def test_execute_test_rollback(
-                     "test",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-@@ -1433,6 +1441,7 @@ def test_execute_switch_store_path(mock_run: Mock, tmp_path: Path) -> None:
-                     "switch",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **(
-                     DEFAULT_RUN_KWARGS
-                     | {
-@@ -1551,6 +1560,7 @@ def test_execute_switch_store_path_target_host(
-                     "switch",
-                 ],
-                 check=True,
-+                stdout=ANY,
-                 **DEFAULT_RUN_KWARGS,
-             ),
-         ]
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-index 28948d1eaaff..f8c6d75c5290 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-@@ -770,6 +770,7 @@ def test_switch_to_configuration_without_systemd_run(
-         },
-         sudo=False,
-         remote=None,
-+        stdout=sys.stderr,
-     )
- 
-     with pytest.raises(m.NixOSRebuildError) as e:
-@@ -811,6 +812,7 @@ def test_switch_to_configuration_without_systemd_run(
-         },
-         sudo=True,
-         remote=target_host,
-+        stdout=sys.stderr,
-     )
- 
- 
-@@ -846,6 +848,7 @@ def test_switch_to_configuration_with_systemd_run(
-         },
-         sudo=False,
-         remote=None,
-+        stdout=sys.stderr,
-     )
- 
-     target_host = m.Remote("user@localhost", [], None, "ssh")
-@@ -875,6 +878,7 @@ def test_switch_to_configuration_with_systemd_run(
-         },
-         sudo=True,
-         remote=target_host,
-+        stdout=sys.stderr,
-     )
- 
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/503713
+base-commit: 023ea53cdee2e98a1dc866630b8618941c63e460
