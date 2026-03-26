@@ -1,17 +1,16 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix build by relaxing wand dependency
-Date: Thu, 26 Mar 2026 16:12:49 +0000
-Message-ID: <503253.c4136299808@nixpkgs.nixlore.dev>
-In-Reply-To: <503253@nixpkgs.nixlore.dev>
-References: <503253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.6.1 -> 2.6.2
+Date: Thu, 26 Mar 2026 16:16:14 +0000
+Message-ID: <503155.c4136323513@nixpkgs.nixlore.dev>
+In-Reply-To: <503155@nixpkgs.nixlore.dev>
+References: <503155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503253#issuecomment-4136299808
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503155#issuecomment-4136323513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I got bitten by this issue but for me fixing wand only was not enough, ended up using...
-
-That's weird. I was working with calibre-web fine after making this change.
+Successfully created backport PR for `release-25.11`:
+- #503783
