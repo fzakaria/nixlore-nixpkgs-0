@@ -1,43 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] zed-discord-presence: 0.11.0 -> 0.11.1
-Date: Thu, 26 Mar 2026 20:54:40 +0000
-Message-ID: <503851.patch.8c52e923ab11@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] zoekt: 0-unstable-2026-01-14 -> 0-unstable-2026-03-25
+Date: Thu, 26 Mar 2026 20:54:41 +0000
+Message-ID: <503851.patch.c409b2c0cd92@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/8c52e923ab11e447dc6f75e30dafd8e2cebb126f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/c409b2c0cd921263a1cc90e788c9052d63e2b64a
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zed-discord-presence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/zo/zoekt/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zed-discord-presence/package.nix b/pkgs/by-name/ze/zed-discord-presence/package.nix
-index 3d99195c7d62..a1eecfd62e74 100644
---- a/pkgs/by-name/ze/zed-discord-presence/package.nix
-+++ b/pkgs/by-name/ze/zed-discord-presence/package.nix
-@@ -7,17 +7,17 @@
+diff --git a/pkgs/by-name/zo/zoekt/package.nix b/pkgs/by-name/zo/zoekt/package.nix
+index 222788b00c75..c015ce038bc9 100644
+--- a/pkgs/by-name/zo/zoekt/package.nix
++++ b/pkgs/by-name/zo/zoekt/package.nix
+@@ -8,16 +8,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-discord-presence";
--  version = "0.11.0";
-+  version = "0.11.1";
+ buildGoModule {
+   pname = "zoekt";
+-  version = "0-unstable-2026-01-14";
++  version = "0-unstable-2026-03-25";
  
    src = fetchFromGitHub {
-     owner = "xhyrom";
-     repo = "zed-discord-presence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HmSJipRWVB1rXyO5ZK1ksyCLDzSJD820Klo88A7NLx4=";
-+    hash = "sha256-Y7Tns5UwYzDKKgo1AvLDTFxdpJrnXg5QBWhGsyecAXU=";
+     owner = "sourcegraph";
+     repo = "zoekt";
+-    rev = "c747a3bccc2a4a427204ac08eea62a522df6d2ec";
+-    hash = "sha256-fIvDxOTPbtRqBX39Lfezy/q235/nPhog/UIEncdV9UQ=";
++    rev = "a0f5789d25cb80a36bfb0b85cde2f004880bcbeb";
++    hash = "sha256-y1BskdsrPrIRDFj9n7H6Dl17tS+4epwvShMe/i1I7KA=";
    };
  
-   cargoBuildFlags = [ "--package discord-presence-lsp" ];
--  cargoHash = "sha256-x9sB90jW7v2SGggLILgLbBfFV7DkJazcrUiKAfIroMA=";
-+  cargoHash = "sha256-z7SXterBkLT88LxgmcGFkUEWGBf2rSCgvd2NjMJuSOM=";
+-  vendorHash = "sha256-1QM6OVFXS88IryKuNJKcbgYZcRZ+E6Na5NqItAlicXw=";
++  vendorHash = "sha256-WaO8/33pPmGh6tO/poD5epBknZjyzydG9dRuD67dYEw=";
  
-   passthru.updateScript = nix-update-script { };
- 
+   nativeCheckInputs = [
+     gitMinimal
