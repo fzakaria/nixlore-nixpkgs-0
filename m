@@ -1,15 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmbasic: fix build
-Date: Thu, 26 Mar 2026 10:08:02 +0000
-Message-ID: <503211.merged.1774519682@nixpkgs.nixlore.dev>
-In-Reply-To: <503211@nixpkgs.nixlore.dev>
-References: <503211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mftrace: patch for GCC15 to fix linux build
+Date: Thu, 26 Mar 2026 11:20:10 +0000
+Message-ID: <503280.r4013247284@nixpkgs.nixlore.dev>
+In-Reply-To: <503280@nixpkgs.nixlore.dev>
+References: <503280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503211
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503280#pullrequestreview-4013247284
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 891b8839f6e96ec22e289b603d01afd358a8d677.
+Approved.
+
+Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
