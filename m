@@ -1,50 +1,19 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] rstudio: fix loading of project-specific .Rprofile
+Subject: Re: [PATCH 000/100] Hot resize016back
 Date: Thu, 26 Mar 2026 13:38:11 +0000
-Message-ID: <503745.patch.5ea9b9ef6bc4@nixpkgs.nixlore.dev>
+Message-ID: <503745.r4014239551@nixpkgs.nixlore.dev>
 In-Reply-To: <503745@nixpkgs.nixlore.dev>
 References: <503745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503745/commits/5ea9b9ef6bc44d5392a219e29609b2ee6c398f38
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503745#pullrequestreview-4014239551
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16998dd60c935d2303fbdcfdd72373cc210d3a2b)
----
- pkgs/development/r-modules/wrapper-rstudio.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
-index 817888a7ce50..c306e83edcac 100644
---- a/pkgs/development/r-modules/wrapper-rstudio.nix
-+++ b/pkgs/development/r-modules/wrapper-rstudio.nix
-@@ -32,7 +32,7 @@ runCommand (rstudio.name + "-wrapper")
-     # with the wrapped one, however, RStudio internally overrides
-     # R_LIBS_SITE.  The below works around this by turning R_LIBS_SITE
-     # into an R file (fixLibsR) which achieves the same effect, then
--    # uses R_PROFILE_USER to load this code at startup in RStudio.
-+    # uses R_PROFILE to load this code at startup in RStudio.
-     fixLibsR = "fix_libs.R";
-   }
-   (
-@@ -48,7 +48,7 @@ runCommand (rstudio.name + "-wrapper")
-       if rstudio.server then
-         ''
-           makeWrapper ${rstudio}/bin/rsession $out/bin/rsession \
--            --set R_PROFILE_USER $out/$fixLibsR --set FONTCONFIG_FILE ${fontconfig.out}/etc/fonts/fonts.conf
-+            --set R_PROFILE $out/$fixLibsR --set FONTCONFIG_FILE ${fontconfig.out}/etc/fonts/fonts.conf
- 
-           makeWrapper ${rstudio}/bin/rserver $out/bin/rserver \
-             --add-flags --rsession-path=$out/bin/rsession
-@@ -63,7 +63,7 @@ runCommand (rstudio.name + "-wrapper")
-           ''}
- 
-           makeWrapper ${rstudio}/bin/rstudio $out/bin/rstudio \
--            --set R_PROFILE_USER $out/$fixLibsR
-+            --set R_PROFILE $out/$fixLibsR
-         ''
-     )
-   )
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `release-25.11` instead.
