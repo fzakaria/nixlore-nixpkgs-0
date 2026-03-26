@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libreoffice-fresh: 25.8.2.2 -> 26.2.1.2, libreoffice-still: 25.2.6.2 -> 25.8.5.2, libreoffice-collabora: 25.04.1-1 -> 25.04.9-4
-Date: Thu, 26 Mar 2026 19:56:28 +0000
-Message-ID: <502046.c4137823165@nixpkgs.nixlore.dev>
-In-Reply-To: <502046@nixpkgs.nixlore.dev>
-References: <502046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] httptoolkit: 1.22.1 -> 1.24.4, httptoolkit-server: 1.23.0 -> 1.24.2
+Date: Thu, 26 Mar 2026 20:09:34 +0000
+Message-ID: <501914.c4137901333@nixpkgs.nixlore.dev>
+In-Reply-To: <501914@nixpkgs.nixlore.dev>
+References: <501914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502046#issuecomment-4137823165
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501914#issuecomment-4137901333
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The grays are not timeouts, they look like build failures; Fresh also failed due to tests locally for me (Still is building)
+I currently don't have access to a `x86_64-darwin` machine to debug the error. I'll merge this to unblock the other platforms.
