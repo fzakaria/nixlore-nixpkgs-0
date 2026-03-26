@@ -1,33 +1,30 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] vikunja-desktop: fix pnpmDeps hash, use fetcherVersion 3
-Date: Thu, 26 Mar 2026 03:03:35 +0000
-Message-ID: <503577.patch.7c44f6deb822@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] hugo: add miniharinn as a maintainer
+Date: Thu, 26 Mar 2026 03:03:36 +0000
+Message-ID: <503577.patch.87fc9e13907e@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/7c44f6deb822eb587afb2ab5e9a4cb7480823e07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/87fc9e13907edd5e8ff5b7de9ff6d2603427b2b5
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vikunja-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hu/hugo/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
-index 7bc7ddba29ac..c6344500deed 100644
---- a/pkgs/by-name/vi/vikunja-desktop/package.nix
-+++ b/pkgs/by-name/vi/vikunja-desktop/package.nix
-@@ -40,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-       pnpmInstallFlags
-       ;
-     pnpm = pnpm_10_29_2;
--    fetcherVersion = 1;
--    hash = "sha256-4+r+1Yi3BS7LHFIY4VOGMhG2RW/KcTy67oqkfXiMW7k=";
-+    fetcherVersion = 3;
-+    hash = "sha256-/dPjUxD01G1H3nRZfW8x046x33OaiChYuiLhZYOPrTo=";
+diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+index a0d45e357986..2fe1ea2668d6 100644
+--- a/pkgs/by-name/hu/hugo/package.nix
++++ b/pkgs/by-name/hu/hugo/package.nix
+@@ -87,6 +87,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       Frostman
+       savtrip
++      miniharinn
+     ];
    };
- 
-   env = {
+ })
