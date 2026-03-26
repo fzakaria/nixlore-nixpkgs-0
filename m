@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] github-copilot-cli: 1.0.4 -> 1.0.9
-Date: Thu, 26 Mar 2026 20:55:35 +0000
-Message-ID: <503851.patch.ec51d8b127a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nixos/beszel: fix agent status check
+Date: Thu, 26 Mar 2026 20:55:36 +0000
+Message-ID: <503851.patch.aa5e8f45f674@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/ec51d8b127a685fe2b80f82f2913844dd2235a77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/aa5e8f45f674be3108bdad0cd7249213dd4df0eb
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/github-copilot-cli/sources.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/tests/beszel.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/github-copilot-cli/sources.json b/pkgs/by-name/gi/github-copilot-cli/sources.json
-index b9d904295900..6107f20f7847 100644
---- a/pkgs/by-name/gi/github-copilot-cli/sources.json
-+++ b/pkgs/by-name/gi/github-copilot-cli/sources.json
-@@ -1,19 +1,19 @@
- {
--  "version": "1.0.4",
-+  "version": "1.0.9",
-   "x86_64-linux": {
-     "name": "copilot-linux-x64",
--    "hash": "sha256-xZkPmwKuakDB887hcCdBZF3uwQIhrl9ao4E6EOg4JnA="
-+    "hash": "sha256-FwRLHgibSeqOuq142SRIuPbIw8YVHgSgmwuH41kvWD0="
-   },
-   "aarch64-linux": {
-     "name": "copilot-linux-arm64",
--    "hash": "sha256-ssw8hqcPWkNsHTrYgkGZrE8ft5NU6rukOEidY60FOfk="
-+    "hash": "sha256-YFaVWsztnMBG3xo4DSAPzlEAMTPLRCYUt34G8M7/yls="
-   },
-   "x86_64-darwin": {
-     "name": "copilot-darwin-x64",
--    "hash": "sha256-Ea4+5mb3D+uOMed2kitUg6NVrKgL8kRQAcA4cdY80ME="
-+    "hash": "sha256-YdraXVwpfVMPVnzuDCHTdKmuHlgjlAPzwagzDKW5RsE="
-   },
-   "aarch64-darwin": {
-     "name": "copilot-darwin-arm64",
--    "hash": "sha256-TYhpNTp14OiQoa6Ep8wpNsMBYUeQN0TWZPkXcZBjWo8="
-+    "hash": "sha256-pzXgRrr9dryBVaM2taf1JSidG2zgDa9Sx66Mew4zQZU="
-   }
+diff --git a/nixos/tests/beszel.nix b/nixos/tests/beszel.nix
+index d97108ac2c00..fbc6418c985a 100644
+--- a/nixos/tests/beszel.nix
++++ b/nixos/tests/beszel.nix
+@@ -114,6 +114,6 @@
+         agentHost.succeed("/run/current-system/specialisation/agent/bin/switch-to-configuration switch")
+         agentHost.wait_for_unit("beszel-agent.service")
+         agentHost.wait_until_succeeds("journalctl -eu beszel-agent --grep 'SSH connection established'")
+-        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | grep agentHost')
++        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | jq -e \'.items[].status == "up"\' ')
+     '';
  }
