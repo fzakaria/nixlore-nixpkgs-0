@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n8n Vulnerable to Prototype Pollution in XML & GSuiteAdmin node parameters lead to RCE
-Date: Thu, 26 Mar 2026 09:47:43 +0000
-Message-ID: <503666.c4133159205@nixpkgs.nixlore.dev>
-In-Reply-To: <503666@nixpkgs.nixlore.dev>
-References: <503666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/grub: re-install grub on package change
+Date: Thu, 26 Mar 2026 09:48:08 +0000
+Message-ID: <503690.r4012701799@nixpkgs.nixlore.dev>
+In-Reply-To: <503690@nixpkgs.nixlore.dev>
+References: <503690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503666#issuecomment-4133159205
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503690#pullrequestreview-4012701799
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be fixed by version updates:
-- stable: https://github.com/NixOS/nixpkgs/pull/503684
-- unstable: https://github.com/NixOS/nixpkgs/pull/503681
+The PR's base branch is set to `release-25.11`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
