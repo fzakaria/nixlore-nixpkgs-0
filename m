@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-simple-blog: 0.3.0 -> 0.4.1
-Date: Thu, 26 Mar 2026 16:55:18 +0000
-Message-ID: <503795.patch.b36be1a2fcf6@nixpkgs.nixlore.dev>
-In-Reply-To: <503795@nixpkgs.nixlore.dev>
-References: <503795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynintendoparental: 2.3.2.1 -> 2.3.3
+Date: Thu, 26 Mar 2026 16:56:51 +0000
+Message-ID: <503584.c4136609853@nixpkgs.nixlore.dev>
+In-Reply-To: <503584@nixpkgs.nixlore.dev>
+References: <503584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503795/commits/b36be1a2fcf6f2ca92561464189e4f43454e8af1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503584#issuecomment-4136609853
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mkdocs-simple-blog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-index af5a3a47e9aa..95b6d7c5c8ad 100644
---- a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-@@ -9,14 +9,14 @@
- }:
- buildPythonPackage rec {
-   pname = "mkdocs-simple-blog";
--  version = "0.3.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "FernandoCelmer";
-     repo = "mkdocs-simple-blog";
-     tag = "v${version}";
--    hash = "sha256-1RzorEsGXA8mRzMSS9S5vbPqJXK0vPMlRixo+Yrq27U=";
-+    hash = "sha256-lp0+mJYyP7Qz/gJCI7+tKh9fZArWs2u1ZusnVUax7A4=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503584`
+Commit: `79c6e8a78d92c7943c0740077bcf220f45821e9d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pynintendoparental
+- python313Packages.pynintendoparental.dist
+- python314Packages.pynintendoparental
+- python314Packages.pynintendoparental.dist
+- tests.home-assistant-component-tests.nintendo_parental_controls
