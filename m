@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.buildkite_buildkite: 1.31.2 -> 1.31.4
-Date: Thu, 26 Mar 2026 14:32:52 +0000
-Message-ID: <503757.patch.450f496b2e03@nixpkgs.nixlore.dev>
-In-Reply-To: <503757@nixpkgs.nixlore.dev>
-References: <503757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hot-resize: 0.1.5 -> 0.1.6
+Date: Thu, 26 Mar 2026 14:37:42 +0000
+Message-ID: <503756.c4135476464@nixpkgs.nixlore.dev>
+In-Reply-To: <503756@nixpkgs.nixlore.dev>
+References: <503756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503757/commits/450f496b2e03b7de583b26d495bc4c845e476cd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503756#issuecomment-4135476464
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 571d835b518e..1c0d68ca471c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -128,13 +128,13 @@
-     "vendorHash": "sha256-/dOiXO2aPkuZaFiwv/6AXJdIADgx8T7eOwvJfBBoqg8="
-   },
-   "buildkite_buildkite": {
--    "hash": "sha256-0FtTYHRWUJk2c/4f8bvF8mU1L7L8rFK6YyKqSX6EHFg=",
-+    "hash": "sha256-RNWcVLpgBmwcHuopPRy0NkXXjmFUcWLn+GJy504J0ZA=",
-     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
-     "owner": "buildkite",
-     "repo": "terraform-provider-buildkite",
--    "rev": "v1.31.2",
-+    "rev": "v1.31.4",
-     "spdx": "MIT",
--    "vendorHash": "sha256-fRDthgXec+AdKDx0n2/8msa78bd1cUSDPx7VJ+UP8oI="
-+    "vendorHash": "sha256-CdaYWCQQ0L1LprQ5G/aXoA5GCQWCxOkkiDbMd20r7rs="
-   },
-   "camptocamp_pass": {
-     "hash": "sha256-GQ2g7VyK+eeBqW3LMR4U0gMYsvQnG3y+KEKKkvnmfsk=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503756`
+Commit: [`69c038f6a633031186154c35d75689b30295f10f`](https://github.com/NixOS/nixpkgs/commit/69c038f6a633031186154c35d75689b30295f10f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69c038f6a633031186154c35d75689b30295f10f..pull/503756/head))
+Merge: [`14c9480d732d1bef6016b007e78408ba3ac66cc3`](https://github.com/NixOS/nixpkgs/commit/14c9480d732d1bef6016b007e78408ba3ac66cc3)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/23600024599
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hot-resize
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hot-resize
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
