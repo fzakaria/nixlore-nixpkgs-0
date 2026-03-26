@@ -1,46 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kwin: backport fix recommended by upstream
-Date: Thu, 26 Mar 2026 05:14:25 +0000
-Message-ID: <503598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kwin: backport fix recommended by upstream
+Date: Thu, 26 Mar 2026 05:14:26 +0000
+Message-ID: <503598.patch.c1e7a637529a@nixpkgs.nixlore.dev>
+In-Reply-To: <503598@nixpkgs.nixlore.dev>
+References: <503598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503598/commits/c1e7a637529a8805310d1725d341076fd80d2479
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503598
-base-commit: 2182846f2925163cde0bc45ade4ac6a281fa3eac
+ pkgs/kde/plasma/kwin/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/kde/plasma/kwin/default.nix b/pkgs/kde/plasma/kwin/default.nix
+index 334990f9b08e..822390802dc8 100644
+--- a/pkgs/kde/plasma/kwin/default.nix
++++ b/pkgs/kde/plasma/kwin/default.nix
+@@ -18,6 +18,7 @@
+   pipewire,
+   krunner,
+   python3,
++  fetchpatch,
+ }:
+ mkKdeDerivation {
+   pname = "kwin";
+@@ -26,6 +27,13 @@ mkKdeDerivation {
+     ./0003-plugins-qpa-allow-using-nixos-wrapper.patch
+     ./0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
+     ./0001-Lower-CAP_SYS_NICE-from-the-ambient-set.patch
++
++    # backport fix for AMDGPU display corruption
++    # FIXME: remove in next update
++    (fetchpatch {
++      url = "https://invent.kde.org/plasma/kwin/-/commit/bc2efa2f0e848ff0a621377cfe1141294c91b1bf.diff";
++      hash = "sha256-eLrwHCKRgFimUMhIibQPEv5NAOo0GlSxY7TbtIa2/eY=";
++    })
+   ];
+ 
+   postPatch = ''
