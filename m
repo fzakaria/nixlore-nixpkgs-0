@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "83noit" <83noit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcv: 0.3.1 -> 0.3.2
-Date: Thu, 26 Mar 2026 22:52:28 +0000
-Message-ID: <503627.c4138833073@nixpkgs.nixlore.dev>
-In-Reply-To: <503627@nixpkgs.nixlore.dev>
-References: <503627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttdl: 4.25.1 -> 5.1.2
+Date: Thu, 26 Mar 2026 22:54:32 +0000
+Message-ID: <503877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503627#issuecomment-4138833073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503877
+X-GitHub-Login: 83noit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FelixLusseau wants to merge this PR.
+Upstream release: https://github.com/VladimirMarkelov/ttdl/releases/tag/v5.1.2
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: FelixLusseau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: FelixLusseau is a maintainer of all touched packages.
+### Testing
+- Built and ran on macOS (`darwin`)
+- `ttdl --version` reports `Terminal Todo List Manager(TTDL) Version 5.1.2`
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503877
+base-commit: 808cd2525a79bc4fbdffe2f98db1fdc0b76ade0c
