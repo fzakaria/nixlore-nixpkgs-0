@@ -1,15 +1,15 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llrCUDA: init at 4.0.0
-Date: Tue, 24 Mar 2026 15:48:44 +0000
-Message-ID: <491184.c4119367013@nixpkgs.nixlore.dev>
-In-Reply-To: <491184@nixpkgs.nixlore.dev>
-References: <491184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: Download translations from release
+Date: Thu, 26 Mar 2026 08:01:48 +0000
+Message-ID: <491350.c4132488124@nixpkgs.nixlore.dev>
+In-Reply-To: <491350@nixpkgs.nixlore.dev>
+References: <491350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491184#issuecomment-4119367013
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491350#issuecomment-4132488124
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Can we get this also merged? It's the same situation as llr.
+Hi, what are the status here? I don't want to pressure you, I'm just curious.
