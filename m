@@ -1,15 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubebuilder: 4.10.1 -> 4.11.0
-Date: Wed, 25 Mar 2026 19:07:56 +0000
-Message-ID: <482291.closed.1774465676@nixpkgs.nixlore.dev>
-In-Reply-To: <482291@nixpkgs.nixlore.dev>
-References: <482291@nixpkgs.nixlore.dev>
+Subject: Re: Outdated Documentation: music-assistant
+Date: Thu, 26 Mar 2026 23:00:18 +0000
+Message-ID: <482345.closed.1774566018@nixpkgs.nixlore.dev>
+In-Reply-To: <482345@nixpkgs.nixlore.dev>
+References: <482345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482291
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482345
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
