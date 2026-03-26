@@ -1,30 +1,38 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nhentai: fix build
-Date: Thu, 26 Mar 2026 20:55:11 +0000
-Message-ID: <503851.patch.983fc5ae8c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] sirit: 1.0.4 -> 1.0.5
+Date: Thu, 26 Mar 2026 20:55:12 +0000
+Message-ID: <503851.patch.0af2bb193323@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/983fc5ae8c1d8748101e026879560f303f3e26de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/0af2bb1933233a98910fc7d79f5b46b892badaa9
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nh/nhentai/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/si/sirit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nh/nhentai/package.nix b/pkgs/by-name/nh/nhentai/package.nix
-index dc42621d9d6a..ac88077ebddc 100644
---- a/pkgs/by-name/nh/nhentai/package.nix
-+++ b/pkgs/by-name/nh/nhentai/package.nix
-@@ -57,6 +57,7 @@ python.pkgs.buildPythonApplication rec {
-   ];
+diff --git a/pkgs/by-name/si/sirit/package.nix b/pkgs/by-name/si/sirit/package.nix
+index 05d19cf15f18..c50f977610c5 100644
+--- a/pkgs/by-name/si/sirit/package.nix
++++ b/pkgs/by-name/si/sirit/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sirit";
+-  version = "1.0.4";
++  version = "1.0.5";
  
-   pythonRelaxDeps = [
-+    "tabulate"
-     "urllib3"
-   ];
+   src = fetchFromGitHub {
+     owner = "eden-emulator";
+     repo = "sirit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ThyUaoVmnYz9eQ1a19BbLhqfOpPxRjSovBl2wvlfRoI=";
++    hash = "sha256-eiuAdnPBJAMCRbkwJkqjyaskBCa2/Cm0F3gqFwe3ePg=";
+   };
  
+   nativeBuildInputs = [
