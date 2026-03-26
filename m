@@ -1,61 +1,54 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.pystardict: fix build
-Date: Thu, 26 Mar 2026 20:55:26 +0000
-Message-ID: <503851.patch.cbb383a47010@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] xdg-desktop-portal.tests: fix the eval
+Date: Thu, 26 Mar 2026 20:55:27 +0000
+Message-ID: <503851.patch.6b0ae59ea628@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/cbb383a470107f4ca955cb1d7d664e9897c2e8be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/6b0ae59ea628e9691794e9662634bd58501cfeac
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pystardict/default.nix        | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Without the chnage the eval fails in `master` as:
 
-diff --git a/pkgs/development/python-modules/pystardict/default.nix b/pkgs/development/python-modules/pystardict/default.nix
-index d6ed140de4ba..4e13dd385adc 100644
---- a/pkgs/development/python-modules/pystardict/default.nix
-+++ b/pkgs/development/python-modules/pystardict/default.nix
-@@ -2,8 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
--  setuptools-scm,
-+  hatchling,
-+  hatch-vcs,
-   six,
-   pytestCheckHook,
- }:
-@@ -11,7 +11,7 @@
- buildPythonPackage rec {
-   pname = "pystardict";
-   version = "0.9";
--  format = "setuptools";
-+  pyproject = true;
+    $ nix-instantiate -A xdg-desktop-portal.tests
+    ...
+    error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'test-icon-validation'
+         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:536:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'test-icon-validation'
+         at pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       error: path 'pkgs/applications/audio/zynaddsubfx/ZynLogo.svg' does not exist
+---
+ pkgs/development/libraries/xdg-desktop-portal/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 915ad886485c..0adeef13b04f 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -179,7 +179,7 @@ stdenv.mkDerivation (finalAttrs: {
+       installedTests = nixosTests.installed-tests.xdg-desktop-portal;
  
-   src = fetchFromGitHub {
-     owner = "lig";
-@@ -20,13 +20,13 @@ buildPythonPackage rec {
-     hash = "sha256-VWOxggAKifN5f6nSN1xsSbg0hpKzrHDw+UqnAOzsXj0=";
-   };
- 
--  propagatedBuildInputs = [ six ];
--
--  nativeBuildInputs = [
--    setuptools
--    setuptools-scm
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-   ];
- 
-+  dependencies = [ six ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pystardict" ];
+       validate-icon = runCommand "test-icon-validation" { } ''
+-        ${finalAttrs.finalPackage}/libexec/xdg-desktop-portal-validate-icon --ruleset=desktop --sandbox --path=${../../../applications/audio/zynaddsubfx/ZynLogo.svg} > "$out"
++        ${finalAttrs.finalPackage}/libexec/xdg-desktop-portal-validate-icon --ruleset=desktop --sandbox --path=${../../../by-name/zy/zynaddsubfx/ZynLogo.svg} > "$out"
+         grep format=svg "$out"
+       '';
+     };
