@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: fix pipewire audio issue
-Date: Thu, 26 Mar 2026 15:28:42 +0000
-Message-ID: <499506.merged.1774538922@nixpkgs.nixlore.dev>
-In-Reply-To: <499506@nixpkgs.nixlore.dev>
-References: <499506@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-talk-desktop: Audio device selection broken
+Date: Thu, 26 Mar 2026 15:28:44 +0000
+Message-ID: <499499.closed.1774538924@nixpkgs.nixlore.dev>
+In-Reply-To: <499499@nixpkgs.nixlore.dev>
+References: <499499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499499
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ee05ac3a7ff85f3552008d8b5ac5279544d7c7f.
+Closed.
