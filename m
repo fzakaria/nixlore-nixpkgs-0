@@ -1,42 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] taproot-assets: 0.7.1 -> 0.7.2
-Date: Thu, 26 Mar 2026 20:55:13 +0000
-Message-ID: <503851.patch.5945ccab426a@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] grafanaPlugins.volkovlabs-echarts-panel: 7.2.2 -> 7.2.4
+Date: Thu, 26 Mar 2026 20:55:14 +0000
+Message-ID: <503851.patch.480b67378d03@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/5945ccab426ae494c927d87e5cea03d47082e606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/480b67378d037873e9e67646b6132597ecc1d9a0
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/taproot-assets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../grafana/plugins/volkovlabs-echarts-panel/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taproot-assets/package.nix b/pkgs/by-name/ta/taproot-assets/package.nix
-index 9cdf1c600535..f842eddb0227 100644
---- a/pkgs/by-name/ta/taproot-assets/package.nix
-+++ b/pkgs/by-name/ta/taproot-assets/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix
+index 872c74a23e57..ec8b8bfea2c2 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix
+@@ -2,8 +2,8 @@
  
- buildGoModule (finalAttrs: {
-   pname = "taproot-assets";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "taproot-assets";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-F/I/h80+QEUpxF1fS90hgCXMubU4Hdk0ECGosSvdC1E=";
-+    hash = "sha256-HFWSO5h/hp/XGCQ9MEqwe++P12XPbxv878xcJhUZTpQ=";
-   };
- 
--  vendorHash = "sha256-W6wAa1KAE0gBWkXeZ0VEQFyRle/qT/O3CvVAmm1nQfs=";
-+  vendorHash = "sha256-sKyaj/PiNz0VbzWon4g5jIKcYAUdlXwBQwJoWEkMYsM=";
- 
-   subPackages = [
-     "cmd/tapcli"
+ grafanaPlugin {
+   pname = "volkovlabs-echarts-panel";
+-  version = "7.2.2";
+-  zipHash = "sha256-4y7L8SSqjtQ2bk+v8FeZsZ8gTd9qnBvi2F9cNLPjKGE=";
++  version = "7.2.4";
++  zipHash = "sha256-ZqTGG3UlRqpSCITBFB5g7gIE9vxHS8VZ0Gchcfr9Dko=";
+   meta = {
+     description = "Visualization panel for Grafana that allows you to incorporate the popular Apache ECharts library into your Grafana dashboard";
+     license = lib.licenses.asl20;
