@@ -1,37 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] zvbi: disable tests on musl
-Date: Thu, 26 Mar 2026 03:02:39 +0000
-Message-ID: <503577.patch.ad64bdfc3171@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] nixos/netbird/dashboard: actually set it up correctly
+Date: Thu, 26 Mar 2026 03:02:40 +0000
+Message-ID: <503577.patch.de668cb6cb0c@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/ad64bdfc3171cc9030adb9d53548da65c7580592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/de668cb6cb0ce5584bd24a5101b30865c0ce9201
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 576488560054 ("zvbi: enable doCheck")
+The previous fix was incomplete, this is what the upstream Dockerfile does.
 ---
- pkgs/by-name/zv/zvbi/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/netbird/dashboard.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
-index 6652fb1b4f0b..8307fdba361d 100644
---- a/pkgs/by-name/zv/zvbi/package.nix
-+++ b/pkgs/by-name/zv/zvbi/package.nix
-@@ -49,7 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/nixos/modules/services/networking/netbird/dashboard.nix b/nixos/modules/services/networking/netbird/dashboard.nix
+index b558ff28c2ad..4efe1f4dfba3 100644
+--- a/nixos/modules/services/networking/netbird/dashboard.nix
++++ b/nixos/modules/services/networking/netbird/dashboard.nix
+@@ -171,7 +171,7 @@ in
+         root = cfg.finalDrv;
  
-   enableParallelBuilding = true;
+         locations = {
+-          "/".tryFiles = "$uri $uri/ /index.html";
++          "/".tryFiles = "$uri $uri.html $uri/ =404";
  
--  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && !stdenv.hostPlatform.isDarwin;
-+  doCheck =
-+    stdenv.buildPlatform.canExecute stdenv.hostPlatform
-+    && !stdenv.hostPlatform.isDarwin
-+    &&
-+      # musl does not support TZDIR, used by the tzdata setup hook.
-+      !stdenv.hostPlatform.isMusl;
- 
-   passthru = {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+           "= /404.html".extraConfig = ''
+             internal;
