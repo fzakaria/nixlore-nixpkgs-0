@@ -1,34 +1,56 @@
 From: "jiamingc" <jiamingc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jiamingc
-Date: Thu, 26 Mar 2026 20:44:20 +0000
-Message-ID: <503847.patch.f8b1507d9598@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] curlconverter: init at 4.12.0
+Date: Thu, 26 Mar 2026 20:44:21 +0000
+Message-ID: <503847.patch.b94db73b5525@nixpkgs.nixlore.dev>
 In-Reply-To: <503847@nixpkgs.nixlore.dev>
 References: <503847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503847/commits/f8b1507d959857b5a1e22a825a5284b0df264c83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503847/commits/b94db73b55258bf90d2c364b14060f256a0a7c1a
 X-GitHub-Login: jiamingc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/cu/curlconverter/package.nix | 31 +++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/cu/curlconverter/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 68168bea8a72..264c2a48a42a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12521,6 +12521,11 @@
-     name = "Jonathan Hult";
-     keys = [ { fingerprint = "DEE7 054C 5D43 ABEA C0F9  8BE4 3512 C8F8 2E2F 2A16"; } ];
-   };
-+  jiamingc = {
-+    name = "Jiaming Chen";
-+    github = "jiamingc";
-+    githubId = 21327067;
+diff --git a/pkgs/by-name/cu/curlconverter/package.nix b/pkgs/by-name/cu/curlconverter/package.nix
+new file mode 100644
+index 000000000000..776502e846d9
+--- /dev/null
++++ b/pkgs/by-name/cu/curlconverter/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++buildNpmPackage (final: {
++  pname = "curlconverter";
++  version = "4.12.0";
++
++  src = fetchFromGitHub {
++    owner = "curlconverter";
++    repo = "curlconverter";
++    tag = "v${final.version}";
++    hash = "sha256-eJ8D5HkYSkWqQt/4UTv6/X6coLwcODde6xGEPQXgJRo=";
 +  };
-   jiegec = {
-     name = "Jiajie Chen";
-     email = "c@jia.je";
++
++  npmDepsHash = "sha256-UIbMvw8hkZxtSGInV2+Fjm4DZahrdGtSxi0Unhb5lh8=";
++
++  # Prevent the dependency tree-sitter-cli from running its install script, which has an impure network request: https://github.com/tree-sitter/tree-sitter/blob/fd77bda97a0ca05d124590833312e4103f985543/crates/cli/npm/install.js#L63
++  npmFlags = [ "--ignore-scripts" ];
++
++  npmBuildScript = "compile";
++
++  meta = {
++    description = "Convert curl commands to Python, JavaScript and more";
++    homepage = "https://curlconverter.com/";
++    license = lib.licenses.mit;
++    mainProgram = "curlconverter";
++    maintainers = with lib.maintainers; [ jiamingc ];
++  };
++})
