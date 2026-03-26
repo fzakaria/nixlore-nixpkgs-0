@@ -1,44 +1,70 @@
-From: "Quinn Edenfield" <quinn@qeden.dev>
+From: "bglgwyng" <bglgwyng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] krunkit: 1.1.1 -> 1.2.1
-Date: Thu, 26 Mar 2026 05:52:06 +0000
-Message-ID: <503607.patch.4b61b6c206b1@nixpkgs.nixlore.dev>
-In-Reply-To: <503607@nixpkgs.nixlore.dev>
-References: <503607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/rancher: add extraContainerdSettings option & fix list merging
+Date: Thu, 26 Mar 2026 05:57:20 +0000
+Message-ID: <503608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503607/commits/4b61b6c206b189706e46c81851f65a1478129ae8
-X-GitHub-Login: quinneden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503608
+X-GitHub-Login: bglgwyng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/krunkit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/kr/krunkit/package.nix b/pkgs/by-name/kr/krunkit/package.nix
-index fa0f6df93c4f..894231cb3ea1 100644
---- a/pkgs/by-name/kr/krunkit/package.nix
-+++ b/pkgs/by-name/kr/krunkit/package.nix
-@@ -13,18 +13,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "krunkit";
--  version = "1.1.1";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "krunkit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2O2v4etlXN61f8Goog+/e/6FTCtt7xSJnkq+w2KGxUM=";
-+    hash = "sha256-T3PbSDaMqR/DLaTe1/tyMx/KseU5ENFzz1Gxd5/hRao=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-ckUunlnyf5BXq/EzFYPF8fI996/NgQaXUuVdOgfj1yk=";
-+    hash = "sha256-Yb2jyK4UBJCeVXSKl4UABnlMj+7SKpOIi49tD/itHYo=";
-   };
- 
-   nativeBuildInputs = [
+This PR makes two improvements to the NixOS rancher (k3s/rke2) modules:
+
+### 1. Fix warnings/assertions being silently dropped
+
+`lib.recursiveUpdate` overwrites lists instead of merging them, causing base module `warnings` and `assertions` to be silently dropped by `k3s.nix` and `rke2.nix`. This replaces it with `lib.mkMerge` which properly concatenates lists through the NixOS module system.
+
+### 2. Add `extraContainerdSettings` option
+
+Adds a structured alternative to `containerdConfigTemplate` that accepts Nix attribute sets and generates TOML containerd config. The base template directive (`{{ template "base" . }}`) is automatically included. This option is mutually exclusive with the existing `containerdConfigTemplate` string option.
+
+Example usage:
+```nix
+services.k3s.extraContainerdSettings = {
+  plugins."io.containerd.grpc.v1.cri".containerd.runtimes."custom" = {
+    runtime_type = "io.containerd.runc.v2";
+  };
+  plugins."io.containerd.grpc.v1.cri".containerd.runtimes."custom".options = {
+    BinaryName = "/path/to/custom-container-runtime";
+  };
+};
+```
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests] — added `nixos/tests/rancher/extra-containerd-settings.nix`
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503608
+base-commit: 50e6e147d704e1f510c85093b548fd8d7301f7f7
