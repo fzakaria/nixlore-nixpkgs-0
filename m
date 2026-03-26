@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.0 -> 1.36.1
-Date: Thu, 26 Mar 2026 09:03:32 +0000
-Message-ID: <496055.c4132859406@nixpkgs.nixlore.dev>
-In-Reply-To: <496055@nixpkgs.nixlore.dev>
-References: <496055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: re-install grub on package change
+Date: Thu, 26 Mar 2026 09:33:41 +0000
+Message-ID: <495788.c4133065223@nixpkgs.nixlore.dev>
+In-Reply-To: <495788@nixpkgs.nixlore.dev>
+References: <495788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496055#issuecomment-4132859406
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495788#issuecomment-4133065223
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert wants to merge this PR.
+I did another pass today, it still seems fine to me.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Given the PR is open for now 3 weeks and nobody else reviewed it I do not think we are going to collect more feedback. I'm going to merge and wait until it reached unstable users before considering to merge it into 25.11.
