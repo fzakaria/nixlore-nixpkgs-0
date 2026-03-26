@@ -1,38 +1,75 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.rainbow-delimiters-nvim: 0.10.0 -> 0.11.0
-Date: Thu, 26 Mar 2026 15:07:48 +0000
-Message-ID: <503768.patch.56e60b65191c@nixpkgs.nixlore.dev>
-In-Reply-To: <503768@nixpkgs.nixlore.dev>
-References: <503768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] lixPackageSets.lix_2_94.lix: 2.94.0 -> 2.94.1, lixPackageSets.lix_2_95: init at 2.95.1
+Date: Thu, 26 Mar 2026 15:07:51 +0000
+Message-ID: <503746.c4135812844@nixpkgs.nixlore.dev>
+In-Reply-To: <503746@nixpkgs.nixlore.dev>
+References: <503746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503768/commits/56e60b65191c99b0781a6f1d3b87d03563feb855
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503746#issuecomment-4135812844
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/non-generated/rainbow-delimiters-nvim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
-index 500386290c92..1a31a0656a61 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
-@@ -6,13 +6,13 @@
- }:
- vimUtils.buildVimPlugin rec {
-   pname = "rainbow-delimiters.nvim";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitLab {
-     owner = "HiPhish";
-     repo = "rainbow-delimiters.nvim";
-     tag = "v${version}";
--    hash = "sha256-E0ZPi9Vzc3TwhNHsGyABY+sgn/vO6Oyun6eRd7/RFgU=";
-+    hash = "sha256-zQgnNN8QvboOHWaMcLw1uRt/9AxV1asvTnpCcJ/qVS4=";
-   };
- 
-   nvimSkipModules = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503746 --additional-package lixPackageSets.lix_2_95.lix.tests --additional-package lixPackageSets.lix_2_94.lix.tests`
+Commit: `63219730fcc6bc395e3fe35407c3b3ca920df04a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 49 packages built:
+
+- lixPackageSets.git.colmena
+- lixPackageSets.git.lix
+- lixPackageSets.git.lix.debug
+- lixPackageSets.git.lix.dev
+- lixPackageSets.git.lix.devdoc
+- lixPackageSets.git.lix.doc
+- lixPackageSets.git.lix.man
+- lixPackageSets.git.nix-direnv
+- lixPackageSets.git.nix-eval-jobs
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.git.nix-fast-build.dist
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.git.nixpkgs-review
+- lixPackageSets.git.nixpkgs-review.dist
+- lixPackageSets.latest.colmena (lixPackageSets.lix_2_94.colmena)
+- lixPackageSets.latest.lix (lixPackageSets.lix_2_94.lix)
+- lixPackageSets.latest.lix.debug (lixPackageSets.lix_2_94.lix.debug)
+- lixPackageSets.latest.lix.dev (lixPackageSets.lix_2_94.lix.dev)
+- lixPackageSets.latest.lix.devdoc (lixPackageSets.lix_2_94.lix.devdoc)
+- lixPackageSets.latest.lix.doc (lixPackageSets.lix_2_94.lix.doc)
+- lixPackageSets.latest.lix.man (lixPackageSets.lix_2_94.lix.man)
+- lixPackageSets.latest.nix-direnv (lixPackageSets.lix_2_94.nix-direnv)
+- lixPackageSets.latest.nix-eval-jobs (lixPackageSets.lix_2_94.nix-eval-jobs)
+- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_94.nix-fast-build)
+- lixPackageSets.latest.nix-fast-build.dist (lixPackageSets.lix_2_94.nix-fast-build.dist)
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.latest.nixpkgs-review (lixPackageSets.lix_2_94.nixpkgs-review)
+- lixPackageSets.latest.nixpkgs-review.dist (lixPackageSets.lix_2_94.nixpkgs-review.dist)
+- lixPackageSets.lix_2_94.lix.tests.installer
+- lixPackageSets.lix_2_94.lix.tests.misc
+- lixPackageSets.lix_2_95.colmena
+- lixPackageSets.lix_2_95.lix
+- lixPackageSets.lix_2_95.lix.debug
+- lixPackageSets.lix_2_95.lix.dev
+- lixPackageSets.lix_2_95.lix.devdoc
+- lixPackageSets.lix_2_95.lix.doc
+- lixPackageSets.lix_2_95.lix.man
+- lixPackageSets.lix_2_95.lix.tests.installer
+- lixPackageSets.lix_2_95.lix.tests.misc
+- lixPackageSets.lix_2_95.nix-direnv
+- lixPackageSets.lix_2_95.nix-eval-jobs
+- lixPackageSets.lix_2_95.nix-fast-build
+- lixPackageSets.lix_2_95.nix-fast-build.dist
+- lixPackageSets.lix_2_95.nix-update
+- lixPackageSets.lix_2_95.nix-update.dist
+- lixPackageSets.lix_2_95.nixpkgs-review
+- lixPackageSets.lix_2_95.nixpkgs-review.dist
