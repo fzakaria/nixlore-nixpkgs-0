@@ -1,36 +1,47 @@
 From: "ISibboI" <ISibboI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
-Date: Thu, 26 Mar 2026 10:01:39 +0000
-Message-ID: <496822.c4133242705@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 12:02:51 +0000
+Message-ID: <496822.c4134078589@nixpkgs.nixlore.dev>
 In-Reply-To: <496822@nixpkgs.nixlore.dev>
 References: <496822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4133242705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4134078589
 X-GitHub-Login: ISibboI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I put this into my `configuration.nix`:
+Well, using [this flake](https://github.com/ISibboI/numpy-nixpkgs-sigill), I can use numpy on my old machine:
 
 ```nix
-  # Fix numpy CPU support for home assistant.
-  nixpkgs.overlays = [
-    (final: prev: {
-      python3 = prev.python3.override {
-        packageOverrides = pyFinal: pyPrev: {
-          numpy = pyPrev.numpy.overrideAttrs (old: {
-            # Optional: NumPy's Meson options (example)
-            mesonFlags = (old.mesonFlags or []) ++ [
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem
+      (system:
+        let
+          overlays = [ (final: prev: {
+            python314Packages.numpy = prev.python314Packages.numpy.overrideAttrs (old: { mesonFlags = (old.mesonFlags or []) ++ [
               "-Dcpu-baseline=native"
               "-Dcpu-dispatch=none"
-            ];
-          });
-        };
-      };
-    })
-  ];
+            ];}); 
+          }) ];
+          pkgs = import nixpkgs {
+            inherit system overlays;
+          };
+        in
+        with pkgs;
+        {
+          devShells.default = mkShell {
+            buildInputs = [ python314 python314Packages.numpy ];
+          };
+        }
+      );
+}
 ```
 
-But I am not sure if it works, because home assistant still crashes with SIGILL. And I am not sure if numpy is even being rebuilt, at least there was nothing in the build logs of `nixos-rebuild test`.
+However, using the same overlay in my configuration.nix does not help, home assistant still crashes with SIGILL on startup.
