@@ -1,46 +1,17 @@
-From: "Logan Barnett" <logustus@gmail.com>
+From: "swdunlop" <swdunlop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dness: drop native-tls, use rustls
-Date: Thu, 26 Mar 2026 04:19:04 +0000
-Message-ID: <503591.patch.6f818c5e78a5@nixpkgs.nixlore.dev>
-In-Reply-To: <503591@nixpkgs.nixlore.dev>
-References: <503591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mage: 1.16.1 -> 1.17.0
+Date: Thu, 26 Mar 2026 04:25:47 +0000
+Message-ID: <503556.r4011343101@nixpkgs.nixlore.dev>
+In-Reply-To: <503556@nixpkgs.nixlore.dev>
+References: <503556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503591/commits/6f818c5e78a5ec181233f8c019d414faa419c4fd
-X-GitHub-Login: LoganBarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503556#pullrequestreview-4011343101
+X-GitHub-Login: swdunlop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.6.0 switched to rustls-tls-webpki-roots upstream, so openssl and
-pkg-config are no longer needed.
+Approved.
 
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
----
- pkgs/by-name/dn/dness/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/pkgs/by-name/dn/dness/package.nix b/pkgs/by-name/dn/dness/package.nix
-index b253b51d56c7..c193a0f7f67a 100644
---- a/pkgs/by-name/dn/dness/package.nix
-+++ b/pkgs/by-name/dn/dness/package.nix
-@@ -1,8 +1,6 @@
- {
-   fetchFromGitHub,
-   lib,
--  openssl,
--  pkg-config,
-   rustPlatform,
-   versionCheckHook,
-   nix-update-script,
-@@ -22,10 +20,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   doCheck = false; # Many tests require network access
- 
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [ openssl ];
--
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Reviewed-by: swdunlop <swdunlop@users.noreply.github.com>
