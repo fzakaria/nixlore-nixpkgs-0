@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.55.0 -> 1.56.2
-Date: Thu, 26 Mar 2026 16:57:50 +0000
-Message-ID: <503796.patch.1fb9d8e984f7@nixpkgs.nixlore.dev>
-In-Reply-To: <503796@nixpkgs.nixlore.dev>
-References: <503796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rocketchat-api: 3.1.0 -> 3.4.0
+Date: Thu, 26 Mar 2026 16:58:04 +0000
+Message-ID: <503583.c4136618020@nixpkgs.nixlore.dev>
+In-Reply-To: <503583@nixpkgs.nixlore.dev>
+References: <503583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503796/commits/1fb9d8e984f7c4dec0819a741da9569798eb8006
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503583#issuecomment-4136618020
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/broot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index dc4e65e6d6fe..fcda9c69017d 100644
---- a/pkgs/by-name/br/broot/package.nix
-+++ b/pkgs/by-name/br/broot/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "broot";
--  version = "1.55.0";
-+  version = "1.56.2";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "broot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5P/7AtiEBvogFvi/k3XylMy0T8Hy7RqQ7n9LCmeiUx8=";
-+    hash = "sha256-Qp2Scugl5ZYxax/+RYDY+k9ScxC5p5IahvJpMXUJiR4=";
-   };
- 
--  cargoHash = "sha256-J8MD77lsZKIA98R5SsIJVhOeCWyb6p8kazdVmv36YEo=";
-+  cargoHash = "sha256-ltwp4rM/bEj/FVwpOr7nZ+xW0dwXdvuWVWD4/D7obtE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503583`
+Commit: `899dd56e3700142fe8dd59b176c4393155d831f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.rocketchat-api
+- python313Packages.rocketchat-api.dist
+- python314Packages.rocketchat-api
+- python314Packages.rocketchat-api.dist
