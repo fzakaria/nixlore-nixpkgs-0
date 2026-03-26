@@ -1,38 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.boto3-stubs: 1.42.87 -> 1.42.88
-Date: Thu, 26 Mar 2026 05:40:57 +0000
-Message-ID: <503601.patch.3c888cd243e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.publicsuffixlist: 1.0.2.20260410 -> 1.0.2.20260411
+Date: Thu, 26 Mar 2026 05:40:58 +0000
+Message-ID: <503601.patch.839c2c777a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/3c888cd243e8b1af5c08f2d591c41343f50b67ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/839c2c777a5f41db93035c3449ba04c65c90dac2
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 1c4f5c914b14..e9aa59d1a0aa 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
+diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
+index 8ac1eb348f2a..c8ee8154e42f 100644
+--- a/pkgs/development/python-modules/publicsuffixlist/default.nix
++++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.42.87";
-+  version = "1.42.88";
+   pname = "publicsuffixlist";
+-  version = "1.0.2.20260410";
++  version = "1.0.2.20260411";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-TDhzzDzBsJVgdhaQnezE+aqbujejwh1HNIKA7t+YVmM=";
-+    hash = "sha256-hSFftJOKlNHPg82GMvRq53KLXsiBh9g0aPOTu+ZCNtY=";
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-XhH04df3ikVy3yxVzipIdybghKAwi1/9kVH8bsNAp5E=";
++    hash = "sha256-24VElVHBxL7czt72+iDuHxw8V+ivpcOTx0wNDdmcPWM=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
