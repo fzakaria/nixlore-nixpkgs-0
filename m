@@ -1,47 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dichgrem" <Dichgrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 3.3.4 -> 3.3.5
-Date: Thu, 26 Mar 2026 08:41:01 +0000
-Message-ID: <503675.patch.a33f688bd1ef@nixpkgs.nixlore.dev>
-In-Reply-To: <503675@nixpkgs.nixlore.dev>
-References: <503675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.13.3 -> 1.13.4
+Date: Thu, 26 Mar 2026 08:42:31 +0000
+Message-ID: <503676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503675/commits/a33f688bd1efb665113f9c298e958132ab9ff883
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503676
+X-GitHub-Login: Dichgrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argocd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+sing-box 1.13.3 -> 1.13.4
 
-diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
-index e8d2f494fc84..40f5a628643b 100644
---- a/pkgs/by-name/ar/argocd/package.nix
-+++ b/pkgs/by-name/ar/argocd/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "argocd";
--  version = "3.3.4";
-+  version = "3.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U4HTnzBzgCN06XNCNpIyG8lpTJT6l+l8Pkz08muwtzo=";
-+    hash = "sha256-sih7HrF9qwSI7j8A76iZl54CcO5aI09dt65YdupZ08c=";
-   };
- 
-   ui = stdenv.mkDerivation {
-@@ -45,7 +45,7 @@ buildGoModule (finalAttrs: {
-   };
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-moXY/30Zu1HTfbEYYG61KwaH2Pj3zVOCfSzwZhOvsE8=";
-+  vendorHash = "sha256-ABhvLf1wZm/2WdkzMOBBK/mycSjX+6/kKc0VcUhxvok=";
- 
-   # Set target as ./cmd per cli-local
-   # https://github.com/argoproj/argo-cd/blob/master/Makefile
+[Release notes](https://github.com/SagerNet/sing-box/releases/tag/v1.13.4): fixes and improvements.
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503676
+base-commit: 1a180b6dbe0f17484fcbd6c639e5a9d9a80256f8
