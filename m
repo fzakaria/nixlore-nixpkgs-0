@@ -1,31 +1,56 @@
-From: "Mio" <mio@mio19.uk>
+From: "Zhengyi Fu" <i@fuzy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] gradle: workaround for multiple console arguments error
-Date: Thu, 26 Mar 2026 05:40:41 +0000
-Message-ID: <503601.patch.755334ed6159@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] emacsPackages.liberime: add build step to compile dynamic module
+Date: Thu, 26 Mar 2026 05:40:42 +0000
+Message-ID: <503601.patch.a7f0de025c7d@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/755334ed6159a73490e3625acde66421bb3df9cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/a7f0de025c7d9cd84e47016d2318cfe24acbaf51
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/gradle/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../emacs/elisp-packages/melpa-packages.nix   | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/development/tools/build-managers/gradle/setup-hook.sh b/pkgs/development/tools/build-managers/gradle/setup-hook.sh
-index 6c9c927f0c45..537b1c3f69aa 100644
---- a/pkgs/development/tools/build-managers/gradle/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/gradle/setup-hook.sh
-@@ -4,7 +4,7 @@ gradleConfigureHook() {
-     fi
-     export GRADLE_USER_HOME
-     export TERM=dumb
--    gradleFlagsArray+=(--no-daemon --console plain --init-script "${gradleInitScript:-@init_script@}")
-+    gradleFlagsArray+=(--no-daemon -Dorg.gradle.console=plain --init-script "${gradleInitScript:-@init_script@}")
-     if [ -n "${MITM_CACHE_CA-}" ]; then
-         if [ -z "${MITM_CACHE_KEYSTORE-}" ]; then
-             MITM_CACHE_KEYSTORE="$MITM_CACHE_CERT_DIR/keystore"
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 2bc41cb0536b..ebb4ea03ae4f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -1401,6 +1401,33 @@ let
+ 
+           leaf-defaults = ignoreCompilationError super.leaf-defaults; # elisp error
+ 
++          liberime = super.liberime.overrideAttrs (
++            let
++              libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
++            in
++            prevAttrs: {
++              buildInputs = prevAttrs.buildInputs ++ [
++                pkgs.librime
++              ];
++              nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [
++                pkgs.which
++              ];
++              postBuild =
++                prevAttrs.postBuild or ""
++                + "\n"
++                + ''
++                  make CC=$CC SUFFIX=${libExt}
++                '';
++              postInstall =
++                prevAttrs.postInstall or ""
++                + "\n"
++                + ''
++                  rm -rv $out/share/emacs/site-lisp/elpa/liberime-*/{src,emacs-module,Makefile}
++                  install src/liberime-core${libExt} $out/share/emacs/site-lisp/elpa/liberime-*
++                '';
++            }
++          );
++
+           # https://github.com/abo-abo/lispy/pull/683
+           # missing optional dependencies
+           lispy = addPackageRequires (mkHome super.lispy) [ self.indium ];
