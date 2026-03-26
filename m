@@ -1,52 +1,49 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lixPackageSets.lix_2_95: init at 2.95.1
-Date: Thu, 26 Mar 2026 13:39:59 +0000
-Message-ID: <503746.patch.63219730fcc6@nixpkgs.nixlore.dev>
-In-Reply-To: <503746@nixpkgs.nixlore.dev>
-References: <503746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [BACKPORT 25.11] hot-resize: 0.1.5 -> 0.1.6
+Date: Thu, 26 Mar 2026 13:43:18 +0000
+Message-ID: <503747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503746/commits/63219730fcc6bc395e3fe35407c3b3ca920df04a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503747
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35bb7d4770f4784b660c5ff5a66bda6e1175198e)
----
- pkgs/tools/package-management/lix/default.nix | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Backport of #503329
+Diff : https://github.com/liberodark/hot-resize/compare/v0.1.5...v0.1.6
 
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index a139d53790e4..7a6b64a76244 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -221,6 +221,28 @@ lib.makeExtensible (
-       };
-     };
- 
-+    lix_2_95 = self.makeLixScope {
-+      attrName = "lix_2_95";
-+
-+      lix-args = rec {
-+        version = "2.95.1";
-+
-+        src = fetchFromGitea {
-+          domain = "git.lix.systems";
-+          owner = "lix-project";
-+          repo = "lix";
-+          rev = version;
-+          hash = "sha256-eZEynXdDcrjDMjGVfDhFJJrU5ENal7wlx7bn/wkggTg=";
-+        };
-+
-+        cargoDeps = rustPlatform.fetchCargoVendor {
-+          name = "lix-${version}";
-+          inherit src;
-+          hash = "sha256-a5XtutX+NS4wOqxeqbscWZMs99teKick5+cQfbCRGxQ=";
-+        };
-+      };
-+    };
-+
-     git = self.makeLixScope {
-       attrName = "git";
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503747
+base-commit: b7ca90e0881802689694b44d4182f2d4a7684af1
