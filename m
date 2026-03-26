@@ -1,43 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] cosmic-ext-applet-sysinfo: 0-unstable-2026-03-06 -> 0-unstable-2026-03-26
-Date: Thu, 26 Mar 2026 20:55:18 +0000
-Message-ID: <503851.patch.d256b700f3c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] terragrunt: 0.99.4 -> 0.99.5
+Date: Thu, 26 Mar 2026 20:55:19 +0000
+Message-ID: <503851.patch.c96a92c5cb8e@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/d256b700f3c6aab09b156099005e3f71ac736b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/c96a92c5cb8e52f372960d92fc333e6f563a18c7
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/te/terragrunt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix b/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-index 8686e75349f8..528b8fc82058 100644
---- a/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
+index 424d29c7cb58..a827d501b0dd 100644
+--- a/pkgs/by-name/te/terragrunt/package.nix
++++ b/pkgs/by-name/te/terragrunt/package.nix
+@@ -7,13 +7,13 @@
  }:
- rustPlatform.buildRustPackage {
-   pname = "cosmic-ext-applet-sysinfo";
--  version = "0-unstable-2026-03-06";
-+  version = "0-unstable-2026-03-26";
+ buildGoModule (finalAttrs: {
+   pname = "terragrunt";
+-  version = "0.99.4";
++  version = "0.99.5";
  
    src = fetchFromGitHub {
-     owner = "cosmic-utils";
-     repo = "cosmic-ext-applet-sysinfo";
--    rev = "8012b7b09103722f0ed581b102e5134ae5a90da3";
--    hash = "sha256-zau7OCHjfnskQjC+G68Wc/s4Yk0Kjy9JsHLFk3jMTTs=";
-+    rev = "a01f7d1217de6dcc961f258bef5ff2eb54fa84f3";
-+    hash = "sha256-BtCArWWC5WbObpNp2OBxfn9Au+3SS+Gj/JBptDs8qbk=";
+     owner = "gruntwork-io";
+     repo = "terragrunt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PuAV0RtWTdFM96LVL6i+RMrRF+H0HujgHtTCsrvyCoo=";
++    hash = "sha256-VlJRuW8TAlwszp2GzVC/7FY1jhq/7NHi/i5xPnw1nec=";
    };
  
--  cargoHash = "sha256-qOtj14G3iYEgXmTQfkjvMP7CBAFKvoGo7bfDu0PQSjU=";
-+  cargoHash = "sha256-vD90KMBI1bQTwazVnEMFo3eKXmLLI9QswdIwz+XoDho=";
- 
    nativeBuildInputs = [
-     libcosmicAppHook
