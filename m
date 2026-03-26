@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2026-03-16 -> 2026-03-23
-Date: Thu, 26 Mar 2026 09:13:01 +0000
-Message-ID: <503683.patch.acfb428e3a40@nixpkgs.nixlore.dev>
-In-Reply-To: <503683@nixpkgs.nixlore.dev>
-References: <503683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ghgrab: init at 1.1.0
+Date: Thu, 26 Mar 2026 09:19:10 +0000
+Message-ID: <503680.r4012531401@nixpkgs.nixlore.dev>
+In-Reply-To: <503680@nixpkgs.nixlore.dev>
+References: <503680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503683/commits/acfb428e3a40c435caa1712d00587846d47abf62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503680#pullrequestreview-4012531401
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-index 2999eda5dab1..a23e04803f80 100644
---- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rust-analyzer-unwrapped";
--  version = "2026-03-16";
-+  version = "2026-03-23";
- 
-   cargoHash = "sha256-osoNyx4UEbq0J2fx7WMJBfIRV3mhsO+OSBNrvu060IM=";
- 
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = finalAttrs.version;
--    hash = "sha256-CKmkYqUi2pI1uDGDfpK0mkZbRLyjUKCpYDU3eMHtmks=";
-+    hash = "sha256-aEIdkqB8gtQZtEbogdUb5iyfcZpKIlD3FkG8ANu73/I=";
-   };
- 
-   cargoBuildFlags = [
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
