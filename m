@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mako: 1.10.0 -> 1.11.0
-Date: Thu, 26 Mar 2026 19:54:23 +0000
-Message-ID: <503836.patch.6e2f04c67281@nixpkgs.nixlore.dev>
-In-Reply-To: <503836@nixpkgs.nixlore.dev>
-References: <503836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-03-17 -> 0-unstable-2026-03-26
+Date: Thu, 26 Mar 2026 19:54:30 +0000
+Message-ID: <503802.c4137810375@nixpkgs.nixlore.dev>
+In-Reply-To: <503802@nixpkgs.nixlore.dev>
+References: <503802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503836/commits/6e2f04c67281553285371bd52f563169008a0e23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503802#issuecomment-4137810375
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mako/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mako/package.nix b/pkgs/by-name/ma/mako/package.nix
-index 25612abe5b87..d72185274177 100644
---- a/pkgs/by-name/ma/mako/package.nix
-+++ b/pkgs/by-name/ma/mako/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mako";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = "mako";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O93KOXonfkgIKtlIZP4YlsEgXBcupNifoC/cN+ZAYEM=";
-+    hash = "sha256-opCAkYVhp2zQNEi4NBiFfXsC0DdL0kZtaXS9/epzF10=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503802`
+Commit: [`87572f77e20ca7f6bd9745ba293dbf171e1a3f31`](https://github.com/NixOS/nixpkgs/commit/87572f77e20ca7f6bd9745ba293dbf171e1a3f31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87572f77e20ca7f6bd9745ba293dbf171e1a3f31..pull/503802/head))
+Merge: [`c6673ce70eb8b255064140888d94454fbcad96a1`](https://github.com/NixOS/nixpkgs/commit/c6673ce70eb8b255064140888d94454fbcad96a1)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/23614267962
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
