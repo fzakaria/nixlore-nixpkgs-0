@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dness: 0.5.7 -> 0.6.0
-Date: Thu, 26 Mar 2026 20:36:34 +0000
-Message-ID: <503591.r4017210971@nixpkgs.nixlore.dev>
-In-Reply-To: <503591@nixpkgs.nixlore.dev>
-References: <503591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] logseq: 0.10.14 -> 0.10.15
+Date: Thu, 26 Mar 2026 20:38:14 +0000
+Message-ID: <503845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503591#pullrequestreview-4017210971
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #480106.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503845
+base-commit: 57cc6d886b1767b75b28f9f0f7f2492851f749ed
