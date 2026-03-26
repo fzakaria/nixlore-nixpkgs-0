@@ -1,45 +1,29 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests: don't build nspawn tests on hydra.nixos.org
-Date: Thu, 26 Mar 2026 11:54:33 +0000
-Message-ID: <503721.patch.ec2c7515b3f2@nixpkgs.nixlore.dev>
-In-Reply-To: <503721@nixpkgs.nixlore.dev>
-References: <503721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.65.4 -> 2.66.1
+Date: Thu, 26 Mar 2026 11:57:21 +0000
+Message-ID: <503640.c4134028185@nixpkgs.nixlore.dev>
+In-Reply-To: <503640@nixpkgs.nixlore.dev>
+References: <503640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503721/commits/ec2c7515b3f23ac535d05e7675ce2a56a2abd559
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503640#issuecomment-4134028185
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nixos-test-driver/containers.nix | 2 ++
- nixos/tests/test-containers-bittorrent.nix   | 2 ++
- 2 files changed, 4 insertions(+)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/nixos/tests/nixos-test-driver/containers.nix b/nixos/tests/nixos-test-driver/containers.nix
-index 073e2de28bd6..6f27a59255fa 100644
---- a/nixos/tests/nixos-test-driver/containers.nix
-+++ b/nixos/tests/nixos-test-driver/containers.nix
-@@ -2,6 +2,8 @@
- {
-   name = "containers";
-   meta.maintainers = with pkgs.lib.maintainers; [ jfly ];
-+  # https://github.com/NixOS/infra/issues/987
-+  meta.hydraPlatforms = [ ];
- 
-   nodes = {
-     n1 = {
-diff --git a/nixos/tests/test-containers-bittorrent.nix b/nixos/tests/test-containers-bittorrent.nix
-index aeac191cdc2e..478f76dadd34 100644
---- a/nixos/tests/test-containers-bittorrent.nix
-+++ b/nixos/tests/test-containers-bittorrent.nix
-@@ -51,6 +51,8 @@ in
-     maintainers = [
-       lib.maintainers.kmein
-     ];
-+    # https://github.com/NixOS/infra/issues/987
-+    hydraPlatforms = [ ];
-   };
- 
-   containers = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
