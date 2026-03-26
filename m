@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.karton-core: 5.9.0 -> 5.9.1
-Date: Thu, 26 Mar 2026 19:33:25 +0000
-Message-ID: <503769.r4016886422@nixpkgs.nixlore.dev>
-In-Reply-To: <503769@nixpkgs.nixlore.dev>
-References: <503769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pystardict: fix build
+Date: Thu, 26 Mar 2026 19:34:16 +0000
+Message-ID: <503701.r4016892250@nixpkgs.nixlore.dev>
+In-Reply-To: <503701@nixpkgs.nixlore.dev>
+References: <503701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503769#pullrequestreview-4016886422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503701#pullrequestreview-4016892250
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
