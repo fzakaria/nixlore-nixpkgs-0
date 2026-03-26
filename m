@@ -1,44 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] dprint: 0.53.2 -> 0.54.0
-Date: Thu, 26 Mar 2026 05:40:10 +0000
-Message-ID: <503601.patch.b36f6605a454@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] diff-so-fancy: add updateScript
+Date: Thu, 26 Mar 2026 05:40:11 +0000
+Message-ID: <503601.patch.b42737cf8a93@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/b36f6605a454aa2aa54c19d835d2912d0e7f261a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/b42737cf8a938d713836d4498c54ba8892691109
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/di/diff-so-fancy/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index dd755de16e2c..d8aca72dd913 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/di/diff-so-fancy/package.nix b/pkgs/by-name/di/diff-so-fancy/package.nix
+index 16a2334ce152..c06d0a1859b1 100644
+--- a/pkgs/by-name/di/diff-so-fancy/package.nix
++++ b/pkgs/by-name/di/diff-so-fancy/package.nix
+@@ -7,6 +7,7 @@
+   coreutils,
+   fetchFromGitHub,
+   makeWrapper,
++  nix-update-script,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.53.2";
-+  version = "0.54.0";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -52,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-n2nb8+Iplm9AMlyxCfRjGmuES1FvYIVgcilSg7LcjiM=";
-+    hash = "sha256-dNs2LQeEndeXS8xR9SXVFWT9PS+haB9SDZ+3PUPkFjg=";
-   };
- 
--  cargoHash = "sha256-FTD8rCdMC1W+1SE5ezAz3rLNc6UErGbN0/5uiPCABuk=";
-+  cargoHash = "sha256-fmbO14eTObK1cZu9gDls25KRmzAJPGiqQ8uURGD2vV0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://github.com/so-fancy/diff-so-fancy";
+     description = "Good-looking diffs filter for git";
