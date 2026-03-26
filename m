@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] terraform-providers.fastly_fastly: 8.7.2 -> 8.8.0
-Date: Thu, 26 Mar 2026 20:54:55 +0000
-Message-ID: <503851.patch.580a28e73495@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] emptty: 0.15.0 -> 0.16.0
+Date: Thu, 26 Mar 2026 20:54:56 +0000
+Message-ID: <503851.patch.5d0862b9f8cb@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/580a28e73495514e62e4a4326e74f41d5997061b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/5d0862b9f8cb9de2157efded6905c982c13a2f28
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/em/emptty/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1c0d68ca471c..4bd5347ee44e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -400,13 +400,13 @@
-     "vendorHash": null
-   },
-   "fastly_fastly": {
--    "hash": "sha256-qEBjalezQhcDDeAW/GGf8d70A5iWpWU4C0ABN5HZpAM=",
-+    "hash": "sha256-PCfCsr4FMbMT+BKP+U1Ji51heTmXrOQ/vCgnQYN2u3k=",
-     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
-     "owner": "fastly",
-     "repo": "terraform-provider-fastly",
--    "rev": "v8.7.2",
-+    "rev": "v8.8.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-I+8Ql0/m/vYchnGsg0ADX/wpWwgH79ALN8Cl6gzcS2c="
-+    "vendorHash": "sha256-WF+9Piyx+6vaUVujmlD3mKIEw/8KNJnlx7RlEWELbRg="
-   },
-   "flexibleenginecloud_flexibleengine": {
-     "hash": "sha256-yEZ9JiUSqFFbfqzOOD59ZBv4yFCeUBBKlp6aiUqDqiM=",
+diff --git a/pkgs/by-name/em/emptty/package.nix b/pkgs/by-name/em/emptty/package.nix
+index 0cd34b9ab09a..79057d2b82b9 100644
+--- a/pkgs/by-name/em/emptty/package.nix
++++ b/pkgs/by-name/em/emptty/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "emptty";
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tvrzna";
+     repo = "emptty";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7RYzj+LcxK9i2RM8NFfKjz2DiD9CjCTNSJe7wVnYzdM=";
++    hash = "sha256-JP9PElmwSHk8rcP7NF1PsZETul978UZR+MUulT3BtYs=";
+   };
+ 
+   buildInputs = [
