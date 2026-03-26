@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n8n Vulnerable to Credential Theft via Name-Based Resolution and Permission Checker Bypass in Community Edition
-Date: Thu, 26 Mar 2026 09:30:39 +0000
-Message-ID: <503644.c4133046519@nixpkgs.nixlore.dev>
-In-Reply-To: <503644@nixpkgs.nixlore.dev>
-References: <503644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-03-02 -> 0-unstable-2026-03-25
+Date: Thu, 26 Mar 2026 09:30:54 +0000
+Message-ID: <503682.merged.1774517454@nixpkgs.nixlore.dev>
+In-Reply-To: <503682@nixpkgs.nixlore.dev>
+References: <503682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503644#issuecomment-4133046519
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503682
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be fixed by version updates:
-- stable: https://github.com/NixOS/nixpkgs/pull/503684
-- unstable: https://github.com/NixOS/nixpkgs/pull/503681
+Merged into master as 0f34da9305ca7e587ceb057c7cab23aac85ff221.
