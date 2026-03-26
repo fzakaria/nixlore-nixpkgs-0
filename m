@@ -1,33 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] grafanaPlugins.volkovlabs-echarts-panel: 7.2.2 -> 7.2.4
-Date: Thu, 26 Mar 2026 20:55:14 +0000
-Message-ID: <503851.patch.480b67378d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] fastly: 14.1.0 -> 14.2.0
+Date: Thu, 26 Mar 2026 20:55:15 +0000
+Message-ID: <503851.patch.5c1b70350d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/480b67378d037873e9e67646b6132597ecc1d9a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/5c1b70350d3eb46857e3035e9bc9d289cb559de3
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana/plugins/volkovlabs-echarts-panel/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fa/fastly/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix
-index 872c74a23e57..ec8b8bfea2c2 100644
---- a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-echarts-panel/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/by-name/fa/fastly/package.nix b/pkgs/by-name/fa/fastly/package.nix
+index db6d1a670cf3..7d2d7df1f49e 100644
+--- a/pkgs/by-name/fa/fastly/package.nix
++++ b/pkgs/by-name/fa/fastly/package.nix
+@@ -12,13 +12,13 @@
  
- grafanaPlugin {
-   pname = "volkovlabs-echarts-panel";
--  version = "7.2.2";
--  zipHash = "sha256-4y7L8SSqjtQ2bk+v8FeZsZ8gTd9qnBvi2F9cNLPjKGE=";
-+  version = "7.2.4";
-+  zipHash = "sha256-ZqTGG3UlRqpSCITBFB5g7gIE9vxHS8VZ0Gchcfr9Dko=";
-   meta = {
-     description = "Visualization panel for Grafana that allows you to incorporate the popular Apache ECharts library into your Grafana dashboard";
-     license = lib.licenses.asl20;
+ buildGoModule (finalAttrs: {
+   pname = "fastly";
+-  version = "14.1.0";
++  version = "14.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IXfxrBHrVBAY9yakbBiWl2oBXFCnXxPz6l1avJab9kE=";
++    hash = "sha256-Pz1lK/A4PK41SNZgXLh041a8KQMH8zDuQevWQReffYU=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,
+@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
+     "cmd/fastly"
+   ];
+ 
+-  vendorHash = "sha256-9B47qGdSmNJcEI3kVwV2dyQmFbFrPMCX8izNjqbrFdk=";
++  vendorHash = "sha256-/pLaVfP/qnfcGNClhkhYB3Au8tEz1Tiw2HM7IiKfhPs=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
