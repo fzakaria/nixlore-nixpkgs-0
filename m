@@ -1,45 +1,42 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maturin.passthru.tests.pyo3: use finalAttrs
-Date: Thu, 26 Mar 2026 12:10:41 +0000
-Message-ID: <503725.patch.a79e72c66f00@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maturin: 1.11.5 -> 1.12.6
+Date: Thu, 26 Mar 2026 12:10:42 +0000
+Message-ID: <503725.patch.6bee2eff2463@nixpkgs.nixlore.dev>
 In-Reply-To: <503725@nixpkgs.nixlore.dev>
 References: <503725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503725/commits/a79e72c66f001fe13e724d40ba7e3582f5691f5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503725/commits/6bee2eff2463ce4f3e9b8c1131a75c1f79a927e0
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maturin/pyo3-test/default.nix | 6 +++---
+ pkgs/by-name/ma/maturin/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/maturin/pyo3-test/default.nix b/pkgs/by-name/ma/maturin/pyo3-test/default.nix
-index 0063ebb44e3e..d0ea229176d8 100644
---- a/pkgs/by-name/ma/maturin/pyo3-test/default.nix
-+++ b/pkgs/by-name/ma/maturin/pyo3-test/default.nix
-@@ -11,14 +11,14 @@
-   preConfigure,
- }:
+diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
+index e40797f08d13..f504daf1a798 100644
+--- a/pkgs/by-name/ma/maturin/package.nix
++++ b/pkgs/by-name/ma/maturin/package.nix
+@@ -12,16 +12,16 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "word-count";
-   version = "0.28.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "1.11.5";
++  version = "1.12.6";
  
    src = fetchFromGitHub {
      owner = "PyO3";
-     repo = "pyo3";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Jg+eni7I0jVUFViWbgj5F094ksvyuvF4mdgGzh0PMaQ=";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-OTL6Poz6FIR+zpKiaCDGsUGkm2/jMVAuOS0bV/o4F3M=";
++    hash = "sha256-NQ94RdQTQlRR5+2dC95cFNhwYliHmkD11JWyGt6BV6g=";
    };
  
-@@ -43,4 +43,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+-  cargoHash = "sha256-pBhKuVfq9x4kHYmE2p5ly1EXG2Sr8hHQ7pHCaERqsw0=";
++  cargoHash = "sha256-9VqS9wvQAsSYNhH7B9WlD6SZjXR4S2sYzYoNy6vbYBM=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
