@@ -1,15 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromit-mpx: 1.8.0 -> 1.9.0
-Date: Thu, 26 Mar 2026 08:59:52 +0000
-Message-ID: <503669.merged.1774515592@nixpkgs.nixlore.dev>
-In-Reply-To: <503669@nixpkgs.nixlore.dev>
-References: <503669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanoeigenpy: 0.4.0 -> 0.5.0
+Date: Thu, 26 Mar 2026 09:03:40 +0000
+Message-ID: <503587.c4132861033@nixpkgs.nixlore.dev>
+In-Reply-To: <503587@nixpkgs.nixlore.dev>
+References: <503587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503669
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503587#issuecomment-4132861033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a8028eb38271f89d6792a3fdbbec8faedfa9e8c.
+@nim65s wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
