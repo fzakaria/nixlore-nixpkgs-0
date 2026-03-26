@@ -1,12 +1,12 @@
 From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.8.26 -> 1.9.37
-Date: Thu, 26 Mar 2026 06:52:15 +0000
-Message-ID: <480694.c4132149261@nixpkgs.nixlore.dev>
-In-Reply-To: <480694@nixpkgs.nixlore.dev>
-References: <480694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartoMinimal: 1.9.37 -> 1.10.18
+Date: Thu, 26 Mar 2026 08:31:06 +0000
+Message-ID: <480693.c4132657910@nixpkgs.nixlore.dev>
+In-Reply-To: <480693@nixpkgs.nixlore.dev>
+References: <480693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480694#issuecomment-4132149261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480693#issuecomment-4132657910
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 480694`
-Commit: `25a8873ae4ff609d6018da0ec0384d856184f560`
+Command: `nixpkgs-review pr 480693`
+Commit: `02478a484adfc991c93a97a82461ea8c77185548`
 
 ---
 ### `x86_64-linux`
