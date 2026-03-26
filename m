@@ -1,17 +1,15 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] ghgrab: init at 1.1.0
-Date: Thu, 26 Mar 2026 09:19:10 +0000
-Message-ID: <503680.r4012531401@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 09:19:17 +0000
+Message-ID: <503680.c4132973494@nixpkgs.nixlore.dev>
 In-Reply-To: <503680@nixpkgs.nixlore.dev>
 References: <503680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503680#pullrequestreview-4012531401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503680#issuecomment-4132973494
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
