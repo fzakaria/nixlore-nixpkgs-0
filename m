@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zmitchell" <zmitchell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emiluaPlugins.tdlib: fix build
-Date: Thu, 26 Mar 2026 00:06:19 +0000
-Message-ID: <502863.merged.1774483579@nixpkgs.nixlore.dev>
-In-Reply-To: <502863@nixpkgs.nixlore.dev>
-References: <502863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.duct-py: fix build
+Date: Thu, 26 Mar 2026 00:45:52 +0000
+Message-ID: <502906.c4130773330@nixpkgs.nixlore.dev>
+In-Reply-To: <502906@nixpkgs.nixlore.dev>
+References: <502906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502863
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502906#issuecomment-4130773330
+X-GitHub-Login: zmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac5c47a38638ad3b51cda68ad894689a2b529f37.
+ps natively installed on darwin and ps from coreutils are definitely different. I'm not sure if the darwin.ps package is repackaging that native Darwin package or not offhand.
+
+I'm preparing for a cross-country move at the moment (😬), but if I have time I might look tonight.
