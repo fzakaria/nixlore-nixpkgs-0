@@ -1,24 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mftrace: patch for GCC15 to fix linux build
-Date: Thu, 26 Mar 2026 08:38:39 +0000
-Message-ID: <503280.rc2993278922@nixpkgs.nixlore.dev>
-In-Reply-To: <503280.rc2991570718@nixpkgs.nixlore.dev>
-References: <503280@nixpkgs.nixlore.dev> <503280.rc2991570718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sonarr: 4.0.16.2944 -> 4.0.17.2952
+Date: Thu, 26 Mar 2026 08:40:56 +0000
+Message-ID: <503428.merged.1774514456@nixpkgs.nixlore.dev>
+In-Reply-To: <503428@nixpkgs.nixlore.dev>
+References: <503428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503280#discussion_r2993278922
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503428
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mf/mftrace/package.nix b/pkgs/by-name/mf/mftrace/package.nix
-> @@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
->      sha256 = "02ik25aczkbi10jrjlnxby3fmixxrwm2k5r4fkfif3bjfym7nqbc";
->    };
->  
-> +  # Since C23, `true`, `false`, and `bool` are keywords, so the build fails
-> +  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-> +
-
-Ah, good find. Given that #475479 mentions finding a patch as the first resolution option, let's go with that. I found the original patch from the debian packagers, so I'll pull it from there.
+Merged into release-25.11 as a593dd828e01ff1d2cac72f1b8ff7006ea26f1c5.
