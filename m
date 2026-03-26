@@ -1,27 +1,27 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.etelemetry: fix build
-Date: Thu, 26 Mar 2026 22:46:23 +0000
-Message-ID: <501673.rc2998072621@nixpkgs.nixlore.dev>
-In-Reply-To: <501673.rc2997880377@nixpkgs.nixlore.dev>
-References: <501673@nixpkgs.nixlore.dev> <501673.rc2997880377@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 22:46:40 +0000
+Message-ID: <501673.rc2998074423@nixpkgs.nixlore.dev>
+In-Reply-To: <501673.rc2997888914@nixpkgs.nixlore.dev>
+References: <501673@nixpkgs.nixlore.dev> <501673.rc2997888914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501673#discussion_r2998072621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501673#discussion_r2998074423
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/etelemetry/default.nix b/pkgs/development/python-modules/etelemetry/default.nix
-> @@ -9,22 +10,18 @@
+> @@ -43,11 +40,19 @@ buildPythonPackage rec {
 > [...]
-> +    tag = "v${finalAttrs.version}";
->      hash = "sha256-UaE5JQhv2AtzXKY7YD2/g6Kj1igKhmnY3zlf1P9B/iQ=";
->    };
+>    ];
 >  
-> -  postPatch = ''
-> -    substituteInPlace setup.py --replace-fail "versioneer.get_version()" "'${version}'"
-> -  '';
-> -
+> +  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # RuntimeError: Connection to server could not be made
+> +    # due to external network access
+> +    "test_etrequest"
+> +    "test_get_project"
+> +    "test_check_available"
 
-Fixed
+Renamed the commit
