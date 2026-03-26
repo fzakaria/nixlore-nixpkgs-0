@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxfeed-lsaffre: init at 0.3.5
-Date: Thu, 26 Mar 2026 15:27:32 +0000
-Message-ID: <495279.closed.1774538852@nixpkgs.nixlore.dev>
-In-Reply-To: <495279@nixpkgs.nixlore.dev>
-References: <495279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] [Backport release-25.11] Gnome updates 2026-02-14
+Date: Thu, 26 Mar 2026 15:47:20 +0000
+Message-ID: <495324.c4136115552@nixpkgs.nixlore.dev>
+In-Reply-To: <495324@nixpkgs.nixlore.dev>
+References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495279
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324#issuecomment-4136115552
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Kindly asking again if you could review this backport?
+@bobby285271 @jtojnar @dasj19 
+
+or maybe also @limwa or @lasandell, since you authored some of the commits to master.
