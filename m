@@ -1,51 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pyarlo: migrate to finalattrs and modernize
-Date: Thu, 26 Mar 2026 10:29:44 +0000
-Message-ID: <503700.patch.20a393809a3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.sseclient-py: migrate to finalAttrs
+Date: Thu, 26 Mar 2026 10:29:45 +0000
+Message-ID: <503700.patch.94058a20ad63@nixpkgs.nixlore.dev>
 In-Reply-To: <503700@nixpkgs.nixlore.dev>
 References: <503700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503700/commits/20a393809a3da1b2e925c8783df80b38c2ae157a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503700/commits/94058a20ad637b744cdbc1e3eff6fd5369692f2e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyarlo/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/sseclient-py/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyarlo/default.nix b/pkgs/development/python-modules/pyarlo/default.nix
-index 9857448333cc..7952d46aee34 100644
---- a/pkgs/development/python-modules/pyarlo/default.nix
-+++ b/pkgs/development/python-modules/pyarlo/default.nix
-@@ -10,7 +10,7 @@
-   sseclient-py,
+diff --git a/pkgs/development/python-modules/sseclient-py/default.nix b/pkgs/development/python-modules/sseclient-py/default.nix
+index 8d3b039ded28..30803aaa6b10 100644
+--- a/pkgs/development/python-modules/sseclient-py/default.nix
++++ b/pkgs/development/python-modules/sseclient-py/default.nix
+@@ -6,7 +6,7 @@
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
-+buildPythonPackage (finalattrs: {
-   pname = "pyarlo";
-   version = "0.2.4";
++buildPythonPackage (finalAttrs: {
+   pname = "sseclient-py";
+   version = "1.9.0";
    pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "tchellomello";
-     repo = "python-arlo";
--    rev = version;
-+    tag = finalattrs.version;
-     sha256 = "0pp7y2llk4xnf6zh57j5xas0gw5zqm42qaqssd8p4qa3g5rds8k3";
+     owner = "mpetazzoni";
+     repo = "sseclient";
+-    tag = "sseclient-py-${version}";
++    tag = "sseclient-py-${finalAttrs.version}";
+     hash = "sha256-AIldZFElGgSbw38aZWCWI1N35MiE+b9D1s/XhD7aIvo=";
    };
  
-@@ -40,7 +40,8 @@ buildPythonPackage rec {
+@@ -27,8 +27,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Python library to work with Netgear Arlo cameras";
-     homepage = "https://github.com/tchellomello/python-arlo";
--    license = with lib.licenses; [ lgpl3Plus ];
-+    changelog = "https://github.com/tchellomello/python-arlo/releases/tag/${finalattrs.src.tag}";
-+    license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [ fab ];
+     description = "Pure-Python Server Side Events (SSE) client";
+     homepage = "https://github.com/mpetazzoni/sseclient";
+-    changelog = "https://github.com/mpetazzoni/sseclient/releases/tag/sseclient-py-${src.tag}";
++    changelog = "https://github.com/mpetazzoni/sseclient/releases/tag/sseclient-py-${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ jamiemagee ];
    };
 -}
 +})
