@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OpalBolt" <OpalBolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] s7: 11.8-unstable-2026-04-02 -> 11.8-unstable-2026-04-08
-Date: Thu, 26 Mar 2026 05:40:43 +0000
-Message-ID: <503601.patch.8ab319b87ed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] mirrord: 3.198.0 -> 3.201.0 (#508794)
+Date: Thu, 26 Mar 2026 05:40:44 +0000
+Message-ID: <503601.patch.448dbc603dba@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/8ab319b87ed60eb234751b42e9b7abb0f1ffb5ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/448dbc603dba2641a527c5294edae6a701ad52bc
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s7/s7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/s7/s7/package.nix b/pkgs/by-name/s7/s7/package.nix
-index fcda9f8519c2..49b82b18eb30 100644
---- a/pkgs/by-name/s7/s7/package.nix
-+++ b/pkgs/by-name/s7/s7/package.nix
-@@ -26,14 +26,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s7";
--  version = "11.8-unstable-2026-04-02";
-+  version = "11.8-unstable-2026-04-08";
- 
-   src = fetchFromGitLab {
-     domain = "cm-gitlab.stanford.edu";
-     owner = "bil";
-     repo = "s7";
--    rev = "937734e05b00c5c2e6b0b6609dfdc38c2be74cda";
--    hash = "sha256-1ZLRJ5shXrkaey3121Z7P6/ZuUSW43PKRcb4QHYDCOI=";
-+    rev = "efc7d6d94f538fa38c0dc51b967fb561bca63bbb";
-+    hash = "sha256-MUP68vOhX+u4Smihe5bMIM5Kf6QCa1TMvKavaUIpX3o=";
-   };
- 
-   buildInputs =
+[nixlore: commit 448dbc603dba2641a527c5294edae6a701ad52bc is a merge and has no patch of its own.]
