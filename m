@@ -1,45 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] mollysocket: 1.7.0 -> 1.7.1
-Date: Thu, 26 Mar 2026 03:02:53 +0000
-Message-ID: <503577.patch.62211a822af9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.iamdata: 0.1.202603241 -> 0.1.202603251
+Date: Thu, 26 Mar 2026 03:02:54 +0000
+Message-ID: <503577.patch.693c65ca2a40@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/62211a822af99da23860fa08adbc601dd8b17e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/693c65ca2a400e2ff6a525d248e4f2e0aa911a58
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mollyim/mollysocket/compare/1.7.0...1.7.1
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202603241...v0.1.202603251
 
-Changelog: https://github.com/mollyim/mollysocket/releases/tag/1.7.1
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202603251
 ---
- pkgs/by-name/mo/mollysocket/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mollysocket/package.nix b/pkgs/by-name/mo/mollysocket/package.nix
-index 0784652120fa..ec2bd2067843 100644
---- a/pkgs/by-name/mo/mollysocket/package.nix
-+++ b/pkgs/by-name/mo/mollysocket/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index bdd519ccf475..f504cbc670cc 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mollysocket";
--  version = "1.7.0";
-+  version = "1.7.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202603241";
++  version = "0.1.202603251";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mollyim";
-     repo = "mollysocket";
-     tag = finalAttrs.version;
--    hash = "sha256-AmbhTjf1KhDc6Y0yrXKzL6gPMJ9Wx8e8HqdbBHr7/cY=";
-+    hash = "sha256-QtyFIN04t4XuZfgTja14YAJmYqfZNDh1Dygv2QlXyxY=";
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bARMqv2K8j+RruodsC4HUxjvu0T1JiWcAmblycLcE/w=";
++    hash = "sha256-co6eQx2gI5UBH8cx4xgH//Qtf3m0HmCkPYdNpk2h/qE=";
    };
  
--  cargoHash = "sha256-/WUcaGrIQvPXrcOvSpEGR6mCiey1ULWcLpXzcpvEh7E=";
-+  cargoHash = "sha256-CBRVFWr3FUy+aRT/xU9nbu8bvf0565jGkvSO1E8+1UI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   __darwinAllowLocalNetworking = true;
