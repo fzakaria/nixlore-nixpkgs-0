@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] nerva: 1.2.0 -> 1.3.0
-Date: Thu, 26 Mar 2026 05:40:32 +0000
-Message-ID: <503601.patch.c6e705f7e4d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] tscli: 0.2.0 -> 0.3.0
+Date: Thu, 26 Mar 2026 05:40:33 +0000
+Message-ID: <503601.patch.d41b7c5edc63@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/c6e705f7e4d565b4d51b49586283cb020d6aedc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/d41b7c5edc63e0c3a0bff3f81adeddd1e56dba8d
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ts/tscli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 07ff26557389..ea31916fdfb4 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/ts/tscli/package.nix b/pkgs/by-name/ts/tscli/package.nix
+index 39b25169a38d..f4a475155e76 100644
+--- a/pkgs/by-name/ts/tscli/package.nix
++++ b/pkgs/by-name/ts/tscli/package.nix
+@@ -8,16 +8,16 @@
  
  buildGoModule (finalAttrs: {
-   pname = "nerva";
--  version = "1.2.0";
-+  version = "1.3.0";
+   pname = "tscli";
+-  version = "0.2.0";
++  version = "0.3.0";
  
    src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
+     owner = "jaxxstorm";
+     repo = "tscli";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-N4j+jJBTC5kGHyRlu2JNqTbJMc7RIde4JGJpg3ecDqk=";
-+    hash = "sha256-ojm4we7mI02Y1MT9uWDpu1tp0QRo4VvGrvezUb+Lxcc=";
+-    hash = "sha256-zOl+AXVEUPJtEcptT1ApIs+3Fq19XZGY3JFVUAGciEg=";
++    hash = "sha256-vCRRPVQIMpVZr45dwKNCcA53j5lkGY8FvfXLmy/H5G8=";
    };
  
-   vendorHash = "sha256-j+8KZxHnYrtxwdBxpAXZ+Q5Sm1REluUEmD69tKYTCag=";
+-  vendorHash = "sha256-bH8jYaA/54s2q9KgqEBHaPPwXJg/ch1ksKRvyEiMMmA=";
++  vendorHash = "sha256-sVpwrdA30QklyFVdg+F1k27fbJFWIVCAJi+NN0XVQOw=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
