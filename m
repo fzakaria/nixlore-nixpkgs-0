@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.price-parser: 0.5.0 -> 0.5.1
-Date: Thu, 26 Mar 2026 19:48:11 +0000
-Message-ID: <503775.r4016968876@nixpkgs.nixlore.dev>
-In-Reply-To: <503775@nixpkgs.nixlore.dev>
-References: <503775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msolve: 0.9.4 -> 0.9.5
+Date: Thu, 26 Mar 2026 19:48:22 +0000
+Message-ID: <503705.c4137772178@nixpkgs.nixlore.dev>
+In-Reply-To: <503705@nixpkgs.nixlore.dev>
+References: <503705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503775#pullrequestreview-4016968876
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503705#issuecomment-4137772178
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503705`
+Commit: `6d4d06a8b84fc08bb8ad6ec923466a3f559662a9`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- msolve
