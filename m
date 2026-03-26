@@ -1,48 +1,53 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.{sseclient-py,pyarlo}: fix build
-Date: Thu, 26 Mar 2026 10:29:41 +0000
-Message-ID: <503700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.sseclient-py: fix build
+Date: Thu, 26 Mar 2026 10:29:42 +0000
+Message-ID: <503700.patch.6993a946ca3e@nixpkgs.nixlore.dev>
+In-Reply-To: <503700@nixpkgs.nixlore.dev>
+References: <503700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503700/commits/6993a946ca3e5229b0baf90c6dc1eb60c7d2bbd5
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/322425260
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503700
-base-commit: 6888853be89f967e466b1ce7c0e33b5a3526666a
+ pkgs/development/python-modules/sseclient-py/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sseclient-py/default.nix b/pkgs/development/python-modules/sseclient-py/default.nix
+index a74fc325b226..8d3b039ded28 100644
+--- a/pkgs/development/python-modules/sseclient-py/default.nix
++++ b/pkgs/development/python-modules/sseclient-py/default.nix
+@@ -2,13 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sseclient-py";
+   version = "1.9.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mpetazzoni";
+@@ -17,12 +18,12 @@ buildPythonPackage rec {
+     hash = "sha256-AIldZFElGgSbw38aZWCWI1N35MiE+b9D1s/XhD7aIvo=";
+   };
+ 
++  build-system = [ hatchling ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "sseclient" ];
+ 
+-  enabledTestPaths = [ "tests/unittests.py" ];
+-
+   meta = {
+     description = "Pure-Python Server Side Events (SSE) client";
+     homepage = "https://github.com/mpetazzoni/sseclient";
