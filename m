@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msolve: 0.9.4 -> 0.9.5
-Date: Thu, 26 Mar 2026 19:48:22 +0000
-Message-ID: <503705.c4137772178@nixpkgs.nixlore.dev>
-In-Reply-To: <503705@nixpkgs.nixlore.dev>
-References: <503705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceship-prompt: 4.22.0 -> 4.22.1
+Date: Thu, 26 Mar 2026 19:48:40 +0000
+Message-ID: <503781.r4016971276@nixpkgs.nixlore.dev>
+In-Reply-To: <503781@nixpkgs.nixlore.dev>
+References: <503781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503705#issuecomment-4137772178
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503781#pullrequestreview-4016971276
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503705`
-Commit: `6d4d06a8b84fc08bb8ad6ec923466a3f559662a9`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- msolve
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
