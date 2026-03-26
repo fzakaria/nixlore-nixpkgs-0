@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] global-platform-pro: add versionCheckHook
-Date: Thu, 26 Mar 2026 10:41:23 +0000
-Message-ID: <502153.merged.1774521683@nixpkgs.nixlore.dev>
-In-Reply-To: <502153@nixpkgs.nixlore.dev>
-References: <502153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel: apply patch for IOMMU issues in Linux 6.19
+Date: Thu, 26 Mar 2026 10:48:15 +0000
+Message-ID: <502245.c4133566472@nixpkgs.nixlore.dev>
+In-Reply-To: <502245@nixpkgs.nixlore.dev>
+References: <502245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502153
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502245#issuecomment-4133566472
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9048511b59dffb05227bfdff7b6d864cd60272e.
+Maybe fixed on this https://github.com/NixOS/nixpkgs/pull/503322 ?
