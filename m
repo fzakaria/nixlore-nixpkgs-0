@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnutar: enable strictDeps, cleanup
-Date: Thu, 26 Mar 2026 14:09:51 +0000
-Message-ID: <503199.c4135186866@nixpkgs.nixlore.dev>
-In-Reply-To: <503199@nixpkgs.nixlore.dev>
-References: <503199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-concentratord: 4.6.0 -> 4.7.0
+Date: Thu, 26 Mar 2026 14:15:24 +0000
+Message-ID: <503327.c4135242226@nixpkgs.nixlore.dev>
+In-Reply-To: <503327@nixpkgs.nixlore.dev>
+References: <503327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199#issuecomment-4135186866
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503327#issuecomment-4135242226
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just need to do some testing (or have a report from another person on the stdenv) that tar remains in the stdenv with this line removed. When Tristan approved it, I realized I hadn't actually put a blocking question up that I needed answered, so that's why I landed the ❌.
+@NixOS/nixpkgs-merge-bot merge
