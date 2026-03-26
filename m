@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kanidm: 1.8.0 -> 1.3.0
-Date: Thu, 26 Mar 2026 16:06:12 +0000
-Message-ID: <503739.merged.1774541172@nixpkgs.nixlore.dev>
-In-Reply-To: <503739@nixpkgs.nixlore.dev>
-References: <503739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] immich: 2.6.1 -> 2.6.2
+Date: Thu, 26 Mar 2026 16:16:11 +0000
+Message-ID: <503783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503739
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc029d08bf8234c495bed8a455223b3b4caade24.
+Bot-based backport to `release-25.11`, triggered by a label in #503155.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503783
+base-commit: dce28a985d92492adacbf000d41882f52262e177
