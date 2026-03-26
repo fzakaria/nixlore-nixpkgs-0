@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-03-02 -> 0-unstable-2026-03-25
-Date: Thu, 26 Mar 2026 09:30:54 +0000
-Message-ID: <503682.merged.1774517454@nixpkgs.nixlore.dev>
-In-Reply-To: <503682@nixpkgs.nixlore.dev>
-References: <503682@nixpkgs.nixlore.dev>
+Subject: Re: n8n Vulnerable to SQL Injection in Data Table Node via orderByColumn Expression
+Date: Thu, 26 Mar 2026 09:31:21 +0000
+Message-ID: <503646.c4133050618@nixpkgs.nixlore.dev>
+In-Reply-To: <503646@nixpkgs.nixlore.dev>
+References: <503646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503682
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503646#issuecomment-4133050618
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f34da9305ca7e587ceb057c7cab23aac85ff221.
+This can be fixed by version updates:
+- stable: https://github.com/NixOS/nixpkgs/pull/503684
+- unstable: https://github.com/NixOS/nixpkgs/pull/503681
