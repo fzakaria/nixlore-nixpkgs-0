@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taproot-assets: 0.7.1 -> 0.7.2
-Date: Thu, 26 Mar 2026 19:05:16 +0000
-Message-ID: <503825.patch.9f7a5b2cc22d@nixpkgs.nixlore.dev>
-In-Reply-To: <503825@nixpkgs.nixlore.dev>
-References: <503825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.53.0 -> 1.53.2
+Date: Thu, 26 Mar 2026 19:05:31 +0000
+Message-ID: <503818.c4137517853@nixpkgs.nixlore.dev>
+In-Reply-To: <503818@nixpkgs.nixlore.dev>
+References: <503818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503825/commits/9f7a5b2cc22dc515097c0ae9ea58d2ee4ccb4428
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503818#issuecomment-4137517853
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taproot-assets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/taproot-assets/package.nix b/pkgs/by-name/ta/taproot-assets/package.nix
-index 9cdf1c600535..f842eddb0227 100644
---- a/pkgs/by-name/ta/taproot-assets/package.nix
-+++ b/pkgs/by-name/ta/taproot-assets/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "taproot-assets";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "taproot-assets";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-F/I/h80+QEUpxF1fS90hgCXMubU4Hdk0ECGosSvdC1E=";
-+    hash = "sha256-HFWSO5h/hp/XGCQ9MEqwe++P12XPbxv878xcJhUZTpQ=";
-   };
- 
--  vendorHash = "sha256-W6wAa1KAE0gBWkXeZ0VEQFyRle/qT/O3CvVAmm1nQfs=";
-+  vendorHash = "sha256-sKyaj/PiNz0VbzWon4g5jIKcYAUdlXwBQwJoWEkMYsM=";
- 
-   subPackages = [
-     "cmd/tapcli"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503818`
+Commit: `58845ded2eba337d64f50b337d6177cbe82f84bc`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
