@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeys-audio: add an updater script, drop `-std=` override
-Date: Thu, 26 Mar 2026 08:14:41 +0000
-Message-ID: <501232.c4132561606@nixpkgs.nixlore.dev>
-In-Reply-To: <501232@nixpkgs.nixlore.dev>
-References: <501232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devpi-web: 5.0.1 -> 5.0.2
+Date: Thu, 26 Mar 2026 09:08:33 +0000
+Message-ID: <501458.c4132895464@nixpkgs.nixlore.dev>
+In-Reply-To: <501458@nixpkgs.nixlore.dev>
+References: <501458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501232#issuecomment-4132561606
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501458#issuecomment-4132895464
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hoped you'd keep the PR open at least for the `-std=` removal... Did that here:
-
-- https://github.com/NixOS/nixpkgs/pull/503667
+According to the dev it's the sandbox, but I can't be sure, I don't have a way to test it myself. It's also a test that was just now added in this release that tests a feature that is not critical for operation as far as I understand it.
