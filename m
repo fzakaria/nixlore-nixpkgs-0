@@ -1,13 +1,13 @@
-From: "Endermanbugzjfc" <Endermanbugzjfc@users.noreply.github.com>
+From: "Ezjfc" <Ezjfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Thu, 26 Mar 2026 01:33:50 +0000
-Message-ID: <436806.rc2991974704@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 01:35:11 +0000
+Message-ID: <436806.rc2991977832@nixpkgs.nixlore.dev>
 In-Reply-To: <436806.rc2991838159@nixpkgs.nixlore.dev>
 References: <436806@nixpkgs.nixlore.dev> <436806.rc2991838159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2991974704
-X-GitHub-Login: Endermanbugzjfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2991977832
+X-GitHub-Login: Ezjfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = with lib.licenses; [
 > +      unfree
 
-?????????????????????????????????¿ 🛐🛐🛐🛐
+I cannot express my gratitude in words.
