@@ -1,29 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotatui: 0.37.3 -> 0.38.0
-Date: Thu, 26 Mar 2026 10:30:59 +0000
-Message-ID: <503678.c4133455160@nixpkgs.nixlore.dev>
-In-Reply-To: <503678@nixpkgs.nixlore.dev>
-References: <503678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-03-25
+Date: Thu, 26 Mar 2026 10:32:41 +0000
+Message-ID: <503677.c4133466765@nixpkgs.nixlore.dev>
+In-Reply-To: <503677@nixpkgs.nixlore.dev>
+References: <503677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503678#issuecomment-4133455160
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503677#issuecomment-4133466765
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordMZTE wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: LordMZTE is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: LordMZTE is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 503677 --package linux_xanmod --package linux_xanmod_latest`
+Commit: `9e8c9c407d8aff80d68839738962c0f3e42c3375`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
+- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
+- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
