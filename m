@@ -1,17 +1,30 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser{,-bin}: rename old pkg, build from source
-Date: Thu, 26 Mar 2026 21:34:40 +0000
-Message-ID: <503470.c4138373712@nixpkgs.nixlore.dev>
-In-Reply-To: <503470@nixpkgs.nixlore.dev>
-References: <503470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cantools: 41.2.1 -> 41.3.0
+Date: Thu, 26 Mar 2026 21:43:27 +0000
+Message-ID: <503516.c4138429056@nixpkgs.nixlore.dev>
+In-Reply-To: <503516@nixpkgs.nixlore.dev>
+References: <503516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503470#issuecomment-4138373712
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503516#issuecomment-4138429056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two build issues I found while trying to run nixpkgs-review-gha: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/23618187601
-- the darwin builds only work if the file system is case sensitive (as the linux binary archive has similarly named files/folders)
-- the aarch64-linux build fails because `--disable-eme` is not a valid configuration for this architecture. Should this be prevented by `buildMozillaMach` or by this package?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503516`
+Commit: `19e02ec00d3a5033f32b24a34c087e68ff637fe9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cantools
+- python313Packages.cantools.dist
+- python314Packages.cantools
+- python314Packages.cantools.dist
