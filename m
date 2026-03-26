@@ -1,43 +1,50 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] veilid: 0.5.0 -> 0.5.2
-Date: Thu, 26 Mar 2026 13:37:57 +0000
-Message-ID: <503745.patch.bf769809cdfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] qdrant: apply patch for CVE-2026-25628
+Date: Thu, 26 Mar 2026 13:37:58 +0000
+Message-ID: <503745.patch.eb57e9f78130@nixpkgs.nixlore.dev>
 In-Reply-To: <503745@nixpkgs.nixlore.dev>
 References: <503745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503745/commits/bf769809cdfd06dc67a2b5d1080bae677d276043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503745/commits/eb57e9f78130cb9ee3e7a86c0a5ca684a23c5bfc
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e99859df46179bfe3bff65788940d003a9cea5cb)
----
- pkgs/by-name/ve/veilid/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/qdrant/qdrant/security/advisories/GHSA-f632-vm87-2m2f
 
-diff --git a/pkgs/by-name/ve/veilid/package.nix b/pkgs/by-name/ve/veilid/package.nix
-index d4b32d6ef24a..da7eef97dd0b 100644
---- a/pkgs/by-name/ve/veilid/package.nix
-+++ b/pkgs/by-name/ve/veilid/package.nix
-@@ -12,16 +12,16 @@
+Fixes #488049
+
+Not-cherry-picked-because: unstable is using 1.16.x which includes some BC
+---
+ pkgs/by-name/qd/qdrant/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/qd/qdrant/package.nix b/pkgs/by-name/qd/qdrant/package.nix
+index 2232b2761d77..3458ba56f1e6 100644
+--- a/pkgs/by-name/qd/qdrant/package.nix
++++ b/pkgs/by-name/qd/qdrant/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   protobuf,
+   pkg-config,
+   openssl,
+@@ -24,6 +25,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage rec {
-   pname = "veilid";
--  version = "0.5.0";
-+  version = "0.5.2";
+   cargoHash = "sha256-U5CPqwsYW6QCGg2mFKzX50imnrvfGNSuFtYkwAB1OE4=";
  
-   src = fetchFromGitLab {
-     owner = "veilid";
-     repo = "veilid";
-     rev = "v${version}";
--    hash = "sha256-cdFC5KgdLxykXtB2YG/HKJCrEBnw1lYJ3IJkRwMC49s=";
-+    hash = "sha256-BND2Io3V5GtSqh9cTJ9SJ4jgfv6TZQGpYebO4f2YdMA=";
-   };
- 
--  cargoHash = "sha256-TtGXCxEEb8PngN3tzybY5P0LgeAMQoxvUp1qSLfj830=";
-+  cargoHash = "sha256-glbrjue0d2bG1P3U5+nqfxvz2qlDd16bpvyQYpGuiyI=";
- 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-25628.patch";
++      url = "https://github.com/qdrant/qdrant/commit/32b7fdfb7f542624ecd1f7c8d3e2b13c4e36a2c1.patch";
++      hash = "sha256-dXbWWRzODpUU3PhTD8935KH9G2I+sw/l/hKGECN5yVw=";
++    })
++  ];
++
    nativeBuildInputs = [
-     capnproto
+     protobuf
+     rustPlatform.bindgenHook
