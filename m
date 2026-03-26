@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkcov: fix build
-Date: Thu, 26 Mar 2026 19:35:08 +0000
-Message-ID: <503602.r4016897332@nixpkgs.nixlore.dev>
-In-Reply-To: <503602@nixpkgs.nixlore.dev>
-References: <503602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.huum: 0.8.1 -> 0.8.2
+Date: Thu, 26 Mar 2026 19:35:44 +0000
+Message-ID: <503720.r4016900861@nixpkgs.nixlore.dev>
+In-Reply-To: <503720@nixpkgs.nixlore.dev>
+References: <503720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503602#pullrequestreview-4016897332
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503720#pullrequestreview-4016900861
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
