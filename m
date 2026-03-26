@@ -1,47 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monkeys-audio: remove redundant NIX_CFLAGS_COMPILE
-Date: Thu, 26 Mar 2026 08:14:17 +0000
-Message-ID: <503667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monkeys-audio: remove redundant NIX_CFLAGS_COMPILE
+Date: Thu, 26 Mar 2026 08:14:18 +0000
+Message-ID: <503667.patch.13235e209fc2@nixpkgs.nixlore.dev>
+In-Reply-To: <503667@nixpkgs.nixlore.dev>
+References: <503667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503667/commits/13235e209fc20733f7a524f2c335d90bcaa38252
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503667
-base-commit: a116fa991ce5a0dae823c2421a4f77366da92e6d
+ pkgs/by-name/mo/monkeys-audio/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/by-name/mo/monkeys-audio/package.nix b/pkgs/by-name/mo/monkeys-audio/package.nix
+index 8eda027c4488..8637254456cc 100644
+--- a/pkgs/by-name/mo/monkeys-audio/package.nix
++++ b/pkgs/by-name/mo/monkeys-audio/package.nix
+@@ -15,11 +15,6 @@ stdenv.mkDerivation (finalAttrs: {
+     stripRoot = false;
+   };
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Otherwise, >> related build errors are encountered
+-    "-std=c++11"
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+   ];
