@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.pytenable: 1.9.0 -> 1.9.1
-Date: Thu, 26 Mar 2026 05:40:51 +0000
-Message-ID: <503601.patch.a6556611cbd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.mypy-boto3-connect: 1.42.85 -> 1.42.88
+Date: Thu, 26 Mar 2026 05:40:52 +0000
+Message-ID: <503601.patch.713b19b56e89@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/a6556611cbd1b963dd10f2143fe5e4e8ecf4db1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/713b19b56e89fe65c660bf151c6c88e10fc92725
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytenable/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
-index a550bbc079aa..8b2f87c33dc4 100644
---- a/pkgs/development/python-modules/pytenable/default.nix
-+++ b/pkgs/development/python-modules/pytenable/default.nix
-@@ -54,14 +54,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "pytenable";
--  version = "1.9.0";
-+  version = "1.9.1";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 2eaaeb38ecd4..5fbaad3a48b2 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -335,8 +335,8 @@ in
+       "sha256-UNxmIK9UD6AVmT4nyQzunNAKjp2YmV1wQ5oloHOwcXw=";
  
-   src = fetchFromGitHub {
-     owner = "tenable";
-     repo = "pyTenable";
-     tag = finalAttrs.version;
--    hash = "sha256-ml5364D3qvd6VNhF2JyGoCzxbdO0DBkaBMoD38O5x8o=";
-+    hash = "sha256-WAKZe1m6EaNE+y2B/1/k8qZsEftLfAVPVEvIkh2N/4g=";
-   };
+   mypy-boto3-connect =
+-    buildMypyBoto3Package "connect" "1.42.85"
+-      "sha256-2nAa7GFjBOpkk1o52FUKI9mlyGImeMaX6he1KqWw8hM=";
++    buildMypyBoto3Package "connect" "1.42.88"
++      "sha256-bHySODAkvW9fefRoC193e7xSXhGEwMkELzugPCpG5uI=";
  
-   pythonRelaxDeps = [
+   mypy-boto3-connect-contact-lens =
+     buildMypyBoto3Package "connect-contact-lens" "1.42.3"
