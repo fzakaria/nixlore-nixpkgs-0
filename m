@@ -1,74 +1,51 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.atdml: init at 4.0.0
-Date: Thu, 26 Mar 2026 17:01:03 +0000
-Message-ID: <503797.patch.df96a914b43b@nixpkgs.nixlore.dev>
-In-Reply-To: <503797@nixpkgs.nixlore.dev>
-References: <503797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.4.3-nightly.dd56a3a-unstable-2026-03-20 -> 0.4.3-nightly.0a18692-unstable-2026-03-24
+Date: Thu, 26 Mar 2026 17:03:38 +0000
+Message-ID: <503784.c4136655883@nixpkgs.nixlore.dev>
+In-Reply-To: <503784@nixpkgs.nixlore.dev>
+References: <503784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503797/commits/df96a914b43b683d6633baff01d86096309e3ec8
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503784#issuecomment-4136655883
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/atdgen/runtime.nix          |  2 --
- .../ocaml-modules/atdml/default.nix           | 21 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 3 files changed, 23 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/atdml/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/atdgen/runtime.nix b/pkgs/development/ocaml-modules/atdgen/runtime.nix
-index 4531dce25bb9..9da7797462b7 100644
---- a/pkgs/development/ocaml-modules/atdgen/runtime.nix
-+++ b/pkgs/development/ocaml-modules/atdgen/runtime.nix
-@@ -9,8 +9,6 @@ buildDunePackage {
-   pname = "atdgen-runtime";
-   inherit (atdgen-codec-runtime) version src;
- 
--  minimalOCamlVersion = "4.08";
--
-   propagatedBuildInputs = [
-     biniou
-     yojson
-diff --git a/pkgs/development/ocaml-modules/atdml/default.nix b/pkgs/development/ocaml-modules/atdml/default.nix
-new file mode 100644
-index 000000000000..1b45f276222b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/atdml/default.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  buildDunePackage,
-+  atd,
-+  cmdliner,
-+}:
-+
-+buildDunePackage {
-+  pname = "atdml";
-+  inherit (atd) version src;
-+
-+  buildInputs = [ cmdliner ];
-+
-+  propagatedBuildInputs = [ atd ];
-+
-+  meta = atd.meta // {
-+    description = "Simplified OCaml JSON serializers using the Yojson AST";
-+    maintainers = [ lib.maintainers.vbgl ];
-+    mainProgram = "atdml";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 95a89ab20a77..e979158c72a1 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -76,6 +76,8 @@ let
- 
-         atdgen-runtime = callPackage ../development/ocaml-modules/atdgen/runtime.nix { };
- 
-+        atdml = callPackage ../development/ocaml-modules/atdml { };
-+
-         augeas = callPackage ../development/ocaml-modules/augeas {
-           inherit (pkgs) augeas;
-         };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503784`
+Commit: [`134c91e56f5aa1016eaad69e920063982f75b1d9`](https://github.com/NixOS/nixpkgs/commit/134c91e56f5aa1016eaad69e920063982f75b1d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/134c91e56f5aa1016eaad69e920063982f75b1d9..pull/503784/head))
+Merge: [`0be59f39ffdbce313fd59be959da8857c296ced1`](https://github.com/NixOS/nixpkgs/commit/0be59f39ffdbce313fd59be959da8857c296ced1)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/23605680903
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
