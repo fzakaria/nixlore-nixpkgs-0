@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint-postgres: 3.0.5 -> 3.1.0a4
-Date: Thu, 26 Mar 2026 21:51:00 +0000
-Message-ID: <503854.c4138500993@nixpkgs.nixlore.dev>
-In-Reply-To: <503854@nixpkgs.nixlore.dev>
-References: <503854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.libnvshmem: 3.4.5-0 -> 3.6.5-0
+Date: Thu, 26 Mar 2026 21:56:58 +0000
+Message-ID: <503855.c4138558822@nixpkgs.nixlore.dev>
+In-Reply-To: <503855@nixpkgs.nixlore.dev>
+References: <503855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503854#issuecomment-4138500993
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503855#issuecomment-4138558822
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,140 +16,80 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 503854`
-Commit: `8c029e7be0719e08de62aa64859b69bb44a188c7`
+Command: `nixpkgs-review pr 503855 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `02e32e37db8585cbc70020c83872e77fcb2a0d21`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 12 packages failed to build:
 
-- python313Packages.executorch
-- python313Packages.executorch.dist
+- python313Packages.torch-bin
+- python313Packages.torch-bin.dist
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+- python314Packages.torch-bin
+- python314Packages.torch-bin.dist
+- python314Packages.torchaudio-bin
+- python314Packages.torchaudio-bin.dist
+- python314Packages.torchvision-bin
+- python314Packages.torchvision-bin.dist
 
-  :white_check_mark: 98 packages built:
+  :white_check_mark: 6 packages built:
 
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mlflow-server
-- mlflow-server.dist
-- open-webui
-- open-webui.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-anthropic.dist
-- python314Packages.langchain-aws
-- python314Packages.langchain-aws.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langchain.dist
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-postgres.dist
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-cli.dist
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-prebuilt.dist
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-runtime-inmem.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.langgraph.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
-- python314Packages.mmcv
-- python314Packages.mmcv.dist
-- python314Packages.mmengine
-- python314Packages.mmengine.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
+- cudaPackages.libcublasmp
+- cudaPackages.libcublasmp.dev
+- cudaPackages.libcublasmp.include
+- cudaPackages.libcublasmp.lib
+- cudaPackages.libnvshmem
+- nixpkgs-manual
 
 ---
 
 Error logs: `x86_64-linux`
 
-python313Packages.executorch
-<pre>[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-pad/xx-pad-p4-scalar-u16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-transposev/xx-transposev-1x1-scalar-memcpy.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-4.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-8.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-32.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/vlog.c.o
-[ 97%] Linking C static library libxnnpack-microkernels-prod.a
-[ 97%] Built target xnnpack-microkernels-prod
-[ 97%] Linking CXX static library liboptimized_portable_kernels.a
-[ 97%] Built target optimized_portable_kernels
-make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
-make: *** [Makefile:221: portable_lib] Error 2
-error: command &#x27;/nix/store/icvzm2c26fawcwhqi1krpk2vcknkjm16-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
+python313Packages.torch-bin
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for torch-2.10.0-cp313-cp313-linux_x86_64.whl
+  - fsspec not installed
+  - cuda-bindings==12.9.4 not satisfied by version 12.8.0
+  - nvidia-cuda-nvrtc-cu12 not installed
+  - nvidia-cuda-runtime-cu12 not installed
+  - nvidia-cuda-cupti-cu12 not installed
+  - nvidia-cudnn-cu12 not installed
+  - nvidia-cublas-cu12 not installed
+  - nvidia-cufft-cu12 not installed
+  - nvidia-curand-cu12 not installed
+  - nvidia-cusolver-cu12 not installed
+  - nvidia-cusparse-cu12 not installed
+  - nvidia-cusparselt-cu12 not installed
+  - nvidia-nccl-cu12 not installed
+  - nvidia-nvshmem-cu12 not installed
+  - nvidia-nvtx-cu12 not installed
+  - nvidia-nvjitlink-cu12 not installed
+  - nvidia-cufile-cu12 not installed</pre>
 
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+python314Packages.torch-bin
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for torch-2.10.0-cp314-cp314-linux_x86_64.whl
+  - fsspec not installed
+  - cuda-bindings==12.9.4 not satisfied by version 12.8.0
+  - nvidia-cuda-nvrtc-cu12 not installed
+  - nvidia-cuda-runtime-cu12 not installed
+  - nvidia-cuda-cupti-cu12 not installed
+  - nvidia-cudnn-cu12 not installed
+  - nvidia-cublas-cu12 not installed
+  - nvidia-cufft-cu12 not installed
+  - nvidia-curand-cu12 not installed
+  - nvidia-cusolver-cu12 not installed
+  - nvidia-cusparse-cu12 not installed
+  - nvidia-cusparselt-cu12 not installed
+  - nvidia-nccl-cu12 not installed
+  - nvidia-nvshmem-cu12 not installed
+  - nvidia-nvtx-cu12 not installed
+  - nvidia-nvjitlink-cu12 not installed
+  - nvidia-cufile-cu12 not installed</pre>
