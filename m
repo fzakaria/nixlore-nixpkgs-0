@@ -1,49 +1,41 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildLuarocksPackage: fix wrapping lua package binaries
-Date: Thu, 26 Mar 2026 15:45:26 +0000
-Message-ID: <503777.patch.385a6721be3a@nixpkgs.nixlore.dev>
-In-Reply-To: <503777@nixpkgs.nixlore.dev>
-References: <503777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.rainbow-delimiters-nvim: 0.10.0 -> 0.11.0
+Date: Thu, 26 Mar 2026 15:47:02 +0000
+Message-ID: <503768.c4136113298@nixpkgs.nixlore.dev>
+In-Reply-To: <503768@nixpkgs.nixlore.dev>
+References: <503768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503777/commits/385a6721be3a5ee7bd098ea041ec6076bcabf73d
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503768#issuecomment-4136113298
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lua-5/wrap.sh | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/lua-5/wrap.sh b/pkgs/development/interpreters/lua-5/wrap.sh
-index 47b82279c17c..13d6dd6c625c 100644
---- a/pkgs/development/interpreters/lua-5/wrap.sh
-+++ b/pkgs/development/interpreters/lua-5/wrap.sh
-@@ -31,13 +31,15 @@ wrapLuaProgramsIn() {
-     if head -n1 "$f" | grep -q '#!.*'; then
-         # Cross-compilation hack: exec '/nix/store/...-lua-.../bin/lua' execute
-         # the host lua
-+        # NOTE: We don't --replace-fail, because this hook is also used
-+        # on Lua packages' wrapped binaries.
-         substituteInPlace "$f" \
--          --replace-fail "@luaBuild@" "@luaHost@"
-+          --replace-quiet "@luaBuild@" "@luaHost@"
-         # Build platform's Luarocks writes scripts that reference luarocks
-         # itself in them, so we fix these references to reference the host
-         # platform's luarocks.
-         substituteInPlace "$f" \
--          --replace-fail "@luarocksBuild@" "@luarocksHost@"
-+          --replace-quiet "@luarocksBuild@" "@luarocksHost@"
-     fi
- 
-     # wrapProgram creates the executable shell script described
-@@ -60,7 +62,7 @@ wrapLuaProgramsIn() {
- 
-     # Same as above, but now for the wrapper script
-     substituteInPlace "$f" \
--      --replace-fail "@luarocksBuild@" "@luarocksHost@"
-+      --replace-quiet "@luarocksBuild@" "@luarocksHost@"
- 
-   done
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503768`
+Commit: `56e60b65191c99b0781a6f1d3b87d03563feb855`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.rainbow-delimiters-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.rainbow-delimiters-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.rainbow-delimiters-nvim
