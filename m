@@ -1,30 +1,24 @@
-From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-msrv: add chrjabs as maintainer
-Date: Thu, 26 Mar 2026 08:26:45 +0000
-Message-ID: <503671.patch.648894b9d1ba@nixpkgs.nixlore.dev>
-In-Reply-To: <503671@nixpkgs.nixlore.dev>
-References: <503671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.devpi-ldap: 2.1.1-unstable-2026-01-22 -> 2.1.1
+Date: Thu, 26 Mar 2026 08:27:42 +0000
+Message-ID: <503571.rc2993228391@nixpkgs.nixlore.dev>
+In-Reply-To: <503571.patch.9945849bf1af@nixpkgs.nixlore.dev>
+References: <503571@nixpkgs.nixlore.dev> <503571.patch.9945849bf1af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503671/commits/648894b9d1ba7b474e215187d04480c2afffbba0
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503571#discussion_r2993228391
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-msrv/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -21,7 +21,7 @@
+>  
+>  buildPythonPackage (finalAttrs: {
+>    pname = "devpi-ldap";
+> -  version = "2.1.1-unstable-2026-01-22";
+> +  version = "2.1.1";
 
-diff --git a/pkgs/by-name/ca/cargo-msrv/package.nix b/pkgs/by-name/ca/cargo-msrv/package.nix
-index 18ce5dd0a799..cbf8b8d4481f 100644
---- a/pkgs/by-name/ca/cargo-msrv/package.nix
-+++ b/pkgs/by-name/ca/cargo-msrv/package.nix
-@@ -53,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       otavio
-       matthiasbeyer
-+      chrjabs
-     ];
-   };
- })
+1. this is a downgrade
+2. the version is changed without hash-change
