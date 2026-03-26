@@ -1,15 +1,17 @@
-From: "twaldecker" <twaldecker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
-Date: Thu, 26 Mar 2026 16:10:27 +0000
-Message-ID: <496845.r4015528680@nixpkgs.nixlore.dev>
-In-Reply-To: <496845@nixpkgs.nixlore.dev>
-References: <496845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: init at 2026.2.2
+Date: Thu, 26 Mar 2026 16:33:51 +0000
+Message-ID: <497013.r4015685163@nixpkgs.nixlore.dev>
+In-Reply-To: <497013@nixpkgs.nixlore.dev>
+References: <497013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496845#pullrequestreview-4015528680
-X-GitHub-Login: twaldecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497013#pullrequestreview-4015685163
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
