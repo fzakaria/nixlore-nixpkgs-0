@@ -1,96 +1,136 @@
 From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.lua-https: init at 0-unstable-2025-02-28
-Date: Thu, 26 Mar 2026 01:57:00 +0000
-Message-ID: <503561.patch.413c3a424518@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chains: init at 1.6.3
+Date: Thu, 26 Mar 2026 01:57:01 +0000
+Message-ID: <503561.patch.eae484f4e897@nixpkgs.nixlore.dev>
 In-Reply-To: <503561@nixpkgs.nixlore.dev>
 References: <503561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561/commits/413c3a424518f9a5001df1e60a231f1a2c29039c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561/commits/eae484f4e897dbf33bc844c8c544444164748fd3
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lua-modules/lua-https/default.nix         | 57 +++++++++++++++++++
- pkgs/top-level/lua-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/lua-modules/lua-https/default.nix
+ pkgs/by-name/ch/chains/package.nix | 111 +++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chains/package.nix
 
-diff --git a/pkgs/development/lua-modules/lua-https/default.nix b/pkgs/development/lua-modules/lua-https/default.nix
+diff --git a/pkgs/by-name/ch/chains/package.nix b/pkgs/by-name/ch/chains/package.nix
 new file mode 100644
-index 000000000000..356a5fffac6e
+index 000000000000..656569de95a4
 --- /dev/null
-+++ b/pkgs/development/lua-modules/lua-https/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/ch/chains/package.nix
+@@ -0,0 +1,111 @@
 +{
 +  lib,
-+  buildLuaPackage,
-+  writeScript,
-+  fetchFromGitHub,
-+  cmake,
-+  lua,
++  stdenvNoCC,
++  runCommand,
++  fetchurl,
 +  curl,
++  cacert,
++  oath-toolkit,
++  _7zz,
++  love,
++  luajit,
++  makeWrapper,
++  desktopToDarwinBundle,
++  demoSrc ? false,
 +}:
 +
-+buildLuaPackage rec {
-+  pname = "lua-https";
-+  version = "0-unstable-2025-02-28";
++let
++  stdenv = stdenvNoCC;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "chains";
++  version = "1.6.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "love2d";
-+    repo = "lua-https";
-+    rev = "e1b77046dd3cf1a9f61ddeb63cb39d47c844c089";
-+    hash = "sha256-NQVB5ncw2bYJEHPQtBXqCdwp6FdQ4SJ/x97fasE5z0A=";
-+  };
++  src =
++    if demoSrc then
++      fetchurl {
++        url = "https://web.archive.org/web/20260325231350/https://2dengine.com/files/chains/chains-demo.appimage";
++        hash = "sha256-tFEQFdL+249LPEcJEUSxJ8FWmHzBo9hHMZUrxVcSRuU=";
++      }
++    else
++      runCommand "fetch-chains"
++        {
++          name = "chains.appimage";
++          nativeBuildInputs = [
++            curl
++            cacert
++            oath-toolkit
++          ];
++          impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++            "NIX_2DENGINE_USERNAME"
++            "NIX_2DENGINE_PASSWORD"
++            "NIX_2DENGINE_AUTHENTICATOR_KEY"
++          ];
++          outputHashAlgo = "sha256";
++          outputHashMode = "flat";
++          outputHash = "sha256-gyDQMfwpZ5KF4LMnkpbiZ64aHLeKRszu6rIklXiPDHM=";
++        }
++        ''
++          if [[ -z "$NIX_2DENGINE_USERNAME" || -z "$NIX_2DENGINE_PASSWORD" || -z "$NIX_2DENGINE_AUTHENTICATOR_KEY" ]]; then
++            echo "" >&2
++            echo "***" >&2
++            echo "To authenticate on 2denging.com, set the following environment variables" >&2
++            echo "for the Nix builder process (nix-daemon in the multiuser case):" >&2
++            echo "NIX_2DENGINE_USERNAME, NIX_2DENGINE_PASSWORD, and NIX_2DENGINE_AUTHENTICATOR_KEY." >&2
++            echo "Alternatively, download the game manually on ${finalAttrs.meta.downloadPage}," >&2
++            echo "and then add the downloaded file to the Nix store using" >&2
++            echo "nix-store --add-fixed sha256 ${finalAttrs.src.name}" >&2
++            echo "Alternatively, build `chains.override { demoSrc = true; }` instead." >&2
++            echo "***" >&2
++            echo "" >&2
++            exit 1
++          fi
 +
-+  strictDeps = true;
++          cookie_jar=$(mktemp)
++          curl -s -X POST "https://2dengine.com/signin/$NIX_2DENGINE_USERNAME" \
++            -d "username=$NIX_2DENGINE_USERNAME" \
++            -d "password=$NIX_2DENGINE_PASSWORD" \
++            -d "otp=$(oathtool --totp -b "$NIX_2DENGINE_AUTHENTICATOR_KEY")" \
++            -c "$cookie_jar" \
++            -o /dev/null
++          curl -L -b "$cookie_jar" "https://2dengine.com/files/chains/chains.appimage" -o "$out"
++          rm "$cookie_jar"
++        '';
 +
-+  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    _7zz
++    makeWrapper
++  ]
++  ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
 +
-+  buildInputs = [
-+    lua
-+    curl
-+  ];
++  unpackCmd = ''
++    7zz x $curSrc -osource
++    7zz x source/usr/bin/chains -osource/chains.love.dir
++  '';
 +
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}/lib/lua/${lua.luaversion}")
-+    (lib.cmakeFeature "LIBRARY_LOADER" "linktime")
-+    (lib.cmakeBool "USE_CURL_BACKEND" true) # off by default on darwin
-+    (lib.cmakeBool "USE_OPENSSL_BACKEND" false) # on by default on linux, but incompatible with linktime library loader
-+    (lib.cmakeBool "USE_NSURL_BACKEND" false) # on by default on darwin
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  passthru.updateScript = writeScript "update.sh" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl jq common-updater-scripts
++    mkdir -p $out/share
++    cp -ar usr/share/{applications,icons} $out/share
++    rm -r $out/share/icons/hicolor/scalable # application-x-love-game.svg
++    cp -ar chains.love.dir $out/share/chains
++    makeWrapper ${lib.getExe (love.override { inherit luajit; })} $out/bin/chains \
++      --add-flags $out/share/chains \
++      --add-flags --fused \
++      --prefix LUA_CPATH ';' "${luajit.pkgs.getLuaCPath luajit.pkgs.lua-https}"
 +
-+    set -euo pipefail
-+
-+    response=$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL "https://api.github.com/repos/${src.owner}/${src.repo}/commits?per_page=1")
-+    rev=$(echo "$response" | jq -r '.[0].sha')
-+    date=$(echo "$response" | jq -r '.[0].commit.committer.date' | cut -c1-10)
-+    update-source-version luaPackages.lua-https 0-unstable-$date --rev=$rev
++    runHook postInstall
 +  '';
 +
 +  meta = {
-+    homepage = "https://love2d.org/wiki/lua-https";
-+    description = "Simple Lua HTTPS module using native platform backends specifically written for LÖVE 12.0";
-+    license = lib.licenses.zlib;
++    description = "Puzzle game with a unique feel and distinctive vector graphics style";
++    homepage = "https://2dengine.com/game/chains";
++    downloadPage = "https://2dengine.com/game/chains";
++    changelog = "https://2dengine.com/notices/chains";
++    platforms = love.meta.platforms;
++    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ ulysseszhan ];
++    mainProgram = "chains";
 +  };
-+}
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 27dac458b558..39ad1b19d443 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -113,6 +113,8 @@ rec {
- 
-   image-nvim = callPackage ../development/lua-modules/image-nvim { };
- 
-+  lua-https = callPackage ../development/lua-modules/lua-https { };
-+
-   lua-pam = callPackage (
-     {
-       fetchFromGitHub,
++})
