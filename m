@@ -1,30 +1,48 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] nixos/beszel: fix agent status check
-Date: Thu, 26 Mar 2026 20:55:36 +0000
-Message-ID: <503851.patch.aa5e8f45f674@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.llama-cloud: convert to finalAttrs
+Date: Thu, 26 Mar 2026 20:55:37 +0000
+Message-ID: <503851.patch.0b166068aa04@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/aa5e8f45f674be3108bdad0cd7249213dd4df0eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/0b166068aa045e6ad3d6b61512ebc3052363eb82
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/beszel.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/llama-cloud/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/beszel.nix b/nixos/tests/beszel.nix
-index d97108ac2c00..fbc6418c985a 100644
---- a/nixos/tests/beszel.nix
-+++ b/nixos/tests/beszel.nix
-@@ -114,6 +114,6 @@
-         agentHost.succeed("/run/current-system/specialisation/agent/bin/switch-to-configuration switch")
-         agentHost.wait_for_unit("beszel-agent.service")
-         agentHost.wait_until_succeeds("journalctl -eu beszel-agent --grep 'SSH connection established'")
--        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | grep agentHost')
-+        agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | jq -e \'.items[].status == "up"\' ')
-     '';
- }
+diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
+index 15ba862789b8..d33c235c3d60 100644
+--- a/pkgs/development/python-modules/llama-cloud/default.nix
++++ b/pkgs/development/python-modules/llama-cloud/default.nix
+@@ -5,16 +5,17 @@
+   httpx,
+   poetry-core,
+   pydantic,
++  anyio,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "llama-cloud";
+   version = "0.1.45";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "llama_cloud";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-FAJEAIzFcQ4xrpfGBDlzo6mWmlGw84FV+jOoQ0B46Ko=";
+   };
+ 
+@@ -36,4 +37,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
