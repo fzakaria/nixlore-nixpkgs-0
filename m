@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whenever: 0.9.5 -> 0.10.0b2
-Date: Thu, 26 Mar 2026 00:22:17 +0000
-Message-ID: <503531.merged.1774484537@nixpkgs.nixlore.dev>
-In-Reply-To: <503531@nixpkgs.nixlore.dev>
-References: <503531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnutar: enable strictDeps, cleanup
+Date: Thu, 26 Mar 2026 00:23:50 +0000
+Message-ID: <503199.r4010701736@nixpkgs.nixlore.dev>
+In-Reply-To: <503199@nixpkgs.nixlore.dev>
+References: <503199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503531
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199#pullrequestreview-4010701736
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14ea55c832d749bad45000d426cb169a92d55523.
+Changes requested.
+
+Putting a block on merging this until the "did you remove it from the stdenv" question to be answered.
