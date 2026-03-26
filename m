@@ -1,15 +1,15 @@
 From: "OpalBolt" <OpalBolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] dprint: 0.53.2 -> 0.54.0 (#508796)
-Date: Thu, 26 Mar 2026 05:40:21 +0000
-Message-ID: <503601.patch.4b6d2cf2be9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] uboot: 2025.10 -> 2026.01 (#505203)
+Date: Thu, 26 Mar 2026 05:40:22 +0000
+Message-ID: <503601.patch.b6a81b2f39a9@nixpkgs.nixlore.dev>
 In-Reply-To: <503601@nixpkgs.nixlore.dev>
 References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/4b6d2cf2be9d5cbce0b2a847516f6d9900fbd7df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601/commits/b6a81b2f39a9591e5ef13a8f76eb7062f8b027ea
 X-GitHub-Login: OpalBolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4b6d2cf2be9d5cbce0b2a847516f6d9900fbd7df is a merge and has no patch of its own.]
+[nixlore: commit b6a81b2f39a9591e5ef13a8f76eb7062f8b027ea is a merge and has no patch of its own.]
