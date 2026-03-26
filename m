@@ -1,17 +1,33 @@
-From: "lveneris" <lveneris@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Thu, 26 Mar 2026 16:54:00 +0000
-Message-ID: <498572.c4136589786@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shelfmark: init at 1.2.0, add NixOS module and test
+Date: Thu, 26 Mar 2026 18:53:52 +0000
+Message-ID: <498942.rc2997031809@nixpkgs.nixlore.dev>
+In-Reply-To: <498942.patch.3757b61622b8@nixpkgs.nixlore.dev>
+References: <498942@nixpkgs.nixlore.dev> <498942.patch.3757b61622b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4136589786
-X-GitHub-Login: lveneris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r2997031809
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be happy to become a maintainer of this package as well, but I am not a committer, so hopefully Heitor is still interested. Otherwise, I guess I'll have to find one.
+> diff --git a/nixos/modules/services/misc/shelfmark.nix b/nixos/modules/services/misc/shelfmark.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +{
+> +  options.services.shelfmark = {
+> +
+> +    enable = lib.mkEnableOption "Shelfmark, a self-hosted book and audiobook search and download interface";
+> +
+> +    package = lib.mkPackageOption pkgs "shelfmark" { };
+> +
+> +    host = lib.mkOption {
 
-As for maintenance burdens, if the `update-info.mjs` script is still used, it could be updated to minimize the impact. In any case, I look forward to hearing from the Chromium maintainers.
+```suggestion
+    environment = lib.mkOption {
+      type = types.submodule {
+        freeformType = lib.types.attrsOf lib.types.str;
+        options = {
+          FLASK_HOST = lib.mkOption {
+```
