@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcv: 0.3.1 -> 0.3.2
-Date: Thu, 26 Mar 2026 22:58:19 +0000
-Message-ID: <503880.patch.b43e61de7df7@nixpkgs.nixlore.dev>
-In-Reply-To: <503880@nixpkgs.nixlore.dev>
-References: <503880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.atomman: fix build
+Date: Thu, 26 Mar 2026 22:58:52 +0000
+Message-ID: <503614.r4017886271@nixpkgs.nixlore.dev>
+In-Reply-To: <503614@nixpkgs.nixlore.dev>
+References: <503614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503880/commits/b43e61de7df715f1475fed30d25449a96447c2c8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503614#pullrequestreview-4017886271
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33fd533838e168b909435393e7d296aadd0ce0b9)
----
- pkgs/by-name/dc/dcv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[This](https://hydra.nixos.org/build/322403997) is a symfc build failure, isn't it? FWICT, atomman doesn't directly depend on spglib, only transitively.
 
-diff --git a/pkgs/by-name/dc/dcv/package.nix b/pkgs/by-name/dc/dcv/package.nix
-index 870f3b715247..2d024c2a43eb 100644
---- a/pkgs/by-name/dc/dcv/package.nix
-+++ b/pkgs/by-name/dc/dcv/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dcv";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "tokuhirom";
-     repo = "dcv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OwfGZq+ce6RNb5dhNHsQ15iMPoEp7QlaYIUVYIiVqmI=";
-+    hash = "sha256-j2cr0GaOEHc1qlvlfYkP2ggcrbalKLdMnN54MFfrb5s=";
-   };
- 
--  vendorHash = "sha256-xwTPb+eGsisYB9Jy7rG9tQlIbnKWTbAdXqJBsjB0YK0=";
-+  vendorHash = "sha256-IHDrGT14wV5/36V/NhyeBEL3h9CGVpvlHqunF/Urw0E=";
- 
-   # Don't use the vendored dependencies as they are out of sync with go.mod
-   # Instead, let Go download dependencies through the module proxy
+And the `ModuleNotFoundError: No module named 'spglib.spglib'` was fixed in symfc 1.6.1:
+- #503512
+- [Upstream commit](https://github.com/symfc/symfc/commit/d74870e69b7f370c6e642de5697618864e66b99d) that I think fixed it
