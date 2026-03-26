@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] natscli: 0.3.1 -> 0.3.2
-Date: Thu, 26 Mar 2026 03:02:51 +0000
-Message-ID: <503577.patch.385433d5cdc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] hugo: 0.158.0 -> 0.159.0
+Date: Thu, 26 Mar 2026 03:02:52 +0000
+Message-ID: <503577.patch.c3b70ef7de6d@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/385433d5cdc1b697ed1953e362b0a5dcb8a2448f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/c3b70ef7de6dedf7bea61672ca0892d6d12f538e
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/natscli/package.nix | 6 +++---
+ pkgs/by-name/hu/hugo/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/na/natscli/package.nix b/pkgs/by-name/na/natscli/package.nix
-index 93fcf7b62394..f2d5a61eb804 100644
---- a/pkgs/by-name/na/natscli/package.nix
-+++ b/pkgs/by-name/na/natscli/package.nix
-@@ -7,17 +7,17 @@
+diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+index 3de3901492ed..a0d45e357986 100644
+--- a/pkgs/by-name/hu/hugo/package.nix
++++ b/pkgs/by-name/hu/hugo/package.nix
+@@ -11,16 +11,16 @@
  
  buildGoModule (finalAttrs: {
-   pname = "natscli";
--  version = "0.3.1";
-+  version = "0.3.2";
+   pname = "hugo";
+-  version = "0.158.0";
++  version = "0.159.0";
  
    src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "natscli";
+     owner = "gohugoio";
+     repo = "hugo";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Y68AnYHud7tUVwd7+3/XmuQcyzFWVrh3UlKQ7uvsDxE=";
-+    hash = "sha256-RvAmILkVPGZ5NS50uXN2dUfelwIelSpgPpOaZJMpjWs=";
+-    hash = "sha256-7/zrJdoJVDVHt/2qKPkfrxjxMMpB2F2i0fCXZLkd7gw=";
++    hash = "sha256-R+XUgATk6KHaQ+hTIbFSHEzC0VIzaVLna0mMGDRZILw=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-nPdLCRhTbj1gBm1oXOM3tUEYk5iwBS6lpzfY8fqoMBM=";
-+  vendorHash = "sha256-YjSURSY0oLdQWyBWoMe8V0sOrB2TXwmis/QUdB7T8E4=";
+-  vendorHash = "sha256-StGdZ1FP6906jFbqoYQgrbEOx1YPCsqE+01ITQgtaEU=";
++  vendorHash = "sha256-qAZ+EnU1Yaom8QHjaMoAJSaN7HslNpwifmBMlgnmmAE=";
  
-   subPackages = [ "nats" ];
- 
+   checkFlags =
+     let
