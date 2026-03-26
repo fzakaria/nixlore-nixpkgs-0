@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lveneris" <lveneris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wivrn: remove defaultRuntime
-Date: Thu, 26 Mar 2026 15:26:42 +0000
-Message-ID: <498724.c4135957804@nixpkgs.nixlore.dev>
-In-Reply-To: <498724@nixpkgs.nixlore.dev>
-References: <498724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helium: init at 0.20.3
+Date: Thu, 26 Mar 2026 16:54:00 +0000
+Message-ID: <498572.c4136589786@nixpkgs.nixlore.dev>
+In-Reply-To: <498572@nixpkgs.nixlore.dev>
+References: <498572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498724#issuecomment-4135957804
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4136589786
+X-GitHub-Login: lveneris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #503774
+I would be happy to become a maintainer of this package as well, but I am not a committer, so hopefully Heitor is still interested. Otherwise, I guess I'll have to find one.
+
+As for maintenance burdens, if the `update-info.mjs` script is still used, it could be updated to minimize the impact. In any case, I look forward to hearing from the Chromium maintainers.
