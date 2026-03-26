@@ -1,38 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 146.0.7680.153-1 -> 146.0.7680.164-1
-Date: Thu, 26 Mar 2026 01:24:16 +0000
-Message-ID: <503550.r4010857468@nixpkgs.nixlore.dev>
-In-Reply-To: <503550@nixpkgs.nixlore.dev>
-References: <503550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlog: fix build
+Date: Thu, 26 Mar 2026 01:26:49 +0000
+Message-ID: <503293.r4010863614@nixpkgs.nixlore.dev>
+In-Reply-To: <503293@nixpkgs.nixlore.dev>
+References: <503293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503550#pullrequestreview-4010857468
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503293#pullrequestreview-4010863614
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/lhbqhw3k29jbpq7h8khpih8lvj85k5gq-vm-test-run-chromium-ungoogled
-~~~
+@MarcFontaine do you have any way to contact upstream? This package is using `gtk2` which we are gradually removing:
+- https://github.com/NixOS/nixpkgs/issues/410814
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503550`
-Commit: `0fc9a2a56709ea61b614261f76cc55924065a23c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
