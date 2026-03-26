@@ -1,48 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/tests: respect meta.hydraPlatforms
-Date: Thu, 26 Mar 2026 11:54:30 +0000
-Message-ID: <503721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/release: always add config.driver to `allDrivers`
+Date: Thu, 26 Mar 2026 11:54:31 +0000
+Message-ID: <503721.patch.924ddc550817@nixpkgs.nixlore.dev>
+In-Reply-To: <503721@nixpkgs.nixlore.dev>
+References: <503721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503721/commits/924ddc550817799a55ffd12f95310e622e2344cb
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation is to not build nspawn tests on hydra.nixos.org for the time being.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503721
-base-commit: 1820df290135f6dee9adfc73f7926102688ca138
+ nixos/release.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 0fcc22981be5..2778972742c9 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -59,7 +59,7 @@ let
+         callTest =
+           config:
+           if attrNamesOnly then
+-            hydraJob config.test
++            hydraJob config.driver
+           else
+             {
+               ${system} = hydraJob config.driver;
