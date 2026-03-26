@@ -1,15 +1,17 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: samba: nmbd crashes on startup
-Date: Thu, 26 Mar 2026 19:26:57 +0000
-Message-ID: <502964.c4137650419@nixpkgs.nixlore.dev>
-In-Reply-To: <502964@nixpkgs.nixlore.dev>
-References: <502964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beszel: fix agent status check
+Date: Thu, 26 Mar 2026 19:46:55 +0000
+Message-ID: <502990.r4016961969@nixpkgs.nixlore.dev>
+In-Reply-To: <502990@nixpkgs.nixlore.dev>
+References: <502990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502964#issuecomment-4137650419
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502990#pullrequestreview-4016961969
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that crash on my own configuration using nixpkgs 46db2e09e1d3f113a13c0d7b81e2f221c63b8ce9, with that same stack trace.
+Approved.
+
+Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
