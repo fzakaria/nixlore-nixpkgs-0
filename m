@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] libreoffice-fresh: 25.8.2.2 -> 26.2.1.2, libreoffice-still: 25.2.6.2 -> 25.8.5.2, libreoffice-collabora: 25.04.1-1 -> 25.04.9-4
-Date: Thu, 26 Mar 2026 21:07:24 +0000
-Message-ID: <502046.c4138210845@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 21:13:21 +0000
+Message-ID: <502046.c4138249103@nixpkgs.nixlore.dev>
 In-Reply-To: <502046@nixpkgs.nixlore.dev>
 References: <502046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502046#issuecomment-4138210845
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502046#issuecomment-4138249103
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait I am stupid, I mistyped and built the wrong commit
+That should do it (tm).
