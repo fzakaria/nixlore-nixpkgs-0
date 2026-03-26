@@ -1,15 +1,93 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.redgtech-api: init at 0.1.38
-Date: Thu, 26 Mar 2026 03:37:34 +0000
-Message-ID: <502722.merged.1774496254@nixpkgs.nixlore.dev>
-In-Reply-To: <502722@nixpkgs.nixlore.dev>
-References: <502722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
+Date: Thu, 26 Mar 2026 05:15:55 +0000
+Message-ID: <502829.c4131743191@nixpkgs.nixlore.dev>
+In-Reply-To: <502829@nixpkgs.nixlore.dev>
+References: <502829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502722
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502829#issuecomment-4131743191
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b6af7d1bc732665739591c90ee8612d1939d7a7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 502829`
+Commit: [`b56677f64b3d2e94e86e970650a987103309f013`](https://github.com/NixOS/nixpkgs/commit/b56677f64b3d2e94e86e970650a987103309f013) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b56677f64b3d2e94e86e970650a987103309f013..pull/502829/head))
+Merge: [`2f297e47bd257ae3ab320e85f8ff6eecb44d055d`](https://github.com/NixOS/nixpkgs/commit/2f297e47bd257ae3ab320e85f8ff6eecb44d055d)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/23578555794
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-502829-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/a12vw8r2w7yk64m8svxzjf5k8jykdmfh-nerdlog-1.10.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-502829-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/hgnqi251h1ibv6415j6vc18vpfac9b77-nerdlog-1.10.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-502829-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/cxmgy0ylqsi1vc1qshfqgglf9944r4hc-nerdlog-1.10.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-502829-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/zn2pxqa9zzzqn6jdzzgl3bhpas9d49px-nerdlog-1.10.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerdlog
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerdlog
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nerdlog
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nerdlog
