@@ -1,15 +1,15 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deezer-linux: init at 7.1.20
-Date: Sat, 21 Mar 2026 19:21:18 +0000
-Message-ID: <476531.closed.1774120878@nixpkgs.nixlore.dev>
-In-Reply-To: <476531@nixpkgs.nixlore.dev>
-References: <476531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-language-tools: VS Code ext in update script
+Date: Thu, 26 Mar 2026 00:42:35 +0000
+Message-ID: <476372.c4130763386@nixpkgs.nixlore.dev>
+In-Reply-To: <476372@nixpkgs.nixlore.dev>
+References: <476372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476531
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476372#issuecomment-4130763386
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+OK @ethancedwards8 sorry for the long delay, I've made the change you requested. Is this PR good to merge now?
