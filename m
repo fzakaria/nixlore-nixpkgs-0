@@ -1,15 +1,19 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devpi-web: 5.0.1 -> 5.0.2
-Date: Thu, 26 Mar 2026 09:08:33 +0000
-Message-ID: <501458.c4132895464@nixpkgs.nixlore.dev>
-In-Reply-To: <501458@nixpkgs.nixlore.dev>
-References: <501458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bodyclose: fix build
+Date: Thu, 26 Mar 2026 10:54:40 +0000
+Message-ID: <501192.c4133605756@nixpkgs.nixlore.dev>
+In-Reply-To: <501192@nixpkgs.nixlore.dev>
+References: <501192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501458#issuecomment-4132895464
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501192#issuecomment-4133605756
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the dev it's the sandbox, but I can't be sure, I don't have a way to test it myself. It's also a test that was just now added in this release that tests a feature that is not critical for operation as far as I understand it.
+@drupol 
+```
+error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "buildGo124Module" at /home/sigmanificient/repos/nixpkgs/pkgs/by-name/bo/bodyclose/package.nix:6, did you mean "buildGo123Module", "buildGo125Module" or "buildGo126Module"?'
+```
+:upside_down_face:
