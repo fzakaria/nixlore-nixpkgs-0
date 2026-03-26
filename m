@@ -1,19 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildLuarocksPackage: fix wrapping lua package binaries
-Date: Thu, 26 Mar 2026 16:27:22 +0000
-Message-ID: <503777.c4136402529@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 16:27:39 +0000
+Message-ID: <503777.c4136404493@nixpkgs.nixlore.dev>
 In-Reply-To: <503777@nixpkgs.nixlore.dev>
 References: <503777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503777#issuecomment-4136402529
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503777#issuecomment-4136404493
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should do `--replace-quiet` or `--replace-warn` instead of `--replace`
-> 
-> or check if substitution makes sense before attempting.
-
-I'll go with `--replace-quiet` for now - I don't think it should be a warning, as there's no expectation according to the LuaRocks RockSpec specifiaction for the `bin` to contain the path to a Lua interpreter (it could just be a simple shell script).
+@vcunat concerns with going straight to master or does this need to go through `staging-next` or something again?
