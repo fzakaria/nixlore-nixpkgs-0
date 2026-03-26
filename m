@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spotatui: 0.37.3 -> 0.38.0
-Date: Thu, 26 Mar 2026 10:37:14 +0000
-Message-ID: <503678.merged.1774521434@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2026 10:37:50 +0000
+Message-ID: <503678.c4133503916@nixpkgs.nixlore.dev>
 In-Reply-To: <503678@nixpkgs.nixlore.dev>
 References: <503678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503678#issuecomment-4133503916
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e141576935debcf1ea6a4fcf109113ba35e3fea5.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-503678-to-release-25.11 origin/release-25.11
+cd .worktree/backport-503678-to-release-25.11
+git switch --create backport-503678-to-release-25.11
+git cherry-pick -x 35961469ab4047460ce3daee004e5201cb11bfe1
+```
