@@ -1,38 +1,42 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nixosTests.nixos-rebuild-target-host: fix
-Date: Thu, 26 Mar 2026 03:03:40 +0000
-Message-ID: <503577.patch.3ee50e776046@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] tor: 0.4.9.5 -> 0.4.9.6
+Date: Thu, 26 Mar 2026 03:03:41 +0000
+Message-ID: <503577.patch.3205377804ef@nixpkgs.nixlore.dev>
 In-Reply-To: <503577@nixpkgs.nixlore.dev>
 References: <503577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/3ee50e77604656409569e5401f4fce65f240aea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503577/commits/3205377804ef27e8f57df9da8a60373fe1b6fff2
 X-GitHub-Login: xBLACKICEx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overlay is no longer needed/possible since #495501
----
- nixos/tests/nixos-rebuild-target-host.nix | 8 --------
- 1 file changed, 8 deletions(-)
+Release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.6/ReleaseNotes
+TROVE: https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE
 
-diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
-index 7351692fdfd9..c37c4ce2ee76 100644
---- a/nixos/tests/nixos-rebuild-target-host.nix
-+++ b/nixos/tests/nixos-rebuild-target-host.nix
-@@ -122,14 +122,6 @@
-                 forceInstall = true;
-               };
+This release fixes two security issues: TROVE-2026-003 (high severity)
+and TROVE-2026-004 (medium severity). It also includes several improved
+defense in depth measures and bug fixes.
+---
+ pkgs/by-name/to/tor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
+index 034771bef7f8..34cd1257f932 100644
+--- a/pkgs/by-name/to/tor/package.nix
++++ b/pkgs/by-name/to/tor/package.nix
+@@ -46,11 +46,11 @@ in
  
--              nixpkgs.overlays = [
--                (final: prev: {
--                  # Set tmpdir inside nixos-rebuild-ng to test
--                  # "Deploy works with very long TMPDIR"
--                  nixos-rebuild-ng = prev.nixos-rebuild-ng.override { withTmpdir = "/tmp"; };
--                })
--              ];
--
-               # this will be asserted
-               networking.hostName = "${hostname}";
-             }
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tor";
+-  version = "0.4.9.5";
++  version = "0.4.9.6";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-yUnC+Gs0jmSJGXb2seScF3ZVsj35cZMEm/G4zTCZ4Xk=";
++    hash = "sha256-qJq6lwUumWOmVLQN8tRr4H6Ka24k5UN5F/2BrNkKcBc=";
+   };
+ 
+   outputs = [
