@@ -1,61 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cookidoo-api: 0.15.0 -> 0.17.2
-Date: Thu, 26 Mar 2026 03:08:42 +0000
-Message-ID: <481150.c4131293197@nixpkgs.nixlore.dev>
-In-Reply-To: <481150@nixpkgs.nixlore.dev>
-References: <481150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets-filetote: 1.3.5 -> 1.3.6, migrate to uv-build
+Date: Thu, 26 Mar 2026 22:21:08 +0000
+Message-ID: <481370.c4138704038@nixpkgs.nixlore.dev>
+In-Reply-To: <481370@nixpkgs.nixlore.dev>
+References: <481370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481150#issuecomment-4131293197
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481370#issuecomment-4138704038
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481150`
-Commit: `0e8b63eb3858780a7e14c7369cf218463cfbfd21`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-component-tests.cookidoo
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.cookidoo-api
-- python313Packages.cookidoo-api.dist
-- python314Packages.cookidoo-api
-- python314Packages.cookidoo-api.dist
-- tests.home-assistant-component-tests.swiss_public_transport
-
----
-
-Error logs: `x86_64-linux`
-
-tests.home-assistant-component-tests.cookidoo
-<pre>ERROR tests/components/cookidoo/test_init.py::test_config_entry_not_ready[get_ingredient_items] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_config_entry_not_ready[get_additional_items] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_config_entry_not_ready_auth_error[None-ConfigEntryState.LOADED] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_config_entry_not_ready_auth_error[CookidooRequestException-ConfigEntryState.SETUP_RETRY] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_config_entry_not_ready_auth_error[CookidooAuthException-ConfigEntryState.SETUP_ERROR] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_migration_from[1-1-config_data0-None] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_migration_from[1-2-config_data1-sub_uuid] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_migration_from_with_error[1-1-config_data0-None-CookidooRequestException] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_init.py::test_migration_from_with_error[1-1-config_data1-None-CookidooAuthException] - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_sensor.py::test_setup - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_todo - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_update_ingredient - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_update_ingredient_exception - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_add_additional_item - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_add_additional_item_exception - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_update_additional_item - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_update_additional_item_exception - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_delete_additional_items - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-ERROR tests/components/cookidoo/test_todo.py::test_delete_additional_items_exception - TypeError: CookidooCalendarDayRecipe.__init__() missing 3 required position...
-======================== 2 warnings, 52 errors in 5.60s ========================</pre>
+lgtm
