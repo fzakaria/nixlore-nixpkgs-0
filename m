@@ -1,30 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: n8n has In-Process Memory Disclosure in its Task Runner
-Date: Thu, 26 Mar 2026 08:10:50 +0000
-Message-ID: <503662@nixpkgs.nixlore.dev>
+Subject: NATS has mTLS verify_and_map authentication bypass via incorrect Subject DN matching
+Date: Thu, 26 Mar 2026 08:10:52 +0000
+Message-ID: <503663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503663
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27496](https://nvd.nist.gov/vuln/detail/CVE-2026-27496)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0769)
-- affected package maintainers: cc @gepbird
+- [CVE-2026-33248](https://nvd.nist.gov/vuln/detail/CVE-2026-33248)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0770)
+- affected package maintainers: cc @swdunlop, @derekcollison
 
 ## Description
 
-n8n is an open source workflow automation platform. Prior to versions 1.123.22, 2.9.3, and 2.10.1, an authenticated user with permission to create or modify workflows could use the JavaScript Task Runner to allocate uninitialized memory buffers. Uninitialized buffers may contain residual data from the same Node.js process — including data from prior requests, tasks, secrets, or tokens — resulting in information disclosure of sensitive in-process data. Task Runners must be enabled using `N8N_RUNNERS_ENABLED=true`. In external runner mode, the impact is limited to data within the external runner process. The issue has been fixed in n8n versions 1.123.22, 2.10.1 , and 2.9.3. Users should upgrade to this version or later to remediate the vulnerability. If upgrading is not immediately possible, administrators should consider the following temporary mitigations: Limit workflow creation and editing permissions to fully trusted users only, and/or use external runner mode (`N8N_RUNNERS_MODE=external`) to isolate the runner process. These workarounds do not fully remediate the risk and should only be used as short-term mitigation measures.
+NATS-Server is a High-Performance server for NATS.io, a cloud and edge native messaging system. Prior to versions 2.11.15 and 2.12.6, when using mTLS for client identity, with `verify_and_map` to derive a NATS identity from the client certificate's Subject DN, certain patterns of RDN would not be correctly enforced, allowing for authentication bypass. This does require a valid certificate from a CA already trusted for client certificates, and `DN` naming patterns which the NATS maintainers consider highly unlikely. So this is an unlikely attack. Nonetheless, administrators who have been very sophisticated in their `DN` construction patterns might conceivably be impacted. Versions 2.11.15 and 2.12.6 contain a fix. As a workaround, developers should review their CA issuing practices.
+
+**4.2 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
 Affected packages
-- `n8n` (1.123.23@nixos-25.11, 2.10.4@nixos-unstable)
+- `nats-server` (2.12.3@nixos-25.11, 2.12.5@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/n8n-io/n8n/security/advisories/GHSA-xvh5-5qg4-x9qp
+Upstream advisory: https://github.com/nats-io/nats-server/security/advisories/GHSA-3f24-pcvm-5jqc
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/503662
+GitHub: https://github.com/NixOS/nixpkgs/issues/503663
