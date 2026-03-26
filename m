@@ -1,17 +1,18 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: 1.25.0 -> 1.27.8
-Date: Thu, 26 Mar 2026 18:12:40 +0000
-Message-ID: <503813.r4016352212@nixpkgs.nixlore.dev>
-In-Reply-To: <503813@nixpkgs.nixlore.dev>
-References: <503813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.3.2 -> 9.3.3
+Date: Thu, 26 Mar 2026 18:13:06 +0000
+Message-ID: <503780.c4137170703@nixpkgs.nixlore.dev>
+In-Reply-To: <503780@nixpkgs.nixlore.dev>
+References: <503780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503813#pullrequestreview-4016352212
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503780#issuecomment-4137170703
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> ~~Maybe we need to add some new dependencies.~~
+> Looks good—Meson found Freetype—but I’m puzzled as to how it’s being introduced.
 
-Reviewed-by: supermarin <supermarin@users.noreply.github.com>
+Probably propagated from one of the existing deps. Might be better to add it explicitly indeed.
