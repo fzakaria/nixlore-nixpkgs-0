@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghgrab: 1.1.0 -> 1.2.0
-Date: Thu, 26 Mar 2026 22:47:40 +0000
-Message-ID: <503876.patch.33e285e89d1e@nixpkgs.nixlore.dev>
-In-Reply-To: <503876@nixpkgs.nixlore.dev>
-References: <503876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.blackjax: 1.3 -> 1.4
+Date: Thu, 26 Mar 2026 22:51:18 +0000
+Message-ID: <503850.c4138828879@nixpkgs.nixlore.dev>
+In-Reply-To: <503850@nixpkgs.nixlore.dev>
+References: <503850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503876/commits/33e285e89d1edb80a652d7e05dff80ffd431b06c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503850#issuecomment-4138828879
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghgrab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-index 1d360bd32066..cbc2b6fc5b4f 100644
---- a/pkgs/by-name/gh/ghgrab/package.nix
-+++ b/pkgs/by-name/gh/ghgrab/package.nix
-@@ -8,16 +8,16 @@
- # note: upstream has a flake
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ghgrab";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "abhixdd";
-     repo = "ghgrab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-09+DI1/jKfcbPNB1rUyXtu642TuU7z9UBbQllg9uoQM=";
-+    hash = "sha256-eXyLIrXsMV1p6xicKA5QNRPc4pkBdVM+fovOSaJT9/8=";
-   };
- 
--  cargoHash = "sha256-9o5AQxe/G5Yc6T/Ogtvq1N32t2eM8jAKt6CIvNBzX70=";
-+  cargoHash = "sha256-mYOl2yI6D6c7Xs8ABFnRazyQZYQJCElXqvqQUET0zEc=";
- 
-   # fails on darwin
-   # https://github.com/abhixdd/ghgrab/issues/31
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503850`
+Commit: `49c11d92142613f4fb617988db8cca39ce11a7a9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.bambi
+- python313Packages.bambi.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python314Packages.blackjax
+- python314Packages.blackjax.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.bambi
+- python313Packages.bambi.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python314Packages.blackjax
+- python314Packages.blackjax.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python314Packages.blackjax
+- python314Packages.blackjax.dist
