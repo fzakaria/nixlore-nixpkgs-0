@@ -1,22 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-custodian: fix build
-Date: Thu, 26 Mar 2026 22:29:31 +0000
-Message-ID: <503603.r4017698270@nixpkgs.nixlore.dev>
-In-Reply-To: <503603@nixpkgs.nixlore.dev>
-References: <503603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprspace: 0.12.0 -> 0.13.1
+Date: Thu, 26 Mar 2026 22:30:21 +0000
+Message-ID: <503815.c4138743870@nixpkgs.nixlore.dev>
+In-Reply-To: <503815@nixpkgs.nixlore.dev>
+References: <503815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503603#pullrequestreview-4017698270
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503815#issuecomment-4138743870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Gerg-L wants to merge this PR.
 
-- Diff LGTM
-- Looking at the [tabulate 0.10.0 changelog](https://github.com/astanin/python-tabulate/blob/v0.10.0/CHANGELOG), relaxing the version should be fine
-- Verified basic functionality of the CLI (`custodian --help`, `custodian schema`, `custodian version`)
-- Verified that `cloud-custodian` builds on `x86_64-linux`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Gerg-L is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gerg-L is a maintainer of all touched packages.
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
