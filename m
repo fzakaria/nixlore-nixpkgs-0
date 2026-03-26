@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx-rearmed: 0-unstable-2026-03-16 -> 0-unstable-2026-03-21
-Date: Thu, 26 Mar 2026 07:05:15 +0000
-Message-ID: <503625.patch.29d6d36f4abe@nixpkgs.nixlore.dev>
-In-Reply-To: <503625@nixpkgs.nixlore.dev>
-References: <503625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.83 -> 2.1.84
+Date: Thu, 26 Mar 2026 07:05:29 +0000
+Message-ID: <503622.c4132207381@nixpkgs.nixlore.dev>
+In-Reply-To: <503622@nixpkgs.nixlore.dev>
+References: <503622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503625/commits/29d6d36f4abe2aa48716b712c301f040764e6d78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503622#issuecomment-4132207381
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-index b2f9fe77969c..5e5081b0090f 100644
---- a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-+++ b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx-rearmed";
--  version = "0-unstable-2026-03-16";
-+  version = "0-unstable-2026-03-21";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "pcsx_rearmed";
--    rev = "4dfc616b9389f9997d1f2afcb9e61023b87c12c7";
--    hash = "sha256-UVgCeA4+I+7vA0DHgfDUt8Vbg37xnu/lfoRcZmnQ21w=";
-+    rev = "80bc0e4784e8e8ce98c02f6802484577f28be3cc";
-+    hash = "sha256-GIqbWH48snEbiiZKVk2z7H8QXZZwvkAHJxGBHwAJJts=";
-   };
- 
-   dontConfigure = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503622`
+Commit: [`f075fff281268e0c6c55ca3f5a64f6be923312d7`](https://github.com/NixOS/nixpkgs/commit/f075fff281268e0c6c55ca3f5a64f6be923312d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f075fff281268e0c6c55ca3f5a64f6be923312d7..pull/503622/head))
+Merge: [`6b6e581cb46d0781325730388285f4cc5d8be412`](https://github.com/NixOS/nixpkgs/commit/6b6e581cb46d0781325730388285f4cc5d8be412)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/23581626543
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
