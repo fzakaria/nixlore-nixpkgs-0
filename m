@@ -1,31 +1,159 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] monkeys-audio: enable on Darwin & Windows
-Date: Thu, 26 Mar 2026 08:14:19 +0000
-Message-ID: <503667.patch.717bdea1e7ae@nixpkgs.nixlore.dev>
-In-Reply-To: <503667@nixpkgs.nixlore.dev>
-References: <503667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wl-clipboard: 2.2.1 -> 2.3.0
+Date: Thu, 26 Mar 2026 08:15:59 +0000
+Message-ID: <503635.c4132571009@nixpkgs.nixlore.dev>
+In-Reply-To: <503635@nixpkgs.nixlore.dev>
+References: <503635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503667/commits/717bdea1e7aea1268f71ff1858c759d54e0ca61f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503635#issuecomment-4132571009
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeys-audio/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/monkeys-audio/package.nix b/pkgs/by-name/mo/monkeys-audio/package.nix
-index 8637254456cc..857bc634479a 100644
---- a/pkgs/by-name/mo/monkeys-audio/package.nix
-+++ b/pkgs/by-name/mo/monkeys-audio/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "APE codec and decompressor";
--    platforms = lib.platforms.linux;
-+    platforms = with lib.platforms; linux ++ windows ++ darwin;
-     mainProgram = "mac";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ doronbehar ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503635`
+Commit: [`3e19de65622769a7bd048ddfa2c92bec44426079`](https://github.com/NixOS/nixpkgs/commit/3e19de65622769a7bd048ddfa2c92bec44426079) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e19de65622769a7bd048ddfa2c92bec44426079..pull/503635/head))
+Merge: [`e12e97198bc4bae6bee0cfda17cf0c9b809eda65`](https://github.com/NixOS/nixpkgs/commit/e12e97198bc4bae6bee0cfda17cf0c9b809eda65)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/23583032348
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 62 packages built:
+
+- clipman
+- clipman.man
+- discordo
+- emote
+- espanso-wayland
+- farge
+- git-credential-gopass
+- gnvim
+- gopass
+- gopass-hibp
+- gopass-jsonapi
+- gopass-summon-provider
+- grimblast
+- gscreenshot
+- gscreenshot.dist
+- gtt
+- hyprpanel
+- hyprshot
+- license-cli
+- lunarvim
+- micro-full
+- micro-full.man
+- micro-with-wl-clipboard
+- micro-with-wl-clipboard.man
+- mpvScripts.mpvacious
+- mpvScripts.videoclip
+- neovide
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- normcap
+- normcap.dist
+- nvimpager
+- nwg-clipman
+- nwg-clipman.dist
+- nyxt
+- pass-wayland
+- passage
+- rofi-emoji
+- rofi-pass-wayland
+- rofi-rbw-wayland
+- rofi-rbw-wayland.dist
+- rofimoji
+- rofimoji.dist
+- smile
+- snippetexpander
+- snippetexpanderd
+- snippetexpanderx
+- spacevim
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- tessen
+- tmuxPlugins.extrakto
+- vim-startuptime
+- waydroid
+- waydroid-nftables
+- waynergy
+- wl-clipboard
+- wl-clipboard-x11
+- wl-color-picker
+- wofi-emoji
+- wofi-pass
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 62 packages built:
+
+- clipman
+- clipman.man
+- discordo
+- emote
+- espanso-wayland
+- farge
+- git-credential-gopass
+- gnvim
+- gopass
+- gopass-hibp
+- gopass-jsonapi
+- gopass-summon-provider
+- grimblast
+- gscreenshot
+- gscreenshot.dist
+- gtt
+- hyprpanel
+- hyprshot
+- license-cli
+- lunarvim
+- micro-full
+- micro-full.man
+- micro-with-wl-clipboard
+- micro-with-wl-clipboard.man
+- mpvScripts.mpvacious
+- mpvScripts.videoclip
+- neovide
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- normcap
+- normcap.dist
+- nvimpager
+- nwg-clipman
+- nwg-clipman.dist
+- nyxt
+- pass-wayland
+- passage
+- rofi-emoji
+- rofi-pass-wayland
+- rofi-rbw-wayland
+- rofi-rbw-wayland.dist
+- rofimoji
+- rofimoji.dist
+- smile
+- snippetexpander
+- snippetexpanderd
+- snippetexpanderx
+- spacevim
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- tessen
+- tmuxPlugins.extrakto
+- vim-startuptime
+- waydroid
+- waydroid-nftables
+- waynergy
+- wl-clipboard
+- wl-clipboard-x11
+- wl-color-picker
+- wofi-emoji
+- wofi-pass
