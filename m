@@ -1,47 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] fastly: 14.1.0 -> 14.2.0
-Date: Thu, 26 Mar 2026 20:55:15 +0000
-Message-ID: <503851.patch.5c1b70350d3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] coroot-node-agent: 1.29.0 -> 1.30.0
+Date: Thu, 26 Mar 2026 20:55:16 +0000
+Message-ID: <503851.patch.d9827cfdec62@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/5c1b70350d3eb46857e3035e9bc9d289cb559de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/d9827cfdec6219b3242e352ff30f1963c95c7c0f
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fastly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/coroot-node-agent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fastly/package.nix b/pkgs/by-name/fa/fastly/package.nix
-index db6d1a670cf3..7d2d7df1f49e 100644
---- a/pkgs/by-name/fa/fastly/package.nix
-+++ b/pkgs/by-name/fa/fastly/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/co/coroot-node-agent/package.nix b/pkgs/by-name/co/coroot-node-agent/package.nix
+index 66291738e081..9016be5bf2b2 100644
+--- a/pkgs/by-name/co/coroot-node-agent/package.nix
++++ b/pkgs/by-name/co/coroot-node-agent/package.nix
+@@ -7,13 +7,13 @@
  
  buildGoModule (finalAttrs: {
-   pname = "fastly";
--  version = "14.1.0";
-+  version = "14.2.0";
+   pname = "coroot-node-agent";
+-  version = "1.29.0";
++  version = "1.30.0";
  
    src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IXfxrBHrVBAY9yakbBiWl2oBXFCnXxPz6l1avJab9kE=";
-+    hash = "sha256-Pz1lK/A4PK41SNZgXLh041a8KQMH8zDuQevWQReffYU=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-     "cmd/fastly"
-   ];
+     owner = "coroot";
+     repo = "coroot-node-agent";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-WaRPXqf7L26I46jdWEHZpYSwa7c3Ow5Ld1RcOOdZUow=";
++    hash = "sha256-vuUVRGehkzJEwQzvEOI/hNnEG1Wk8UqkTCMY47mY3BI=";
+   };
  
--  vendorHash = "sha256-9B47qGdSmNJcEI3kVwV2dyQmFbFrPMCX8izNjqbrFdk=";
-+  vendorHash = "sha256-/pLaVfP/qnfcGNClhkhYB3Au8tEz1Tiw2HM7IiKfhPs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   vendorHash = "sha256-OOd3OctfklHzpMVDCnnb8HYPYqWQgBe+8HfbSm7dXzg=";
