@@ -1,53 +1,71 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "FelixLusseau" <94113911+FelixLusseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nix-serve-ng: 1.0.1-unstable-2025-05-28 -> 1.1.0-unstable-2026-03-26
-Date: Thu, 26 Mar 2026 20:55:29 +0000
-Message-ID: <503851.patch.b3464f5f734f@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] deezer-desktop: 7.1.100 -> 7.1.110
+Date: Thu, 26 Mar 2026 20:55:30 +0000
+Message-ID: <503851.patch.4656c6b37ead@nixpkgs.nixlore.dev>
 In-Reply-To: <503851@nixpkgs.nixlore.dev>
 References: <503851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/b3464f5f734fa2e5378f7717084cd1fd6b618f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503851/commits/4656c6b37ead7e70b9530dbf8a9e7567f6c51afd
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for Lix 2.93, 2.94.1 (!) and 2.95.
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 6 +++---
- pkgs/tools/package-management/lix/default.nix          | 3 +--
- 2 files changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/de/deezer-desktop/package.nix | 26 +++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cb6cd01b488b..8c596d8e66bb 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -442,10 +442,10 @@ builtins.intersectAttrs super {
-       src = pkgs.fetchFromGitHub {
-         repo = "nix-serve-ng";
-         owner = "aristanetworks";
--        rev = "1d21f73a2d563ffbb924a4244c29b35e898caefe";
--        hash = "sha256-N6c3NozYqAGwmjf+k5GHOZzlcquDntrJwsZQ7O2sqtQ=";
-+        rev = "f63998a6c81fab86e840dbab483d387dee5ffc0a";
-+        hash = "sha256-paUnCU08wDZ3bS0Fa4QhtjWMcpWgcTRwO/ee3wT28Nw=";
-       };
--      version = "1.0.1-unstable-2025-05-28";
-+      version = "1.1.0-unstable-2026-03-26";
-     })
+diff --git a/pkgs/by-name/de/deezer-desktop/package.nix b/pkgs/by-name/de/deezer-desktop/package.nix
+index ee9556a02ace..20485351d119 100644
+--- a/pkgs/by-name/de/deezer-desktop/package.nix
++++ b/pkgs/by-name/de/deezer-desktop/package.nix
+@@ -4,18 +4,19 @@
+   fetchurl,
+   makeWrapper,
+   electron,
++  writeScript,
+ }:
  
-     (overrideCabal (old: {
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index e307fcf7e7be..1d95ef9a66ee 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -131,9 +131,8 @@ let
-           nix-serve-ng = lib.pipe (nix-serve-ng.override { nix = self.lix; }) [
-             (haskell.lib.compose.enableCabalFlag "lix")
-             (haskell.lib.compose.overrideCabal (drv: {
--              # https://github.com/aristanetworks/nix-serve-ng/issues/46
-               # Resetting (previous) broken flag since it may be related to C++ Nix
--              broken = lib.versionAtLeast self.lix.version "2.93";
-+              broken = false;
-             }))
-           ];
+ let
+-  version = "7.1.100";
++  version = "7.1.110";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-x64.tar.xz";
+-      hash = "sha256-KU7dmXXJGLVoDf/iHP3LBcbc/+ldTdYsRD3LyGvbvZc=";
++      hash = "sha256-g8HAAp36l0GrAg/bJOjlvNT13Z9p/geDbA5XQCk3QvM=";
+     };
+     aarch64-linux = fetchurl {
+       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-arm64.tar.xz";
+-      hash = "sha256-sLso74DJaJK/o8cYYHEI/XNXjcl1MgfkegsCEOw+79Y=";
++      hash = "sha256-W6br5bvRwgrfSiwwO5OMwfReev7t3mvI6L0zTIIDiwI=";
+     };
+   };
  
+@@ -62,6 +63,25 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    inherit srcs;
++    updateScript = writeScript "update-deezer-desktop" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p curl jq common-updater-scripts
++      set -eu -o pipefail
++
++      latest_version="$(
++        curl --fail --silent --show-error --location \
++          'https://api.github.com/repos/aunetx/deezer-linux/releases/latest' |
++          jq -r '.tag_name | ltrimstr("v")'
++      )"
++
++      for platform in ${lib.escapeShellArgs (lib.attrNames srcs)}; do
++        update-source-version "${finalAttrs.pname}" "$latest_version" --ignore-same-version --source-key="passthru.srcs.$platform"
++      done
++    '';
++  };
++
+   meta = {
+     description = "Unofficial Linux port of the music streaming application";
+     homepage = "https://github.com/aunetx/deezer-linux";
