@@ -1,53 +1,49 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.sseclient-py: fix build
-Date: Thu, 26 Mar 2026 10:29:42 +0000
-Message-ID: <503700.patch.6993a946ca3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pyarlo: fix build
+Date: Thu, 26 Mar 2026 10:29:43 +0000
+Message-ID: <503700.patch.7d321455dbcf@nixpkgs.nixlore.dev>
 In-Reply-To: <503700@nixpkgs.nixlore.dev>
 References: <503700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503700/commits/6993a946ca3e5229b0baf90c6dc1eb60c7d2bbd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503700/commits/7d321455dbcf178452cc43a908301e8bb21cbe1a
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sseclient-py/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyarlo/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sseclient-py/default.nix b/pkgs/development/python-modules/sseclient-py/default.nix
-index a74fc325b226..8d3b039ded28 100644
---- a/pkgs/development/python-modules/sseclient-py/default.nix
-+++ b/pkgs/development/python-modules/sseclient-py/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hatchling,
+diff --git a/pkgs/development/python-modules/pyarlo/default.nix b/pkgs/development/python-modules/pyarlo/default.nix
+index 3b2b78843416..9857448333cc 100644
+--- a/pkgs/development/python-modules/pyarlo/default.nix
++++ b/pkgs/development/python-modules/pyarlo/default.nix
+@@ -6,13 +6,14 @@
    pytestCheckHook,
+   requests,
+   requests-mock,
++  setuptools,
+   sseclient-py,
  }:
  
  buildPythonPackage rec {
-   pname = "sseclient-py";
-   version = "1.9.0";
+   pname = "pyarlo";
+   version = "0.2.4";
 -  format = "setuptools";
 +  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mpetazzoni";
-@@ -17,12 +18,12 @@ buildPythonPackage rec {
-     hash = "sha256-AIldZFElGgSbw38aZWCWI1N35MiE+b9D1s/XhD7aIvo=";
+     owner = "tchellomello";
+@@ -21,7 +22,9 @@ buildPythonPackage rec {
+     sha256 = "0pp7y2llk4xnf6zh57j5xas0gw5zqm42qaqssd8p4qa3g5rds8k3";
    };
  
-+  build-system = [ hatchling ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "sseclient" ];
- 
--  enabledTestPaths = [ "tests/unittests.py" ];
--
-   meta = {
-     description = "Pure-Python Server Side Events (SSE) client";
-     homepage = "https://github.com/mpetazzoni/sseclient";
++  dependencies = [
+     requests
+     sseclient-py
+   ];
