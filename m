@@ -1,19 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.1.4_=E2=86=92_1.1.5;_multi-output_d?= =?utf-8?q?erivation?=
-Date: Thu, 26 Mar 2026 07:25:34 +0000
-Message-ID: <501660.c4132303202@nixpkgs.nixlore.dev>
-In-Reply-To: <501660@nixpkgs.nixlore.dev>
-References: <501660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-gateway-mesh: init at 4.1.3
+Date: Thu, 26 Mar 2026 08:05:08 +0000
+Message-ID: <501582.rc2993130123@nixpkgs.nixlore.dev>
+In-Reply-To: <501582.patch.0a8686a247b3@nixpkgs.nixlore.dev>
+References: <501582@nixpkgs.nixlore.dev> <501582.patch.0a8686a247b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501660#issuecomment-4132303202
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501582#discussion_r2993130123
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed explanations about multiple outputs. However, I observe the following behavior.
+> diff --git a/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix b/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  versionCheckHook,
+> +  protobuf,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
-Before this PR (at commit 7792c2809aac), running `nix-shell -p nixtamal --run 'LANG=C man nixtamal'` shows the man page.
+Nit: `finalAttrs` is more commonly used [^1][^2]  instead of `rec` and is supported for `buildRustPackage` since https://github.com/NixOS/nixpkgs/pull/382550.
 
-After this PR (at commit 845fd0d8f12f89bc5ea26e0e4eb4552e01991bf0), the same command prints: “No manual entry for nixtamal”.
+[^1]: On `master` 075bb50b: `grep -R "rustPlatform.buildRustPackage (finalAttrs" ./pkgs/by-name/ | wc -l` 2146
+[^2]: On `master` 075bb50b: `grep -R "rustPlatform.buildRustPackage rec" ./pkgs/by-name/ | wc -l` 89
