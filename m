@@ -1,21 +1,27 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goose-cli: 1.23.2 -> 1.28.0
-Date: Thu, 26 Mar 2026 14:27:38 +0000
-Message-ID: <501677.r4014174907@nixpkgs.nixlore.dev>
-In-Reply-To: <501677@nixpkgs.nixlore.dev>
-References: <501677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-gateway-mesh: init at 4.1.3
+Date: Thu, 26 Mar 2026 14:32:51 +0000
+Message-ID: <501582.rc2995400328@nixpkgs.nixlore.dev>
+In-Reply-To: <501582.rc2993130123@nixpkgs.nixlore.dev>
+References: <501582@nixpkgs.nixlore.dev> <501582.rc2993130123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501677#pullrequestreview-4014174907
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501582#discussion_r2995400328
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix b/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  versionCheckHook,
+> +  protobuf,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
-Thank you for putting in the time to contribute to `nixpkgs`! 🚀 
-
-I was testing this today, and it has an issue getting the Linux automation working. Are you sure that you tested this thoroughly on your own machine?
-
-This bug was quite detrimental, very simple fix luckily!
+Thanks, addressed in 0a8686a247b3
