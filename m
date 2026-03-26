@@ -1,15 +1,15 @@
-From: "ASpoonfulOfSalt" <ASpoonfulOfSalt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Build_failure:_winboat_=E2=80=94_Go_1.26.1_fails_to_cross-c?= =?utf-8?q?ompile_for_x86=5F64-w64-mingw32?=
-Date: Thu, 26 Mar 2026 22:42:52 +0000
-Message-ID: <503112.c4138795011@nixpkgs.nixlore.dev>
-In-Reply-To: <503112@nixpkgs.nixlore.dev>
-References: <503112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: revert use of nss_wrapper for tests
+Date: Thu, 26 Mar 2026 22:45:16 +0000
+Message-ID: <503376.merged.1774565116@nixpkgs.nixlore.dev>
+In-Reply-To: <503376@nixpkgs.nixlore.dev>
+References: <503376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503112#issuecomment-4138795011
-X-GitHub-Login: ASpoonfulOfSalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503376
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue, but I'm not as savvy with NixOS. For now I think I'll just comment out winboat from my config and reinstall it when this gets patched.
+Merged into master as c207940c56176cf7b7d5b523a86a2cfb364b9957.
