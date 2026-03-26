@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/immich: add immich-admin wrapper
-Date: Tue, 24 Mar 2026 02:16:03 +0000
-Message-ID: <451949.c4114912156@nixpkgs.nixlore.dev>
-In-Reply-To: <451949@nixpkgs.nixlore.dev>
-References: <451949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rapidocr: 3.5.0 -> 3.7.0
+Date: Thu, 26 Mar 2026 05:10:38 +0000
+Message-ID: <451726.merged.1774501838@nixpkgs.nixlore.dev>
+In-Reply-To: <451726@nixpkgs.nixlore.dev>
+References: <451726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451949#issuecomment-4114912156
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451726
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comments, I'll look into this shortly
+Merged into master as 2182846f2925163cde0bc45ade4ac6a281fa3eac.
