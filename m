@@ -1,41 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NATS allows MQTT clients to bypass ACL checks
-Date: Thu, 26 Mar 2026 08:10:54 +0000
-Message-ID: <503664@nixpkgs.nixlore.dev>
+Subject: n8n Has Multiple Remote Code Execution Vulnerabilities in Merge Node AlaSQL SQL Mode
+Date: Thu, 26 Mar 2026 08:10:56 +0000
+Message-ID: <503665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503665
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33217](https://nvd.nist.gov/vuln/detail/CVE-2026-33217)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0771)
-- affected package maintainers: cc @swdunlop, @derekcollison
+- [CVE-2026-33660](https://nvd.nist.gov/vuln/detail/CVE-2026-33660)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0772)
+- affected package maintainers: cc @gepbird
 
 ## Description
 
-NATS-Server is a High-Performance server for NATS.io, a cloud and edge native messaging system. Prior to versions 2.11.15 and 2.12.6, when using ACLs on message subjects, these ACLs were not applied in the `$MQTT.>` namespace, allowing MQTT clients to bypass ACL checks for MQTT subjects. Versions 2.11.15 and 2.12.6 contain a fix. No known workarounds are available.
-
-**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+n8n is an open source workflow automation platform. Prior to versions 2.14.1, 2.13.3, and 1.123.26, an authenticated user with permission to create or modify workflows could use the Merge node's "Combine by SQL" mode to read local files on the n8n host and achieve remote code execution. The AlaSQL sandbox did not sufficiently restrict certain SQL statements, allowing an attacker to access sensitive files on the server or even compromise the instance. The issue has been fixed in n8n versions 2.14.1, 2.13.3, and 1.123.26. Users should upgrade to one of these versions or later to remediate the vulnerability. If upgrading is not immediately possible, administrators should consider the following temporary mitigations: Limit workflow creation and editing permissions to fully trusted users only, and/or disable the Merge node by adding `n8n-nodes-base.merge` to the `NODES_EXCLUDE` environment variable. These workarounds do not fully remediate the risk and should only be used as short-term mitigation measures.
 
 Affected packages
-- `nats-server` (2.12.3@nixos-25.11, 2.12.5@nixos-unstable)
+- `n8n` (1.123.23@nixos-25.11, 2.10.4@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/nats-io/nats-server/security/advisories/GHSA-jxxm-27vp-c3m5
+Upstream advisory: https://github.com/n8n-io/n8n/security/advisories/GHSA-58qr-rcgv-642v
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/503664
+GitHub: https://github.com/NixOS/nixpkgs/issues/503665
