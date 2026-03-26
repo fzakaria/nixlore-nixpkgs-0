@@ -1,46 +1,72 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "Fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bombsquad: 1.7.37 -> 1.7.62
-Date: Thu, 26 Mar 2026 18:46:01 +0000
-Message-ID: <503820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bombsquad: 1.7.37 -> 1.7.62
+Date: Thu, 26 Mar 2026 18:46:02 +0000
+Message-ID: <503820.patch.76b39a07651f@nixpkgs.nixlore.dev>
+In-Reply-To: <503820@nixpkgs.nixlore.dev>
+References: <503820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503820/commits/76b39a07651f5e002936ec4bf964099bea1e7231
 X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503820
-base-commit: 1619ecfbee794d1d2bc5862321796611806a2828
+ pkgs/by-name/bo/bombsquad/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
+index 054f1b11d491..f3c4630a40d1 100644
+--- a/pkgs/by-name/bo/bombsquad/package.nix
++++ b/pkgs/by-name/bo/bombsquad/package.nix
+@@ -2,9 +2,11 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  python312,
++  python313,
+   SDL2,
+   libvorbis,
++  pango,
++  cairo,
+   openal,
+   curl,
+   gnugrep,
+@@ -22,7 +24,7 @@ let
+     {
+       x86_64-linux = {
+         name = "BombSquad_Linux_x86_64";
+-        hash = "sha256-ICjaNZSCUbslB5pELbI4e+1zXWrZzkCkv69jLRx4dr0=";
++        hash = "sha256-r7A89FR2QFOaGT7dcJJOrkSpiw/7kC1VrZt7BjKXqqk=";
+       };
+       aarch-64-linux = {
+         name = "BombSquad_Linux_Arm64";
+@@ -35,14 +37,13 @@ let
+     url = "https://files.ballistica.net/bombsquad/promo/BombSquadIcon.png";
+     hash = "sha256-MfOvjVmjhLejrJmdLo/goAM9DTGubnYGhlN6uF2GugA=";
+   };
+-
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bombsquad";
+-  version = "1.7.37";
++  version = "1.7.62";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20240825230506if_/https://files.ballistica.net/bombsquad/builds/${archive.name}_${finalAttrs.version}.tar.gz";
++    url = "https://web.archive.org/web/20260326183600/https://files.ballistica.net/bombsquad/builds/${archive.name}_${finalAttrs.version}.tar.gz";
+     inherit (archive) hash;
+   };
+ 
+@@ -53,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libgcc
+     libvorbis
+     openal
+-    python312
++    python313
++    pango
++    cairo
+   ];
+ 
+   nativeBuildInputs = [
