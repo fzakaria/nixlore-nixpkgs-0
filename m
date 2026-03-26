@@ -1,27 +1,24 @@
-From: "robinheghan" <robinheghan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gren: refactor
-Date: Thu, 26 Mar 2026 07:50:09 +0000
-Message-ID: <503632.c4132432517@nixpkgs.nixlore.dev>
-In-Reply-To: <503632@nixpkgs.nixlore.dev>
-References: <503632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] andcli: 2.6.0 -> 2.6.1
+Date: Thu, 26 Mar 2026 07:51:32 +0000
+Message-ID: <503636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503632#issuecomment-4132432517
-X-GitHub-Login: robinheghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #503619.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 503632`
-Commit: `f2cee1d2a529622a7814cb0c85a6a9161dc909ca`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gren
+GitHub: https://github.com/NixOS/nixpkgs/pull/503636
+base-commit: 36a8042a4f4c1190abaf80c67ad80a466e71888c
