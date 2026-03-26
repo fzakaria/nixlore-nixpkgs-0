@@ -1,138 +1,87 @@
-From: "Oscar Molnar" <oscar@tymscar.com>
+From: "Xyz00777" <Xyz00777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] daktari: init at 0.0.319
-Date: Thu, 26 Mar 2026 14:55:54 +0000
-Message-ID: <503764.patch.e1489edcf0e2@nixpkgs.nixlore.dev>
-In-Reply-To: <503764@nixpkgs.nixlore.dev>
-References: <503764@nixpkgs.nixlore.dev>
+Subject: opencode: loosing sessions
+Date: Thu, 26 Mar 2026 14:56:43 +0000
+Message-ID: <503765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503764/commits/e1489edcf0e2e385695807f2d878ae1f102e8475
-X-GitHub-Login: tymscar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503765
+X-GitHub-Login: Xyz00777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/daktari/optional-pyclip.patch | 33 +++++++++
- pkgs/by-name/da/daktari/package.nix           | 72 +++++++++++++++++++
- 2 files changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/da/daktari/optional-pyclip.patch
- create mode 100644 pkgs/by-name/da/daktari/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/da/daktari/optional-pyclip.patch b/pkgs/by-name/da/daktari/optional-pyclip.patch
-new file mode 100644
-index 000000000000..47bbb33d56c4
---- /dev/null
-+++ b/pkgs/by-name/da/daktari/optional-pyclip.patch
-@@ -0,0 +1,33 @@
-+diff --git a/daktari/result_printer.py b/daktari/result_printer.py
-+--- a/daktari/result_printer.py
-++++ b/daktari/result_printer.py
-+@@ -1,7 +1,11 @@
-+ import re
-+ import textwrap
-+-import pyclip
-+ from typing import Callable, Dict, Optional
-+ 
-++try:
-++    import pyclip
-++except ImportError:
-++    pyclip = None
-++
-+ from colors import green, red, underline, yellow
-+ 
-+ from daktari.check import CheckResult, CheckStatus
-+@@ -58,10 +62,13 @@ def copy_to_clipboard(suggestion: Optional[str]):
-+         command_regex = re.compile(r"\<cmd\>(.*?)\<\/cmd\>")
-+         results = command_regex.findall(suggestion)
-+         if len(results) > 0:
-+-            try:
-+-                pyclip.copy("\n".join(results))
-++            if pyclip is not None:
-++                try:
-++                    pyclip.copy("\n".join(results))
-++                    print("ⓘ  Command copied to clipboard")
-++                except pyclip.base.ClipboardSetupException:
-+                     print("ⓘ  Clipboard not available")
-++            else:
-++                print("ⓘ  Clipboard not available")
-+             return
-+     print("ⓘ  No command available to copy to clipboard")
-diff --git a/pkgs/by-name/da/daktari/package.nix b/pkgs/by-name/da/daktari/package.nix
-new file mode 100644
-index 000000000000..0079222b76d2
---- /dev/null
-+++ b/pkgs/by-name/da/daktari/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenv,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "daktari";
-+  version = "0.0.319";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "genio-learn";
-+    repo = "daktari";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NxTDyul1BESr/fBow9hwmTLr6jcl4p5RlIKNzFbaJvc=";
-+  };
-+
-+  patches = [ ./optional-pyclip.patch ];
-+
-+  pythonRelaxDeps = true;
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # pyclip is broken on macOS in nixpkgs
-+    substituteInPlace requirements.txt --replace-fail "pyclip==0.7.0" ""
-+  '';
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      ansicolors
-+      distro
-+      pyfiglet
-+      importlib-resources
-+      packaging
-+      requests
-+      responses
-+      semver
-+      python-hosts
-+      pyyaml
-+      types-pyyaml
-+      requests-unixsocket
-+      dpath
-+      pyopenssl
-+      types-pyopenssl
-+      urllib3
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      pyclip
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      pyobjc-core
-+      pyobjc-framework-Cocoa
-+    ];
-+
-+  pythonImportsCheck = [ "daktari" ];
-+
-+  meta = {
-+    description = "Tool to assist in setting up and maintaining developer environments";
-+    homepage = "https://github.com/genio-learn/daktari";
-+    changelog = "https://github.com/genio-learn/daktari/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ tymscar ];
-+    mainProgram = "daktari";
-+  };
-+})
+- Unstable (26.05)
+
+### Describe the bug
+
+Everytime i update opencode to a newer version i lose all sessions.
+
+### Steps to reproduce
+
+1. use opencode
+2. update nixos and opencode
+3. open opencode and try to use old sessions (there are no sessions listed).
+
+### Expected behaviour
+
+the sessions should still be available
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.19.8-xanmod1, NixOS, 26.05 (Yarara), 26.05.20260324.46db2e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.94.0
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/xyz00777/.config/nix/nix.conf:/nix/store/mw5bz12sfls0f63ra74ij3b8w5lvl954-plasma-workspace-6.6.3/etc/xdg/nix/nix.conf:/nix/store/6w9hbvrccs1h43k7rmnlvqx1p3v6pw57-kglobalacceld-6.6.3/etc/xdg/nix/nix.conf:/nix/store/qrw4yjb7king22w52ivrjaa5d1vkx9zc-baloo-6.24.0/etc/xdg/nix/nix.conf:/home/xyz00777/.config/kdedefaults/nix/nix.conf:/home/xyz00777/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/xyz00777/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/xyz00777/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/xyz00777/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/xyz00777/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/mh58z81w3jic0pla0j4yh5sq7ydc2kvy-lix-2.94.0/share`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/fvb3fhm8c193i6692v5223bxpa5w2nv7-source`
+
+
+### Notify maintainers
+
+@superherointj 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/503765
