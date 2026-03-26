@@ -1,27 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests: respect meta.hydraPlatforms
-Date: Thu, 26 Mar 2026 13:19:49 +0000
-Message-ID: <503721.rc2994845880@nixpkgs.nixlore.dev>
-In-Reply-To: <503721.patch.2bf826c902e4@nixpkgs.nixlore.dev>
-References: <503721@nixpkgs.nixlore.dev> <503721.patch.2bf826c902e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librelane: 3.0.0rc1 -> 3.0.0
+Date: Thu, 26 Mar 2026 13:20:16 +0000
+Message-ID: <503691.merged.1774531216@nixpkgs.nixlore.dev>
+In-Reply-To: <503691@nixpkgs.nixlore.dev>
+References: <503691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503721#discussion_r2994845880
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503691
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release.nix b/nixos/release.nix
-> @@ -58,12 +63,17 @@ let
-> [...]
-> -              ${system} = hydraJob config.driver;
-> -            };
-> +          let
-> +            inherit (config) driver;
-> +          in
-> +          lib.optionalAttrs (builtins.elem system (getPlatforms driver)) (
-> +            if attrNamesOnly then
-> +              hydraJob driver
-
-This is a material change. Previously we were passing `config.test`. Was this intentional?
+Merged into master as 4e0b4e720d8b8419f7fbc509fdd2ff6e3427f6dd.
