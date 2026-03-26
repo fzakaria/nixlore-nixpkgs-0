@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Xyz00777" <Xyz00777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5Packages.ldutils: move env variables into env for structuredAttrs
-Date: Thu, 26 Mar 2026 12:27:40 +0000
-Message-ID: <502544.merged.1774528060@nixpkgs.nixlore.dev>
-In-Reply-To: <502544@nixpkgs.nixlore.dev>
-References: <502544@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvpn3-25
+Date: Thu, 26 Mar 2026 14:44:34 +0000
+Message-ID: <502073.c4135547864@nixpkgs.nixlore.dev>
+In-Reply-To: <502073@nixpkgs.nixlore.dev>
+References: <502073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502544
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502073#issuecomment-4135547864
+X-GitHub-Login: Xyz00777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 288fe65c417dd99160654f9b73e17fd30f8f7795.
+Disclamer, i dont really understand the problem with the protobuff pinning.
+But i wanted to ask, if there is a point in why we are not updating the package to v27 who came out 3 weeks ago? Maybe the issue could be fixed there.
