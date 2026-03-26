@@ -1,17 +1,17 @@
-From: "camerondugan" <camerondugan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcompmgr: 0.5 -> 0.6.1
-Date: Thu, 26 Mar 2026 23:00:31 +0000
-Message-ID: <503874.r4017895378@nixpkgs.nixlore.dev>
-In-Reply-To: <503874@nixpkgs.nixlore.dev>
-References: <503874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiceberg-core: 0.8.0 -> 0.9.0
+Date: Thu, 26 Mar 2026 23:01:49 +0000
+Message-ID: <503778.r4017903181@nixpkgs.nixlore.dev>
+In-Reply-To: <503778@nixpkgs.nixlore.dev>
+References: <503778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503874#pullrequestreview-4017895378
-X-GitHub-Login: camerondugan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503778#pullrequestreview-4017903181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: camerondugan <camerondugan@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
