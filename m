@@ -1,24 +1,29 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.devpi-ldap: 2.1.1-unstable-2026-01-22 -> 2.1.1
-Date: Thu, 26 Mar 2026 08:27:42 +0000
-Message-ID: <503571.rc2993228391@nixpkgs.nixlore.dev>
-In-Reply-To: <503571.patch.9945849bf1af@nixpkgs.nixlore.dev>
-References: <503571@nixpkgs.nixlore.dev> <503571.patch.9945849bf1af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talm: 0.22.3 -> 0.22.4
+Date: Thu, 26 Mar 2026 08:35:49 +0000
+Message-ID: <503578.c4132688265@nixpkgs.nixlore.dev>
+In-Reply-To: <503578@nixpkgs.nixlore.dev>
+References: <503578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503571#discussion_r2993228391
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503578#issuecomment-4132688265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
-> @@ -21,7 +21,7 @@
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "devpi-ldap";
-> -  version = "2.1.1-unstable-2026-01-22";
-> +  version = "2.1.1";
+@kitsunoff wants to merge this PR.
 
-1. this is a downgrade
-2. the version is changed without hash-change
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: kitsunoff is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kitsunoff is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
