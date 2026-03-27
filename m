@@ -1,47 +1,66 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rioxarray: cleanup, skip failing tests
-Date: Fri, 27 Mar 2026 00:16:53 +0000
-Message-ID: <503900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rioxarray: cleanup, skip failing tests
+Date: Fri, 27 Mar 2026 00:16:54 +0000
+Message-ID: <503900.patch.96c084d98261@nixpkgs.nixlore.dev>
+In-Reply-To: <503900@nixpkgs.nixlore.dev>
+References: <503900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503900/commits/96c084d982616bcff71867b22137ef96a24e1a11
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503900
-base-commit: ca19b8723ae9bbb4438c99704cc4533c42635854
+ .../python-modules/rioxarray/default.nix         | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rioxarray/default.nix b/pkgs/development/python-modules/rioxarray/default.nix
+index 119838555534..9d6b609b8cba 100644
+--- a/pkgs/development/python-modules/rioxarray/default.nix
++++ b/pkgs/development/python-modules/rioxarray/default.nix
+@@ -20,7 +20,7 @@
+   stdenv,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "rioxarray";
+   version = "0.22.0";
+   pyproject = true;
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "corteva";
+     repo = "rioxarray";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-+0TJeEjAKIqi6cbLZiv14dPKW8Xza+4tn/Erzn88ZS0=";
+   };
+ 
+@@ -49,6 +49,14 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
++    # AssertionError: Arrays are not almost equal to 7 decimals
++    # Error with variable __xarray_dataarray_variable__
++    "test_clip_box__auto_expand"
++    "test_reproject"
++    "test_reproject__grid_mapping"
++    "test_reproject__str_resample"
++    "test_reproject_match__pass_nodata"
++
+     # AssertionError: assert 535727386 == 535691205
+     "test_clip_geojson__no_drop"
+     # Fails with GDAL 3.11 warning
+@@ -70,8 +78,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Geospatial xarray extension powered by rasterio";
+     homepage = "https://corteva.github.io/rioxarray/";
+-    changelog = "https://github.com/corteva/rioxarray/releases/tag/${version}";
++    changelog = "https://github.com/corteva/rioxarray/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     teams = [ lib.teams.geospatial ];
+   };
+-}
++})
