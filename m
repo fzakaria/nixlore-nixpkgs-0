@@ -1,15 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ludtwig: 0.11.0 -> 0.12.0
-Date: Fri, 27 Mar 2026 07:47:55 +0000
-Message-ID: <503865.merged.1774597675@nixpkgs.nixlore.dev>
-In-Reply-To: <503865@nixpkgs.nixlore.dev>
-References: <503865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensordict: skip failing test
+Date: Fri, 27 Mar 2026 07:50:01 +0000
+Message-ID: <503887.c4140805658@nixpkgs.nixlore.dev>
+In-Reply-To: <503887@nixpkgs.nixlore.dev>
+References: <503887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503865
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503887#issuecomment-4140805658
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec1f0a40952713e898d9bb13325df3cf0f9945d6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503887`
+Commit: `7b6ea3ab98562d6a2f9794a6bf9d1add5c92f390`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
