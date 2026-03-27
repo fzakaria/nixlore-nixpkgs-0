@@ -1,41 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open WebUI's process_files_batch() endpoint missing ownership check, allows unauthorized file overwrite
-Date: Fri, 27 Mar 2026 11:37:34 +0000
-Message-ID: <504056@nixpkgs.nixlore.dev>
+Subject: Lychee Vulnerable to Stored XSS via Photo Description in RSS/Atom/JSON Feed (No Sanitization on Public Endpoint)
+Date: Fri, 27 Mar 2026 11:37:40 +0000
+Message-ID: <504057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504057
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28788](https://nvd.nist.gov/vuln/detail/CVE-2026-28788)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0805)
-- affected package maintainers: cc @drupol, @shivaraj-bh
+- [CVE-2026-33738](https://nvd.nist.gov/vuln/detail/CVE-2026-33738)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0806)
+- affected package maintainers: cc @totoroot, @tuxinaut
 
 ## Description
 
-Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Prior to version 0.8.6, any authenticated user can overwrite any file's content by ID through the `POST /api/v1/retrieval/process/files/batch` endpoint. The endpoint performs no ownership check, so a regular user with read access to a shared knowledge base can obtain file UUIDs via `GET /api/v1/knowledge/{id}/files` and then overwrite those files, escalating from read to write. The overwritten content is served to the LLM via RAG, meaning the attacker controls what the model tells other users. Version 0.8.6 patches the issue.
-
-**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): Low (L)
+Lychee is a free, open-source photo-management tool. Prior to version 7.5.3, the photo `description` field is stored without HTML sanitization and rendered using `{!! $item->summary !!}` (Blade unescaped output) in the RSS, Atom, and JSON feed templates. The `/feed` endpoint is publicly accessible without authentication, allowing any RSS reader to execute attacker-controlled JavaScript. Version 7.5.3 fixes the issue.
 
 Affected packages
-- `open-webui` (0.8.10@nixos-25.11, 0.8.10@nixos-unstable)
+- `lychee` (0.21.0@nixos-25.11, 0.23.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/open-webui/open-webui/security/advisories/GHSA-jjp7-g2jw-wh3j
+Upstream advisory: https://github.com/LycheeOrg/Lychee/security/advisories/GHSA-5574-7f3r-hm9j
+Upstream patch: https://github.com/LycheeOrg/Lychee/commit/d2e2606a0223d5a384d5b806db1b31eb587adc5c
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/504056
+GitHub: https://github.com/NixOS/nixpkgs/issues/504057
