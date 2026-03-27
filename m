@@ -1,98 +1,134 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixos/bulwark: freeform & removing some unimportant options
-Date: Fri, 27 Mar 2026 18:59:57 +0000
-Message-ID: <504200.patch.a6ec8aafe9e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] bulwark-plugins: build source plugins, add store update script
+Date: Fri, 27 Mar 2026 18:59:58 +0000
+Message-ID: <504200.patch.ff10ae4d748e@nixpkgs.nixlore.dev>
 In-Reply-To: <504200@nixpkgs.nixlore.dev>
 References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200/commits/a6ec8aafe9e6bdedcd574bb017217b9aa55445e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200/commits/ff10ae4d748e86f141ce24cbfd903f635b896248
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/bulwark.nix | 35 +++++----------------
- 1 file changed, 8 insertions(+), 27 deletions(-)
+openpgp and pgp-true-end-to-end are TypeScript sources from GitHub and
+were copied verbatim, so index.js was missing and the module symlinked
+to nothing. Build them with buildNpmPackage.
 
-diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index 0a68d683dc79..6978b56429f0 100644
---- a/nixos/modules/services/web-apps/bulwark.nix
-+++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -146,6 +146,8 @@ in
-           };
-           jmapServers = mkOption {
-             type = attrsOf (submodule {
-+              freeformType = format.type;
-+
-               options = {
-                 label = mkOption {
-                   type = str;
-@@ -188,16 +190,10 @@ in
-             '';
-           };
+Store plugins get an updateScript that queries the store API for the
+latest version, since nix-update cannot discover it there.
+---
+ pkgs/by-name/bu/bulwark/plugins.nix | 50 +++++++++++++++++++++--------
+ 1 file changed, 37 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
+index 8adc1eeea1b9..2345bb6d67e7 100644
+--- a/pkgs/by-name/bu/bulwark/plugins.nix
++++ b/pkgs/by-name/bu/bulwark/plugins.nix
+@@ -1,36 +1,60 @@
+ {
+   lib,
+   stdenvNoCC,
++  buildNpmPackage,
+   fetchFromGitHub,
+   fetchzip,
++  nix-update,
+   nix-update-script,
++  writeShellScript,
++  curl,
++  jq,
++  coreutils,
+ }:
+ let
++  # Store bundles ship a prebuilt index.js. Source checkouts (with
++  # npmDepsHash) need to be built with npm first.
+   mkBulwarkPlugin =
+     f:
+-    stdenvNoCC.mkDerivation (
++    let
++      fromSource = (lib.fix f) ? npmDepsHash;
++      builder = if fromSource then buildNpmPackage else stdenvNoCC.mkDerivation;
++    in
++    builder (
+       finalAttrs:
+       let
+-        inherit (f finalAttrs) pname version src;
++        attrs = f finalAttrs;
+       in
+-      {
+-        pluginName = lib.removePrefix "bulwark-plugin-" pname;
++      attrs
++      // rec {
++        pluginName = lib.removePrefix "bulwark-plugin-" attrs.pname;
  
--          searchEngineIndexing = mkOption {
--            type = bool;
--            default = false;
--            description = ''
--              Allow search engines to index this webmail. Off (the default) sends noindex/nofollow in the page head, recommended for private deployments.
--            '';
--          };
+-        inherit pname version src;
 -
-           oauth = mkOption {
-             type = submodule {
-+              freeformType = format.type;
-+
-               options = {
-                 enabled = mkOption {
-                   type = bool;
-@@ -252,7 +248,7 @@ in
-               config = mkIf config.enabled { };
-             };
-             default = { };
--            description = "OAuth / OpenID Connect";
-+            description = "OAuth / OpenID Connect. Options are prefixed with `oauth` and the `oauth` submodule is flattened, so `oauth.clientId` turns to `oauthClientId`.";
-           };
+-        __structuredAttrs = true;
+         strictDeps = true;
  
-           autoSsoEnabled = mkOption {
-@@ -260,23 +256,6 @@ in
-             default = false;
-             description = "Automatically redirect to SSO provider on load.";
-           };
--          cookieSameSite = mkOption {
--            type = enum [
--              "lax"
--              "strict"
--              "none"
--            ];
--            default = "lax";
--            description = "Value of the `SameSite` attribute for the session cookie.";
--          };
--          allowedFrameAncestors = mkOption {
--            type = nullOr str;
--            description = "Specifiy the CSP `frame-ancestors` directive.";
--          };
--          parentOrigin = mkOption {
--            type = nullOr str;
--            description = "Parent Origin for embedded mode communication";
--          };
+         installPhase = ''
+           runHook preInstall
  
-           sessionSecretFile = mkOption {
-             type = nullOr str;
-@@ -369,11 +348,13 @@ in
-         };
-       };
-       default = { };
--      description = "Bulwark configuration";
-+      description = "Bulwark configuration. Check [the example env configuration](https://github.com/bulwarkmail/webmail/blob/1.8.1/.env.example) for more configuration options, keys are written in camel case. ";
+-          mkdir -p $out
+-          cp -r * $out
++          install -Dm644 -t $out manifest.json ${if fromSource then "dist/" else ""}index.js
++          if [ -d media ]; then
++            cp -r media $out/
++          fi
+ 
+           runHook postInstall
+         '';
+ 
+-        passthru.updateScript = nix-update-script { };
++        # nix-update cannot discover versions on the extension store, so ask
++        # its API for the latest one and let nix-update fix the hashes.
++        passthru.updateScript =
++          if fromSource then
++            nix-update-script { }
++          else
++            writeShellScript "update-${attrs.pname}" ''
++              set -euo pipefail
++              version=$(${lib.getExe curl} -sSf https://extensions.bulwarkmail.org/api/v1/extension/${pluginName} \
++                | ${lib.getExe jq} -r '.data.versions[].version' \
++                | ${coreutils}/bin/sort -V | ${coreutils}/bin/tail -n1)
++              exec ${lib.getExe nix-update} bulwark-plugins.${pluginName} --version="$version"
++            '';
+       }
+     );
+ in
+@@ -159,6 +183,7 @@ in
+       tag = "v${finalAttrs.version}";
+       hash = "sha256-/n5FroXla8MvkVZJvPDIZcxm498hIInCJRIbAt9/LMQ=";
      };
- 
-     admin = mkOption {
-       type = nullOr (submodule {
-+        freeformType = format.type;
-+
-         options = {
-           passwordHashFile = mkOption {
-             type = str;
++    npmDepsHash = "sha256-rIPl4HIETiZjnfDwORf/lauqN/nbVjLy0a29nm3+bHo=";
+     meta = {
+       description = "End-to-end OpenPGP (GnuPG-compatible) for webmail";
+       homepage = "https://github.com/samuelmiller36/bulwark-gpg";
+@@ -175,6 +200,7 @@ in
+       tag = finalAttrs.version;
+       hash = "sha256-VFX6kiOf0UclAT1Tntg3vmfBUK5Kevh0Vq57XEizcWA=";
+     };
++    npmDepsHash = "sha256-O84i5VyIJ+MlhQAJhXRjmlzmwPl910HTFwFWg/vzrUE=";
+     meta = {
+       description = "End-to-end OpenPGP for webmail";
+       homepage = "https://github.com/paulhenry46/pgp-plugin";
+@@ -207,9 +233,8 @@ in
+       extension = "zip";
+       stripRoot = false;
+     };
+-    hash = "sha256-BGOOkZu3EHCo4uM+g4B81B+6BoXGLlq++hfbevfpWVc=";
+     meta = {
+-      description = "End-to-end S/MIME for webmail:";
++      description = "End-to-end S/MIME for webmail";
+       homepage = "https://extensions.bulwarkmail.org/extension/smime";
+       license = lib.licenses.agpl3Only;
+       maintainers = with lib.maintainers; [ Cameo007 ];
+@@ -224,7 +249,6 @@ in
+       extension = "zip";
+       stripRoot = false;
+     };
+-    hash = "sha256-JmT/r4Xhn9NiiAnPfya6EqWvpW3wpJFXjNpzmznMDcE=";
+     meta = {
+       description = "Adds a Spam Analysis section to a message's \"More details\" panel";
+       homepage = "https://extensions.bulwarkmail.org/extension/spam-score";
