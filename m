@@ -1,17 +1,18 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "RoadRoller01" <RoadRoller01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Thu, 26 Mar 2026 22:13:28 +0000
-Message-ID: <446307.c4138670802@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Subject: Re: ccache: Ability to set `max_size`, cache `sloppiness`, and other parameters with `extraConfig`
+Date: Fri, 27 Mar 2026 04:55:53 +0000
+Message-ID: <446353.c4140188734@nixpkgs.nixlore.dev>
+In-Reply-To: <446353@nixpkgs.nixlore.dev>
+References: <446353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4138670802
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446353#issuecomment-4140188734
+X-GitHub-Login: RoadRoller01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Error: cscli hubtest list: unable to load hubtest: can't find crowdsec binary: exec: "crowdsec": executable file not found in $PATH
-
-This seems to be a tricky one to solve because simply adding the `crowdsec` to the `systemPackages` didn't solve the problem for me.
+Run this to change it:
+```nu
+sudo ccache --dir /var/cache/ccache/ -M 50G
+```
