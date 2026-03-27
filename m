@@ -1,51 +1,44 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] act: 0.2.84 -> 0.2.86; use finalAttrs
-Date: Fri, 27 Mar 2026 11:39:33 +0000
-Message-ID: <504069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] act: 0.2.84 -> 0.2.86
+Date: Fri, 27 Mar 2026 11:39:34 +0000
+Message-ID: <504069.patch.7bf26635612d@nixpkgs.nixlore.dev>
+In-Reply-To: <504069@nixpkgs.nixlore.dev>
+References: <504069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504069/commits/7bf26635612de95dd7a16bbad1bd10b730c7cd77
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/nektos/act/releases/tag/v0.2.86
-Diff: https://github.com/nektos/act/releases/tag/v0.2.86
-
-Additionally, I’ve added myself as a maintainer and migrated the package to use `finalAttrs`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504069
-base-commit: 4e156522dd8bd6d3fc193c801e6a2793f2ecf0ba
+ pkgs/by-name/ac/act/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ac/act/package.nix b/pkgs/by-name/ac/act/package.nix
+index 97027ea2318c..b773b7c2a04e 100644
+--- a/pkgs/by-name/ac/act/package.nix
++++ b/pkgs/by-name/ac/act/package.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "0.2.84";
++  version = "0.2.86";
+ in
+ buildGoModule {
+   pname = "act";
+@@ -18,10 +18,10 @@ buildGoModule {
+     owner = "nektos";
+     repo = "act";
+     tag = "v${version}";
+-    hash = "sha256-LV6xJI2V68Uwy61mih/siw1vc90EB9maomxeKwgaB68=";
++    hash = "sha256-nA7QzQYd4oa+OJiPLpfWNjavVJiCd0t62+qC2TpJcSM=";
+   };
+ 
+-  vendorHash = "sha256-H7MVh/VbkYvivM/4zATfczib3fgk5vYHeQkHsG+cboY=";
++  vendorHash = "sha256-MsrWfrXuIi1m0vhDR05qbD4ynNpKvKwjUgDKbaq5iLs=";
+ 
+   doCheck = false;
+ 
