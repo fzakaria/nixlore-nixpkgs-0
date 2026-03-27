@@ -1,20 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvisor: 20251110.0 -> 20260406.0
-Date: Fri, 27 Mar 2026 19:04:03 +0000
-Message-ID: <503624.r4023116458@nixpkgs.nixlore.dev>
-In-Reply-To: <503624@nixpkgs.nixlore.dev>
-References: <503624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.10.1 to 31.10.3
+Date: Fri, 27 Mar 2026 19:07:58 +0000
+Message-ID: <504023.r4023136566@nixpkgs.nixlore.dev>
+In-Reply-To: <504023@nixpkgs.nixlore.dev>
+References: <504023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503624#pullrequestreview-4023116458
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504023#pullrequestreview-4023136566
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's with the patch?
+Approved.
 
-And there's a hash mismatch:
-error: hash mismatch in fixed-output derivation '/nix/store/hbnldccnkrry8qqja8h1r77d214nc2p2-gvisor-20260316.0-go-modules.drv':
-         specified: sha256-WAsNzQBhR133f/nY5nHS7nocmEMJLj4ucSyiTWMOer8=
-            got:    sha256-8Zkgt5hegYEHnG1lF+wLgdru6t3l+Z/qKRvJHukZbPo=
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
