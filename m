@@ -1,27 +1,25 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "dinckelman" <dinckelman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Fri, 27 Mar 2026 12:15:54 +0000
-Message-ID: <503858.rc3000662999@nixpkgs.nixlore.dev>
-In-Reply-To: <503858.patch.14dc5d0eda7a@nixpkgs.nixlore.dev>
-References: <503858@nixpkgs.nixlore.dev> <503858.patch.14dc5d0eda7a@nixpkgs.nixlore.dev>
+Subject: Re: nixos/plasma-login-manager: Sessions are not read/listed correctly
+Date: Fri, 27 Mar 2026 12:24:16 +0000
+Message-ID: <503852.c4142223597@nixpkgs.nixlore.dev>
+In-Reply-To: <503852@nixpkgs.nixlore.dev>
+References: <503852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3000662999
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503852#issuecomment-4142223597
+X-GitHub-Login: dinckelman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-> @@ -352,7 +352,136 @@ let
-> [...]
-> +                };
-> +              };
-> +            }
-> +          ];
-> +        } "/path/to/output.json"
-> +
-> +        would generate a snippet that, when run, outputs the following
-> +        JSON file at "/path/to/output.json":
+> Please test [#504074](https://github.com/NixOS/nixpkgs/pull/504074).
 
-change `"` to `?
+```
+error: A definition for option `systemd.services.plasmalogin.environment.XDG_DATA_DIRS' is not of type `null or string or absolute path or package'. Definition values:
+┃        - In `/nix/store/9rr46hjfa2dgd79d50bmz96c3b6049sr-source/nixos/modules/services/display-managers/plasma-login-manager.nix':
+┃            [
+┃              "/nix/store/zbn7gsn8i4iwgy5bd36gjbh5irqsxbkb-desktops/share"
+┃            ]
+```
+
+Update: Didn't see the follow-up commit, one moment
