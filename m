@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.victron-mqtt: 2026.3.3 -> 2026.3.10
-Date: Fri, 27 Mar 2026 15:52:33 +0000
-Message-ID: <504138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.victron-mqtt: 2026.3.3 -> 2026.3.10
+Date: Fri, 27 Mar 2026 15:52:34 +0000
+Message-ID: <504138.patch.e1b6c10337ab@nixpkgs.nixlore.dev>
+In-Reply-To: <504138@nixpkgs.nixlore.dev>
+References: <504138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504138/commits/e1b6c10337ab1ba19364b25bc61fea7cdee70875
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tomer-w/victron_mqtt/compare/v2026.3.3...v2026.3.10
 
 Changelog: https://github.com/tomer-w/victron_mqtt/releases/tag/v2026.3.10
-
-closes https://github.com/NixOS/nixpkgs/pull/501567
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504138
-base-commit: a91826bcd156ee041212e1ec74943bc36fef473d
+ pkgs/development/python-modules/victron-mqtt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/victron-mqtt/default.nix b/pkgs/development/python-modules/victron-mqtt/default.nix
+index 0990d8ddacbb..65a85288beb9 100644
+--- a/pkgs/development/python-modules/victron-mqtt/default.nix
++++ b/pkgs/development/python-modules/victron-mqtt/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "victron-mqtt";
+-  version = "2026.3.3";
++  version = "2026.3.10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tomer-w";
+     repo = "victron_mqtt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KBmKHDCTBijt1GZGUuNKHLFpBB+Zfj1Vxio0qUS/Dto=";
++    hash = "sha256-qVMgBeRdBCc2ykNP1W2XQ2fL9wYgjJ6V4h9qvO5d8EY=";
+   };
+ 
+   build-system = [
