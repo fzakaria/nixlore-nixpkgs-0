@@ -1,48 +1,45 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mafft: Fix mafft build by reducing extern symbols - upstream patch
-Date: Fri, 27 Mar 2026 08:01:15 +0000
-Message-ID: <503981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mafft: Apply upstream extern patch to fix build
+Date: Fri, 27 Mar 2026 08:01:16 +0000
+Message-ID: <503981.patch.65e232ed2d04@nixpkgs.nixlore.dev>
+In-Reply-To: <503981@nixpkgs.nixlore.dev>
+References: <503981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503981/commits/65e232ed2d046a4aaaef0ed32f95664556c644c5
 X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mafft` is a dependency of `phylophlan` which failed nixpkgs-review in #503688 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503981
-base-commit: fcf3b4f4187de5284f187f9d276513aff9346cad
+ pkgs/by-name/ma/mafft/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mafft/package.nix b/pkgs/by-name/ma/mafft/package.nix
+index 5b0aded430e5..f4ef9ab1bcee 100644
+--- a/pkgs/by-name/ma/mafft/package.nix
++++ b/pkgs/by-name/ma/mafft/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch,
+   runCommand,
+   mafft,
+ }:
+@@ -17,6 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-VNe00r12qEkLEbpZdJCe5xZ73JA3uAmuAeG+eSeRDI0=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "reduce-extern-symbols-alpine-compat";
++      url = "https://gitlab.com/sysimm/mafft/-/commit/aa3b7d54e0a05c5ed7d665c094c3d89f2b6a907f.patch";
++      hash = "sha256-g89cFcnrLMlU/RLhS1kzCYPd5BWaH7wdz6tR+Ys3bVE=";
++    })
++  ];
++
+   preBuild = ''
+     cd ./core
+     make clean
