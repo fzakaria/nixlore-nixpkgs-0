@@ -1,15 +1,48 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "yanmaani" <yanmaani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: Re-enable AVIF support
-Date: Fri, 27 Mar 2026 21:18:06 +0000
-Message-ID: <504112.c4145331149@nixpkgs.nixlore.dev>
-In-Reply-To: <504112@nixpkgs.nixlore.dev>
-References: <504112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ida-pro: init at `9.2.250908`
+Date: Fri, 27 Mar 2026 21:19:52 +0000
+Message-ID: <504229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504112#issuecomment-4145331149
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504229
+X-GitHub-Login: yanmaani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you could read my comment 🤷
+IDA Pro is a commercial disassembler which needs no introduction. [An overlay](https://github.com/msanft/ida-pro-overlay) written by @msanft has existed for a while now, but I don't see any need for it to stay outside of tree. As far as I can tell, the necessary infrastructure for nonredistributable packages exists. I therefore take the liberty of filing this PR.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504229
+base-commit: bf725955b2a86f8a35ffc70708f5a884304d5886
