@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozillavpn: 2.34.1 -> 2.35.0
-Date: Fri, 27 Mar 2026 02:44:15 +0000
-Message-ID: <503722.c4139750016@nixpkgs.nixlore.dev>
-In-Reply-To: <503722@nixpkgs.nixlore.dev>
-References: <503722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.25.0 -> 1.27.8
+Date: Fri, 27 Mar 2026 02:44:16 +0000
+Message-ID: <503813.c4139750087@nixpkgs.nixlore.dev>
+In-Reply-To: <503813@nixpkgs.nixlore.dev>
+References: <503813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503722#issuecomment-4139750016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503813#issuecomment-4139750087
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk wants to merge this PR.
+@supermarin wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: andersk is a maintainer of all touched packages.
+- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: supermarin is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
