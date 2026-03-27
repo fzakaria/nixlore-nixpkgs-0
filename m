@@ -1,15 +1,19 @@
-From: "seh" <seh@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jj-fzf_0.34.0_=E2=86=92_0.37.0?=
-Date: Thu, 26 Mar 2026 21:47:12 +0000
-Message-ID: <484791.c4138462807@nixpkgs.nixlore.dev>
-In-Reply-To: <484791@nixpkgs.nixlore.dev>
-References: <484791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stevenblack: add `whitelistRegex` option
+Date: Fri, 27 Mar 2026 23:51:10 +0000
+Message-ID: <484658.r4024196314@nixpkgs.nixlore.dev>
+In-Reply-To: <484658@nixpkgs.nixlore.dev>
+References: <484658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484791#issuecomment-4138462807
-X-GitHub-Login: seh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484658#pullrequestreview-4024196314
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #503866 for the next request.
+Approved.
+
+Haven't had a chance to test again, but I'll trust that you've fixed things. LGTM
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
