@@ -1,31 +1,32 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {riseup,calyx}-vpn: migrate to by-name
-Date: Fri, 27 Mar 2026 15:44:26 +0000
-Message-ID: <503064.rc3001751098@nixpkgs.nixlore.dev>
-In-Reply-To: <503064.rc3000052215@nixpkgs.nixlore.dev>
-References: <503064@nixpkgs.nixlore.dev> <503064.rc3000052215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 8.3.0 -> 8.4.0
+Date: Fri, 27 Mar 2026 15:50:38 +0000
+Message-ID: <503506.r4022083040@nixpkgs.nixlore.dev>
+In-Reply-To: <503506@nixpkgs.nixlore.dev>
+References: <503506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503064#discussion_r3001751098
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503506#pullrequestreview-4022083040
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitmask-vpn/package.nix b/pkgs/by-name/bi/bitmask-vpn/package.nix
-> @@ -5,22 +5,16 @@
-> [...]
->    procps,
-> -  qtbase,
-> -  qtdeclarative,
-> -  qtsvg,
-> -  qttools,
-> -  qtwayland,
-> +  qt6Packages,
->    provider ? "riseup",
+Approved.
 
-And yes, that PR makes `bitmask-vpn` a package, and an alias to `riseup-vpn`.
+## `nixpkgs-review` result
 
-AFAICS there's no way to have a directory in `pkgs/by-name/` without a `package.nix` file, so I guess we should either move  `pkgs/by-name/bi/bitmask/package.nix` to `pkgs/by-name/ri/riseup-vpn/generic.nix` or to `pkgs/tools/networking/bitmask-vpn/generic.nix`, and use it from there.
-@guylamar2006 I've opened a PR on your fork to propose the latest:
-https://github.com/guylamar2006/nixpkgs/pull/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503506`
+Commit: `0f4068c99fd7171418ca17da9976625f138ddc75`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- signal-desktop
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
