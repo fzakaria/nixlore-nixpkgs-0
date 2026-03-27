@@ -1,17 +1,24 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat-web: fix build
-Date: Fri, 27 Mar 2026 11:46:04 +0000
-Message-ID: <503960.c4142028745@nixpkgs.nixlore.dev>
-In-Reply-To: <503960@nixpkgs.nixlore.dev>
-References: <503960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 148.0.1 -> 149.0
+Date: Fri, 27 Mar 2026 11:46:29 +0000
+Message-ID: <503708.c4142030890@nixpkgs.nixlore.dev>
+In-Reply-To: <503708@nixpkgs.nixlore.dev>
+References: <503708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503960#issuecomment-4142028745
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503708#issuecomment-4142030890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@nixos/nixpkgs-merge-bot merge~~
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-I forgot that I'm not the maintainer of this package.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-503708-to-release-25.11 origin/release-25.11
+cd .worktree/backport-503708-to-release-25.11
+git switch --create backport-503708-to-release-25.11
+git cherry-pick -x 1e2301fe31ffceeea094a117173bfa8a91c946b7
+```
