@@ -1,15 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.8.10 -> 0.8.12
-Date: Fri, 27 Mar 2026 12:05:55 +0000
-Message-ID: <503761.c4142134852@nixpkgs.nixlore.dev>
-In-Reply-To: <503761@nixpkgs.nixlore.dev>
-References: <503761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam: add erlang_24 package set for Elixir 1.15 / OTP 24
+Date: Fri, 27 Mar 2026 12:06:07 +0000
+Message-ID: <504021.c4142135795@nixpkgs.nixlore.dev>
+In-Reply-To: <504021@nixpkgs.nixlore.dev>
+References: <504021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503761#issuecomment-4142134852
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504021#issuecomment-4142135795
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hii @tebriel, [v0.8.12](https://github.com/open-webui/open-webui/releases/tag/v0.8.12) is out.
+> when OTP 24 reached EOL
+
+Erlang only supports 3 releases at a time, and we follow that. I’m not sure why Req tests against unsupported releases, but a release that hasn’t had security fixes in almost two years will not be added back to nixpkgs.
+
+We also have a pull request template that you or your LLM ignored. Please don’t do that.
