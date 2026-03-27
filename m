@@ -1,17 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat-web: fix build
-Date: Fri, 27 Mar 2026 18:00:20 +0000
-Message-ID: <503960.c4144316584@nixpkgs.nixlore.dev>
-In-Reply-To: <503960@nixpkgs.nixlore.dev>
-References: <503960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dcv: 0.3.1 -> 0.3.2
+Date: Fri, 27 Mar 2026 18:00:23 +0000
+Message-ID: <503880.c4144316869@nixpkgs.nixlore.dev>
+In-Reply-To: <503880@nixpkgs.nixlore.dev>
+References: <503880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503960#issuecomment-4144316584
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503880#issuecomment-4144316869
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/nixpkgs-merge-bot merge
-
-I think that only works for PRs that were automated or created by some core group of people. I can't keep the rules straight on that.
+> go: go.mod requires go >= 1.26.0 (running go 1.25.7; GOTOOLCHAIN=local)
