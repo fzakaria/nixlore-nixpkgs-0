@@ -1,12 +1,12 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NATS credentials are exposed in monitoring port via command-line argv
-Date: Fri, 27 Mar 2026 17:31:23 +0000
-Message-ID: <503660.closed.1774632683@nixpkgs.nixlore.dev>
-In-Reply-To: <503660@nixpkgs.nixlore.dev>
-References: <503660@nixpkgs.nixlore.dev>
+Subject: Re: NATS has MQTT plaintext password disclosure
+Date: Fri, 27 Mar 2026 17:31:27 +0000
+Message-ID: <503661.closed.1774632687@nixpkgs.nixlore.dev>
+In-Reply-To: <503661@nixpkgs.nixlore.dev>
+References: <503661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503661
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
