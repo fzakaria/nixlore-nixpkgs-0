@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.{langgraph,langchain,anthropic}*: update
-Date: Fri, 27 Mar 2026 19:29:58 +0000
-Message-ID: <504182.c4144782869@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 19:31:04 +0000
+Message-ID: <504182.c4144789092@nixpkgs.nixlore.dev>
 In-Reply-To: <504182@nixpkgs.nixlore.dev>
 References: <504182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504182#issuecomment-4144782869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504182#issuecomment-4144789092
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,20 +20,9 @@ Command: `nixpkgs-review pr 504182`
 Commit: `6d81c002f2fee18efbb2cf625b776aaacb7d08f8`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 8 packages failed to build:
-
-- python313Packages.executorch
-- python313Packages.executorch.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- vllm (python313Packages.vllm)
-- vllm.dist (python313Packages.vllm.dist)
-
-  :white_check_mark: 250 packages built:
+  :x: 12 packages failed to build:
 
 - aider-chat
 - aider-chat-full
@@ -47,11 +36,9 @@ Commit: `6d81c002f2fee18efbb2cf625b776aaacb7d08f8`
 - aider-chat-with-playwright
 - aider-chat-with-playwright.dist
 - aider-chat.dist
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- gnome-frog
+
+  :white_check_mark: 225 packages built:
+
 - gpt-cli
 - gpt-cli.dist
 - ha-mcp
@@ -62,9 +49,6 @@ Commit: `6d81c002f2fee18efbb2cf625b776aaacb7d08f8`
 - mcp-nixos.dist
 - mlflow-server
 - mlflow-server.dist
-- newelle
-- open-webui
-- open-webui.dist
 - oterm
 - oterm.dist
 - pentestgpt
@@ -175,14 +159,10 @@ Commit: `6d81c002f2fee18efbb2cf625b776aaacb7d08f8`
 - python313Packages.torchtune.dist
 - python314Packages.anthropic
 - python314Packages.anthropic.dist
-- python314Packages.atopile
-- python314Packages.atopile.dist
 - python314Packages.chatlas
 - python314Packages.chatlas.dist
 - python314Packages.chromadb
 - python314Packages.chromadb.dist
-- python314Packages.crewai
-- python314Packages.crewai.dist
 - python314Packages.databricks-sdk
 - python314Packages.databricks-sdk.dist
 - python314Packages.great-tables
@@ -279,7 +259,6 @@ Commit: `6d81c002f2fee18efbb2cf625b776aaacb7d08f8`
 - seagoat.dist
 - shell-gpt
 - shell-gpt.dist
-- tests.home-assistant-component-tests.anthropic
 - tftui
 - tftui.dist
 - vectorcode
@@ -288,48 +267,136 @@ Commit: `6d81c002f2fee18efbb2cf625b776aaacb7d08f8`
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-darwin`
 
-python313Packages.executorch
-<pre>[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-pad/xx-pad-p4-scalar-u16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/xx-transposev/xx-transposev-1x1-scalar-memcpy.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-4.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-8.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-16.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-64.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-32.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/exp2minus-k-over-2048.c.o
-[ 97%] Building C object backends/xnnpack/third-party/XNNPACK/CMakeFiles/xnnpack-microkernels-prod.dir/src/tables/vlog.c.o
-[ 97%] Linking CXX static library liboptimized_portable_kernels.a
-[ 97%] Linking C static library libxnnpack-microkernels-prod.a
-[ 97%] Built target optimized_portable_kernels
-[ 97%] Built target xnnpack-microkernels-prod
-make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
-make: *** [Makefile:221: portable_lib] Error 2
-error: command &#x27;/nix/store/icvzm2c26fawcwhqi1krpk2vcknkjm16-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
+aider-chat
+<pre>        model = Model(&quot;gpt-3.5-turbo-16k&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
 
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+        model = Model(&quot;gpt-3.5-turbo-1106&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
 
-vllm
-<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 370, in run
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
-    _build_ext.run(self)
-    ~~~~~~~~~~~~~~^^^^^^
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
-    self.build_extensions()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
-  File &quot;/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=8&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
+        model = Model(&quot;gpt-4&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 8 * 1024)
 
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+        model = Model(&quot;gpt-4-32k&quot;)
+&gt;       self.assertEqual(model.info[&quot;max_input_tokens&quot;], 32 * 1024)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: &#x27;max_input_tokens&#x27;
+
+tests/basic/test_models.py:47: KeyError
+=========================== short test summary info ============================
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_read_only_with_image_file - AssertionError: 0 != 1
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_tokens_output - AssertionError: False is not true
+FAILED tests/basic/test_models.py::TestModels::test_max_context_tokens - KeyError: &#x27;max_input_tokens&#x27;
+===== 3 failed, 456 passed, 1 skipped, 15 deselected in 117.18s (0:01:57) ======</pre>
+
+aider-chat-full
+<pre>        model = Model(&quot;gpt-3.5-turbo-16k&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-3.5-turbo-1106&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-4&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 8 * 1024)
+
+        model = Model(&quot;gpt-4-32k&quot;)
+&gt;       self.assertEqual(model.info[&quot;max_input_tokens&quot;], 32 * 1024)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: &#x27;max_input_tokens&#x27;
+
+tests/basic/test_models.py:47: KeyError
+=========================== short test summary info ============================
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_read_only_with_image_file - AssertionError: 0 != 1
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_tokens_output - AssertionError: False is not true
+FAILED tests/basic/test_models.py::TestModels::test_max_context_tokens - KeyError: &#x27;max_input_tokens&#x27;
+=========== 3 failed, 456 passed, 1 skipped, 15 deselected in 55.96s ===========</pre>
+
+aider-chat-with-bedrock
+<pre>        model = Model(&quot;gpt-3.5-turbo-16k&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-3.5-turbo-1106&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-4&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 8 * 1024)
+
+        model = Model(&quot;gpt-4-32k&quot;)
+&gt;       self.assertEqual(model.info[&quot;max_input_tokens&quot;], 32 * 1024)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: &#x27;max_input_tokens&#x27;
+
+tests/basic/test_models.py:47: KeyError
+=========================== short test summary info ============================
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_read_only_with_image_file - AssertionError: 0 != 1
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_tokens_output - AssertionError: False is not true
+FAILED tests/basic/test_models.py::TestModels::test_max_context_tokens - KeyError: &#x27;max_input_tokens&#x27;
+=========== 3 failed, 456 passed, 1 skipped, 15 deselected in 52.47s ===========</pre>
+
+aider-chat-with-browser
+<pre>        model = Model(&quot;gpt-3.5-turbo-16k&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-3.5-turbo-1106&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-4&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 8 * 1024)
+
+        model = Model(&quot;gpt-4-32k&quot;)
+&gt;       self.assertEqual(model.info[&quot;max_input_tokens&quot;], 32 * 1024)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: &#x27;max_input_tokens&#x27;
+
+tests/basic/test_models.py:47: KeyError
+=========================== short test summary info ============================
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_read_only_with_image_file - AssertionError: 0 != 1
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_tokens_output - AssertionError: False is not true
+FAILED tests/basic/test_models.py::TestModels::test_max_context_tokens - KeyError: &#x27;max_input_tokens&#x27;
+===== 3 failed, 456 passed, 1 skipped, 15 deselected in 115.30s (0:01:55) ======</pre>
+
+aider-chat-with-help
+<pre>        model = Model(&quot;gpt-3.5-turbo-16k&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-3.5-turbo-1106&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-4&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 8 * 1024)
+
+        model = Model(&quot;gpt-4-32k&quot;)
+&gt;       self.assertEqual(model.info[&quot;max_input_tokens&quot;], 32 * 1024)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: &#x27;max_input_tokens&#x27;
+
+tests/basic/test_models.py:47: KeyError
+=========================== short test summary info ============================
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_read_only_with_image_file - AssertionError: 0 != 1
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_tokens_output - AssertionError: False is not true
+FAILED tests/basic/test_models.py::TestModels::test_max_context_tokens - KeyError: &#x27;max_input_tokens&#x27;
+===== 3 failed, 456 passed, 1 skipped, 15 deselected in 124.72s (0:02:04) ======</pre>
+
+aider-chat-with-playwright
+<pre>        model = Model(&quot;gpt-3.5-turbo-16k&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-3.5-turbo-1106&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 16385)
+
+        model = Model(&quot;gpt-4&quot;)
+        self.assertEqual(model.info[&quot;max_input_tokens&quot;], 8 * 1024)
+
+        model = Model(&quot;gpt-4-32k&quot;)
+&gt;       self.assertEqual(model.info[&quot;max_input_tokens&quot;], 32 * 1024)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: &#x27;max_input_tokens&#x27;
+
+tests/basic/test_models.py:47: KeyError
+=========================== short test summary info ============================
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_read_only_with_image_file - AssertionError: 0 != 1
+FAILED tests/basic/test_commands.py::TestCommands::test_cmd_tokens_output - AssertionError: False is not true
+FAILED tests/basic/test_models.py::TestModels::test_max_context_tokens - KeyError: &#x27;max_input_tokens&#x27;
+===== 3 failed, 456 passed, 1 skipped, 15 deselected in 123.88s (0:02:03) ======</pre>
