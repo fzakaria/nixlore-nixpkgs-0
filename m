@@ -1,30 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Outline has a rate limit bypass that allows brute force of email login OTP
-Date: Fri, 27 Mar 2026 11:34:23 +0000
-Message-ID: <504034@nixpkgs.nixlore.dev>
+Subject: ImageMagick has an Out-of-bounds Write via InterpretImageFilename
+Date: Fri, 27 Mar 2026 11:34:25 +0000
+Message-ID: <504035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504035
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33640](https://nvd.nist.gov/vuln/detail/CVE-2026-33640)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0783)
-- affected package maintainers: cc @yrd, @cab404, @xanderio, @blitz, @snue
+- [CVE-2026-33536](https://nvd.nist.gov/vuln/detail/CVE-2026-33536)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0784)
+- affected package maintainers: cc @faukah, @rhendric, @dotlambda
 
 ## Description
 
-Outline is a service that allows for collaborative documentation. Outline implements an Email OTP login flow for users not associated with an Identity Provider. Starting in version 0.86.0 and prior to version 1.6.0, Outline does not invalidate OTP codes based on amount or frequency of invalid submissions, rather it relies on the rate limiter to restrict attempts. Consequently, identified bypasses in the rate limiter permit unrestricted OTP code submissions within the codes lifetime. This allows attackers to perform brute force attacks which enable account takeover. Version 1.6.0 fixes the issue.
+ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to 7.1.2-18 and 6.9.13-43, due to an incorrect return value on certain platforms a pointer is incremented past the end of a buffer that is on the stack and that could result in an out of bounds write. Versions 7.1.2-18 and 6.9.13-43 patch the issue.
+
+**5.1 MEDIUM** | CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 
 Affected packages
-- `outline` (1.5.0@nixos-25.11, 1.6.0@nixos-unstable)
+- `imagemagick` (7.1.2-13@nixos-25.11, 7.1.2-17@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/outline/outline/security/advisories/GHSA-cwhc-53hw-qqx6
+Upstream advisory: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8793-7xv6-82cf
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/504034
+GitHub: https://github.com/NixOS/nixpkgs/issues/504035
