@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc_cli: 1.78.1 -> 1.80.0
-Date: Fri, 27 Mar 2026 18:01:08 +0000
-Message-ID: <503886.r4022805005@nixpkgs.nixlore.dev>
-In-Reply-To: <503886@nixpkgs.nixlore.dev>
-References: <503886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhomfly: 1.03 -> 1.04
+Date: Fri, 27 Mar 2026 18:01:10 +0000
+Message-ID: <503906.merged.1774634470@nixpkgs.nixlore.dev>
+In-Reply-To: <503906@nixpkgs.nixlore.dev>
+References: <503906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503886#pullrequestreview-4022805005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503906
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ca789237d610f2d32b68da397a353db4b7b9f234.
