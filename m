@@ -1,43 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: S3 SSE-C Encryption Key Exposed in Plaintext via Config Endpoint (CVE-2025-41118 Pattern)
-Date: Fri, 27 Mar 2026 11:37:05 +0000
-Message-ID: <504045@nixpkgs.nixlore.dev>
+Subject: Squid has issues in ICP message handling
+Date: Fri, 27 Mar 2026 11:37:10 +0000
+Message-ID: <504046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504046
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28377](https://nvd.nist.gov/vuln/detail/CVE-2026-28377)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0794)
-- affected package maintainers: @kashw2
+- [CVE-2026-33515](https://nvd.nist.gov/vuln/detail/CVE-2026-33515)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0795)
+- affected package maintainers: cc @7c6f434c
 
 ## Description
 
-A vulnerability in Grafana Tempo exposes the S3 SSE-C encryption key in plaintext through the /status/config endpoint, potentially allowing unauthorized users to obtain the key used to encrypt trace data stored in S3.
-
-Thanks to william_goodfellow for reporting this vulnerability.
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+Squid is a caching proxy for the Web. Prior to version 7.5, due to improper input validation, Squid is vulnerable to out of bounds read when handling ICP traffic. This problem allows a remote attacker to receive small amounts of memory potentially containing sensitive information when responding with errors to invalid ICP requests. This attack is limited to Squid deployments that explicitly enable ICP support (i.e. configure non-zero `icp_port`). This problem cannot be mitigated by denying ICP queries using `icp_access` rules. Version 7.5 contains a patch.
 
 Affected packages
-- `tempo` (2.9.0@nixos-25.11, 2.10.3@nixos-unstable)
+- `squid` (7.4@nixos-25.11, 7.4@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://grafana.com/security/security-advisories/cve-2026-28377
+Upstream advisory: https://github.com/squid-cache/squid/security/advisories/GHSA-84p4-hcx7-jj7c
+Upstream patch: https://github.com/squid-cache/squid/commit/8138e909d2058d4401e0ad49b583afaec912b165
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/504045
+GitHub: https://github.com/NixOS/nixpkgs/issues/504046
