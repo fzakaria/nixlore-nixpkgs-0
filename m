@@ -1,76 +1,60 @@
-From: "demic" <59309595+demic-dev@users.noreply.github.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: add documentation for fetcher `fetchMavenArtifact`
-Date: Fri, 27 Mar 2026 14:23:05 +0000
-Message-ID: <504117.patch.d676343f4562@nixpkgs.nixlore.dev>
-In-Reply-To: <504117@nixpkgs.nixlore.dev>
-References: <504117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metaphlan: init at 4.2.4
+Date: Fri, 27 Mar 2026 14:26:53 +0000
+Message-ID: <504118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504117/commits/d676343f456228cb028c293b99c379c1ca56913a
-X-GitHub-Login: demic-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504118
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/build-helpers/fetchers.chapter.md | 35 +++++++++++++++++++++++++++
- doc/redirects.json                    |  3 +++
- 2 files changed, 38 insertions(+)
+- supercedes: https://github.com/NixOS/nixpkgs/pull/311463
 
-diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-index 9e5f553a990f..04f0c1d0fb71 100644
---- a/doc/build-helpers/fetchers.chapter.md
-+++ b/doc/build-helpers/fetchers.chapter.md
-@@ -1027,3 +1027,38 @@ fetchItchIo {
-   upload = "13371354";
- }
- ```
-+
-+## `fetchMavenArtifact` {#fetchmavenartifact}
-+
-+`fetchMavenArtifact` is a fetcher for downloading artifacts from the [Maven project](https://maven.apache.org/). It accepts the following arguments:
-+
-+- `groupId`: The Maven group ID identifying the organization or project.
-+- `artifactId`: The Maven artifact ID identifying the specific project.
-+- `version`: The version of the Maven artifact to fetch.
-+- `hash`: The hash of the downloaded artifact for verification.
-+- `classifier` (optional): The Maven classifier to distinguish artifact variants.
-+- `repos` (optional): Maven repositories to fetch the artifact from;
-+- `url` (optional): URL pointing to the JAR file;
-+- `urls` (optional): list of alternative URLs pointing to the JAR file;
-+- `meta` (optional): the derivation's metadata.
-+
-+It also accepts any other argument that can be passed to `fetchurl`.
-+
-+Only one of `url` or `urls` can be specified.
-+If neither `url` or `urls` is provided, `repos` defaults to the most common Maven repositories (see [here](../../pkgs/build-support/fetchmavenartifact/default.nix)).
-+
-+Once the artifact is fetched, the `.jar` file is stored in the derivation's output directory at `$out/share/java/{fileName}`, where `{fileName}` is the JAR filename.
-+It can be accessed programmatically through the `passthru.jar` attribute.
-+
-+```nix
-+{ fetchMavenArtifact }:
-+
-+fetchMavenArtifact {
-+  groupId = "org.apache.httpcomponents";
-+  artifactId = "httpclient";
-+  version = "4.3.6";
-+  classifier = "jdk11";
-+  hash = "sha256-eYONnq73PU+FLGOkgIMMOi1LWQ8Ks66BWkiUY+RxQAQ=";
-+}
-+```
-+
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 5c3b47442084..88ddd898576c 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -122,6 +122,9 @@
-   "ex-writeShellApplication": [
-     "index.html#ex-writeShellApplication"
-   ],
-+  "fetchmavenartifact": [
-+    "index.html#fetchmavenartifact"
-+  ],
-   "friction-graphics": [
-     "index.html#friction-graphics"
-   ],
+The database is not downloaded as part of the package build.
+
+Users **must** download the database separately by themselves using the `--db_dir` parameter. If they do not use this parameter, and just install it with `metaphlan --install` then it will fail because it tries to download it into `/nix/store` which is read-only.
+
+There is a commit https://github.com/NixOS/nixpkgs/pull/311463/changes/45dec256b8079efff621623cfabc4b3838a6d6b0 that downloads the database, but I frankly do not think it's a good idea to include 50GB of database together with the package. Also because it's possible to download different versions of the database for different purposes.
+
+Pinging @Pandapip1 for feedback.
+
+The package will build successfully once https://github.com/NixOS/nixpkgs/pull/504016, https://github.com/NixOS/nixpkgs/pull/503688, https://github.com/NixOS/nixpkgs/pull/503851 are merged.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+edit: bowtie2db --> db_dir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504118
+base-commit: 42b6c9dcfc912918101d29cd6d327d780aa008a7
