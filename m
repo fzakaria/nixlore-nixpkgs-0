@@ -1,41 +1,46 @@
-From: "K900" <me@0upti.me>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/plasma-login-manager: set XDG_DATA_DIRS correctly
-Date: Fri, 27 Mar 2026 11:59:04 +0000
-Message-ID: <504074.patch.4be57b07f9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <504074@nixpkgs.nixlore.dev>
-References: <504074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doctest: 2.4.12 -> 2.5.0, clean, adopt
+Date: Fri, 27 Mar 2026 12:00:56 +0000
+Message-ID: <504075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504074/commits/4be57b07f9a4e363bb8a72e9503fce6ecf1ce692
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504075
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should ensure all the sessions are found by both the daemon
-and the greeter.
----
- .../services/display-managers/plasma-login-manager.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Things done
 
-diff --git a/nixos/modules/services/display-managers/plasma-login-manager.nix b/nixos/modules/services/display-managers/plasma-login-manager.nix
-index 2101873bad93..8bfcfc37f4f7 100644
---- a/nixos/modules/services/display-managers/plasma-login-manager.nix
-+++ b/nixos/modules/services/display-managers/plasma-login-manager.nix
-@@ -65,6 +65,16 @@ in
-       path = [ cfg.package ];
-       wantedBy = [ "graphical.target" ];
-       restartIfChanged = false;
-+      environment.XDG_DATA_DIRS = lib.mkIf (
-+        dmcfg.sessionPackages != [ ]
-+      ) "${dmcfg.sessionData.desktops}/share";
-+    };
-+
-+    systemd.user.services.plasma-login = {
-+      overrideStrategy = "asDropin";
-+      environment.XDG_DATA_DIRS = lib.mkIf (
-+        dmcfg.sessionPackages != [ ]
-+      ) "${dmcfg.sessionData.desktops}/share";
-     };
- 
-     systemd.defaultUnit = "graphical.target";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504075
+base-commit: a1230f65b7ef2f00c57fd618447e29fd2130ba4a
