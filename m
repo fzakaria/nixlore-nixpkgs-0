@@ -1,41 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitui: 0.28.0 -> 0.28.1
-Date: Fri, 27 Mar 2026 18:53:25 +0000
-Message-ID: <503264.c4144592993@nixpkgs.nixlore.dev>
-In-Reply-To: <503264@nixpkgs.nixlore.dev>
-References: <503264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamma-launcher: fix broken version check due to unset $HOME
+Date: Fri, 27 Mar 2026 18:59:55 +0000
+Message-ID: <503471.merged.1774637995@nixpkgs.nixlore.dev>
+In-Reply-To: <503471@nixpkgs.nixlore.dev>
+References: <503471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503264#issuecomment-4144592993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503471
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503264`
-Commit: `b0fde565298d92fd946dbb91eff44b525cffc061`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gitui
+Merged into master as bea5c8b448a1f2b25a4edf7db36269085fe76e95.
