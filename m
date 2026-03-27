@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: fix pipewire audio issue
-Date: Thu, 26 Mar 2026 15:30:05 +0000
-Message-ID: <499506.c4135985476@nixpkgs.nixlore.dev>
-In-Reply-To: <499506@nixpkgs.nixlore.dev>
-References: <499506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] watchexec: 2.3.2 -> 2.5.0
+Date: Fri, 27 Mar 2026 05:45:59 +0000
+Message-ID: <499202.c4140352300@nixpkgs.nixlore.dev>
+In-Reply-To: <499202@nixpkgs.nixlore.dev>
+References: <499202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499506#issuecomment-4135985476
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499202#issuecomment-4140352300
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-499506-to-release-25.11 origin/release-25.11
-cd .worktree/backport-499506-to-release-25.11
-git switch --create backport-499506-to-release-25.11
-git cherry-pick -x 5b90ef46d34f097fabd5a9d92a986ccd7e777c6f
-```
+Hi, any updates?
