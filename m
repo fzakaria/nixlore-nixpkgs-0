@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DISCORD: Update to 0.0.130 required
-Date: Fri, 27 Mar 2026 07:45:02 +0000
-Message-ID: <503361.closed.1774597502@nixpkgs.nixlore.dev>
-In-Reply-To: <503361@nixpkgs.nixlore.dev>
-References: <503361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: fix build by relaxing wand dependency
+Date: Fri, 27 Mar 2026 08:16:16 +0000
+Message-ID: <503253.c4140919679@nixpkgs.nixlore.dev>
+In-Reply-To: <503253@nixpkgs.nixlore.dev>
+References: <503253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503361
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503253#issuecomment-4140919679
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+They also have the deps in the pyproject, I'm not sure if patching the requirements.txt only will work.
