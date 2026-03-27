@@ -1,43 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gimp: gimp: memory corruption due to integer overflow in ico file handling
-Date: Fri, 27 Mar 2026 11:37:27 +0000
-Message-ID: <504053@nixpkgs.nixlore.dev>
+Subject: Abitrary file write through systemd-creds option
+Date: Fri, 27 Mar 2026 11:37:30 +0000
+Message-ID: <504054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504054
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-2272](https://nvd.nist.gov/vuln/detail/CVE-2026-2272)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0802)
-- affected package maintainers: cc @jtojnar
+- [CVE-2026-33945](https://nvd.nist.gov/vuln/detail/CVE-2026-33945)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0803)
+- affected package maintainers: cc @jnsgruk, @megheaiulian, @adamcstephens, @mkg20001, @aanderse
 
 ## Description
 
-A flaw was found in GIMP. An integer overflow vulnerability exists when processing ICO image files, specifically in the `ico_read_info` and `ico_read_icon` functions. This issue arises because a size calculation for image buffers can wrap around due to a 32-bit integer evaluation, allowing oversized image headers to bypass security checks. A remote attacker could exploit this by providing a specially crafted ICO file, leading to a buffer overflow and memory corruption, which may result in an application level denial of service.
+Incus is a system container and virtual machine manager. Incus instances have an option to provide credentials to systemd in the guest. For containers, this is handled through a shared directory. Prior to version 6.23.0, an attacker can set a configuration key named something like `systemd.credential.../../../../../../root/.bashrc` to cause Incus to write outside of the `credentials` directory associated with the container. This makes use of the fact that the Incus syntax for such credentials is `systemd.credential.XYZ` where `XYZ` can itself contain more periods. While it's not possible to read any data this way, it's possible to write to arbitrary files as root, enabling both privilege escalation and denial of service attacks. Version 6.23.0 fixes the issue.
 
-**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L
+**10.0 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `gimp` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
-- `gimp2` (2.10.38@nixos-25.11, 2.10.38@nixos-unstable)
-- `gimp3` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
+- `incus` (6.22.0@nixos-25.11, 6.22.0@nixos-unstable)
+- `incus-lts` (6.0.6@nixos-25.11, 6.0.6@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://gitlab.gnome.org/GNOME/gimp/-/issues/15617
+Upstream advisory: https://github.com/lxc/incus/security/advisories/GHSA-q4q8-7f2j-9h9f
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/504053
+GitHub: https://github.com/NixOS/nixpkgs/issues/504054
