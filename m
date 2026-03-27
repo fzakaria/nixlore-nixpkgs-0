@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovito: 3.14.1 -> 3.15.0; move icon to spec-compliant location
-Date: Fri, 27 Mar 2026 20:25:51 +0000
-Message-ID: <501830.merged.1774643151@nixpkgs.nixlore.dev>
-In-Reply-To: <501830@nixpkgs.nixlore.dev>
-References: <501830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libreoffice-fresh: 25.8.2.2 -> 26.2.1.2, libreoffice-still: 25.2.6.2 -> 25.8.5.2, libreoffice-collabora: 25.04.1-1 -> 25.04.9-4
+Date: Fri, 27 Mar 2026 22:37:04 +0000
+Message-ID: <502046.c4145729212@nixpkgs.nixlore.dev>
+In-Reply-To: <502046@nixpkgs.nixlore.dev>
+References: <502046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501830
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502046#issuecomment-4145729212
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 541bc7d1aa61bcb59da93c88b6b40d77d709124e.
+@ofborg build libreoffice-fresh
+@ofborg build libreoffice-still
+@ofborg build libreoffice-collabora
