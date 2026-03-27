@@ -1,45 +1,48 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.dbus-python: remove explicit `build-dir` setting
-Date: Fri, 27 Mar 2026 13:57:34 +0000
-Message-ID: <504111.patch.fb6f53128ee4@nixpkgs.nixlore.dev>
-In-Reply-To: <504111@nixpkgs.nixlore.dev>
-References: <504111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darktable: Re-enable AVIF support
+Date: Fri, 27 Mar 2026 14:01:03 +0000
+Message-ID: <504112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504111/commits/fb6f53128ee48c5ff91a7df8925a3521dd789abc
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504112
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`build-dir` is now set to `build` by default by the meson-python setup
-hook.
----
- pkgs/development/python-modules/dbus-python/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+The referenced issues all appear to be closed. A simple compile and export test showed no issues.
 
-diff --git a/pkgs/development/python-modules/dbus-python/default.nix b/pkgs/development/python-modules/dbus-python/default.nix
-index 0cc3713723af..ed518d645081 100644
---- a/pkgs/development/python-modules/dbus-python/default.nix
-+++ b/pkgs/development/python-modules/dbus-python/default.nix
-@@ -63,11 +63,6 @@ lib.fix (
-       dbus-glib
-     ];
- 
--    pypaBuildFlags = [
--      # Don't discard meson build directory, still needed for tests!
--      "-Cbuild-dir=_meson-build"
--    ];
--
-     mesonFlags = [ (lib.mesonBool "tests" finalPackage.doInstallCheck) ];
- 
-     # workaround bug in meson-python
-@@ -87,7 +82,7 @@ lib.fix (
-     checkPhase = ''
-       runHook preCheck
- 
--      meson test -C _meson-build --no-rebuild --print-errorlogs --timeout-multiplier 0
-+      meson test -C build --no-rebuild --print-errorlogs --timeout-multiplier 0
- 
-       runHook postCheck
-     '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504112
+base-commit: 5f1083ff7b7db860640a900afab8d245b24596dd
