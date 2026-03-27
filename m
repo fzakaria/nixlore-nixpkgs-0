@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-language-tools: VS Code ext in update script
-Date: Thu, 26 Mar 2026 23:30:43 +0000
-Message-ID: <476372.merged.1774567843@nixpkgs.nixlore.dev>
-In-Reply-To: <476372@nixpkgs.nixlore.dev>
-References: <476372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_9: init at 9.0.1
+Date: Fri, 27 Mar 2026 09:55:57 +0000
+Message-ID: <476183.c4141475917@nixpkgs.nixlore.dev>
+In-Reply-To: <476183@nixpkgs.nixlore.dev>
+References: <476183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476372
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476183#issuecomment-4141475917
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca19b8723ae9bbb4438c99704cc4533c42635854.
+@NixOS/bazel team, ready to merge ?
