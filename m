@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NATS allows MQTT clients to bypass ACL checks
-Date: Fri, 27 Mar 2026 04:56:08 +0000
-Message-ID: <503664.c4140189482@nixpkgs.nixlore.dev>
-In-Reply-To: <503664@nixpkgs.nixlore.dev>
-References: <503664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.74.0 -> 1.75.1
+Date: Fri, 27 Mar 2026 04:58:38 +0000
+Message-ID: <503919.c4140196651@nixpkgs.nixlore.dev>
+In-Reply-To: <503919@nixpkgs.nixlore.dev>
+References: <503919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503664#issuecomment-4140189482
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503919#issuecomment-4140196651
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed by #503952
+@NixOS/nixpkgs-merge-bot merge
