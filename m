@@ -1,8 +1,8 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.{langgraph,langchain,anthropic}*: update
-Date: Fri, 27 Mar 2026 19:40:26 +0000
-Message-ID: <504182.closed.1774640426@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 19:40:30 +0000
+Message-ID: <504182.reopened.1774640430@nixpkgs.nixlore.dev>
 In-Reply-To: <504182@nixpkgs.nixlore.dev>
 References: <504182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
