@@ -1,172 +1,71 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fail2ban-ui: Add nixos module
-Date: Fri, 27 Mar 2026 17:14:30 +0000
-Message-ID: <504161.patch.5ea149cb40c7@nixpkgs.nixlore.dev>
-In-Reply-To: <504161@nixpkgs.nixlore.dev>
-References: <504161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.54.9 -> 0.54.11
+Date: Fri, 27 Mar 2026 17:15:43 +0000
+Message-ID: <504156.c4144080603@nixpkgs.nixlore.dev>
+In-Reply-To: <504156@nixpkgs.nixlore.dev>
+References: <504156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504161/commits/5ea149cb40c7e7ad42b83438f94b563d1721b9a6
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504156#issuecomment-4144080603
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/security/fail2ban-ui.nix | 133 ++++++++++++++++++
- 2 files changed, 134 insertions(+)
- create mode 100644 nixos/modules/services/security/fail2ban-ui.nix
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bf8283bd0b02..b93d6eea744a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1533,6 +1533,7 @@
-   ./services/security/endlessh-go.nix
-   ./services/security/endlessh.nix
-   ./services/security/esdm.nix
-+  ./services/security/fail2ban-ui.nix
-   ./services/security/fail2ban.nix
-   ./services/security/fprintd.nix
-   ./services/security/haveged.nix
-diff --git a/nixos/modules/services/security/fail2ban-ui.nix b/nixos/modules/services/security/fail2ban-ui.nix
-new file mode 100644
-index 000000000000..1a15e64adfa0
---- /dev/null
-+++ b/nixos/modules/services/security/fail2ban-ui.nix
-@@ -0,0 +1,133 @@
-+{
-+  lib,
-+  config,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.fail2ban-ui;
-+in
-+{
-+  options.services.fail2ban-ui = {
-+    enable = lib.mkEnableOption "fail2ban-ui";
-+
-+    package = lib.mkOption {
-+      type = lib.types.package;
-+      default = pkgs.fail2ban-ui;
-+      defaultText = lib.literalExpression "pkgs.fail2ban-ui";
-+      description = ''
-+        The package that runs fail2ban-ui.
-+      '';
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      default = false;
-+      type = lib.types.bool;
-+      description = ''
-+        Open ports in the firewall for the fail2ban-ui web interface.
-+      '';
-+    };
-+
-+    host = lib.mkOption {
-+      default = "0.0.0.0";
-+      type = lib.types.str;
-+      description = ''
-+        Host address to bind the fail2ban-ui web interface to
-+      '';
-+    };
-+
-+    port = lib.mkOption {
-+      default = 3000;
-+      type = lib.types.port;
-+      description = ''
-+        Port to bind the fail2ban-ui web interface to
-+      '';
-+    };
-+
-+    user = lib.mkOption {
-+      default = "fail2ban-ui";
-+      type = lib.types.str;
-+    };
-+
-+    group = lib.mkOption {
-+      default = "fail2ban-ui";
-+      type = lib.types.str;
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.fail2ban-ui = {
-+      description = "fail2ban-ui";
-+      after = [
-+        "network.target"
-+        "fail2ban.service"
-+      ];
-+      wantedBy = [ "multi-user.target" ];
-+      partOf = lib.optional config.networking.firewall.enable "firewall.service";
-+
-+      environment = {
-+        HOME = "/var/lib/fail2ban-ui";
-+        PORT = toString cfg.port;
-+        BIND_ADDRESS = cfg.host;
-+        UPDATE_CHECK = toString false;
-+      };
-+
-+      unitConfig = {
-+        StartLimitIntervalSec = 5;
-+        StartLimitBurst = 10;
-+      };
-+
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+
-+        DynamicUser = "yes";
-+
-+        ExecStart = "${lib.getExe cfg.package}";
-+
-+        Restart = "always";
-+        RestartSec = 10;
-+
-+        RuntimeDirectory = "fail2ban-ui";
-+        RuntimeDirectoryMode = "0700";
-+        RuntimeDirectoryPreserve = true;
-+        ReadWritePaths = [ "/var/lib/fail2ban-ui" ];
-+        WorkingDirectory = "/var/lib/fail2ban-ui";
-+        StateDirectory = "fail2ban-ui";
-+        StateDirectoryMode = "0750";
-+
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-+        SystemCallFilter = [
-+          "@system-service"
-+        ];
-+        SystemCallArchitectures = "native";
-+        DevicePolicy = "closed";
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_NETLINK"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+      };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504156`
+Commit: [`e879d1dc78a7593927bcf8e27b875052181e40cc`](https://github.com/NixOS/nixpkgs/commit/e879d1dc78a7593927bcf8e27b875052181e40cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e879d1dc78a7593927bcf8e27b875052181e40cc..pull/504156/head))
+Merge: [`9759a49e88739b0bd812e9257a6b89e01405106f`](https://github.com/NixOS/nixpkgs/commit/9759a49e88739b0bd812e9257a6b89e01405106f)
+
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/23658255938
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-504156-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/4v8zx8mkzi5hk5ka3pgqbvdb04p7zivn-anytype-heart-0.49.0-rc08 \
+  /nix/store/7j1wjkhlym504z4pzk8iwmz96msy0w0b-anytype-0.54.11
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-504156-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/4apf2yx6rm4yxsnd4d59nd8idrrydcan-anytype-0.54.11 \
+  /nix/store/g6nbkkrv1iypx878sy8s3pyf3j184mrn-anytype-heart-0.49.0-rc08
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- anytype
+- anytype-heart
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- anytype
+- anytype-heart
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
