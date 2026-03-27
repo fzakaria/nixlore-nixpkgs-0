@@ -1,30 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-sslserver: init at 0.15
-Date: Fri, 27 Mar 2026 16:30:32 +0000
-Message-ID: <504012.rc3001979714@nixpkgs.nixlore.dev>
-In-Reply-To: <504012.patch.dd7d4256625e@nixpkgs.nixlore.dev>
-References: <504012@nixpkgs.nixlore.dev> <504012.patch.dd7d4256625e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laravel: 5.24.9 -> 5.24.10
+Date: Fri, 27 Mar 2026 16:31:37 +0000
+Message-ID: <503589.c4143798514@nixpkgs.nixlore.dev>
+In-Reply-To: <503589@nixpkgs.nixlore.dev>
+References: <503589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504012#discussion_r3001979714
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503589#issuecomment-4143798514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-sslserver/default.nix b/pkgs/development/python-modules/django-sslserver/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    django
-> +  ];
-> +
-> +  # No tests on upstream
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "A SSL-enabled development server for Django";
+@heisfer wants to merge this PR.
 
-```suggestion
-    description = "SSL-enabled development server for Django";
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: heisfer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: heisfer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
