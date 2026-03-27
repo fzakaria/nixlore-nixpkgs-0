@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "frozolotl" <frozolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: fix build on s390x
-Date: Fri, 27 Mar 2026 15:25:45 +0000
-Message-ID: <502917.merged.1774625145@nixpkgs.nixlore.dev>
-In-Reply-To: <502917@nixpkgs.nixlore.dev>
-References: <502917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 5.0.1 -> 5.1.0
+Date: Fri, 27 Mar 2026 16:36:40 +0000
+Message-ID: <502842.c4143828793@nixpkgs.nixlore.dev>
+In-Reply-To: <502842@nixpkgs.nixlore.dev>
+References: <502842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502917
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502842#issuecomment-4143828793
+X-GitHub-Login: frozolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7bb628fff9080a7e0f7d8277d95ec621fe9a3c19.
+I issued https://github.com/NixOS/nixpkgs/pull/504149, which solves the segfault.
