@@ -1,28 +1,19 @@
-From: "Himura2la" <Himura2la@users.noreply.github.com>
+From: "Vladislav Glagolev" <glagol15@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocenaudio: update package hash
-Date: Fri, 27 Mar 2026 13:28:47 +0000
-Message-ID: <504102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix: update ocenaudio version to 3.18.2
+Date: Fri, 27 Mar 2026 13:28:48 +0000
+Message-ID: <504102.patch.1f9970d5b934@nixpkgs.nixlore.dev>
+In-Reply-To: <504102@nixpkgs.nixlore.dev>
+References: <504102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504102/commits/1f9970d5b9348ca8cc5b53d83711719ad38adc2e
 X-GitHub-Login: Himura2la
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-## Things done
-
-Updated the hash to match the source.
-
-The file size and MD5 from the https://www.ocenaudio.com/fileinfo/ocenaudio_debian12.deb page matches the package, but the SHA-1 won't match T_T
-
-I guess the maintainer updated the package without bumping the version (shame on them)
-
-
-TODO: 
-- [ ] cherrypick to unstable
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504102
-base-commit: 2b738ec1df23802b98e325b41e6107d030b88bf6
+[nixlore: this commit changes 50176 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1f9970d5b9348ca8cc5b53d83711719ad38adc2e.patch
