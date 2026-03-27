@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "hypevhs" <hypevhs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] halloy: patch CVE-2026-32810 and CVE-2026-32733
-Date: Fri, 27 Mar 2026 03:10:57 +0000
-Message-ID: <503267.merged.1774581057@nixpkgs.nixlore.dev>
-In-Reply-To: <503267@nixpkgs.nixlore.dev>
-References: <503267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monado: fix performance being degraded
+Date: Fri, 27 Mar 2026 03:35:45 +0000
+Message-ID: <503439.c4139914514@nixpkgs.nixlore.dev>
+In-Reply-To: <503439@nixpkgs.nixlore.dev>
+References: <503439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503267
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503439#issuecomment-4139914514
+X-GitHub-Login: hypevhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 59591c663badbb7f1e88c05f6525b0b4e55925f3.
+It is possible that `XRT_COMPOSITOR_COMPUTE` is no longer necessary. Are there any forks/branches still widely in-use that are from before it was [made default on linux targets][1]?
+
+[1]: https://gitlab.freedesktop.org/monado/monado/-/merge_requests/2558
