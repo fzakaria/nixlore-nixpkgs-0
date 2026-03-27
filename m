@@ -1,17 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nextcloud{32,33}Apps: add oidc, update all
-Date: Fri, 27 Mar 2026 12:04:18 +0000
-Message-ID: <503776.r4020722557@nixpkgs.nixlore.dev>
-In-Reply-To: <503776@nixpkgs.nixlore.dev>
-References: <503776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: 0.8.10 -> 0.8.12
+Date: Fri, 27 Mar 2026 12:05:55 +0000
+Message-ID: <503761.c4142134852@nixpkgs.nixlore.dev>
+In-Reply-To: <503761@nixpkgs.nixlore.dev>
+References: <503761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503776#pullrequestreview-4020722557
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503761#issuecomment-4142134852
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+Hii @tebriel, [v0.8.12](https://github.com/open-webui/open-webui/releases/tag/v0.8.12) is out.
