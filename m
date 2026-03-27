@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.{langgraph,langchain,anthropic}*: update
-Date: Fri, 27 Mar 2026 21:27:39 +0000
-Message-ID: <504182.r4023787405@nixpkgs.nixlore.dev>
-In-Reply-To: <504182@nixpkgs.nixlore.dev>
-References: <504182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canokey-qemu: 0-unstable-2023-06-06 -> 0-unstable-2026-03-24, unbreak
+Date: Fri, 27 Mar 2026 21:29:31 +0000
+Message-ID: <504226.closed.1774646971@nixpkgs.nixlore.dev>
+In-Reply-To: <504226@nixpkgs.nixlore.dev>
+References: <504226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504182#pullrequestreview-4023787405
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504226
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks :)
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Closed without merging.
