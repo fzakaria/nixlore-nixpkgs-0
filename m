@@ -1,27 +1,56 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix build by relaxing wand dependency
-Date: Fri, 27 Mar 2026 03:55:42 +0000
-Message-ID: <503253.c4139972006@nixpkgs.nixlore.dev>
-In-Reply-To: <503253@nixpkgs.nixlore.dev>
-References: <503253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/firewalld: convert bool settings to yes/no
+Date: Fri, 27 Mar 2026 04:35:32 +0000
+Message-ID: <503248.c4140115632@nixpkgs.nixlore.dev>
+In-Reply-To: <503248@nixpkgs.nixlore.dev>
+References: <503248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503253#issuecomment-4139972006
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503248#issuecomment-4140115632
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tested with patching requirements.txt? The [changelog](https://docs.wand-py.org/en/0.7.0/changes.html) doesn't show any breaking changes and would be a much simpler fix.
+## `nixpkgs-review` result
 
-I took a look and imagine this would work as well. Although, there are breaking changes, even if the API interface is the same. It seems odd to introduce a dependency that could break in the future and would be a real pain to debug.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-An example of an issue that could happen, related to a change like was made in regards to https://github.com/emcconville/wand/issues/653.
-1. calibre-web does not currently use liquid_rescale
-2. we introduce 7.0+ that has a default value of `delta_x=1`
-3. calibre-web continues to use <7.0, adds something with liquid_rescale and expects a default value of `delta_x=0`
-4. calibre-web from nixpkgs uses `delta_x=1`, which results in a different usage results and it's unclear why
+Command: `nixpkgs-review pr 503248 -p firewalld -p firewalld-gui -p nixosTests.firewalld -p nixosTests.firewall-firewalld -p nixosTests.firewall -p nixosTests.firewall-nftables`
+Commit: [`da6e57e100d1a1aaade10e39e467136b22eb36ba`](https://github.com/NixOS/nixpkgs/commit/da6e57e100d1a1aaade10e39e467136b22eb36ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da6e57e100d1a1aaade10e39e467136b22eb36ba..pull/503248/head))
+Merge: [`9aa7436b3b8b3ad4211127aedab9ccc542711237`](https://github.com/NixOS/nixpkgs/commit/9aa7436b3b8b3ad4211127aedab9ccc542711237)
 
-This is obviously a contrived example, and wouldn't be that bad, but this seems to set a precedent that a little sloppiness is OK, in order to avoid additional operational work. And the same approach could cause much more major issues elsewhere if this approach is used widely.
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23631156180
 
-Ultimately, if that is the general policy, I'm fine with that. I'm just trying to be clear on what the potential issues are, so that I can make sure we are on the same page, and I can understand how to approach issues like these going forward.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.firewall
+- nixosTests.firewall-firewalld
+- nixosTests.firewall-nftables
+- nixosTests.firewalld
+
+  :white_check_mark: 2 packages built:
+
+- firewalld
+- firewalld-gui
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- nixosTests.firewall-firewalld
+- nixosTests.firewall-nftables
+- nixosTests.firewalld
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.firewall
+
+  :white_check_mark: 2 packages built:
+
+- firewalld
+- firewalld-gui
