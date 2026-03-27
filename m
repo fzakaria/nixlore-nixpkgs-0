@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: CVE-2026-27459
-Date: Fri, 27 Mar 2026 13:29:18 +0000
-Message-ID: <502987.c4142578288@nixpkgs.nixlore.dev>
-In-Reply-To: <502987@nixpkgs.nixlore.dev>
-References: <502987@nixpkgs.nixlore.dev>
+Subject: Re: Gstreamer: incomplete fix of cve-2026-1940
+Date: Fri, 27 Mar 2026 13:36:58 +0000
+Message-ID: <503018.c4142633430@nixpkgs.nixlore.dev>
+In-Reply-To: <503018@nixpkgs.nixlore.dev>
+References: <503018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502987#issuecomment-4142578288
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503018#issuecomment-4142633430
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #504103
+As specified in https://github.com/NixOS/nixpkgs/pull/504097#issuecomment-4142626032, this should already be fixed in 1.26.11.
