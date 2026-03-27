@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deepdiff: 8.6.1 -> 8.6.2
-Date: Fri, 27 Mar 2026 12:54:59 +0000
-Message-ID: <503504.merged.1774616099@nixpkgs.nixlore.dev>
-In-Reply-To: <503504@nixpkgs.nixlore.dev>
-References: <503504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.7.0 -> 4.1.0
+Date: Fri, 27 Mar 2026 13:09:57 +0000
+Message-ID: <503375.r4021064871@nixpkgs.nixlore.dev>
+In-Reply-To: <503375@nixpkgs.nixlore.dev>
+References: <503375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503504
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503375#pullrequestreview-4021064871
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffc18bfa10dce842ca3e6ad567c0765827c20bf6.
+Approved.
+
+Tested and working
+
+Reviewed-by: JacoMalan1 <JacoMalan1@users.noreply.github.com>
