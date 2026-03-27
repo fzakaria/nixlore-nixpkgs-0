@@ -1,77 +1,56 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-asset: fix broken update
-Date: Fri, 27 Mar 2026 01:11:08 +0000
-Message-ID: <503915.patch.59204f1458ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-asset: migrate to finalAttrs
+Date: Fri, 27 Mar 2026 01:11:09 +0000
+Message-ID: <503915.patch.3ac077c51f49@nixpkgs.nixlore.dev>
 In-Reply-To: <503915@nixpkgs.nixlore.dev>
 References: <503915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503915/commits/59204f1458efadd0b7316ae6bd2a599248be5dfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503915/commits/3ac077c51f49f3d06499f9d2773202dd1f849392
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-asset/default.nix               | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../python-modules/google-cloud-asset/default.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index 328218688a74..7d7c1d370a2e 100644
+index 7d7c1d370a2e..363463ff49d9 100644
 --- a/pkgs/development/python-modules/google-cloud-asset/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  gitUpdater,
-   google-api-core,
-   google-cloud-access-context-manager,
-   google-cloud-org-policy,
-@@ -11,6 +10,7 @@
-   grpc-google-iam-v1,
-   libcst,
-   mock,
-+  nix-update-script,
-   proto-plus,
-   protobuf,
-   pytest-asyncio,
-@@ -20,14 +20,14 @@
+@@ -18,7 +18,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "google-cloud-asset";
--  version = "3.31.3";
-+  version = "4.2.0";
+   version = "4.2.0";
    pyproject = true;
- 
+@@ -26,11 +26,11 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "googleapis";
      repo = "google-cloud-python";
--    tag = "google-cloud-build-v${version}";
--    sha256 = "sha256-qQ+8X6I8lt4OTgbvODsbdab2dYUk0wxWsbaVT2T651U=";
-+    tag = "google-cloud-asset-v${version}";
-+    sha256 = "sha256-dVgcnnInqjUjySL7wjxGzI33t1YZJ8e9mSsmjAJ+fBI=";
+-    tag = "google-cloud-asset-v${version}";
++    tag = "google-cloud-asset-v${finalAttrs.version}";
+     sha256 = "sha256-dVgcnnInqjUjySL7wjxGzI33t1YZJ8e9mSsmjAJ+fBI=";
    };
  
-   sourceRoot = "${src.name}/packages/google-cloud-asset";
-@@ -66,15 +66,17 @@ buildPythonPackage rec {
-     "google.cloud.asset_v1"
-     "google.cloud.asset_v1p1beta1"
-     "google.cloud.asset_v1p2beta1"
--    "google.cloud.asset_v1p4beta1"
-     "google.cloud.asset_v1p5beta1"
-   ];
+-  sourceRoot = "${src.name}/packages/google-cloud-asset";
++  sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-asset";
  
-   passthru = {
-     # python updater script sets the wrong tag
-     skipBulkUpdate = true;
--    updateScript = gitUpdater {
--      rev-prefix = "google-cloud-asset-v";
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regexp"
-+        "^google-cloud-asset: v([0-9.]+)"
-+      ];
-     };
+   build-system = [ setuptools ];
+ 
+@@ -83,8 +83,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python Client for Google Cloud Asset API";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-asset";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-asset-${src.tag}/packages/google-cloud-asset/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-asset-${finalAttrs.src.tag}/packages/google-cloud-asset/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.sarahec ];
    };
- 
+-}
++})
