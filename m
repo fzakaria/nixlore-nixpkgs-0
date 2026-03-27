@@ -1,43 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghgrab: 1.1.0 -> 1.2.0
-Date: Fri, 27 Mar 2026 03:53:53 +0000
-Message-ID: <503943.patch.6af246f83453@nixpkgs.nixlore.dev>
-In-Reply-To: <503943@nixpkgs.nixlore.dev>
-References: <503943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.1 -> 0.11.2
+Date: Fri, 27 Mar 2026 03:55:12 +0000
+Message-ID: <503934.c4139970419@nixpkgs.nixlore.dev>
+In-Reply-To: <503934@nixpkgs.nixlore.dev>
+References: <503934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503943/commits/6af246f83453d8ed1bbf0fe04d509a28e71bf06b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503934#issuecomment-4139970419
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33e285e89d1edb80a652d7e05dff80ffd431b06c)
----
- pkgs/by-name/gh/ghgrab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-index 1d360bd32066..cbc2b6fc5b4f 100644
---- a/pkgs/by-name/gh/ghgrab/package.nix
-+++ b/pkgs/by-name/gh/ghgrab/package.nix
-@@ -8,16 +8,16 @@
- # note: upstream has a flake
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ghgrab";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "abhixdd";
-     repo = "ghgrab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-09+DI1/jKfcbPNB1rUyXtu642TuU7z9UBbQllg9uoQM=";
-+    hash = "sha256-eXyLIrXsMV1p6xicKA5QNRPc4pkBdVM+fovOSaJT9/8=";
-   };
- 
--  cargoHash = "sha256-9o5AQxe/G5Yc6T/Ogtvq1N32t2eM8jAKt6CIvNBzX70=";
-+  cargoHash = "sha256-mYOl2yI6D6c7Xs8ABFnRazyQZYQJCElXqvqQUET0zEc=";
- 
-   # fails on darwin
-   # https://github.com/abhixdd/ghgrab/issues/31
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503934 -p uv -p uv.tests`
+Commit: [`756fd39a16b8e6ae173728e45260d1e18d3c453c`](https://github.com/NixOS/nixpkgs/commit/756fd39a16b8e6ae173728e45260d1e18d3c453c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/756fd39a16b8e6ae173728e45260d1e18d3c453c..pull/503934/head))
+Merge: [`7890102f50341da11f20233b5f893b846ea7e902`](https://github.com/NixOS/nixpkgs/commit/7890102f50341da11f20233b5f893b846ea7e902)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23629269259
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
