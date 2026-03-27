@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chains: init at 1.6.3
-Date: Fri, 27 Mar 2026 23:26:50 +0000
-Message-ID: <503561.rc3003658087@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 23:30:30 +0000
+Message-ID: <503561.rc3003665081@nixpkgs.nixlore.dev>
 In-Reply-To: <503561.rc2998609911@nixpkgs.nixlore.dev>
 References: <503561@nixpkgs.nixlore.dev> <503561.rc2998609911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561#discussion_r3003658087
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561#discussion_r3003665081
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ cmake ];
 
-"don't often" shouldn't be a reason to avoid using something.
+The logic is that there must be a reason why many packages don't use `cmakeMinimal` while they can.
