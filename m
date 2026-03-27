@@ -1,44 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Charlie-83" <Charlie-83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gauge-unwrapped: 1.6.25 -> 1.6.28
-Date: Fri, 27 Mar 2026 14:46:45 +0000
-Message-ID: <504121.patch.6961289402e6@nixpkgs.nixlore.dev>
-In-Reply-To: <504121@nixpkgs.nixlore.dev>
-References: <504121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: Add missing session .desktop file
+Date: Fri, 27 Mar 2026 14:49:52 +0000
+Message-ID: <504100.c4143164681@nixpkgs.nixlore.dev>
+In-Reply-To: <504100@nixpkgs.nixlore.dev>
+References: <504100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504121/commits/6961289402e6853e49f4c27acdb25404f11a89b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504100#issuecomment-4143164681
+X-GitHub-Login: Charlie-83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gauge-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> We actively decided not to install this, instead deferring to window managers to provide. Is there a reason you need river's desktop file?
 
-diff --git a/pkgs/by-name/ga/gauge-unwrapped/package.nix b/pkgs/by-name/ga/gauge-unwrapped/package.nix
-index 24d03a723469..99af9bd07dff 100644
---- a/pkgs/by-name/ga/gauge-unwrapped/package.nix
-+++ b/pkgs/by-name/ga/gauge-unwrapped/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gauge";
--  version = "1.6.25";
-+  version = "1.6.28";
- 
-   patches = [
-     # adds a check which adds an error message when trying to
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "getgauge";
-     repo = "gauge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oL5lvS5/ipcFGltj2AhjZ7D1pyH5IdyVO6WewfWLpeU=";
-+    hash = "sha256-nbFhbM8YKdZdGkyfGRXK3bpxzijF4tRpU4afnGqigSk=";
-   };
- 
--  vendorHash = "sha256-DWsyOK+N0ZQnJFwyPwN9e3pOAv5Y+LFIctl6Rdo3wO8=";
-+  vendorHash = "sha256-nZPRjCzYSdtx6Q4VGdTunfK9+4X14l3gXwMLJc855JY=";
- 
-   excludedPackages = [
-     "build"
+Sorry, I couldn't find any discussion about this.
+
+Having a quick look at a random selection of river window manager repos, I couldn't find any which actually provide desktop files. I am also not aware of any river window manager currently in nixpkgs.
+
+It seems like the current way to use river is to use this package + build the window manager yourself + put the call to the window manager in `~/.config/river/init`. Including the river desktop file as in this PR then just works, otherwise you have to go and write your own.
+
+I can see your point though: if, in the future, the window manager you want is in nixpkgs, it will be slightly annoying if you end up with a `river` session and a `<your-window-manager>` session because the window manager pkg provides it's own desktop file.
