@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monophony: 4.4.3 -> 4.4.4
-Date: Fri, 27 Mar 2026 16:36:40 +0000
-Message-ID: <504082.merged.1774629400@nixpkgs.nixlore.dev>
-In-Reply-To: <504082@nixpkgs.nixlore.dev>
-References: <504082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskellPackages.duckdb-ffi: include duckdb C++ library
+Date: Fri, 27 Mar 2026 16:43:41 +0000
+Message-ID: <504135.c4143891292@nixpkgs.nixlore.dev>
+In-Reply-To: <504135@nixpkgs.nixlore.dev>
+References: <504135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504135#issuecomment-4143891292
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7f4114f359c2bde5c2071c24e4ef0a6ee1eb90e.
+Removing the Haskell package commits, and opening a new PR into `haskell-updates` for them. The versions of the packages on that branch are newer than on `master`.
