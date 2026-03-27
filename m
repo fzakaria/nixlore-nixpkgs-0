@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: 24.06.3-unstable-2025-01-28 -> 24.06.3-unstable-2026-03-27
-Date: Fri, 27 Mar 2026 15:20:10 +0000
-Message-ID: <503940.merged.1774624810@nixpkgs.nixlore.dev>
-In-Reply-To: <503940@nixpkgs.nixlore.dev>
-References: <503940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
+Date: Fri, 27 Mar 2026 15:21:09 +0000
+Message-ID: <503858.rc3001627770@nixpkgs.nixlore.dev>
+In-Reply-To: <503858.rc3000357193@nixpkgs.nixlore.dev>
+References: <503858@nixpkgs.nixlore.dev> <503858.rc3000357193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503940
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3001627770
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25ac7a9118cb69f709242a2a2f5db9dbc55c479f.
+> diff --git a/pkgs/by-name/re/replace-secret/replace-secret.py b/pkgs/by-name/re/replace-secret/replace-secret.py
+> @@ -17,11 +17,15 @@
+> [...]
+> +parser.add_argument("--quote-char", help="the char with which to quote the secret", default='"')
+>  args = parser.parse_args()
+>  
+>  with open(args.secret_file) as sf, open(args.file, 'r+') as f:
+>      old = f.read()
+>      secret = sf.read().strip("\n")
+> +    if args.quote:
+> +        secret = args.quote_char + secret + args.quote_char
+
+How else would you want to do it here?
+
+Note that this need arise from the option `quote = true/false;` on the secrets. This is how replace-secret can allow to have nested secrets.
+
+EDIT: nevermind I see the issue now
