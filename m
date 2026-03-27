@@ -1,48 +1,53 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stack: make sure cacert database is available when making HTTPS reqs
-Date: Fri, 27 Mar 2026 13:48:18 +0000
-Message-ID: <504107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stack: make sure cacert database is available when making HTTPS reqs
+Date: Fri, 27 Mar 2026 13:48:19 +0000
+Message-ID: <504107.patch.d0ddc2664f04@nixpkgs.nixlore.dev>
+In-Reply-To: <504107@nixpkgs.nixlore.dev>
+References: <504107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504107/commits/d0ddc2664f04b27fad1db6c84ea8b3a903768cb0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Resolves https://github.com/NixOS/nixpkgs/issues/499796.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504107
-base-commit: 91849ded6ed12d309e6697bea17e0bda5fdc7ad3
+ .../haskell-modules/configuration-common.nix  | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 082ea8b18a81..e8afdefc3ea2 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -176,6 +176,29 @@ with haskellLib;
+     }
+   );
+ 
++  # Stack uses pure nix-shells for certain operations including HTTPS requests
++  # This patch makes stack add pkgs.cacert, so the certificate DB is available.
++  # https://github.com/commercialhaskell/stack/pull/6854 krank:ignore-line
++  stack =
++    appendPatches
++      [
++        (pkgs.fetchpatch {
++          name = "stack-add-cacert-to-pure-shells.patch";
++          url = "https://github.com/commercialhaskell/stack/commit/e869263cbd84a9e59ce1fa467e82993c8e7fb1dd.patch";
++          hash = "sha256-O7GaNgcGBY6m6GHqVtejqOu2HCWWKWXARPnr/upT1RQ=";
++          includes = [ "src/Stack/Nix.hs" ];
++        })
++      ]
++      (
++        overrideCabal (drv: {
++          # Stack's source files use CRLF
++          prePatch = ''
++            ${drv.prePatch or ""}
++            sed -i -e 's/\r$//' src/Stack/Nix.hs
++          '';
++        }) super.stack
++      );
++
+   # Extensions wants a specific version of Cabal for its list of Haskell
+   # language extensions.
+   extensions = doJailbreak (
