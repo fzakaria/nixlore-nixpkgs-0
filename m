@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-web: 1.3.13 -> 1.3.24
-Date: Thu, 26 Mar 2026 20:50:33 +0000
-Message-ID: <495113.merged.1774558233@nixpkgs.nixlore.dev>
-In-Reply-To: <495113@nixpkgs.nixlore.dev>
-References: <495113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rsshub: init module
+Date: Fri, 27 Mar 2026 09:34:01 +0000
+Message-ID: <495256.rc2999930657@nixpkgs.nixlore.dev>
+In-Reply-To: <495256.patch.553b8b5ea215@nixpkgs.nixlore.dev>
+References: <495256@nixpkgs.nixlore.dev> <495256.patch.553b8b5ea215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495113
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r2999930657
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b7f223b1641ccd00d2d39b69320140cc124cd68.
+> diff --git a/nixos/tests/web-apps/rsshub.nix b/nixos/tests/web-apps/rsshub.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, ... }:
+
+Please move the test into an extra commit: nixos/tests/rsshub: init
