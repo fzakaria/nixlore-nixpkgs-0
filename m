@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-preview: 0-unstable-2025-06-26 -> 0-unstable-2026-02-22
-Date: Fri, 27 Mar 2026 19:53:50 +0000
-Message-ID: <493232.merged.1774641230@nixpkgs.nixlore.dev>
-In-Reply-To: <493232@nixpkgs.nixlore.dev>
-References: <493232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.modal: init at 1.3.5
+Date: Fri, 27 Mar 2026 23:48:55 +0000
+Message-ID: <493089.rc3003699925@nixpkgs.nixlore.dev>
+In-Reply-To: <493089.patch.81de696839d7@nixpkgs.nixlore.dev>
+References: <493089@nixpkgs.nixlore.dev> <493089.patch.81de696839d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493232
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493089#discussion_r3003699925
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be25a7a1608f3f9cfeee06d5c735997e80ad1cf2.
+> diff --git a/pkgs/development/python-modules/modal/default.nix b/pkgs/development/python-modules/modal/default.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +  disabledTests = [
+> +    # Non-deterministic
+> +    "test_queue_blocking_put"
+> +  ];
+> +
+> +  pythonRelaxDeps = [
+> +    "protobuf"
+> +  ];
+
+This should go right above `dependencies =`
