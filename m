@@ -1,49 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "t4min0" <269137166+t4min0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agentgateway: init at 1.0.1
-Date: Fri, 27 Mar 2026 12:29:05 +0000
-Message-ID: <504081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add t4min0
+Date: Fri, 27 Mar 2026 12:29:06 +0000
+Message-ID: <504081.patch.c75788aa6a38@nixpkgs.nixlore.dev>
+In-Reply-To: <504081@nixpkgs.nixlore.dev>
+References: <504081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504081/commits/c75788aa6a381273738231ea74a0c4bf06bacc6f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Agentgateway](https://github.com/agentgateway/agentgateway) is an open source data plane for agentic AI connectivity. It provides security, observability, and governance for agent-to-agent and agent-to-tool communication, supporting Agent2Agent (A2A) and Model Context Protocol (MCP).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] `agentgateway --version` outputs correct version (1.0.1)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504081
-base-commit: c0cd7b3f9720b5f942b62c8a81d4eaf45e60c14b
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08392e400e6e..35a89998d0bb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26346,6 +26346,11 @@
+     name = "Tomasz Maciosowski";
+     keys = [ { fingerprint = "6866 981C 4992 4D64 D154  E1AC 19E5 A2D8 B1E4 3F19"; } ];
+   };
++  t4min0 = {
++    github = "t4min0";
++    githubId = 269137166;
++    name = "t4min0";
++  };
+   t4sm5n = {
+     email = "t4sm5n@gmail.com";
+     github = "t4sm5n";
