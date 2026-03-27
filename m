@@ -1,51 +1,43 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [backport release-25.11] nats-server: 2.12.3 -> 2.12.6
-Date: Fri, 27 Mar 2026 04:51:56 +0000
-Message-ID: <503952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nats-server: 2.12.3 -> 2.12.4
+Date: Fri, 27 Mar 2026 04:51:57 +0000
+Message-ID: <503952.patch.544105d22933@nixpkgs.nixlore.dev>
+In-Reply-To: <503952@nixpkgs.nixlore.dev>
+References: <503952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503952/commits/544105d229334d27d389b085a038547965d4fbdc
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #484515, #498331, #503134
-
-Resolves several security issues
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-(cherry picked from commit f48bec1)
-
+(cherry picked from commit f48bec1e5791b5a012771f4bf842682a39d1b769)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503952
-base-commit: 5685214f5caccba05e1d5aa8231f94c607102bfb
+ pkgs/by-name/na/nats-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/na/nats-server/package.nix b/pkgs/by-name/na/nats-server/package.nix
+index 2147ecb9c567..fc83bc3f4911 100644
+--- a/pkgs/by-name/na/nats-server/package.nix
++++ b/pkgs/by-name/na/nats-server/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "nats-server";
+-  version = "2.12.3";
++  version = "2.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "nats-io";
+     repo = "nats-server";
+     rev = "v${version}";
+-    hash = "sha256-VLNo2XuTBUYR/zzgtjO4uzzOFaqpm8p0iW2mjCxvVSA=";
++    hash = "sha256-IWK+ZyWbb3Y6b0DGW510Vc4gOY7Sntu/E0wT1gsz5w0=";
+   };
+ 
+-  vendorHash = "sha256-Ik3RYk9GjEkKyp/Uu89rbiSnX6dN/ukpVVFU8tu3C5o=";
++  vendorHash = "sha256-OLlsm/YYqEzbricCogbFlEqBiUO5DFuKRSPHMAhT8F0=";
+ 
+   doCheck = false;
+ 
