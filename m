@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-insta: 1.46.3 -> 1.47.0
-Date: Fri, 27 Mar 2026 02:42:43 +0000
-Message-ID: <503928.patch.3845af9a4fae@nixpkgs.nixlore.dev>
-In-Reply-To: <503928@nixpkgs.nixlore.dev>
-References: <503928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozillavpn: 2.34.1 -> 2.35.0
+Date: Fri, 27 Mar 2026 02:44:15 +0000
+Message-ID: <503722.c4139750016@nixpkgs.nixlore.dev>
+In-Reply-To: <503722@nixpkgs.nixlore.dev>
+References: <503722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503928/commits/3845af9a4fae3978c2efcf71bce473fcd8944c96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503722#issuecomment-4139750016
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-insta/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@andersk wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-insta/package.nix b/pkgs/by-name/ca/cargo-insta/package.nix
-index 99bdeccab1b0..e1800dcfd911 100644
---- a/pkgs/by-name/ca/cargo-insta/package.nix
-+++ b/pkgs/by-name/ca/cargo-insta/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-insta";
--  version = "1.46.3";
-+  version = "1.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "insta";
-     tag = finalAttrs.version;
--    hash = "sha256-MRGtD6ZbZkiblq9tadiJPrOGWZ2uM+8qIw2KlP/KuJc=";
-+    hash = "sha256-htOQlSHTaNPlf6H7iYrR2uZgvUMDwqbmbNdSPAySgx0=";
-   };
- 
--  cargoHash = "sha256-lp7jaftj/BXorK+xxO4FS8aCpi1SSAC2/xt0CX25Dos=";
-+  cargoHash = "sha256-O8Si1FvehgIMXKQcBekN9ebkjpWBuEzg/mNiBHVvZW0=";
- 
-   postPatch = ''
-     substituteInPlace cargo-insta/tests/functional/test_runner_fallback.rs \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: andersk is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
