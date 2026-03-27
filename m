@@ -1,26 +1,24 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashell: 0.7.0 -> 0.8.0
-Date: Fri, 27 Mar 2026 17:59:05 +0000
-Message-ID: <504175.r4022794321@nixpkgs.nixlore.dev>
-In-Reply-To: <504175@nixpkgs.nixlore.dev>
-References: <504175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linkwarden: 2.13.5 -> 2.14.0
+Date: Fri, 27 Mar 2026 18:00:00 +0000
+Message-ID: <504177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504175#pullrequestreview-4022794321
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504177
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+Bot-based backport to `release-25.11`, triggered by a label in #503929.
 
-Updates the Nixpkgs `ashell` package to the latest upstream release (0.8.0), aligning the derivation with the new source tag and vendored Cargo dependencies.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-**Changes:**
-- Bump `ashell` version from `0.7.0` to `0.8.0`.
-- Update `fetchFromGitHub` source hash for the new tag.
-- Update `cargoHash` to match the new dependency lock/vendor set.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+GitHub: https://github.com/NixOS/nixpkgs/pull/504177
+base-commit: ef3941e6326efb888eec1f91ae01b2fe485fd07f
