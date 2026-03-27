@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Merikei" <Merikei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nugget-doom: 4.5.0 -> 5.0.0
-Date: Fri, 27 Mar 2026 18:00:40 +0000
-Message-ID: <504178.patch.f386dfe84a8b@nixpkgs.nixlore.dev>
-In-Reply-To: <504178@nixpkgs.nixlore.dev>
-References: <504178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_inkscape-extensions.applytransforms:_0-unstable-202?= =?utf-8?q?1-05-11_=E2=86=92_0-unstable-2024-12-19?=
+Date: Fri, 27 Mar 2026 18:02:14 +0000
+Message-ID: <504179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504178/commits/f386dfe84a8bc5831a4f4a8f18882f39b6acf617
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504179
+X-GitHub-Login: Merikei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nugget-doom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog:
+- Make stroke-width independent from px unit
+- Fix an issue with scaling between different units
+- Add Rect support
+- Update for Inkscape 1.2 deprecations
 
-diff --git a/pkgs/by-name/nu/nugget-doom/package.nix b/pkgs/by-name/nu/nugget-doom/package.nix
-index 79a7d48b50c5..2c2c125d55bb 100644
---- a/pkgs/by-name/nu/nugget-doom/package.nix
-+++ b/pkgs/by-name/nu/nugget-doom/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nugget-doom";
--  version = "4.5.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "MrAlaux";
-     repo = "Nugget-Doom";
-     tag = "nugget-doom-${finalAttrs.version}";
--    hash = "sha256-9tj0keNM4NXfFAToQAsl04dbs/SIsUQYXpvrIEYspuw=";
-+    hash = "sha256-3nSNWNekIZ8TXUgjh6lXG1QpdctAyZkIlF1jRjBabnw=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504179
+base-commit: e6340217c15f42fed215f1453686a9300746edab
