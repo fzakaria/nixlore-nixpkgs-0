@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FZDSLR" <FZDSLR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-dnscollector: 2.2.0 -> 2.2.1
-Date: Fri, 27 Mar 2026 17:00:14 +0000
-Message-ID: <504154.patch.4cce393f50ee@nixpkgs.nixlore.dev>
-In-Reply-To: <504154@nixpkgs.nixlore.dev>
-References: <504154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: use cargoShortTarget for RUST_TARGET_DIR in cross compilation
+Date: Fri, 27 Mar 2026 17:00:49 +0000
+Message-ID: <504155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504154/commits/4cce393f50eec6108e927c1b439434098f2d187f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504155
+X-GitHub-Login: FZDSLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-dnscollector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Under cross compilation, when `rustcTargetSpec` points to a JSON file, `RUST_TARGET_DIR` would be set to the full path of that file, which is invalid as a directory name. Using `cargoShortTarget` instead yields the correct target directory name.
 
-diff --git a/pkgs/by-name/go/go-dnscollector/package.nix b/pkgs/by-name/go/go-dnscollector/package.nix
-index b61fb435c32b..72134b331374 100644
---- a/pkgs/by-name/go/go-dnscollector/package.nix
-+++ b/pkgs/by-name/go/go-dnscollector/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-dnscollector";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "dmachard";
-     repo = "go-dnscollector";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-497qilu1/76XbAO3fKIRpDWjQaCmdDgdxswkE5y8pNU=";
-+    hash = "sha256-UMzL+use4T0WfcbJAW7XKi3ZuSh9ZFRjYcEr+BV9mkc=";
-   };
- 
--  vendorHash = "sha256-4gvGqNPRdB/t498WBF9vTqyuTl2rkAo7nRvNEpTMPqY=";
-+  vendorHash = "sha256-xEtMe9xrdeYDHNLbcVa9INMprF6mEHyyrAt84nUAsUI=";
- 
-   subPackages = [ "." ];
- 
+Check https://github.com/nixos/nixpkgs/blob/0bd851dbe4bc4e146f219c73255dacf1ae393987/lib/systems/default.nix#L529-L538 for more details.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504155
+base-commit: 0f0d99513f0ae8a23508541f68ac1c62ca673cba
