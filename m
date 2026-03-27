@@ -1,47 +1,32 @@
-From: "Silvio Ankermann" <silvio.ankermann@cloudandheat.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruqola: 2.6.1 -> 2.7.0
-Date: Fri, 27 Mar 2026 10:44:54 +0000
-Message-ID: <504015.patch.ec47a8468b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <504015@nixpkgs.nixlore.dev>
-References: <504015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.4.3 -> 1.4.5
+Date: Fri, 27 Mar 2026 10:49:48 +0000
+Message-ID: <503955.c4141752154@nixpkgs.nixlore.dev>
+In-Reply-To: <503955@nixpkgs.nixlore.dev>
+References: <503955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504015/commits/ec47a8468b4edb9c41161dad85749fdbe8ff6e54
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503955#issuecomment-4141752154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruqola/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/by-name/ru/ruqola/package.nix b/pkgs/by-name/ru/ruqola/package.nix
-index 01df74ca627e..542108baacc5 100644
---- a/pkgs/by-name/ru/ruqola/package.nix
-+++ b/pkgs/by-name/ru/ruqola/package.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ruqola";
--  version = "2.6.1";
-+  version = "2.7.0";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "network";
-     repo = "ruqola";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z/JyIXZKXdOc92Ebq1Jcnhx/6EL7rkcdnxN2BsQn5Cw=";
-+    hash = "sha256-ndb20iKNaWwK5yR3mlDoBYEPj2QLHOlQVBejGKs/FMw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qtbase
-     qt6.qtmultimedia
-     qt6.qtnetworkauth
-+    qt6.qtspeech
-     qt6.qtwebsockets
-   ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
