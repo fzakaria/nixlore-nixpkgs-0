@@ -1,31 +1,33 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Squid has Denial of Service in ICP Response handling
-Date: Fri, 27 Mar 2026 11:34:15 +0000
-Message-ID: <504031@nixpkgs.nixlore.dev>
+Subject: etcd: Authorization bypasses in multiple APIs
+Date: Fri, 27 Mar 2026 11:34:18 +0000
+Message-ID: <504032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504032
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32748](https://nvd.nist.gov/vuln/detail/CVE-2026-32748)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0780)
-- affected package maintainers: cc @7c6f434c
+- [CVE-2026-33413](https://nvd.nist.gov/vuln/detail/CVE-2026-33413)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0781)
+- affected package maintainers: cc @dtomvan, @offlinehacker
 
 ## Description
 
-Squid is a caching proxy for the Web. Prior to version 7.5, due to premature release of resource during expected lifetime and heap Use-After-Free bugs, Squid is vulnerable to Denial of Service when handling ICP traffic. This problem allows a remote attacker to perform a reliable and repeatable Denial of Service attack against the Squid service using ICP protocol. This attack is limited to Squid deployments that explicitly enable ICP support (i.e. configure non-zero `icp_port`). This problem _cannot_ be mitigated by denying ICP queries using `icp_access` rules. This bug is fixed in Squid version 7.5.
+etcd is a distributed key-value store for the data of a distributed system. Prior to versions 3.4.42, 3.5.28, and 3.6.9, unauthorized users may bypass authentication or authorization checks and call certain etcd functions in clusters that expose the gRPC API to untrusted or partially trusted clients. In unpatched etcd clusters with etcd auth enabled, unauthorized users are able to call MemberList and learn cluster topology, including member IDs and advertised endpoints; call Alarm, which can be abused for operational disruption or denial of service; use Lease APIs, interfering with TTL-based keys and lease ownership; and/or trigger compaction, permanently removing historical revisions and disrupting watch, audit, and recovery workflows. Kubernetes does not rely on etcd’s built-in authentication and authorization. Instead, the API server handles authentication and authorization itself, so typical Kubernetes deployments are not affected. Versions 3.4.42, 3.5.28, and 3.6.9 contain a patch. If upgrading is not immediately possible, reduce exposure by treating the affected RPCs as unauthenticated in practice. Restrict network access to etcd server ports so only trusted components can connect and/or require strong client identity at the transport layer, such as mTLS with tightly scoped client certificate distribution.
 
 Affected packages
-- `squid` (7.4@nixos-25.11, 7.4@nixos-unstable)
+- `etcd` (3.6.8@nixos-25.11, 3.6.9@nixos-unstable)
+- `etcd_3_4` (3.4.39@nixos-25.11, 3.4.42@nixos-unstable)
+- `etcd_3_5` (3.5.25@nixos-25.11, 3.5.28@nixos-unstable)
+- `etcd_3_6` (3.6.8@nixos-25.11, 3.6.9@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/squid-cache/squid/security/advisories/GHSA-f9p7-3jqg-hhvq
-Upstream patch: https://github.com/squid-cache/squid/commit/703e07d25ca6fa11f52d20bf0bb879e22ab7481b
+Upstream advisory: https://github.com/etcd-io/etcd/security/advisories/GHSA-q8m4-xhhv-38mg
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/504031
+GitHub: https://github.com/NixOS/nixpkgs/issues/504032
