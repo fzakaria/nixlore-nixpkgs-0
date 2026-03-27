@@ -1,28 +1,24 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkwarden: 2.13.5 -> 2.14.0
-Date: Fri, 27 Mar 2026 02:53:51 +0000
-Message-ID: <503929.r4018586604@nixpkgs.nixlore.dev>
-In-Reply-To: <503929@nixpkgs.nixlore.dev>
-References: <503929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozillavpn: 2.34.1 -> 2.35.0
+Date: Fri, 27 Mar 2026 02:55:07 +0000
+Message-ID: <503722.c4139788392@nixpkgs.nixlore.dev>
+In-Reply-To: <503722@nixpkgs.nixlore.dev>
+References: <503722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503929#pullrequestreview-4018586604
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503722#issuecomment-4139788392
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503929 --additional-package linkwarden.tests`
-Commit: `46a07b5d5ee26fb121b692dad6b8c9d117c6df2b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- linkwarden
-- linkwarden.tests.linkwarden
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-503722-to-release-25.11 origin/release-25.11
+cd .worktree/backport-503722-to-release-25.11
+git switch --create backport-503722-to-release-25.11
+git cherry-pick -x 1b5c063a34bd63cc72944e2f160d8f1c9d45640b
+```
