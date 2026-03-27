@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.fsspec: 2026.1.0 -> 2026.3.0
-Date: Fri, 27 Mar 2026 18:40:46 +0000
-Message-ID: <504196.patch.ee93edcd0ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.gcsfs: 2026.1.0 -> 2026.3.0
+Date: Fri, 27 Mar 2026 18:40:47 +0000
+Message-ID: <504196.patch.e8f9e2b8f592@nixpkgs.nixlore.dev>
 In-Reply-To: <504196@nixpkgs.nixlore.dev>
 References: <504196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196/commits/ee93edcd0ab3d8fd4e963a63d94d785fa774ce69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196/commits/e8f9e2b8f592162db6ad3712947a4a34c00d15ed
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fsspec/filesystem_spec/compare/2026.1.0...2026.3.0
+Diff: https://github.com/fsspec/gcsfs/compare/2026.1.0...2026.3.0
 
-Changelog: https://github.com/fsspec/filesystem_spec/raw/2026.3.0/docs/source/changelog.rst
+Changelog: https://github.com/fsspec/gcsfs/raw/2026.3.0/docs/source/changelog.rst
 ---
- pkgs/development/python-modules/fsspec/default.nix | 4 ++--
+ pkgs/development/python-modules/gcsfs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
-index ee8e1ed82a01..827988124b82 100644
---- a/pkgs/development/python-modules/fsspec/default.nix
-+++ b/pkgs/development/python-modules/fsspec/default.nix
-@@ -38,14 +38,14 @@
+diff --git a/pkgs/development/python-modules/gcsfs/default.nix b/pkgs/development/python-modules/gcsfs/default.nix
+index 0f2ba6274676..dec83f811bf6 100644
+--- a/pkgs/development/python-modules/gcsfs/default.nix
++++ b/pkgs/development/python-modules/gcsfs/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "fsspec";
+   pname = "gcsfs";
 -  version = "2026.1.0";
 +  version = "2026.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "fsspec";
-     repo = "filesystem_spec";
+     repo = "gcsfs";
      tag = version;
--    hash = "sha256-jwtFFjaAZbGY7PeR3ZZzai+el0SlyojyAkptaqNePhE=";
-+    hash = "sha256-K/qHc9uBYq/HkA6xhKAujdCBqH+0kcFnfD3a506A9Ns=";
+-    hash = "sha256-WAHRaLsb6znzfuTOtulDhI0rQOOmmcgv9UEEMujPgkE=";
++    hash = "sha256-eTIAGPin7Ej+aar5ZXATeYfqQJrGnyWfUdBIfq5eq/c=";
    };
  
    build-system = [
