@@ -1,30 +1,26 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metaphlan: init at 4.2.4
-Date: Fri, 27 Mar 2026 14:30:33 +0000
-Message-ID: <504118.rc3001344854@nixpkgs.nixlore.dev>
-In-Reply-To: <504118.patch.491f91291474@nixpkgs.nixlore.dev>
-References: <504118@nixpkgs.nixlore.dev> <504118.patch.491f91291474@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 14:30:34 +0000
+Message-ID: <504118.r4021582501@nixpkgs.nixlore.dev>
+In-Reply-To: <504118@nixpkgs.nixlore.dev>
+References: <504118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504118#discussion_r3001344854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504118#pullrequestreview-4021582501
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/metaphlan/package.nix b/pkgs/by-name/me/metaphlan/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "biobakery";
-> +    repo = "MetaPhlAn";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-qvjC6jozhv1dz/9eC9kEU/3OHMystX0020EyzrP71eQ=";
-> +  };
-> +
-> +  build-system = with python3Packages; [ setuptools ];
+## Pull request overview
 
-For PEP 517/`pyproject = true` builds, it’s typical to include `wheel` alongside `setuptools` in `build-system`. This improves compatibility with projects that expect wheel-building support during the build backend execution.
-```suggestion
-  build-system = with python3Packages; [ setuptools wheel ];
-```
+Adds a new Nixpkgs package definition for MetaPhlAn 4.2.4, intentionally excluding the large (~50GB) database from the build and expecting users to provide/download it separately.
+
+**Changes:**
+- Introduces `pkgs/by-name/me/metaphlan/package.nix` using `buildPythonApplication` for MetaPhlAn 4.2.4.
+- Declares Python runtime dependencies needed for MetaPhlAn’s execution.
+- Adds basic `meta` attributes (homepage, license, changelog, mainProgram, maintainer).
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
