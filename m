@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 2.27.2 -> 2.28.0
-Date: Fri, 27 Mar 2026 18:32:27 +0000
-Message-ID: <504170.closed.1774636347@nixpkgs.nixlore.dev>
-In-Reply-To: <504170@nixpkgs.nixlore.dev>
-References: <504170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] anytype: 0.54.9 -> 0.54.11
+Date: Fri, 27 Mar 2026 18:32:43 +0000
+Message-ID: <504166.merged.1774636363@nixpkgs.nixlore.dev>
+In-Reply-To: <504166@nixpkgs.nixlore.dev>
+References: <504166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504170
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as 105fc634a313d45641befa9b6c1c6bf8679dab3f.
