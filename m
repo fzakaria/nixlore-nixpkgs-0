@@ -1,48 +1,35 @@
-From: "mugaizzo" <mugaizzo@users.noreply.github.com>
+From: "Mugahed Izzeldin" <mugahedman@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add bahaaio/pomo init 1.2.1
-Date: Fri, 27 Mar 2026 19:18:33 +0000
-Message-ID: <504204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mugaizzo
+Date: Fri, 27 Mar 2026 19:18:34 +0000
+Message-ID: <504204.patch.1de5c3d8cafc@nixpkgs.nixlore.dev>
+In-Reply-To: <504204@nixpkgs.nixlore.dev>
+References: <504204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504204/commits/1de5c3d8cafcaada4a701909a6063bfd256955b8
 X-GitHub-Login: mugaizzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pomo is TUI Pomodoro written in Go
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504204
-base-commit: 4fb784ca29c38874357cfb8705d870a45b67eec1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08392e400e6e..d16857c53667 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18465,6 +18465,12 @@
+     githubId = 220262;
+     name = "Ion Mudreac";
+   };
++  mugaizzo = {
++    email = "mugahedman@hotmail.com";
++    github = "mugaizzo";
++    githubId = 15838537 ;
++    name = "Mugahed Izzeldin";
++  };
+   mulatta = {
+     email = "seungwon@mulatta.io";
+     github = "mulatta";
