@@ -1,29 +1,38 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] {libsForQt5,qt6Packages}.pyotherside: Set meta.platforms
-Date: Fri, 27 Mar 2026 14:59:49 +0000
-Message-ID: <504125.patch.ddfce04d9e94@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] {libsForQt5,qt6Packages}.pyotherside: Try to fix qtquicktests on Darwin
+Date: Fri, 27 Mar 2026 14:59:50 +0000
+Message-ID: <504125.patch.99c94f59a7eb@nixpkgs.nixlore.dev>
 In-Reply-To: <504125@nixpkgs.nixlore.dev>
 References: <504125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504125/commits/ddfce04d9e943cfe86d70c206eb684250cc7ff03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504125/commits/99c94f59a7eb11fb00e19122dda59325d69dd6bc
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On Darwin, an Application Bundle is created for the qtquicktests binary. Patch the exec call to run the binary within the Bundle.
 ---
- pkgs/development/libraries/pyotherside/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/pyotherside/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/libraries/pyotherside/default.nix b/pkgs/development/libraries/pyotherside/default.nix
-index a27be3b9908b..5e8ab41b8c65 100644
+index 5e8ab41b8c65..33fe7ee169e0 100644
 --- a/pkgs/development/libraries/pyotherside/default.nix
 +++ b/pkgs/development/libraries/pyotherside/default.nix
-@@ -75,5 +75,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://thp.io/2011/pyotherside/";
-     license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.mic92 ];
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-   };
- }
+@@ -27,6 +27,14 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace qtquicktests/run \
++      --replace-fail \
++        'exec ./qtquicktests' \
++        'exec ./${
++          if stdenv.hostPlatform.isDarwin then
++            "qtquicktests.app/Contents/MacOS/qtquicktests"
++          else
++            "qtquicktests"
++        }' \
+       --replace-fail \
+         '-plugins ../src' \
+         '-plugins ../src -import $out/${qtbase.qtQmlPrefix} -import ${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}'
