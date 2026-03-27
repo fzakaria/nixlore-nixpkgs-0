@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liberaforms: init at 4.8.1
-Date: Fri, 27 Mar 2026 11:24:16 +0000
-Message-ID: <502754.rc3000444711@nixpkgs.nixlore.dev>
-In-Reply-To: <502754.rc3000054708@nixpkgs.nixlore.dev>
-References: <502754@nixpkgs.nixlore.dev> <502754.rc3000054708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 1.6.0 -> 1.6.1
+Date: Fri, 27 Mar 2026 11:42:05 +0000
+Message-ID: <502828.merged.1774611725@nixpkgs.nixlore.dev>
+In-Reply-To: <502828@nixpkgs.nixlore.dev>
+References: <502828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502754#discussion_r3000444711
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502828
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liberaforms/package.nix b/pkgs/by-name/li/liberaforms/package.nix
-> @@ -0,0 +1,269 @@
-> [...]
-> +    runHook preCheck
-> +
-> +    # Run pytest on the installed version. A running postgres database server is needed.
-> +    pushd tests
-> +    cp test.ini.example test.ini
-> +    pytest -k "not test_save_smtp_config\
-> +      and not test/ext/test_horizontal_shard.py\
-> +      and not TestE2EEDisabledFeatures"
-
-removed manual pytest command, and running all tests.
+Merged into master as f9fcc5ed2effac42cf41c978b69b4d324cf02f87.
