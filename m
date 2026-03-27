@@ -1,50 +1,90 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.gcsfs: 2026.1.0 -> 2026.3.0
-Date: Fri, 27 Mar 2026 18:40:44 +0000
-Message-ID: <504196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.google-cloud-storage: 3.8.0 -> 3.10.1
+Date: Fri, 27 Mar 2026 18:40:45 +0000
+Message-ID: <504196.patch.33a26c5b4cff@nixpkgs.nixlore.dev>
+In-Reply-To: <504196@nixpkgs.nixlore.dev>
+References: <504196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196/commits/33a26c5b4cff7ca6201d41c9ef29a5da9dd4295a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fsspec/gcsfs/compare/2026.1.0...2026.3.0
+Diff: https://github.com/googleapis/python-storage/compare/v3.8.0...v3.10.1
 
-Changelog: https://github.com/fsspec/gcsfs/raw/2026.3.0/docs/source/changelog.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/googleapis/python-storage/blob/v3.10.1/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504196
-base-commit: 48c8b6fa406d825aa6f92e523158a1618b906e34
+ .../google-cloud-storage/default.nix          | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
+index ce738191c2f6..55e252a4f12c 100644
+--- a/pkgs/development/python-modules/google-cloud-storage/default.nix
++++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
+@@ -2,13 +2,20 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  google-api-core,
+   google-auth,
+   google-cloud-core,
+   google-cloud-iam,
+   google-cloud-kms,
+   google-cloud-testutils,
++  google-crc32c,
+   google-resumable-media,
++  grpc-google-iam-v1,
++  grpcio,
++  grpcio-status,
+   mock,
++  opentelemetry-api,
++  proto-plus,
+   protobuf,
+   pytestCheckHook,
+   pytest-asyncio,
+@@ -18,29 +25,39 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-storage";
+-  version = "3.8.0";
++  version = "3.10.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "python-storage";
+     tag = "v${version}";
+-    hash = "sha256-CHku6tiELE3deP6ZCRx/ekn60FmF3gO51cOAF1DkQrI=";
++    hash = "sha256-pKy1A9RNyRlAn4bXclcdvbfW4kZOP9Z4HqKWwcrDePo=";
+   };
+ 
+-  pythonRelaxDeps = [ "google-auth" ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
++    google-api-core
+     google-auth
+     google-cloud-core
++    google-crc32c
+     google-resumable-media
+     requests
+   ];
+ 
+   optional-dependencies = {
++    grpc = [
++      google-api-core
++      grpc-google-iam-v1
++      grpcio
++      grpcio-status
++      proto-plus
++      protobuf
++    ]
++    ++ google-api-core.optional-dependencies.grpc;
+     protobuf = [ protobuf ];
++    tracing = [ opentelemetry-api ];
+   };
+ 
+   nativeCheckInputs = [
