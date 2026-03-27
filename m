@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lowdown: 2.0.4 -> 3.0.1
-Date: Fri, 27 Mar 2026 19:55:34 +0000
-Message-ID: <499793.c4144910020@nixpkgs.nixlore.dev>
-In-Reply-To: <499793@nixpkgs.nixlore.dev>
-References: <499793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] age-plugin-fido2prf: init at 0.3.0
+Date: Fri, 27 Mar 2026 22:35:44 +0000
+Message-ID: <499912.c4145724824@nixpkgs.nixlore.dev>
+In-Reply-To: <499912@nixpkgs.nixlore.dev>
+References: <499912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499793#issuecomment-4144910020
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499912#issuecomment-4145724824
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry Sterni, I haven't had a free moment to build and work on this from the Nix side. I do want to land it.
+Sadly i dont have the adequate material to test this :sweat_smile:
