@@ -1,19 +1,30 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.2.14 -> 0.2.18
-Date: Fri, 27 Mar 2026 01:56:34 +0000
-Message-ID: <503860.r4018415390@nixpkgs.nixlore.dev>
-In-Reply-To: <503860@nixpkgs.nixlore.dev>
-References: <503860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chains: init at 1.6.3
+Date: Fri, 27 Mar 2026 02:08:43 +0000
+Message-ID: <503561.rc2998605578@nixpkgs.nixlore.dev>
+In-Reply-To: <503561.patch.413c3a424518@nixpkgs.nixlore.dev>
+References: <503561@nixpkgs.nixlore.dev> <503561.patch.413c3a424518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503860#pullrequestreview-4018415390
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561#discussion_r2998605578
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/lua-modules/lua-https/default.nix b/pkgs/development/lua-modules/lua-https/default.nix
+> @@ -0,0 +1,57 @@
+> +{
+> +  lib,
+> +  buildLuaPackage,
+> +  writeScript,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  lua,
+> +  curl,
 
-Tested on x86_64-linux
-
-Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
+```suggestion
+  cmakeMinimal,
+  lua,
+  curlMinimal,
+```
