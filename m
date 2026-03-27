@@ -1,42 +1,51 @@
-From: "Moritz Andrich" <moritz.rumpf@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkwarden: 2.13.4 -> 2.13.5
-Date: Fri, 27 Mar 2026 00:11:54 +0000
-Message-ID: <503898.patch.b5182040fdeb@nixpkgs.nixlore.dev>
-In-Reply-To: <503898@nixpkgs.nixlore.dev>
-References: <503898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.google-cloud-datacatalog: fix broken update
+Date: Fri, 27 Mar 2026 00:14:11 +0000
+Message-ID: <503899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503898/commits/b5182040fdeb7eac4296616ac9322d226586555a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503899
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updaten the hash unsing "nix-prefetch-github linkwarden linkwarden --rev
-v2.13.5"
+1. Fix version and revert mis-set tag
+2. Rebuild and fix hash
+3. Add `skipBulkUpdates`
+4. Migrate to `finalAttrs`
 
-(cherry picked from commit c44b1cd5894e010d0dc6aa826b1ab3d9a9b1532a)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/li/linkwarden/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-index 3d8289cbbec3..bf2ab7a4be65 100644
---- a/pkgs/by-name/li/linkwarden/package.nix
-+++ b/pkgs/by-name/li/linkwarden/package.nix
-@@ -49,13 +49,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "linkwarden";
--  version = "2.13.4";
-+  version = "2.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "linkwarden";
-     repo = "linkwarden";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z5yf9EyKoAeSauTst3BT/M/J2jrrTvnlJmJaYB9SIaw=";
-+    hash = "sha256-S6MjWXiB3eJLy5V1kQsGD1zzce/trIGUwadDlDxZMiE=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/503899
+base-commit: 1a7b2119db98b9b8cb2e00999fff514127347593
