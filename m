@@ -1,46 +1,65 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fail2ban-ui: init at 1.4.9, add module
-Date: Fri, 27 Mar 2026 17:14:28 +0000
-Message-ID: <504161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fail2ban-ui: init at 1.4.9
+Date: Fri, 27 Mar 2026 17:14:29 +0000
+Message-ID: <504161.patch.69fd34b0c4d1@nixpkgs.nixlore.dev>
+In-Reply-To: <504161@nixpkgs.nixlore.dev>
+References: <504161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504161/commits/69fd34b0c4d193d2f0213416ff3f6e36a861f6bc
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504161
-base-commit: 287bcf5c1347651181b67f8fba1e11a445d7fde0
+ pkgs/by-name/fa/fail2ban-ui/package.nix | 39 +++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/fa/fail2ban-ui/package.nix
+
+diff --git a/pkgs/by-name/fa/fail2ban-ui/package.nix b/pkgs/by-name/fa/fail2ban-ui/package.nix
+new file mode 100644
+index 000000000000..08aff1d24460
+--- /dev/null
++++ b/pkgs/by-name/fa/fail2ban-ui/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "fail2ban-ui";
++  version = "1.4.9";
++
++  src = fetchFromGitHub {
++    owner = "swissmakers";
++    repo = "fail2ban-ui";
++    rev = "v.${finalAttrs.version}";
++    sha256 = "sha256-zss+bsilPN7pLap3MmUK3xCIdakArVMQZt87ajtfUyM=";
++  };
++
++  vendorHash = "sha256-8HGWl2BgI39MkQIloBtatHxGDPcKj7uNBFu0vJGbYnY=";
++
++  # They name their main binary "server" O.o
++  postInstall = ''
++    mv $out/bin/server $out/bin/${finalAttrs.meta.mainProgram}
++  '';
++
++  meta = {
++    description = "swissmade web interface for operating Fail2Ban across one or more Linux hosts";
++    longDescription = ''
++      Fail2Ban UI is a swissmade web interface for operating Fail2Ban across
++      one or more Linux hosts. It provides a central place to review bans,
++      search and unban IPs, manage jails and filters, and receive
++      notifications.
++    '';
++    homepage = "https://github.com/swissmakers/fail2ban-ui";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ matthiasbeyer ];
++    mainProgram = "fail2ban-ui";
++  };
++})
