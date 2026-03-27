@@ -1,46 +1,55 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.pi-nvim: init at 0-unstable-2026-03-26
-Date: Fri, 27 Mar 2026 17:23:48 +0000
-Message-ID: <504165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.pi-nvim: init at 0-unstable-2026-03-26
+Date: Fri, 27 Mar 2026 17:23:49 +0000
+Message-ID: <504165.patch.85b298043ecc@nixpkgs.nixlore.dev>
+In-Reply-To: <504165@nixpkgs.nixlore.dev>
+References: <504165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504165/commits/85b298043eccd9fc855f77df88accc4d0e43f367
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504165
-base-commit: 362106940b6486199bbe2e4b047b21921495cdee
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 98f1e0bca4b2..033715b95364 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -13239,6 +13239,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  pi-nvim = buildVimPlugin {
++    pname = "pi.nvim";
++    version = "0-unstable-2026-03-26";
++    src = fetchFromGitHub {
++      owner = "pablopunk";
++      repo = "pi.nvim";
++      rev = "cc2377f88c99871bc44b45490ef9d91a5d1c31e1";
++      hash = "sha256-xguHPNrQ16ddWbnxR38Zm6gtDP63b93pxR4bsbN9YZE=";
++    };
++    meta.homepage = "https://github.com/pablopunk/pi.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   pig-vim = buildVimPlugin {
+     pname = "pig.vim";
+     version = "0-unstable-2017-06-08";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 14321bf89165..12492cdbe888 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1017,6 +1017,7 @@ https://github.com/Weissle/persistent-breakpoints.nvim/,,
+ https://github.com/pest-parser/pest.vim/,HEAD,
+ https://github.com/lifepillar/pgsql.vim/,,
+ https://github.com/phha/zenburn.nvim/,,phha-zenburn
++https://github.com/pablopunk/pi.nvim/,HEAD,
+ https://github.com/motus/pig.vim/,,
+ https://github.com/weirongxu/plantuml-previewer.vim/,HEAD,
+ https://github.com/aklt/plantuml-syntax/,,
