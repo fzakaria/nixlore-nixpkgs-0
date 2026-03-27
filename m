@@ -1,15 +1,15 @@
 From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] include-what-you-use: 0.25 -> 0.26
-Date: Fri, 27 Mar 2026 19:58:40 +0000
-Message-ID: <502887.merged.1774641520@nixpkgs.nixlore.dev>
-In-Reply-To: <502887@nixpkgs.nixlore.dev>
-References: <502887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buffer: 0.10.2 -> 2026.1
+Date: Fri, 27 Mar 2026 20:00:26 +0000
+Message-ID: <502734.merged.1774641626@nixpkgs.nixlore.dev>
+In-Reply-To: <502734@nixpkgs.nixlore.dev>
+References: <502734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502734
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f97f3296403f7be72400d8f2cf38b62b0c87483.
+Merged into master as edee53c07d4ceb3d422e7169224e36f39042bbe9.
