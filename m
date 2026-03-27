@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nginx: 1.28.2 -> 1.28.3, nginxMainline: 1.29.5 -> 1.29.7
-Date: Fri, 27 Mar 2026 17:34:31 +0000
-Message-ID: <504168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: 1.28.2 -> 1.28.3
+Date: Fri, 27 Mar 2026 17:34:32 +0000
+Message-ID: <504168.patch.7c14a411e0b0@nixpkgs.nixlore.dev>
+In-Reply-To: <504168@nixpkgs.nixlore.dev>
+References: <504168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504168/commits/7c14a411e0b01726424f2687da4d38fdb21950cc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #503140.
+https://github.com/nginx/nginx/releases/tag/release-1.28.3
+https://nginx.org/en/CHANGES-1.28
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+fixes:
+  - CVE-2026-27654
+  - CVE-2026-27784
+  - CVE-2026-32647
+  - CVE-2026-27651
+  - CVE-2026-28753
+  - CVE-2026-28755
+(cherry picked from commit 4c0833faf62ee33730111e1bb154f67730c916f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504168
-base-commit: ec9364009c6f42bec38d85c3e0e88b26f9496156
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index baead60d7658..7191c6d93fd3 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.28.2";
+-  hash = "sha256-IOXg8skXrPtREg7sL7qaS6Th4Q/ShGUGfMh6fYGoKaM=";
++  version = "1.28.3";
++  hash = "sha256-LJapRr+wiCohdE7UKXcKISOuGCjHxIZlCSmT3e6RqRg=";
+ }
