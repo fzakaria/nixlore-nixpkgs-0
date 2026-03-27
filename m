@@ -1,41 +1,19 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wlroots_0_20: init at 0.20.0
-Date: Fri, 27 Mar 2026 02:34:30 +0000
-Message-ID: <493519.c4139701982@nixpkgs.nixlore.dev>
-In-Reply-To: <493519@nixpkgs.nixlore.dev>
-References: <493519@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.autodocsumm
+Date: Fri, 27 Mar 2026 12:36:04 +0000
+Message-ID: <493540.c4142287998@nixpkgs.nixlore.dev>
+In-Reply-To: <493540@nixpkgs.nixlore.dev>
+References: <493540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493519#issuecomment-4139701982
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493540#issuecomment-4142287998
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks. This doesn't help much for beets documentation, but for sure it's worth updating:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- https://github.com/NixOS/nixpkgs/pull/504084
 
-Command: `nixpkgs-review pr 493519`
-Commit: [`74f62ab758faffffeb086d8ce4e0830196388d68`](https://github.com/NixOS/nixpkgs/commit/74f62ab758faffffeb086d8ce4e0830196388d68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74f62ab758faffffeb086d8ce4e0830196388d68..pull/493519/head))
-Merge: [`3bb9f7a72f077a8a8c70b56e476ff0a387d7660c`](https://github.com/NixOS/nixpkgs/commit/3bb9f7a72f077a8a8c70b56e476ff0a387d7660c)
-
-Logs: https://github.com/jchw-forks/nixpkgs-review-gha/actions/runs/23628286391
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- tinywl
-- wlroots_0_20
-- wlroots_0_20.examples
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- tinywl
-- wlroots_0_20
-- wlroots_0_20.examples
+I'm closing this anyway, as it was supposed to be closed when the package was marked as broken.
