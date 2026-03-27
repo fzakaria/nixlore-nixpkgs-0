@@ -1,27 +1,24 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 33.0.0 --> 33.0.1
-Date: Fri, 27 Mar 2026 12:57:59 +0000
-Message-ID: <504087.c4142412765@nixpkgs.nixlore.dev>
-In-Reply-To: <504087@nixpkgs.nixlore.dev>
-References: <504087@nixpkgs.nixlore.dev>
+Subject: Re: Lychee Vulnerable to Stored XSS via Photo Description in RSS/Atom/JSON Feed (No Sanitization on Public Endpoint)
+Date: Fri, 27 Mar 2026 13:03:55 +0000
+Message-ID: <504057.c4142443627@nixpkgs.nixlore.dev>
+In-Reply-To: <504057@nixpkgs.nixlore.dev>
+References: <504057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504087#issuecomment-4142412765
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504057#issuecomment-4142443627
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@LeSuisse Wrong package. The affected software https://github.com/LycheeOrg/Lychee is not packaged in nixpkgs.
+The package @tuxinaut and I maintain shares the name, but is not related.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The package definition:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ly/lychee/package.nix
 
-Command: `nixpkgs-review pr 504087`
-Commit: `56ba56a772f8e9c3304084207978ca2e119f12f4`
+The repository:
+https://github.com/lycheeverse/lychee
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nextcloud33
+Closing this as unrelated.
