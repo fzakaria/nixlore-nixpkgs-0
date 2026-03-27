@@ -1,42 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.urllib3-future: 2.17.903 -> 2.18.901
-Date: Fri, 27 Mar 2026 18:51:02 +0000
-Message-ID: <504199.patch.04bd440dbe2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.caldav: fix tests on Darwin
+Date: Fri, 27 Mar 2026 18:51:03 +0000
+Message-ID: <504199.patch.300da03a9d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <504199@nixpkgs.nixlore.dev>
 References: <504199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504199/commits/04bd440dbe2a5be7301c161a38f6ded29f45c5c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504199/commits/300da03a9d0b90000d70a1717e3862d15d08f26a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jawah/urllib3.future/compare/2.17.903...2.18.901
-
-Changelog: https://github.com/jawah/urllib3.future/blob/2.18.901/CHANGES.rst
 ---
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/caldav/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 9184b6a9b1c4..055139daed20 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/caldav/default.nix b/pkgs/development/python-modules/caldav/default.nix
+index 4403aff4125f..2ad6b596042d 100644
+--- a/pkgs/development/python-modules/caldav/default.nix
++++ b/pkgs/development/python-modules/caldav/default.nix
+@@ -70,6 +70,8 @@ buildPythonPackage rec {
+     "test_rfc8764_test_conf"
+   ];
  
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.17.903";
-+  version = "2.18.901";
-   pyproject = true;
++  __darwinAllowLocalNetworking = true;
++
+   pythonImportsCheck = [ "caldav" ];
  
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-tgAKjtYuVVjkxI6qC7/iFHv/DE+rGSw0+Dye73WTcis=";
-+    hash = "sha256-y6DRN24U2vxLRcVw9w9E4FMlk71W44x7UYSJrS6hfuA=";
-   };
- 
-   postPatch = ''
+   meta = {
