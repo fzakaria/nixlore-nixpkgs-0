@@ -1,33 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llrCUDA: init at 4.0.0
-Date: Thu, 26 Mar 2026 22:50:11 +0000
-Message-ID: <491184.rc2998094207@nixpkgs.nixlore.dev>
-In-Reply-To: <491184.patch.888db0f1bcff@nixpkgs.nixlore.dev>
-References: <491184@nixpkgs.nixlore.dev> <491184.patch.888db0f1bcff@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 16:02:24 +0000
+Message-ID: <491184.c4143626956@nixpkgs.nixlore.dev>
+In-Reply-To: <491184@nixpkgs.nixlore.dev>
+References: <491184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491184#discussion_r2998094207
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491184#issuecomment-4143626956
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llrCUDA/package.nix b/pkgs/by-name/ll/llrCUDA/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  gmp,
-> +  autoAddDriverRunpath,
-> +  cudaPackages,
-> +  autoPatchelfHook,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
+## `nixpkgs-review` result
 
-```suggestion
-}:
-let
-  inherit (cudaPackages) backendStdenv;
-in
-backendStdenv.mkDerivation (finalAttrs: {
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491184`
+Commit: `3ac1d0f8dbca3e8e4ce1004d05eab02799860bbf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- llrCUDA
