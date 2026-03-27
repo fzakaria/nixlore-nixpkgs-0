@@ -1,27 +1,31 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.116.0 -> 0.118.0
-Date: Fri, 27 Mar 2026 00:19:44 +0000
-Message-ID: <503879.c4139174180@nixpkgs.nixlore.dev>
-In-Reply-To: <503879@nixpkgs.nixlore.dev>
-References: <503879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse: 5.13.0 -> 7.10.0
+Date: Fri, 27 Mar 2026 00:19:45 +0000
+Message-ID: <503891.rc2998362631@nixpkgs.nixlore.dev>
+In-Reply-To: <503891@nixpkgs.nixlore.dev>
+References: <503891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503879#issuecomment-4139174180
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503891#discussion_r2998362631
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+> @@ -66,46 +68,47 @@ effectiveStdenv.mkDerivation rec {
+> [...]
+> -    "INSTALL=${placeholder "out"}"
+> -    "INSTALL_INCLUDE=${placeholder "dev"}/include"
+> -    "JOBS=$(NIX_BUILD_CORES)"
+> -    "MY_METIS_LIB=-lmetis"
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "SUITESPARSE_USE_PYTHON" false)
+> +    (lib.cmakeFeature "BLAS_LIBRARIES" "${blas}/lib/libblas${effectiveStdenv.hostPlatform.extensions.sharedLibrary}")
+> +    (lib.cmakeFeature "LAPACK_LIBRARIES" "${lapack}/lib/liblapack${effectiveStdenv.hostPlatform.extensions.sharedLibrary}")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503879`
-Commit: `d0fdf1dd827e30689da4eb7cac07f2ff7f84ae31`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+```suggestion
+    (lib.cmakeFeature "BLAS_LIBRARIES" "${lib.getLib blas}/lib/libblas${effectiveStdenv.hostPlatform.extensions.sharedLibrary}")
+    (lib.cmakeFeature "LAPACK_LIBRARIES" "${lib.getLib lapack}/lib/liblapack${effectiveStdenv.hostPlatform.extensions.sharedLibrary}")
+```
+`lib.getLib` makes it slightly more robust.
