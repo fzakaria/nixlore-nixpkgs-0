@@ -1,77 +1,60 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-find-cursor: init at 0-unstable-2026-02-03
-Date: Fri, 27 Mar 2026 12:35:46 +0000
-Message-ID: <504085.patch.cac58b3049a3@nixpkgs.nixlore.dev>
-In-Reply-To: <504085@nixpkgs.nixlore.dev>
-References: <504085@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nextcloud_33.0.0_=E2=86=92_33.0.1?=
+Date: Fri, 27 Mar 2026 12:36:06 +0000
+Message-ID: <504086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504085/commits/cac58b3049a3af6e7d720a505232929db52511ed
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504086
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-find-cursor/package.nix | 52 ++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/wl/wl-find-cursor/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wl/wl-find-cursor/package.nix b/pkgs/by-name/wl/wl-find-cursor/package.nix
-new file mode 100644
-index 000000000000..a4ceb1e5f4e7
---- /dev/null
-+++ b/pkgs/by-name/wl/wl-find-cursor/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  stdenv,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "wl-find-cursor";
-+  version = "0-unstable-2026-02-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "cjacker";
-+    repo = "wl-find-cursor";
-+    rev = "ce1a125702b466dc537c5490f7888b4a68dee883";
-+    hash = "sha256-IUreWEOWF1loS5SiAh8XPFrKE35Pxv6e8hhvdtNvjiU=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail "/usr/share/wayland-protocols" "${wayland-protocols}/share/wayland-protocols" \
-+      --replace-fail "gcc" "${stdenv.cc.targetPrefix}cc" \
-+      --replace-fail "install: default" "install: all"
-+  '';
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Highlight and print the mouse cursor position on Wayland";
-+    homepage = "https://github.com/cjacker/wl-find-cursor";
-+    license = lib.licenses.mit;
-+    mainProgram = "wl-find-cursor";
-+    maintainers = with lib.maintainers; [ ilkecan ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+- Unstable (26.05)
+
+### Package name
+
+nextcloud
+
+### Upstream version
+
+33.0.1
+
+### Nixpkgs version
+
+33.0.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504086
