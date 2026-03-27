@@ -1,17 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensordict: skip failing test
-Date: Fri, 27 Mar 2026 09:31:31 +0000
-Message-ID: <503887.r4019941331@nixpkgs.nixlore.dev>
-In-Reply-To: <503887@nixpkgs.nixlore.dev>
-References: <503887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fs-watcher-lsp: init at 0.1.0
+Date: Fri, 27 Mar 2026 09:33:10 +0000
+Message-ID: <503907.rc2999926383@nixpkgs.nixlore.dev>
+In-Reply-To: <503907.patch.54d7fa089bb2@nixpkgs.nixlore.dev>
+References: <503907@nixpkgs.nixlore.dev> <503907.patch.54d7fa089bb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503887#pullrequestreview-4019941331
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503907#discussion_r2999926383
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fs/fs-watcher-lsp/package.nix b/pkgs/by-name/fs/fs-watcher-lsp/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  lib,
+> +  fetchCrate,
+> +  installShellFiles,
+> +  openssl,
+> +  pkg-config,
+> +  rustPlatform,
+> +  testers,
+> +  fs-watcher-lsp,
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+```suggestion
+```
+This LSP doesn't have a version command to check.
