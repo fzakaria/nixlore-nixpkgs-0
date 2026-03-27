@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/rsshub: init module
-Date: Fri, 27 Mar 2026 14:33:14 +0000
-Message-ID: <495256.rc3001359505@nixpkgs.nixlore.dev>
-In-Reply-To: <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
-References: <495256@nixpkgs.nixlore.dev> <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 14:36:44 +0000
+Message-ID: <495256.rc3001378785@nixpkgs.nixlore.dev>
+In-Reply-To: <495256.rc3001359505@nixpkgs.nixlore.dev>
+References: <495256@nixpkgs.nixlore.dev> <495256.rc3001359505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r3001359505
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r3001378785
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    services.rsshub.settings = lib.mkIf cfg.redis.enable {
 > +      CACHE_TYPE = "redis";
 
-```suggestion
-      CACHE_TYPE = "redis";
-      PUPPETEER_EXECUTABLE_PATH = "${pkgs.chromium}/bin/chromium";
-```
+No. Like misskey and other modules, redis should be enable by user explicitly to avoid implicait conflictions.
 
-we could think about adding this env variable as default since many routes require it? otherwise we can add it to the settings option examples
+chromium is too huge. It must be selected by user instead of packing by default.
