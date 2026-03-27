@@ -1,15 +1,79 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: use `tr` for uppercase
-Date: Fri, 27 Mar 2026 19:54:34 +0000
-Message-ID: <495212.c4144902779@nixpkgs.nixlore.dev>
-In-Reply-To: <495212@nixpkgs.nixlore.dev>
-References: <495212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible: 13.3.0 -> 13.5.0
+Date: Fri, 27 Mar 2026 20:08:22 +0000
+Message-ID: <495456.c4144980532@nixpkgs.nixlore.dev>
+In-Reply-To: <495456@nixpkgs.nixlore.dev>
+References: <495456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495212#issuecomment-4144902779
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495456#issuecomment-4144980532
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, this says "switch back" - what PR switched it to the current way, and what PR originally implemented it?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495456`
+Commit: `d0e117df9af55bca0a414ec137a078c4dbee2106`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 53 packages built:
+
+- ansible (python313Packages.ansible-core)
+- ansible-doctor
+- ansible-doctor.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- ansible.dist (python313Packages.ansible-core.dist)
+- bbot
+- bbot.dist
+- molecule (python313Packages.molecule)
+- molecule.dist (python313Packages.molecule.dist)
+- pyinfra (python313Packages.pyinfra)
+- pyinfra.dist (python313Packages.pyinfra.dist)
+- python313Packages.ansible
+- python313Packages.ansible-compat
+- python313Packages.ansible-compat.dist
+- python313Packages.ansible-kernel
+- python313Packages.ansible-kernel.dist
+- python313Packages.ansible-runner
+- python313Packages.ansible-runner.dist
+- python313Packages.ansible-vault-rw
+- python313Packages.ansible-vault-rw.dist
+- python313Packages.ansible.dist
+- python313Packages.dynaconf
+- python313Packages.dynaconf.dist
+- python313Packages.pytest-ansible
+- python313Packages.pytest-ansible.dist
+- python313Packages.pytest-testinfra
+- python313Packages.pytest-testinfra.dist
+- python314Packages.ansible
+- python314Packages.ansible-compat
+- python314Packages.ansible-compat.dist
+- python314Packages.ansible-core
+- python314Packages.ansible-core.dist
+- python314Packages.ansible-kernel
+- python314Packages.ansible-kernel.dist
+- python314Packages.ansible-runner
+- python314Packages.ansible-runner.dist
+- python314Packages.ansible-vault-rw
+- python314Packages.ansible-vault-rw.dist
+- python314Packages.ansible.dist
+- python314Packages.dynaconf
+- python314Packages.dynaconf.dist
+- python314Packages.molecule
+- python314Packages.molecule.dist
+- python314Packages.pyinfra
+- python314Packages.pyinfra.dist
+- python314Packages.pytest-ansible
+- python314Packages.pytest-ansible.dist
+- python314Packages.pytest-testinfra
+- python314Packages.pytest-testinfra.dist
+- scap-security-guide
