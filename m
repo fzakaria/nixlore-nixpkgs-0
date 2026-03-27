@@ -1,19 +1,29 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] porsmo: removed alsa-lib from darwin version of derivation.
-Date: Fri, 27 Mar 2026 08:29:27 +0000
-Message-ID: <503863.r4019624808@nixpkgs.nixlore.dev>
-In-Reply-To: <503863@nixpkgs.nixlore.dev>
-References: <503863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] indigo: init at 0.1.10
+Date: Fri, 27 Mar 2026 08:32:10 +0000
+Message-ID: <503946.rc2999662157@nixpkgs.nixlore.dev>
+In-Reply-To: <503946.patch.3363021930c4@nixpkgs.nixlore.dev>
+References: <503946@nixpkgs.nixlore.dev> <503946.patch.3363021930c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503863#pullrequestreview-4019624808
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503946#discussion_r2999662157
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/in/indigo/package.nix b/pkgs/by-name/in/indigo/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "indigo";
+> +  version = "0.1.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bluesky-social";
+> +    repo = "indigo";
+> +    rev = "tap-v${version}";
 
-Thanks!
-
-Reviewed-by: MoritzBoehme <MoritzBoehme@users.noreply.github.com>
+```suggestion
+    tag = "tap-v${version}";
+```
