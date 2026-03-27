@@ -1,17 +1,20 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chessh: init at 0.1.0
-Date: Fri, 27 Mar 2026 09:59:31 +0000
-Message-ID: <503218.r4020104014@nixpkgs.nixlore.dev>
-In-Reply-To: <503218@nixpkgs.nixlore.dev>
-References: <503218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/prometheus-exporters: Fix storagebox
+Date: Fri, 27 Mar 2026 10:18:13 +0000
+Message-ID: <503198.c4141588260@nixpkgs.nixlore.dev>
+In-Reply-To: <503198@nixpkgs.nixlore.dev>
+References: <503198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503218#pullrequestreview-4020104014
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503198#issuecomment-4141588260
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sounds like a good solution.
+Error handling is indeed not one of the strengths of this tool 🙈
 
-Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
+There is currently also an open issue in the exporter for adding retry behavior (https://github.com/fleaz/prometheus-storagebox-exporter/issues/4)
+
+But I'm not sure when I find the time for that at the moment. But I will leave a note, that I can remove this hack here, when proper retrying is implemented :)
