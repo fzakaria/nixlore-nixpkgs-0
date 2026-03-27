@@ -1,16 +1,15 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.5.1 -> 1.5.2
-Date: Fri, 27 Mar 2026 17:00:36 +0000
-Message-ID: <503332.c4143999697@nixpkgs.nixlore.dev>
-In-Reply-To: <503332@nixpkgs.nixlore.dev>
-References: <503332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: fix build by relaxing wand dependency
+Date: Fri, 27 Mar 2026 17:27:43 +0000
+Message-ID: <503253.c4144148867@nixpkgs.nixlore.dev>
+In-Reply-To: <503253@nixpkgs.nixlore.dev>
+References: <503253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503332#issuecomment-4143999697
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503253#issuecomment-4144148867
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah makes sense, we do something similar on linux.
-@leoc can you amend this patch to your commit?
+Thanks for the consideration and clarification, @ambroisie. I've added `wand` to `pythonRelaxDeps` and it works.
