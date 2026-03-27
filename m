@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] posting: 2.9.2 -> 2.10.0
-Date: Fri, 27 Mar 2026 10:12:40 +0000
-Message-ID: <504008.patch.80fdf683a5b2@nixpkgs.nixlore.dev>
-In-Reply-To: <504008@nixpkgs.nixlore.dev>
-References: <504008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests: respect meta.hydraPlatforms
+Date: Fri, 27 Mar 2026 10:17:04 +0000
+Message-ID: <503721.rc3000139904@nixpkgs.nixlore.dev>
+In-Reply-To: <503721.rc2994845880@nixpkgs.nixlore.dev>
+References: <503721@nixpkgs.nixlore.dev> <503721.rc2994845880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504008/commits/80fdf683a5b2bc7b4e2c7997ccd7412636ec3c1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503721#discussion_r3000139904
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/posting/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -58,12 +63,17 @@ let
+> [...]
+> -              ${system} = hydraJob config.driver;
+> -            };
+> +          let
+> +            inherit (config) driver;
+> +          in
+> +          lib.optionalAttrs (builtins.elem system (getPlatforms driver)) (
+> +            if attrNamesOnly then
+> +              hydraJob driver
 
-diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
-index fa3ffb1738ad..134d7a58e33e 100644
---- a/pkgs/by-name/po/posting/package.nix
-+++ b/pkgs/by-name/po/posting/package.nix
-@@ -6,14 +6,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "posting";
--  version = "2.9.2";
-+  version = "2.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "darrenburns";
-     repo = "posting";
-     tag = finalAttrs.version;
--    hash = "sha256-BX1D9XgBqRIfavDxAQH7mPP/dnayQu3xSSAF6/JSM54=";
-+    hash = "sha256-4L/MfXd6JYk2Viam9/gegpCkwrNWbK7A05Jnu/SedYs=";
-   };
- 
-   pythonRelaxDeps = true;
+I'm interpreting this as a decline to review (which is OK - don't get me wrong!) and not as blocking this patch: while I understand the argument of prefering a totally different solution, this approach solves a _real_ problem of a test-driver option being flat-out ignored when we actually need this option now after the introduction of the nspawn backend.
