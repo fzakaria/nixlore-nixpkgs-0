@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-stdimage: init at 6.0.2
-Date: Fri, 27 Mar 2026 16:33:25 +0000
-Message-ID: <503978.rc3001992674@nixpkgs.nixlore.dev>
-In-Reply-To: <503978.patch.9475c60015ca@nixpkgs.nixlore.dev>
-References: <503978@nixpkgs.nixlore.dev> <503978.patch.9475c60015ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laravel: 5.24.9 -> 5.24.10
+Date: Fri, 27 Mar 2026 16:36:57 +0000
+Message-ID: <503589.merged.1774629417@nixpkgs.nixlore.dev>
+In-Reply-To: <503589@nixpkgs.nixlore.dev>
+References: <503589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503978#discussion_r3001992674
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-stdimage/default.nix b/pkgs/development/python-modules/django-stdimage/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    gettext
-> +    pytest-django
-> +    pytest-cov-stub
-> +    pytestCheckHook
-> +  ];
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = {
-```
-https://github.com/NixOS/nixpkgs/issues/208242
+Merged into master as 013b228fac21505a6bd46d56b66309f20030cefe.
