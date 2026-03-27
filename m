@@ -1,43 +1,27 @@
-From: "Dmitry Skibitsky" <dmitryskibitsky@gmail.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.13.3 -> 1.16.0
-Date: Fri, 27 Mar 2026 08:47:13 +0000
-Message-ID: <503992.patch.3eecc1f44284@nixpkgs.nixlore.dev>
-In-Reply-To: <503992@nixpkgs.nixlore.dev>
-References: <503992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gws: 0.16.0 -> 0.22.1
+Date: Fri, 27 Mar 2026 08:47:21 +0000
+Message-ID: <503948.c4141071327@nixpkgs.nixlore.dev>
+In-Reply-To: <503948@nixpkgs.nixlore.dev>
+References: <503948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503992/commits/3eecc1f44284d204392a8c811dcb6083c52810de
-X-GitHub-Login: DmitrySkibitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503948#issuecomment-4141071327
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mago/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index 97cf36319596..822099e6bc1c 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.13.3";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-t1KowYGQgrsVroPUpUq8dZYPwVhGVImnzmbnUOlzPAY=";
-+    hash = "sha256-MqAXfP94V2giE725NARP09FmIrLptHY2JZ2/sh1KjjI=";
-     forceFetchGit = true; # Does not download all files otherwise
-   };
- 
--  cargoHash = "sha256-UIz+q9u8gKXP+ewp8uXew5/cAMWOr3VGWWLjV/fip9M=";
-+  cargoHash = "sha256-KWNd0mH/w4LHyH+95u//0RP8ky0jQb5xnJTHF/z8nAo=";
- 
-   env = {
-     # Get openssl-sys to use pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503948`
+Commit: `d956139b46fb1c6928e6e835cee5d2e96d9330e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gws
