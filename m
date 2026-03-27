@@ -1,90 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.google-cloud-storage: 3.8.0 -> 3.10.1
-Date: Fri, 27 Mar 2026 18:40:45 +0000
-Message-ID: <504196.patch.33a26c5b4cff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.fsspec: 2026.1.0 -> 2026.3.0
+Date: Fri, 27 Mar 2026 18:40:46 +0000
+Message-ID: <504196.patch.ee93edcd0ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <504196@nixpkgs.nixlore.dev>
 References: <504196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196/commits/33a26c5b4cff7ca6201d41c9ef29a5da9dd4295a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196/commits/ee93edcd0ab3d8fd4e963a63d94d785fa774ce69
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/googleapis/python-storage/compare/v3.8.0...v3.10.1
+Diff: https://github.com/fsspec/filesystem_spec/compare/2026.1.0...2026.3.0
 
-Changelog: https://github.com/googleapis/python-storage/blob/v3.10.1/CHANGELOG.md
+Changelog: https://github.com/fsspec/filesystem_spec/raw/2026.3.0/docs/source/changelog.rst
 ---
- .../google-cloud-storage/default.nix          | 25 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/fsspec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index ce738191c2f6..55e252a4f12c 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -2,13 +2,20 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  google-api-core,
-   google-auth,
-   google-cloud-core,
-   google-cloud-iam,
-   google-cloud-kms,
-   google-cloud-testutils,
-+  google-crc32c,
-   google-resumable-media,
-+  grpc-google-iam-v1,
-+  grpcio,
-+  grpcio-status,
-   mock,
-+  opentelemetry-api,
-+  proto-plus,
-   protobuf,
-   pytestCheckHook,
-   pytest-asyncio,
-@@ -18,29 +25,39 @@
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index ee8e1ed82a01..827988124b82 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -38,14 +38,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-storage";
--  version = "3.8.0";
-+  version = "3.10.1";
+   pname = "fsspec";
+-  version = "2026.1.0";
++  version = "2026.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-storage";
-     tag = "v${version}";
--    hash = "sha256-CHku6tiELE3deP6ZCRx/ekn60FmF3gO51cOAF1DkQrI=";
-+    hash = "sha256-pKy1A9RNyRlAn4bXclcdvbfW4kZOP9Z4HqKWwcrDePo=";
+     owner = "fsspec";
+     repo = "filesystem_spec";
+     tag = version;
+-    hash = "sha256-jwtFFjaAZbGY7PeR3ZZzai+el0SlyojyAkptaqNePhE=";
++    hash = "sha256-K/qHc9uBYq/HkA6xhKAujdCBqH+0kcFnfD3a506A9Ns=";
    };
  
--  pythonRelaxDeps = [ "google-auth" ];
--
-   build-system = [ setuptools ];
- 
-   dependencies = [
-+    google-api-core
-     google-auth
-     google-cloud-core
-+    google-crc32c
-     google-resumable-media
-     requests
-   ];
- 
-   optional-dependencies = {
-+    grpc = [
-+      google-api-core
-+      grpc-google-iam-v1
-+      grpcio
-+      grpcio-status
-+      proto-plus
-+      protobuf
-+    ]
-+    ++ google-api-core.optional-dependencies.grpc;
-     protobuf = [ protobuf ];
-+    tracing = [ opentelemetry-api ];
-   };
- 
-   nativeCheckInputs = [
+   build-system = [
