@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.10.1 to 31.10.3
-Date: Fri, 27 Mar 2026 19:13:32 +0000
-Message-ID: <504023.c4144702482@nixpkgs.nixlore.dev>
-In-Reply-To: <504023@nixpkgs.nixlore.dev>
-References: <504023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.1.5_=E2=86=92_1.2.0?=
+Date: Fri, 27 Mar 2026 19:13:48 +0000
+Message-ID: <503804.merged.1774638828@nixpkgs.nixlore.dev>
+In-Reply-To: <503804@nixpkgs.nixlore.dev>
+References: <503804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504023#issuecomment-4144702482
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503804
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #504203
+Merged into master as 7c7979996740a90767f91be511b6c3b3ca9030cb.
