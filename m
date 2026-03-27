@@ -1,52 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dovecot_2_4: 2.4.2 -> 2.4.3
-Date: Fri, 27 Mar 2026 15:45:21 +0000
-Message-ID: <504136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dovecot_2_4: 2.4.2 -> 2.4.3
+Date: Fri, 27 Mar 2026 15:45:22 +0000
+Message-ID: <504136.patch.a651cca44080@nixpkgs.nixlore.dev>
+In-Reply-To: <504136@nixpkgs.nixlore.dev>
+References: <504136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504136/commits/a651cca44080248e803b95051ea52e5881512f6b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://dovecot.org/mailman3/archives/list/dovecot-news@dovecot.org/thread/IKIHZX77IPTGSP5WBIPJUOFBUQFKVPE7/
-
-Currently fails to build with (fixed by @Prince213)
-
-    error: cannot find the library '../../src/lib-lua/libdovecot-lua.la' or unhandled argument '../../src/lib-lua/libdovecot-lua.la'
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504136
-base-commit: 1ba28435d06ab6b06e8f8fe191adacbb091d0a1f
+ pkgs/by-name/do/dovecot/2.4.nix     | 4 ++--
+ pkgs/by-name/do/dovecot/generic.nix | 6 ------
+ 2 files changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/do/dovecot/2.4.nix b/pkgs/by-name/do/dovecot/2.4.nix
+index 388cb6101cc4..7421368e2a3e 100644
+--- a/pkgs/by-name/do/dovecot/2.4.nix
++++ b/pkgs/by-name/do/dovecot/2.4.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+-  version = "2.4.2";
+-  hash = "sha256-uOW0gOernPRb+3fkupTISiQ34An0HEMFrdH0mjmFLKQ=";
++  version = "2.4.3";
++  hash = "sha256-NTtQMHK/IzAYHKb1lxClUUJkyJpeLo7mKRCAR1GaUTo=";
+   patches = _: [
+     # Fix loading extended modules.
+     ./load-extended-modules.patch
+diff --git a/pkgs/by-name/do/dovecot/generic.nix b/pkgs/by-name/do/dovecot/generic.nix
+index 6bdba0038bc6..9faabe9b5a49 100644
+--- a/pkgs/by-name/do/dovecot/generic.nix
++++ b/pkgs/by-name/do/dovecot/generic.nix
+@@ -106,12 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-liconv";
+ 
+-  postConfigure = lib.optionalString (lib.strings.versionAtLeast version "2.4") ''
+-    substituteInPlace src/lib-regex/Makefile --replace-fail \
+-      "test_regex_DEPENDENCIES = libdregex.la \$(LIBPCRE_LIBS)" \
+-      "test_regex_DEPENDENCIES = libdregex.la"
+-  '';
+-
+   postPatch = ''
+     sed -i -E \
+       -e 's!/bin/sh\b!${stdenv.shell}!g' \
