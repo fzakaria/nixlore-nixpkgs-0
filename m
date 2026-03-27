@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] komorebi: fix by moving to webkitgtk_4_1
-Date: Fri, 27 Mar 2026 16:36:25 +0000
-Message-ID: <503484.rc3002007280@nixpkgs.nixlore.dev>
-In-Reply-To: <503484.patch.358b2e106a38@nixpkgs.nixlore.dev>
-References: <503484@nixpkgs.nixlore.dev> <503484.patch.358b2e106a38@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 16:37:00 +0000
+Message-ID: <503484.rc3002010815@nixpkgs.nixlore.dev>
+In-Reply-To: <503484.rc3002007280@nixpkgs.nixlore.dev>
+References: <503484@nixpkgs.nixlore.dev> <503484.rc3002007280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503484#discussion_r3002007280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503484#discussion_r3002010815
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-```suggestion
-  postPatch = ''
-    substituteInPlace meson.build --replace-fail "webkit2gtk-4.0" "webkit2gtk-4.1"
-  '';
-```
+`--replace` is deprecated, use `--replace-{fail,warn,quiet}` instead.
