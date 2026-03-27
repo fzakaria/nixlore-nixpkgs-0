@@ -1,32 +1,24 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darktable: Re-enable AVIF support
-Date: Fri, 27 Mar 2026 14:01:04 +0000
-Message-ID: <504112.patch.a416d248be9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: Re-enable AVIF support
+Date: Fri, 27 Mar 2026 14:05:56 +0000
+Message-ID: <504112.r4021419821@nixpkgs.nixlore.dev>
 In-Reply-To: <504112@nixpkgs.nixlore.dev>
 References: <504112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504112/commits/a416d248be9a00b777fa17ca60e2711555943d05
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504112#pullrequestreview-4021419821
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The referenced issues all appear to be closed. A simple compile and export test showed no issues.
----
- pkgs/by-name/da/darktable/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
-index e554dbef3f06..29264498f56e 100644
---- a/pkgs/by-name/da/darktable/package.nix
-+++ b/pkgs/by-name/da/darktable/package.nix
-@@ -122,7 +122,7 @@ stdenv.mkDerivation rec {
-     lensfun
-     lerc
-     libaom
--    #libavif # TODO re-enable once cmake files are fixed (#425306)
-+    libavif
-     libdatrie
-     libepoxy
-     libexif
+This PR re-enables AVIF support for the `darktable` package in nixpkgs by restoring `libavif` as a build input, now that the previously referenced build-system issues are no longer a blocker.
+
+**Changes:**
+- Re-add `libavif` to `darktable`’s `buildInputs`, enabling AVIF-related functionality during build/runtime feature detection.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
