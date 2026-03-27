@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 2.5.3 -> 2.6.0, fix update script
+Subject: Re: [PATCH 0/1] camilladsp: 3.0.1 -> 4.0.0
 Date: Fri, 27 Mar 2026 19:51:41 +0000
-Message-ID: <504174.merged.1774641101@nixpkgs.nixlore.dev>
-In-Reply-To: <504174@nixpkgs.nixlore.dev>
-References: <504174@nixpkgs.nixlore.dev>
+Message-ID: <504201.merged.1774641101@nixpkgs.nixlore.dev>
+In-Reply-To: <504201@nixpkgs.nixlore.dev>
+References: <504201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504201
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61c39e7d688867e55a1c0f252a562f155f922d19.
+Merged into master as 7b3f085fb0fcb28e5da49d1923901df4e158acef.
