@@ -1,15 +1,21 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "lenianiva" <lenianiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii: 6.4.22 -> 6.5.9
-Date: Thu, 26 Mar 2026 23:36:20 +0000
-Message-ID: <496916.c4139016463@nixpkgs.nixlore.dev>
-In-Reply-To: <496916@nixpkgs.nixlore.dev>
-References: <496916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openbao: Allow openbao service sockets to be accessed by other services
+Date: Fri, 27 Mar 2026 05:52:05 +0000
+Message-ID: <496820.c4140370671@nixpkgs.nixlore.dev>
+In-Reply-To: <496820@nixpkgs.nixlore.dev>
+References: <496820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496916#issuecomment-4139016463
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820#issuecomment-4140370671
+X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@savyajha I've been thinking about it and I agree with @SuperSandro2000 and my initial proposal of using `let` `in`. By adding `php'` we're declaring an unnecessary interface that can maybe go away at some point. People can still override `php85` if needed, we don't gain much by adding `php'`.
+@emilylange I don't know why you downvoted my comment. I've asked [on NixOS Discourse](https://discourse.nixos.org/t/dynamicuser-and-socket-permission/76442) about dynamic users and openbao, and it seems like there is no way to simultaneously fulfill these 3 conditions:
+
+1. `DynamicUser = true`
+2. `RuntimeDirectoryMode` ends with a `0`
+3. Caddy reverse proxies to `openbao` on a Unix socket in the group `openbao`
+
+For this reason I believe an optional `DynamicUser = false` setting is necessary here.
