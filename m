@@ -1,15 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elpa: 2025.06.002 -> 2026.02.001
-Date: Fri, 27 Mar 2026 09:35:29 +0000
-Message-ID: <503043.merged.1774604129@nixpkgs.nixlore.dev>
-In-Reply-To: <503043@nixpkgs.nixlore.dev>
-References: <503043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liberaforms: init at 4.8.1
+Date: Fri, 27 Mar 2026 09:54:56 +0000
+Message-ID: <502754.rc3000035496@nixpkgs.nixlore.dev>
+In-Reply-To: <502754.patch.62aeff1b860f@nixpkgs.nixlore.dev>
+References: <502754@nixpkgs.nixlore.dev> <502754.patch.62aeff1b860f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503043
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502754#discussion_r3000035496
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51672d8f9dae42aabc46a425e3338e8a7ec82571.
+> diff --git a/pkgs/by-name/li/liberaforms/package.nix b/pkgs/by-name/li/liberaforms/package.nix
+> @@ -0,0 +1,269 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    postgresql
+> +    postgresqlTestHook
+> +  ]
+> +  ++ (with python3Packages; [
+> +    faker
+> +    pytestCheckHook
+
+We're manually starting pytest, so the hook is redundant.
+
+```suggestion
+    pytest
+```
