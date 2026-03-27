@@ -1,71 +1,49 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] anytype: 0.54.9 -> 0.54.11
-Date: Fri, 27 Mar 2026 17:46:05 +0000
-Message-ID: <504166.c4144243968@nixpkgs.nixlore.dev>
-In-Reply-To: <504166@nixpkgs.nixlore.dev>
-References: <504166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] comaps: 2025.11.07-2 -> 2026.03.23-5
+Date: Fri, 27 Mar 2026 17:47:26 +0000
+Message-ID: <504172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504166#issuecomment-4144243968
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504172
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://codeberg.org/comaps/comaps/releases/tag/v2026.03.23-5
+Diff: https://codeberg.org/comaps/comaps/compare/v2025.11.07-2...v2026.03.23-5
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 504166`
-Commit: [`c449e49fa1afab261264e813b743fd0f5f766ef5`](https://github.com/NixOS/nixpkgs/commit/c449e49fa1afab261264e813b743fd0f5f766ef5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c449e49fa1afab261264e813b743fd0f5f766ef5..pull/504166/head))
-Merge: [`697dc8b0f5081682e579dd7a49cc96d3f85dbcb0`](https://github.com/NixOS/nixpkgs/commit/697dc8b0f5081682e579dd7a49cc96d3f85dbcb0)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/23659530164
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-504166-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/438rsz8xibyqzf5rj3biajwrnj2lm7z1-anytype-heart-0.49.0-rc08 \
-  /nix/store/im0ws8xsbl7qv3py3fkmzbmqc4yhgrx0-anytype-0.54.11
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-504166-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/rxpg19j3zcsdw1w9kzawrhpmf0am5qzq-anytype-0.54.11 \
-  /nix/store/1r29ccz8p3rwb0s1w3d2ykkwm2fd077n-anytype-heart-0.49.0-rc08
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- anytype
-- anytype-heart
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- anytype
-- anytype-heart
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/504172
+base-commit: adedcbdafc6694afe10ba0ae1ce98365fb49052e
