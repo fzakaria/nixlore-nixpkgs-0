@@ -1,15 +1,15 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix build by relaxing wand dependency
-Date: Fri, 27 Mar 2026 17:27:43 +0000
-Message-ID: <503253.c4144148867@nixpkgs.nixlore.dev>
-In-Reply-To: <503253@nixpkgs.nixlore.dev>
-References: <503253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: 1.28.2 -> 1.28.3, nginxMainline: 1.29.5 -> 1.29.7
+Date: Fri, 27 Mar 2026 17:33:54 +0000
+Message-ID: <503140.merged.1774632834@nixpkgs.nixlore.dev>
+In-Reply-To: <503140@nixpkgs.nixlore.dev>
+References: <503140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503253#issuecomment-4144148867
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503140
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the consideration and clarification, @ambroisie. I've added `wand` to `pythonRelaxDeps` and it works.
+Merged into master as adedcbdafc6694afe10ba0ae1ce98365fb49052e.
