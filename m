@@ -1,62 +1,132 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.10.1 to 31.10.3
-Date: Fri, 27 Mar 2026 11:23:07 +0000
-Message-ID: <504023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: Bump cachix/install-nix-action from 31.10.1 to 31.10.3
+Date: Fri, 27 Mar 2026 11:23:08 +0000
+Message-ID: <504023.patch.3a22ec7c2ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <504023@nixpkgs.nixlore.dev>
+References: <504023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504023/commits/3a22ec7c2ca22a87e829749f13759e72a1055be5
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.10.1 to 31.10.3.
-
-Release notes
-*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
-<blockquote>
-<h2>v31.10.3</h2>
-<h2>What's Changed</h2>
-
-- nix: 2.34.2 -&gt; 2.34.4 by `@​github-actions` <https://github.com/github-actions>[bot] in cachix/install-nix-action#271 <https://redirect.github.com/cachix/install-nix-action/pull/271>
-
-**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31...v31.10.3 <https://github.com/cachix/install-nix-action/compare/v31...v31.10.3>
-<h2>v31.10.2</h2>
-<h2>What's Changed</h2>
-
-- nix: 2.34.1 -&gt; 2.34.2 by `@​github-actions` <https://github.com/github-actions>[bot] in cachix/install-nix-action#270 <https://redirect.github.com/cachix/install-nix-action/pull/270>
-
-**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31...v31.10.2 <https://github.com/cachix/install-nix-action/compare/v31...v31.10.2>
-</blockquote>
-
-Commits
-
-- `96951a3` <https://github.com/cachix/install-nix-action/commit/96951a368ba55167b55f1c916f7d416bac6505fe> Merge pull request #271 <https://redirect.github.com/cachix/install-nix-action/issues/271> from cachix/create-pull-request/patch
-- `6281169` <https://github.com/cachix/install-nix-action/commit/62811694457f97eeef0c40b184d0a791495b3825> nix: 2.34.2 -&gt; 2.34.4
-- `51f3067` <https://github.com/cachix/install-nix-action/commit/51f3067b56fe8ae331890c77d4e454f6d60615ff> Revert &quot;ci: use 25.11 for channel tests&quot;
-- `15118c1` <https://github.com/cachix/install-nix-action/commit/15118c17f94ae94b32a2a51839986d18c508f12f> ci: use 25.11 for channel tests
-- `e1ac057` <https://github.com/cachix/install-nix-action/commit/e1ac057965e5be579300ea6beb1f0e9a8a607344> Merge pull request #270 <https://redirect.github.com/cachix/install-nix-action/issues/270> from cachix/create-pull-request/patch
-- `d181b96` <https://github.com/cachix/install-nix-action/commit/d181b9642fe3b3f85724b0337c37dca054cb4ef8> nix: 2.34.1 -&gt; 2.34.2
-- See full diff in compare view <https://github.com/cachix/install-nix-action/compare/1ca7d21a94afc7c957383a2d217460d980de4934...96951a368ba55167b55f1c916f7d416bac6505fe>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=31.10.1&new-version=31.10.3)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/install-nix-action/compare/1ca7d21a94afc7c957383a2d217460d980de4934...96951a368ba55167b55f1c916f7d416bac6505fe)
 
 ---
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-version: 31.10.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504023
-base-commit: 86bf23b5b5546224da61ac7d7371345c00a27aef
+ .github/workflows/build.yml | 2 +-
+ .github/workflows/check.yml | 2 +-
+ .github/workflows/eval.yml  | 8 ++++----
+ .github/workflows/lint.yml  | 6 +++---
+ 4 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 8cc2e8e19630..cf9cb9f5fe91 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -62,7 +62,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++      - uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+         with:
+           # Sandbox is disabled on MacOS by default.
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index e6125fb557ea..768937e70521 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -85,7 +85,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++      - uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
+         continue-on-error: true
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 255ac58a86f8..389fac3d491b 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -132,7 +132,7 @@ jobs:
+             core.info(`Found pinned.json commit: ${ciPinBumpCommit}`)
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++        uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       - name: Load supported versions
+         id: versions
+@@ -180,7 +180,7 @@ jobs:
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++        uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
+         continue-on-error: true
+@@ -270,7 +270,7 @@ jobs:
+           merge-multiple: true
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++        uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       - name: Combine all output paths and eval stats
+         run: |
+@@ -451,7 +451,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++        uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       - name: Ensure flake outputs on all systems still evaluate
+         run: nix flake check --all-systems --no-build './nixpkgs/untrusted?shallow=1'
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 0cd358a17730..867c5c7737a8 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -35,7 +35,7 @@ jobs:
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++      - uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       # TODO: Figure out how to best enable caching for the treefmt job. Cachix won't work well,
+       # because the cache would be invalidated on every commit - treefmt checks every file.
+@@ -70,7 +70,7 @@ jobs:
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++      - uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
+         continue-on-error: true
+@@ -100,7 +100,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@1ca7d21a94afc7c957383a2d217460d980de4934 # v31.10.1
++      - uses: cachix/install-nix-action@96951a368ba55167b55f1c916f7d416bac6505fe # v31.10.3
+ 
+       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
+         continue-on-error: true
