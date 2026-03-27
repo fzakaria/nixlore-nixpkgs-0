@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.scaleway_scaleway: 2.69.0 -> 2.70.1
-Date: Fri, 27 Mar 2026 18:21:30 +0000
-Message-ID: <504001.r4022907409@nixpkgs.nixlore.dev>
-In-Reply-To: <504001@nixpkgs.nixlore.dev>
-References: <504001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2026-03-17 -> 0-unstable-2026-03-26
+Date: Fri, 27 Mar 2026 18:22:48 +0000
+Message-ID: <503926.r4022915267@nixpkgs.nixlore.dev>
+In-Reply-To: <503926@nixpkgs.nixlore.dev>
+References: <503926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504001#pullrequestreview-4022907409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503926#pullrequestreview-4022915267
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
