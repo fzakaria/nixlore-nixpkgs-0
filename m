@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: Document npmHooks and nodejs hooks
-Date: Fri, 27 Mar 2026 19:38:50 +0000
-Message-ID: <487075.merged.1774640330@nixpkgs.nixlore.dev>
-In-Reply-To: <487075@nixpkgs.nixlore.dev>
-References: <487075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.4.48 -> 6.4.62, use strictDeps
+Date: Fri, 27 Mar 2026 19:43:00 +0000
+Message-ID: <487512.merged.1774640580@nixpkgs.nixlore.dev>
+In-Reply-To: <487512@nixpkgs.nixlore.dev>
+References: <487512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487075
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487512
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10fc5a6a4bd306cda41ce34e3c71fbf3fe273ae1.
+Merged into master as d1e11ea73ea7bbd659e6e09a643d903580445f22.
