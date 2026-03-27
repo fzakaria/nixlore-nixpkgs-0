@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qui: 1.14.1 -> 1.15.0
-Date: Fri, 27 Mar 2026 10:12:19 +0000
-Message-ID: <501620.merged.1774606339@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 10:12:51 +0000
+Message-ID: <501620.c4141561431@nixpkgs.nixlore.dev>
 In-Reply-To: <501620@nixpkgs.nixlore.dev>
 References: <501620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501620
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501620#issuecomment-4141561431
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e10431d2fbc8f592c9285083a521dbb9a1873a1.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-501620-to-release-25.11 origin/release-25.11
+cd .worktree/backport-501620-to-release-25.11
+git switch --create backport-501620-to-release-25.11
+git cherry-pick -x 44f7732a9b56ab8ed01343c5810f0b025272b38e
+```
